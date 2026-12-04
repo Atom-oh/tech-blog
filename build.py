@@ -138,8 +138,11 @@ def parse(path: Path) -> dict:
     # md_in_html parses Markdown inside blocks marked markdown="1" (the table of contents).
     body = markdown.markdown(body_md, extensions=["tables", "fenced_code", "md_in_html"], output_format="html5")
     tags = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
+    standalone = meta.get("layout") == "standalone"
+    if standalone and not (ROOT / path.stem / "index.html").is_file():
+        sys.exit(f"{path.name}: missing standalone page {path.stem}/index.html")
     return {"slug": path.stem, "src": f"posts/{path.name}", "title": meta["title"], "date": date,
-            "description": meta["description"], "tags": tags, "body": body,
+            "description": meta["description"], "tags": tags, "body": body, "standalone": standalone,
             "url": f"{SITE_URL}/{path.stem}/", "videos": "<video" in body}
 
 
@@ -234,6 +237,8 @@ def main() -> None:
     clean_stale({p["slug"] for p in posts})
 
     for i, p in enumerate(posts):
+        if p["standalone"]:
+            continue
         newer = posts[i - 1] if i > 0 else None
         older = posts[i + 1] if i + 1 < len(posts) else None
         nav = '<nav class="post-nav" aria-label="이전 글과 다음 글">'

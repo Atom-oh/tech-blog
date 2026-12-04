@@ -834,7 +834,7 @@ spec:
 <p><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/envoy-limits.html">관리형 Envoy의 기능 제한</a> · <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/how-envoy-runs.html">bootstrap에서 받는 필드</a> · <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/kubernetes-overview.html#kubernetes-overview-differences">EKS 통합의 제약</a></p>
 <h3>정리</h3>
 <p>외부 요청의 경로·가중치·한도·TLS가 게이트웨이의 주된 역할이라면 ELB for Envoy로 옮겨 프록시 운영을 AWS에 맡기는 이점이 큽니다. 인입 경로에는 istiod도 사이드카도 필요 없습니다. 반대로 Pod 레이블 기반 카나리, 메시 <code>STRICT</code> mTLS, <code>EnvoyFilter</code> 확장에 기대고 있다면 그 정책을 해석할 컨트롤 플레인(Envoy Gateway 또는 기존 istiod)과 사이드카 운영은 그대로 남습니다. 옮기기 전에는 네 가지를 확인합니다. 사이드카가 <code>STRICT</code>일 때 인입 프록시가 들어갈 방법, ELB와 백엔드 양쪽 인증서의 교체 경로, 글로벌 한도를 둘 구성 방식, 네트워크 액세스 로거로 바꿀 로그 수집 경로입니다.</p></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../pii-masking-decision-models/index.html"><span>← 이전 글</span>금융 문서 개인정보 마스킹, 생성 LLM과 판정 모델을 미세 조정 전후로 비교했습니다: Gemma 4와 Strands Decider v2 실측</a><span></span></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../pii-masking-decision-models/index.html"><span>← 이전 글</span>금융 문서 개인정보 마스킹, 생성 LLM과 판정 모델을 미세 조정 전후로 비교했습니다: Gemma 4와 Strands Decider v2 실측</a><a href="../elb-envoy-xds-auth-guide/index.html"><span>다음 글 →</span>ELB for Envoy → xDS 서버 연결, 인증·인가와 보안 그룹 가이드</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
