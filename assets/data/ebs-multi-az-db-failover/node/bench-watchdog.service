@@ -1,0 +1,11 @@
+[Unit]
+Description=bench failover watchdog
+After=network-online.target
+[Service]
+Environment=PYTHONPATH=/opt/bench
+Environment=BENCH_CFG=/etc/bench/watchdog.env
+ExecStart=/opt/bench/venv/bin/python -u -m ctl.watchdog
+Restart=always
+RestartSec=1
+[Install]
+WantedBy=multi-user.target
