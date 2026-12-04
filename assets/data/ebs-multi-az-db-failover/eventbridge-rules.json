@@ -1,0 +1,11 @@
+{
+  "primary-state-to-failover-lambda": {
+    "source": ["aws.ec2"],
+    "detail-type": ["EC2 Instance State-change Notification"],
+    "detail": { "instance-id": ["PRIMARY_INSTANCE_ID"], "state": ["stopping", "shutting-down", "stopped"] }
+  },
+  "ebs-failover-to-post-lambda": {
+    "source": ["aws.ec2"],
+    "detail-type": ["EBS Failover Notification"]
+  }
+}
