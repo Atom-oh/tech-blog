@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" role="img" aria-labelledby="t d">
+<title id="t">Multi-AZ 볼륨 자동 전환의 세 경로</title>
+<desc id="d">빠른 경로: standby 인스턴스의 watchdog이 1초마다 primary를 프로토콜 수준으로 확인하고, 3회 연속 실패와 witness의 서명된 down 응답이 모두 있으면 FailoverVolumes를 호출한다. 백업 경로: EC2 상태 변경이나 CloudWatch 경보가 EventBridge 규칙을 거쳐 Lambda를 부르고, Lambda가 FailoverVolumes를 호출한 뒤 SSM Run Command로 standby 단계를 실행한다. 두 번째 FailoverVolumes 호출은 IncorrectState로 거부된다. 두 경로는 잠금 파일로 한 번만 실행되는 standby 단계(장치 읽기 확인, 마운트, DB 시작과 크래시 복구, Route 53 UPSERT)로 합쳐진다. 사후 처리: EBS Failover Notification 이벤트(completed 또는 stalled)가 Lambda를 거쳐 알림과 기록을 남기며 복구 경로에는 들어가지 않는다.</desc>
+<defs><marker id="mb" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#4a6fa5" stroke-width="1.6"/></marker><marker id="mp" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#7b5ea7" stroke-width="1.6"/></marker><marker id="mx" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#9aa0a6" stroke-width="1.6"/></marker><marker id="mg" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#4f8a68" stroke-width="1.6"/></marker></defs>
+<rect width="1120" height="600" rx="18" fill="#fbfaf7"/><g font-family="Noto Sans CJK KR, Pretendard, sans-serif">
+<text x="36" y="46" fill="#5f6670" font-size="15" font-weight="600" text-anchor="start">EBS DOES NOT FAIL OVER BY ITSELF · THREE PATHS</text>
+<text x="36" y="82" fill="#222e3b" font-size="22" font-weight="700" text-anchor="start">빠른 경로와 백업 경로는 한 곳으로 모이고, 사후 처리는 복구 경로 밖에 둡니다</text>
+<rect x="28" y="106" width="730" height="122" rx="12" fill="#ffffff" stroke="#d6d6cf"/>
+<text x="46" y="132" fill="#4a6fa5" font-size="14" font-weight="700" text-anchor="start">빠른 경로</text>
+<text x="46" y="150" fill="#5f6670" font-size="11" font-weight="400" text-anchor="start">standby 인스턴스의 watchdog</text>
+<rect x="28" y="242" width="730" height="140" rx="12" fill="#ffffff" stroke="#d6d6cf"/>
+<text x="46" y="268" fill="#7b5ea7" font-size="14" font-weight="700" text-anchor="start">백업 경로</text>
+<text x="46" y="286" fill="#5f6670" font-size="11" font-weight="400" text-anchor="start">watchdog이 죽었을 때</text>
+<rect x="28" y="436" width="1064" height="122" rx="12" fill="#ffffff" stroke="#d6d6cf"/>
+<text x="46" y="462" fill="#9aa0a6" font-size="14" font-weight="700" text-anchor="start">사후 처리</text>
+<text x="46" y="480" fill="#5f6670" font-size="11" font-weight="400" text-anchor="start">알림·기록·standby AZ 판단</text>
+<rect x="46" y="162" width="140" height="50" rx="9" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="116.0" y="184.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">1초마다 확인</text>
+<text x="116.0" y="201.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">프로토콜 수준</text>
+<rect x="214" y="162" width="140" height="50" rx="9" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="284.0" y="192.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">3회 연속 실패</text>
+<rect x="382" y="162" width="150" height="50" rx="9" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="457.0" y="184.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">witness 확인</text>
+<text x="457.0" y="201.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">서명된 down만 인정</text>
+<rect x="560" y="162" width="180" height="50" rx="9" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="650.0" y="184.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">FailoverVolumes</text>
+<text x="650.0" y="201.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">SourceAZ는 설정값 고정</text>
+<path d="M186 187 L210 187" stroke="#4a6fa5" stroke-width="2" fill="none" marker-end="url(#mb)"/>
+<path d="M354 187 L378 187" stroke="#4a6fa5" stroke-width="2" fill="none" marker-end="url(#mb)"/>
+<path d="M532 187 L556 187" stroke="#4a6fa5" stroke-width="2" fill="none" marker-end="url(#mb)"/>
+<rect x="46" y="298" width="140" height="50" rx="9" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="116.0" y="320.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">EC2 상태 변경</text>
+<text x="116.0" y="337.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">stopping · 경보</text>
+<rect x="214" y="298" width="140" height="50" rx="9" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="284.0" y="328.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">EventBridge 규칙</text>
+<rect x="382" y="298" width="150" height="50" rx="9" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="457.0" y="320.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">Lambda</text>
+<text x="457.0" y="337.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">FailoverVolumes 호출</text>
+<rect x="560" y="298" width="180" height="50" rx="9" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="650.0" y="320.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">SSM Run Command</text>
+<text x="650.0" y="337.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">standby에서 takeover</text>
+<path d="M186 323 L210 323" stroke="#7b5ea7" stroke-width="2" fill="none" marker-end="url(#mp)"/>
+<path d="M354 323 L378 323" stroke="#7b5ea7" stroke-width="2" fill="none" marker-end="url(#mp)"/>
+<path d="M532 323 L556 323" stroke="#7b5ea7" stroke-width="2" fill="none" marker-end="url(#mp)"/>
+<text x="457" y="368" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">이미 전환됐으면 IncorrectState</text>
+<rect x="790" y="106" width="302" height="300" rx="12" fill="#f6f5f1" stroke="#d6d6cf" stroke-dasharray="3 3"/>
+<text x="808" y="132" fill="#222e3b" font-size="14" font-weight="700" text-anchor="start">standby 단계</text>
+<text x="808" y="150" fill="#5f6670" font-size="11" font-weight="400" text-anchor="start">잠금 파일로 한 번만 실행</text>
+<rect x="820" y="166" width="242" height="44" rx="9" fill="#ffffff" stroke="#b58938" stroke-width="1.5"/>
+<text x="941.0" y="185.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">장치 읽기 확인</text>
+<text x="941.0" y="202.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">Remote I/O error가 풀릴 때까지</text>
+<rect x="820" y="224" width="242" height="44" rx="9" fill="#ffffff" stroke="#b58938" stroke-width="1.5"/>
+<text x="941.0" y="251.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">마운트</text>
+<path d="M941 210 L941 222" stroke="#9aa0a6" stroke-width="2" fill="none" marker-end="url(#mx)"/>
+<rect x="820" y="282" width="242" height="44" rx="9" fill="#ffffff" stroke="#b58938" stroke-width="1.5"/>
+<text x="941.0" y="301.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">DB 시작</text>
+<text x="941.0" y="318.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">크래시 복구가 RTO 대부분</text>
+<path d="M941 268 L941 280" stroke="#9aa0a6" stroke-width="2" fill="none" marker-end="url(#mx)"/>
+<rect x="820" y="340" width="242" height="44" rx="9" fill="#ffffff" stroke="#b58938" stroke-width="1.5"/>
+<text x="941.0" y="359.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">Route 53 UPSERT</text>
+<text x="941.0" y="376.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">TTL 1초</text>
+<path d="M941 326 L941 338" stroke="#9aa0a6" stroke-width="2" fill="none" marker-end="url(#mx)"/>
+<path d="M740 187 C770 187 780 188 816 188" stroke="#4a6fa5" stroke-width="2" fill="none" marker-end="url(#mb)"/>
+<path d="M740 323 C772 323 784 200 816 196" stroke="#7b5ea7" stroke-width="2" fill="none" marker-end="url(#mp)"/>
+<rect x="46" y="492" width="190" height="50" rx="9" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5"/>
+<text x="141.0" y="514.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">EBS Failover Notification</text>
+<text x="141.0" y="531.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">completed · stalled(2분)</text>
+<rect x="270" y="492" width="150" height="50" rx="9" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5"/>
+<text x="345.0" y="522.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">EventBridge 규칙</text>
+<rect x="454" y="492" width="170" height="50" rx="9" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5"/>
+<text x="539.0" y="514.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">Lambda</text>
+<text x="539.0" y="531.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">도착 지연 기록</text>
+<rect x="658" y="492" width="200" height="50" rx="9" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5"/>
+<text x="758.0" y="514.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">알림 · 승인</text>
+<text x="758.0" y="531.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">standby AZ를 바꿀지 판단</text>
+<path d="M236 517 L266 517" stroke="#9aa0a6" stroke-width="2" fill="none" marker-end="url(#mx)" stroke-dasharray="6 4"/>
+<path d="M420 517 L450 517" stroke="#9aa0a6" stroke-width="2" fill="none" marker-end="url(#mx)" stroke-dasharray="6 4"/>
+<path d="M624 517 L654 517" stroke="#9aa0a6" stroke-width="2" fill="none" marker-end="url(#mx)" stroke-dasharray="6 4"/>
+<text x="884" y="512" fill="#5f6670" font-size="11" font-weight="400" text-anchor="start">stalled여도 EBS는 재시도를 계속합니다.</text>
+<text x="884" y="530" fill="#5f6670" font-size="11" font-weight="400" text-anchor="start">결과는 DescribeVolumes로 확인합니다.</text>
+</g></svg>

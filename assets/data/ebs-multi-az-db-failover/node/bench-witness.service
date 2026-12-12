@@ -1,0 +1,11 @@
+[Unit]
+Description=bench witness
+After=network-online.target
+[Service]
+Environment=PYTHONPATH=/opt/bench
+EnvironmentFile=/etc/bench/witness.env
+EnvironmentFile=/etc/bench/db.env
+ExecStart=/opt/bench/venv/bin/python -u -m ctl.witness
+Restart=always
+[Install]
+WantedBy=multi-user.target

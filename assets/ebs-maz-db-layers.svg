@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" role="img" aria-labelledby="t d">
+<title id="t">세 가지 구성: 무엇을 어느 계층에서 복제하나</title>
+<desc id="d">S는 2a의 인스턴스 하나와 단일 AZ gp3 볼륨이며 리전에 스냅샷만 있다. M은 2a의 active 인스턴스와 2b의 standby 인스턴스가 같은 Multi-AZ 볼륨 ID를 붙이고, EBS가 active 복제본에서 standby 복제본으로 블록을 동기 복제한다. standby 쪽 장치는 전환 전까지 읽을 수 없다. R은 2a primary와 2b replica가 각자 단일 AZ 볼륨을 갖고 DB가 binlog와 WAL을 동기 전송한다. 노드가 죽으면 S는 재시작 후 크래시 복구, M은 FailoverVolumes 후 standby에서 마운트와 크래시 복구, R은 적용 대기 후 승격한다.</desc>
+<defs><marker id="mg" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#4f8a68" stroke-width="1.6"/></marker><marker id="mp" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#7b5ea7" stroke-width="1.6"/></marker><marker id="mb" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#4a6fa5" stroke-width="1.6"/></marker><marker id="mx" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#9aa0a6" stroke-width="1.6"/></marker></defs>
+<rect width="1120" height="600" rx="18" fill="#fbfaf7"/><g font-family="Noto Sans CJK KR, Pretendard, sans-serif">
+<text x="36" y="46" fill="#5f6670" font-size="15" font-weight="600" text-anchor="start">SAME HOST FAILURE · THREE REPLICATION LAYERS</text>
+<text x="36" y="82" fill="#222e3b" font-size="24" font-weight="700" text-anchor="start">복제가 일어나는 계층이 다르면, 장애 뒤에 할 일도 다릅니다</text>
+<rect x="36" y="104" width="324" height="470" rx="14" fill="#ffffff" stroke="#d6d6cf" stroke-width="1.2"/>
+<text x="54" y="134" fill="#222e3b" font-size="17" font-weight="700" text-anchor="start">S  단일 인스턴스</text>
+<text x="54" y="156" fill="#5f6670" font-size="12" font-weight="400" text-anchor="start">복제 없음 · 스냅샷</text>
+<rect x="50" y="176" width="296" height="150" rx="10" fill="#f6f5f1" stroke="#d6d6cf" stroke-dasharray="3 3"/>
+<text x="62" y="196" fill="#5f6670" font-size="11" font-weight="700" text-anchor="start">AZ 2a</text>
+<rect x="50" y="346" width="296" height="150" rx="10" fill="#f6f5f1" stroke="#d6d6cf" stroke-dasharray="3 3"/>
+<text x="62" y="366" fill="#5f6670" font-size="11" font-weight="700" text-anchor="start">AZ 2b</text>
+<rect x="398" y="104" width="324" height="470" rx="14" fill="#ffffff" stroke="#d6d6cf" stroke-width="1.2"/>
+<text x="416" y="134" fill="#222e3b" font-size="17" font-weight="700" text-anchor="start">M  Multi-AZ 볼륨</text>
+<text x="416" y="156" fill="#5f6670" font-size="12" font-weight="400" text-anchor="start">EBS가 블록을 동기 복제</text>
+<rect x="412" y="176" width="296" height="150" rx="10" fill="#f6f5f1" stroke="#d6d6cf" stroke-dasharray="3 3"/>
+<text x="424" y="196" fill="#5f6670" font-size="11" font-weight="700" text-anchor="start">AZ 2a</text>
+<rect x="412" y="346" width="296" height="150" rx="10" fill="#f6f5f1" stroke="#d6d6cf" stroke-dasharray="3 3"/>
+<text x="424" y="366" fill="#5f6670" font-size="11" font-weight="700" text-anchor="start">AZ 2b</text>
+<rect x="760" y="104" width="324" height="470" rx="14" fill="#ffffff" stroke="#d6d6cf" stroke-width="1.2"/>
+<text x="778" y="134" fill="#222e3b" font-size="17" font-weight="700" text-anchor="start">R  DB 동기 복제</text>
+<text x="778" y="156" fill="#5f6670" font-size="12" font-weight="400" text-anchor="start">DB가 로그를 동기 전송</text>
+<rect x="774" y="176" width="296" height="150" rx="10" fill="#f6f5f1" stroke="#d6d6cf" stroke-dasharray="3 3"/>
+<text x="786" y="196" fill="#5f6670" font-size="11" font-weight="700" text-anchor="start">AZ 2a</text>
+<rect x="774" y="346" width="296" height="150" rx="10" fill="#f6f5f1" stroke="#d6d6cf" stroke-dasharray="3 3"/>
+<text x="786" y="366" fill="#5f6670" font-size="11" font-weight="700" text-anchor="start">AZ 2b</text>
+<rect x="54" y="210" width="120" height="46" rx="9" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="114.0" y="229.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">EC2</text>
+<text x="114.0" y="246.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">MySQL·PG</text>
+<rect x="54" y="280" width="120" height="40" rx="9" fill="#ffffff" stroke="#b58938" stroke-width="1.5"/>
+<text x="114.0" y="300.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">gp3 볼륨</text>
+<path d="M114 258 L114 276" stroke="#4a6fa5" stroke-width="2"/>
+<rect x="196" y="262" width="120" height="44" rx="9" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="256.0" y="280.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">S3 스냅샷</text>
+<text x="256.0" y="297.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">리전 · 주기적</text>
+<path d="M176 300 L194 290" stroke="#9aa0a6" stroke-width="2.2" fill="none" marker-end="url(#mx)" stroke-dasharray="6 4"/>
+<text x="198" y="420" fill="#9aa0a6" font-size="13" font-weight="700" text-anchor="middle">준비된 것 없음</text>
+<rect x="416" y="210" width="120" height="46" rx="9" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="476.0" y="229.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">EC2 active</text>
+<text x="476.0" y="246.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">DB 실행</text>
+<rect x="416" y="280" width="120" height="40" rx="9" fill="#ffffff" stroke="#b58938" stroke-width="1.5"/>
+<text x="476.0" y="300.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">active 복제본</text>
+<path d="M476 258 L476 276" stroke="#4a6fa5" stroke-width="2"/>
+<rect x="416" y="380" width="120" height="46" rx="9" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.5"/>
+<text x="476.0" y="399.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">EC2 standby</text>
+<text x="476.0" y="416.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">선택 · 미리 부착</text>
+<rect x="416" y="450" width="120" height="40" rx="9" fill="#ffffff" stroke="#b58938" stroke-width="1.5"/>
+<text x="476.0" y="470.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">standby 복제본</text>
+<path d="M476 428 L476 446" stroke="#9aa0a6" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="426" y="508" fill="#5f6670" font-size="11" font-weight="400" text-anchor="start">같은 볼륨 ID · 전환 전엔 읽기도 불가</text>
+<path d="M538 300 C640 320 640 450 540 468" stroke="#4f8a68" stroke-width="2.4" fill="none" marker-end="url(#mg)"/>
+<text x="618" y="368" fill="#4f8a68" font-size="12" font-weight="700" text-anchor="start">블록 쓰기마다</text>
+<text x="618" y="384" fill="#4f8a68" font-size="12" font-weight="700" text-anchor="start">동기 복제</text>
+<rect x="778" y="210" width="120" height="46" rx="9" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="838.0" y="229.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">EC2 primary</text>
+<text x="838.0" y="246.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">DB 실행</text>
+<rect x="778" y="280" width="120" height="40" rx="9" fill="#ffffff" stroke="#b58938" stroke-width="1.5"/>
+<text x="838.0" y="300.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">gp3 볼륨</text>
+<path d="M838 258 L838 276" stroke="#4a6fa5" stroke-width="2"/>
+<rect x="778" y="380" width="120" height="46" rx="9" fill="#ffffff" stroke="#4a6fa5" stroke-width="1.5"/>
+<text x="838.0" y="399.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">EC2 replica</text>
+<text x="838.0" y="416.0" fill="#5f6670" font-size="11" font-weight="400" text-anchor="middle">로그 적용 중</text>
+<rect x="778" y="450" width="120" height="40" rx="9" fill="#ffffff" stroke="#b58938" stroke-width="1.5"/>
+<text x="838.0" y="470.0" fill="#222e3b" font-size="13" font-weight="700" text-anchor="middle">gp3 볼륨</text>
+<path d="M838 428 L838 446" stroke="#4a6fa5" stroke-width="2"/>
+<path d="M900 234 C962 250 962 390 902 402" stroke="#7b5ea7" stroke-width="2.4" fill="none" marker-end="url(#mp)"/>
+<text x="968" y="310" fill="#7b5ea7" font-size="12" font-weight="700" text-anchor="start">binlog·WAL</text>
+<text x="968" y="326" fill="#7b5ea7" font-size="12" font-weight="700" text-anchor="start">커밋마다 동기</text>
+<text x="54" y="536" fill="#222e3b" font-size="12" font-weight="700" text-anchor="start">노드가 죽으면: 재시작 → 크래시 복구</text>
+<text x="54" y="556" fill="#5f6670" font-size="12" font-weight="400" text-anchor="start">AZ를 잃으면 스냅샷 복원(마지막 스냅샷 이후 유실)</text>
+<text x="416" y="536" fill="#222e3b" font-size="12" font-weight="700" text-anchor="start">노드가 죽으면: FailoverVolumes →</text>
+<text x="416" y="556" fill="#5f6670" font-size="12" font-weight="400" text-anchor="start">standby에서 마운트 → 크래시 복구</text>
+<text x="778" y="536" fill="#222e3b" font-size="12" font-weight="700" text-anchor="start">노드가 죽으면: 받은 로그 적용 →</text>
+<text x="778" y="556" fill="#5f6670" font-size="12" font-weight="400" text-anchor="start">replica 승격(재생할 것 거의 없음)</text>
+</g></svg>

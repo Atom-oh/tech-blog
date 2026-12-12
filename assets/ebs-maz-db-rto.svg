@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 572" role="img" aria-labelledby="t d">
+<title id="t">비계획 장애에서 쓰기가 멈춘 시간과 그 구성</title>
+<desc id="d">M · PostgreSQL: 중앙값 78.14초(범위 77.32~78.88초, 3회). M · MySQL: 중앙값 124.34초(범위 117.94~154.64초, 3회). S · PostgreSQL: 중앙값 89.73초(범위 87.04~95.03초, 3회). S · MySQL: 중앙값 142.16초(범위 129.04~188.84초, 3회). R · PostgreSQL: 중앙값 10.37초(범위 9.29~10.38초, 3회). R · MySQL: 중앙값 9.26초(범위 9.26~9.29초, 3회).</desc>
+<rect width="1120" height="572" rx="18" fill="#fbfaf7"/><g font-family="Noto Sans CJK KR, Pretendard, sans-serif">
+<text x="36" y="46" fill="#666666" font-size="15" font-weight="600">UNPLANNED HOST FAILURE · WRITE GAP</text>
+<text x="36" y="82" fill="#191919" font-size="24" font-weight="700">쓰기가 멈춘 시간, 무엇이 차지하나</text>
+<rect x="36" y="100" width="12" height="12" rx="3" fill="#257de0"/><text x="54" y="111" fill="#666666" font-size="12">감지</text>
+<rect x="95.0" y="100" width="12" height="12" rx="3" fill="#f47230"/><text x="113.0" y="111" fill="#666666" font-size="12">인스턴스·볼륨 준비</text>
+<rect x="243.0" y="100" width="12" height="12" rx="3" fill="#6a4ce2"/><text x="261.0" y="111" fill="#666666" font-size="12">마운트·파일 시스템 저널 복구</text>
+<rect x="455.0" y="100" width="12" height="12" rx="3" fill="#ee7fac"/><text x="473.0" y="111" fill="#666666" font-size="12">적용 대기·승격</text>
+<rect x="578.0" y="100" width="12" height="12" rx="3" fill="#00b894"/><text x="596.0" y="111" fill="#666666" font-size="12">DB 크래시 복구(redo·WAL 재생)</text>
+<rect x="804.5" y="100" width="12" height="12" rx="3" fill="#f2a600"/><text x="822.5" y="111" fill="#666666" font-size="12">복구 종료 체크포인트</text>
+<rect x="965.0" y="100" width="12" height="12" rx="3" fill="#008a17"/><text x="983.0" y="111" fill="#666666" font-size="12">DNS·재연결</text>
+<line x1="170.0" y1="126" x2="170.0" y2="456" stroke="#e7e7e7"/>
+<text x="170.0" y="488" fill="#666666" font-size="12" text-anchor="middle">0초</text>
+<line x1="288.57142857142856" y1="126" x2="288.57142857142856" y2="456" stroke="#e7e7e7"/>
+<text x="288.57142857142856" y="488" fill="#666666" font-size="12" text-anchor="middle">30초</text>
+<line x1="407.1428571428571" y1="126" x2="407.1428571428571" y2="456" stroke="#e7e7e7"/>
+<text x="407.1428571428571" y="488" fill="#666666" font-size="12" text-anchor="middle">60초</text>
+<line x1="525.7142857142858" y1="126" x2="525.7142857142858" y2="456" stroke="#e7e7e7"/>
+<text x="525.7142857142858" y="488" fill="#666666" font-size="12" text-anchor="middle">90초</text>
+<line x1="644.2857142857142" y1="126" x2="644.2857142857142" y2="456" stroke="#e7e7e7"/>
+<text x="644.2857142857142" y="488" fill="#666666" font-size="12" text-anchor="middle">120초</text>
+<line x1="762.8571428571429" y1="126" x2="762.8571428571429" y2="456" stroke="#e7e7e7"/>
+<text x="762.8571428571429" y="488" fill="#666666" font-size="12" text-anchor="middle">150초</text>
+<line x1="881.4285714285714" y1="126" x2="881.4285714285714" y2="456" stroke="#e7e7e7"/>
+<text x="881.4285714285714" y="488" fill="#666666" font-size="12" text-anchor="middle">180초</text>
+<line x1="1000.0" y1="126" x2="1000.0" y2="456" stroke="#e7e7e7"/>
+<text x="1000.0" y="488" fill="#666666" font-size="12" text-anchor="middle">210초</text>
+<text x="156" y="151.0" fill="#191919" font-size="14" font-weight="700" text-anchor="end">M · PostgreSQL</text>
+<rect x="171.0" y="132" width="8.6" height="28" rx="4" fill="#257de0"/>
+<rect x="181.6" y="132" width="7.5" height="28" rx="4" fill="#f47230"/>
+<rect x="191.1" y="132" width="1.0" height="28" rx="4" fill="#6a4ce2"/>
+<rect x="192.0" y="132" width="98.9" height="28" rx="4" fill="#00b894"/>
+<rect x="293.0" y="132" width="157.3" height="28" rx="4" fill="#f2a600"/>
+<rect x="452.3" y="132" width="25.4" height="28" rx="4" fill="#008a17"/>
+<line x1="475.5980952380952" y1="166" x2="481.76380952380947" y2="166" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<line x1="475.5980952380952" y1="162" x2="475.5980952380952" y2="170" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<line x1="481.76380952380947" y1="162" x2="481.76380952380947" y2="170" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<text x="486.8390476190476" y="151.0" fill="#191919" font-size="13" font-weight="700">78초</text>
+<text x="156" y="209.0" fill="#191919" font-size="14" font-weight="700" text-anchor="end">M · MySQL</text>
+<rect x="171.0" y="190" width="9.0" height="28" rx="4" fill="#257de0"/>
+<rect x="182.0" y="190" width="8.0" height="28" rx="4" fill="#f47230"/>
+<rect x="191.9" y="190" width="59.6" height="28" rx="4" fill="#6a4ce2"/>
+<rect x="253.5" y="190" width="376.4" height="28" rx="4" fill="#00b894"/>
+<rect x="631.9" y="190" width="28.6" height="28" rx="4" fill="#008a17"/>
+<line x1="636.1438095238095" y1="224" x2="781.1961904761904" y2="224" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<line x1="636.1438095238095" y1="220" x2="636.1438095238095" y2="228" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<line x1="781.1961904761904" y1="220" x2="781.1961904761904" y2="228" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<text x="669.4390476190476" y="209.0" fill="#191919" font-size="13" font-weight="700">124초</text>
+<text x="156" y="267.0" fill="#191919" font-size="14" font-weight="700" text-anchor="end">S · PostgreSQL</text>
+<rect x="171.0" y="248" width="60.7" height="28" rx="4" fill="#f47230"/>
+<rect x="233.7" y="248" width="4.6" height="28" rx="4" fill="#6a4ce2"/>
+<rect x="240.3" y="248" width="123.2" height="28" rx="4" fill="#00b894"/>
+<rect x="365.5" y="248" width="157.7" height="28" rx="4" fill="#f2a600"/>
+<rect x="525.2" y="248" width="1.0" height="28" rx="4" fill="#008a17"/>
+<line x1="514.0152380952381" y1="282" x2="545.5947619047619" y2="282" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<line x1="514.0152380952381" y1="278" x2="514.0152380952381" y2="286" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<line x1="545.5947619047619" y1="278" x2="545.5947619047619" y2="286" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<text x="532.6352857142857" y="267.0" fill="#191919" font-size="13" font-weight="700">90초</text>
+<text x="156" y="325.0" fill="#191919" font-size="14" font-weight="700" text-anchor="end">S · MySQL</text>
+<rect x="171.0" y="306" width="70.8" height="28" rx="4" fill="#f47230"/>
+<rect x="243.8" y="306" width="64.2" height="28" rx="4" fill="#6a4ce2"/>
+<rect x="310.0" y="306" width="420.8" height="28" rx="4" fill="#00b894"/>
+<rect x="732.8" y="306" width="1.0" height="28" rx="4" fill="#008a17"/>
+<line x1="680.0152380952381" y1="340" x2="916.3676190476191" y2="340" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<line x1="680.0152380952381" y1="336" x2="680.0152380952381" y2="344" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<line x1="916.3676190476191" y1="336" x2="916.3676190476191" y2="344" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<text x="739.890238095238" y="325.0" fill="#191919" font-size="13" font-weight="700">142초</text>
+<text x="156" y="383.0" fill="#191919" font-size="14" font-weight="700" text-anchor="end">R · PostgreSQL</text>
+<rect x="171.0" y="364" width="9.2" height="28" rx="4" fill="#257de0"/>
+<rect x="182.2" y="364" width="1.0" height="28" rx="4" fill="#ee7fac"/>
+<rect x="183.4" y="364" width="26.6" height="28" rx="4" fill="#008a17"/>
+<line x1="206.71761904761905" y1="398" x2="211.0257142857143" y2="398" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<line x1="206.71761904761905" y1="394" x2="206.71761904761905" y2="402" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<line x1="211.0257142857143" y1="394" x2="211.0257142857143" y2="402" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<text x="218.97038095238094" y="383.0" fill="#191919" font-size="13" font-weight="700">10초</text>
+<text x="156" y="441.0" fill="#191919" font-size="14" font-weight="700" text-anchor="end">R · MySQL</text>
+<rect x="171.0" y="422" width="10.1" height="28" rx="4" fill="#257de0"/>
+<rect x="183.1" y="422" width="1.0" height="28" rx="4" fill="#ee7fac"/>
+<rect x="183.9" y="422" width="21.7" height="28" rx="4" fill="#008a17"/>
+<line x1="206.5990476190476" y1="456" x2="206.71761904761905" y2="456" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<line x1="206.5990476190476" y1="452" x2="206.5990476190476" y2="460" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<line x1="206.71761904761905" y1="452" x2="206.71761904761905" y2="460" stroke="#191919" stroke-width="1.5" opacity="0.6"/>
+<text x="214.59509523809524" y="441.0" fill="#191919" font-size="13" font-weight="700">9초</text>
+<line x1="170" y1="126" x2="170" y2="456" stroke="#c2c2c2"/>
+<text x="36" y="542" fill="#666666" font-size="12">막대는 쓰기 공백이 중앙값인 실행의 구간 분해, 막대 아래 선은 반복 측정의 최소~최대, 숫자는 중앙값입니다. 구간 경계는 watchdog 기록과 DB 로그 시각입니다.</text>
+</g></svg>

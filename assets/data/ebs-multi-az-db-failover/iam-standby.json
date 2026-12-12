@@ -1,0 +1,25 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadState",
+      "Effect": "Allow",
+      "Action": "ec2:DescribeVolumes",
+      "Resource": "*"
+    },
+    {
+      "Sid": "FailoverOnlyThisDb",
+      "Effect": "Allow",
+      "Action": "ec2:FailoverVolumes",
+      "Resource": "*",
+      "Condition": { "StringEquals": { "aws:ResourceTag/Project": "my-db" } }
+    },
+    {
+      "Sid": "DnsOnlyThisRecord",
+      "Effect": "Allow",
+      "Action": "route53:ChangeResourceRecordSets",
+      "Resource": "arn:aws:route53:::hostedzone/ZONE_ID",
+      "Condition": { "ForAllValues:StringEquals": { "route53:ChangeResourceRecordSetsNormalizedRecordNames": ["db.example.internal"] } }
+    }
+  ]
+}
