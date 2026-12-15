@@ -47,6 +47,7 @@ PAGE = """<!DOCTYPE html>
   <link rel="stylesheet" href="/assets/style.css">
   <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161714" media="(prefers-color-scheme: dark)">
+  <script defer src="https://www.atomai.click/assets/rum.js" referrerpolicy="no-referrer"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{ga}');</script>
 </head>
