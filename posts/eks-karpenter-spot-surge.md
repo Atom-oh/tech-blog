@@ -1,13 +1,13 @@
 ---
 title: "EKS 온디맨드 12대, 증설은 100% Spot으로 — 노드 3대가 동시에 회수되면?"
 date: 2026-12-15
-description: "서울 리전 3개 AZ에 Karpenter로 온디맨드를 4대씩 유지합니다. Spot 노드 3대의 Pod 10개를 먼저 보충하고 Ready 확인 후 퇴출하는 컨트롤러와 PDB 계산, SIGTERM 테스트를 담았습니다."
+description: "서울 리전 3개 AZ에 Karpenter로 온디맨드를 4대씩 유지합니다. Spot 노드 3대의 Pod 10개를 먼저 보충하고 Ready 확인 후 퇴출할 때 50초가 걸리는 긴 세션까지 보호할 수 있는지 계산합니다."
 tags: eks, karpenter, spot, kubernetes, ec2
 ---
 
 # EKS 온디맨드 12대, 증설은 100% Spot으로 — 노드 3대가 동시에 회수되면?
 
-<p class="lead">새벽 트래픽은 온디맨드 12대로 충분합니다. 낮에 늘어나는 부하는 모두 Spot으로 받습니다. 그런데 요청을 처리하는 Pod 20개 중 10개가 Spot 노드 세 대에 몰려 있고, 세 대에 대한 회수 경고가 한꺼번에 도착했습니다. 동시에 중단할 수 있는 Pod 수를 제한하는 PDB(PodDisruptionBudget)가 한 번에 2개씩만 내보내면 마지막 Pod는 언제 SIGTERM을 받을까요? 이 글에서는 <b>세 대를 먼저 cordon하고, 다른 노드에서 10개를 한꺼번에 기동한 뒤, 건강한 Pod 20개를 확인하고 기존 Pod를 퇴출</b>하는 컨트롤러를 만듭니다.</p>
+<p class="lead">새벽 트래픽은 온디맨드 12대로 충분합니다. 낮에 늘어나는 부하는 모두 Spot으로 받습니다. 그런데 요청을 처리하는 Pod 20개 중 10개가 Spot 노드 세 대에 몰려 있고, 세 대에 대한 회수 경고가 한꺼번에 도착했습니다. 동시에 중단할 수 있는 Pod 수를 제한하는 PDB(PodDisruptionBudget)가 한 번에 2개씩만 내보내면 마지막 Pod가 SIGTERM을 받은 뒤 진행 중인 세션을 마치는 데 50초가 걸린다면, 회수 전에 끝낼 수 있을까요? 이 글에서는 <b>세 대를 먼저 cordon하고, 다른 노드에서 10개를 한꺼번에 기동한 뒤, 건강한 Pod 20개를 확인하고 기존 Pod를 퇴출</b>하는 컨트롤러를 만듭니다.</p>
 
 <div class="callout"><strong>검증 범위</strong>직접 설치한 Karpenter와 상태가 없는 HTTP 서비스 한 개를 대상으로 합니다. 노드 3대와 Pod 20개는 모의 테스트 조건입니다. 예제 앱의 SIGTERM 처리는 로컬 컨테이너에서 측정했습니다. 실제 서울 리전의 Spot 확보 시간과 장애 시 요청 성공률은 클러스터에서 별도로 측정해야 합니다.</div>
 
@@ -79,15 +79,17 @@ Karpenter의 `PodDeletionCostManagement` 기능도 같은 주석을 관리할 �
 
 Pod 20개가 모두 Ready이고 `maxUnavailable: 10%`라면 최초 허용량은 2개입니다. Spot A에 4개, B에 3개, C에 3개가 있습니다. 세 노드는 동일한 PDB를 공유하므로 처음에 전체에서 2개만 퇴출할 수 있습니다.
 
-| 가정한 시각 | 새로 퇴출 가능한 수 | 남은 대상 |
-|---|---:|---:|
-| 0초 | 2 | 8 |
-| 25초 | 2 | 6 |
-| 50초 | 2 | 4 |
-| 75초 | 2 | 2 |
-| 100초 | 2 | 0 |
+회수까지 120초가 남았고, 각 Pod에 **SIGTERM을 받은 시점부터 처리할 일이 50초 남은 세션**이 하나씩 있다고 가정합니다. 두 개씩 교체되어 PDB의 가용 수가 회복되는 간격은 25초로 잡았습니다. 첫 번째 퇴출 요청은 경고와 동시에 승인되고 kubelet이 즉시 신호를 보낸다고 가정합니다.
 
-이 표는 2개씩 교체되어 가용 수가 회복되는 데 매번 25초 걸린다는 가정입니다. 마지막 두 개가 종료에 15초를 쓰면 총 115초입니다. 경고 전달과 노드 기동 지연이 조금만 더해져도 여유가 사라집니다. 실제로는 Pod 하나가 Ready가 될 때마다 다음 요청이 허용될 수 있고, 기존 Pod의 종료와 대체 Pod의 시작도 겹칩니다.
+| 퇴출 순서 | SIGTERM 수신 | 세션 완료 예정 | 120초 회수 시점까지 여유 |
+|---|---:|---:|---:|
+| 1·2번째 Pod | 0초 | 50초 | 70초 |
+| 3·4번째 Pod | 25초 | 75초 | 45초 |
+| 5·6번째 Pod | 50초 | 100초 | 20초 |
+| 7·8번째 Pod | 75초 | 125초 | 5초 부족 |
+| 9·10번째 Pod | 100초 | 150초 | 30초 부족 |
+
+이 조건에서는 **마지막 네 Pod의 세션이 끝나기 전에 노드가 회수됩니다.** 10개 모두 SIGTERM을 받더라도 마지막 두 개에는 20초밖에 남지 않습니다. 기존 Pod가 요청을 처리하는 동안 대체 Pod가 기동할 수 있으므로 50초를 다섯 번 더하면 실제 지연을 과대평가할 수 있습니다. 실제 퇴출 간격은 새 Pod가 Ready로 바뀌는 속도에 따라 달라집니다.
 
 PDB가 SIGTERM을 직접 보내는 것은 아닙니다. Eviction API가 요청을 수락해야 Pod에 삭제 시각이 생기고 kubelet이 종료 절차를 시작합니다. 예산이 부족하면 API가 HTTP 429로 거절합니다. EC2가 인스턴스를 회수하는 시점까지 PDB가 연장해 주지는 않습니다. Spot 종료 경고는 통상 약 2분 전 전달되는 최선형 알림입니다. [Eviction API](https://kubernetes.io/docs/concepts/scheduling-eviction/api-eviction/) · [EC2 Spot 경고](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html)
 
@@ -144,11 +146,15 @@ spec:
 
 이 예제의 drain 범위는 `spot-demo`의 지정한 웹 Pod입니다. 다른 네임스페이스의 Pod나 DaemonSet을 강제로 제거하지 않습니다. 대체 용량이 확보되지 않으면 컨트롤러는 퇴출을 보류하고 EC2 회수는 예정대로 진행됩니다. 장애 시점에 10개가 사라져도 처리할 수 있어야 한다면 평소 예비 용량이나 사전 기동한 Pod가 필요합니다.
 
-## 6. SIGTERM 이후에 시간을 아끼는 방법
+## 6. 긴 세션이 종료를 50초 동안 붙잡는다면
 
-Pod의 종료 유예 시간은 `preStop` 실행 전부터 줄어듭니다. 15초를 지정하고 `preStop`에서 10초를 기다리면 애플리케이션이 요청을 마칠 시간이 거의 남지 않습니다. 예제 앱은 SIGTERM을 받으면 준비 상태를 실패로 바꾸고 새 요청에 503을 반환합니다. 이미 시작한 요청을 처리 중인 스레드만 기다립니다. [Kubernetes Pod 종료 순서](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)
+예제 앱의 `/work`는 한 번 시작하면 51초 동안 연결을 유지하는 HTTP 요청입니다. 요청이 시작된 지 1초 뒤에 SIGTERM을 보내면 50초가 남습니다. 새 Pod가 Ready가 되면 새 요청을 받을 수 있지만 기존 Pod의 연결은 그 Pod가 끝까지 처리해야 합니다.
 
-로컬 컨테이너에서 4초짜리 `/work`를 시작한 뒤 약 0.4초 후 SIGTERM을 보냈습니다. 종료 직전 `/readyz`는 200, 신호를 보낸 뒤에는 503이었고, 진행 중이던 `/work`는 200으로 끝났습니다. 신호부터 프로세스 종료까지 **3.61초**가 걸렸습니다. 예제의 `terminationGracePeriodSeconds`는 15초입니다. 실제 서비스에서는 엔드포인트 전파 도중 새 요청이 실패할 수 있어 로드 밸런서의 타깃 해제 시간, keep-alive, 클라이언트 재시도와 장기 요청의 상한을 함께 측정합니다.
+원본과 임시 Deployment에 모두 `terminationGracePeriodSeconds: 65`를 설정했습니다. 긴 세션을 마치는 50초와 정리 여유 15초를 합한 값입니다. Pod 종료 유예 시간은 `preStop` 실행 전부터 줄어듭니다. 예를 들어 훅이 10초 걸리면 SIGTERM 이후에 쓸 수 있는 시간은 약 55초입니다. 예제는 훅 없이 SIGTERM을 받자마자 새 요청을 거절하고 이미 실행 중인 요청이 끝나기를 기다립니다. [Kubernetes Pod 종료 순서](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)
+
+로컬 컨테이너에서 `/work` 시작 로그를 확인하고 1초 뒤 SIGTERM을 보냈습니다. 신호 전에는 `/readyz`가 200을, 신호 직후에는 503을 반환했습니다. 진행 중이던 `/work`는 200으로 끝났고 **SIGTERM부터 프로세스 종료까지 50.01초**가 걸렸습니다. 이 측정은 앱 단독 실행 결과입니다. 아래 Istio 실습에서는 게이트웨이를 거친 연결도 확인합니다.
+
+**Pod의 65초 유예와 EC2의 남은 시간 중 더 짧은 쪽이 실제 한도입니다.** 회수 20초 전에 SIGTERM이 도착하면 65초 설정만으로는 세션을 끝낼 수 없습니다. WebSocket이나 gRPC 스트림처럼 잔여 시간이 50초를 넘을 수 있는 서비스에서는 클라이언트의 재접속과 중단 지점부터의 재개 동작도 시험해야 합니다.
 
 ## 7. 테스트 클러스터에서 실행하기
 
@@ -239,12 +245,21 @@ spec:
   hosts: [spot.example.com]
   gateways: [istio-system/spot-web]
   http:
+    - name: long-session
+      match:
+        - method: {exact: GET}
+          uri: {exact: /work}
+      timeout: 70s
+      retries:
+        attempts: 0
+      route:
+        - destination:
+            host: web.spot-demo.svc.cluster.local
+            port: {number: 80}
     - name: demo-read
       match:
         - method: {exact: GET}
           uri: {exact: /}
-        - method: {exact: GET}
-          uri: {exact: /work}
       timeout: 12s
       retries:
         attempts: 1
@@ -256,7 +271,7 @@ spec:
             port: {number: 80}
 ```
 
-Service 포트는 80이고 Pod의 수신 포트는 8080입니다. 예제는 읽기 전용인 `GET /`, `GET /work`에 한해 연결 실패, 스트림 거절, 503에 한 번 더 시도합니다. 4초가 걸리는 `/work`를 고려해 시도당 5초, 전체 12초를 줍니다. 재시도 역시 같은 Pod에 도달할 수 있으므로 요청 성공률과 함께 재시도 횟수를 봅니다.
+Service 포트는 80이고 Pod의 수신 포트는 8080입니다. 짧은 `GET /`은 연결 실패, 스트림 거절, 503에 한 번 더 시도합니다. 긴 `GET /work`는 전체 요청에 70초를 허용하고 재시도를 끕니다. 다른 Pod가 재시도에 성공하면 원래 세션이 중간에 끊겼는지 확인하기 어렵기 때문입니다. 외부 로드 밸런서나 클라이언트도 첫 응답까지 51초 이상 기다릴 수 있는지 확인합니다.
 
 ### 회수 경고 전후에 실제로 누가 응답할까?
 
@@ -268,7 +283,15 @@ kubectl apply -f istio.yaml
 kubectl -n istio-system port-forward svc/istio-ingressgateway 18080:80
 ```
 
-다른 터미널에서 아래 명령을 경고 전, 임시 Pod 기동 후, 원본 복구 후에 반복합니다. 새 예제 이미지가 응답에 넣는 `X-Demo-Pod` 헤더로 실제 처리한 Pod를 확인합니다.
+다른 터미널에서 다음 요청을 보내면 약 51초 뒤에 응답합니다. 먼저 별도 터미널에서 `kubectl -n spot-demo logs -f -l app=web -c web --prefix --timestamps --max-log-requests=40`으로 Pod별 로그를 수집합니다.
+
+```bash
+curl --max-time 75 -i -H 'Host: spot.example.com' http://127.0.0.1:18080/work
+```
+
+공용 Service는 회수 대상 밖의 Pod로도 요청을 보냅니다. 한 번에 한 요청씩 보내고 응답의 `X-Demo-Pod`가 대상 노드의 Pod인지 확인합니다. 같은 Pod에서 **long request started → SIGTERM → GET /work 200** 순서가 기록되고 클라이언트도 200을 받아야 종료 중 세션이 유지된 사례입니다. 다른 Pod가 응답했거나 신호 전에 끝났다면 해당 시도는 검증에서 제외합니다.
+
+짧은 요청은 경고 전, 임시 Pod 기동 후, 원본 복구 후에 아래 명령으로 반복합니다. 새 예제 이미지가 응답에 넣는 `X-Demo-Pod` 헤더로 실제 처리한 Pod를 확인합니다.
 
 ```bash
 for i in $(seq 1 30); do
@@ -282,7 +305,7 @@ istioctl proxy-config endpoints deploy/istio-ingressgateway -n istio-system \
 
 평소에는 `web-…`, 증설 중에는 `web-surge-…` 이름도 보이는지 확인합니다. **cordon은 신규 스케줄링만 막습니다.** 기존 Pod는 Ready 상태를 유지하는 동안 계속 요청을 받을 수 있습니다. 퇴출이 시작되면 EndpointSlice 변경이 Istiod를 거쳐 게이트웨이 Envoy까지 전달됩니다. 컨트롤러는 Kubernetes Ready와 PDB를 기준으로 퇴출하고 각 Envoy의 반영 완료까지 기다리지는 않습니다. 503이 발생하면 위 엔드포인트 목록에서 임시 Pod IP가 추가된 시각과 기존 Pod IP가 빠진 시각을 SIGTERM 로그와 대조합니다.
 
-이 실습에서 외부 로드 밸런서의 대상은 Ingress Gateway입니다. 웹 Pod까지 사이드카를 주입한다면 프록시 연결 종료 시간도 15초의 종료 예산 안에서 검증합니다. [Istio 운영 방식 비교](../istio-on-eks/)
+이 실습에서 외부 로드 밸런서의 대상은 Ingress Gateway입니다. 웹 Pod까지 사이드카를 주입한다면 프록시가 먼저 종료되면 세션이 끊길 수 있습니다. 사이드카의 `terminationDrainDuration`과 실제 컨테이너 종료 순서를 확인하고 65초의 Pod 유예 시간 안에서 장기 요청이 끝나는지 검증합니다. [Istio 운영 방식 비교](../istio-on-eks/)
 
 ### 실습 정리
 
@@ -290,6 +313,15 @@ Istio 실습을 했다면 포트 포워딩을 종료하고 `kubectl delete -f is
 
 ## 운영 기준은 마지막 요청이 끝나는 시간
 
-경고 수신부터 새 Pod의 트래픽 수신까지 85초, 퇴출 승인에 3초, 진행 중인 요청을 마치는 데 15초가 걸린다면 총 103초입니다. 120초를 온전히 받았다고 가정해도 여유는 17초입니다. 이미지 한 번을 더 내려받거나 Spot 확보가 지연되면 사라질 수 있는 시간입니다.
+120초의 경고 시간을 온전히 받았다고 해도 **마지막 Pod에 SIGTERM이 도착해야 하는 시점은 늦어도 70초**입니다. 대체 Pod가 준비되고 퇴출 승인부터 마지막 신호 전달까지 3초가 걸리면, 경고 전달과 cordon, 노드 기동, 이미지 다운로드, Ready 확인에 쓸 수 있는 시간은 합쳐서 67초입니다.
+
+| 경고 발생부터 대체 용량 준비까지 | 마지막 SIGTERM | 긴 세션 종료 | 120초 기준 |
+|---|---:|---:|---:|
+| 45초 | 48초 | 98초 | 22초 여유 |
+| 60초 | 63초 | 113초 | 7초 여유 |
+| 67초 | 70초 | 120초 | 여유 없음 |
+| 85초 | 88초 | 138초 | 18초 부족 |
+
+마지막 10초를 변동에 대비해 남겨 둔다면 **57초 안에 대체 용량이 준비**돼야 합니다. 예제 컨트롤러는 준비가 늦어도 Ready와 PDB 조건을 기다립니다. 57초는 운영 목표이며 그 시각에 자동으로 퇴출을 강행하는 동작은 없습니다.
 
 그래서 장애 훈련에서는 경고 발생 시각, 마지막 대상 노드의 cordon, 정상 노드에서 20번째 Pod가 Ready가 된 시각, 마지막 SIGTERM, 마지막 요청 완료 시각을 기록합니다. 이 중 가장 오래 걸린 구간이 노드 확보라면 새벽 온디맨드 12대에 남길 여유를 다시 계산하고, 애플리케이션 기동이라면 이미지와 초기화 경로를 먼저 줄이는 편이 효과적입니다.

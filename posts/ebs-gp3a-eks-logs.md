@@ -11,7 +11,7 @@ tags: ebs, eks, ec2, kubernetes
 
 <div class="callout"><strong>계산 조건</strong>EC2 기반 EKS Linux 노드 한 대에서 컨테이너 로그, 이미지, 수집기 버퍼가 루트 EBS 파일 시스템을 공유한다고 가정합니다. 시간과 비용은 가상 시나리오로 계산했습니다. 요금은 2026년 12월 14일 확인한 AWS 요금 페이지의 예시 단가이며, 서울 리전 견적은 해당 리전 단가로 다시 계산해야 합니다.</div>
 
-OpenSearch, ClickHouse, MySQL, PostgreSQL의 데이터 볼륨을 운영한다면 [후속 글에서 1 TiB 이상 영구 볼륨 요청(PersistentVolumeClaim, PVC)과 여러 가용 영역(Availability Zone, AZ)에 둔 복제본의 비용](../eks-statefulset-gp3a/)을 비교할 수 있습니다.
+OpenSearch, ClickHouse, MySQL, PostgreSQL을 운영한다면 [후속 글에서 1·2 TiB 데이터 볼륨의 gp3와 gp3a 비용](../eks-statefulset-gp3a/)을 비교할 수 있습니다.
 
 ## 15분을 4시간으로 늘리는 디스크 크기
 

@@ -1,4 +1,4 @@
-"""Demo only: /work runs for four seconds so shutdown can be observed."""
+"""Demo only: /work runs for 51 seconds so shutdown can be observed."""
 import signal
 import socket
 import threading
@@ -21,7 +21,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(503)
             return
         if self.path == "/work":
-            time.sleep(4)
+            print("long request started", flush=True)
+            time.sleep(51)
         self.send_response(200)
         self.send_header("X-Demo-Pod", socket.gethostname())
         self.end_headers()

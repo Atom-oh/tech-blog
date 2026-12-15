@@ -23,12 +23,21 @@ spec:
   hosts: [spot.example.com]
   gateways: [istio-system/spot-web]
   http:
+    - name: long-session
+      match:
+        - method: {exact: GET}
+          uri: {exact: /work}
+      timeout: 70s
+      retries:
+        attempts: 0
+      route:
+        - destination:
+            host: web.spot-demo.svc.cluster.local
+            port: {number: 80}
     - name: demo-read
       match:
         - method: {exact: GET}
           uri: {exact: /}
-        - method: {exact: GET}
-          uri: {exact: /work}
       timeout: 12s
       retries:
         attempts: 1

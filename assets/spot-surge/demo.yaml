@@ -52,7 +52,7 @@ spec:
           whenUnsatisfiable: ScheduleAnyway
           labelSelector:
             matchLabels: {app: web}
-      terminationGracePeriodSeconds: 15
+      terminationGracePeriodSeconds: 65
       containers:
         - name: web
           image: REPLACE_IMAGE
@@ -93,7 +93,7 @@ spec:
           whenUnsatisfiable: ScheduleAnyway
           labelSelector:
             matchLabels: {app: web}
-      terminationGracePeriodSeconds: 15
+      terminationGracePeriodSeconds: 65
       containers:
         - name: web
           image: REPLACE_IMAGE
