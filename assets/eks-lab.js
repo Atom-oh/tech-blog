@@ -16,8 +16,11 @@
     find('output[for="session"]').value = session + '초';
     find('output[for="ready"]').value = ready + '초';
     const batches = Array.from({length: 5}, (_, i) => spotTimeline(i * 25, session));
-    const surge = spotTimeline(ready + 3, session);
-    // Keep the deadline in place when the sliders move (latest finish: 173s).
+    const delay = find('#delay')?.valueAsNumber ?? 3;
+    const delayLabel = find('output[for="delay"]');
+    if (delayLabel) delayLabel.value = delay + '초';
+    const surge = spotTimeline(ready + delay, session);
+    // Keep the deadline in place when the sliders move (latest finish: 180s).
     const percent = seconds => (seconds / 180 * 100) + '%';
     const plot = find('.plot');
     plot.style.setProperty('--cut', percent(120));
@@ -41,7 +44,7 @@
     const boundary = batches.some(row => row.margin === 0);
     find('.outcome b').textContent = '완료 · 두 개씩 ' + complete +
       '개 / 미리 준비 ' + (surge.margin > 0 ? 10 : 0) + '개';
-    let detail = '동시에 종료하려면 대체 Pod가 ' + (120 - session - 3) + '초보다 빨리 준비돼야 합니다. ';
+    let detail = '동시에 종료하려면 대체 Pod가 ' + (120 - session - delay) + '초보다 빨리 준비돼야 합니다. ';
     if (surge.margin > 0) detail += '지금은 ' + surge.margin + '초가 남습니다.';
     if (surge.margin < 0) detail += '지금은 ' + -surge.margin + '초가 부족합니다.';
     if (surge.margin === 0 || boundary) detail += ' 회수 시각과 동시에 끝나는 요청은 여유가 없어 완료 수에서 뺐습니다.';

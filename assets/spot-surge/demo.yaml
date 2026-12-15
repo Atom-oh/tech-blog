@@ -19,9 +19,9 @@ metadata:
   name: web
   namespace: spot-demo
 spec:
-  minAvailable: 18
+  maxUnavailable: "10%"
   selector:
-    matchLabels: {app: web}
+    matchLabels: {app: web, tier: main}
 ---
 apiVersion: apps/v1
 kind: Deployment

@@ -6,7 +6,7 @@
   const stages = [
     {
       label: '평상시', main: 20, reserve: 0, goal: 0,
-      observe: '원본 20개 확인', command: '임시 0개 유지',
+      observe: '원본 20개 확인', command: 'PDB 10% · 2개 허용',
       action: '원본 20개가 주문을 받습니다.',
       detail: '컨트롤러는 원본 목표 수를 읽습니다. 임시 앱은 아직 한 개도 실행하지 않습니다.'
     },
@@ -24,15 +24,15 @@
     },
     {
       label: '10개 준비', main: 10, risk: 10, reserve: 10, goal: 10,
-      observe: 'PDB 허용 12개', command: '퇴출 요청 10개',
+      observe: 'PDB 10% → 최소 18개', command: '퇴출 요청 10개',
       action: '회수 후에도 20개가 남습니다. 퇴출을 요청합니다.',
-      detail: '모두 Ready라면 PDB 허용량은 30 − 18 = 12개입니다. 그중 회수 대상 10개만 요청합니다. 거절되면 다음 주기에 재확인합니다.'
+      detail: '원본 전용 10%로는 2개만 가능합니다. 두 그룹을 포함하도록 변경한 뒤 30 − 18 = 12개가 허용되면 그중 10개를 요청합니다.'
     },
     {
-      label: '퇴출 승인', main: 10, reserve: 10, goal: 10, draining: 10,
-      observe: '퇴출 승인 10개', command: '종료 신호 전달',
+      label: '퇴출 반영', main: 10, reserve: 10, goal: 10, draining: 10,
+      observe: '대상 모두 종료 중', command: 'PDB 10% 복원',
       action: '기존 연결은 그대로 두고 새 주문만 다른 Pod로 보냅니다.',
-      detail: '종료 신호를 받은 원본 10개는 긴 요청을 마칩니다. 원본 목표는 여전히 20개라서 ReplicaSet이 새로 10개를 만듭니다.'
+      detail: 'Envoy 갱신과 종료 신호 전달은 병렬입니다. 그림은 둘 다 반영된 순간입니다. 원본 ReplicaSet은 10개를 새로 만듭니다.'
     },
     {
       label: '원본 복구 중', main: 16, reserve: 10, goal: 10,

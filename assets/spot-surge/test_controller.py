@@ -82,28 +82,80 @@ class SpotTests(unittest.TestCase):
         self.assertEqual([value for _, value in c.cost_changes(self.pods, self.nodes)],
                          ["-100"] * 10 + ["100"] * 10)
 
+    def budget(self, temporary=False):
+        spec = {"selector": {"matchLabels": {"app": "web"}}}
+        meta = {"resourceVersion": "7", "generation": 2}
+        if temporary:
+            spec["minAvailable"] = 18
+            meta["annotations"] = {c.SAVED_LIMIT: "10%"}
+        else:
+            spec["maxUnavailable"] = "10%"
+            spec["selector"]["matchLabels"]["tier"] = "main"
+        return {"metadata": meta, "spec": spec}
+
     def test_hpa_and_surge_are_separate(self):
-        budget = {"metadata": {"resourceVersion": "7"}, "spec": {"minAvailable": 18}}
         reserve = {"metadata": {"resourceVersion": "8"}, "spec": {"replicas": 0}}
+        with patch.object(c, "api") as api:
+            c.sync_budget(self.budget(True), 31, True)
+            self.assertEqual(api.call_args.args[2]["spec"],
+                             {"minAvailable": 27, "maxUnavailable": None,
+                              "selector": {"matchLabels": {"tier": None}}})
         with patch.object(c, "api", side_effect=[
-                {"spec": {"replicas": 31}}, reserve, budget, {}]) as api:
-            c.reconcile(self.nodes)
-            self.assertEqual(api.call_args.args[1], c.PDB)
-            self.assertEqual(api.call_args.args[2]["spec"], {"minAvailable": 27})
-        with patch.object(c, "api", side_effect=[
-                {"spec": {"replicas": 20}}, reserve, budget, {"items": self.pods}, {}
+                {"spec": {"replicas": 20}}, reserve, self.budget(), {"items": self.pods}, {}
         ]) as api, patch.object(c, "set_cost"):
             c.reconcile(self.nodes)
             self.assertEqual(api.call_args.args[1], c.DEPLOYS + "/web-surge/scale")
             self.assertEqual(api.call_args.args[2]["spec"], {"replicas": 10})
+
+    def test_switch_only_after_ready_and_restore_after_restart(self):
+        def reconcile(budget):
+            with patch.object(c, "api", side_effect=[
+                    {"spec": {"replicas": 20}}, {"spec": {"replicas": 10}}, budget,
+                    {"items": self.pods + self.surge}, {}
+            ]) as api, patch.object(c, "set_cost"), patch.object(c, "evict") as evict:
+                c.reconcile(self.nodes)
+                evict.assert_not_called()
+                return api.call_args_list[4:]
+
+        self.surge[-1]["status"] = state(False)
+        self.assertEqual(reconcile(self.budget()), [])
+        self.surge[-1]["status"] = state()
+        change, = reconcile(self.budget())
+        self.assertEqual(change.args, ("PATCH", c.PDB, {
+            "spec": {"maxUnavailable": None, "minAvailable": 18,
+                     "selector": {"matchLabels": {"tier": None}}},
+            "metadata": {"resourceVersion": "7", "annotations": {c.SAVED_LIMIT: "10%"}}
+        }))
+        stale = self.budget(True)
+        stale["status"] = {"observedGeneration": 1, "disruptionsAllowed": 12}
+        self.assertEqual(reconcile(stale), [])
+        for pod in self.pods[:10]:
+            pod["metadata"]["deletionTimestamp"] = "now"
+        restore, = reconcile(self.budget(True))
+        self.assertEqual(restore.args[2]["spec"], {"minAvailable": None, "maxUnavailable": "10%",
+                                                  "selector": {"matchLabels": {"tier": "main"}}})
+        self.assertIsNone(restore.args[2]["metadata"]["annotations"][c.SAVED_LIMIT])
+
+    def test_restore_if_ready_capacity_drops(self):
+        with patch.object(c, "api") as api:
+            self.assertFalse(c.sync_budget(self.budget(True), 20, False))
+            self.assertEqual(api.call_args.args[2]["spec"]["maxUnavailable"], "10%")
+
+    def test_leave_unknown_budget_untouched(self):
+        budget = self.budget()
+        budget["spec"]["maxUnavailable"] = "5%"
+        with patch.object(c, "api") as api, self.assertRaises(ValueError):
+            c.sync_budget(budget, 20, True)
+        api.assert_not_called()
 
     def test_real_reconcile_limits_evictions_and_retries(self):
         allowed = 2
         evictions = []
         def fake(method, path, body=None, **params):
             if path == c.PDB:
-                return {"metadata": {"generation": 1}, "spec": {"minAvailable": 18},
-                        "status": {"observedGeneration": 1, "disruptionsAllowed": allowed}}
+                budget = self.budget(True)
+                budget["status"] = {"observedGeneration": 2, "disruptionsAllowed": allowed}
+                return budget
             if path == c.PODS:
                 return {"items": self.pods + self.surge}
             if method == "GET":

@@ -23,7 +23,9 @@ tags: eks, karpenter, spot, kubernetes, ec2
 <div><label for="session">남은 요청 시간 <output for="session">50초</output></label><input id="session" type="range" min="5" max="60" value="50"></div>
 <div><label for="ready">대체 Pod 준비 시간 <output for="ready">60초</output></label><input id="ready" type="range" min="5" max="110" value="60"></div>
 </div>
-<div class="buttons"><button type="button" data-session="50" data-ready="60">기본 상황</button><button type="button" data-session="50" data-ready="67">시한에 딱 맞추면?</button><button type="button" data-session="50" data-ready="85">준비가 늦어지면?</button></div>
+<label for="delay">PDB 변경부터 마지막 종료 신호까지 <output for="delay">3초</output></label>
+<input id="delay" type="range" min="1" max="10" value="3">
+<div class="buttons"><button type="button" data-session="50" data-delay="3" data-ready="60">기본 상황</button><button type="button" data-session="50" data-delay="3" data-ready="67">시한에 딱 맞추면?</button><button type="button" data-session="50" data-delay="3" data-ready="85">준비가 늦어지면?</button></div>
 </div>
 <div class="pair"><b>두 개씩 순서대로 종료</b><small>25초마다 다음 두 개 시작</small></div>
 <div class="plot">
@@ -34,7 +36,7 @@ tags: eks, karpenter, spot, kubernetes, ec2
 <span>7·8번</span><div class="rail" role="img"><i></i><i class="over"></i></div><b></b>
 <span>9·10번</span><div class="rail" role="img"><i></i><i class="over"></i></div><b></b>
 <div class="divider"></div>
-<div class="pair" style="grid-column:1/-1"><b>먼저 10개를 준비하고 함께 종료</b><small>준비 후 신호 전달 3초</small></div>
+<div class="pair" style="grid-column:1/-1"><b>먼저 10개를 준비하고 함께 종료</b><small>PDB 변경 후 병렬 퇴출</small></div>
 <span>1~10번</span><div class="rail" role="img"><i></i><i class="over"></i></div><b></b>
 </div>
 <div class="key"><i></i>남은 요청 처리<i></i>회수로 끊기는 구간</div>
@@ -47,7 +49,7 @@ tags: eks, karpenter, spot, kubernetes, ec2
 
 AWS에서는 가상 서버를 빌려 쓸 수 있습니다. 여기서는 새벽 트래픽을 감당할 12대를 일반 요금 방식인 **온디맨드**로 유지합니다. 낮에 더 필요한 서버는 비용이 저렴한 대신 AWS가 용량을 회수할 수 있는 **Spot**으로 빌립니다. EKS는 이 서버들을 노드라고 부르고, 각 노드에서 앱을 실행하는 단위가 Pod입니다.
 
-위 그림에서 두 개씩만 종료하는 이유는 한 번에 너무 많은 앱이 사라지지 않도록 정한 규칙인 **PodDisruptionBudget(PDB)** 때문입니다. 이번 실습에서는 먼저 대체 Pod 10개를 띄우고, 새 요청을 받을 준비가 됐는지 확인한 다음 기존 Pod에 종료 신호(SIGTERM)를 보냅니다. 기존 Pod는 남아 있던 요청을 마치는 데 시간을 씁니다.
+위 그림에서 두 개씩만 종료하는 이유는 한 번에 너무 많은 앱이 사라지지 않도록 정한 규칙인 **PodDisruptionBudget(PDB)** 때문입니다. 이번 실습에서는 먼저 대체 Pod 10개를 띄우고, 새 요청을 받을 준비가 됐는지 확인한 다음 Kubernetes에 기존 Pod의 퇴출을 요청합니다. 승인되면 각 노드의 kubelet이 컨테이너 런타임을 통해 종료 신호(SIGTERM)를 보냅니다. 기존 Pod는 남아 있던 요청을 마치는 데 시간을 씁니다.
 
 <div class="callout"><strong>검증 범위</strong>직접 설치한 Karpenter와 상태가 없는 HTTP 서비스 한 개를 대상으로 합니다. 노드 3대와 Pod 20개는 모의 테스트 조건입니다. 예제 앱의 SIGTERM 처리는 로컬 컨테이너에서 측정했습니다. 실제 서울 리전의 Spot 확보 시간과 장애 시 요청 성공률은 클러스터에서 별도로 측정해야 합니다.</div>
 
@@ -158,17 +160,40 @@ Pod 20개가 모두 Ready이고 `maxUnavailable: 10%`라면 최초 허용량은 
 
 PDB가 SIGTERM을 직접 보내는 것은 아닙니다. Eviction API가 요청을 수락해야 Pod에 삭제 시각이 생기고 kubelet이 종료 절차를 시작합니다. 예산이 부족하면 API가 HTTP 429로 거절합니다. EC2가 인스턴스를 회수하는 시점까지 PDB가 연장해 주지는 않습니다. Spot 종료 경고는 통상 약 2분 전 전달되는 최선형 알림입니다. [Eviction API](https://kubernetes.io/docs/concepts/scheduling-eviction/api-eviction/) · [EC2 Spot 경고](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html)
 
-## 4. 먼저 10개를 더 띄워도 3개밖에 못 내보내는 이유
+<h3 id="endpoint-order">SIGTERM을 받아야 새 요청이 끊길까?</h3>
+
+일반적인 퇴출에서 두 작업의 공통 출발점은 Pod에 삭제 시각(`deletionTimestamp`)이 기록되는 순간입니다. 이때부터 다음 두 경로가 **병렬**로 움직입니다.
+
+| 경로 | 삭제 시각이 생기면 일어나는 일 |
+|---|---|
+| 새 요청을 보내는 쪽 | EndpointSlice가 해당 주소에 `terminating: true`, `ready: false`를 표시합니다. Istiod가 갱신한 대상 목록을 Envoy가 적용하면 일반적인 새 요청에서 빠집니다. |
+| 기존 요청을 처리하는 쪽 | kubelet이 종료 절차를 시작합니다. `preStop`이 있으면 먼저 실행하고, 이어서 앱에 SIGTERM이 전달됩니다. 예제 앱은 처리 중인 요청을 마칩니다. |
+
+주소가 EndpointSlice에 남아 있어도 이미 새 요청 대상에서 제외될 수 있습니다. 반대로 SIGTERM이 먼저 도착하면 Envoy가 잠시 해당 Pod로 새 요청을 보내 503을 받을 수도 있습니다. `preStop`에 대기 시간을 넣어 전파 시간을 벌 수 있지만, 이미 퇴출이 승인된 뒤이고 대기 시간도 Pod 종료 유예 시간에 포함됩니다. [Kubernetes Pod 종료 절차](https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/) · [EndpointSlice 상태 변화 예제](https://kubernetes.io/docs/tutorials/services/pods-and-endpoint-termination-flow/)
+
+**퇴출 요청보다 먼저 새 주문만 빼려면** 라우팅용 라벨을 따로 둘 수 있습니다. 예를 들어 두 Deployment의 Pod 템플릿에 `traffic=serving`을 추가하고 Service만 `app=web`과 `traffic=serving`을 함께 선택하게 합니다. PDB는 라우팅용 라벨과 독립적으로 대상 Pod를 선택합니다. 원본과 임시 Deployment의 selector에도 라우팅용 라벨을 넣지 않습니다.
+
+1. 회수 대상 밖에서 20개가 준비되면 대상 10개에만 `traffic=draining`을 설정합니다. 이때 Pod 자체는 Ready 상태를 유지합니다.
+2. 게이트웨이들의 Envoy 대상 목록에서 해당 IP가 빠지고 새 요청이 끊겼는지 확인합니다. 진행 중인 요청은 원래 연결에서 마쳐야 하며, 프로토콜과 프록시의 연결 종료 동작을 검증해야 합니다.
+3. Eviction API로 퇴출을 요청합니다. 중단이 취소되거나 컨트롤러가 재시작한 경우에는 라벨과 실제 대상을 다시 대조해 복구합니다.
+
+이 순서는 **확장 설계**입니다. 제공한 컨트롤러는 cordon과 임시 증설 뒤 아래 PDB 변경이 반영되면 퇴출을 요청합니다. 별도 라벨 변경과 Envoy 확인은 수행하지 않습니다. 웹 Pod의 readiness부터 강제로 실패시키면 PDB에서도 건강한 수가 줄어듭니다. 예를 들어 30개 중 10개를 NotReady로 바꾸면 건강한 수가 20개로 줄고, 최소 18개 기준 건강한 Pod의 추가 퇴출 여유는 2개입니다. 이미 비정상인 Pod의 퇴출에는 `unhealthyPodEvictionPolicy`도 적용됩니다. [PDB와 비정상 Pod 퇴출 정책](https://kubernetes.io/docs/tasks/run-application/configure-pdb/#unhealthy-pod-eviction-policy)
+
+<h2 id="temporary-pdb">4. 대체 Pod가 준비되면 PDB를 어떻게 바꿀까?</h2>
 
 기존 Deployment를 20개에서 30개로 올리면 `maxUnavailable: 10%`의 분모도 30개가 됩니다. 30개 모두 Ready가 되어도 27개를 남겨야 합니다. 별도 Deployment에 10개를 띄우고 기존 PDB가 원래 Pod만 선택하면 허용량은 여전히 2개입니다.
 
-이 글에서는 **보호할 최소 개수는 원래 서비스 규모로 계산하고, 건강한 수에는 임시 Pod까지 포함**합니다. 같은 서비스에 PDB를 두 개 겹쳐 붙이면 Eviction API가 요청을 거절할 수 있습니다. 하나의 PDB로 두 그룹을 함께 선택합니다.
+이 글에서는 **보호할 최소 개수는 원래 서비스 규모로 계산하고, 건강한 수에는 임시 Pod까지 포함**합니다. 같은 서비스에 PDB를 두 개 겹쳐 붙이면 Eviction API가 요청을 거절할 수 있습니다. 기존 PDB 하나의 선택 범위와 최소 유지 수를 동시에 바꿉니다.
 
 | 설정 | Ready | 최소 유지 | 퇴출 허용량 |
 |---|---:|---:|---:|
-| 평상시 20개, 10% | 20 | 18 | 2 |
-| 30개로 늘린 뒤에도 10% | 30 | 27 | 3 |
+| 원본 20개만 선택, 10% | 20 | 18 | 2 |
+| 단일 Deployment 30개, 10% | 30 | 27 | 3 |
 | 두 그룹을 선택하는 정수 `minAvailable: 18` | 30 | 18 | 12 |
+
+### 평소에는 10%, 퇴출할 때만 최소 18개
+
+기존 10% 정책으로는 대체 Pod를 모두 준비해도 한 번에 10개를 내릴 수 없습니다. 이 예제는 **퇴출 직전에 PDB 하나의 계산 기준을 바꾸고, 대상 Pod가 모두 종료 절차에 들어가면 원래 정책을 복원**합니다. Kubernetes 문서에서 `maxUnavailable`은 같은 컨트롤러가 관리하는 Pod를 대상으로 합니다. 평소에는 원본 Deployment만 선택하고, 두 그룹을 묶을 때는 정수 `minAvailable`을 사용합니다. [Kubernetes PDB 설정 조건](https://kubernetes.io/docs/tasks/run-application/configure-pdb/)
 
 ```yaml
 apiVersion: policy/v1
@@ -177,17 +202,39 @@ metadata:
   name: web
   namespace: spot-demo
 spec:
-  minAvailable: 18
+  maxUnavailable: "10%"
   selector:
-    matchLabels:
-      app: web
+    matchLabels: {app: web, tier: main}
 ```
 
 - `web`은 평소 요청을 받는 Deployment입니다. HPA를 사용하면 이 Deployment만 조정합니다.
 - `web-surge`는 같은 이미지와 readiness probe를 사용하고 평소 0개입니다. 컨트롤러만 이 Deployment의 `/scale`을 변경합니다.
-- 두 Deployment의 selector는 `tier: main`과 `tier: surge`로 분리합니다. Service와 PDB는 공통 라벨 `app: web`을 사용합니다.
+- 두 Deployment의 selector는 `tier: main`과 `tier: surge`로 분리합니다. Service는 항상 `app: web`만 사용합니다. PDB는 임시 전환할 때만 `tier: main` 조건을 제거합니다. 따라서 임시 Pod는 평소 정책의 보호 대상 밖에 있습니다.
 
-컨트롤러는 원본의 희망 개수 N을 읽어서 `minAvailable = N − ceil(N × 0.1)`로 갱신합니다. N이 31이면 27개를 보호합니다. HPA가 N을 바꾼 뒤 다음 조정까지 지연이 생길 수 있으므로 GitOps에서도 이 PDB의 `minAvailable`과 임시 Deployment의 `replicas`를 계속 덮어쓰지 않도록 설정합니다. [PDB 정수·백분율 계산](https://kubernetes.io/docs/tasks/run-application/configure-pdb/)
+| 시점 | PDB 정책 | 컨트롤러 판단 |
+|---|---|---|
+| 평소 20개 | 최대 10% 중단 | 2개까지 허용 |
+| 임시 9개 준비 | 최대 10% 중단 | 회수 후 남는 수가 19개라서 대기 |
+| 임시 10개 준비 | 최대 10% → 최소 18개 | 최신 허용량이 반영될 때까지 대기 |
+| 30개 모두 정상 | 최소 18개 | 12개까지 허용되므로 대상 10개에 병렬 요청 |
+| 대상 10개가 종료 절차에 진입 | 최소 18개 → 최대 10% | 다음 확인 때 복원, 임시 Pod는 원본 복구까지 유지 |
+
+컨트롤러는 원본 목표 N에서 평소 허용한 수를 빼서 임시 하한을 계산합니다. `N − ceil(N × 0.1)`이므로 N이 20이면 18, 31이면 27입니다. 원본과 임시 Pod가 합쳐서 30개일 때 18개만 남기는 정책이므로 **다른 퇴출이 겹치면 원본 목표 20개보다 2개까지 줄 수 있습니다.**
+
+```json
+{
+  "metadata": {"annotations": {"spot.demo/previous-max-unavailable": "10%"}},
+  "spec": {
+    "maxUnavailable": null,
+    "minAvailable": 18,
+    "selector": {"matchLabels": {"tier": null}}
+  }
+}
+```
+
+위 JSON은 예제의 변경 내용입니다. 실제 요청에는 동시 수정을 감지할 `resourceVersion`도 넣습니다. 상호 배타적인 필드를 한 번의 PATCH로 교체하고, PDB의 `status.observedGeneration`이 새 `metadata.generation`과 같아진 뒤 `disruptionsAllowed`를 확인합니다. 갱신이 늦거나 다른 작업이 예산을 쓰면 10개 동시 승인은 보장되지 않습니다. [Kubernetes PDB 계산 방식](https://kubernetes.io/docs/tasks/run-application/configure-pdb/)
+
+**원복은 누가 하나요?** 대상이 모두 종료 중이거나 사라졌을 때, 또는 대체 용량이 다시 부족해졌을 때 컨트롤러가 저장한 10%와 `tier: main` 조건을 한 번에 복구합니다. 원본 Ready 수가 아직 18개 미만이면 원본의 추가 퇴출 허용량은 0개입니다. 재시작해도 PDB 주석을 읽어 이어서 처리합니다. Kubernetes가 일정 시간 뒤에 자동으로 되돌려 주는 기능은 없으므로 컨트롤러가 멈춘 동안에는 임시 정책이 남을 수 있습니다. GitOps에서 PDB 정책과 selector를 덮어쓰지 않도록 하고 임시 정책이 길게 유지되는지 감시합니다.
 
 <div class="callout warn"><strong>임시로 생긴 여유 12개는 다른 퇴출 요청에도 열립니다</strong>컨트롤러는 회수 대상 10개만 요청하지만, 같은 시간에 다른 노드 정리 작업도 이 예산을 사용할 수 있습니다. PDB는 요청 사유별로 예산을 예약해 주지 않습니다. 평상시 롤아웃과 수동 drain을 겹치지 않게 하고, 실제 승인 여부는 매번 Eviction API 응답으로 확인합니다.</div>
 
@@ -229,7 +276,7 @@ spec:
 
 **9개와 10개의 차이.** 임시 Pod가 9개 준비되면 기존 20개까지 29개가 새 주문을 받을 수 있습니다. 하지만 회수될 서버를 빼면 19개만 남습니다. 컨트롤러는 이 숫자가 원본 목표인 20개에 도달할 때까지 기다립니다. 즉, 주문을 받을 수 있는 수와 회수 뒤에도 남는 수를 따로 셉니다.
 
-시뮬레이터는 각 단계의 대상 목록이 Envoy에 반영됐다고 가정합니다. 임시 Pod 10개가 모두 준비된 순간의 30개는 퇴출 직전의 짧은 상태입니다. 컨트롤러는 실제로 Envoy의 갱신 완료를 확인하지 않으므로 전달 지연 중에는 종료 중인 Pod로 요청이 갈 수 있습니다. [게이트웨이에서 실제 대상 확인하기](#gateway-check)
+시뮬레이터의 5단계는 퇴출 승인 후 갱신된 목록까지 Envoy에 반영된 상태입니다. 임시 Pod 10개가 모두 준비된 순간의 30개는 퇴출 직전의 짧은 상태입니다. 컨트롤러는 실제로 Envoy의 갱신 완료를 확인하지 않으므로 전달 지연 중에는 종료 중인 Pod로 요청이 갈 수 있습니다. [게이트웨이에서 실제 대상 확인하기](#gateway-check)
 
 ### 컨트롤러가 반복해서 확인하는 네 가지
 
@@ -237,7 +284,7 @@ spec:
 
 **② 정상 노드에 부족한 만큼 요청합니다.** 회수 대상 노드, Ready가 아닌 노드, 종료 중인 Pod는 대체 용량에서 제외합니다. 원본 목표가 20이고 정상 노드의 Ready 원본이 10이면 임시 목표는 10입니다. 다음 경고로 임시 Pod까지 회수 대상에 들어가면 해당 수만큼 추가합니다. 이미 확보한 임시 용량은 복구 도중 줄이지 않습니다.
 
-**③ Ready와 PDB를 모두 확인합니다.** 예제는 `/readyz`가 두 번 연속 성공해야 합니다. 정상 노드에서 원본과 임시 Pod를 합쳐 20개가 확보된 뒤 최신 PDB 상태의 `disruptionsAllowed` 범위에서 최대 10개 요청을 병렬로 보냅니다. 각 요청에 Pod UID를 넣어 같은 이름으로 새로 생긴 Pod를 보호합니다. 429를 받으면 다음 주기에 다시 계산합니다. ALB의 IP 타깃 등록까지 기다려야 한다면 두 Deployment 모두 AWS Load Balancer Controller의 [Pod readiness gate](https://kubernetes-sigs.github.io/aws-load-balancer-controller/latest/deploy/pod_readiness_gate/)를 적용합니다.
+**③ Ready와 PDB를 모두 확인합니다.** 예제는 `/readyz`가 두 번 연속 성공해야 합니다. 정상 노드에서 원본과 임시 Pod를 합쳐 20개가 확보된 뒤 PDB를 임시로 전환합니다. 갱신된 상태의 `disruptionsAllowed` 범위에서 최대 10개 요청을 병렬로 보냅니다. 각 요청에 Pod UID를 넣어 같은 이름으로 새로 생긴 Pod를 보호합니다. 429를 받으면 다음 주기에 다시 계산합니다. ALB의 IP 타깃 등록까지 기다려야 한다면 두 Deployment 모두 AWS Load Balancer Controller의 [Pod readiness gate](https://kubernetes-sigs.github.io/aws-load-balancer-controller/latest/deploy/pod_readiness_gate/)를 적용합니다.
 
 **④ 원본이 복구되면 임시 Pod를 줄입니다.** 원본 ReplicaSet은 퇴출된 Pod를 다시 만듭니다. 정상 원본 20개와 임시 10개가 동시에 실행되고, 여기에 종료 중인 Pod까지 잠시 남을 수 있습니다. 노드 여유뿐 아니라 서브넷 IP, 네임스페이스 쿼터, DB 연결 풀도 이 순간을 견뎌야 합니다. HPA가 평균 CPU로 동작한다면 임시 Pod가 트래픽을 나눠 받아 원본이 일찍 줄 수 있으므로 scale-down 안정화 시간을 복구 시간과 비교합니다.
 
@@ -274,7 +321,7 @@ EKS Pod Identity Agent, 앞서 설명한 Karpenter 설정, 푸시 권한이 있�
 ```bash
 export AWS_REGION=ap-northeast-2
 export CLUSTER=my-test-eks
-export IMAGE=registry.example.com/team/spot-surge:v1
+export IMAGE=registry.example.com/team/spot-surge:v2
 kubectl config current-context
 kubectl get ec2nodeclass default
 kubectl explain nodepool.spec.replicas
@@ -294,6 +341,15 @@ sed -e "s|REPLACE_IMAGE|$IMAGE|g" -e "s|REPLACE_QUEUE_URL|$QUEUE_URL|g" \
 컨트롤러는 온디맨드에서 단일 복제본으로 실행합니다. Node의 cordon과 주석을 쓰기 위해 클러스터 범위의 Node patch 권한을 가집니다. Pod와 PDB 조작은 전용 네임스페이스로 제한했습니다. 예제는 짧은 주기로 노드를 조회합니다. 대규모 운영에 적용할 때는 informer 캐시, 리더 선출, SQS 지연과 처리 실패 알림을 갖추고, 컨트롤러 장애 시 기본 경고 경로를 복원하는 절차를 연습합니다.
 
 ### 테스트에서 무엇을 확인할까?
+
+기존 버전에서 올린다면 이전 컨트롤러를 먼저 중지하고, 진행 중인 회수가 없는 상태에서 새 `demo.yaml`의 평상시 PDB와 새 이미지 버전을 함께 적용합니다. 예제는 전용 `web` PDB의 초기값이 원본 전용 10%인지 확인합니다. 초기 비율이나 selector가 예상과 다르면 변경과 퇴출을 중단합니다. 임시 전환 중에는 원본 목표 수를 따라 하한을 다시 계산하므로 운영자가 직접 바꾼 `minAvailable`은 덮어쓸 수 있습니다.
+
+다음 명령에서 `MAX`와 `MIN`이 바뀌고 `GEN`과 `OBSERVED`가 같아진 뒤 `ALLOWED`가 갱신되는지 확인합니다. 12개라는 값은 다른 퇴출이 없는 경우의 순간적인 상한입니다.
+
+```bash
+kubectl -n spot-demo get pdb web -w -o custom-columns='GEN:.metadata.generation,OBSERVED:.status.observedGeneration,MAX:.spec.maxUnavailable,MIN:.spec.minAvailable,TIER:.spec.selector.matchLabels.tier,ALLOWED:.status.disruptionsAllowed'
+```
+
 
 ```bash
 kubectl get nodes -L topology.kubernetes.io/zone,karpenter.sh/capacity-type
@@ -410,7 +466,7 @@ Istio 실습을 했다면 포트 포워딩을 종료하고 `kubectl delete -f is
 
 ## 운영 기준은 마지막 요청이 끝나는 시간
 
-120초의 경고 시간을 온전히 받았다고 해도 **마지막 Pod에 SIGTERM이 도착해야 하는 시점은 늦어도 70초**입니다. 대체 Pod가 준비되고 퇴출 승인부터 마지막 신호 전달까지 3초가 걸리면, 경고 전달과 cordon, 노드 기동, 이미지 다운로드, Ready 확인에 쓸 수 있는 시간은 합쳐서 67초입니다.
+120초의 경고 시간을 온전히 받았다고 해도 **마지막 Pod에 SIGTERM이 도착해야 하는 시점은 늦어도 70초**입니다. 대체 Pod가 준비된 뒤 PDB 변경·반영, 퇴출 승인과 마지막 신호 전달까지 합쳐 3초가 걸리면, 경고 전달과 cordon, 노드 기동, 이미지 다운로드, Ready 확인에 쓸 수 있는 시간은 합쳐서 67초입니다.
 
 | 경고 발생부터 대체 용량 준비까지 | 마지막 SIGTERM | 긴 세션 종료 | 120초 기준 |
 |---|---:|---:|---:|
@@ -419,6 +475,8 @@ Istio 실습을 했다면 포트 포워딩을 종료하고 `kubectl delete -f is
 | 67초 | 70초 | 120초 | 여유 없음 |
 | 85초 | 88초 | 138초 | 18초 부족 |
 
-마지막 10초를 변동에 대비해 남겨 둔다면 **57초 안에 대체 용량이 준비**돼야 합니다. 예제 컨트롤러는 준비가 늦어도 Ready와 PDB 조건을 기다립니다. 57초는 운영 목표이며 그 시각에 자동으로 퇴출을 강행하는 동작은 없습니다.
+위 표의 3초에 포함되지 않은 사전 트래픽 제외와 전파 확인이 5초 더 걸리면 준비 시한은 67초에서 62초로 줄어듭니다.
+
+기본 예제에서 마지막 10초를 변동에 대비해 남겨 둔다면 **57초 안에 대체 용량이 준비**돼야 합니다. 예제 컨트롤러는 준비가 늦어도 Ready와 PDB 조건을 기다립니다. 57초는 운영 목표이며 그 시각에 자동으로 퇴출을 강행하는 동작은 없습니다.
 
 그래서 장애 훈련에서는 경고 발생 시각, 마지막 대상 노드의 cordon, 정상 노드에서 20번째 Pod가 Ready가 된 시각, 마지막 SIGTERM, 마지막 요청 완료 시각을 기록합니다. 이 중 가장 오래 걸린 구간이 노드 확보라면 새벽 온디맨드 12대에 남길 여유를 다시 계산하고, 애플리케이션 기동이라면 이미지와 초기화 경로를 먼저 줄이는 편이 효과적입니다.

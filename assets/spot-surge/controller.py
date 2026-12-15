@@ -18,6 +18,7 @@ DEPLOYS = f"/apis/apps/v1/namespaces/{NS}/deployments"
 PDB = f"/apis/policy/v1/namespaces/{NS}/poddisruptionbudgets/web"
 COST = "controller.kubernetes.io/pod-deletion-cost"
 WARNING = "spot.demo/interruption"
+SAVED_LIMIT = "spot.demo/previous-max-unavailable"
 CAPACITY = "karpenter.sh/capacity-type"
 SELECTOR = "app=web,tier in (main,surge)"
 
@@ -149,24 +150,53 @@ def set_cost(change):
     patch(PODS + "/" + pod["metadata"]["name"], pod, metadata={"annotations": {COST: cost}})
 
 
+def sync_budget(budget, desired, can_evict):
+    """Change both mutually exclusive fields atomically, saving the limit across restarts."""
+    spec = budget["spec"]
+    saved = budget["metadata"].get("annotations", {}).get(SAVED_LIMIT)
+    labels = {"app": "web"}
+    if saved is None:
+        labels["tier"] = "main"
+    if spec.get("selector") != {"matchLabels": labels}:
+        raise ValueError("unexpected web PDB selector")
+    if saved is None:
+        if spec.get("maxUnavailable") != "10%":
+            raise ValueError("expected the demo web PDB with maxUnavailable=10%")
+        if not can_evict:
+            return False
+    elif saved != "10%" or "minAvailable" not in spec:
+        raise ValueError("web PDB changed outside of the interruption controller")
+
+    if can_evict:
+        floor = desired - (desired + 9) // 10
+        if saved and spec["minAvailable"] == floor:
+            return True
+        changes = {"maxUnavailable": None, "minAvailable": floor}
+        previous = saved or spec["maxUnavailable"]
+    else:
+        changes = {"minAvailable": None, "maxUnavailable": saved}
+        previous = None
+    # JSON Merge Patch removes tier alongside maxUnavailable for the shared budget.
+    changes["selector"] = {"matchLabels": {"tier": None if can_evict else "main"}}
+    patch(PDB, budget, spec=changes, metadata={"annotations": {SAVED_LIMIT: previous}})
+    logging.info("updated web PDB: %s", changes)
+    # Re-read the new generation and its disruption allowance before evicting.
+    return False
+
+
 def reconcile(nodes):
     desired = api("GET", DEPLOYS + "/web")["spec"]["replicas"]
     reserve = api("GET", DEPLOYS + "/web-surge/scale")
     current = reserve["spec"]["replicas"]
     budget = api("GET", PDB)
-    # Match maxUnavailable: 10% of main only, with integer rounding up.
-    floor = desired - (desired + 9) // 10
-    if budget["spec"].get("minAvailable") != floor:
-        patch(PDB, budget, spec={"minAvailable": floor})
-        logging.info("PDB minAvailable=%d", floor)
-        return
     pods = api("GET", PODS, labelSelector=SELECTOR)["items"]
     target, victims = plan(nodes, pods, desired, current)
+    temporary = sync_budget(budget, desired, bool(victims))
     if target != current:
         patch(DEPLOYS + "/web-surge/scale", reserve, spec={"replicas": target})
         logging.info("surge %d -> %d", current, target)
     status = budget.get("status", {})
-    if (victims and status.get("observedGeneration") == budget["metadata"]["generation"]
+    if (temporary and status.get("observedGeneration") == budget["metadata"]["generation"]
             and status.get("disruptionsAllowed", 0) > 0):
         with ThreadPoolExecutor(max_workers=10) as workers:
             list(workers.map(evict, victims[:status["disruptionsAllowed"]]))
