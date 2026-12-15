@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>클라우드와 사내 서버를 연결한 네트워크</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#23453b" opacity=".15"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke="#23453b" stroke-width="2" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e1f1e6"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#23453b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M62 240h119l20 15H81Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M244 106v68q0 39-38 39h-53M160 78H90q-32 0-32 35v28" stroke-width="6" stroke-dasharray="8 10"/>
+    <path transform="translate(201 91) scale(1.1)" d="M-47 30a28 28 0 0 1-1-56 46 46 0 0 1 88-3 30 30 0 1 1 7 59Z" fill="#fffdf4"/>
+    <path d="M165 82q-2-21 19-28" stroke="#68bd99" stroke-width="6"/>
+    <g transform="translate(41 202) scale(1.2)">
+      <path d="m0 0 19-16h87v30L87 30H0Z" fill="#b9e7ce"/>
+      <path d="M87 0l19-16v30L87 30Z" fill="#308667"/>
+      <rect width="87" height="30" rx="4" fill="#68bd99"/>
+      <circle cx="15" cy="15" r="5" fill="#fffdf4" stroke-width="3"/>
+      <path d="M48 15h25" stroke-width="5"/>
+    </g>
+    <g transform="translate(41 159) scale(1.2)">
+      <path d="m0 0 19-16h87v30L87 30H0Z" fill="#b9e7ce"/>
+      <path d="M87 0l19-16v30L87 30Z" fill="#308667"/>
+      <rect width="87" height="30" rx="4" fill="#68bd99"/>
+      <circle cx="15" cy="15" r="5" fill="#fffdf4" stroke-width="3"/>
+      <path d="M48 15h25" stroke-width="5"/>
+    </g>
+    <g transform="rotate(40 189 159)">
+      <rect x="177" y="107" width="29" height="64" rx="14" fill="#ffca57"/>
+      <rect x="177" y="157" width="29" height="64" rx="14" fill="#ffca57"/>
+      <path d="M192 142v43" stroke-width="8"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>한 개의 리소스를 여러 구성 요소로 조립하는 그래프</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#422d56" opacity=".15"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke="#422d56" stroke-width="2" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#efe6f8"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#422d56" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M160 92v63M64 193v-29q0-9 9-9h174q9 0 9 9v30m-96-42v46" stroke-width="6"/>
+    <path d="M58 258h211" stroke-width="10" stroke="url(#hatch)"/>
+    <g transform="translate(160 84) scale(1.12)">
+      <path d="M-40-22 0-44l40 22v46L0 46l-40-22Z" fill="#ad80d9"/>
+      <path d="M-40-22 0-44l40 22L0 0Z" fill="#fffdf4"/>
+      <path d="M0 0v46l40-22v-46Z" fill="url(#hatch)"/>
+    </g>
+    <path d="M142 63h34m-17-10v20" stroke-width="5"/>
+    <circle cx="160" cy="155" r="9" fill="#fffdf4"/>
+    <g transform="translate(64 213) scale(0.87)">
+      <path d="M-40-22 0-44l40 22v46L0 46l-40-22Z" fill="#ffca57"/>
+      <path d="M-40-22 0-44l40 22L0 0Z" fill="#fffdf4"/>
+      <path d="M0 0v46l40-22v-46Z" fill="url(#hatch)"/>
+    </g>
+    <g transform="translate(160 213) scale(0.87)">
+      <path d="M-40-22 0-44l40 22v46L0 46l-40-22Z" fill="#ad80d9"/>
+      <path d="M-40-22 0-44l40 22L0 0Z" fill="#fffdf4"/>
+      <path d="M0 0v46l40-22v-46Z" fill="url(#hatch)"/>
+    </g>
+    <g transform="translate(256 213) scale(0.87)">
+      <path d="M-40-22 0-44l40 22v46L0 46l-40-22Z" fill="#71c7b3"/>
+      <path d="M-40-22 0-44l40 22L0 0Z" fill="#fffdf4"/>
+      <path d="M0 0v46l40-22v-46Z" fill="url(#hatch)"/>
+    </g>
+  </g>
+</svg>

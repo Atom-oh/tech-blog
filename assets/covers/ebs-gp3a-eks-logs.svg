@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>로그 급증과 디스크 여유 공간</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#263555" opacity=".15"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke="#263555" stroke-width="2" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e5eafa"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#263555" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M57 230h203l20 16H82Z" fill="url(#hatch)" stroke="none"/>
+    <rect x="43" y="67" width="207" height="155" rx="14" fill="#4967c6"/>
+    <rect x="35" y="59" width="207" height="155" rx="14" fill="#fffdf4"/>
+    <path d="M35 95h207V73a14 14 0 0 0-14-14H49a14 14 0 0 0-14 14Z" fill="#7499ed"/>
+    <path d="M55 77h1m14 0h1m14 0h1" stroke-width="8"/>
+    <path d="m54 117 12 10-12 10m24-10h66m-90 33h49m-49 24h75" stroke-width="6"/>
+    <path d="M106 161h26l14-22 13 23 19-60 15 31h36l27-72" stroke="#e96234" stroke-width="8"/>
+    <path d="m237 65 25-19 4 31" fill="#e96234"/>
+    <g transform="translate(218 158) scale(0.78)">
+      <path d="M-62 0v98a62 21 0 0 0 124 0V0" fill="#7499ed"/>
+      <path d="M30 18v97q24-5 30-16V5Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M-62 33a62 21 0 0 0 124 0M-62 66a62 21 0 0 0 124 0"/>
+      <ellipse rx="62" ry="21" fill="#c0d2fc"/>
+      <ellipse rx="31" ry="9" fill="#fffdf4" stroke-width="3"/>
+      <path d="M-45 26l11 4m-11 29 11 4m-11 29 11 4" stroke="#fffdf4" stroke-width="6"/>
+    </g>
+  </g>
+</svg>

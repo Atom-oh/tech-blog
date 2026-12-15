@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>선언한 설정으로 클라우드 리소스 관리</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#23394e" opacity=".15"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke="#23394e" stroke-width="2" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e3eff3"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#23394e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(195 107) scale(1.22)" d="M-47 30a28 28 0 0 1-1-56 46 46 0 0 1 88-3 30 30 0 1 1 7 59Z" fill="#fffdf4"/>
+    <path d="M231 144v62h-58" stroke-dasharray="7 9" stroke-width="6"/>
+    <rect x="49" y="82" width="135" height="163" rx="11" fill="#4577af"/>
+    <rect x="41" y="74" width="135" height="163" rx="11" fill="#fffdf4"/>
+    <rect x="76" y="59" width="65" height="29" rx="6" fill="#ffca57"/>
+    <path d="M99 121h55m-55 38h55m-55 38h34" stroke-width="6"/>
+    <path d="m57 118 9 10 16-21m-25 49 9 10 16-21m-25 49 9 10 16-21" stroke-width="6" stroke="#4577af"/>
+    <circle cx="231" cy="204" r="44" fill="#65b3d2"/>
+    <path d="m209 204 15 16 29-33" stroke-width="9" stroke="#fffdf4"/>
+  </g>
+</svg>

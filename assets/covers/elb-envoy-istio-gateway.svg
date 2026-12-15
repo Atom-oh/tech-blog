@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>게이트웨이를 지나 여러 서비스로 분산되는 요청</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#463422" opacity=".15"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke="#463422" stroke-width="2" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#f8ecd6"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#463422" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M37 237h170l25 15H55Z" fill="url(#hatch)" stroke="none"/>
+    <path d="M68 227V125a72 72 0 0 1 144 0v102h-36V126a36 36 0 1 0-72 0v101Z" fill="#b9572e"/>
+    <path d="M47 227V125a72 72 0 0 1 144 0v102h-36V126a36 36 0 1 0-72 0v101Z" fill="#e89145"/>
+    <path d="M47 125h36m72 0h36M95 56l12 36m36-36-12 36" stroke-width="3"/>
+    <path d="M26 176h91l33-26h91m-98 0 85-72h24m-104 72 77 76h26" stroke="#fffdf4" stroke-width="15"/>
+    <path d="M26 176h91l33-26h91m-98 0 85-72h24m-104 72 77 76h26" stroke-width="6"/>
+    <path d="m94 155 27 21-27 21Z" fill="#ffca57"/>
+    <rect x="240" y="57" width="43" height="42" rx="10" fill="#6db6af"/><circle cx="262" cy="78" r="6" fill="#fffdf4"/>
+    <rect x="240" y="129" width="43" height="42" rx="10" fill="#6db6af"/><circle cx="262" cy="150" r="6" fill="#fffdf4"/>
+    <rect x="240" y="205" width="43" height="42" rx="10" fill="#6db6af"/><circle cx="262" cy="226" r="6" fill="#fffdf4"/>
+  </g>
+</svg>

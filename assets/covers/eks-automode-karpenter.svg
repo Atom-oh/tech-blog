@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>두 가지 방식의 노드 확장 비교</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#253958" opacity=".15"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke="#253958" stroke-width="2" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e3ecf6"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#253958" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M160 72v166m-45 13h90M56 118l211-40" stroke-width="9"/>
+    <path d="m160 219-42 33h84Z" fill="#4357a6"/>
+    <circle cx="160" cy="99" r="15" fill="#ffca57"/>
+    <path d="m31 203 48-88 49 88m61-28 51-91 51 91" stroke-width="3"/>
+    <g transform="translate(80 172) scale(0.71)">
+      <path d="M-40-22 0-44l40 22v46L0 46l-40-22Z" fill="#75a5ed"/>
+      <path d="M-40-22 0-44l40 22L0 0Z" fill="#fffdf4"/>
+      <path d="M0 0v46l40-22v-46Z" fill="url(#hatch)"/>
+    </g>
+    <g transform="translate(239 139) scale(0.78)">
+      <path d="M-40-22 0-44l40 22v46L0 46l-40-22Z" fill="#ffca57"/>
+      <path d="M-40-22 0-44l40 22L0 0Z" fill="#fffdf4"/>
+      <path d="M0 0v46l40-22v-46Z" fill="url(#hatch)"/>
+    </g>
+    <path d="M22 202h116q-58 74-116 0Z" fill="#75a5ed"/>
+    <path d="M181 174h117q-58 75-117 0Z" fill="#ffca57"/>
+    <path d="M51 87V43L33 61m18-18 18 18m123 0V29l-13 13m13-13 13 13" stroke-width="6"/>
+  </g>
+</svg>

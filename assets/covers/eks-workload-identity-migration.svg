@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>앱의 자격 증명과 접근 권한을 나타내는 사원증과 열쇠</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke="#433425" stroke-width="2" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#fcf0cf"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#433425" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M60 27l47 89h43l-39-89m83 0-54 89H99l47-89" fill="#f0a53c"/>
+    <g transform="rotate(-8 146 173)">
+      <rect x="42" y="95" width="197" height="146" rx="14" fill="#a66b29"/>
+      <rect x="35" y="88" width="197" height="146" rx="14" fill="#fffdf4"/>
+      <path d="M116 104h38" stroke-width="10"/>
+      <circle cx="91" cy="150" r="22" fill="#f0a53c"/>
+      <path d="M53 202a38 33 0 0 1 76 0Z" fill="#f0a53c"/>
+      <path d="M144 138h62m-62 22h38m-38 22h31" stroke-width="6"/>
+    </g>
+    <g transform="rotate(38 236 162)">
+      <path d="M222 183a43 43 0 1 1 28 0v79h-28v-14h-16v-20h16Z" fill="#62bba9"/>
+      <circle cx="236" cy="133" r="14" fill="#fffdf4"/>
+    </g>
+  </g>
+</svg>

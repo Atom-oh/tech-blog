@@ -168,13 +168,11 @@ def page(*, src, title, description, url, main, og_type="website", scripts="", p
 
 
 def artwork(p: dict) -> str:
-    theme = ("aurora" if "aurora" in p["tags"] else "hybrid" if "hybrid-nodes" in p["tags"]
-             else "capabilities" if "eks-capabilities" in p["tags"] else "mesh")
-    label = p["tags"][0] if p["tags"] else "engineering"
-    return (f'<div class="post-art art-{theme}" aria-hidden="true">'
-            f'<div class="art-label"><span>FIELD NOTES</span><span>{esc(label.upper())}</span></div>'
-            f'<img src="/assets/{theme}-cover.svg" alt="" width="480" height="300">'
-            f'<div class="art-caption"><span>BUILD. MEASURE. LEARN.</span><span>↗</span></div></div>')
+    cover = Path("assets/covers") / f'{p["slug"]}.svg'
+    if not (ROOT / cover).is_file():
+        return ""
+    return (f'<div class="post-art" aria-hidden="true">'
+            f'<img src="/{esc(cover.as_posix())}" alt="" width="320" height="300"></div>')
 
 
 def item(p: dict, heading="h2") -> str:

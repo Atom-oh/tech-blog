@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>두 가용 영역의 디스크와 전환 경로</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#253a59" opacity=".15"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke="#253a59" stroke-width="2" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e3eef5"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#253a59" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M160 30v245" stroke-width="2" stroke-dasharray="5 8" opacity=".55"/>
+    <path d="M28 210h99l20 17H49Zm148 0h99l20 17h-98Z" fill="url(#hatch)" stroke="none"/>
+    <g transform="translate(85 104) scale(0.88)">
+      <path d="M-62 0v98a62 21 0 0 0 124 0V0" fill="#64a4d9"/>
+      <path d="M30 18v97q24-5 30-16V5Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M-62 33a62 21 0 0 0 124 0M-62 66a62 21 0 0 0 124 0"/>
+      <ellipse rx="62" ry="21" fill="#c1e1ef"/>
+      <ellipse rx="31" ry="9" fill="#fffdf4" stroke-width="3"/>
+      <path d="M-45 26l11 4m-11 29 11 4m-11 29 11 4" stroke="#fffdf4" stroke-width="6"/>
+    </g>
+    <g transform="translate(235 104) scale(0.88)">
+      <path d="M-62 0v98a62 21 0 0 0 124 0V0" fill="#ffca57"/>
+      <path d="M30 18v97q24-5 30-16V5Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M-62 33a62 21 0 0 0 124 0M-62 66a62 21 0 0 0 124 0"/>
+      <ellipse rx="62" ry="21" fill="#c1e1ef"/>
+      <ellipse rx="31" ry="9" fill="#fffdf4" stroke-width="3"/>
+      <path d="M-45 26l11 4m-11 29 11 4m-11 29 11 4" stroke="#fffdf4" stroke-width="6"/>
+    </g>
+    <path d="M78 78Q150 9 234 74" stroke-width="7"/>
+    <path d="m205 76 40 6-13-37" fill="#253a59"/>
+    <path d="M238 230q-76 66-151 4" stroke-width="5" stroke-dasharray="9 9"/>
+    <path d="m108 231-31-4 10 29" fill="#253a59"/>
+    <circle cx="160" cy="155" r="26" fill="#fffdf4"/>
+    <path d="m147 155 10 10 17-21" stroke-width="7"/>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>xDS 연결 인증서와 보안 자물쇠</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#183d47" opacity=".15"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke="#183d47" stroke-width="2" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e0eeec"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#183d47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-9 138 153)">
+      <rect x="58" y="45" width="168" height="192" rx="11" fill="#23777d"/>
+      <rect x="50" y="37" width="168" height="192" rx="11" fill="#fffdf4"/>
+      <path d="M73 65h110M73 87h74m-74 21h94" stroke-width="6"/>
+      <path d="m83 176-9 63 26-16 22 16-3-64" fill="#ffca57"/>
+      <circle cx="101" cy="164" r="37" fill="#42b6a9"/>
+      <path d="m84 165 12 11 21-25" stroke-width="7" stroke="#fffdf4"/>
+    </g>
+    <path d="M182 173v-31a38 38 0 0 1 76 0v31h-17v-30a21 21 0 1 0-42 0v30Z" fill="#a6dfd3"/>
+    <rect x="164" y="166" width="112" height="84" rx="11" fill="#ffca57"/>
+    <path d="M166 235h108v4q0 9-11 9h-86q-11 0-11-9Z" fill="url(#hatch)" stroke="none"/>
+    <circle cx="220" cy="201" r="10" fill="#183d47"/>
+    <path d="M220 202v22" stroke-width="9"/>
+  </g>
+</svg>
