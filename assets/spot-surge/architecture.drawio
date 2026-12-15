@@ -1,0 +1,104 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Spot surge" id="spot">
+    <mxGraphModel pageWidth="1160" pageHeight="780" grid="1" gridSize="10" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" value="EKS  ·  서울 리전" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#203247;strokeColor=none;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Amazon Ember;fontStyle=1;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="490" y="20" width="640" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="requests" value="사용자 요청  ━━▶" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#086B62;fontFamily=Amazon Ember;fontStyle=1;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="390" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="사용자" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=18;fontStyle=1;fontFamily=Amazon Ember;shape=mxgraph.aws4.users;" vertex="1" parent="1">
+          <mxGeometry x="70" y="150" width="78" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="elb" value="로드 밸런서" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#945DF2;gradientDirection=north;fillColor=#5A30B5;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=18;fontStyle=1;fontFamily=Amazon Ember;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_load_balancing;" vertex="1" parent="1">
+          <mxGeometry x="280" y="150" width="78" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="ingress" value="Istio Ingress Gateway&#10;Envoy가 Pod 선택" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#E0F2EA;strokeColor=#086B62;strokeWidth=2;fontColor=#086B62;fontFamily=Amazon Ember;fontStyle=1;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry x="490" y="140" width="260" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="원본 Pod  ·  web&#10;목표 20개" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#E0F2EA;strokeColor=#086B62;strokeWidth=2;fontColor=#086B62;fontFamily=Amazon Ember;fontStyle=1;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry x="870" y="90" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="surge" value="임시 Pod  ·  web-surge&#10;목표 0 → 10 → 0개" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#E0F2EA;strokeColor=#086B62;strokeWidth=2;fontColor=#086B62;fontFamily=Amazon Ember;fontStyle=1;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry x="870" y="210" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="users-elb" source="users" target="elb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=3;endArrow=block;endFill=1;strokeColor=#086B62;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="elb-ingress" source="elb" target="ingress" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=3;endArrow=block;endFill=1;strokeColor=#086B62;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ingress-main" source="ingress" target="main" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=3;endArrow=block;endFill=1;strokeColor=#086B62;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="190" />
+              <mxPoint x="810" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ingress-surge" source="ingress" target="surge" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=3;endArrow=block;endFill=1;strokeColor=#086B62;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="190" />
+              <mxPoint x="810" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="config" value="VirtualService → web 서비스  ·  app=web인 두 그룹의 준비된 Pod" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#F0F5FC;strokeColor=#285793;strokeWidth=2;fontColor=#285793;fontFamily=Amazon Ember;fontStyle=1;fontSize=19;" vertex="1" parent="1">
+          <mxGeometry x="490" y="320" width="640" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="config-ingress" source="config" target="ingress" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=3;endArrow=block;endFill=1;strokeColor=#285793;exitX=0.203125;exitY=0;entryX=0.5;entryY=1;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="events" value="Spot 회수 경고  ┄┄▶" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#AB461F;fontFamily=Amazon Ember;fontStyle=1;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="30" y="360" width="390" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2" value="EC2 Spot" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=18;fontStyle=1;fontFamily=Amazon Ember;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="470" width="78" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="eventbridge" value="EventBridge" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#F34482;gradientDirection=north;fillColor=#C7131F;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=18;fontStyle=1;fontFamily=Amazon Ember;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.eventbridge;" vertex="1" parent="1">
+          <mxGeometry x="190" y="470" width="78" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="sqs" value="SQS" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#F34482;gradientDirection=north;fillColor=#C7131F;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=18;fontStyle=1;fontFamily=Amazon Ember;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sqs;" vertex="1" parent="1">
+          <mxGeometry x="340" y="470" width="78" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="control" value="Spot 컨트롤러&#10;경고 수신 · 수량 계산" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#FFF0E5;strokeColor=#AB461F;strokeWidth=2;fontColor=#AB461F;fontFamily=Amazon Ember;fontStyle=1;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry x="490" y="460" width="260" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="Kubernetes API&#10;신규 배치 중지 · 증설&#10;PDB 확인 후 퇴출" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#FFF0E5;strokeColor=#AB461F;strokeWidth=2;fontColor=#AB461F;fontFamily=Amazon Ember;fontStyle=1;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry x="870" y="440" width="260" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2-eventbridge" source="ec2" target="eventbridge" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=3;endArrow=block;endFill=1;strokeColor=#AB461F;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eventbridge-sqs" source="eventbridge" target="sqs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=3;endArrow=block;endFill=1;strokeColor=#AB461F;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sqs-control" source="sqs" target="control" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=3;endArrow=block;endFill=1;strokeColor=#AB461F;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="control-api" source="control" target="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=3;endArrow=block;endFill=1;strokeColor=#AB461F;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nodes" value="Spot 노드 추가" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#F0F5FC;strokeColor=#285793;strokeWidth=2;fontColor=#285793;fontFamily=Amazon Ember;fontStyle=1;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry x="490" y="630" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="karpenter" value="Karpenter&#10;배치할 곳이 없을 때" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#F0F5FC;strokeColor=#285793;strokeWidth=2;fontColor=#285793;fontFamily=Amazon Ember;fontStyle=1;fontSize=21;" vertex="1" parent="1">
+          <mxGeometry x="870" y="630" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="api-karpenter" source="api" target="karpenter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=3;endArrow=block;endFill=1;strokeColor=#285793;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="karpenter-nodes" source="karpenter" target="nodes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeWidth=3;endArrow=block;endFill=1;strokeColor=#285793;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="key" value="파란 점선  ·  설정과 상태 전달" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;strokeWidth=2;fontColor=#285793;fontFamily=Amazon Ember;fontStyle=1;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="30" y="640" width="390" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

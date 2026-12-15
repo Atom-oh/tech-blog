@@ -51,6 +51,31 @@ AWS에서는 가상 서버를 빌려 쓸 수 있습니다. 여기서는 새벽 �
 
 <div class="callout"><strong>검증 범위</strong>직접 설치한 Karpenter와 상태가 없는 HTTP 서비스 한 개를 대상으로 합니다. 노드 3대와 Pod 20개는 모의 테스트 조건입니다. 예제 앱의 SIGTERM 처리는 로컬 컨테이너에서 측정했습니다. 실제 서울 리전의 Spot 확보 시간과 장애 시 요청 성공률은 클러스터에서 별도로 측정해야 합니다.</div>
 
+<h2 id="architecture">전체 구조 · 사용자 요청과 회수 경고는 어디로 갈까?</h2>
+
+쇼핑몰에서 **주문을 처리할 앱을 선택하는 일**은 게이트웨이가 맡습니다. **회수 경고에 맞춰 임시 앱을 몇 개 띄울지 결정하는 일**은 컨트롤러가 맡습니다. 그림 위쪽의 초록색 화살표는 고객의 요청이고, 아래쪽 주황색 화살표는 서버를 반납하라는 경고와 그에 따른 작업입니다.
+
+<figure class="diagram">
+<a href="../assets/spot-surge/architecture.png"><img src="../assets/spot-surge/architecture.png" alt="고객 요청은 로드 밸런서와 Istio 게이트웨이를 거쳐 원본 또는 임시 Pod로 갑니다. EC2 Spot 경고는 EventBridge와 SQS를 거쳐 컨트롤러에 도착하고, 컨트롤러는 Kubernetes API로 임시 Pod 수를 변경합니다. 배치 공간이 모자라면 Karpenter가 노드를 추가합니다."></a>
+<figcaption>서울 리전의 논리 구성도 · 그림을 누르면 확대됩니다. <a href="../assets/spot-surge/architecture.drawio" download>편집용 draw.io 파일</a></figcaption>
+</figure>
+
+**고객이 주문하면** 로드 밸런서가 Istio Ingress Gateway로 요청을 전달합니다. 게이트웨이의 프록시인 Envoy는 VirtualService에 지정한 목적지 `web.spot-demo.svc.cluster.local:80`을 보고 준비된 Pod 하나의 8080 포트로 보냅니다. Kubernetes Service가 `app=web` 라벨로 원본과 임시 Pod를 함께 찾고, Istiod가 대상 목록을 Envoy에 전달합니다. 그림의 파란 점선은 이때 전달하는 설정과 상태를 뜻합니다.
+
+**AWS가 Spot 서버를 회수하면** EC2 경고가 EventBridge 규칙을 거쳐 대기열인 SQS에 쌓입니다. 여기서 만든 컨트롤러는 대기열을 읽고 회수될 서버에 새 Pod가 들어가지 않도록 한 뒤 임시 앱의 목표 수를 올립니다. Kubernetes가 새 Pod를 만들고, 기존 노드에 자리가 모자라면 Karpenter가 추가 Spot 노드를 확보합니다.
+
+### 두 Deployment의 수는 누가 조절할까?
+
+Deployment는 같은 앱을 몇 개씩 유지할지 Kubernetes에 알려 주는 설정입니다. 두 그룹은 같은 앱 이미지를 사용하지만 목표 개수를 조절하는 주체가 다릅니다.
+
+| 대상 | 평소 → 경고 → 복구 | 목표 수를 결정하는 곳 |
+|---|---|---|
+| 원본 `web` | 20 → 20 → 20 | 예제에서 20개로 고정합니다. 자동 확장을 붙이면 HPA가 조절합니다. |
+| 임시 `web-surge` | 0 → 10 → 0 | Spot 컨트롤러가 부족분을 계산해 변경합니다. |
+| 공용 Service `web` | 두 그룹 모두 선택 | 준비된 Pod가 달라지면 전송 대상 목록이 갱신됩니다. |
+
+원본 10개를 퇴출해도 목표가 20개이므로 원본 Deployment의 ReplicaSet이 빈자리를 다시 채웁니다. 임시 Pod는 그동안 주문을 받다가 원본이 모두 복구되면 사라집니다. [단계별로 직접 요청 보내기](#traffic-lab)
+
 ## 1. 새벽 12대를 남기는 일과 회수 직전 10개를 살리는 일
 
 두 상황에서 Pod를 줄이는 주체가 다릅니다. 새벽에는 부하에 따라 Pod 수를 조절하는 HPA(HorizontalPodAutoscaler)가 Deployment를 축소하고 ReplicaSet이 삭제할 Pod를 고릅니다. Spot 경고 때는 노드를 비우는 쪽이 특정 Pod에 퇴출을 요청합니다. 첫 번째 선택에는 Pod deletion cost가, 두 번째 요청에는 PDB와 Eviction API가 관여합니다.
@@ -168,13 +193,45 @@ spec:
 
 ## 5. 회수 경고부터 정상 복귀까지
 
-| 단계 | 정상 노드의 원본 | 정상 노드의 임시 Pod | 컨트롤러 동작 |
-|---|---:|---:|---|
-| 경고 수신 | 10 | 0 | 회수 대상 3대 cordon, 임시 희망 수 10 |
-| 기동 중 | 10 | 9 | 대기 |
-| 준비 완료 | 10 | 10 | 대상 Pod 10개에 퇴출 요청 |
-| 원본 복구 중 | 16 | 10 | 임시 Pod 유지 |
-| 원본 복구 완료 | 20 | 10 → 0 | 임시 Deployment 축소 |
+‘다음’을 누르면 경고 수신부터 정상 복귀까지 한 단계씩 진행합니다. 각 단계에서 **새 요청 보내기**를 여러 번 눌러 보세요. 같은 주소로 주문해도 어느 Pod가 받을 수 있는지는 달라집니다.
+
+<link rel="stylesheet" href="../assets/spot-surge/traffic.css">
+<figure class="eks-lab traffic" id="traffic-lab">
+<figcaption>주문 한 건은 어느 Pod로 갈까요?</figcaption>
+<div class="walkthrough" hidden>
+<div class="pair navigation"><button type="button" data-back>← 이전</button><b data-stage></b><button type="button" data-next>다음 →</button></div>
+<input type="range" min="0" max="7" value="0" aria-label="Spot 회수 단계">
+<div class="operator" role="status"><div class="decision"><span data-observe></span><span aria-hidden="true">→</span><span data-command></span></div><strong data-action></strong><div data-explanation></div></div>
+<div class="ingress"><button type="button" data-send>새 요청 보내기</button><span aria-hidden="true">→</span><b>Istio Gateway</b></div>
+<div class="target"><span>공용 Service <b>web</b>이 찾은 대상</span><span data-total></span></div>
+<div class="destinations">
+<div class="group" data-main>
+<b>원본 <span>web</span></b>
+<div>목표 <strong>20</strong>개</div>
+<div class="slots" aria-hidden="true"></div>
+<div data-count></div>
+</div>
+<div class="group" data-surge>
+<b>임시 <span>web-surge</span></b>
+<div>목표 <strong data-goal></strong>개</div>
+<div class="slots" aria-hidden="true"></div>
+<div data-count></div>
+</div>
+</div>
+<div class="key"><span>정상</span><span>회수 예정 · 요청 가능</span><span>준비 중</span></div>
+<div data-sessions></div>
+<div class="response" role="status"></div>
+<small>네모 한 칸은 Pod 하나입니다. 예시 요청은 차이를 쉽게 볼 수 있게 가능한 그룹을 번갈아 선택합니다. 실제 트래픽 비율은 Envoy의 분산 정책과 연결 상태에 따라 달라집니다.</small>
+</div>
+<noscript>경고가 오면 원본 20개 중 회수될 10개를 대신할 임시 Pod 10개를 추가합니다. 모두 준비된 뒤 원본 10개를 퇴출하고, 원본이 20개로 회복되면 임시 목표 수를 0으로 되돌립니다.</noscript>
+</figure>
+<script defer src="../assets/spot-surge/traffic.js"></script>
+
+**9개와 10개의 차이.** 임시 Pod가 9개 준비되면 기존 20개까지 29개가 새 주문을 받을 수 있습니다. 하지만 회수될 서버를 빼면 19개만 남습니다. 컨트롤러는 이 숫자가 원본 목표인 20개에 도달할 때까지 기다립니다. 즉, 주문을 받을 수 있는 수와 회수 뒤에도 남는 수를 따로 셉니다.
+
+시뮬레이터는 각 단계의 대상 목록이 Envoy에 반영됐다고 가정합니다. 임시 Pod 10개가 모두 준비된 순간의 30개는 퇴출 직전의 짧은 상태입니다. 컨트롤러는 실제로 Envoy의 갱신 완료를 확인하지 않으므로 전달 지연 중에는 종료 중인 Pod로 요청이 갈 수 있습니다. [게이트웨이에서 실제 대상 확인하기](#gateway-check)
+
+### 컨트롤러가 반복해서 확인하는 네 가지
 
 **① 경고를 노드에 기록합니다.** EventBridge에서 SQS로 전달한 EC2 인스턴스 ID를 Node의 `spec.providerID`와 대조합니다. 한 번에 수신한 경고를 모아 `burst` 풀의 Spot 노드에 `spec.unschedulable: true`와 경고 주석을 함께 기록합니다. 메시지가 다시 도착해도 같은 노드를 중복 집계하지 않습니다. 한 노드에서 cordon이 실패해도 나머지를 처리하고, 최신 노드 정보를 읽어 실패한 요청을 한 번 더 시도합니다. 다시 실패하면 해당 경고를 큐에 남겨 재수신합니다. 세 경고가 나뉘어 오면 수신할 때마다 대상을 다시 계산합니다.
 
@@ -313,7 +370,7 @@ spec:
 
 Service 포트는 80이고 Pod의 수신 포트는 8080입니다. 짧은 `GET /`은 연결 실패, 스트림 거절, 503에 한 번 더 시도합니다. 긴 `GET /work`는 전체 요청에 70초를 허용하고 재시도를 끕니다. 다른 Pod가 재시도에 성공하면 원래 세션이 중간에 끊겼는지 확인하기 어렵기 때문입니다. 외부 로드 밸런서나 클라이언트도 첫 응답까지 51초 이상 기다릴 수 있는지 확인합니다.
 
-### 회수 경고 전후에 실제로 누가 응답할까?
+<h3 id="gateway-check">회수 경고 전후에 실제로 누가 응답할까?</h3>
 
 앞 절에서 앱을 배포한 뒤 다음 명령을 실행합니다. 기존 Ingress Gateway의 Service 포트 80을 로컬에 연결하므로 DNS를 등록하지 않고도 시험할 수 있습니다.
 

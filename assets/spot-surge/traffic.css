@@ -1,0 +1,104 @@
+.traffic { scroll-margin-top: 1rem; }
+.traffic button:disabled { cursor: default; opacity: .45; }
+.traffic .navigation { display: grid; grid-template-columns: auto minmax(0,1fr) auto; }
+.traffic .navigation b { text-align: center; }
+.traffic .navigation button { flex-shrink: 0; }
+.traffic .operator {
+  padding: .85rem 1rem;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 4px 10px 10px 4px;
+}
+.traffic .operator strong { display: block; margin-bottom: .3rem; }
+.traffic .decision { display: flex; gap: .5rem; align-items: center; margin-bottom: .65rem; color: var(--accent); font-weight: 700; }
+.traffic .decision span:not([aria-hidden]) { background: var(--surface); padding: .3rem .5rem; border-radius: 6px; text-align: center; }
+.traffic .ingress, .traffic .target {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.traffic .ingress { gap: .6rem; margin: 1.2rem auto 0; }
+.traffic .ingress button { background: var(--teal); color: var(--surface); border-color: var(--teal); }
+.traffic .ingress button:active { transform: translateY(2px); }
+.traffic .target { position: relative; gap: .35rem; margin: 1.35rem auto 0; padding: .55rem; border: 2px solid var(--teal); border-radius: 8px; }
+.traffic .target [data-total] { font-weight: 700; color: var(--teal); }
+.traffic .target::before, .traffic .target::after {
+  content: "";
+  position: absolute;
+  height: .9rem;
+  left: 50%;
+  border-left: 2px solid var(--teal);
+}
+.traffic .target::before { bottom: 100%; height: 1.35rem; }
+.traffic .target::after { top: 100%; }
+.traffic .destinations {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .8rem;
+  position: relative;
+  padding-top: 1.8rem;
+}
+.traffic .destinations::before {
+  content: "";
+  position: absolute;
+  inset: .78rem calc(25% - .2rem) auto;
+  border-top: 2px solid var(--teal);
+}
+.traffic .group {
+  position: relative;
+  background: var(--tint);
+  border-radius: 10px;
+  padding: .8rem;
+  text-align: center;
+}
+.traffic .group::before {
+  content: "";
+  position: absolute;
+  height: 1.05rem;
+  bottom: 100%;
+  left: 50%;
+  border-left: 2px solid var(--teal);
+}
+.traffic .group.inactive { background: var(--panel); }
+.traffic .inactive::before { border-left: 2px dashed var(--muted); }
+.traffic .group b span { display: inline-block; color: var(--teal); font-family: var(--mono); }
+.traffic .slots {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0,1fr));
+  grid-auto-rows: 1.05rem;
+  gap: .38rem;
+  min-height: 2.48rem;
+  margin: .7rem auto;
+  max-width: 17rem;
+}
+.traffic .slots i, .traffic .key span::before {
+  display: block;
+  background: var(--surface);
+  border-radius: 4px;
+  border: 1px dashed var(--muted);
+}
+.traffic .slots .available, .traffic .key span:first-child::before { background: var(--teal); border: none; }
+.traffic .slots .exposed, .traffic .key span:nth-child(2)::before {
+  background: repeating-linear-gradient(125deg,var(--accent) 0 5px,var(--accent-soft) 5px 7px);
+  border: 1px solid var(--accent);
+}
+.traffic .slots .picked { outline: 2px solid var(--text); outline-offset: 1px; }
+.traffic .key { display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: center; }
+.traffic .key span { display: flex; gap: .35rem; align-items: center; }
+.traffic .key span::before { content: ""; width: .85rem; height: .85rem; }
+.traffic .response, .traffic [data-sessions] { border-radius: 8px; margin: .7rem 0; padding: .6rem; text-align: center; }
+.traffic .response { font-weight: 650; background: var(--panel); }
+.traffic [data-sessions] { border: 1px dashed var(--accent); color: var(--accent); }
+@media (min-width: 700px) {
+  .traffic, .traffic button, .traffic small, .traffic .key { font-size: 1.17rem; }
+}
+@media (max-width: 560px) {
+  .traffic .group { padding: .6rem .45rem; }
+  .traffic .group b span { display: block; }
+  .traffic .slots { grid-template-columns: repeat(5,minmax(0,1fr)); min-height: 5.34rem; }
+  .traffic .navigation button { padding: .5rem; }
+  .traffic .ingress { gap: .3rem; }
+  .traffic .ingress button { padding: .5rem; }
+  .traffic .operator { padding: .65rem; }
+}
