@@ -7,7 +7,40 @@ tags: eks, ebs, opensearch, clickhouse, mysql, postgresql
 
 # EKS StatefulSet의 EBS 비용, 2 TiB를 할당하고 1 TiB만 쓰면 gp3a로 얼마나 아낄까?
 
-<p class="lead">PostgreSQL 데이터가 평소 1 TiB인데 큰 테이블을 다시 쓰는 날에는 1.5 TiB까지 늘어납니다. 작업 도중 디스크가 가득 차지 않도록 2 TiB를 할당해 두면, 한 달 중 대부분은 절반이 비어 있습니다. 이때 빈 공간에 매달 얼마를 내고 있을까요? 평소 사용량이 한 달 내내 이어진다면 gp3는 월 163.84달러, gp3a는 93.94달러입니다. <b>같은 2 TiB를 확보하면서 매달 69.90달러, 약 43%를 아낄 수 있습니다.</b></p>
+<p class="lead">PostgreSQL 데이터베이스가 평소에는 디스크의 절반만 씁니다. 한 달에 하루, 큰 테이블을 다시 쓰는 날에는 원본과 새 파일을 동시에 담아야 해서 넉넉한 공간이 필요합니다. <b>그 하루를 위해 나머지 29일에도 빈 공간의 요금을 내야 할까요?</b></p>
+
+Amazon EBS는 클라우드 서버에 붙여 쓰는 디스크입니다. <b>gp3</b>는 확보한 크기만큼 매달 요금을 냅니다. <b>gp3a</b>는 저장한 양에 따라 요금이 달라지고 디스크 성능에 대한 요금이 따로 붙습니다. 두 방식 모두 미리 정한 크기까지 쓸 수 있습니다.
+
+<link rel="stylesheet" href="../assets/eks-lab.css">
+<figure class="eks-lab" id="cost-lab">
+<figcaption>같은 디스크, 다른 두 가지 요금</figcaption>
+<div class="pair"><b>확보한 크기</b><div class="buttons" role="group" aria-label="할당한 디스크 크기"><button type="button" data-capacity="1024" aria-pressed="false">1 TiB</button><button type="button" data-capacity="2048" aria-pressed="true">2 TiB</button></div></div>
+<div class="track capacity" aria-hidden="true"><i style="width:50%"></i></div>
+<div class="pair"><b class="taken early">평소 사용 1,024 GiB</b><small class="free">빈 공간 1,024 GiB</small></div>
+<div class="interactive" hidden>
+<div class="controls">
+<div class="inputs">
+<div><label for="used">평소 저장량 <output for="used">1,024 GiB</output></label><input id="used" type="range" min="0" max="2048" value="1024"></div>
+<div><label for="days">임시 파일 보관 기간 <output for="days">0일</output></label><input id="days" type="range" min="0" max="30" value="0"></div>
+</div>
+<small class="peak"></small>
+<div class="buttons examples"><button type="button" data-used="900" data-days="0">900 GiB 유지</button><button type="button" data-preset-capacity="2048" data-used="1024" data-days="1">하루만 작업</button><button type="button" data-preset-capacity="2048" data-used="1024" data-days="7">일주일 뒤 정리</button></div>
+</div>
+<div class="meters">
+<div class="pair"><b>gp3 · 확보한 크기로 계산</b><b class="gp3-price"></b></div>
+<div class="track" aria-hidden="true"><i class="fixed"></i></div>
+<div class="pair"><b>gp3a · 저장량과 성능으로 계산</b><b class="gp3a-price"></b></div>
+<div class="track" aria-hidden="true"><i class="data-cost"></i><i class="fee"></i></div>
+<div class="key"><i></i>저장 비용 <b class="data-price"></b><i></i>성능 비용 <b>$22.50</b></div>
+</div>
+<div class="outcome" role="status"><b></b><span></span></div>
+<small>1 TiB는 1,024 GiB입니다. 한 달은 30일, 성능은 두 방식 모두 3,000 IOPS와 125 MiB/s로 가정했습니다. 아래 AWS 요금 예시를 적용한 계산입니다.</small>
+</div>
+<noscript>2 TiB 중 1 TiB를 한 달 내내 쓰면 gp3는 월 163.84달러, gp3a는 93.94달러입니다.</noscript>
+</figure>
+<script defer src="../assets/eks-lab.js"></script>
+
+**직접 비교해 보세요.** ‘900 GiB 유지’를 누르고 1 TiB와 2 TiB를 번갈아 선택하세요. 같은 데이터를 보관해도 1 TiB에서는 gp3가, 2 TiB에서는 gp3a가 저렴합니다. 다음으로 2 TiB에서 ‘하루만 작업’과 ‘일주일 뒤 정리’를 비교하면 임시 파일이 남아 있는 기간의 비용을 확인할 수 있습니다.
 
 이 글에서는 Amazon EKS에서 StatefulSet이 영구 볼륨 요청(PersistentVolumeClaim, PVC) 하나로 사용하는 EBS 데이터 볼륨 한 개를 계산합니다. 먼저 두 볼륨의 성능을 똑같이 맞추고, 사용량과 사용 시간이 달라질 때 비용이 어떻게 바뀌는지 살펴봅니다.
 

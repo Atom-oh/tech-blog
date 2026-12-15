@@ -1,0 +1,122 @@
+/* Inline figures use the blog's color scheme, including its manual theme toggle. */
+.eks-lab {
+  --teal: light-dark(#086b62, #6fd9bf);
+  --tint: light-dark(#e4f3ee, #183c36);
+  --track: light-dark(#eeeee8, #333530);
+  margin: 1.6rem 0 2.4rem;
+  padding: clamp(.9rem, 3.2vw, 1.65rem);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 1rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.eks-lab figcaption {
+  margin: 0 0 1rem;
+  text-align: left;
+  font-size: 1.2rem;
+  letter-spacing: -.04em;
+  font-weight: 750;
+  color: var(--text);
+}
+.eks-lab small, .eks-lab .key {
+  display: block;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.eks-lab .pair, .eks-lab label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem;
+}
+.eks-lab .columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: .6rem;
+}
+.eks-lab .cluster {
+  padding: .85rem;
+  background: var(--tint);
+  color: var(--teal);
+  border-radius: 10px;
+}
+.eks-lab .risk { background: var(--accent-soft); color: var(--accent); }
+.eks-lab .pods { display: flex; gap: 5%; margin-top: .6rem; }
+.eks-lab .pods i {
+  display: block;
+  flex: 1;
+  height: 1.3rem;
+  background: currentColor;
+  border-radius: 3px;
+}
+.eks-lab .risk .pods i:nth-child(4), .eks-lab .risk .pods i:nth-child(7) { margin-right: 5%; }
+.eks-lab .controls {
+  margin: 1rem 0;
+  padding: .95rem 0;
+  border-block: 1px solid var(--border);
+}
+.eks-lab .inputs { display: grid; gap: .5rem 1.2rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.eks-lab .buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+.eks-lab .examples { margin-top: .7rem; }
+.eks-lab button {
+  padding: .52rem .78rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.eks-lab button:hover { border-color: var(--teal); }
+.eks-lab button[aria-pressed=true] { background: var(--text); color: var(--on-text); }
+.eks-lab input { display: block; width: 100%; margin: 0; height: 2rem; accent-color: var(--teal); cursor: pointer; }
+.eks-lab :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.eks-lab output { color: var(--teal); font-weight: 750; white-space: nowrap; }
+.eks-lab .outcome { margin: 1rem 0 .65rem; background: var(--panel); border-radius: 10px; padding: .9rem; }
+.eks-lab .outcome b { font-size: 1.14rem; letter-spacing: -.03em; display: block; margin-bottom: .25rem; }
+.eks-lab .plot { display: grid; gap: .48rem; grid-template-columns: max-content minmax(0,1fr) max-content; align-items: center; font-size: 1rem; }
+.eks-lab .plot b { text-align: right; }
+.eks-lab .track { height: 1rem; background: var(--track); border-radius: 4px; display: flex; overflow: hidden; }
+.eks-lab .track i { display: block; background: var(--teal); }
+.eks-lab .track i.fee { background: var(--accent); }
+.eks-lab .track i.fixed { background: var(--muted); }
+.eks-lab .key { margin-top: .65rem; }
+.eks-lab .key i { display: inline-block; width: .76rem; height: .76rem; border-radius: 3px; background: var(--teal); margin-right: .25rem; vertical-align: -.04rem; }
+.eks-lab .key i:last-of-type { background: var(--accent); margin-left: .6rem; }
+.eks-lab .plot .late, .eks-lab .late { color: var(--accent); }
+.eks-lab .early { color: var(--teal); }
+.eks-lab .rail { position: relative; height: 1rem; background: var(--track); border-radius: 3px; }
+.eks-lab .rail::after {
+  content: "";
+  position: absolute;
+  left: var(--cut);
+  top: -.55rem;
+  bottom: -.55rem;
+  border-left: 1.5px dashed var(--text);
+}
+.eks-lab .rail i { position: absolute; height: 100%; border-radius: 3px; background: var(--teal); }
+.eks-lab .rail .over {
+  background: repeating-linear-gradient(120deg, var(--accent) 0 4px, var(--accent-soft) 4px 6px);
+}
+.eks-lab .axis { position: relative; height: 1.4rem; margin-top: .5rem; }
+.eks-lab .axis b { position: absolute; left: var(--cut); transform: translateX(-50%); white-space: nowrap; }
+.eks-lab .plot .divider { grid-column: 1/-1; border-top: 1px solid var(--line); margin: .25rem 0; }
+.eks-lab .capacity { margin: .6rem 0; height: 1.75rem; }
+.eks-lab .capacity i { background: repeating-linear-gradient(90deg,var(--teal) 0 calc(100% - 2px),transparent calc(100% - 2px) 100%); background-size: 16px 100%; }
+.eks-lab .meters { margin: 1rem 0; }
+.eks-lab .meters .track { height: 1.35rem; margin: .35rem 0 .9rem; }
+@media (max-width: 560px) {
+  .eks-lab .inputs { grid-template-columns: minmax(0,1fr); }
+  .eks-lab .cluster { padding: .65rem; font-size: .95rem; }
+  .eks-lab .plot { font-size: .94rem; gap: .45rem .3rem; }
+  .eks-lab .pair { flex-wrap: wrap; }
+  .eks-lab .axis b { font-size: .94rem; }
+  .eks-lab .plot small { font-size: .9rem; }
+  .eks-lab .buttons button { flex: auto; }
+}

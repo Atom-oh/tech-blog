@@ -7,7 +7,47 @@ tags: eks, karpenter, spot, kubernetes, ec2
 
 # EKS 온디맨드 12대, 증설은 100% Spot으로 — 노드 3대가 동시에 회수되면?
 
-<p class="lead">새벽 트래픽은 온디맨드 12대로 충분합니다. 낮에 늘어나는 부하는 모두 Spot으로 받습니다. 그런데 요청을 처리하는 Pod 20개 중 10개가 Spot 노드 세 대에 몰려 있고, 세 대에 대한 회수 경고가 한꺼번에 도착했습니다. 동시에 중단할 수 있는 Pod 수를 제한하는 PDB(PodDisruptionBudget)가 한 번에 2개씩만 내보내면 마지막 Pod가 SIGTERM을 받은 뒤 진행 중인 세션을 마치는 데 50초가 걸린다면, 회수 전에 끝낼 수 있을까요? 이 글에서는 <b>세 대를 먼저 cordon하고, 다른 노드에서 10개를 한꺼번에 기동한 뒤, 건강한 Pod 20개를 확인하고 기존 Pod를 퇴출</b>하는 컨트롤러를 만듭니다.</p>
+<p class="lead">쇼핑몰 서버 세 대가 2분 뒤에 꺼진다고 가정해 봅시다. 이 서버들에는 처리 중인 요청이 10개 있습니다. 새 서버를 준비해도 이미 시작한 요청은 기존 서버에서 마쳐야 합니다. <b>요청을 마치는 데 50초가 더 필요하다면 언제까지 새 서버가 준비돼야 할까요?</b></p>
+
+<link rel="stylesheet" href="../assets/eks-lab.css">
+<figure class="eks-lab" id="spot-lab">
+<figcaption>서버가 꺼지기 전, 요청 10개를 다 마칠 수 있을까?</figcaption>
+<div class="columns">
+<div class="cluster"><b>계속 운영 · 10개</b><div class="pods" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="cluster risk"><b>회수 예정 · 10개</b><div class="pods" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>
+<small class="key">네모 하나는 앱 한 개(Pod)입니다. 회수될 서버 세 대에 Pod가 4개, 3개, 3개씩 있습니다. 각 Pod가 긴 요청 하나를 처리 중입니다.</small>
+<div class="interactive" hidden>
+<div class="controls">
+<div class="inputs">
+<div><label for="session">남은 요청 시간 <output for="session">50초</output></label><input id="session" type="range" min="5" max="60" value="50"></div>
+<div><label for="ready">대체 Pod 준비 시간 <output for="ready">60초</output></label><input id="ready" type="range" min="5" max="110" value="60"></div>
+</div>
+<div class="buttons"><button type="button" data-session="50" data-ready="60">기본 상황</button><button type="button" data-session="50" data-ready="67">시한에 딱 맞추면?</button><button type="button" data-session="50" data-ready="85">준비가 늦어지면?</button></div>
+</div>
+<div class="pair"><b>두 개씩 순서대로 종료</b><small>25초마다 다음 두 개 시작</small></div>
+<div class="plot">
+<span></span><div class="axis">0초<b>120초 회수</b></div><small>완료 예정</small>
+<span>1·2번</span><div class="rail" role="img"><i></i><i class="over"></i></div><b></b>
+<span>3·4번</span><div class="rail" role="img"><i></i><i class="over"></i></div><b></b>
+<span>5·6번</span><div class="rail" role="img"><i></i><i class="over"></i></div><b></b>
+<span>7·8번</span><div class="rail" role="img"><i></i><i class="over"></i></div><b></b>
+<span>9·10번</span><div class="rail" role="img"><i></i><i class="over"></i></div><b></b>
+<div class="divider"></div>
+<div class="pair" style="grid-column:1/-1"><b>먼저 10개를 준비하고 함께 종료</b><small>준비 후 신호 전달 3초</small></div>
+<span>1~10번</span><div class="rail" role="img"><i></i><i class="over"></i></div><b></b>
+</div>
+<div class="key"><i></i>남은 요청 처리<i></i>회수로 끊기는 구간</div>
+<div class="outcome" role="status"><b></b><span></span></div>
+<small>경고를 받은 뒤 120초가 남았다고 가정합니다. 막대 시작은 종료 신호를 받은 때, 오른쪽 숫자는 서버가 계속 살아 있다면 요청이 끝날 때입니다. 모든 요청에 같은 시간이 남아 있고, 대체 Pod 10개가 함께 준비된다고 봅니다. 앱의 종료 유예 시간 65초 안에 끝낼 수 있도록 최대 60초까지 조절할 수 있습니다.</small>
+</div>
+<noscript>두 개씩 25초 간격으로 종료하면 마지막 요청은 150초에 끝납니다. 새 Pod 10개를 60초 안에 준비하면 신호 전달 3초와 요청 처리 50초를 더해 113초에 모두 마칠 수 있습니다.</noscript>
+</figure>
+<script defer src="../assets/eks-lab.js"></script>
+
+AWS에서는 가상 서버를 빌려 쓸 수 있습니다. 여기서는 새벽 트래픽을 감당할 12대를 일반 요금 방식인 **온디맨드**로 유지합니다. 낮에 더 필요한 서버는 비용이 저렴한 대신 AWS가 용량을 회수할 수 있는 **Spot**으로 빌립니다. EKS는 이 서버들을 노드라고 부르고, 각 노드에서 앱을 실행하는 단위가 Pod입니다.
+
+위 그림에서 두 개씩만 종료하는 이유는 한 번에 너무 많은 앱이 사라지지 않도록 정한 규칙인 **PodDisruptionBudget(PDB)** 때문입니다. 이번 실습에서는 먼저 대체 Pod 10개를 띄우고, 새 요청을 받을 준비가 됐는지 확인한 다음 기존 Pod에 종료 신호(SIGTERM)를 보냅니다. 기존 Pod는 남아 있던 요청을 마치는 데 시간을 씁니다.
 
 <div class="callout"><strong>검증 범위</strong>직접 설치한 Karpenter와 상태가 없는 HTTP 서비스 한 개를 대상으로 합니다. 노드 3대와 Pod 20개는 모의 테스트 조건입니다. 예제 앱의 SIGTERM 처리는 로컬 컨테이너에서 측정했습니다. 실제 서울 리전의 Spot 확보 시간과 장애 시 요청 성공률은 클러스터에서 별도로 측정해야 합니다.</div>
 
@@ -289,7 +329,7 @@ kubectl -n istio-system port-forward svc/istio-ingressgateway 18080:80
 curl --max-time 75 -i -H 'Host: spot.example.com' http://127.0.0.1:18080/work
 ```
 
-공용 Service는 회수 대상 밖의 Pod로도 요청을 보냅니다. 한 번에 한 요청씩 보내고 응답의 `X-Demo-Pod`가 대상 노드의 Pod인지 확인합니다. 같은 Pod에서 **long request started → SIGTERM → GET /work 200** 순서가 기록되고 클라이언트도 200을 받아야 종료 중 세션이 유지된 사례입니다. 다른 Pod가 응답했거나 신호 전에 끝났다면 해당 시도는 검증에서 제외합니다.
+공용 Service는 회수 대상 밖의 Pod로도 요청을 보냅니다. 한 번에 한 요청씩 보내고 응답의 `X-Demo-Pod`가 대상 노드의 Pod인지 확인합니다. 같은 Pod에서 **long request started → SIGTERM → GET /work 200** 순서가 기록되고 클라이언트도 200을 받아야 종료 중 세션이 유지된 사례입니다. 로그의 시각을 빼서 SIGTERM부터 응답 완료까지 약 50초였는지도 기록합니다. 다른 Pod가 응답했거나 신호 전에 끝났다면 해당 시도는 검증에서 제외합니다.
 
 짧은 요청은 경고 전, 임시 Pod 기동 후, 원본 복구 후에 아래 명령으로 반복합니다. 새 예제 이미지가 응답에 넣는 `X-Demo-Pod` 헤더로 실제 처리한 Pod를 확인합니다.
 
