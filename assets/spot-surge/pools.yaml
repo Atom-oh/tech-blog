@@ -1,0 +1,85 @@
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: base-a
+spec:
+  replicas: 4
+  template:
+    metadata:
+      labels:
+        spot.demo/fleet: web
+    spec:
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: default
+      requirements:
+        - {key: topology.kubernetes.io/zone, operator: In, values: [ap-northeast-2a]}
+        - {key: karpenter.sh/capacity-type, operator: In, values: [on-demand]}
+        - {key: node.kubernetes.io/instance-type, operator: In, values: [m6i.xlarge, m6a.xlarge, m7i.xlarge]}
+---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: base-b
+spec:
+  replicas: 4
+  template:
+    metadata:
+      labels:
+        spot.demo/fleet: web
+    spec:
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: default
+      requirements:
+        - {key: topology.kubernetes.io/zone, operator: In, values: [ap-northeast-2b]}
+        - {key: karpenter.sh/capacity-type, operator: In, values: [on-demand]}
+        - {key: node.kubernetes.io/instance-type, operator: In, values: [m6i.xlarge, m6a.xlarge, m7i.xlarge]}
+---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: base-c
+spec:
+  replicas: 4
+  template:
+    metadata:
+      labels:
+        spot.demo/fleet: web
+    spec:
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: default
+      requirements:
+        - {key: topology.kubernetes.io/zone, operator: In, values: [ap-northeast-2c]}
+        - {key: karpenter.sh/capacity-type, operator: In, values: [on-demand]}
+        - {key: node.kubernetes.io/instance-type, operator: In, values: [m6i.xlarge, m6a.xlarge, m7i.xlarge]}
+---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: burst
+spec:
+  template:
+    metadata:
+      labels:
+        spot.demo/fleet: web
+    spec:
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: default
+      requirements:
+        - {key: topology.kubernetes.io/zone, operator: In, values: [ap-northeast-2a, ap-northeast-2b, ap-northeast-2c]}
+        - {key: karpenter.sh/capacity-type, operator: In, values: [spot]}
+        - {key: kubernetes.io/arch, operator: In, values: [amd64]}
+        - {key: karpenter.k8s.aws/instance-category, operator: In, values: [c, m, r]}
+        - {key: karpenter.k8s.aws/instance-generation, operator: Gt, values: ["5"]}
+  disruption:
+    consolidationPolicy: WhenEmptyOrUnderutilized
+    consolidateAfter: 2m
+    budgets:
+      - nodes: "1"

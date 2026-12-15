@@ -1,0 +1,67 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Parameters:
+  ClusterName:
+    Type: String
+Resources:
+  Warnings:
+    Type: AWS::SQS::Queue
+    Properties:
+      MessageRetentionPeriod: 300
+      SqsManagedSseEnabled: true
+  SpotRule:
+    Type: AWS::Events::Rule
+    Properties:
+      EventPattern:
+        source: [aws.ec2]
+        detail-type: [EC2 Spot Instance Interruption Warning]
+        detail:
+          instance-action: [terminate]
+      Targets:
+        - Id: SpotSurge
+          Arn: !GetAtt Warnings.Arn
+  QueuePolicy:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues: [!Ref Warnings]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: events.amazonaws.com}
+            Action: sqs:SendMessage
+            Resource: !GetAtt Warnings.Arn
+            Condition:
+              ArnEquals:
+                aws:SourceArn: !GetAtt SpotRule.Arn
+  Consumer:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: pods.eks.amazonaws.com}
+            Action: [sts:AssumeRole, sts:TagSession]
+            Condition:
+              StringEquals:
+                aws:RequestTag/kubernetes-namespace: spot-demo
+                aws:RequestTag/kubernetes-service-account: spot-surge
+                aws:RequestTag/eks-cluster-name: !Ref ClusterName
+      Policies:
+        - PolicyName: ReceiveWarnings
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [sqs:ReceiveMessage, sqs:DeleteMessage]
+                Resource: !GetAtt Warnings.Arn
+  Association:
+    Type: AWS::EKS::PodIdentityAssociation
+    Properties:
+      ClusterName: !Ref ClusterName
+      Namespace: spot-demo
+      ServiceAccount: spot-surge
+      RoleArn: !GetAtt Consumer.Arn
+Outputs:
+  QueueUrl:
+    Value: !Ref Warnings

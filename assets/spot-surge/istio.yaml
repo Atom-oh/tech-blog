@@ -1,0 +1,40 @@
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: spot-web
+  namespace: istio-system
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+    - port:
+        number: 80
+        name: http-spot-web
+        protocol: HTTP
+      hosts:
+        - "spot-demo/spot.example.com"
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: spot-web
+  namespace: spot-demo
+spec:
+  hosts: [spot.example.com]
+  gateways: [istio-system/spot-web]
+  http:
+    - name: demo-read
+      match:
+        - method: {exact: GET}
+          uri: {exact: /}
+        - method: {exact: GET}
+          uri: {exact: /work}
+      timeout: 12s
+      retries:
+        attempts: 1
+        perTryTimeout: 5s
+        retryOn: "connect-failure,refused-stream,503"
+      route:
+        - destination:
+            host: web.spot-demo.svc.cluster.local
+            port: {number: 80}
