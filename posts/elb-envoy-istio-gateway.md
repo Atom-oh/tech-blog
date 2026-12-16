@@ -7,6 +7,15 @@ tags: envoy, istio, elb, eks, gateway-api
 
 **ELB for Envoy**를 쓰면 AWS가 Envoy 프록시의 패치와 확장을 맡고, 사용자는 리스너와 라우팅 규칙을 정의합니다. Istio Ingress Gateway의 역할을 어디까지 맡길 수 있을까요? 관리형 Envoy에 설정을 직접 넣으면 경로 재작성, 가중치 라우팅, 요청 제한을 별도 xDS 서버 없이 쓸 수 있습니다. 글의 수치는 도쿄 리전에서 직접 측정한 값입니다. [AWS 출시 공지](https://aws.amazon.com/ko/about-aws/whats-new/2026/11/elastic-load-balancing-for-envoy-generally-available/)
 
+<figure class="video" id="explainer">
+<video controls playsinline preload="none" poster="../assets/videos/elb-envoy-istio-gateway/explainer.jpg" aria-label="새 주문 시스템에 5%만 보낼 수 있을까? ELB for Envoy">
+<source src="../assets/videos/elb-envoy-istio-gateway/explainer.mp4" type="video/mp4">
+<source src="../assets/videos/elb-envoy-istio-gateway/explainer.webm" type="video/webm">
+<a href="../assets/videos/elb-envoy-istio-gateway/explainer.mp4">영상 열기</a>
+</video>
+<figcaption><a href="../assets/videos/elb-envoy-istio-gateway/explainer.mp4">해설 영상 보기</a> · 새 주문 시스템에 5%만 보낼 수 있을까? ELB for Envoy · <a href="../assets/videos/elb-envoy-istio-gateway/explainer.ko.srt">한국어 자막</a></figcaption>
+</figure>
+
 **Istio YAML을 계속 쓸 수 있는 조건은 그 정책을 해석하는 컨트롤 플레인이 대상 프록시에 연결돼 있다는 것입니다.** ELB for Envoy는 `VirtualService`나 `DestinationRule`을 직접 읽지 않습니다. AWS의 EKS 통합을 선택하면 Envoy Gateway가 `Gateway`·`HTTPRoute`와 정책을 xDS로 변환합니다. 이 글에서는 주문 API의 리스너, 경로, subset을 이 모델로 옮깁니다. 예제의 인입 프록시는 파일 기반 xDS로 설정을 읽고, EKS Pod의 사이드카는 istiod에서 설정을 받습니다. [AWS의 Kubernetes 통합](https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/kubernetes.html)
 
 <h2 id="migration">온프레미스 Pod 50개, EKS Pod 10~300개라면</h2>

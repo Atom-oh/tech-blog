@@ -9,6 +9,11 @@ tags: eks, hybrid-nodes, cilium, networking
 
 <p class="lead">EKS Hybrid Nodes Deep Dive 세션의 5부(라이브 데모)를 준비하며 실제 클러스터에서 직접 테스트했습니다. 이 글에는 세션에서 보여 드린 영상 다섯 편의 내용에 더해, 발표에서 다 설명하지 못한 설정과 실패 원인까지 정리했습니다. 수치는 모두 2026년 10월 15일부터 19일 사이에 측정했습니다. 시나리오마다 1~3회만 측정했으므로 작은 차이는 오차로 봐야 합니다.</p>
 
+<figure class="video" id="explainer">
+<iframe src="https://www.youtube-nocookie.com/embed/lL21ANUQvjk?playsinline=1" title="사내망은 멀쩡한데 왜 접속이 안 될까? EKS Hybrid Nodes" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><a href="https://youtu.be/lL21ANUQvjk">YouTube에서 보기</a> · 사내망은 멀쩡한데 왜 접속이 안 될까? EKS Hybrid Nodes</figcaption>
+</figure>
+
 <div class="callout bad"><strong>시뮬레이션 환경입니다</strong>온프렘 서버와 VPN이 없어서, 두 번째 VPC를 Transit Gateway(TGW)로 연결하고 그 안의 EC2를 hybrid node로 등록했습니다. EC2를 hybrid node로 사용하는 방식은 프로덕션에서 지원되지 않습니다. 노드가 조인하면 hybrid node 요금도 부과됩니다. 실제 구성(온프렘 서버, DX 또는 VPN)에서는 노드 CIDR과 호스트만 바뀌지만, 지연과 처리량은 다시 측정해야 합니다.</div>
 
 <div class="callout warn"><strong>먼저 결론: 중요 서비스에는 Hybrid Nodes gateway를 적극 권하지 않습니다</strong>gateway는 클라우드에서 hybrid Pod로 가는 트래픽 전부가 지나는 데이터 경로에 들어가고, 한 번에 리더 하나만 경로를 가집니다. 리더가 바뀌는 3~5초 동안 실제로 요청이 실패했습니다(초당 1회 호출 기준 60회 중 1~2회, ALB 경로 191건 중 1건). gateway 노드를 교체하거나 업그레이드할 때마다 같은 공백이 생길 수 있습니다. 그래서 출발점은 <strong>Pod CIDR을 온프렘에서 라우팅 가능하게 만드는 구성</strong>(VXLAN 유지, masquerade 끔, Cilium BGP로 광고)입니다. 이 구성은 AWS 지원 범위 안이고(AWS 네트워킹 문서도 Pod CIDR을 라우팅 가능하게 만드는 방법으로 Cilium BGP를 권장합니다) 데이터 경로에 gateway가 없습니다. 다만 이 구성 자체는 이번 시험에서 측정하지 않았으므로, 도입 전에 직접 확인해야 합니다. gateway는 Pod CIDR을 온프렘 네트워크에 광고할 수 없을 때의 차선책으로 보고, 사용한다면 아래 2절의 조건을 갖춰야 합니다.</div>

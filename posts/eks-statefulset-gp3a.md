@@ -9,6 +9,11 @@ tags: eks, ebs, opensearch, clickhouse, mysql, postgresql
 
 <p class="lead">PostgreSQL 데이터베이스가 평소에는 디스크의 절반만 씁니다. 한 달에 하루, 큰 테이블을 다시 쓰는 날에는 원본과 새 파일을 동시에 담아야 해서 넉넉한 공간이 필요합니다. <b>그 하루를 위해 나머지 29일에도 빈 공간의 요금을 내야 할까요?</b></p>
 
+<figure class="video" id="explainer">
+<iframe src="https://www.youtube-nocookie.com/embed/bzKGW3z7B4Y?playsinline=1" title="하루만 쓰는 빈 공간도 한 달 치를 낼까? Amazon EBS gp3a" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><a href="https://youtu.be/bzKGW3z7B4Y">YouTube에서 보기</a> · 하루만 쓰는 빈 공간도 한 달 치를 낼까? Amazon EBS gp3a</figcaption>
+</figure>
+
 Amazon EBS는 클라우드 서버에 붙여 쓰는 디스크입니다. <b>gp3</b>는 확보한 크기만큼 매달 요금을 냅니다. <b>gp3a</b>는 저장한 양에 따라 요금이 달라지고 디스크 성능에 대한 요금이 따로 붙습니다. 두 방식 모두 미리 정한 크기까지 쓸 수 있습니다.
 
 <link rel="stylesheet" href="../assets/eks-lab.css">

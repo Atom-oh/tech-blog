@@ -9,6 +9,11 @@ tags: aurora, mysql, rds, failover, multi-az
 
 <p class="lead">Aurora MySQL은 Writer에 문제가 생기면 자동으로 복구하고, 필요할 때 운영자가 직접 Reader를 Writer로 승격할 수도 있습니다. 하지만 “Aurora니까 Multi-AZ다”라는 말만으로 서비스 가용성을 판단하면 중요한 부분을 놓칩니다. 데이터가 여러 AZ에 저장되는 것과, 다른 AZ에서 SQL을 처리할 인스턴스가 준비되어 있는 것은 별개입니다. 이 글에서는 두 가지 Failover의 동작을 데모 영상으로 비교하고, 실제 운영에서 전환과 쓰기 복구를 어떻게 확인할지 정리합니다.</p>
 
+<figure class="video" id="explainer">
+<iframe src="https://www.youtube-nocookie.com/embed/iqz_XZL9Qv8?playsinline=1" title="주문 버튼을 눌렀는데 응답이 없다면? Aurora MySQL Failover" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><a href="https://youtu.be/iqz_XZL9Qv8">YouTube에서 보기</a> · 주문 버튼을 눌렀는데 응답이 없다면? Aurora MySQL Failover</figcaption>
+</figure>
+
 <div class="callout"><strong>글과 영상의 범위</strong>2026년 10월 23일 확인한 AWS 공식 문서를 바탕으로 작성했습니다. 대상은 한 리전 안의 일반 Aurora MySQL DB 클러스터입니다. 아래 두 영상은 동작을 설명하는 <b>시뮬레이션</b>이며 실제 AWS 콘솔·터미널 녹화나 장애 실측이 아닙니다. 영상의 재생 시간은 Failover 소요 시간이 아닙니다. 실제 환경에서 재현할 CLI와 쓰기 관측 스크립트를 함께 제공합니다.</div>
 
 <div class="callout warn"><strong>먼저 알아둘 다섯 가지</strong>

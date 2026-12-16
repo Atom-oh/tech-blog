@@ -9,6 +9,11 @@ tags: ebs, eks, ec2, kubernetes
 
 <p class="lead">배포 직후 요청마다 예외가 발생하고, 재시도할 때마다 긴 스택 트레이스가 남습니다. 로그 수집기의 전송 큐까지 로컬 디스크에 쌓이기 시작합니다. 평소 60 GiB를 쓰던 100 GiB 노드에 분당 2 GiB씩 더 쌓인다면, 여유 공간이 10%로 떨어지기까지 <b>15분</b>밖에 없습니다. 디스크를 600 GiB로 잡아 두면 같은 조건에서 <b>4시간</b>을 확보합니다. 이 여유 공간에 평소 얼마를 지불할지가 gp3와 gp3a를 고르는 기준입니다.</p>
 
+<figure class="video" id="explainer">
+<iframe src="https://www.youtube-nocookie.com/embed/7Y9x60xuvOo?playsinline=1" title="로그가 쏟아지면 얼마나 버틸까? EKS와 EBS gp3a" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><a href="https://youtu.be/7Y9x60xuvOo">YouTube에서 보기</a> · 로그가 쏟아지면 얼마나 버틸까? EKS와 EBS gp3a</figcaption>
+</figure>
+
 <div class="callout"><strong>계산 조건</strong>EC2 기반 EKS Linux 노드 한 대에서 컨테이너 로그, 이미지, 수집기 버퍼가 루트 EBS 파일 시스템을 공유한다고 가정합니다. 시간과 비용은 가상 시나리오로 계산했습니다. 요금은 2026년 12월 14일 확인한 AWS 요금 페이지의 예시 단가이며, 서울 리전 견적은 해당 리전 단가로 다시 계산해야 합니다.</div>
 
 OpenSearch, ClickHouse, MySQL, PostgreSQL을 운영한다면 [후속 글에서 1·2 TiB 데이터 볼륨의 gp3와 gp3a 비용](../eks-statefulset-gp3a/)을 비교할 수 있습니다.

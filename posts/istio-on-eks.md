@@ -9,6 +9,11 @@ tags: istio, service-mesh, eks, ambient
 
 <p class="lead">Istio 문서는 양이 많고, 모드마다 동작이 다릅니다. 이 글은 EKS 기준으로 정리해 둔 Istio 문서 세트를 한 편으로 다시 엮으면서, 판단이 갈리는 지점을 실제 클러스터에서 측정해 덧붙인 것입니다. 같은 echo 서비스를 네 가지 데이터 플레인(메시 없음, sidecar, ambient L4, ambient L7)에 올리고 지연, 프록시 CPU, 롤아웃 중 오류, 인가 정책, outlier detection, 텔레메트리를 비교했습니다. 측정은 2026년 10월 20일과 21일에 했고, 원시 결과와 재현 스크립트를 글 끝에 공개합니다.</p>
 
+<figure class="video" id="explainer">
+<iframe src="https://www.youtube-nocookie.com/embed/e7sqMKqzYJY?playsinline=1" title="고장 난 서버가 있는데 오류가 0건이라고요? EKS에서 실측한 Istio" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><a href="https://youtu.be/e7sqMKqzYJY">YouTube에서 보기</a> · 고장 난 서버가 있는데 오류가 0건이라고요? EKS에서 실측한 Istio</figcaption>
+</figure>
+
 <div class="callout"><strong>시험 환경 요약</strong>EKS 1.36.4, Istio 1.31.2(ambient profile에서 sidecar 주입도 함께 사용), Graviton m7g.xlarge 3대(client 1대, server 2대, 모두 ap-northeast-2a 한 AZ), 부하 도구 fortio 1.76.0. 워크로드는 아무 일도 하지 않는 echo 서버라서, 수치는 "프록시 계층이 더하는 몫"을 보여 줄 뿐 실제 애플리케이션의 지연을 뜻하지 않습니다. 시나리오마다 2~3회만 반복했습니다.</div>
 
 <div class="callout warn"><strong>먼저 결론</strong>

@@ -11,6 +11,15 @@ tags: eks, eks-capabilities, ack, platform-engineering
 
 <p class="lead">ACK(AWS Controllers for Kubernetes)는 S3 버킷이나 SQS 큐 같은 AWS 리소스를 Kubernetes 리소스로 선언하게 해 줍니다. self-managed로 쓰면 서비스마다 컨트롤러를 하나씩 설치하고, 서비스마다 IAM 권한을 연결해야 합니다. EKS Capabilities의 ACK는 이 컨트롤러들을 AWS가 클러스터 밖에서 운영합니다. 이번 편에서는 "컨트롤러 수십 개를 한 번에 맡기면 무엇이 편해지고, 팀별 권한은 어떻게 나누며, OSS와 비교해 무엇을 잃는가"를 확인했습니다. 시리즈 마지막 편이라 Argo CD, kro와 함께 묶은 구성도 다룹니다. 측정은 2026년 10월 21일에 했습니다.</p>
 
+<figure class="video" id="explainer">
+<video controls playsinline preload="none" poster="../assets/videos/eks-capabilities-ack/explainer.jpg" aria-label="같은 곳에서 신청했는데 왜 우리 팀만 거절될까? EKS 관리형 ACK">
+<source src="../assets/videos/eks-capabilities-ack/explainer.mp4" type="video/mp4">
+<source src="../assets/videos/eks-capabilities-ack/explainer.webm" type="video/webm">
+<a href="../assets/videos/eks-capabilities-ack/explainer.mp4">영상 열기</a>
+</video>
+<figcaption><a href="../assets/videos/eks-capabilities-ack/explainer.mp4">해설 영상 보기</a> · 같은 곳에서 신청했는데 왜 우리 팀만 거절될까? EKS 관리형 ACK · <a href="../assets/videos/eks-capabilities-ack/explainer.ko.srt">한국어 자막</a></figcaption>
+</figure>
+
 <div class="callout"><strong>시험 환경 요약</strong>EKS 1.36.4(ap-northeast-2, 기존 VPC의 private 서브넷), 관리형 노드 그룹 m7g.large 2대, 관리형 ACK <code>46.186.1-eks-1</code>(s3 컨트롤러 v1.12.2, sqs v1.7.1), 비교용 self-managed ACK s3 1.13.1, sqs 1.8.2, dynamodb 1.13.1(Helm, EKS Pod Identity). 리소스는 S3 Bucket, SQS Queue, DynamoDB Table(온디맨드)이고, team-a와 team-b 두 네임스페이스에 서로 다른 IAM 역할을 연결했습니다. 시나리오마다 2~3회만 반복했고, drift 복구는 관리형 2회, OSS 1회만 측정했습니다.</div>
 
 <div class="callout warn"><strong>먼저 결론</strong>

@@ -11,6 +11,15 @@ tags: eks, eks-capabilities, kro, platform-engineering
 
 <p class="lead">kro(Kube Resource Orchestrator)는 여러 Kubernetes 리소스를 하나의 API로 묶어 주는 도구입니다. EKS Capabilities로 켜면 kro 컨트롤러가 클러스터 밖 AWS 관리 인프라에서 돌고, 클러스터에는 CRD만 남습니다. 이번 편에서는 "컨트롤러를 AWS에 맡기면 무엇이 달라지고, 무엇은 여전히 내가 챙겨야 하나"를 실제 클러스터에서 확인했습니다. 같은 RGD(ResourceGraphDefinition)와 측정 스크립트를 관리형 kro와 self-managed kro 0.9.4에 번갈아 돌렸고, 3편에서 다룰 ACK와 묶은 구성도 함께 시험했습니다. 측정은 2026년 10월 21일에 했고, 원시 결과와 매니페스트는 글 끝에 공개합니다.</p>
 
+<figure class="video" id="explainer">
+<video controls playsinline preload="none" poster="../assets/videos/eks-capabilities-kro/explainer.jpg" aria-label="자동 배포를 켰는데 왜 앱이 안 뜰까? EKS Capabilities 관리형 kro">
+<source src="../assets/videos/eks-capabilities-kro/explainer.mp4" type="video/mp4">
+<source src="../assets/videos/eks-capabilities-kro/explainer.webm" type="video/webm">
+<a href="../assets/videos/eks-capabilities-kro/explainer.mp4">영상 열기</a>
+</video>
+<figcaption><a href="../assets/videos/eks-capabilities-kro/explainer.mp4">해설 영상 보기</a> · 자동 배포를 켰는데 왜 앱이 안 뜰까? EKS Capabilities 관리형 kro · <a href="../assets/videos/eks-capabilities-kro/explainer.ko.srt">한국어 자막</a></figcaption>
+</figure>
+
 <div class="callout"><strong>시험 환경 요약</strong>EKS 1.36.4(ap-northeast-2, 기존 VPC의 private 서브넷), 관리형 노드 그룹 m7g.large 2대, 관리형 kro <code>0.9.4-eks-1</code>, 비교용 self-managed kro 0.9.4(Helm, <code>registry.k8s.io/kro/charts/kro</code>). 워크로드는 nginx Deployment와 Service를 묶은 RGD 하나와, ACK의 SQS Queue와 DynamoDB Table을 함께 묶은 RGD 하나입니다. 시나리오마다 2~5회만 반복했으므로 1초 안팎의 차이는 오차로 봐야 합니다.</div>
 
 <div class="callout warn"><strong>먼저 결론</strong>

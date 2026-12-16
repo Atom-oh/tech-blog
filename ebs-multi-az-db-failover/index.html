@@ -37,6 +37,15 @@
 <header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>EC2에서 직접 운영하는 MySQL·PostgreSQL, EBS Multi-AZ 볼륨으로 무엇을 얻나: 장애·업그레이드 실측</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-04">2026.12.04</time></span></div><ul class="tags"><li><a href="../tags/index.html#ebs">#ebs</a></li><li><a href="../tags/index.html#multi-az">#multi-az</a></li><li><a href="../tags/index.html#mysql">#mysql</a></li><li><a href="../tags/index.html#postgresql">#postgresql</a></li><li><a href="../tags/index.html#ec2">#ec2</a></li><li><a href="../tags/index.html#failover">#failover</a></li></ul></header>
 <div class="prose"><p class="lead">EC2에 MySQL이나 PostgreSQL을 직접 올려 운영하면 언젠가 노드 하나를 내려야 합니다. 하드웨어 교체 공지가 오거나, 마이너 버전을 올리거나, 인스턴스를 키워야 할 때입니다. 2026년 12월에 나온 EBS Multi-AZ 볼륨은 디스크 쓰기를 다른 AZ에 동기 복제합니다. 그렇다면 DB 복제 없이도 이런 순간을 넘길 수 있을까요? 단일 인스턴스, Multi-AZ 볼륨, DB 동기 복제를 같은 조건으로 만들어 장애와 계획 작업을 반복 측정했습니다. 결론부터 말하면 <b>이미 hot standby 복제를 운영 중이라면 장애 복구 시간(RTO)은 오히려 길어집니다</b>(9~10초 → 78~124초). 대신 복제 없이 한 대로 운영하던 DB에는 다른 AZ에 준비된 데이터, 인스턴스 타입 변경 때의 짧은 중단, 호스트 장애 직후 바로 돌아오는 이중화를 적은 운영 부담으로 더해 줍니다. 반면 마이너 업그레이드는 제자리 재시작이 더 빨랐습니다.</p>
 
+<figure class="video" id="explainer">
+<video controls playsinline preload="none" poster="../assets/videos/ebs-multi-az-db-failover/explainer.jpg" aria-label="데이터를 두 곳에 저장해도 왜 124초나 멈출까? EBS Multi-AZ">
+<source src="../assets/videos/ebs-multi-az-db-failover/explainer.mp4" type="video/mp4">
+<source src="../assets/videos/ebs-multi-az-db-failover/explainer.webm" type="video/webm">
+<a href="../assets/videos/ebs-multi-az-db-failover/explainer.mp4">영상 열기</a>
+</video>
+<figcaption><a href="../assets/videos/ebs-multi-az-db-failover/explainer.mp4">해설 영상 보기</a> · 데이터를 두 곳에 저장해도 왜 124초나 멈출까? EBS Multi-AZ · <a href="../assets/videos/ebs-multi-az-db-failover/explainer.ko.srt">한국어 자막</a></figcaption>
+</figure>
+
 <div class="callout"><strong>측정 환경과 범위</strong>서울 리전(ap-northeast-2)의 2a·2b, DB 노드 r8g.xlarge(4 vCPU, 32 GiB), 데이터 볼륨 gp3 300 GiB·6,000 IOPS·150 MB/s, MySQL 8.4.11과 PostgreSQL 17.11입니다. 구성은 <b>S</b>(단일 인스턴스+스냅샷), <b>M</b>(Multi-AZ 볼륨+standby 인스턴스), <b>R</b>(DB 동기 복제, 참조선)으로 부릅니다. RTO는 <b>쓰기 공백</b>, 곧 클라이언트가 응답받은 쓰기 사이의 가장 긴 간격으로 쟀습니다. 데이터는 MySQL 99 GB(sysbench 20×1,000만 행), PostgreSQL 51 GB(pgbench scale 3,500)로 버퍼 풀보다 큽니다. 비계획 장애는 구성·엔진마다 3회 반복의 중앙값과 범위이고, 계획 작업과 스냅샷 복원은 1~2회입니다. 표마다 횟수를 적었고 원시 기록은 각 표 아래에 연결했습니다. 확인한 공식 문서는 2026년 12월 4일 기준입니다. 실제 AZ 전체 장애는 재현하지 않았고, 그 차이는 <a href="#az-loss">AZ 장애에서 달라지는 점</a>에 따로 정리했습니다.</div>
 
 <div class="callout warn"><strong>먼저 알아둘 다섯 가지</strong>
@@ -711,6 +720,12 @@ def maz_failover(ec2, instance_id, source_az, retry_s=60):
   addEventListener('storage', function (e) { if (e.key === 'color-scheme') apply(e.newValue); });
 })();
 </script>
-
+<script>
+document.querySelectorAll('video').forEach(function (v) {
+  v.addEventListener('play', function () {
+    document.querySelectorAll('video').forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
+  });
+});
+</script>
 </body>
 </html>
