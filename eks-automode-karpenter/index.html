@@ -37,10 +37,38 @@
 <header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>EKS Auto Mode와 Karpenter 1.15를 나란히 돌려 봤습니다: 스케일 아웃, Balanced consolidation, Drift, Spot 중단</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-10-21">2026.10.21</time></span></div><ul class="tags"><li><a href="../tags/index.html#eks">#eks</a></li><li><a href="../tags/index.html#karpenter">#karpenter</a></li><li><a href="../tags/index.html#auto-mode">#auto-mode</a></li><li><a href="../tags/index.html#autoscaling">#autoscaling</a></li></ul></header>
 <div class="prose"><p class="lead">EKS Auto Mode와 Karpenter 세션의 데모 영상을 만들면서, 같은 VPC에 EKS 1.37 클러스터 두 개를 만들어 같은 워크로드를 돌렸습니다. 하나는 EKS Auto Mode, 다른 하나는 Karpenter 1.15.0을 직접 설치한 클러스터입니다. 이 글에는 세션에서 보여 드린 영상 네 편의 내용과 함께, 영상에 담지 못한 설정과 구성 중에 막힌 지점을 정리했습니다. 영상 네 편의 측정은 모두 2026년 10월 20일 UTC 13시 50분부터 14시 25분 사이에 했고, 각 시나리오는 한 번(consolidation은 두 번)씩만 돌렸습니다. 숫자는 동작을 확인하는 용도로만 보시고, 성능 비교로 쓰지 마시기 바랍니다.</p>
 
+<p><link rel="stylesheet" href="../assets/lesson-player.css"></p>
+<figure class="video" id="practice">
+<video controls playsinline preload="none" poster="../assets/videos/eks-automode-karpenter/practice.jpg" aria-label="앱 3개가 왜 한꺼번에 멈췄을까? EKS Karpenter 실습">
+<source src="../assets/videos/eks-automode-karpenter/practice.mp4" type="video/mp4">
+<source src="../assets/videos/eks-automode-karpenter/practice.webm" type="video/webm">
+<a href="../assets/videos/eks-automode-karpenter/practice.mp4">실습 영상 열기</a>
+</video>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/eks-automode-karpenter/practice.mp4">영상 열기</a> · <a href="../assets/videos/eks-automode-karpenter/practice.ko.srt">한국어 자막</a></span></figcaption>
+<details>
+<summary>장면별로 보기</summary>
+<nav aria-label="실습 영상 구간">
+<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=0" data-second="0"><time>00:00</time>사라진 복사본</a>
+<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=42" data-second="42"><time>00:42</time>두 환경 준비하기</a>
+<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=102" data-second="102"><time>01:42</time>서버 선택 조건 맞추기</a>
+<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=160" data-second="160"><time>02:40</time>파드 열 개의 자리</a>
+<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=224" data-second="224"><time>03:44</time>서버를 줄이는 순서</a>
+<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=287" data-second="287"><time>04:47</time>스팟 중단 기록 읽기</a>
+<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=349" data-second="349"><time>05:49</time>공백의 원인 찾기</a>
+<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=412" data-second="412"><time>06:52</time>배치 고치고 검증하기</a>
+<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=444" data-second="444"><time>07:24</time>노드 교체 기록 읽기</a>
+<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=528" data-second="528"><time>08:48</time>실습 정리와 핵심 복습</a>
+</nav>
+</details>
+</figure>
+<details class="short-lesson">
+<summary>요약편 보기 · 1분 21초</summary>
 <figure class="video" id="explainer">
 <iframe src="https://www.youtube-nocookie.com/embed/8yBetU4wf2I?playsinline=1" title="앱을 3개나 띄웠는데 왜 다 멈췄을까? Karpenter와 Spot 중단" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><a href="https://youtu.be/8yBetU4wf2I">YouTube에서 보기</a> · 앱을 3개나 띄웠는데 왜 다 멈췄을까? Karpenter와 Spot 중단</figcaption>
 </figure>
+</details>
+<script defer src="../assets/lesson-player.js"></script>
 
 <div class="callout warn"><strong>먼저 결론: 노드를 고르는 판단은 같고, 차이는 운영 책임과 기본값입니다</strong>같은 NodePool 조건과 같은 Pod 요청에 두 클러스터는 같은 인스턴스 유형을 같은 대수만큼 골랐습니다. Auto Mode 안에서도 판단하는 것은 Karpenter입니다. 실무에서 차이가 나는 부분은 두 가지였습니다. 첫째, <strong>EKS 1.37에서 consolidationPolicy를 비워 두면 Auto Mode는 <code>Balanced</code>, 직접 설치한 Karpenter는 <code>WhenEmptyOrUnderutilized</code>가 들어갑니다.</strong> 정책은 Git에 명시해 두는 편이 안전합니다. 둘째, Spot 중단 처리는 Auto Mode에서는 AWS가 맡고, 직접 운영하면 SQS interruption queue와 EventBridge 규칙을 팀이 구성합니다. 그리고 Karpenter 클러스터에서만 확인한 결과(Auto Mode는 FIS EC2 액션을 지원하지 않습니다)로, Spot 중단 경고를 받자마자 노드를 비웠습니다. 2분을 기다려 주지 않으므로, Spot에서 버티는 힘은 replica를 여러 노드에 나눠 두는 배치에서 나옵니다.</div>
 

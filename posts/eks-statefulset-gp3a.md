@@ -9,10 +9,41 @@ tags: eks, ebs, opensearch, clickhouse, mysql, postgresql
 
 <p class="lead">PostgreSQL 데이터베이스가 평소에는 디스크의 절반만 씁니다. 한 달에 하루, 큰 테이블을 다시 쓰는 날에는 원본과 새 파일을 동시에 담아야 해서 넉넉한 공간이 필요합니다. <b>그 하루를 위해 나머지 29일에도 빈 공간의 요금을 내야 할까요?</b></p>
 
+<link rel="stylesheet" href="../assets/lesson-player.css">
+<figure class="video" id="practice">
+<video controls playsinline preload="none" poster="../assets/videos/eks-statefulset-gp3a/practice.jpg" aria-label="하루만 더 쓰는 디스크, 얼마나 아낄까? EKS gp3a 요금 계산 실습">
+<source src="../assets/videos/eks-statefulset-gp3a/practice.mp4" type="video/mp4">
+<source src="../assets/videos/eks-statefulset-gp3a/practice.webm" type="video/webm">
+<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4">실습 영상 열기</a>
+</video>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/eks-statefulset-gp3a/practice.mp4">영상 열기</a> · <a href="../assets/videos/eks-statefulset-gp3a/practice.ko.srt">한국어 자막</a></span></figcaption>
+<details>
+<summary>장면별로 보기</summary>
+<nav aria-label="실습 영상 구간">
+<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=0" data-second="0"><time>00:00</time>하루만 필요한 공간</a>
+<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=42" data-second="42"><time>00:42</time>계산기 준비하기</a>
+<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=104" data-second="104"><time>01:44</time>저장료와 성능료</a>
+<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=165" data-second="165"><time>02:45</time>하루치 요금 계산</a>
+<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=224" data-second="224"><time>03:44</time>할당량 바꿔 보기</a>
+<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=287" data-second="287"><time>04:47</time>내 볼륨 찾아보기</a>
+<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=345" data-second="345"><time>05:45</time>삭제와 요금의 시차</a>
+<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=403" data-second="403"><time>06:43</time>새 볼륨 설정 읽기</a>
+<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=463" data-second="463"><time>07:43</time>성능을 높인 달의 견적</a>
+<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=515" data-second="515"><time>08:35</time>정리와 마지막 문제</a>
+</nav>
+</details>
+</figure>
+<details class="short-lesson">
+<summary>요약편 보기 · 1분 32초</summary>
 <figure class="video" id="explainer">
 <iframe src="https://www.youtube-nocookie.com/embed/bzKGW3z7B4Y?playsinline=1" title="하루만 쓰는 빈 공간도 한 달 치를 낼까? Amazon EBS gp3a" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><a href="https://youtu.be/bzKGW3z7B4Y">YouTube에서 보기</a> · 하루만 쓰는 빈 공간도 한 달 치를 낼까? Amazon EBS gp3a</figcaption>
 </figure>
+</details>
+<script defer src="../assets/lesson-player.js"></script>
+
+<p>영상에서 말하는 초록색과 주황색 막대는 이 글의 요금 계산기에서 확인할 수 있습니다.</p>
+
 
 Amazon EBS는 클라우드 서버에 붙여 쓰는 디스크입니다. <b>gp3</b>는 확보한 크기만큼 매달 요금을 냅니다. <b>gp3a</b>는 저장한 양에 따라 요금이 달라지고 디스크 성능에 대한 요금이 따로 붙습니다. 두 방식 모두 미리 정한 크기까지 쓸 수 있습니다.
 

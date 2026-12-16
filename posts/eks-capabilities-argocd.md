@@ -11,10 +11,38 @@ tags: eks, eks-capabilities, argocd, gitops
 
 <p class="lead">EKS Capabilities는 Argo CD, kro, ACK를 AWS가 클러스터 밖에서 운영해 주는 기능입니다. 세 가지를 한 편에 다 넣으면 비교가 흐려져서 세 편으로 나눴고, 이번 편은 Argo CD입니다. 궁금했던 것은 "Argo CD를 클러스터 밖으로 빼면 무엇이 편해지고, 무엇이 막히는가"입니다. 관리형 Argo CD를 만들어 GitHub 저장소의 앱을 동기화하고, 같은 클러스터에 self-managed Argo CD 3.4.6(관리형과 같은 버전)을 설치해 같은 시나리오를 반복했습니다. 측정은 2026년 10월 21일에 했고, 원시 결과와 매니페스트는 글 끝에 공개합니다.</p>
 
+<link rel="stylesheet" href="../assets/lesson-player.css">
+<figure class="video" id="practice">
+<video controls playsinline preload="none" poster="../assets/videos/eks-capabilities-argocd/practice.jpg" aria-label="깃허브에 올린 설정이 왜 늦게 반영될까? EKS 관리형 Argo CD 실습">
+<source src="../assets/videos/eks-capabilities-argocd/practice.mp4" type="video/mp4">
+<source src="../assets/videos/eks-capabilities-argocd/practice.webm" type="video/webm">
+<a href="../assets/videos/eks-capabilities-argocd/practice.mp4">실습 영상 열기</a>
+</video>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/eks-capabilities-argocd/practice.mp4">영상 열기</a> · <a href="../assets/videos/eks-capabilities-argocd/practice.ko.srt">한국어 자막</a></span></figcaption>
+<details>
+<summary>장면별로 보기</summary>
+<nav aria-label="실습 영상 구간">
+<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=0" data-second="0"><time>00:00</time>기다림의 정체</a>
+<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=43" data-second="43"><time>00:43</time>실습 환경 준비</a>
+<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=102" data-second="102"><time>01:42</time>관리형 기능 생성</a>
+<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=164" data-second="164"><time>02:44</time>배포 대상 연결</a>
+<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=223" data-second="223"><time>03:43</time>첫 배포 진단</a>
+<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=283" data-second="283"><time>04:43</time>기본 폴링 실험</a>
+<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=347" data-second="347"><time>05:47</time>웹훅 연결 실험</a>
+<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=396" data-second="396"><time>06:36</time>웹훅 결과 검증</a>
+<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=429" data-second="429"><time>07:09</time>자동 복구 시간 읽기</a>
+<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=532" data-second="532"><time>08:52</time>실습 정리와 결론</a>
+</nav>
+</details>
+</figure>
+<details class="short-lesson">
+<summary>요약편 보기 · 1분 24초</summary>
 <figure class="video" id="explainer">
 <iframe src="https://www.youtube-nocookie.com/embed/D5edHKKODF0?playsinline=1" title="앱 설정 하나 바꿨는데 왜 이렇게 오래 걸릴까? EKS 관리형 Argo CD" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><a href="https://youtu.be/D5edHKKODF0">YouTube에서 보기</a> · 앱 설정 하나 바꿨는데 왜 이렇게 오래 걸릴까? EKS 관리형 Argo CD</figcaption>
 </figure>
+</details>
+<script defer src="../assets/lesson-player.js"></script>
 
 <div class="callout"><strong>시험 환경 요약</strong>EKS 1.36.4(ap-northeast-2, 기존 VPC의 private 서브넷), 관리형 노드 그룹 m7g.large 2대, 관리형 Argo CD <code>3.4.6-eks-2</code>, 비교용 self-managed Argo CD 3.4.6(Helm 차트 10.2.2, 기본값). Git 저장소는 GitHub 공개 저장소이고, 앱은 nginx Deployment 하나와 ApplicationSet으로 만든 같은 앱 5개, 2편과 3편에서 쓴 kro, ACK 리소스입니다. 시나리오마다 3회만 반복했으므로 1초 안팎의 차이는 오차로 봐야 합니다.</div>
 

@@ -9,6 +9,31 @@ tags: ebs, multi-az, mysql, postgresql, ec2, failover
 
 <p class="lead">EC2에 MySQL이나 PostgreSQL을 직접 올려 운영하면 언젠가 노드 하나를 내려야 합니다. 하드웨어 교체 공지가 오거나, 마이너 버전을 올리거나, 인스턴스를 키워야 할 때입니다. 2026년 12월에 나온 EBS Multi-AZ 볼륨은 디스크 쓰기를 다른 AZ에 동기 복제합니다. 그렇다면 DB 복제 없이도 이런 순간을 넘길 수 있을까요? 단일 인스턴스, Multi-AZ 볼륨, DB 동기 복제를 같은 조건으로 만들어 장애와 계획 작업을 반복 측정했습니다. 결론부터 말하면 <b>이미 hot standby 복제를 운영 중이라면 장애 복구 시간(RTO)은 오히려 길어집니다</b>(9~10초 → 78~124초). 대신 복제 없이 한 대로 운영하던 DB에는 다른 AZ에 준비된 데이터, 인스턴스 타입 변경 때의 짧은 중단, 호스트 장애 직후 바로 돌아오는 이중화를 적은 운영 부담으로 더해 줍니다. 반면 마이너 업그레이드는 제자리 재시작이 더 빨랐습니다.</p>
 
+<link rel="stylesheet" href="../assets/lesson-player.css">
+<figure class="video" id="practice">
+<video controls playsinline preload="none" poster="../assets/videos/ebs-multi-az-db-failover/practice.jpg" aria-label="디스크를 복제해도 왜 124초나 멈출까? EBS Multi-AZ 실습">
+<source src="../assets/videos/ebs-multi-az-db-failover/practice.mp4" type="video/mp4">
+<source src="../assets/videos/ebs-multi-az-db-failover/practice.webm" type="video/webm">
+<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4">실습 영상 열기</a>
+</video>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4">영상 열기</a> · <a href="../assets/videos/ebs-multi-az-db-failover/practice.ko.srt">한국어 자막</a></span></figcaption>
+<details>
+<summary>장면별로 보기</summary>
+<nav aria-label="실습 영상 구간">
+<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=0" data-second="0"><time>00:00</time>주문이 멈춘 순간</a>
+<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=41" data-second="41"><time>00:41</time>실험 환경 맞추기</a>
+<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=100" data-second="100"><time>01:40</time>설정 파일 따라 읽기</a>
+<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=159" data-second="159"><time>02:39</time>주문 기록 추적하기</a>
+<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=219" data-second="219"><time>03:39</time>장애 전환 따라가기</a>
+<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=283" data-second="283"><time>04:43</time>복구 시간 계산하기</a>
+<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=364" data-second="364"><time>06:04</time>다른 구성과 대조하기</a>
+<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=427" data-second="427"><time>07:07</time>장부 두 권 다시 맞추기</a>
+<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=511" data-second="511"><time>08:31</time>운영 판단과 마무리</a>
+</nav>
+</details>
+</figure>
+<details class="short-lesson">
+<summary>요약편 보기 · 1분 37초</summary>
 <figure class="video" id="explainer">
 <video controls playsinline preload="none" poster="../assets/videos/ebs-multi-az-db-failover/explainer.jpg" aria-label="데이터를 두 곳에 저장해도 왜 124초나 멈출까? EBS Multi-AZ">
 <source src="../assets/videos/ebs-multi-az-db-failover/explainer.mp4" type="video/mp4">
@@ -17,6 +42,8 @@ tags: ebs, multi-az, mysql, postgresql, ec2, failover
 </video>
 <figcaption><a href="../assets/videos/ebs-multi-az-db-failover/explainer.mp4">해설 영상 보기</a> · 데이터를 두 곳에 저장해도 왜 124초나 멈출까? EBS Multi-AZ · <a href="../assets/videos/ebs-multi-az-db-failover/explainer.ko.srt">한국어 자막</a></figcaption>
 </figure>
+</details>
+<script defer src="../assets/lesson-player.js"></script>
 
 <div class="callout"><strong>측정 환경과 범위</strong>서울 리전(ap-northeast-2)의 2a·2b, DB 노드 r8g.xlarge(4 vCPU, 32 GiB), 데이터 볼륨 gp3 300 GiB·6,000 IOPS·150 MB/s, MySQL 8.4.11과 PostgreSQL 17.11입니다. 구성은 <b>S</b>(단일 인스턴스+스냅샷), <b>M</b>(Multi-AZ 볼륨+standby 인스턴스), <b>R</b>(DB 동기 복제, 참조선)으로 부릅니다. RTO는 <b>쓰기 공백</b>, 곧 클라이언트가 응답받은 쓰기 사이의 가장 긴 간격으로 쟀습니다. 데이터는 MySQL 99 GB(sysbench 20×1,000만 행), PostgreSQL 51 GB(pgbench scale 3,500)로 버퍼 풀보다 큽니다. 비계획 장애는 구성·엔진마다 3회 반복의 중앙값과 범위이고, 계획 작업과 스냅샷 복원은 1~2회입니다. 표마다 횟수를 적었고 원시 기록은 각 표 아래에 연결했습니다. 확인한 공식 문서는 2026년 12월 4일 기준입니다. 실제 AZ 전체 장애는 재현하지 않았고, 그 차이는 <a href="#az-loss">AZ 장애에서 달라지는 점</a>에 따로 정리했습니다.</div>
 

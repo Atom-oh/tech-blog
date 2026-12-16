@@ -36,6 +36,31 @@
 <article>
 <header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>ELB for Envoy가 Istio Ingress Gateway를 대체할 수 있을까?</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-11-26">2026.11.26</time></span></div><ul class="tags"><li><a href="../tags/index.html#envoy">#envoy</a></li><li><a href="../tags/index.html#istio">#istio</a></li><li><a href="../tags/index.html#elb">#elb</a></li><li><a href="../tags/index.html#eks">#eks</a></li><li><a href="../tags/index.html#gateway-api">#gateway-api</a></li></ul></header>
 <div class="prose"><p><strong>ELB for Envoy</strong>를 쓰면 AWS가 Envoy 프록시의 패치와 확장을 맡고, 사용자는 리스너와 라우팅 규칙을 정의합니다. Istio Ingress Gateway의 역할을 어디까지 맡길 수 있을까요? 관리형 Envoy에 설정을 직접 넣으면 경로 재작성, 가중치 라우팅, 요청 제한을 별도 xDS 서버 없이 쓸 수 있습니다. 글의 수치는 도쿄 리전에서 직접 측정한 값입니다. <a href="https://aws.amazon.com/ko/about-aws/whats-new/2026/11/elastic-load-balancing-for-envoy-generally-available/">AWS 출시 공지</a></p>
+<p><link rel="stylesheet" href="../assets/lesson-player.css"></p>
+<figure class="video" id="practice">
+<video controls playsinline preload="none" poster="../assets/videos/elb-envoy-istio-gateway/practice.jpg" aria-label="새 주문은 5%만 보낼 수 있을까? ELB for Envoy 실습">
+<source src="../assets/videos/elb-envoy-istio-gateway/practice.mp4" type="video/mp4">
+<source src="../assets/videos/elb-envoy-istio-gateway/practice.webm" type="video/webm">
+<a href="../assets/videos/elb-envoy-istio-gateway/practice.mp4">실습 영상 열기</a>
+</video>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/elb-envoy-istio-gateway/practice.mp4">영상 열기</a> · <a href="../assets/videos/elb-envoy-istio-gateway/practice.ko.srt">한국어 자막</a></span></figcaption>
+<details>
+<summary>장면별로 보기</summary>
+<nav aria-label="실습 영상 구간">
+<a href="../assets/videos/elb-envoy-istio-gateway/practice.mp4#t=0" data-second="0"><time>00:00</time>첫날의 주문</a>
+<a href="../assets/videos/elb-envoy-istio-gateway/practice.mp4#t=43" data-second="43"><time>00:43</time>파드 수로 계산하기</a>
+<a href="../assets/videos/elb-envoy-istio-gateway/practice.mp4#t=105" data-second="105"><time>01:45</time>분배 설정 읽기</a>
+<a href="../assets/videos/elb-envoy-istio-gateway/practice.mp4#t=166" data-second="166"><time>02:46</time>실측 기록 검산</a>
+<a href="../assets/videos/elb-envoy-istio-gateway/practice.mp4#t=241" data-second="241"><time>04:01</time>주문 규칙 옮기기</a>
+<a href="../assets/videos/elb-envoy-istio-gateway/practice.mp4#t=319" data-second="319"><time>05:19</time>가중치 검증</a>
+<a href="../assets/videos/elb-envoy-istio-gateway/practice.mp4#t=382" data-second="382"><time>06:22</time>응답으로 판단하기</a>
+<a href="../assets/videos/elb-envoy-istio-gateway/practice.mp4#t=446" data-second="446"><time>07:26</time>요청 제한 위치 찾기</a>
+<a href="../assets/videos/elb-envoy-istio-gateway/practice.mp4#t=511" data-second="511"><time>08:31</time>되돌리기와 연습</a>
+</nav>
+</details>
+</figure>
+<details class="short-lesson">
+<summary>요약편 보기 · 1분 31초</summary>
 <figure class="video" id="explainer">
 <video controls playsinline preload="none" poster="../assets/videos/elb-envoy-istio-gateway/explainer.jpg" aria-label="새 주문 시스템에 5%만 보낼 수 있을까? ELB for Envoy">
 <source src="../assets/videos/elb-envoy-istio-gateway/explainer.mp4" type="video/mp4">
@@ -44,6 +69,8 @@
 </video>
 <figcaption><a href="../assets/videos/elb-envoy-istio-gateway/explainer.mp4">해설 영상 보기</a> · 새 주문 시스템에 5%만 보낼 수 있을까? ELB for Envoy · <a href="../assets/videos/elb-envoy-istio-gateway/explainer.ko.srt">한국어 자막</a></figcaption>
 </figure>
+</details>
+<script defer src="../assets/lesson-player.js"></script>
 
 <p><strong>Istio YAML을 계속 쓸 수 있는 조건은 그 정책을 해석하는 컨트롤 플레인이 대상 프록시에 연결돼 있다는 것입니다.</strong> ELB for Envoy는 <code>VirtualService</code>나 <code>DestinationRule</code>을 직접 읽지 않습니다. AWS의 EKS 통합을 선택하면 Envoy Gateway가 <code>Gateway</code>·<code>HTTPRoute</code>와 정책을 xDS로 변환합니다. 이 글에서는 주문 API의 리스너, 경로, subset을 이 모델로 옮깁니다. 예제의 인입 프록시는 파일 기반 xDS로 설정을 읽고, EKS Pod의 사이드카는 istiod에서 설정을 받습니다. <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/kubernetes.html">AWS의 Kubernetes 통합</a></p>
 <h2 id="migration">온프레미스 Pod 50개, EKS Pod 10~300개라면</h2>

@@ -39,6 +39,32 @@
 
 <p class="lead">ACK(AWS Controllers for Kubernetes)는 S3 버킷이나 SQS 큐 같은 AWS 리소스를 Kubernetes 리소스로 선언하게 해 줍니다. self-managed로 쓰면 서비스마다 컨트롤러를 하나씩 설치하고, 서비스마다 IAM 권한을 연결해야 합니다. EKS Capabilities의 ACK는 이 컨트롤러들을 AWS가 클러스터 밖에서 운영합니다. 이번 편에서는 "컨트롤러 수십 개를 한 번에 맡기면 무엇이 편해지고, 팀별 권한은 어떻게 나누며, OSS와 비교해 무엇을 잃는가"를 확인했습니다. 시리즈 마지막 편이라 Argo CD, kro와 함께 묶은 구성도 다룹니다. 측정은 2026년 10월 21일에 했습니다.</p>
 
+<p><link rel="stylesheet" href="../assets/lesson-player.css"></p>
+<figure class="video" id="practice">
+<video controls playsinline preload="none" poster="../assets/videos/eks-capabilities-ack/practice.jpg" aria-label="쿠버네티스에 적은 설정은 저절로 돌아올까? EKS 관리형 ACK 실습">
+<source src="../assets/videos/eks-capabilities-ack/practice.mp4" type="video/mp4">
+<source src="../assets/videos/eks-capabilities-ack/practice.webm" type="video/webm">
+<a href="../assets/videos/eks-capabilities-ack/practice.mp4">실습 영상 열기</a>
+</video>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/eks-capabilities-ack/practice.mp4">영상 열기</a> · <a href="../assets/videos/eks-capabilities-ack/practice.ko.srt">한국어 자막</a></span></figcaption>
+<details>
+<summary>장면별로 보기</summary>
+<nav aria-label="실습 영상 구간">
+<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=0" data-second="0"><time>00:00</time>주문 대기열의 비밀</a>
+<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=42" data-second="42"><time>00:42</time>실습 환경 준비</a>
+<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=100" data-second="100"><time>01:40</time>관리형 기능 켜기</a>
+<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=162" data-second="162"><time>02:42</time>대기열 신청하기</a>
+<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=222" data-second="222"><time>03:42</time>동기화 결과 읽기</a>
+<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=285" data-second="285"><time>04:45</time>설정이 어긋난 순간</a>
+<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=348" data-second="348"><time>05:48</time>복구 원인 추적</a>
+<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=394" data-second="394"><time>06:34</time>관리 주체 바꾸기</a>
+<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=496" data-second="496"><time>08:16</time>복구 원인 추적</a>
+<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=513" data-second="513"><time>08:33</time>실습 마무리</a>
+</nav>
+</details>
+</figure>
+<details class="short-lesson">
+<summary>요약편 보기 · 1분 26초</summary>
 <figure class="video" id="explainer">
 <video controls playsinline preload="none" poster="../assets/videos/eks-capabilities-ack/explainer.jpg" aria-label="같은 곳에서 신청했는데 왜 우리 팀만 거절될까? EKS 관리형 ACK">
 <source src="../assets/videos/eks-capabilities-ack/explainer.mp4" type="video/mp4">
@@ -47,6 +73,10 @@
 </video>
 <figcaption><a href="../assets/videos/eks-capabilities-ack/explainer.mp4">해설 영상 보기</a> · 같은 곳에서 신청했는데 왜 우리 팀만 거절될까? EKS 관리형 ACK · <a href="../assets/videos/eks-capabilities-ack/explainer.ko.srt">한국어 자막</a></figcaption>
 </figure>
+</details>
+<script defer src="../assets/lesson-player.js"></script>
+
+<p>실습의 관리형 전환 예에서 직접 설치한 세 서비스 계정에는 같은 IAM 역할 하나를 연결했습니다.</p>
 
 <div class="callout"><strong>시험 환경 요약</strong>EKS 1.36.4(ap-northeast-2, 기존 VPC의 private 서브넷), 관리형 노드 그룹 m7g.large 2대, 관리형 ACK <code>46.186.1-eks-1</code>(s3 컨트롤러 v1.12.2, sqs v1.7.1), 비교용 self-managed ACK s3 1.13.1, sqs 1.8.2, dynamodb 1.13.1(Helm, EKS Pod Identity). 리소스는 S3 Bucket, SQS Queue, DynamoDB Table(온디맨드)이고, team-a와 team-b 두 네임스페이스에 서로 다른 IAM 역할을 연결했습니다. 시나리오마다 2~3회만 반복했고, drift 복구는 관리형 2회, OSS 1회만 측정했습니다.</div>
 

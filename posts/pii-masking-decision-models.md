@@ -9,10 +9,38 @@ tags: genai, pii, gemma, strands, vllm, benchmark
 
 <p class="lead">금융 데모 부스에서 돌리는 문서 분석 파이프라인은 OCR 결과에서 개인정보를 찾아 토큰으로 바꾼 뒤에야 분석 LLM에 넘깁니다. 이 개인정보 탐지 단계(Stage 3)는 지금 QLoRA로 조정한 Gemma 4 26B-A4B가 L40S 한 장에서 맡고 있습니다. 최근 RAGTruth 환각 검출 실험에서 Strands Decider v2가 질문 하나에 0.05~0.13초로 답하는 것을 보고, 더 가벼운 판정 모델로 이 단계를 바꾸거나 보강할 수 있는지 궁금해졌습니다. 그래서 2026년 11월 25일에 L40S 한 장에서 두 가지를 측정했습니다. 첫째, 추출 모델(Gemma 4 26B-A4B, Qwen3-8B)을 미세 조정 전후로 비교했습니다. 둘째, 예/아니오 판정을 같은 크기의 일반 Gemma 4와 Strands Decider v2로 학습 전후에 비교했습니다(12B는 학습 전만). 운영 Gemma를 판정기로 쓴 기준선도 함께 봤습니다. 문서와 개인정보는 모두 LLM이 지어낸 가짜이고, 운영 적용 전에 방향을 잡기 위한 개발 단계 측정입니다.</p>
 
+<link rel="stylesheet" href="../assets/lesson-player.css">
+<figure class="video" id="practice">
+<video controls playsinline preload="none" poster="../assets/videos/pii-masking-decision-models/practice.jpg" aria-label="보험 서류에 남은 이름도 찾을까? Strands Decider v2 실습">
+<source src="../assets/videos/pii-masking-decision-models/practice.mp4" type="video/mp4">
+<source src="../assets/videos/pii-masking-decision-models/practice.webm" type="video/webm">
+<a href="../assets/videos/pii-masking-decision-models/practice.mp4">실습 영상 열기</a>
+</video>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/pii-masking-decision-models/practice.mp4">영상 열기</a> · <a href="../assets/videos/pii-masking-decision-models/practice.ko.srt">한국어 자막</a></span></figcaption>
+<details>
+<summary>장면별로 보기</summary>
+<nav aria-label="실습 영상 구간">
+<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=0" data-second="0"><time>00:00</time>이름이 남은 이유</a>
+<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=44" data-second="44"><time>00:44</time>실험 재료 준비</a>
+<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=105" data-second="105"><time>01:45</time>가릴 값 찾아내기</a>
+<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=166" data-second="166"><time>02:46</time>판정할 입력 만들기</a>
+<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=226" data-second="226"><time>03:46</time>정답과 점수 비교</a>
+<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=286" data-second="286"><time>04:46</time>직접 성적 계산하기</a>
+<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=348" data-second="348"><time>05:48</time>결과를 진단하는 법</a>
+<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=411" data-second="411"><time>06:51</time>현장에 적용해 보기</a>
+<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=426" data-second="426"><time>07:06</time>상담 자료 검색용 정제본 만들기</a>
+<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=530" data-second="530"><time>08:50</time>마지막 문제와 정리</a>
+</nav>
+</details>
+</figure>
+<details class="short-lesson">
+<summary>요약편 보기 · 1분 41초</summary>
 <figure class="video" id="explainer">
 <iframe src="https://www.youtube-nocookie.com/embed/Rdt55Q13cl4?playsinline=1" title="보험 서류에 내 이름이 남았을까? Strands Decider v2" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><a href="https://youtu.be/Rdt55Q13cl4">YouTube에서 보기</a> · 보험 서류에 내 이름이 남았을까? Strands Decider v2</figcaption>
 </figure>
+</details>
+<script defer src="../assets/lesson-player.js"></script>
 
 <div class="callout warn"><strong>먼저 결론: 값을 찾아 가리는 일은 미세 조정한 생성 LLM이, 예/아니오는 학습 데이터가 없을 때 판정 모델이 유리했습니다</strong><strong>추출.</strong> Stage 3에서 가릴 문자열을 찾는 두 생성 LLM은 모두 미세 조정의 효과가 컸습니다. 게이트를 통과한 문서에 남은 개인정보 글자는 Qwen3-8B가 1,369자에서 119자로, Gemma 4 26B-A4B가 422자에서 26자로 줄었습니다. 출력 토큰이 줄어 문서당 지연도 짧아졌습니다. <strong>예/아니오 판정.</strong> 학습 없이 쓰면 판정 모델이 같은 크기의 일반 Gemma 4보다 대체로 나았습니다(E2B의 유출 검사만 차이 없음). E4B 기준으로 후보 구간 판정은 98.2% 대 79.8%, 마스킹 후 유출 검사는 92.7% 대 66.3%(balanced accuracy)이고, 12B는 99.3% 대 97.4%, 95.7% 대 86.8%였습니다. 같은 합성 학습 데이터 8,144행으로 학습하면 일반 LLM LoRA와 Decider 학습이 모두 98~100%에 이르러, 이 평가셋으로는 둘을 가를 수 없었습니다. 학습한 Decider는 문턱값을 0.5로 둬도 정확도가 그대로였습니다. 정리하면, 판정 모델의 강점은 학습 데이터 없이도 바로 쓸 수 있다는 데 있습니다. 데이터가 있으면 일반 LLM도 이 평가셋의 천장 근처까지 올라왔습니다. 운영 파이프라인은 바꾸지 않았고, 모두 합성 문서로 한 오프라인 측정입니다.</div>
 

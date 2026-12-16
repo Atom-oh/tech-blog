@@ -9,10 +9,37 @@ tags: aurora, mysql, rds, failover, multi-az
 
 <p class="lead">Aurora MySQL은 Writer에 문제가 생기면 자동으로 복구하고, 필요할 때 운영자가 직접 Reader를 Writer로 승격할 수도 있습니다. 하지만 “Aurora니까 Multi-AZ다”라는 말만으로 서비스 가용성을 판단하면 중요한 부분을 놓칩니다. 데이터가 여러 AZ에 저장되는 것과, 다른 AZ에서 SQL을 처리할 인스턴스가 준비되어 있는 것은 별개입니다. 이 글에서는 두 가지 Failover의 동작을 데모 영상으로 비교하고, 실제 운영에서 전환과 쓰기 복구를 어떻게 확인할지 정리합니다.</p>
 
+<link rel="stylesheet" href="../assets/lesson-player.css">
+<figure class="video" id="practice">
+<video controls playsinline preload="none" poster="../assets/videos/aurora-mysql-failover/practice.jpg" aria-label="주문 도중 연결이 끊기면 저장됐을까? Aurora MySQL 장애 전환 실습">
+<source src="../assets/videos/aurora-mysql-failover/practice.mp4" type="video/mp4">
+<source src="../assets/videos/aurora-mysql-failover/practice.webm" type="video/webm">
+<a href="../assets/videos/aurora-mysql-failover/practice.mp4">실습 영상 열기</a>
+</video>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/aurora-mysql-failover/practice.mp4">영상 열기</a> · <a href="../assets/videos/aurora-mysql-failover/practice.ko.srt">한국어 자막</a></span></figcaption>
+<details>
+<summary>장면별로 보기</summary>
+<nav aria-label="실습 영상 구간">
+<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=0" data-second="0"><time>00:00</time>사라진 주문 응답</a>
+<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=44" data-second="44"><time>00:44</time>쓰기 담당의 교대</a>
+<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=105" data-second="105"><time>01:45</time>실습 환경 점검</a>
+<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=165" data-second="165"><time>02:45</time>접속과 기록 준비</a>
+<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=227" data-second="227"><time>03:47</time>쓰기 관측 시작</a>
+<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=288" data-second="288"><time>04:48</time>수동 전환 따라가기</a>
+<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=349" data-second="349"><time>05:49</time>복구 기록 해석</a>
+<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=413" data-second="413"><time>06:53</time>주문 내역의 읽기 경로</a>
+<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=515" data-second="515"><time>08:35</time>주문 결과 판정</a>
+</nav>
+</details>
+</figure>
+<details class="short-lesson">
+<summary>요약편 보기 · 1분 27초</summary>
 <figure class="video" id="explainer">
 <iframe src="https://www.youtube-nocookie.com/embed/iqz_XZL9Qv8?playsinline=1" title="주문 버튼을 눌렀는데 응답이 없다면? Aurora MySQL Failover" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><a href="https://youtu.be/iqz_XZL9Qv8">YouTube에서 보기</a> · 주문 버튼을 눌렀는데 응답이 없다면? Aurora MySQL Failover</figcaption>
 </figure>
+</details>
+<script defer src="../assets/lesson-player.js"></script>
 
 <div class="callout"><strong>글과 영상의 범위</strong>2026년 10월 23일 확인한 AWS 공식 문서를 바탕으로 작성했습니다. 대상은 한 리전 안의 일반 Aurora MySQL DB 클러스터입니다. 아래 두 영상은 동작을 설명하는 <b>시뮬레이션</b>이며 실제 AWS 콘솔·터미널 녹화나 장애 실측이 아닙니다. 영상의 재생 시간은 Failover 소요 시간이 아닙니다. 실제 환경에서 재현할 CLI와 쓰기 관측 스크립트를 함께 제공합니다.</div>
 

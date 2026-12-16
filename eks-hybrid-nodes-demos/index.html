@@ -37,10 +37,37 @@
 <header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>EKS Hybrid Nodes를 직접 돌려 봤습니다: gateway를 아껴 써야 하는 이유부터 SNAT 없는 연결, PrivateLink, 링크 단절까지</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-10-19">2026.10.19</time></span></div><ul class="tags"><li><a href="../tags/index.html#eks">#eks</a></li><li><a href="../tags/index.html#hybrid-nodes">#hybrid-nodes</a></li><li><a href="../tags/index.html#cilium">#cilium</a></li><li><a href="../tags/index.html#networking">#networking</a></li></ul></header>
 <div class="prose"><p class="lead">EKS Hybrid Nodes Deep Dive 세션의 5부(라이브 데모)를 준비하며 실제 클러스터에서 직접 테스트했습니다. 이 글에는 세션에서 보여 드린 영상 다섯 편의 내용에 더해, 발표에서 다 설명하지 못한 설정과 실패 원인까지 정리했습니다. 수치는 모두 2026년 10월 15일부터 19일 사이에 측정했습니다. 시나리오마다 1~3회만 측정했으므로 작은 차이는 오차로 봐야 합니다.</p>
 
+<p><link rel="stylesheet" href="../assets/lesson-player.css"></p>
+<figure class="video" id="practice">
+<video controls playsinline preload="none" poster="../assets/videos/eks-hybrid-nodes-demos/practice.jpg" aria-label="사내 서비스가 왜 이름으로만 안 될까? EKS Hybrid Nodes 실습">
+<source src="../assets/videos/eks-hybrid-nodes-demos/practice.mp4" type="video/mp4">
+<source src="../assets/videos/eks-hybrid-nodes-demos/practice.webm" type="video/webm">
+<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4">실습 영상 열기</a>
+</video>
+<figcaption><strong>실습편 · 9분 18초</strong><span><a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4">영상 열기</a> · <a href="../assets/videos/eks-hybrid-nodes-demos/practice.ko.srt">한국어 자막</a></span></figcaption>
+<details>
+<summary>장면별로 보기</summary>
+<nav aria-label="실습 영상 구간">
+<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=0" data-second="0"><time>00:00</time>사라진 주소록</a>
+<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=56" data-second="56"><time>00:56</time>실험 환경 읽기</a>
+<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=114" data-second="114"><time>01:54</time>첫 번째 실측</a>
+<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=175" data-second="175"><time>02:55</time>가까운 주소록 찾기</a>
+<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=235" data-second="235"><time>03:55</time>절반만 성공한 이유</a>
+<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=296" data-second="296"><time>04:56</time>배치와 전달 고치기</a>
+<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=355" data-second="355"><time>05:55</time>사설 주소의 함정</a>
+<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=403" data-second="403"><time>06:43</time>사설 연결 기록 읽기</a>
+<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=507" data-second="507"><time>08:27</time>결과 해석과 연습</a>
+</nav>
+</details>
+</figure>
+<details class="short-lesson">
+<summary>요약편 보기 · 1분 27초</summary>
 <figure class="video" id="explainer">
 <iframe src="https://www.youtube-nocookie.com/embed/lL21ANUQvjk?playsinline=1" title="사내망은 멀쩡한데 왜 접속이 안 될까? EKS Hybrid Nodes" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><a href="https://youtu.be/lL21ANUQvjk">YouTube에서 보기</a> · 사내망은 멀쩡한데 왜 접속이 안 될까? EKS Hybrid Nodes</figcaption>
 </figure>
+</details>
+<script defer src="../assets/lesson-player.js"></script>
 
 <div class="callout bad"><strong>시뮬레이션 환경입니다</strong>온프렘 서버와 VPN이 없어서, 두 번째 VPC를 Transit Gateway(TGW)로 연결하고 그 안의 EC2를 hybrid node로 등록했습니다. EC2를 hybrid node로 사용하는 방식은 프로덕션에서 지원되지 않습니다. 노드가 조인하면 hybrid node 요금도 부과됩니다. 실제 구성(온프렘 서버, DX 또는 VPN)에서는 노드 CIDR과 호스트만 바뀌지만, 지연과 처리량은 다시 측정해야 합니다.</div>
 

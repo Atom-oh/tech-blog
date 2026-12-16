@@ -1,0 +1,51 @@
+#practice {
+  margin: 1.6rem 0 0;
+  scroll-margin-top: 1rem;
+  color: var(--text, var(--fg));
+}
+#practice video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: .6rem;
+  background: #091f32;
+}
+#practice figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  font-size: 1.17rem;
+  margin: .7rem 0;
+  text-align: left;
+}
+#practice figcaption a { display: inline-block; }
+#practice summary, .short-lesson > summary {
+  cursor: pointer;
+  padding: .75rem 0;
+  font-weight: 650;
+  font-size: 1.17rem;
+}
+#practice details, .short-lesson { border-top: 1px solid var(--border, var(--line)); }
+.short-lesson { margin-bottom: 1.7rem; border-bottom: 1px solid var(--border, var(--line)); }
+.short-lesson figure.video { margin: .3rem 0 1rem; }
+#practice nav {
+  display: grid;
+  gap: .3rem .85rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  padding-bottom: 1rem;
+}
+#practice nav a {
+  display: flex;
+  gap: .7rem;
+  align-items: baseline;
+  color: inherit;
+  padding: .5rem .65rem;
+  text-decoration: none;
+  font-size: 1.17rem;
+  border-radius: .5rem;
+  background: var(--panel, var(--card));
+}
+#practice nav a:hover { text-decoration: underline; }
+#practice time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); }

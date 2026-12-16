@@ -102,6 +102,31 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 <p class="meta">2026-11-27 · 근거: AWS 공개 문서, <code>elb-envoy-remote-infra-provider</code> v1.0.0, 로컬 Envoy 1.40.0 재현 · 상세 글 <a href="https://blog.atomai.click/elb-envoy-istio-gateway/#xds-auth">blog.atomai.click/elb-envoy-istio-gateway/#xds-auth</a></p>
 <p class="disclaimer">이 문서는 AWS 공개 문서와 작성자의 로컬 재현을 바탕으로 한 작성자의 권장안이며, AWS의 공식 보안 권고나 지원 범위를 나타내지 않습니다. 관리형 프록시에서 직접 측정하지 않은 항목은 마지막 "검증 범위"에 적었습니다.</p>
 
+<link rel="stylesheet" href="../assets/lesson-player.css">
+<figure class="video" id="practice">
+<video controls playsinline preload="none" poster="../assets/videos/elb-envoy-xds-auth-guide/practice.jpg" aria-label="주문 인증서로 결제 설정까지 받을까? ELB for Envoy xDS 실습">
+<source src="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4" type="video/mp4">
+<source src="../assets/videos/elb-envoy-xds-auth-guide/practice.webm" type="video/webm">
+<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4">실습 영상 열기</a>
+</video>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4">영상 열기</a> · <a href="../assets/videos/elb-envoy-xds-auth-guide/practice.ko.srt">한국어 자막</a></span></figcaption>
+<details>
+<summary>장면별로 보기</summary>
+<nav aria-label="실습 영상 구간">
+<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=0" data-second="0"><time>00:00</time>주문팀의 출입증</a>
+<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=44" data-second="44"><time>00:44</time>실습 자료 준비</a>
+<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=104" data-second="104"><time>01:44</time>첫 연결의 신원</a>
+<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=166" data-second="166"><time>02:46</time>설정과 권한 대조</a>
+<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=226" data-second="226"><time>03:46</time>정상과 거부 판독</a>
+<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=288" data-second="288"><time>04:48</time>기록으로 원인 찾기</a>
+<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=349" data-second="349"><time>05:49</time>운영 전 점검</a>
+<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=426" data-second="426"><time>07:06</time>인증서 교체 일정 짜기</a>
+<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=513" data-second="513"><time>08:33</time>마무리 실습</a>
+</nav>
+</details>
+</figure>
+<details class="short-lesson">
+<summary>요약편 보기 · 1분 30초</summary>
 <figure class="video" id="explainer">
 <video controls playsinline preload="none" poster="../assets/videos/elb-envoy-xds-auth-guide/explainer.jpg" aria-label="주문 담당이 결제 설정까지 볼 수 있을까? ELB for Envoy와 xDS" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px">
 <source src="../assets/videos/elb-envoy-xds-auth-guide/explainer.mp4" type="video/mp4">
@@ -110,6 +135,11 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 </video>
 <figcaption><a href="../assets/videos/elb-envoy-xds-auth-guide/explainer.mp4">해설 영상 보기</a> · 주문 담당이 결제 설정까지 볼 수 있을까? ELB for Envoy와 xDS · <a href="../assets/videos/elb-envoy-xds-auth-guide/explainer.ko.srt">한국어 자막</a></figcaption>
 </figure>
+</details>
+<script defer src="../assets/lesson-player.js"></script>
+
+<p>05:03의 7건은 이름이 불일치한 시험용 프록시 한 개의 기록입니다. 인증서 교체는 실측 JSON의 cases[12], 연결 수명 설정 예시는 이 글 7절을 참고하세요.</p>
+
 
 <section class="summary">
 <h2>질문별 답</h2>
