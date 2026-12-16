@@ -11,17 +11,20 @@
   }
 
   function renderSpot() {
+    const hook = find('#hook')?.valueAsNumber ?? 0;
+    const hookLabel = find('output[for="hook"]');
+    if (hookLabel) hookLabel.value = hook + '초';
+    find('#session').max = Math.min(60, 65 - hook);
     const session = find('#session').valueAsNumber;
     const ready = find('#ready').valueAsNumber;
     find('output[for="session"]').value = session + '초';
     find('output[for="ready"]').value = ready + '초';
-    const batches = Array.from({length: 5}, (_, i) => spotTimeline(i * 25, session));
+    const batches = Array.from({length: 5}, (_, i) => spotTimeline(i * 25 + hook, session));
     const delay = find('#delay')?.valueAsNumber ?? 3;
     const delayLabel = find('output[for="delay"]');
     if (delayLabel) delayLabel.value = delay + '초';
-    const surge = spotTimeline(ready + delay, session);
-    // Keep the deadline in place when the sliders move (latest finish: 180s).
-    const percent = seconds => (seconds / 180 * 100) + '%';
+    const surge = spotTimeline(ready + delay + hook, session);
+    const percent = seconds => (seconds / 185 * 100) + '%';
     const plot = find('.plot');
     plot.style.setProperty('--cut', percent(120));
     const rows = [...batches, surge];
@@ -29,10 +32,11 @@
       const { signal, finish, margin } = rows[i];
       const safe = rail.firstElementChild;
       safe.style.left = percent(signal);
-      safe.style.width = percent(Math.min(120, finish) - signal);
+      safe.style.width = percent(Math.max(0, Math.min(120, finish) - signal));
       const over = rail.lastElementChild;
-      over.style.left = percent(120);
-      over.style.width = percent(Math.max(0, -margin));
+      const missedStart = Math.max(120, signal);
+      over.style.left = percent(missedStart);
+      over.style.width = percent(Math.max(0, finish - missedStart));
       const result = rail.nextElementSibling;
       result.textContent = finish + '초';
       result.className = margin > 0 ? 'early' : 'late';
@@ -44,7 +48,7 @@
     const boundary = batches.some(row => row.margin === 0);
     find('.outcome b').textContent = '완료 · 두 개씩 ' + complete +
       '개 / 미리 준비 ' + (surge.margin > 0 ? 10 : 0) + '개';
-    let detail = '동시에 종료하려면 대체 Pod가 ' + (120 - session - delay) + '초보다 빨리 준비돼야 합니다. ';
+    let detail = '회수 전까지 끝내려면 대체 Pod가 ' + (120 - session - delay - hook) + '초보다 빨리 준비돼야 합니다. ';
     if (surge.margin > 0) detail += '지금은 ' + surge.margin + '초가 남습니다.';
     if (surge.margin < 0) detail += '지금은 ' + -surge.margin + '초가 부족합니다.';
     if (surge.margin === 0 || boundary) detail += ' 회수 시각과 동시에 끝나는 요청은 여유가 없어 완료 수에서 뺐습니다.';

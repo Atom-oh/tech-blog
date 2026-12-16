@@ -16,6 +16,11 @@ stopping = threading.Event()
 class Handler(BaseHTTPRequestHandler):
     timeout = 5
 
+    def end_headers(self):
+        # Keep the responding Pod identifiable on both success and error responses.
+        self.send_header("X-Demo-Pod", socket.gethostname())
+        super().end_headers()
+
     def do_GET(self):
         if stopping.is_set():
             self.send_error(503)
@@ -24,7 +29,6 @@ class Handler(BaseHTTPRequestHandler):
             print("long request started", flush=True)
             time.sleep(51)
         self.send_response(200)
-        self.send_header("X-Demo-Pod", socket.gethostname())
         self.end_headers()
         self.wfile.write(b"ok\n")
 

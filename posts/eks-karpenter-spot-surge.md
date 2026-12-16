@@ -11,6 +11,8 @@ tags: eks, karpenter, spot, kubernetes, ec2
 
 <div class="callout"><strong>2026년 12월 16일 실측</strong>첫 경고부터 회수 대상 원본 10개가 모두 종료 신호를 받기까지, 기본 Karpenter는 27.0초, 빈자리에 미리 앱을 띄운 경우는 10.8초, 새 노드가 필요했던 경우는 42.8초가 걸렸습니다. 세 조건에서 종료 신호를 걸쳐 처리한 긴 요청 167건이 모두 성공했습니다. <a href="#measurements">실측 표와 조건 보기</a></div>
 
+**Istio 없이도 선제 증설할 수 있습니다.** 대체 Pod가 충분한지 판단하고 PDB를 바꿔 퇴출하는 일은 Kubernetes API를 통해 이뤄집니다. Istio는 그동안 고객의 새 요청을 어느 Pod에 보낼지에 관여합니다. [같은 Pod에 직접 보낸 요청과 게이트웨이를 거친 요청 비교](#ingress-comparison) · [503이 나온 이유와 10초 대기 실험](#prestop)
+
 <h2 id="video">5분 영상으로 보는 Spot 회수와 주문 한 건</h2>
 
 <figure class="video">
@@ -38,9 +40,11 @@ tags: eks, karpenter, spot, kubernetes, ec2
 <div><label for="session">남은 요청 시간 <output for="session">50초</output></label><input id="session" type="range" min="5" max="60" value="50"></div>
 <div><label for="ready">대체 Pod 준비 시간 <output for="ready">60초</output></label><input id="ready" type="range" min="5" max="110" value="60"></div>
 </div>
-<label for="delay">PDB 변경부터 마지막 종료 신호까지 <output for="delay">3초</output></label>
+<label for="delay">PDB 변경과 퇴출 처리 (훅 제외) <output for="delay">3초</output></label>
 <input id="delay" type="range" min="1" max="10" value="3">
-<div class="buttons"><button type="button" data-session="50" data-delay="3" data-ready="60">기본 상황</button><button type="button" data-session="50" data-delay="3" data-ready="67">시한에 딱 맞추면?</button><button type="button" data-session="50" data-delay="3" data-ready="85">준비가 늦어지면?</button></div>
+<label for="hook">SIGTERM 전 대기 (preStop) <output for="hook">0초</output></label>
+<input id="hook" type="range" min="0" max="10" value="0">
+<div class="buttons"><button type="button" data-session="50" data-hook="0" data-delay="3" data-ready="60">기존 실험 조건</button><button type="button" data-session="50" data-delay="3" data-ready="60" data-hook="10">preStop 10초</button><button type="button" data-session="50" data-hook="0" data-delay="3" data-ready="67">시한에 딱 맞추면?</button><button type="button" data-session="50" data-hook="0" data-delay="3" data-ready="85">준비가 늦어지면?</button></div>
 </div>
 <div class="pair"><b>두 개씩 순서대로 종료</b><small>25초마다 다음 두 개 시작</small></div>
 <div class="plot">
@@ -56,7 +60,7 @@ tags: eks, karpenter, spot, kubernetes, ec2
 </div>
 <div class="key"><i></i>남은 요청 처리<i></i>회수로 끊기는 구간</div>
 <div class="outcome" role="status"><b></b><span></span></div>
-<small>경고를 받은 뒤 120초가 남았다고 가정합니다. 막대 시작은 종료 신호를 받은 때, 오른쪽 숫자는 서버가 계속 살아 있다면 요청이 끝날 때입니다. 모든 요청에 같은 시간이 남아 있고, 대체 Pod 10개가 함께 준비된다고 봅니다. 앱의 종료 유예 시간 65초 안에 끝낼 수 있도록 최대 60초까지 조절할 수 있습니다.</small>
+<small>경고를 받은 뒤 120초가 남았다고 가정합니다. 막대 시작은 종료 신호를 받은 때, 오른쪽 숫자는 서버가 계속 살아 있다면 요청이 끝날 때입니다. 모든 요청에 같은 시간이 남아 있고, 대체 Pod 10개가 함께 준비된다고 봅니다. 남은 요청 시간은 SIGTERM 시점 기준입니다. 65초 유예 시간에서 preStop을 뺀 범위 안에서 최대 60초까지 조절할 수 있습니다.</small>
 </div>
 <noscript>두 개씩 25초 간격으로 종료하면 마지막 요청은 150초에 끝납니다. 새 Pod 10개를 60초 안에 준비하면 신호 전달 3초와 요청 처리 50초를 더해 113초에 모두 마칠 수 있습니다.</noscript>
 </figure>
@@ -119,7 +123,7 @@ AWS에서는 가상 서버를 빌려 쓸 수 있습니다. 여기서는 새벽 �
 
 <h2 id="architecture">전체 구조 · 사용자 요청과 회수 경고는 어디로 갈까?</h2>
 
-쇼핑몰에서 **주문을 처리할 앱을 선택하는 일**은 게이트웨이가 맡습니다. **회수 경고에 맞춰 임시 앱을 몇 개 띄울지 결정하는 일**은 컨트롤러가 맡습니다. 그림 위쪽의 초록색 화살표는 고객의 요청이고, 아래쪽 주황색 화살표는 서버를 반납하라는 경고와 그에 따른 작업입니다.
+그림은 Istio를 사용하는 경우입니다. 여기서 **주문을 처리할 앱을 선택하는 일**은 게이트웨이가 맡습니다. **회수 경고에 맞춰 임시 앱을 몇 개 띄울지 결정하는 일**은 컨트롤러가 맡습니다. 그림 위쪽의 초록색 화살표는 고객의 요청이고, 아래쪽 주황색 화살표는 서버를 반납하라는 경고와 그에 따른 작업입니다.
 
 <figure class="diagram">
 <a href="../assets/spot-surge/architecture.png"><img src="../assets/spot-surge/architecture.png" alt="고객 요청은 로드 밸런서와 Istio 게이트웨이를 거쳐 원본 또는 임시 Pod로 갑니다. EC2 Spot 경고는 EventBridge와 SQS를 거쳐 컨트롤러에 도착하고, 컨트롤러는 Kubernetes API로 임시 Pod 수를 변경합니다. 배치 공간이 모자라면 Karpenter가 노드를 추가합니다."></a>
@@ -340,7 +344,7 @@ spec:
 
 **9개와 10개의 차이.** 임시 Pod가 9개 준비되면 기존 20개까지 29개가 새 주문을 받을 수 있습니다. 하지만 회수될 서버를 빼면 19개만 남습니다. 컨트롤러는 이 숫자가 원본 목표인 20개에 도달할 때까지 기다립니다. 즉, 주문을 받을 수 있는 수와 회수 뒤에도 남는 수를 따로 셉니다.
 
-시뮬레이터의 5단계는 퇴출 승인 후 갱신된 목록까지 Envoy에 반영된 상태입니다. 임시 Pod 10개가 모두 준비된 순간의 30개는 퇴출 직전의 짧은 상태입니다. 컨트롤러는 실제로 Envoy의 갱신 완료를 확인하지 않으므로 전달 지연 중에는 종료 중인 Pod로 요청이 갈 수 있습니다. [게이트웨이에서 실제 대상 확인하기](#gateway-check)
+시뮬레이터의 5단계는 퇴출 승인 후 갱신된 목록이 Envoy에 반영되고 SIGTERM까지 전달된 상태입니다. 실습용 YAML의 10초 대기는 이 단계에 도달하기 전에 실행됩니다. 임시 Pod 10개가 모두 준비된 순간의 30개는 퇴출 직전의 짧은 상태입니다. 컨트롤러는 실제로 Envoy의 갱신 완료를 확인하지 않으므로 전달 지연 중에는 종료 중인 Pod로 요청이 갈 수 있습니다. [게이트웨이에서 실제 대상 확인하기](#gateway-check)
 
 ### 컨트롤러가 반복해서 확인하는 네 가지
 
@@ -358,7 +362,7 @@ spec:
 
 예제 앱의 `/work`는 한 번 시작하면 51초 동안 연결을 유지하는 HTTP 요청입니다. 요청이 시작된 지 1초 뒤에 SIGTERM을 보내면 50초가 남습니다. 새 Pod가 Ready가 되면 새 요청을 받을 수 있지만 기존 Pod의 연결은 그 Pod가 끝까지 처리해야 합니다.
 
-원본과 임시 Deployment에 모두 `terminationGracePeriodSeconds: 65`를 설정했습니다. 긴 세션을 마치는 50초와 정리 여유 15초를 합한 값입니다. Pod 종료 유예 시간은 `preStop` 실행 전부터 줄어듭니다. 예를 들어 훅이 10초 걸리면 SIGTERM 이후에 쓸 수 있는 시간은 약 55초입니다. 예제는 훅 없이 SIGTERM을 받자마자 새 요청을 거절하고 이미 실행 중인 요청이 끝나기를 기다립니다. [Kubernetes Pod 종료 순서](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)
+원본과 임시 Deployment에 모두 `terminationGracePeriodSeconds: 65`를 설정했습니다. 긴 세션을 마치는 50초와 정리 여유 15초를 합한 값입니다. Pod 종료 유예 시간은 `preStop` 실행 전부터 줄어듭니다. 예를 들어 훅이 10초 걸리면 SIGTERM 이후에 쓸 수 있는 시간은 약 55초입니다. 최초 EKS 실험에서는 훅을 두지 않았습니다. 아래에서 제공하는 실습용 YAML은 후속 비교를 반영해 양쪽에 10초 대기를 넣었습니다. 영상의 조건을 재현하려면 두 컨테이너에서 `lifecycle.preStop`을 제거하세요. [Kubernetes Pod 종료 순서](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)
 
 로컬 컨테이너에서 `/work` 시작 로그를 확인하고 1초 뒤 SIGTERM을 보냈습니다. 신호 전에는 `/readyz`가 200을, 신호 직후에는 503을 반환했습니다. 진행 중이던 `/work`는 200으로 끝났고 **SIGTERM부터 프로세스 종료까지 50.01초**가 걸렸습니다. 이 측정은 앱 단독 실행 결과입니다. 아래 Istio 실습에서는 게이트웨이를 거친 연결도 확인합니다.
 
@@ -385,7 +389,7 @@ EKS Pod Identity Agent, 앞서 설명한 Karpenter 설정, 푸시 권한이 있�
 ```bash
 export AWS_REGION=ap-northeast-2
 export CLUSTER=my-test-eks
-export IMAGE=registry.example.com/team/spot-surge:v3
+export IMAGE=registry.example.com/team/spot-surge:v4
 kubectl config current-context
 kubectl get ec2nodeclass default
 kubectl explain nodepool.spec.replicas
@@ -446,7 +450,94 @@ for node in $NODES; do
 done
 ```
 
-## 8. Istio VirtualService로 원본과 임시 Pod에 요청 보내기
+<h2 id="ingress-comparison">8. Istio Ingress를 거치면 무엇이 달라질까?</h2>
+
+기존 EKS 실험은 세 조건 모두 Istio를 거쳤습니다. 그래서 게이트웨이의 영향을 보려고 **로컬 Kubernetes에서 같은 Pod들을 교체하는 동안 두 경로로 동시에 요청**을 보냈습니다. 게이트웨이를 우회하는 쪽도 원본과 임시 Pod가 함께 등록된 같은 Service를 사용합니다.
+
+| 비교 항목 | Service 직접 호출 | Istio Ingress 경유 |
+|---|---|---|
+| 새 요청 경로 | 클라이언트 → web ClusterIP → Pod | 클라이언트 → 게이트웨이 → Pod |
+| 전송 대상을 갱신하는 곳 | kube-proxy가 노드의 iptables 규칙 갱신 | Istiod가 전달한 목록을 Envoy가 적용 |
+| Pod 증설과 퇴출 | 두 경로가 동일한 Deployment, PDB와 퇴출 이벤트를 공유 | 왼쪽과 동일 |
+| 이미 처리 중인 요청 | 기존 Pod가 완료할 때까지 연결 유지 필요 | 기존 Pod와 중간 프록시 모두 연결 유지 필요 |
+
+### 같은 퇴출을 겪은 두 경로의 HTTP 503
+
+한 회차에 경로마다 짧은 요청 800건과 처리에 51초가 걸리는 요청 48건을 보냈습니다. 표는 회차별 **실패 건수**입니다. 두 경로 모두 자동 재시도를 껐습니다.
+
+| 경로별 848건씩 | Service 직접 호출 | Istio Ingress 경유 |
+|---|---:|---:|
+| 1회 | 26 | 3 |
+| 2회 | 24 | 5 |
+| 3회 | 29 | 3 |
+| 4회 | 17 | 3 |
+| **4회 합계** | **96 / 3,392 (2.83%)** | **14 / 3,392 (0.41%)** |
+
+<figure class="eks-lab" aria-label="경로별 3,392건 중 HTTP 503 응답 건수 비교">
+<figcaption>같은 앱에 보낸 요청 중 503이 돌아온 횟수</figcaption>
+<div class="meters">
+<div class="pair"><b>Service 직접 호출</b><b>96건</b></div>
+<div class="track" aria-hidden="true"><i class="fee" style="width:96%"></i></div>
+<div class="pair"><b>Istio Ingress 경유</b><b>14건</b></div>
+<div class="track" aria-hidden="true"><i style="width:14%"></i></div>
+<small>막대 전체 길이 100건 · 로컬 4회 합산 · 양쪽 재시도 0회</small>
+</div>
+</figure>
+
+직접 호출에서 짧은 요청 87건과 긴 요청 9건, Istio 경유에서 짧은 요청 12건과 긴 요청 2건이 503을 받았습니다. 성공한 짧은 요청의 95%가 끝나는 시간(p95)은 직접 호출 **3.53ms**, 게이트웨이 경유 **4.48ms**였습니다. 이 환경에서는 게이트웨이 경유 시 실패가 적었고 지연은 약 1ms 길었습니다.
+
+**51초 요청이 실패했다는 말은 기존 연결이 끊겼다는 뜻일까요?** 이 앱은 종료 신호를 받으면 새 요청에 503을 돌려주고, 이미 시작한 요청은 마저 처리합니다. 2~4회차에 응답한 Pod 이름과 신호 시각을 대조하니 직접 호출 35건, Istio 경유 40건이 SIGTERM 전에 시작해 신호 뒤에 200으로 끝났습니다. 1회차는 앱 로그 수집 제한으로 이 분석에서 제외했습니다. 실패 응답에는 Pod 이름이 없어 각 503을 특정 Pod나 프록시에 귀속할 수 없습니다.
+
+### 어떤 조건에서 나온 수치인가?
+
+- 로컬 kind의 Kubernetes 1.35.8, kube-proxy iptables 모드와 Istio 1.30.2를 사용했습니다. 앱과 클라이언트에는 사이드카를 넣지 않았습니다. 클라이언트와 게이트웨이는 같은 노드에 뒀습니다.
+- 원본 20개를 두 노드에 10개씩 배치하고 한 노드에 회수 표시와 cordon을 적용했습니다. 예제 컨트롤러의 조정 함수를 Kubernetes API에 연결해 임시 10개를 확보한 뒤 공유 PDB로 바꾸고 대상 10개에 퇴출을 요청했습니다. 이 비교에서는 EC2 회수, SQS 전달, 새 노드 기동 시간을 제외했습니다.
+- 경로별로 매번 새 HTTP 연결을 열었습니다. 20초 동안 초당 40건의 짧은 요청과 처음 12초 동안 초당 4건의 긴 요청을 보냈습니다. 1회차를 포함한 4회의 응답을 모두 집계했습니다. [익명화한 요청별 CSV](../assets/spot-surge/ingress-comparison.csv)
+- 기존 EKS 실험과는 부하, 노드 수, 짧은 요청의 재시도 설정이 다릅니다. 규칙과 엔드포인트가 반영된 정확한 시각은 따로 측정하지 않았으므로 503 차이의 원인을 전파 속도 하나로 단정하기 어렵습니다. 외부 ALB나 NLB를 사용하는 서비스는 해당 로드 밸런서의 타깃 해제 동작도 함께 확인해야 합니다.
+
+<h3 id="prestop">EndpointSlice에서 Ready가 해제됐는데 왜 503이 왔을까?</h3>
+
+**목록을 바꾼 시각과 마지막 요청이 도착하는 시각은 다릅니다.** 예제 앱은 SIGTERM을 받으면 종료 상태로 바뀝니다. 종료 로그를 남긴 뒤 약 1초 동안 새로 들어오는 요청에 503을 보내고, 이후에는 수신 소켓을 닫고 진행 중이던 요청만 기다립니다. 앱이 50초 더 살아 있어도 새 요청을 정상 처리하는 시간은 그보다 짧습니다. `terminationGracePeriodSeconds: 65`는 종료에 쓸 수 있는 시간의 상한입니다. 앱이 새 주문을 받아 주는 기간은 앱의 종료 코드가 결정합니다.
+
+그래서 같은 클러스터에서 **응답을 보낸 Pod 이름을 503에도 기록**하고, EndpointSlice에서 해당 주소가 `terminating=true`, `ready=false`로 관측된 시각을 대조했습니다. 다음은 Service로 직접 호출한 두 요청의 기록입니다. 각 행은 서로 다른 회차이며 시간의 기준은 해당 회차에서 cordon을 시작한 순간입니다.
+
+| 조건 | EndpointSlice 변경 관측 | 앱의 종료 로그 | 새 요청 시작 | 결과 |
+|---|---:|---:|---:|---|
+| 훅 없음 · 1회차 280번 `/` | 2.504초 | 2.532초 | 3.105초 | **503** |
+| 훅 10초 · 2회차 276번 `/` | 2.614초 | 12.676초 | 3.012초 | **200** |
+
+첫 번째 요청은 EndpointSlice에서 Ready 해제를 관측하고 약 0.60초가 지나 시작됐고, 실제로 종료 중이던 같은 Pod에 도착했습니다. 두 번째 요청도 약 0.40초 뒤에 시작됐지만 그때는 앱이 여전히 주문을 받고 있었습니다. 측정값은 API 변경을 관측한 시각과 앱이 종료 루프에 들어간 로그 시각입니다. kube-proxy가 규칙을 적용한 정확한 시각이나 운영체제가 신호를 전달한 순간과는 차이가 있습니다.
+
+### 같은 10초라도 언제 기다리느냐가 중요하다
+
+실습용 YAML은 원본 `web`과 임시 `web-surge`의 컨테이너에 아래 설정을 함께 적용합니다. kubelet이 `preStop`을 실행하는 동안 앱은 정상적으로 응답합니다. 그다음 SIGTERM이 전달되면 새 요청을 거절하고 이미 받은 요청을 마칩니다.
+
+```yaml
+terminationGracePeriodSeconds: 65
+containers:
+  - name: web
+    lifecycle:
+      preStop:
+        sleep:
+          seconds: 10
+```
+
+| 후속 실험 · 조건별 2회 | Service 직접 호출 503 | Istio 경유 503 |
+|---|---:|---:|
+| 훅 없음 | 43 / 2,496 | 9 / 2,496 |
+| SIGTERM 전 10초 대기 | **0 / 2,496** | **0 / 2,496** |
+
+원본 Pod의 Ready 해제를 관측한 뒤 시작돼 같은 Pod에 도착한 요청을 추리면, 훅이 없을 때는 19건 모두 503이었고 10초 대기했을 때는 10건 모두 200이었습니다.
+
+훅이 없던 실험에서 503을 보낸 Pod를 나눠 보면 **원본 퇴출 때 23건, 임시 Pod 축소 때 29건**입니다. 복구가 끝나서 임시 목표를 0으로 줄이는 순간에도 같은 문제가 생겼습니다. 원본에만 훅을 넣으면 임시 Pod가 내려갈 때 실패할 수 있습니다.
+
+후속 실험은 두 경로 모두 재시도를 끄고 회차마다 경로별로 30초 동안 짧은 요청 1,200건과 51초 요청 48건을 보냈습니다. 첫 비교보다 짧은 요청을 보내는 시간을 10초 늘렸습니다. 훅을 끄고 켜는 순서로 두 번씩 끝까지 실행했습니다. PDB 수정 충돌로 관측기가 중단된 한 번은 제외하고, 컨트롤러와 같이 충돌 때 다시 조회하도록 실험 도구를 고쳐 재측정했습니다. CSV의 `pod` 숫자는 회차별 원본 번호, `surge`는 임시 Pod입니다. [요청별 응답 기록](../assets/spot-surge/prestop-requests.csv) · [원본 40개 종료 관측 시각](../assets/spot-surge/prestop-signals.csv)
+
+**10초는 이 실험에서 확인한 값입니다.** 세션이 이미 진행 중이라면 대기 중에도 처리가 계속됩니다. 다만 훅이 끝나기 직전에 51초짜리 요청을 새로 받으면 종료 유예 65초 중 61초를 사용할 수 있습니다. EC2 회수 시한도 함께 확인해야 합니다. [시간표에서 대기 시간 바꿔 보기](#spot-lab)
+
+**운영 판단은 두 질문으로 나뉩니다.** 회수 전에 긴 요청이 끝나지 않는다면 먼저 대체 Pod 준비 시간과 마지막 SIGTERM 시각을 봅니다. 종료 중 새 요청에서 503이 나온다면 실제 요청 경로에서 이전 Pod가 언제 제외되는지 확인합니다. Istio 도입 여부는 후자의 문제와 관련됩니다.
+
+### 선택 실습 · Istio VirtualService 구성
 
 외부 요청이 Istio Ingress Gateway로 들어오는 환경에서는 **VirtualService의 목적지를 공용 Service 하나로 지정**합니다. `web` Service가 `app: web`을 선택하므로 원본과 임시 Pod가 모두 해당됩니다. 평소에는 원본만 응답하고, 경고를 받은 뒤에는 Ready가 된 임시 Pod도 요청을 받습니다. 임시 Pod가 0개인 시간에 고정 가중치로 트래픽을 보내면 빈 subset으로 간 요청이 503으로 실패할 수 있습니다.
 
@@ -553,8 +644,8 @@ Karpenter의 기존 Custom drain flow 논의에는 단일 복제본 앱을 먼�
 | 67초 | 70초 | 120초 | 여유 없음 |
 | 85초 | 88초 | 138초 | 18초 부족 |
 
-위 표의 3초에 포함되지 않은 사전 트래픽 제외와 전파 확인이 5초 더 걸리면 준비 시한은 67초에서 62초로 줄어듭니다.
+위 표는 영상처럼 훅이 없을 때입니다. 실습용 YAML의 `preStop` 10초를 더하고 SIGTERM 시점에 50초가 필요한 새 요청이 있다고 가정하면, 준비 한도는 `120 − 3 − 10 − 50 = 57초`입니다. 이미 처리 중인 요청은 훅이 실행되는 동안에도 진행됩니다. 같은 요청에 대기 시간 10초가 매번 더해지는 것은 아닙니다.
 
-기본 예제에서 마지막 10초를 변동에 대비해 남겨 둔다면 **57초 안에 대체 용량이 준비**돼야 합니다. 예제 컨트롤러는 준비가 늦어도 Ready와 PDB 조건을 기다립니다. 57초는 운영 목표이며 그 시각에 자동으로 퇴출을 강행하는 동작은 없습니다.
+추가로 10초의 안전 여유를 두려면 훅 없이 57초, 10초 훅을 쓰면 **47초 안에 대체 용량이 준비**돼야 합니다. 예제 컨트롤러는 준비가 늦어도 Ready와 PDB 조건을 기다립니다. 이 값은 운영 목표이며 그 시각에 자동으로 퇴출을 강행하는 동작은 없습니다.
 
 그래서 장애 훈련에서는 경고 발생 시각, 마지막 대상 노드의 cordon, 정상 노드에서 20번째 Pod가 Ready가 된 시각, 마지막 SIGTERM, 마지막 요청 완료 시각을 기록합니다. 이 중 가장 오래 걸린 구간이 노드 확보라면 새벽 온디맨드 12대에 남길 여유를 다시 계산하고, 애플리케이션 기동이라면 이미지와 초기화 경로를 먼저 줄이는 편이 효과적입니다.

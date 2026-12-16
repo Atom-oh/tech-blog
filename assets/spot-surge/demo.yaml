@@ -59,6 +59,10 @@ spec:
           command: ["python", "-B", "/app/web.py"]
           resources:
             requests: {cpu: 500m, memory: 256Mi}
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 10
           readinessProbe:
             httpGet: {path: /readyz, port: 8080}
             periodSeconds: 2
@@ -100,6 +104,10 @@ spec:
           command: ["python", "-B", "/app/web.py"]
           resources:
             requests: {cpu: 500m, memory: 256Mi}
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 10
           readinessProbe:
             httpGet: {path: /readyz, port: 8080}
             periodSeconds: 2
