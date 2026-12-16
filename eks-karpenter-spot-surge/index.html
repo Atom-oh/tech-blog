@@ -42,12 +42,8 @@
 <h2 id="video">5분 영상으로 보는 Spot 회수와 주문 한 건</h2>
 
 <figure class="video">
-<video controls playsinline preload="metadata" poster="../assets/videos/spot-surge/poster.jpg" aria-label="스팟 서버 세 대가 사라져도 주문이 끝날까? 한국어 해설과 자막">
-<source src="../assets/videos/spot-surge/spot-1080p.mp4" type="video/mp4">
-<source src="../assets/videos/spot-surge/spot-720p.webm" type="video/webm">
-<a href="../assets/videos/spot-surge/spot-1080p.mp4">1080p 영상 열기</a>
-</video>
-<figcaption>한국어 해설 · 화면 자막 · 5분 1초. 02:52부터 AWS 실험, 03:28부터 세 조건의 측정 결과를 설명합니다.</figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/hu1w4zZY3zU?playsinline=1" title="결제 중 서버 3대가 꺼지면 내 주문은? | AWS EKS 스팟 서버 회수 실험" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><a href="https://youtu.be/hu1w4zZY3zU">YouTube에서 보기</a> · 한국어 해설 · 5분 1초 · <a href="https://youtu.be/hu1w4zZY3zU?t=172">02:52 AWS 실험</a> · <a href="https://youtu.be/hu1w4zZY3zU?t=208">03:28 세 조건의 측정 결과</a></figcaption>
 </figure>
 
 <p><a href="../assets/videos/spot-surge/preview.mp4">25초 미리보기</a> · <a href="../assets/videos/spot-surge/spot-1080p.mp4">1080p 본편</a> · <a href="../assets/videos/spot-surge/spot-720p.mp4">720p 공유본</a> · <a href="../assets/videos/spot-surge/spot.ko.srt">한국어 자막</a> · <a href="../assets/videos/spot-surge/script.ko.md">장별 대본</a></p>
@@ -756,12 +752,6 @@ istioctl proxy-config endpoints deploy/istio-ingressgateway -n istio-system \
   addEventListener('storage', function (e) { if (e.key === 'color-scheme') apply(e.newValue); });
 })();
 </script>
-<script>
-document.querySelectorAll('video').forEach(function (v) {
-  v.addEventListener('play', function () {
-    document.querySelectorAll('video').forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
-  });
-});
-</script>
+
 </body>
 </html>
