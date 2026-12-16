@@ -82,6 +82,13 @@ class SpotTests(unittest.TestCase):
         self.assertEqual([value for _, value in c.cost_changes(self.pods, self.nodes)],
                          ["-100"] * 10 + ["100"] * 10)
 
+    def test_cost_conflict_does_not_delay_warning_loop(self):
+        response = requests.Response()
+        response.status_code = 409
+        with patch.object(c, "patch", side_effect=requests.HTTPError(response=response)):
+            c.set_cost((self.pods[0], "-100"))
+        self.assertEqual(next(c.cost_changes(self.pods, self.nodes)), (self.pods[0], "-100"))
+
     def budget(self, temporary=False):
         spec = {"selector": {"matchLabels": {"app": "web"}}}
         meta = {"resourceVersion": "7", "generation": 2}
@@ -94,7 +101,7 @@ class SpotTests(unittest.TestCase):
         return {"metadata": meta, "spec": spec}
 
     def test_hpa_and_surge_are_separate(self):
-        reserve = {"metadata": {"resourceVersion": "8"}, "spec": {"replicas": 0}}
+        reserve = {"metadata": {"resourceVersion": "8"}, "spec": {}}
         with patch.object(c, "api") as api:
             c.sync_budget(self.budget(True), 31, True)
             self.assertEqual(api.call_args.args[2]["spec"],

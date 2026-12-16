@@ -147,7 +147,14 @@ def cost_changes(pods, nodes):
 
 def set_cost(change):
     pod, cost = change
-    patch(PODS + "/" + pod["metadata"]["name"], pod, metadata={"annotations": {COST: cost}})
+    name = pod["metadata"]["name"]
+    try:
+        patch(PODS + "/" + name, pod, metadata={"annotations": {COST: cost}})
+    except requests.HTTPError as exc:
+        if exc.response.status_code not in (404, 409):
+            raise
+        # A new Pod can become Ready between the list and patch. Use fresh state next time.
+        logging.info("recheck deletion cost for %s HTTP %s", name, exc.response.status_code)
 
 
 def sync_budget(budget, desired, can_evict):
@@ -187,7 +194,8 @@ def sync_budget(budget, desired, can_evict):
 def reconcile(nodes):
     desired = api("GET", DEPLOYS + "/web")["spec"]["replicas"]
     reserve = api("GET", DEPLOYS + "/web-surge/scale")
-    current = reserve["spec"]["replicas"]
+    # The autoscaling/v1 Scale API can serialize zero replicas as an empty spec.
+    current = reserve["spec"].get("replicas", 0)
     budget = api("GET", PDB)
     pods = api("GET", PODS, labelSelector=SELECTOR)["items"]
     target, victims = plan(nodes, pods, desired, current)
