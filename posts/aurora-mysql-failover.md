@@ -32,13 +32,6 @@ tags: aurora, mysql, rds, failover, multi-az
 </nav>
 </details>
 </figure>
-<details class="short-lesson">
-<summary>요약편 보기 · 1분 27초</summary>
-<figure class="video" id="explainer">
-<iframe src="https://www.youtube-nocookie.com/embed/iqz_XZL9Qv8?playsinline=1" title="주문 버튼을 눌렀는데 응답이 없다면? Aurora MySQL Failover" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<figcaption><a href="https://youtu.be/iqz_XZL9Qv8">YouTube에서 보기</a> · 주문 버튼을 눌렀는데 응답이 없다면? Aurora MySQL Failover</figcaption>
-</figure>
-</details>
 <script defer src="../assets/lesson-player.js"></script>
 
 <div class="callout"><strong>글과 영상의 범위</strong>2026년 10월 23일 확인한 AWS 공식 문서를 바탕으로 작성했습니다. 대상은 한 리전 안의 일반 Aurora MySQL DB 클러스터입니다. 아래 두 영상은 동작을 설명하는 <b>시뮬레이션</b>이며 실제 AWS 콘솔·터미널 녹화나 장애 실측이 아닙니다. 영상의 재생 시간은 Failover 소요 시간이 아닙니다. 실제 환경에서 재현할 CLI와 쓰기 관측 스크립트를 함께 제공합니다.</div>

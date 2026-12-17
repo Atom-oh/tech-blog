@@ -23,10 +23,13 @@
   });
 
   function revealSummary() {
-    if (location.hash === '#explainer') summary.open = true;
+    if (location.hash !== '#explainer') return;
+    if (summary) summary.open = true;
+    else lesson.scrollIntoView();
   }
   revealSummary();
   window.addEventListener('hashchange', revealSummary);
+  if (!summary) return;
   summary.addEventListener('toggle', () => {
     if (summary.open) {
       video.pause();

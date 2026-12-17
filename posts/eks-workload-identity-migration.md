@@ -32,13 +32,6 @@ tags: eks, iam, irsa, pod-identity, security
 </nav>
 </details>
 </figure>
-<details class="short-lesson">
-<summary>요약편 보기 · 1분 26초</summary>
-<figure class="video" id="explainer">
-<iframe src="https://www.youtube-nocookie.com/embed/QOwgzTqVWfo?playsinline=1" title="공용 열쇠를 반납하면 앱도 멈출까? EKS Pod Identity와 IRSA" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<figcaption><a href="https://youtu.be/QOwgzTqVWfo">YouTube에서 보기</a> · 공용 열쇠를 반납하면 앱도 멈출까? EKS Pod Identity와 IRSA</figcaption>
-</figure>
-</details>
 <script defer src="../assets/lesson-player.js"></script>
 
 <div class="callout"><strong>시험 환경 요약</strong>기존 EKS 1.36 클러스터(ap-northeast-2, 기존 VPC의 private 서브넷)에 데모 전용 관리형 노드 그룹 1대(t3.medium, Amazon Linux 2023, IMDSv2 필수·hop limit 2, taint 적용)를 추가했습니다. orders 앱 세 벌은 <code>public.ecr.aws/aws-cli/aws-cli:2.35.11</code> 이미지로 3초마다 STS <code>GetCallerIdentity</code>와 S3 <code>GetObject</code>를 부르고 결과를 JSON 한 줄로 남깁니다. 노드 역할, IRSA 역할, Pod Identity 역할 모두 같은 객체 하나의 <code>s3:GetObject</code>만 허용합니다.</div>

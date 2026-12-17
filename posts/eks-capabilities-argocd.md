@@ -35,13 +35,6 @@ tags: eks, eks-capabilities, argocd, gitops
 </nav>
 </details>
 </figure>
-<details class="short-lesson">
-<summary>요약편 보기 · 1분 24초</summary>
-<figure class="video" id="explainer">
-<iframe src="https://www.youtube-nocookie.com/embed/D5edHKKODF0?playsinline=1" title="앱 설정 하나 바꿨는데 왜 이렇게 오래 걸릴까? EKS 관리형 Argo CD" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<figcaption><a href="https://youtu.be/D5edHKKODF0">YouTube에서 보기</a> · 앱 설정 하나 바꿨는데 왜 이렇게 오래 걸릴까? EKS 관리형 Argo CD</figcaption>
-</figure>
-</details>
 <script defer src="../assets/lesson-player.js"></script>
 
 <div class="callout"><strong>시험 환경 요약</strong>EKS 1.36.4(ap-northeast-2, 기존 VPC의 private 서브넷), 관리형 노드 그룹 m7g.large 2대, 관리형 Argo CD <code>3.4.6-eks-2</code>, 비교용 self-managed Argo CD 3.4.6(Helm 차트 10.2.2, 기본값). Git 저장소는 GitHub 공개 저장소이고, 앱은 nginx Deployment 하나와 ApplicationSet으로 만든 같은 앱 5개, 2편과 3편에서 쓴 kro, ACK 리소스입니다. 시나리오마다 3회만 반복했으므로 1초 안팎의 차이는 오차로 봐야 합니다.</div>

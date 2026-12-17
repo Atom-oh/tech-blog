@@ -61,13 +61,6 @@
 </nav>
 </details>
 </figure>
-<details class="short-lesson">
-<summary>요약편 보기 · 1분 41초</summary>
-<figure class="video" id="explainer">
-<iframe src="https://www.youtube-nocookie.com/embed/Rdt55Q13cl4?playsinline=1" title="보험 서류에 내 이름이 남았을까? Strands Decider v2" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<figcaption><a href="https://youtu.be/Rdt55Q13cl4">YouTube에서 보기</a> · 보험 서류에 내 이름이 남았을까? Strands Decider v2</figcaption>
-</figure>
-</details>
 <script defer src="../assets/lesson-player.js"></script>
 
 <div class="callout warn"><strong>먼저 결론: 값을 찾아 가리는 일은 미세 조정한 생성 LLM이, 예/아니오는 학습 데이터가 없을 때 판정 모델이 유리했습니다</strong><strong>추출.</strong> Stage 3에서 가릴 문자열을 찾는 두 생성 LLM은 모두 미세 조정의 효과가 컸습니다. 게이트를 통과한 문서에 남은 개인정보 글자는 Qwen3-8B가 1,369자에서 119자로, Gemma 4 26B-A4B가 422자에서 26자로 줄었습니다. 출력 토큰이 줄어 문서당 지연도 짧아졌습니다. <strong>예/아니오 판정.</strong> 학습 없이 쓰면 판정 모델이 같은 크기의 일반 Gemma 4보다 대체로 나았습니다(E2B의 유출 검사만 차이 없음). E4B 기준으로 후보 구간 판정은 98.2% 대 79.8%, 마스킹 후 유출 검사는 92.7% 대 66.3%(balanced accuracy)이고, 12B는 99.3% 대 97.4%, 95.7% 대 86.8%였습니다. 같은 합성 학습 데이터 8,144행으로 학습하면 일반 LLM LoRA와 Decider 학습이 모두 98~100%에 이르러, 이 평가셋으로는 둘을 가를 수 없었습니다. 학습한 Decider는 문턱값을 0.5로 둬도 정확도가 그대로였습니다. 정리하면, 판정 모델의 강점은 학습 데이터 없이도 바로 쓸 수 있다는 데 있습니다. 데이터가 있으면 일반 LLM도 이 평가셋의 천장 근처까지 올라왔습니다. 운영 파이프라인은 바꾸지 않았고, 모두 합성 문서로 한 오프라인 측정입니다.</div>

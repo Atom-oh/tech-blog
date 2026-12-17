@@ -32,13 +32,6 @@ tags: ebs, eks, ec2, kubernetes
 </nav>
 </details>
 </figure>
-<details class="short-lesson">
-<summary>요약편 보기 · 1분 33초</summary>
-<figure class="video" id="explainer">
-<iframe src="https://www.youtube-nocookie.com/embed/7Y9x60xuvOo?playsinline=1" title="로그가 쏟아지면 얼마나 버틸까? EKS와 EBS gp3a" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<figcaption><a href="https://youtu.be/7Y9x60xuvOo">YouTube에서 보기</a> · 로그가 쏟아지면 얼마나 버틸까? EKS와 EBS gp3a</figcaption>
-</figure>
-</details>
 <script defer src="../assets/lesson-player.js"></script>
 
 <div class="callout"><strong>계산 조건</strong>EC2 기반 EKS Linux 노드 한 대에서 컨테이너 로그, 이미지, 수집기 버퍼가 루트 EBS 파일 시스템을 공유한다고 가정합니다. 시간과 비용은 가상 시나리오로 계산했습니다. 요금은 2026년 12월 14일 확인한 AWS 요금 페이지의 예시 단가이며, 서울 리전 견적은 해당 리전 단가로 다시 계산해야 합니다.</div>
