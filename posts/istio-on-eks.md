@@ -21,14 +21,14 @@ tags: istio, service-mesh, eks, ambient
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
 <a href="../assets/videos/istio-on-eks/practice.mp4#t=0" data-second="0"><time>00:00</time>사라진 오류</a>
-<a href="../assets/videos/istio-on-eks/practice.mp4#t=33" data-second="33"><time>00:33</time>실험 지도 펼치기</a>
-<a href="../assets/videos/istio-on-eks/practice.mp4#t=84" data-second="84"><time>01:24</time>실습 자료 준비</a>
-<a href="../assets/videos/istio-on-eks/practice.mp4#t=138" data-second="138"><time>02:18</time>서버 네 개 구성하기</a>
-<a href="../assets/videos/istio-on-eks/practice.mp4#t=191" data-second="191"><time>03:11</time>첫 번째 측정</a>
-<a href="../assets/videos/istio-on-eks/practice.mp4#t=246" data-second="246"><time>04:06</time>연결 조건 바꾸기</a>
-<a href="../assets/videos/istio-on-eks/practice.mp4#t=312" data-second="312"><time>05:12</time>오류 서버 제외하기</a>
-<a href="../assets/videos/istio-on-eks/practice.mp4#t=382" data-second="382"><time>06:22</time>요청과 로그 대조하기</a>
-<a href="../assets/videos/istio-on-eks/practice.mp4#t=445" data-second="445"><time>07:25</time>내 점검표에 적용하기</a>
+<a href="../assets/videos/istio-on-eks/practice.mp4#t=31" data-second="31"><time>00:31</time>실험 지도 펼치기</a>
+<a href="../assets/videos/istio-on-eks/practice.mp4#t=82" data-second="82"><time>01:22</time>실습 자료 준비</a>
+<a href="../assets/videos/istio-on-eks/practice.mp4#t=135" data-second="135"><time>02:15</time>서버 네 개 구성하기</a>
+<a href="../assets/videos/istio-on-eks/practice.mp4#t=188" data-second="188"><time>03:08</time>첫 번째 측정</a>
+<a href="../assets/videos/istio-on-eks/practice.mp4#t=243" data-second="243"><time>04:03</time>연결 조건 바꾸기</a>
+<a href="../assets/videos/istio-on-eks/practice.mp4#t=309" data-second="309"><time>05:09</time>오류 서버 제외하기</a>
+<a href="../assets/videos/istio-on-eks/practice.mp4#t=379" data-second="379"><time>06:19</time>요청과 로그 대조하기</a>
+<a href="../assets/videos/istio-on-eks/practice.mp4#t=443" data-second="443"><time>07:23</time>내 점검표에 적용하기</a>
 </nav>
 </details>
 </figure>
