@@ -203,6 +203,12 @@ figure.diagram { margin: 28px 0; }
 figure.diagram img { width: 100%; margin: 0; padding: 0; }
 .prose img { filter: var(--art-dim); }
 figure figcaption { color: var(--muted); font-size: 12px; margin-top: 10px; text-align: center; }
+figure.linux-flow { max-width: 560px; margin-inline: auto; }
+figure.linux-flow figcaption { font-size: 19px; line-height: 1.65; color: var(--prose); text-wrap: pretty; }
+@media (max-width: 540px) {
+  figure.linux-flow { margin-inline: -12px; }
+  figure.linux-flow figcaption { margin-inline: 12px; text-align: left; }
+}
 .prose img { display: block; margin: 24px auto; background: #fff; border: 1px solid var(--border); border-radius: 7px; padding: 16px; }
 table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 13px; line-height: 1.8; display: block; overflow-x: auto; }
 th, td { border: 1px solid var(--cell-border); padding: 12px 14px; text-align: left; vertical-align: top; min-width: 100px; }

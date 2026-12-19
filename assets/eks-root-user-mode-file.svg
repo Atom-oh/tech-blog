@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="sans-serif" font-size="23" fill="#143b39" text-anchor="middle">
+  <title>파일 권한을 0400에서 0000으로 바꾼 전후</title>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3 0 6Z" fill="#27675e"/>
+    </marker>
+  </defs>
+  <rect width="400" height="300" rx="12" fill="#f2f6f3"/>
+  <text x="200" y="30" font-weight="bold">소유자만 읽기 허용 · 0400</text>
+  <rect x="24" y="46" width="132" height="40" rx="8" fill="#c9e5ff"/>
+  <text x="90" y="72">openat</text>
+  <path d="M158 66H239" stroke="#27675e" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="244" y="46" width="132" height="40" rx="8" fill="#b5ebd6"/>
+  <text x="310" y="72">fd 3</text>
+  <path d="M24 109H376" stroke="#829992" stroke-dasharray="4 4"/>
+  <text x="164" y="140" font-weight="bold">읽기 권한 제거 · 0000</text>
+  <path d="M350 86V214H316V228" fill="none" stroke="#27675e" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="18" y="158" width="148" height="40" rx="8" fill="#c9e5ff"/>
+  <text x="92" y="184">다시 openat</text>
+  <text x="242" y="184" fill="#a23623" font-weight="bold">× EACCES</text>
+  <rect x="24" y="232" width="352" height="46" rx="8" fill="#b5ebd6"/>
+  <text x="200" y="261">fd 3 읽기 → bl + ue\n</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>하나의 노드 커널에서 서로 다른 설정 파일을 읽는 두 앱</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#163d3b" opacity=".15"/>
+    </pattern>
+    <g id="app">
+      <rect x="5" y="6" width="108" height="90" rx="12" fill="#163d3b"/>
+      <rect width="108" height="90" rx="12" fill="#fffaf0"/>
+      <path d="M0 23H108M13 12h1m10 0h1m10 0h1"/>
+      <path d="M36 35h24l13 13v29H36Z" fill="currentColor"/>
+      <path d="M60 35v13h13M46 58h16m-16 9h11"/>
+    </g>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e2eee6"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#163d3b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#app" x="36" y="39" color="#82bfff"/>
+    <use href="#app" x="176" y="39" color="#ffcc64"/>
+    <path d="M46 214v22l114 39 114-39v-22" fill="#299d80"/>
+    <path d="m46 214 114-39 114 39-114 39Z" fill="#7bdabc"/>
+    <path d="M160 253v22M90 148v26q0 39 40 39h60q40 0 40-39v-26m-12 12 12-12 12 12M78 160l12-12 12 12" stroke-width="6"/>
+  </g>
+</svg>

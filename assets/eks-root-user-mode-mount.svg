@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 578" font-family="sans-serif" font-size="25" text-anchor="middle" fill="#153c40">
+  <title>하나의 커널이 두 앱의 마운트를 따라 서로 다른 파일을 여는 과정</title>
+  <rect width="440" height="578" rx="15" fill="#eff5f2"/>
+  <path d="M0 15Q0 0 15 0H425Q440 0 440 15V96H0Z" fill="#153c40"/>
+  <g fill="white">
+    <text x="220" y="38" font-size="25" font-weight="bold">같은 노드에서 여는 경로</text>
+    <text x="220" y="76" font-size="26" font-family="monospace">/config/color.txt</text>
+  </g>
+  <rect x="14" y="114" width="198" height="51" rx="10" fill="#bce0ff"/>
+  <rect x="228" y="114" width="198" height="51" rx="10" fill="#ffda82"/>
+  <g font-weight="bold" font-size="25">
+    <text x="113" y="148">앱 A</text><text x="327" y="148">앱 B</text>
+  </g>
+  <rect x="14" y="192" width="412" height="187" rx="12" fill="#c5ebdb"/>
+  <text x="220" y="227" font-size="25" font-weight="bold">하나의 Linux 커널</text>
+  <text x="220" y="259">각 앱의 /config를 따라갑니다</text>
+  <path d="M220 278v80" stroke="#6eaa97" stroke-dasharray="4 4" stroke-width="2"/>
+  <text x="113" y="301">A 폴더 마운트</text>
+  <text x="327" y="301">B 폴더 마운트</text>
+  <g font-family="monospace" font-weight="bold" font-size="25">
+    <text x="113" y="344">A/color.txt</text>
+    <text x="327" y="344">B/color.txt</text>
+  </g>
+  <g stroke="#153c40" fill="none" stroke-width="2.5">
+    <path d="M113 165v23l-7-7m7 7 7-7M327 165v23l-7-7m7 7 7-7"/>
+    <path d="M113 379v23l-7-7m7 7 7-7M327 379v23l-7-7m7 7 7-7"/>
+  </g>
+  <rect x="14" y="406" width="198" height="114" rx="10" fill="#bce0ff"/>
+  <rect x="228" y="406" width="198" height="114" rx="10" fill="#ffda82"/>
+  <text x="113" y="439" font-weight="bold">A의 fd 3</text>
+  <text x="327" y="439" font-weight="bold">B의 fd 3</text>
+  <text x="113" y="471">blue를 읽고</text><text x="327" y="471">gold를 읽고</text>
+  <g font-size="25" font-weight="bold">
+    <text x="113" y="504">BLUE 출력</text><text x="327" y="504">GOLD 출력</text>
+  </g>
+  <text x="220" y="557" font-weight="bold">fd 3은 각 앱의 표에서 3번 칸</text>
+</svg>

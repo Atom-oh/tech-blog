@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="960" height="720" font-family="Noto Sans CJK KR, sans-serif" text-anchor="middle" fill="#153c40">
+  <title>cat이 한 줄을 읽고 파일 끝을 확인하는 과정</title>
+  <defs>
+    <path id="request" d="M143 145H337"/>
+    <path id="reply" d="M337 181H143"/>
+    <g id="bytes">
+      <rect width="46" height="43" rx="7" fill="#bce0ff"/>
+      <rect x="51" width="46" height="43" rx="7" fill="#bce0ff"/>
+      <rect x="102" width="46" height="43" rx="7" fill="#bce0ff"/>
+      <rect x="153" width="46" height="43" rx="7" fill="#bce0ff"/>
+      <rect x="204" width="92" height="43" rx="7" fill="#ffda82"/>
+      <g font-size="27" font-weight="bold">
+        <text x="23" y="30">b</text><text x="74" y="30">l</text>
+        <text x="125" y="30">u</text><text x="176" y="30">e</text>
+        <text x="250" y="30" font-size="27">줄바꿈</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="480" height="360" fill="#f2f6f3"/>
+  <rect width="480" height="88" fill="#153c40"/>
+  <g fill="white" font-size="27" font-weight="bold">
+    <g opacity="0">
+      <set attributeName="opacity" to="1" begin="0s" dur="4s"/>
+      <text x="240" y="36">cat color.txt</text>
+      <text x="240" y="70" font-size="27">커널이 파일을 열어 3번을 줍니다</text>
+    </g>
+    <g opacity="0">
+      <set attributeName="opacity" to="1" begin="4s" dur="4s"/>
+      <text x="240" y="36">첫 번째 읽기</text>
+      <text x="240" y="70" font-size="27">네 글자와 줄바꿈을 받습니다</text>
+    </g>
+    <g opacity="0">
+      <set attributeName="opacity" to="1" begin="8s" dur="4s"/>
+      <text x="240" y="36">터미널로 쓰기</text>
+      <text x="240" y="70" font-size="27">줄바꿈도 함께 보냅니다</text>
+    </g>
+    <g opacity="0">
+      <set attributeName="opacity" to="1" begin="12s" dur="4s"/>
+      <text x="240" y="36">두 번째 읽기</text>
+      <text x="240" y="70" font-size="27">이어서 읽을 내용이 있을까요?</text>
+    </g>
+    <g opacity="0">
+      <set attributeName="opacity" to="1" begin="16s" fill="freeze"/>
+      <text x="240" y="36">0바이트, 파일 끝입니다</text>
+      <text x="240" y="70" font-size="27">cat은 3번을 닫고 일을 마칩니다</text>
+    </g>
+  </g>
+  <g stroke="#6c938c" stroke-width="2" fill="none">
+    <use href="#request"/><use href="#reply"/>
+    <path d="M324 138l12 7-12 7M156 174l-12 7 12 7"/>
+  </g>
+  <rect x="14" y="113" width="129" height="100" rx="12" fill="#c1e0fa"/>
+  <rect x="337" y="113" width="129" height="100" rx="12" fill="#ade5cd"/>
+  <g font-size="27" font-weight="bold">
+    <text x="78" y="172">cat</text>
+    <text x="401" y="172">커널</text>
+  </g>
+  <g font-size="27" font-weight="bold">
+    <g opacity="0">
+      <set attributeName="opacity" to="1" begin="0s" dur="4s"/>
+      <text x="240" y="132">열기 요청</text>
+      <text x="240" y="212" opacity="0">3번<set attributeName="opacity" to="1" begin="2.5s"/></text>
+      <text x="240" y="272" font-family="monospace" font-size="28">color.txt</text>
+    </g>
+    <g opacity="0">
+      <set attributeName="opacity" to="1" begin="4s" dur="4s"/>
+      <text x="240" y="132">3번 읽기</text>
+      <text x="240" y="212" opacity="0">5바이트<set attributeName="opacity" to="1" begin="6.5s"/></text>
+      <use href="#bytes" x="92" y="242" opacity="0">
+        <animate attributeName="opacity" values="0;1" begin="5.5s" dur=".5s" fill="freeze"/>
+      </use>
+    </g>
+    <g opacity="0">
+      <set attributeName="opacity" to="1" begin="8s" dur="4s"/>
+      <text x="240" y="132">1번에 쓰기</text>
+      <text x="240" y="212" opacity="0">5바이트 처리<set attributeName="opacity" to="1" begin="10.5s"/></text>
+    </g>
+    <g opacity="0">
+      <set attributeName="opacity" to="1" begin="12s" dur="4s"/>
+      <text x="240" y="132">3번 더 읽기</text>
+      <text x="240" y="212" opacity="0">0바이트<set attributeName="opacity" to="1" begin="14.5s"/></text>
+    </g>
+    <g opacity="0">
+      <set attributeName="opacity" to="1" begin="16s" fill="freeze"/>
+      <text x="240" y="132">3번 닫기</text>
+      <text x="240" y="212" opacity="0">닫기 완료<set attributeName="opacity" to="1" begin="18.5s"/></text>
+    </g>
+  </g>
+  <g opacity="0">
+    <set attributeName="opacity" to="1" begin="8s" fill="freeze"/>
+    <rect x="52" y="229" width="376" height="74" rx="9" fill="#153c40"/>
+    <text x="122" y="272" fill="#b4e6d4" font-size="27">터미널</text>
+    <text x="214" y="260" text-anchor="start" fill="white" font-family="monospace" font-size="27" opacity="0">blue<set attributeName="opacity" to="1" begin="9.25s"/></text>
+    <rect x="214" y="284" width="15" height="4" fill="#ffda82">
+      <set attributeName="x" to="279" begin="9.25s" dur=".85s"/>
+      <set attributeName="y" to="263" begin="8s" dur="2.1s"/>
+    </rect>
+  </g>
+  <circle r="7" fill="#147eba" opacity="0">
+    <animateMotion begin=".2s;4.2s;8.2s;12.2s;16.2s" dur="1s"><mpath href="#request"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" begin=".2s;4.2s;8.2s;12.2s;16.2s" dur="1s"/>
+  </circle>
+  <circle r="7" fill="#1b660f" opacity="0">
+    <animateMotion begin="1.5s;5.5s;9.5s;13.5s;17.5s" dur="1s"><mpath href="#reply"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" begin="1.5s;5.5s;9.5s;13.5s;17.5s" dur="1s"/>
+  </circle>
+</svg>
