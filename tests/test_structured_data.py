@@ -152,9 +152,34 @@ class StandalonePageTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.run_build(html)
 
+    def test_hand_written_block_right_after_canonical_is_rejected_not_replaced(self):
+        url = f"{build.SITE_URL}/post/"
+        for gap in ("\n", "\n\n"):
+            html = self.page.format(url=url).replace(
+                f'{url}">\n', f'{url}">{gap}<script type="application/ld+json">{{"@type":"BreadcrumbList"}}</script>\n')
+            with self.subTest(repr(gap)), self.assertRaises(SystemExit):
+                self.run_build(html)
+
+    def test_outdated_generated_block_is_replaced(self):
+        url = f"{build.SITE_URL}/post/"
+        old = build.json_ld({"@context": "https://schema.org", "@type": "TechArticle", "@id": f"{url}#article",
+                             "headline": "old"}).replace("\n  <script", "\n<script", 1)
+        first, _ = self.run_build(self.page.format(url=url).replace(f'{url}">', f'{url}">{old}'))
+        self.assertEqual([b["headline"] for b in blocks(first)], ["T & U"])
+
+    def test_canonical_link_is_required_once(self):
+        page = self.page.format(url=f"{build.SITE_URL}/post/")
+        for html in (page.replace("canonical", "alternate"), page.replace("</head>", page.split("\n")[2] + "</head>")):
+            with self.subTest(html), self.assertRaises(SystemExit):
+                self.run_build(html)
+
     def test_headline_must_match_the_visible_title(self):
         with self.assertRaises(SystemExit):
             self.run_build(self.page.format(url=f"{build.SITE_URL}/post/").replace("T &amp; U", "Other"))
+        # A commented-out heading does not count, and tag case does not matter.
+        html = self.page.format(url=f"{build.SITE_URL}/post/").replace(
+            "<body><h1>T &amp; U</h1>", "<body><!-- <h1>Other</h1> --><H1>T &amp; U</H1>")
+        self.run_build(html)
 
 
 class GeneratedPagesTest(unittest.TestCase):
@@ -196,6 +221,11 @@ class GeneratedPagesTest(unittest.TestCase):
         [video] = data["video"]
         self.assertEqual(video["duration"], "PT20S")
         self.assertEqual(video["contentUrl"], f"{build.SITE_URL}/assets/videos/linux-file-read/read.mp4")
+
+    def test_standalone_guide_links_its_two_videos(self):
+        [data] = blocks((ROOT / "elb-envoy-xds-auth-guide/index.html").read_text(encoding="utf-8"))
+        self.assertEqual([v["duration"] for v in data["video"]], ["PT9M20.8S", "PT1M30.1S"])
+        self.assertEqual(data["datePublished"], "2026-11-27")
 
     def test_post_without_video_has_no_video_property(self):
         [data] = blocks((ROOT / "eks-root-user-mode/index.html").read_text(encoding="utf-8"))

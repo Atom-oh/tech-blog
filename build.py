@@ -323,11 +323,14 @@ def add_standalone_structured_data(p: dict, meta: dict) -> None:
     canonical = f'<link rel="canonical" href="{p["url"]}">'
     if text.count(canonical) != 1:
         sys.exit(f"{rel}: needs exactly one {canonical}")
-    text = re.sub(re.escape(canonical) + r'\n?\s*<script type="application/ld\+json">.*?</script>', canonical,
-                  text, count=1, flags=re.S)
+    # Only the line this function writes: same position, same opening as json_ld() output for this URL.
+    generated = (re.escape(canonical + '\n<script type="application/ld+json">{"@context":"https://schema.org",'
+                           f'"@type":"TechArticle","@id":"{p["url"]}#article"') + r'.*?</script>')
+    text = re.sub(generated, lambda _: canonical, text, count=1, flags=re.S)
     if STRUCTURED.search(text):
         sys.exit(f"{rel}: has its own schema.org markup; remove it so build.py stays the only source")
-    h1 = re.search(r"<h1\b[^>]*>(.*?)</h1>", text, re.S)
+    visible = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    h1 = re.search(r"<h1\b[^>]*>(.*?)</h1>", visible, re.S | re.I)
     if not h1 or html.unescape(re.sub(r"<[^>]+>", "", h1.group(1))).strip() != p["title"]:
         sys.exit(f"{rel}: <h1> must match the front matter title used as the headline")
     block = json_ld(article_data(p, meta)).replace("\n  <script", "\n<script", 1)
