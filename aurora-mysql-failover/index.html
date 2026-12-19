@@ -93,6 +93,7 @@
 <p><a href="../assets/aurora-failover-architecture.svg"><img alt="한 리전의 AZ A에 Writer, AZ B에 승격 후보 Reader, AZ C에 추가 Reader를 둔 Aurora MySQL 구성. 모든 인스턴스는 세 AZ에 여섯 복사본을 둔 공유 스토리지 볼륨을 사용하며, 애플리케이션은 Writer Endpoint로 접속한다." src="../assets/aurora-failover-architecture.svg"></a></p>
 <p><a href="../assets/aurora-failover-architecture.svg">구성도 원본 크게 보기</a></p>
 <p>하지만 스토리지가 살아 있다는 사실만으로 SQL 요청을 받을 수 있는 것은 아닙니다. Writer의 AZ 전체가 사용할 수 없으면 다른 AZ에서 Writer 역할을 맡을 컴퓨트가 필요합니다. AWS는 Writer와 Reader를 여러 AZ에 분산하라고 권장합니다. <a href="#ref-ha">[1]</a></p>
+<p>Amazon S3와 비교하면 이 차이가 잘 보입니다. 호기심레시피연구소의 <a href="https://youtu.be/S-9aSyWGRqg?t=265">S3 영상 중 4분 25초부터 나오는 “고장 난 뒤에도 사진을 꺼내고 복구하는 법” 장면(YouTube)</a>은 디스크가 고장 나거나 복사본이 손상돼도, 남은 정상 데이터로 사진을 꺼내고 중복을 다시 채우는 과정을 보여 줍니다. S3 Standard에서는 데이터를 여러 AZ에 두는 일과 요청을 받는 서버를 운영하는 일을 모두 AWS가 리전 단위로 맡습니다. 사용자가 장애에 대비해 승격할 서버를 따로 준비하지 않습니다. Aurora의 클러스터 볼륨도 여러 AZ의 복사본으로 데이터를 지키지만, 그 볼륨에 SQL로 쓰는 Writer는 한 AZ에서 실행되는 DB 인스턴스입니다. 그래서 Aurora에서는 데이터가 남아 있어도 다른 AZ에 승격할 Reader가 있어야 쓰기를 빨리 이어 갈 수 있습니다. <a href="#ref-s3-durability">[20]</a> <a href="#ref-ha">[1]</a> <a href="#ref-overview">[4]</a></p>
 <table>
 <thead>
 <tr>
@@ -381,7 +382,8 @@ aws rds describe-events \
 <h3>Writer Endpoint를 쓰고 DNS 캐시를 확인합니다</h3>
 <p>Writer 역할을 따라가야 하는 연결은 <strong>클러스터의 Writer Endpoint</strong>를 사용합니다. 인스턴스 Endpoint는 특정 인스턴스를 가리키므로, 이전 Writer가 Reader로 복귀한 뒤에도 그 주소만 고집하면 쓰기가 실패할 수 있습니다. Writer Endpoint 이름은 유지되지만 그 뒤의 대상은 바뀌며, 애플리케이션·운영체제의 DNS 캐시가 변경을 늦게 반영할 수 있습니다. <a href="#ref-endpoints">[2]</a> <a href="#ref-proxy">[16]</a></p>
 <p>재연결이 오래 걸릴 때에는 DNS 해석 결과, driver의 connect·socket timeout, connection pool의 불량 연결 제거 여부를 함께 확인하는 것이 이 글의 권고입니다. “DB는 복구됐는데 앱이 계속 예전 연결을 쓰는가”를 관측하려면 실제 앱의 인스턴스 ID와 오류 로그가 필요합니다.</p>
-<h3>진행 중 트랜잭션과 재시도를 설계합니다</h3>
+<h3 id="retry">진행 중 트랜잭션과 재시도를 설계합니다</h3>
+
 <p>전환 중의 연결 오류를 “거래는 반드시 실패했다”로 단정하면 안 됩니다. 특히 서버가 commit을 처리했지만 클라이언트가 응답을 받지 못한 경우에는 결과가 불명확할 수 있습니다. 이 글에서는 다음 처리를 권합니다.</p>
 <ul>
 <li>실패한 연결을 버리고 새 연결로 작업합니다.</li>
@@ -391,6 +393,7 @@ aws rds describe-events \
 <li>응답을 잃은 요청은 해당 키로 처리 여부를 조회하고 재실행을 판단합니다.</li>
 </ul>
 <p>이 부분은 애플리케이션 구현 권고입니다. Aurora가 트랜잭션을 클라이언트 대신 안전하게 재실행해 준다는 뜻은 아닙니다. AWS의 RDS Proxy 문서도 트랜잭션에 연결된 세션의 Failover 예외와 재시도 처리를 설명합니다. <a href="#ref-proxy-transactions">[17]</a></p>
+<p>주문 버튼을 눌렀는데 응답이 없으면 주문이 저장됐는지부터 확인해야 합니다. 이 질문은 <a href="https://youtu.be/iqz_XZL9Qv8">1분 27초 요약 영상 “주문 버튼을 눌렀는데 응답이 없다면? Aurora MySQL Failover”(YouTube)</a>로도 정리했습니다. 영상을 본 뒤 위 목록을 서비스의 재시도 코드와 하나씩 맞춰 보세요.</p>
 <h3>Reader Endpoint도 알아 두어야 합니다</h3>
 <p>Reader Endpoint는 <strong>쿼리마다가 아니라 새 연결 단위로</strong> Reader에 분산합니다. Reader가 없으면 Writer로 연결되며, 전환 직후에는 새 Writer로 연결될 수 있는 짧은 구간도 있습니다. 이 주소만 보고 애플리케이션에 읽기 전용 권한이 강제된다고 가정하지 말고, 읽기 계정의 권한을 별도로 설계하는 것이 이 글의 권고입니다. <a href="#ref-reader">[18]</a> <a href="#ref-endpoints">[2]</a></p>
 <p>Aurora MySQL에서는 승격 대상 외의 Reader가 전환 중 읽기를 계속 처리할 수 있습니다. 읽기 연속성이 중요하다면 Reader를 한 대만 두는 구성과 여러 AZ에 여러 Reader를 두는 구성을 구분해 시험합니다. <a href="#ref-ha">[1]</a></p>
@@ -519,6 +522,7 @@ aws rds describe-events \
 <li id="ref-proxy-transactions"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy.howitworks.html">How RDS Proxy works</a> — 세션·트랜잭션과 Failover 처리.</li>
 <li id="ref-reader"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Reader.html">Reader endpoints for Amazon Aurora</a> — 연결 단위 분산과 Writer 연결 예외.</li>
 <li id="ref-backup"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html">Backing up and restoring an Aurora DB cluster</a> — 백업·PITR와 복원.</li>
+<li id="ref-s3-durability"><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html">Data protection in Amazon S3</a> — S3 Standard의 여러 AZ 저장, 체크섬 검사와 손상 복구.</li>
 </ol></div>
 <nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-capabilities-ack/index.html"><span>← 이전 글</span>EKS의 관리형 ACK를 직접 써 봤습니다: CRD 267개를 Pod 없이, 네임스페이스별 IAM 분리, 25분 안에 복구되지 않은 drift와 OSS 비교</a><a href="../eks-workload-identity-migration/index.html"><span>다음 글 →</span>EKS 노드 역할에 붙인 앱 권한을 IRSA와 Pod Identity로 옮겨 봤습니다: 같은 앱 세 벌로 비교한 동작 원리와 함정</a></nav>
 </article>
