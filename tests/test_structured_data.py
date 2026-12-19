@@ -117,6 +117,46 @@ class VideoSelectionTest(unittest.TestCase):
         self.assertEqual(video_metadata.iso_duration(59.96), "PT1M0S")
 
 
+class StandalonePageTest(unittest.TestCase):
+    page = ('<!doctype html><html><head>\n<title>x</title>\n<link rel="canonical" href="{url}">\n'
+            '<link rel="icon" href="../assets/favicon.svg">\n</head><body><h1>T &amp; U</h1>'
+            '<a href="/x/">x</a></body></html>\n')
+
+    def run_build(self, html):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "post").mkdir()
+            (root / "post/index.html").write_text(html, encoding="utf-8")
+            post = {"slug": "post", "src": "posts/post.md", "title": "T & U", "description": "D",
+                    "date": build.datetime(2026, 11, 27), "updated": None, "tags": [], "body": "",
+                    "url": f"{build.SITE_URL}/post/"}
+            with patch.object(build, "ROOT", root):
+                build.add_standalone_structured_data(post, {})
+                first = (root / "post/index.html").read_text(encoding="utf-8")
+                build.add_standalone_structured_data(post, {})
+                second = (root / "post/index.html").read_text(encoding="utf-8")
+            return first, second
+
+    def test_block_is_added_once_and_rebuild_keeps_the_page_identical(self):
+        original = self.page.format(url=f"{build.SITE_URL}/post/")
+        first, second = self.run_build(original)
+        self.assertEqual(first, second)
+        self.assertEqual(first.count("application/ld+json"), 1)
+        self.assertEqual(blocks(first)[0]["headline"], "T & U")
+        # Only the JSON-LD line is new; hand-written links stay as written.
+        self.assertEqual(re.sub(r'\n<script type="application/ld\+json">.*?</script>', "", first), original)
+
+    def test_hand_written_structured_data_is_rejected(self):
+        html = self.page.format(url=f"{build.SITE_URL}/post/").replace(
+            "</head>", '<script type="application/ld+json">{}</script></head>')
+        with self.assertRaises(SystemExit):
+            self.run_build(html)
+
+    def test_headline_must_match_the_visible_title(self):
+        with self.assertRaises(SystemExit):
+            self.run_build(self.page.format(url=f"{build.SITE_URL}/post/").replace("T &amp; U", "Other"))
+
+
 class GeneratedPagesTest(unittest.TestCase):
     """Checks the committed output, so run python3 build.py first."""
 
@@ -128,8 +168,6 @@ class GeneratedPagesTest(unittest.TestCase):
     def test_every_generated_post_has_one_valid_article(self):
         for md in sorted(build.POSTS.glob("*.md")):
             p = build.parse(md)
-            if p["standalone"]:
-                continue
             with self.subTest(p["slug"]):
                 html = (ROOT / p["slug"] / "index.html").read_text(encoding="utf-8")
                 found = blocks(html)
