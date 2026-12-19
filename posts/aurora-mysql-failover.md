@@ -70,7 +70,7 @@ Aurora의 스토리지는 인스턴스와 분리되어 있습니다. 클러스�
 
 하지만 스토리지가 살아 있다는 사실만으로 SQL 요청을 받을 수 있는 것은 아닙니다. Writer의 AZ 전체가 사용할 수 없으면 다른 AZ에서 Writer 역할을 맡을 컴퓨트가 필요합니다. AWS는 Writer와 Reader를 여러 AZ에 분산하라고 권장합니다. <a href="#ref-ha">[1]</a>
 
-Amazon S3와 비교하면 이 차이가 잘 보입니다. 호기심레시피연구소의 [S3 영상 중 4분 25초부터 나오는 “고장 난 뒤에도 사진을 꺼내고 복구하는 법” 장면(YouTube)](https://youtu.be/S-9aSyWGRqg?t=265)은 디스크가 고장 나거나 복사본이 손상돼도, 남은 정상 데이터로 사진을 꺼내고 중복을 다시 채우는 과정을 보여 줍니다. S3 Standard에서는 데이터를 여러 AZ에 두는 일과 요청을 받는 서버를 운영하는 일을 모두 AWS가 리전 단위로 맡습니다. 사용자가 장애에 대비해 승격할 서버를 따로 준비하지 않습니다. Aurora의 클러스터 볼륨도 여러 AZ의 복사본으로 데이터를 지키지만, 그 볼륨에 SQL로 쓰는 Writer는 한 AZ에서 실행되는 DB 인스턴스입니다. 그래서 Aurora에서는 데이터가 남아 있어도 다른 AZ에 승격할 Reader가 있어야 쓰기를 빨리 이어 갈 수 있습니다. <a href="#ref-ha">[1]</a> <a href="#ref-overview">[4]</a>
+Amazon S3와 비교하면 이 차이가 잘 보입니다. 호기심레시피연구소의 [S3 영상 중 4분 25초부터 나오는 “고장 난 뒤에도 사진을 꺼내고 복구하는 법” 장면(YouTube)](https://youtu.be/S-9aSyWGRqg?t=265)은 디스크가 고장 나거나 복사본이 손상돼도, 남은 정상 데이터로 사진을 꺼내고 중복을 다시 채우는 과정을 보여 줍니다. S3 Standard에서는 데이터를 여러 AZ에 두는 일과 요청을 받는 서버를 운영하는 일을 모두 AWS가 리전 단위로 맡습니다. 사용자가 장애에 대비해 승격할 서버를 따로 준비하지 않습니다. Aurora의 클러스터 볼륨도 여러 AZ의 복사본으로 데이터를 지키지만, 그 볼륨에 SQL로 쓰는 Writer는 한 AZ에서 실행되는 DB 인스턴스입니다. 그래서 Aurora에서는 데이터가 남아 있어도 다른 AZ에 승격할 Reader가 있어야 쓰기를 빨리 이어 갈 수 있습니다. <a href="#ref-s3-durability">[20]</a> <a href="#ref-ha">[1]</a> <a href="#ref-overview">[4]</a>
 
 | 인스턴스 구성 | 인스턴스 장애·AZ 장애 때의 의미 | 운영 판단 |
 |---|---|---|
@@ -404,4 +404,5 @@ Aurora MySQL의 가용성을 판단할 때에는 **다른 AZ의 승격 가능한
 <li id="ref-proxy-transactions"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy.howitworks.html">How RDS Proxy works</a> — 세션·트랜잭션과 Failover 처리.</li>
 <li id="ref-reader"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Reader.html">Reader endpoints for Amazon Aurora</a> — 연결 단위 분산과 Writer 연결 예외.</li>
 <li id="ref-backup"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html">Backing up and restoring an Aurora DB cluster</a> — 백업·PITR와 복원.</li>
+<li id="ref-s3-durability"><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html">Data protection in Amazon S3</a> — S3 Standard의 여러 AZ 저장, 체크섬 검사와 손상 복구.</li>
 </ol>
