@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="sans-serif" font-size="23" fill="#143b39" text-anchor="middle">
+  <title>fork 후 자식이 파일을 읽은 시점</title>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3 0 6Z" fill="#27675e"/>
+    </marker>
+  </defs>
+  <rect width="400" height="300" rx="12" fill="#f2f6f3"/>
+  <text x="200" y="30" font-weight="bold">같은 가상 주소, 각자의 버퍼</text>
+  <rect x="18" y="48" width="170" height="120" rx="10" fill="#c9e5ff"/>
+  <rect x="212" y="48" width="170" height="120" rx="10" fill="#ffe4a6"/>
+  <text x="103" y="78">부모 버퍼</text>
+  <text x="297" y="78">자식 버퍼</text>
+  <g font-size="23" font-weight="bold" font-family="monospace">
+    <text x="103" y="112">.....</text>
+    <text x="297" y="112">blue\n</text>
+  </g>
+  <text x="103" y="150">부모의 fd</text>
+  <text x="297" y="150">자식의 fd</text>
+  <g stroke="#27675e" fill="none" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M103 168V185L160 213"/>
+    <path d="M297 168V185L240 213"/>
+  </g>
+  <rect x="45" y="216" width="310" height="66" rx="10" fill="#b5ebd6"/>
+  <text x="200" y="243" font-weight="bold">함께 쓰는 열린 파일</text>
+  <text x="200" y="267">읽기 위치 0 → 5</text>
+</svg>

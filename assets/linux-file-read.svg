@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 572" font-family="sans-serif" fill="#153c40" font-size="25">
+  <title>cat이 두 번 읽고 한 번만 출력하는 이유</title>
+  <rect width="440" height="572" rx="15" fill="#eff5f2"/>
+  <path d="M0 15Q0 0 15 0H425Q440 0 440 15V72H0Z" fill="#153c40"/>
+  <text x="220" y="46" text-anchor="middle" font-family="monospace" font-size="27" font-weight="bold" fill="white">$ cat color.txt</text>
+  <path d="M34 72V512" stroke="#65938a" stroke-width="3"/>
+  <g fill="#153c40">
+    <circle cx="34" cy="112" r="19"/>
+    <circle cx="34" cy="206" r="19"/>
+    <circle cx="34" cy="332" r="19"/>
+    <circle cx="34" cy="475" r="19"/>
+  </g>
+  <g text-anchor="middle" fill="white" font-weight="bold">
+    <text x="34" y="119">1</text>
+    <text x="34" y="213">2</text>
+    <text x="34" y="339">3</text>
+    <text x="34" y="482">4</text>
+  </g>
+  <g font-size="25" font-weight="bold">
+    <text x="70" y="120">열기 요청 → 커널이 3번 반환</text>
+    <text x="70" y="214">3번 읽기 → 5바이트</text>
+    <text x="70" y="340">1번에 쓰기 → 터미널</text>
+    <text x="70" y="483">3번 더 읽기 → 0바이트</text>
+  </g>
+  <text x="70" y="154">경로와 읽기 권한 확인</text>
+  <g transform="translate(70 235)" font-weight="bold" text-anchor="middle">
+    <g fill="#bce0ff">
+      <rect width="53" height="54" rx="7"/><rect x="59" width="53" height="54" rx="7"/>
+      <rect x="118" width="53" height="54" rx="7"/><rect x="177" width="53" height="54" rx="7"/>
+    </g>
+    <rect x="236" width="108" height="54" rx="7" fill="#ffda82"/>
+    <g font-size="29">
+      <text x="26" y="36">b</text><text x="85" y="36">l</text>
+      <text x="144" y="36">u</text><text x="203" y="36">e</text>
+    </g>
+    <text x="290" y="35">줄바꿈</text>
+  </g>
+  <rect x="70" y="359" width="344" height="81" rx="9" fill="#153c40"/>
+  <text x="90" y="394" font-family="monospace" font-size="29" fill="white">blue</text>
+  <path d="M91 421h17" stroke-width="4" stroke="#ffda82"/>
+  <path d="M235 414H125l8-7m-8 7 8 7" stroke="#ffda82" stroke-width="2" fill="none"/>
+  <text x="252" y="420" fill="#ffda82">다음 줄로</text>
+  <path d="M34 505v27h20l-7-7m7 7-7 7" stroke="#65938a" stroke-width="3" fill="none"/>
+  <text x="70" y="540">파일 끝(EOF) → 3번 닫기</text>
+</svg>
