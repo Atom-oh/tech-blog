@@ -21,6 +21,12 @@ AWS와 Kubernetes 기술 글을 모은 정적 블로그. GitHub Pages(main 브�
 3. `python3 build.py`로 HTML을 다시 만듭니다(`pip install markdown` 필요).
 4. 표지와 생성된 파일(`<slug>/index.html`, `index.html`, `tags/`, `feed.xml`, `sitemap.xml`)을 함께 커밋합니다.
 
+## 구조화 데이터
+
+`build.py`는 글마다 `<head>`에 schema.org `TechArticle` JSON-LD를 하나 넣습니다. 제목, 설명, `date`, 저자 Atom, 표지와 영상 포스터가 들어갑니다. 내용을 고친 날을 밝히려면 front matter에 `updated: YYYY-MM-DD`를 적습니다. 본문에 직접 쓴 `application/ld+json`은 중복을 막기 위해 빌드에서 거부합니다.
+
+본문의 `<video>`는 `aria-label`(영상 제목), 포스터, 저장소 안의 MP4가 있고 `posts/videos.json`에 측정값이 있을 때만 `VideoObject`로 연결됩니다. 영상을 추가한 글이 main에 병합된 뒤 `python3 video_metadata.py`(ffprobe 필요)로 길이와 main에 처음 올라간 시각을 기록하고 다시 빌드하세요. 외부 주소의 영상과 YouTube 삽입은 연결하지 않습니다.
+
 생성된 HTML은 직접 고치지 말고 `posts/`나 `build.py`, `assets/style.css`를 고친 뒤 다시 빌드합니다.
 
 ## 본문에서 쓸 수 있는 스타일
