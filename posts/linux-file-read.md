@@ -1,7 +1,7 @@
 ---
 title: "cat으로 파일 한 줄을 읽을 때 리눅스 커널은 무슨 일을 할까요?"
 date: 2026-12-18
-description: "리눅스 입문 · cat color.txt를 strace로 기록해, 시스템 콜 openat·read·write와 파일 디스크립터 3번이 blue 네 글자를 화면까지 옮기는 과정을 따라가 봅니다."
+description: "리눅스 입문 · cat color.txt를 strace로 기록해, 시스템 콜 openat·read·write와 파일 디스크립터가 blue 네 글자를 파일에서 화면까지 옮기는 과정을 따라가 봅니다."
 tags: linux
 ---
 
@@ -171,7 +171,7 @@ rmdir "$work"
 
 같은 컴퓨터에서 두 프로그램이 똑같이 `/config/color.txt`를 열었습니다. 둘 다 3번을 받았는데 한쪽은 `BLUE`, 다른 쪽은 `GOLD`를 출력했습니다. **두 프로그램이 루트에서 `config`로 들어갔을 때 만난 폴더도 같았을까요?** 다음 글에서는 리눅스에서 이 장면을 직접 만들어 봤습니다.
 
-[이어서 읽기 · EKS에서 같은 노드의 Pod가 같은 경로를 열었는데 왜 다른 파일이 보일까요?](/eks-root-user-mode/)
+[이어서 읽기 · EKS에서 같은 노드의 Pod가 같은 경로를 열었는데 왜 다른 ConfigMap 파일이 보일까요?](/eks-root-user-mode/)
 
 ## 참고 자료
 

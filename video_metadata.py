@@ -4,7 +4,8 @@
 Usage: python3 video_metadata.py [--ref origin/main]
 - duration: read from the MP4 file with ffprobe, written as an ISO 8601 duration.
 - uploadDate: committer date of the first commit on the published branch (first-parent history of
-  --ref) that added the MP4, which is when GitHub Pages started serving it.
+  --ref) that added the MP4. For a PR merged on GitHub this is the merge time; for a commit pushed
+  straight to main it is the local commit time, which can be slightly earlier than the push.
 Existing uploadDate values are kept. A video not yet on the published branch is left out; rerun this
 after it is merged, then rebuild with build.py.
 """
@@ -40,6 +41,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--ref", default="origin/main", help="published branch (default: origin/main)")
     args = parser.parse_args()
+    shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=build.ROOT, check=True,
+                             capture_output=True, text=True).stdout.strip()
+    if shallow == "true":
+        sys.exit("shallow clone: first-commit dates would be wrong; run git fetch --unshallow first")
     old = build.load_video_meta()
     entries = {}
     for md in sorted(build.POSTS.glob("*.md")):

@@ -1,7 +1,7 @@
 ---
 title: "EKS에서 같은 노드의 Pod가 같은 경로를 열었는데 왜 다른 ConfigMap 파일이 보일까요?"
 date: 2026-12-17
-description: "리눅스 심화 · root로 띄운 앱도 시스템 콜로 커널에 파일을 부탁합니다. 같은 /config/color.txt를 연 두 앱이 BLUE와 GOLD를 출력한 이유를 파일 디스크립터, fork, mount namespace 실험으로 확인하고 EKS Pod의 ConfigMap 볼륨에 적용합니다."
+description: "리눅스 심화 · 같은 /config/color.txt를 연 두 앱이 BLUE와 GOLD를 출력한 이유를 시스템 콜, 파일 디스크립터, fork, mount namespace 실험으로 확인하고 EKS Pod의 ConfigMap 볼륨에 적용합니다."
 tags: eks, security, linux
 ---
 

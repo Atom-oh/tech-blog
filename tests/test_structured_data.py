@@ -2,7 +2,9 @@
 import json
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from urllib.parse import urlsplit
 
 import build
@@ -22,6 +24,49 @@ class SerializationTest(unittest.TestCase):
         for raw in ("<", ">", "&", "\u2028"):
             self.assertNotIn(raw, body)
         self.assertEqual(json.loads(body)["headline"], "</script><b>&amp;\u2028")
+
+    def test_link_rewriting_does_not_touch_json_text(self):
+        text = "src='/assets/a.png' href=\"/x/\""
+        with TemporaryDirectory() as directory, patch.object(build, "ROOT", Path(directory)):
+            build.write("post/index.html", build.json_ld({"headline": text}))
+            out = (Path(directory) / "post/index.html").read_text()
+        self.assertEqual(json.loads(LD.search(out).group(1))["headline"], text)
+
+
+class FrontMatterTest(unittest.TestCase):
+    def parse(self, front, body="body"):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "post.md"
+            path.write_text(f"---\ntitle: T\ndescription: D\n{front}\n---\n{body}\n", encoding="utf-8")
+            return build.parse(path)
+
+    def test_updated_becomes_date_modified(self):
+        p = self.parse("date: 2026-12-01\nupdated: 2026-12-05")
+        data = build.article_data(dict(p, slug="post", url=f"{build.SITE_URL}/post/"), {})
+        self.assertEqual((data["datePublished"], data["dateModified"]), ("2026-12-01", "2026-12-05"))
+        self.assertNotIn("dateModified", build.article_data(self.parse("date: 2026-12-01"), {}))
+
+    def test_updated_before_date_is_rejected(self):
+        with self.assertRaises(SystemExit):
+            self.parse("date: 2026-12-05\nupdated: 2026-12-01")
+
+    def test_inline_structured_data_is_rejected(self):
+        for body in ('<script type="application/ld+json">{}</script>',
+                     '<div itemscope itemtype="https://schema.org/Article"></div>'):
+            with self.subTest(body), self.assertRaises(SystemExit):
+                self.parse("date: 2026-12-01", body)
+
+    def test_mentioning_ld_json_in_code_is_allowed(self):
+        self.parse("date: 2026-12-01", '`<script type="application/ld+json">`')
+
+
+class VideoMetaFileTest(unittest.TestCase):
+    def test_incomplete_entry_is_rejected(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "videos.json"
+            path.write_text(json.dumps({"/assets/a.mp4": {"uploadDate": "2026-12-19T00:00:00Z"}}))
+            with patch.object(build, "VIDEO_META", path), self.assertRaises(SystemExit):
+                build.load_video_meta()
 
 
 class VideoSelectionTest(unittest.TestCase):
@@ -48,6 +93,14 @@ class VideoSelectionTest(unittest.TestCase):
         [video] = self.videos(body, self.meta)
         self.assertTrue(video["thumbnailUrl"][0].startswith(f"{build.SITE_URL}/assets/"))
 
+    def test_chapters_are_listed_once_in_the_description(self):
+        body = self.figure.format(poster="/assets/videos/linux-file-read/poster.png").replace(
+            "</figure>", '<nav><a href="#" data-second="0"><time>00:00</time>A</a>'
+            '<a href="#" data-second="5"><time>00:05</time>B</a><a href="#" data-second="9"><time>00:09</time>A</a>'
+            '</nav></figure>')
+        [video] = self.videos(body, self.meta)
+        self.assertEqual(video["description"], "Caption. 장면: A · B")
+
     def test_video_without_measured_metadata_is_skipped(self):
         self.assertEqual(self.videos(self.figure.format(poster="/assets/videos/linux-file-read/poster.png"), {}), [])
 
@@ -61,6 +114,7 @@ class VideoSelectionTest(unittest.TestCase):
         self.assertEqual(video_metadata.iso_duration(20.0), "PT20S")
         self.assertEqual(video_metadata.iso_duration(560.9), "PT9M20.9S")
         self.assertEqual(video_metadata.iso_duration(3600.04), "PT1H0S")
+        self.assertEqual(video_metadata.iso_duration(59.96), "PT1M0S")
 
 
 class GeneratedPagesTest(unittest.TestCase):
@@ -80,6 +134,7 @@ class GeneratedPagesTest(unittest.TestCase):
                 html = (ROOT / p["slug"] / "index.html").read_text(encoding="utf-8")
                 found = blocks(html)
                 self.assertEqual(len(found), 1)
+                self.assertEqual(html.count("application/ld+json"), 1)
                 data = found[0]
                 self.assertEqual(data["@type"], "TechArticle")
                 self.assertEqual(data["headline"], p["title"])
