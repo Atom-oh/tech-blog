@@ -27,6 +27,8 @@ AWS와 Kubernetes 기술 글을 모은 정적 블로그. GitHub Pages(main 브�
 
 본문의 `<video>`는 `aria-label`(영상 제목), 포스터, 저장소 안의 MP4가 있고 `posts/videos.json`에 측정값이 있을 때만 `VideoObject`로 연결됩니다. 영상을 추가한 글이 main에 병합된 뒤 `python3 video_metadata.py`(ffprobe 필요)로 길이와 main에 처음 올라간 시각을 기록하고 다시 빌드하세요. 외부 주소의 영상과 YouTube 삽입은 연결하지 않습니다.
 
+`layout: standalone` 글은 직접 쓴 `<slug>/index.html`을 그대로 두고, 같은 JSON-LD 한 줄만 `<link rel="canonical">` 바로 뒤에 넣습니다. 다시 빌드하면 그 줄만 새로 씁니다. 페이지의 `<h1>`이 front matter `title`과 같아야 하고, 페이지에 직접 쓴 schema.org 마크업이 있으면 빌드가 멈춥니다.
+
 생성된 HTML은 직접 고치지 말고 `posts/`나 `build.py`, `assets/style.css`를 고친 뒤 다시 빌드합니다.
 
 ## 본문에서 쓸 수 있는 스타일

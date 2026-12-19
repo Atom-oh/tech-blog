@@ -67,6 +67,14 @@
     "uploadDate": "2026-12-16T13:16:03Z",
     "duration": "PT9M20.8S"
   },
+  "/assets/videos/elb-envoy-xds-auth-guide/explainer.mp4": {
+    "uploadDate": "2026-12-16T10:52:11Z",
+    "duration": "PT1M30.1S"
+  },
+  "/assets/videos/elb-envoy-xds-auth-guide/practice.mp4": {
+    "uploadDate": "2026-12-16T13:16:03Z",
+    "duration": "PT9M20.8S"
+  },
   "/assets/videos/istio-on-eks/practice.mp4": {
     "uploadDate": "2026-12-16T13:16:03Z",
     "duration": "PT8M3.9S"
