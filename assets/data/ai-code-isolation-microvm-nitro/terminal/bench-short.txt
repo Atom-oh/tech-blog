@@ -1,0 +1,5 @@
+                          일반 Pod   샌드박스(기본값)   샌드박스(스로틀 해제)
+같은 노드 Pod 간 TCP       47.6 Gbps   0.11 Gbps          27.8 Gbps
+4k 랜덤 쓰기 (fio)         3,193 IOPS  1,659 IOPS         35,750 IOPS*
+CPU matrixprod            66.2 ops/s  63.0 ops/s         63.2 ops/s
+* 샌드박스의 /scratch는 노드 EBS가 아니라 게스트 가상 디스크(vdb)입니다

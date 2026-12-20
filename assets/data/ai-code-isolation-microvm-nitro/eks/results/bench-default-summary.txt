@@ -1,0 +1,21 @@
+CPU matrixprod bogo ops/s (higher better)
+   bench-plain            median     66.180  [66.110 .. 66.240] n=5
+   bench-sandbox          median     62.980  [62.800 .. 63.170] n=5
+get* syscalls bogo ops/s
+   bench-plain            median  15898.360  [15320.670 .. 15973.170] n=5
+   bench-sandbox          median  17703.400  [17699.130 .. 17843.430] n=5
+memory read MB/s
+   bench-plain            median  27851.200  [27481.080 .. 27926.010] n=5
+   bench-sandbox          median  26474.070  [26141.810 .. 26621.230] n=5
+4k randwrite IOPS
+   bench-plain            median   3193.256  [3184.593 .. 3196.468] n=5
+   bench-sandbox          median   1658.610  [1648.125 .. 1663.108] n=5
+4k randread IOPS
+   bench-plain            median   3197.188  [3183.393 .. 3198.587] n=5
+   bench-sandbox          median   1582.340  [1551.415 .. 1617.078] n=5
+TCP to same-node pod Gbit/s
+   bench-plain            median     47.661  [45.685 .. 48.484] n=5
+   bench-sandbox          median      0.109  [0.109 .. 0.110] n=5
+ping RTT avg ms (lower better)
+   bench-plain            median      0.077  [0.075 .. 0.078] n=5
+   bench-sandbox          median      0.221  [0.209 .. 0.319] n=5

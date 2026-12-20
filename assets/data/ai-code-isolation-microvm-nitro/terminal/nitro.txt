@@ -1,0 +1,74 @@
+
+# EKS 1.37 Auto Mode 노드 한 대 (m7g.xlarge)
+$ kubectl get nodes -L node.kubernetes.io/instance-type,eks.amazonaws.com/nitro-sandbox
+NAME                  STATUS   ROLES    AGE   VERSION               INSTANCE-TYPE   NITRO-SANDBOX
+i-0c1b8bcf319b10422   Ready    <none>   63m   v1.37.1-eks-577a51e   m7g.xlarge      true
+
+# Auto Mode가 미리 만들어 둔 RuntimeClass: 오버헤드가 붙습니다
+$ kubectl get runtimeclass -o custom-columns=NAME:.metadata.name,OVERHEAD:.overhead.podFixed
+NAME                   OVERHEAD
+confidential-sandbox   map[eks.amazonaws.com/nitro-sandbox:1 memory:512Mi]
+isolated-sandbox       map[eks.amazonaws.com/nitro-sandbox:1 memory:256Mi]
+
+# 두 Pod의 차이는 runtimeClassName 한 줄뿐입니다
+$ diff $M/rec-plain.yaml $M/rec-sandbox.yaml
+4c4
+<   name: rec-plain
+---
+>   name: rec-sandbox
+6a7
+>   runtimeClassName: isolated-sandbox
+
+# 같은 노드에 일반 Pod와 샌드박스 Pod 띄우기 (터널 경유 시간 포함)
+$ ready rec-plain < $M/rec-plain.yaml; ready rec-sandbox < $M/rec-sandbox.yaml
+rec-plain: apply → Ready 3.08s
+rec-sandbox: apply → Ready 6.92s
+$ kubectl get pod rec-plain rec-sandbox -o custom-columns=NAME:.metadata.name,NODE:.spec.nodeName,RUNTIME:.spec.runtimeClassName
+NAME          NODE                  RUNTIME
+rec-plain     i-0c1b8bcf319b10422   <none>
+rec-sandbox   i-0c1b8bcf319b10422   isolated-sandbox
+
+# 각 Pod 안에서 본 커널 빌드·부팅 ID·가동 시간·장치
+$ kubectl exec rec-plain -- sh -c "$Q"
+uname: 6.18.65 #2 SMP Thu Dec 10 02:24:54 UTC 2026
+boot_id: 3b400400-f67d-4c37-9969-13bdadb40fdb
+uptime: 3837.64s
+nproc: 4  disks: dm-0 loop0 loop1 loop2 loop3 loop4 loop5 loop6 loop7 nvme0n1 nvme1n1 zram0 
+ls: cannot access '/dev/nsm': No such file or directory
+command terminated with exit code 2
+$ kubectl exec rec-sandbox -- sh -c "$Q"
+uname: 6.18.65 #1 SMP Thu Dec 10 02:19:52 UTC 2026
+boot_id: 61d914b7-a553-4b69-87f2-e5def4fae095
+uptime: 17.11s
+nproc: 1  disks: dm-0 loop0 loop1 loop2 loop3 loop4 loop5 loop6 loop7 vda vdb vdc 
+/dev/nsm
+
+# 기본 스로틀과 해제 후: 같은 노드 Pod 간 TCP·4k 랜덤 쓰기 (각 5회 중앙값)
+$ cat <WORKDIR>/eks/results/bench-short.txt
+                          일반 Pod   샌드박스(기본값)   샌드박스(스로틀 해제)
+같은 노드 Pod 간 TCP       47.6 Gbps   0.11 Gbps          27.8 Gbps
+4k 랜덤 쓰기 (fio)         3,193 IOPS  1,659 IOPS         35,750 IOPS*
+CPU matrixprod            66.2 ops/s  63.0 ops/s         63.2 ops/s
+* 샌드박스의 /scratch는 노드 EBS가 아니라 게스트 가상 디스크(vdb)입니다
+
+# 증명(attestation): KMS 키는 측정값이 맞는 confidential 샌드박스에만 열립니다
+$ for p in attest-plain attest-isolated attest-confidential; do echo "== $p"; kubectl logs $p | grep -E "^(RUNTIME|NSM_DEVICE|DECRYPT)"; done
+== attest-plain
+RUNTIME plain kernel 6.18.65 boot_id 3b400400-f67d-4c37-9969-13bdadb40fdb
+NSM_DEVICE False
+DECRYPT_NO_ATTESTATION AccessDeniedException
+== attest-isolated
+RUNTIME isolated kernel 6.18.65 boot_id bab991a7-1e0e-4c42-b836-b1b199525580
+NSM_DEVICE True
+DECRYPT_NO_ATTESTATION AccessDeniedException
+DECRYPT_WITH_ATTESTATION AccessDeniedException
+== attest-confidential
+RUNTIME confidential kernel 6.18.65 boot_id f7e42d1f-8d88-45ed-bd57-98724e3b584c
+NSM_DEVICE True
+DECRYPT_NO_ATTESTATION AccessDeniedException
+DECRYPT_WITH_ATTESTATION SUCCEEDED plaintext= tbri: released only to an attested sandbox
+
+# 정리
+$ kubectl delete pod rec-plain rec-sandbox --wait=false
+pod "rec-plain" deleted from default namespace
+pod "rec-sandbox" deleted from default namespace

@@ -1,0 +1,5 @@
+
+RUNTIME plain kernel 6.18.65 boot_id 3b400400-f67d-4c37-9969-13bdadb40fdb
+NSM_DEVICE False
+DECRYPT_NO_ATTESTATION AccessDeniedException
+DONE

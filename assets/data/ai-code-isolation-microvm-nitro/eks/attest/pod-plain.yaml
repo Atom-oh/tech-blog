@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: attest-plain
+  labels: {app: attest}
+spec:
+  serviceAccountName: attest
+  nodeSelector: {kubernetes.io/hostname: i-0c1b8bcf319b10422}
+
+  restartPolicy: Never
+  enableServiceLinks: false
+  containers:
+  - name: main
+    image: public.ecr.aws/docker/library/python:3.12-slim
+    command: ["sh", "-c", "pip install -q --no-cache-dir --root-user-action=ignore boto3 cbor2 cryptography asn1crypto && python /opt/attest/attest.py && sleep infinity"]
+    env:
+    - {name: RUNTIME_LABEL, value: "plain"}
+    - {name: AWS_REGION, value: ap-northeast-2}
+    - {name: CIPHERTEXT_B64, value: "<CIPHERTEXT_B64>"}
+    resources: {requests: {cpu: 500m, memory: 768Mi}, limits: {cpu: 500m, memory: 768Mi}}
+    volumeMounts: [{name: code, mountPath: /opt/attest, readOnly: true}]
+  volumes:
+  - name: code
+    configMap: {name: attest-code}

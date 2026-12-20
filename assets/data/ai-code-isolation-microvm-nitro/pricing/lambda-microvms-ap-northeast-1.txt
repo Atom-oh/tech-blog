@@ -1,0 +1,7 @@
+APN1-Lambda-MicroVM-Memory-GB-Second 0.0000049195 GB-Seconds
+APN1-Lambda-MicroVM-Memory-GB-Second-ARM 0.0000042688 GB-Seconds
+APN1-Lambda-MicroVM-Snapshot-Read-GB 0.0018548941 GB
+APN1-Lambda-MicroVM-Snapshot-Storage-GB-Hour 0.0001333333 GB-Hours
+APN1-Lambda-MicroVM-Snapshot-Write-GB 0.0046556039 GB
+APN1-Lambda-MicroVM-vCPU-Second 0.0000371569 vCPU-Seconds
+APN1-Lambda-MicroVM-vCPU-Second-ARM 0.0000322421 vCPU-Seconds

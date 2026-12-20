@@ -1,0 +1,22 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: tbri-sandbox
+  region: ap-northeast-2
+  version: "1.37"
+  tags:
+    Project: tech-blog-reinvent-isolation
+vpc:
+  id: <VPC_ID>
+  subnets:
+    private:
+      ap-northeast-2a: { id: <PRIVATE_SUBNET_2A> }
+      ap-northeast-2b: { id: <PRIVATE_SUBNET_2B> }
+  clusterEndpoints:
+    privateAccess: true
+    publicAccess: false
+autoModeConfig:
+  enabled: true
+  nodePools: []
+accessConfig:
+  authenticationMode: API

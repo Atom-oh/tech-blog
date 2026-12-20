@@ -1,0 +1,24 @@
+# Same as bench-sandbox, with the default Nitro Sandbox network/disk throttles disabled.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: bench-sandbox-open
+  labels: {app: bench}
+  annotations:
+    sandbox.amazonaws.com/ingress-bandwidth: "disabled"
+    sandbox.amazonaws.com/egress-bandwidth: "disabled"
+    sandbox.amazonaws.com/ingress-packets-per-second: "disabled"
+    sandbox.amazonaws.com/egress-packets-per-second: "disabled"
+    sandbox.amazonaws.com/overlay-disk-bandwidth: "disabled"
+    sandbox.amazonaws.com/overlay-disk-iops: "disabled"
+spec:
+  runtimeClassName: isolated-sandbox
+  nodeSelector: {kubernetes.io/hostname: i-0c1b8bcf319b10422}
+  containers:
+  - name: main
+    image: public.ecr.aws/amazonlinux/amazonlinux:2023
+    command: ["sh", "-c", "dnf install -y -q stress-ng iperf3 fio iputils procps-ng >/dev/null && touch /tmp/ready && sleep infinity"]
+    readinessProbe: {exec: {command: ["test", "-f", "/tmp/ready"]}, periodSeconds: 2}
+    resources: {requests: {cpu: "1", memory: 2Gi}, limits: {cpu: "1", memory: 2Gi}}
+    volumeMounts: [{name: scratch, mountPath: /scratch}]
+  volumes: [{name: scratch, emptyDir: {}}]

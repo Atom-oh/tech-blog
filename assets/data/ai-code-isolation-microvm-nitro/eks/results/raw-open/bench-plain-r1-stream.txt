@@ -1,0 +1,29 @@
+stress-ng: debug: [5104] invoked with 'stress-ng --stream 1 --stream-l3-size 8M -t 15 --metrics -v' by user 0 'root'
+stress-ng: debug: [5104] stress-ng 0.15.05
+stress-ng: debug: [5104] system: Linux bench-plain 6.18.65 #2 SMP Thu Dec 10 02:24:54 UTC 2026 aarch64
+stress-ng: debug: [5104] RAM total: 15.3G, RAM free: 9.4G, swap free: 1024.0M
+stress-ng: debug: [5104] temporary file path: '.', filesystem type: overlayfs
+stress-ng: debug: [5104] 4 processors online, 4 processors configured
+stress-ng: debug: [5104] main: can't set oom_score_adj
+stress-ng: info:  [5104] setting to a 15 second run per stressor
+stress-ng: info:  [5104] dispatching hogs: 1 stream
+stress-ng: debug: [5104] cache allocate: shared cache buffer size: 32768K
+stress-ng: debug: [5104] starting stressors
+stress-ng: debug: [5104] 1 stressor started
+stress-ng: debug: [5105] stream: can't set oom_score_adj
+stress-ng: debug: [5105] stream: started [5105] (instance 0)
+stress-ng: info:  [5105] stream: stressor loosely based on a variant of the STREAM benchmark code
+stress-ng: info:  [5105] stream: do NOT submit any of these results to the STREAM benchmark results
+stress-ng: info:  [5105] stream: Using CPU cache size of 8192K
+stress-ng: info:  [5105] stream: memory rate: 27977.29 MB read/sec, 18651.53 MB write/sec, 2444.69 Mflop/sec (instance 0)
+stress-ng: debug: [5105] stream: exited [5105] (instance 0)
+stress-ng: debug: [5104] process [5105] terminated
+stress-ng: metrc: [5104] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s CPU used per       RSS Max
+stress-ng: metrc: [5104]                           (secs)    (secs)    (secs)   (real time) (usr+sys time) instance (%)          (KB)
+stress-ng: metrc: [5104] stream             2178     15.01     14.96      0.03       145.11         145.34        99.84        100272
+stress-ng: metrc: [5104] miscellaneous metrics:
+stress-ng: metrc: [5104] stream             27977.29 memory read rate (MB per sec) (geometic mean of 1 instances)
+stress-ng: metrc: [5104] stream             18651.53 memory write rate (MB per sec) (geometic mean of 1 instances)
+stress-ng: metrc: [5104] stream              2444.69 memory rate (Mflop per sec) (geometic mean of 1 instances)
+stress-ng: debug: [5104] metrics-check: all stressor metrics validated and sane
+stress-ng: info:  [5104] successful run completed in 15.01s

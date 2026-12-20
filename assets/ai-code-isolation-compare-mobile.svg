@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 1244" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="15" fill="#262724">
+  <title>세 가지 실행 경계를 숫자로 비교</title>
+  <desc>컨테이너, Lambda MicroVMs, Nitro Sandboxes의 격리 경계, 시작 시간, 재개 시간, 상태 유지, 네트워크, 비용 모델을 실측 중앙값으로 비교한 표입니다. Nitro Sandbox와 같은 노드의 일반 Pod는 1.37초에 Ready가 됐습니다.</desc>
+  <rect width="330" height="1244" rx="16" fill="#faf9f6"/>
+  <rect x="12" y="16" width="306" height="374" rx="12" fill="#f6e7de"/>
+  <text x="28" y="50" font-size="20" font-weight="bold" fill="#b44824">컨테이너</text>
+  <text x="28" y="72" font-size="12.5" fill="#686a63">runc · 작업 PC</text>
+  <text x="28" y="106" font-size="12.5" fill="#686a63">격리 경계</text>
+  <text x="28" y="127" font-size="14.5" font-weight="bold">호스트 커널 공유</text>
+  <text x="28" y="156" font-size="12.5" fill="#686a63">시작 → 첫 응답</text>
+  <text x="28" y="180" font-size="22" font-weight="bold" fill="#b44824">0.44초<tspan font-size="12.5" font-weight="normal" fill="#585e52" dx="8">docker run → HTTP 200</tspan></text>
+  <text x="28" y="206" font-size="12.5" fill="#686a63">멈춤 → 다시 응답</text>
+  <text x="28" y="227" font-size="14.5" font-weight="normal">0.04초 (unpause)</text>
+  <text x="28" y="256" font-size="12.5" fill="#686a63">멈춘 동안의 상태</text>
+  <text x="28" y="277" font-size="14.5" font-weight="normal">메모리 유지</text>
+  <text x="28" y="306" font-size="12.5" fill="#686a63">같은 노드 Pod 간 TCP</text>
+  <text x="28" y="327" font-size="14.5" font-weight="normal">47.6 Gbps (EKS 일반 Pod)</text>
+  <text x="28" y="356" font-size="12.5" fill="#686a63">비용</text>
+  <text x="28" y="377" font-size="14.5" font-weight="normal">노드 비용</text>
+  <rect x="12" y="404" width="306" height="374" rx="12" fill="#edf2ef"/>
+  <text x="28" y="438" font-size="20" font-weight="bold" fill="#3f6b5f">Lambda MicroVMs</text>
+  <text x="28" y="460" font-size="12.5" fill="#686a63">도쿄 · 서버리스</text>
+  <text x="28" y="494" font-size="12.5" fill="#686a63">격리 경계</text>
+  <text x="28" y="515" font-size="14.5" font-weight="bold">자체 게스트 커널</text>
+  <text x="28" y="544" font-size="12.5" fill="#686a63">시작 → 첫 응답</text>
+  <text x="28" y="568" font-size="22" font-weight="bold" fill="#3f6b5f">1.50초<tspan font-size="12.5" font-weight="normal" fill="#585e52" dx="8">RunMicrovm → HTTP 200</tspan></text>
+  <text x="28" y="594" font-size="12.5" fill="#686a63">멈춤 → 다시 응답</text>
+  <text x="28" y="615" font-size="14.5" font-weight="normal">0.35초 (resume)</text>
+  <text x="28" y="644" font-size="12.5" fill="#686a63">멈춘 동안의 상태</text>
+  <text x="28" y="665" font-size="14.5" font-weight="normal">메모리·파일 10/10 유지</text>
+  <text x="28" y="694" font-size="12.5" fill="#686a63">같은 노드 Pod 간 TCP</text>
+  <text x="28" y="715" font-size="14.5" font-weight="normal">—</text>
+  <text x="28" y="744" font-size="12.5" fill="#686a63">비용</text>
+  <text x="28" y="765" font-size="14.5" font-weight="normal">vCPU·GB 초 + 스냅샷</text>
+  <rect x="12" y="792" width="306" height="374" rx="12" fill="#edf2ef"/>
+  <text x="28" y="826" font-size="20" font-weight="bold" fill="#3f6b5f">Nitro Sandboxes</text>
+  <text x="28" y="848" font-size="12.5" fill="#686a63">서울 EKS · m7g.xlarge</text>
+  <text x="28" y="882" font-size="12.5" fill="#686a63">격리 경계</text>
+  <text x="28" y="903" font-size="14.5" font-weight="bold">Pod마다 게스트 커널</text>
+  <text x="28" y="932" font-size="12.5" fill="#686a63">시작 → 첫 응답</text>
+  <text x="28" y="956" font-size="22" font-weight="bold" fill="#3f6b5f">4.58초<tspan font-size="12.5" font-weight="normal" fill="#585e52" dx="8">Pod 생성 → Ready</tspan></text>
+  <text x="28" y="982" font-size="12.5" fill="#686a63">멈춤 → 다시 응답</text>
+  <text x="28" y="1003" font-size="14.5" font-weight="normal">측정하지 않음</text>
+  <text x="28" y="1032" font-size="12.5" fill="#686a63">멈춘 동안의 상태</text>
+  <text x="28" y="1053" font-size="14.5" font-weight="normal">—</text>
+  <text x="28" y="1082" font-size="12.5" fill="#686a63">같은 노드 Pod 간 TCP</text>
+  <text x="28" y="1103" font-size="14.5" font-weight="normal">0.11 Gbps (기본값) · 27.8 (해제)</text>
+  <text x="28" y="1132" font-size="12.5" fill="#686a63">비용</text>
+  <text x="28" y="1153" font-size="14.5" font-weight="normal">노드 비용, 추가 요금 없음</text>
+  <text x="165" y="1198" text-anchor="middle" font-size="11.5" fill="#686a63">중앙값 · 시작 각 10회 · 재개 MicroVM 10회·컨테이너 5회</text>
+  <text x="165" y="1215" text-anchor="middle" font-size="11.5" fill="#686a63">같은 노드 일반 Pod의 Ready는 1.37초</text>
+  <text x="165" y="1232" text-anchor="middle" font-size="11.5" fill="#686a63">MicroVM 시간은 서울→도쿄 왕복 포함</text>
+</svg>

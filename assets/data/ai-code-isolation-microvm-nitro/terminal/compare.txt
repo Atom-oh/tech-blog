@@ -1,0 +1,7 @@
+                    컨테이너(runc)          Lambda MicroVM            Nitro Sandbox(EKS)
+커널                 호스트와 공유            자체 게스트 커널            Pod마다 게스트 커널
+시작 → 첫 응답        0.44s (docker run)      1.50s (RunMicrovm)        4.58s (Pod Ready, 일반 1.37s)
+멈춤 → 다시 응답      0.04s (unpause)         0.35s (resume)            측정하지 않음
+멈춘 동안 상태        메모리 유지              메모리·파일 유지 10/10       측정하지 않음
+비용                 노드 비용               vCPU·GB 초 + 스냅샷         노드 비용 (추가 요금 없음)
+중앙값 · 시작 각 10회, 재개 MicroVM 10회·컨테이너 5회 · MicroVM은 서울→도쿄 왕복 포함

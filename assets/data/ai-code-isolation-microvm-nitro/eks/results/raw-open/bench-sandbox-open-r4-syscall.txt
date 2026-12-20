@@ -1,0 +1,6 @@
+stress-ng: info:  [3376] setting to a 10 second run per stressor
+stress-ng: info:  [3376] dispatching hogs: 1 get
+stress-ng: metrc: [3376] stressor       bogo ops real time  usr time  sys time   bogo ops/s     bogo ops/s
+stress-ng: metrc: [3376]                           (secs)    (secs)    (secs)   (real time) (usr+sys time)
+stress-ng: metrc: [3376] get              172330     10.00      2.07      7.26     17233.18       18452.22
+stress-ng: info:  [3376] successful run completed in 10.01s
