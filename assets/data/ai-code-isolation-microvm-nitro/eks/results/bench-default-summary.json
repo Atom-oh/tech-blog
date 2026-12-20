@@ -1,0 +1,100 @@
+{
+ "cpu": {
+  "bench-plain": {
+   "median": 66.18,
+   "min": 66.11,
+   "max": 66.24,
+   "n": 5
+  },
+  "bench-sandbox": {
+   "median": 62.98,
+   "min": 62.8,
+   "max": 63.17,
+   "n": 5
+  }
+ },
+ "syscall": {
+  "bench-plain": {
+   "median": 15898.36,
+   "min": 15320.67,
+   "max": 15973.17,
+   "n": 5
+  },
+  "bench-sandbox": {
+   "median": 17703.4,
+   "min": 17699.13,
+   "max": 17843.43,
+   "n": 5
+  }
+ },
+ "stream": {
+  "bench-plain": {
+   "median": 27851.2,
+   "min": 27481.08,
+   "max": 27926.01,
+   "n": 5
+  },
+  "bench-sandbox": {
+   "median": 26474.07,
+   "min": 26141.81,
+   "max": 26621.23,
+   "n": 5
+  }
+ },
+ "fio-randwrite": {
+  "bench-plain": {
+   "median": 3193.256031,
+   "min": 3184.59283,
+   "max": 3196.467844,
+   "n": 5
+  },
+  "bench-sandbox": {
+   "median": 1658.609668,
+   "min": 1648.124709,
+   "max": 1663.108341,
+   "n": 5
+  }
+ },
+ "fio-randread": {
+  "bench-plain": {
+   "median": 3197.187792,
+   "min": 3183.393309,
+   "max": 3198.587232,
+   "n": 5
+  },
+  "bench-sandbox": {
+   "median": 1582.340015,
+   "min": 1551.414906,
+   "max": 1617.077698,
+   "n": 5
+  }
+ },
+ "iperf": {
+  "bench-plain": {
+   "median": 47.66096326561954,
+   "min": 45.685316961220515,
+   "max": 48.48371112394713,
+   "n": 5
+  },
+  "bench-sandbox": {
+   "median": 0.1093912345648136,
+   "min": 0.10922109238443971,
+   "max": 0.1097717829659975,
+   "n": 5
+  }
+ },
+ "ping": {
+  "bench-plain": {
+   "median": 0.077,
+   "min": 0.075,
+   "max": 0.078,
+   "n": 5
+  },
+  "bench-sandbox": {
+   "median": 0.221,
+   "min": 0.209,
+   "max": 0.319,
+   "n": 5
+  }
+ }
+}

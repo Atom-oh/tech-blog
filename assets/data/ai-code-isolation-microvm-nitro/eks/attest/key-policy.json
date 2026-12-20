@@ -1,0 +1,81 @@
+{
+  "Version": "2012-10-17",
+  "Id": "confidential-sample-attestation-gate",
+  "Statement": [
+    {
+      "Sid": "KeyAdministration",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::<ACCOUNT_ID>:root" },
+      "Action": [
+        "kms:CancelKeyDeletion",
+        "kms:CreateAlias",
+        "kms:DeleteAlias",
+        "kms:DescribeKey",
+        "kms:DisableKey",
+        "kms:EnableKey",
+        "kms:GetKeyPolicy",
+        "kms:GetKeyRotationStatus",
+        "kms:ListAliases",
+        "kms:ListGrants",
+        "kms:ListKeyPolicies",
+        "kms:ListResourceTags",
+        "kms:PutKeyPolicy",
+        "kms:ScheduleKeyDeletion",
+        "kms:TagResource",
+        "kms:UntagResource",
+        "kms:UpdateAlias"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BuildTimeEncrypt",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::<ACCOUNT_ID>:root" },
+      "Action": "kms:Encrypt",
+      "Resource": "*"
+    },
+    {
+      "Sid": "AttestedDecryptOnly",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::<ACCOUNT_ID>:role/tbri-attest-role" },
+      "Action": "kms:Decrypt",
+      "Resource": "*",
+      "Condition": {
+        "StringEqualsIgnoreCase": {
+          "kms:RecipientAttestation:PCR17": "58c416dbc2a1dc9942cb0fc61e6fc9526fd9ed7922f81d2af2d8e95294254fafc7c0d36a2b47d1c11c60163d25f0504d",
+          "kms:RecipientAttestation:PCR8:ServiceName": "eks.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "DenyUnlessThePolicyMeasurementMatches",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "kms:Decrypt",
+        "kms:ReEncryptFrom"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringNotEqualsIgnoreCase": {
+          "kms:RecipientAttestation:PCR17": "58c416dbc2a1dc9942cb0fc61e6fc9526fd9ed7922f81d2af2d8e95294254fafc7c0d36a2b47d1c11c60163d25f0504d"
+        }
+      }
+    },
+    {
+      "Sid": "DenyUnlessTheAttestationComesFromAnEKSSandbox",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": [
+        "kms:Decrypt",
+        "kms:ReEncryptFrom"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringNotEqualsIgnoreCase": {
+          "kms:RecipientAttestation:PCR8:ServiceName": "eks.amazonaws.com"
+        }
+      }
+    }
+  ]
+}

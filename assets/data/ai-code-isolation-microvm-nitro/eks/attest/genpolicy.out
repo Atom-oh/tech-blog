@@ -1,0 +1,313 @@
+--- Admission Policy ---
+// Container: main
+// HARDEN: set securityContext.readOnlyRootFilesystem: true to enforce read-only root filesystem in the policy
+// HARDEN: set securityContext.allowPrivilegeEscalation: false to enforce no_new_privileges in the policy
+// HARDEN: set securityContext.runAsNonRoot: true to enforce a non-root user in the policy
+// HARDEN: set securityContext.capabilities.drop: ["ALL"] to restrict capabilities in the policy
+permit(
+    principal,
+    action == Agent::Action::"CreateContainer",
+    resource == Workload::Container::"main"
+)
+when {
+    context.image_ref == "public.ecr.aws/docker/library/python@sha256:94f81d83e0b4004eac3b36d9895112740bd9d5524a2981fe6fb7b3e4324f7170" &&
+    context.working_dir == "/" &&
+    context.run_as_user == 0 &&
+    context.run_as_group == 0 &&
+    context.additional_gids == [0] &&
+    context.read_only_rootfs == false &&
+    context.capabilities_effective == ["CAP_AUDIT_WRITE", "CAP_CHOWN",
+                                   "CAP_DAC_OVERRIDE", "CAP_FOWNER",
+                                   "CAP_FSETID", "CAP_KILL", "CAP_MKNOD",
+                                   "CAP_NET_BIND_SERVICE", "CAP_NET_RAW",
+                                   "CAP_SETFCAP", "CAP_SETGID",
+                                   "CAP_SETPCAP", "CAP_SETUID",
+                                   "CAP_SYS_CHROOT"] &&
+    context.capabilities_bounding == ["CAP_AUDIT_WRITE", "CAP_CHOWN",
+                                  "CAP_DAC_OVERRIDE", "CAP_FOWNER",
+                                  "CAP_FSETID", "CAP_KILL", "CAP_MKNOD",
+                                  "CAP_NET_BIND_SERVICE", "CAP_NET_RAW",
+                                  "CAP_SETFCAP", "CAP_SETGID",
+                                  "CAP_SETPCAP", "CAP_SETUID",
+                                  "CAP_SYS_CHROOT"] &&
+    context.capabilities_ambient.isEmpty() &&
+    context.capabilities_inheritable.isEmpty() &&
+    context.capabilities_permitted == ["CAP_AUDIT_WRITE", "CAP_CHOWN",
+                                   "CAP_DAC_OVERRIDE", "CAP_FOWNER",
+                                   "CAP_FSETID", "CAP_KILL", "CAP_MKNOD",
+                                   "CAP_NET_BIND_SERVICE", "CAP_NET_RAW",
+                                   "CAP_SETFCAP", "CAP_SETGID",
+                                   "CAP_SETPCAP", "CAP_SETUID",
+                                   "CAP_SYS_CHROOT"] &&
+    context.no_new_privileges == false &&
+    context.masked_paths.containsAll(["/proc/asound", "/proc/acpi",
+                                  "/proc/interrupts", "/proc/kcore",
+                                  "/proc/keys", "/proc/latency_stats",
+                                  "/proc/timer_list", "/proc/timer_stats",
+                                  "/proc/sched_debug", "/proc/scsi",
+                                  "/sys/firmware",
+                                  "/sys/devices/virtual/powercap"]) &&
+    context.readonly_paths.containsAll(["/proc/bus", "/proc/fs", "/proc/irq",
+                                    "/proc/sys", "/proc/sysrq-trigger"]) &&
+    context.mounts == [
+                   {"destination": "/proc", "source": "proc",
+                    "mount_type": "proc",
+                    "options": ["nosuid", "noexec", "nodev"]},
+                   {"destination": "/dev", "source": "tmpfs",
+                    "mount_type": "tmpfs",
+                    "options": ["nosuid", "strictatime", "mode=755", "size=65536k"]},
+                   {"destination": "/dev/pts", "source": "devpts",
+                    "mount_type": "devpts",
+                    "options": ["nosuid", "noexec", "newinstance", "ptmxmode=0666", "mode=0620", "gid=5"]},
+                   {"destination": "/dev/shm", "source": "shm",
+                    "mount_type": "tmpfs",
+                    "options": ["nosuid", "noexec", "nodev", "mode=1777", "size=65536k"]},
+                   {"destination": "/dev/mqueue", "source": "mqueue",
+                    "mount_type": "mqueue",
+                    "options": ["nosuid", "noexec", "nodev"]},
+                   {"destination": "/sys", "source": "sysfs",
+                    "mount_type": "sysfs",
+                    "options": ["nosuid", "noexec", "nodev", "ro"]},
+                   {"destination": "/sys/fs/cgroup", "source": "cgroup",
+                    "mount_type": "cgroup",
+                    "options": ["nosuid", "noexec", "nodev", "relatime", "ro"]},
+                   {"destination": "/dev/termination-log",
+                    "source": "/var/lib/kubelet/pods/<pod-uid>/containers/main/<termination-log-hash>",
+                    "mount_type": "bind",
+                    "options": ["rbind", "rprivate", "rw"]},
+                   {"destination": "/etc/hosts",
+                    "source": "/var/lib/kubelet/pods/<pod-uid>/etc-hosts",
+                    "mount_type": "bind",
+                    "options": ["rbind", "rprivate", "rw"]},
+                   {
+                    "destination": "/var/run/secrets/kubernetes.io/serviceaccount",
+                    "source": "/var/lib/kubelet/pods/<pod-uid>/volumes/kubernetes.io~projected/<sa-token-volume-name>",
+                    "mount_type": "bind",
+                    "options": ["rbind", "rprivate", "ro"]},
+                   {
+                    "destination": "/var/run/secrets/pods.eks.amazonaws.com/serviceaccount",
+                    "source": "/var/lib/kubelet/pods/<pod-uid>/volumes/kubernetes.io~projected/eks-pod-identity-token",
+                    "mount_type": "bind",
+                    "options": ["rbind", "rprivate", "ro"]},
+                   {"destination": "/opt/attest",
+                    "source": "/var/lib/kubelet/pods/<pod-uid>/volumes/kubernetes.io~configmap/code",
+                    "mount_type": "bind",
+                    "options": ["rbind", "rprivate", "ro"]}] &&
+    context.hostname == "attest-confidential" &&
+    context.has_windows == false &&
+    context.has_solaris == false &&
+    context.has_vm == false &&
+    context.has_zos == false &&
+    context.linux_net_devices == false &&
+    context.domainname == "" &&
+    // hooks: no lifecycle hooks permitted in any phase
+    context.hooks.prestart.isEmpty() &&
+    context.hooks.create_runtime.isEmpty() &&
+    context.hooks.create_container.isEmpty() &&
+    context.hooks.start_container.isEmpty() &&
+    context.hooks.poststart.isEmpty() &&
+    context.hooks.poststop.isEmpty() &&
+    context.linux_devices.isEmpty() &&
+    // linux_intel_rdt: Intel RDT enforcement is not enabled;
+// the optional attribute must be absent.
+    !(context has linux_intel_rdt) &&
+    (context.linux_mount_label == "" || context.linux_mount_label like "system_u:object_r:container_file_t:*" || context.linux_mount_label like "system_u:object_r:data_t:*") &&
+    context.linux_personality == false &&
+    context.linux_resources_block_io == false &&
+    context.linux_resources_devices == [{"allow": false, "access": "rwm"}] &&
+    context.linux_resources_network == false &&
+    context.linux_resources_pids == false &&
+    context.linux_rootfs_propagation == "" &&
+    context.linux_seccomp_listener_path == false &&
+    context.linux_time_offsets == false &&
+    context.linux_seccomp_default_action == "" &&
+    context.apparmor_profile == "" &&
+    context.process_args == "[\"sh\",\"-c\",\"pip install -q --no-cache-dir --root-user-action=ignore boto3 cbor2 cryptography asn1crypto && python /opt/attest/attest.py && sleep infinity\"]" &&
+    context.process_command_line == false &&
+    context.process_console_size == false &&
+    context.process_exec_cpu_affinity == false &&
+    context.process_io_priority == false &&
+    context.process_scheduler == false &&
+    (context.process_selinux_label == "" || context.process_selinux_label like "system_u:system_r:container_t:*") &&
+    context.process_terminal == false &&
+    context.process_user_umask == false &&
+    context.process_user_username == false &&
+    context.root_path == "rootfs" &&
+    // Guest networking: the VM owns the network stack, so no network namespace
+    // exists in the OCI spec. The pod hostNetwork setting has no effect.
+    context.host_network == true &&
+    context.host_pid == false &&
+    context.host_ipc == false &&
+    context.shared_pid == false &&
+    context.linux_namespace_types == ["pid", "ipc", "uts", "mnt", "cgroup"] &&
+    context.sysctls.isEmpty() &&
+    context.env.containsAll([
+                         {"name": "PATH",
+                          "value": "/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"},
+                         {"name": "LANG", "value": "C.UTF-8"},
+                         {"name": "GPG_KEY",
+                          "value": "7169605F62C751356D054A26A821E680E5FA6305"},
+                         {"name": "PYTHON_VERSION", "value": "3.12.16"},
+                         {"name": "PYTHON_SHA256",
+                          "value": "b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"},
+                         {"name": "RUNTIME_LABEL", "value": "confidential"},
+                         {"name": "AWS_REGION", "value": "ap-northeast-2"},
+                         {"name": "CIPHERTEXT_B64",
+                          "value": "<CIPHERTEXT_B64>"},
+                         {"name": "AWS_STS_REGIONAL_ENDPOINTS",
+                          "value": "regional"},
+                         {"name": "AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE",
+                          "value": "/var/run/secrets/pods.eks.amazonaws.com/serviceaccount/eks-pod-identity-token"}]) &&
+    context.env_names == ["PATH", "LANG", "GPG_KEY", "PYTHON_VERSION",
+                      "PYTHON_SHA256", "RUNTIME_LABEL", "AWS_REGION",
+                      "CIPHERTEXT_B64", "AWS_STS_REGIONAL_ENDPOINTS",
+                      "AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE",
+                      "KUBERNETES_SERVICE_HOST", "KUBERNETES_SERVICE_PORT",
+                      "KUBERNETES_SERVICE_PORT_HTTPS", "KUBERNETES_PORT",
+                      "KUBERNETES_PORT_443_TCP",
+                      "KUBERNETES_PORT_443_TCP_PROTO",
+                      "KUBERNETES_PORT_443_TCP_PORT",
+                      "KUBERNETES_PORT_443_TCP_ADDR", "AWS_DEFAULT_REGION",
+                      "AWS_CONTAINER_CREDENTIALS_FULL_URI"] &&
+    (context.env.contains({"name": "AWS_CONTAINER_CREDENTIALS_FULL_URI", "value": "http://169.254.170.23/v1/credentials"}) ||
+     context.env.contains({"name": "AWS_CONTAINER_CREDENTIALS_FULL_URI", "value": "http://[fd00:ec2::23]/v1/credentials"}))
+};
+
+
+// Admission: the ECS execute-command annotation (sandbox.amazonaws.com/ecs-exec-enabled) is
+// forbidden on EKS. It drives SSM binary mount injection in the
+// guest agent, which EKS never uses.
+forbid(
+    principal,
+    action == Agent::Action::"CreateContainer",
+    resource
+)
+when {
+    context.ecs_exec_enabled
+};
+
+// PrepareImage: public.ecr.aws/docker/library/python@sha256:94f81d83e0b4004eac3b36d9895112740bd9d5524a2981fe6fb7b3e4324f7170
+permit(
+    principal,
+    action == Agent::Action::"PrepareImage",
+    resource
+)
+when {
+    context.image_ref == "public.ecr.aws/docker/library/python@sha256:94f81d83e0b4004eac3b36d9895112740bd9d5524a2981fe6fb7b3e4324f7170"
+};
+
+
+// Admission: host image mounting is disabled (no permit policy)
+
+--- Runtime Policy ---
+// Runtime: stdin writes are denied (no permit policy)
+// Blocks: kubectl attach -i, kubectl exec -i, kubectl cp (to pod)
+// Runtime: exec is denied (no permit policy)
+// Blocks: kubectl exec, kubectl cp
+// Runtime: SetupVolume is denied (no CSI volumes)
+
+// Runtime: allow log reading
+permit(
+    principal,
+    action == Agent::Action::"ReadLogs",
+    resource
+);
+// Runtime: allow reading termination logs
+permit(
+    principal,
+    action == Agent::Action::"ReadTerminationLog",
+    resource
+);
+// Runtime: allow file write (exact) /var/lib/kubelet/pods/<pod-uid>/etc-hosts
+// Runtime: allow file write (exact) /var/lib/kubelet/pods/<pod-uid>/containers/main/<termination-log-hash>
+// Runtime: allow file write (directory) /var/lib/kubelet/pods/<pod-uid>/volumes/kubernetes.io~projected/<sa-token-volume-name>
+// Runtime: allow file write (directory) /var/lib/kubelet/pods/<pod-uid>/volumes/kubernetes.io~projected/eks-pod-identity-token
+// Runtime: allow file write (directory) /var/lib/kubelet/pods/<pod-uid>/volumes/kubernetes.io~configmap/code
+permit(
+    principal,
+    action == Agent::Action::"WriteFile",
+    resource
+)
+when {
+    (context.path == "/var/lib/kubelet/pods/<pod-uid>/etc-hosts" ||
+ context.path == "/var/lib/kubelet/pods/<pod-uid>/containers/main/<termination-log-hash>" ||
+ context.path like "/var/lib/kubelet/pods/<pod-uid>/volumes/kubernetes.io~projected/<sa-token-volume-name>/*" ||
+ context.path like "/var/lib/kubelet/pods/<pod-uid>/volumes/kubernetes.io~projected/eks-pod-identity-token/*" ||
+ context.path like "/var/lib/kubelet/pods/<pod-uid>/volumes/kubernetes.io~configmap/code/*")
+};
+// Runtime: allow stats
+permit(
+    principal,
+    action == Agent::Action::"Stats",
+    resource
+);
+// Runtime: allow guest metadata init
+permit(
+    principal,
+    action == Agent::Action::"InitGuestMetadata",
+    resource
+);
+// Runtime: allow guest metadata update
+permit(
+    principal,
+    action == Agent::Action::"UpdateGuestMetadata",
+    resource
+);
+// Runtime: allow sandbox setup
+permit(
+    principal,
+    action == Agent::Action::"SetupSandbox",
+    resource
+)
+when {
+    context.sysctls.isEmpty() &&
+    context.fsgroup == -1 &&
+    context.host_entries.isEmpty() &&
+    context.deny_all_egress == false &&
+    context.hostname == "attest-confidential" &&
+    // the ephemeral overlay must use the required encryption mode
+    context.ephemeral_layer == Workload::EphemeralLayer::"integrity-memory" &&
+    // the agent creates exactly the pod's mounted emptyDir volumes
+    context.volume_paths.isEmpty()
+};
+
+// Runtime: allow OOM event watching
+permit(
+    principal,
+    action == Agent::Action::"WatchOomEvents",
+    resource
+);
+// Runtime: allow guest container resource reclamation on removal
+permit(
+    principal,
+    action == Agent::Action::"RemoveContainer",
+    resource
+);
+// Runtime: allow agent diagnostic log streaming
+permit(
+    principal,
+    action == Agent::Action::"StreamAgentLogs",
+    resource
+);
+// Runtime: allow task creation (no binary logger)
+permit(
+    principal,
+    action == Agent::Action::"CreateTask",
+    resource
+)
+when {
+    context.binary_logger_path == "" &&
+    context.binary_logger_args.isEmpty()
+};
+
+--- Base64 Encoded Policy Envelope ---
+<POLICY_ANNOTATION_FROM_GENPOLICY>
+--- Predicted PCR17 ---
+58c416dbc2a1dc9942cb0fc61e6fc9526fd9ed7922f81d2af2d8e95294254fafc7c0d36a2b47d1c11c60163d25f0504d
+--- KMS Key Policy Condition ---
+"Condition": {
+  "StringEqualsIgnoreCase": {
+    "kms:RecipientAttestation:PCR17": "58c416dbc2a1dc9942cb0fc61e6fc9526fd9ed7922f81d2af2d8e95294254fafc7c0d36a2b47d1c11c60163d25f0504d",
+    "kms:RecipientAttestation:PCR8:ServiceName": "eks.amazonaws.com"
+  }
+}

@@ -1,0 +1,29 @@
+# Same image, same command; only runtimeClassName differs.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: plain
+  labels: {app: probe}
+spec:
+  containers:
+  - name: main
+    image: public.ecr.aws/amazonlinux/amazonlinux:2023
+    command: ["sleep", "infinity"]
+    resources:
+      requests: {cpu: 250m, memory: 256Mi}
+      limits: {cpu: 250m, memory: 256Mi}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sandbox
+  labels: {app: probe}
+spec:
+  runtimeClassName: isolated-sandbox
+  containers:
+  - name: main
+    image: public.ecr.aws/amazonlinux/amazonlinux:2023
+    command: ["sleep", "infinity"]
+    resources:
+      requests: {cpu: 250m, memory: 256Mi}
+      limits: {cpu: 250m, memory: 256Mi}

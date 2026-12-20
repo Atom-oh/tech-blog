@@ -1,0 +1,65 @@
+
+# 비교용: 명령을 치는 작업 PC의 커널 (MicroVM이 올라간 실제 호스트는 보이지 않습니다)
+$ uname -r
+6.18.35-68.127.amzn2023.aarch64
+
+# Dockerfile로 만든 이미지에서 MicroVM 실행 → 토큰 발급 → 첫 응답 (boto3 · 토큰은 출력하지 않음)
+$ eval "$(python3 vmctl.py run)"
+RunMicrovm 호출 → 첫 HTTP 200: 1.54s  (microvm-d910b991-6211-3c4d-b145-4bd8f87bcfd6)
+
+# MicroVM 안에서 본 커널·부팅 ID·장치
+$ H https://$EP/ | jq "{uname_r, boot_id, uptime_s, nproc, mem_total, block_devices}"
+{
+  "uname_r": "6.1.189-236.400.amzn2023.aarch64.microvm",
+  "boot_id": "d419d677-2c09-4a4e-8630-9b8a2e6189d0",
+  "uptime_s": 26.69,
+  "nproc": 4,
+  "mem_total": "MemTotal:        8208808 kB",
+  "block_devices": [
+    "loop0",
+    "loop1",
+    "loop2",
+    "loop3",
+    "loop4",
+    "loop5",
+    "loop6",
+    "loop7",
+    "vda",
+    "vdb",
+    "vdc"
+  ]
+}
+
+# 메모리 카운터와 파일에 상태 남기기
+$ for i in 1 2 3; do H -X POST https://$EP/incr | jq -c "{counter}"; done
+{"counter":1}
+{"counter":2}
+{"counter":3}
+
+# 일시 중지(suspend)
+$ aws lambda-microvms suspend-microvm --microvm-identifier $MID >/dev/null; until [ "$(aws lambda-microvms get-microvm --microvm-identifier $MID --query state --output text)" = SUSPENDED ]; do sleep 0.3; done; echo SUSPENDED
+SUSPENDED
+
+# 재개(resume) 후 상태 확인
+$ python3 vmctl.py resume $MID $EP "$TOKEN"
+ResumeMicrovm 호출 → 첫 HTTP 200: 0.50s
+$ H https://$EP/ | jq "{counter, file, pid, boot_id}"
+{
+  "counter": 3,
+  "file": "write#1 at 1797751651.413\nwrite#2 at 1797751651.549\nwrite#3 at 1797751651.696",
+  "pid": 1,
+  "boot_id": "d419d677-2c09-4a4e-8630-9b8a2e6189d0"
+}
+
+# 같은 이미지로 하나 더: /run 훅에서 만든 토큰은 VM마다 다릅니다
+
+# boot_id는 스냅샷 빌드에서 옵니다 (10대를 띄웠을 때 값은 두 가지뿐이었습니다)
+$ eval "$(python3 vmctl.py run | sed "s/MID=/MID2=/; s/EP=/EP2=/; s/TOKEN=/TOKEN2=/")"
+RunMicrovm 호출 → 첫 HTTP 200: 1.53s  (microvm-d836a438-1cb5-3e72-9a47-eceb7263bae3)
+$ H https://$EP/ | jq -c "{vm:1, boot_id, run_token}"; curl -s -H "X-aws-proxy-auth: $TOKEN2" https://$EP2/ | jq -c "{vm:2, boot_id, run_token}"
+{"vm":1,"boot_id":"d419d677-2c09-4a4e-8630-9b8a2e6189d0","run_token":"8ddd1edfc412c216"}
+{"vm":2,"boot_id":"d419d677-2c09-4a4e-8630-9b8a2e6189d0","run_token":"f0838c5c65f55087"}
+
+# 정리
+$ aws lambda-microvms terminate-microvm --microvm-identifier $MID >/dev/null; aws lambda-microvms terminate-microvm --microvm-identifier $MID2 >/dev/null; echo terminated
+terminated

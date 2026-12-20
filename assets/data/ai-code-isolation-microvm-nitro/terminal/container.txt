@@ -1,0 +1,37 @@
+
+# 작업 PC의 커널과 부팅 ID
+$ uname -r; cat /proc/sys/kernel/random/boot_id; cut -d" " -f1 /proc/uptime
+6.18.35-68.127.amzn2023.aarch64
+927874f8-607d-4f6f-876d-b603ce329570
+206412.61
+
+# 같은 앱을 컨테이너로: docker run → 첫 HTTP 200
+$ python3 ctl_container.py run
+docker run → 첫 HTTP 200: 1.00s
+
+# 컨테이너 안에서 본 값은 호스트와 같습니다
+$ curl -s localhost:18080/ | jq "{uname_r, boot_id, uptime_s}"
+{
+  "uname_r": "6.18.35-68.127.amzn2023.aarch64",
+  "boot_id": "927874f8-607d-4f6f-876d-b603ce329570",
+  "uptime_s": 206421.94
+}
+
+# pause/unpause: 프로세스는 얼리지만 같은 커널 위에 그대로 있습니다
+$ for i in 1 2 3; do curl -s -X POST localhost:18080/incr >/dev/null; done; python3 ctl_container.py unpause; curl -s localhost:18080/ | jq -c "{counter, pid}"
+docker unpause → 첫 HTTP 200: 0.12s
+{"counter":3,"pid":1}
+
+# 위 두 시간은 녹화 중 한 번 잰 값이라 작업 PC 부하에 따라 달라집니다 (10회·5회 중앙값은 아래 표)
+$ docker rm -f rec-c >/dev/null; echo removed
+removed
+
+# 세 가지 경계를 한 표로
+$ cat compare.txt
+                    컨테이너(runc)          Lambda MicroVM            Nitro Sandbox(EKS)
+커널                 호스트와 공유            자체 게스트 커널            Pod마다 게스트 커널
+시작 → 첫 응답        0.44s (docker run)      1.50s (RunMicrovm)        4.58s (Pod Ready, 일반 1.37s)
+멈춤 → 다시 응답      0.04s (unpause)         0.35s (resume)            측정하지 않음
+멈춘 동안 상태        메모리 유지              메모리·파일 유지 10/10       측정하지 않음
+비용                 노드 비용               vCPU·GB 초 + 스냅샷         노드 비용 (추가 요금 없음)
+중앙값 · 시작 각 10회, 재개 MicroVM 10회·컨테이너 5회 · MicroVM은 서울→도쿄 왕복 포함

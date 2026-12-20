@@ -1,0 +1,36 @@
+$ kubectl exec bench-plain -- sh -c 'df -h /scratch; grep scratch /proc/mounts; lsblk -o NAME,SIZE,ROTA,TYPE 2>/dev/null || ls /sys/block'
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme1n1p1   80G  4.0G   77G   5% /scratch
+/dev/nvme1n1p1 /scratch xfs rw,seclabel,noatime,inode64,logbufs=8,logbsize=32k,noquota 0 0
+dm-0 1616984 sectors rota=0 sched=
+loop0 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+loop1 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+loop2 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+loop3 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+loop4 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+loop5 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+loop6 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+loop7 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+nvme0n1 8388608 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+nvme1n1 167772160 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+zram0 2097152 sectors rota=0 sched=
+command terminated with exit code 1
+$ kubectl exec bench-sandbox-open -- sh -c 'df -h /scratch; grep scratch /proc/mounts; lsblk -o NAME,SIZE,ROTA,TYPE 2>/dev/null || ls /sys/block'
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb2       9.9G  424M  9.5G   5% /scratch
+/dev/vdb2 /scratch xfs rw,seclabel,noatime,inode64,logbufs=8,logbsize=32k,noquota 0 0
+dm-0 210976 sectors rota=1 sched=
+loop0 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+loop1 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+loop2 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+loop3 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+loop4 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+loop5 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+loop6 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+loop7 0 sectors rota=0 sched=[none] mq-deadline kyber bfq 
+vda 4194304 sectors rota=1 sched=none [mq-deadline] kyber bfq 
+vdb 20971520 sectors rota=1 sched=none [mq-deadline] kyber bfq 
+vdc 359576 sectors rota=1 sched=none [mq-deadline] kyber bfq 
+write through
+write through
+write back

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 1720" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="15" fill="#262724">
+  <title>컨테이너, Lambda MicroVM, Nitro Sandbox의 격리 경계</title>
+  <desc>세 열을 비교합니다. 컨테이너는 호스트 커널을 함께 쓰고 namespace와 cgroup으로만 나뉩니다. Lambda MicroVM은 AWS가 운영하는 호스트 위 Firecracker microVM 안에서 자체 게스트 커널로 돕니다. Nitro Sandbox는 내 EC2 노드 안에서 Pod마다 microVM을 하나씩 만들고, 노드 커널과 다른 게스트 커널이 돕니다.</desc>
+  <rect width="330" height="1720" rx="16" fill="#faf9f6"/>
+  <g transform="translate(0 0)">
+    <text x="165" y="48" text-anchor="middle" font-size="21" font-weight="bold">컨테이너 (runc)</text>
+    <text x="165" y="72" text-anchor="middle" font-size="14" fill="#686a63">작업 PC의 Docker 25.0.16</text>
+<!-- column 1: container -->
+    <rect x="20" y="92" width="290" height="440" rx="12" fill="#fff" stroke="#d6d6cf"/>
+    <g>
+      <rect x="40" y="120" width="120" height="150" rx="8" fill="#f6e7de" stroke="#b44824" stroke-dasharray="6 5" stroke-width="2"/>
+      <rect x="170" y="120" width="120" height="150" rx="8" fill="#f1f1eb" stroke="#97998f" stroke-dasharray="6 5" stroke-width="2"/>
+      <text x="100" y="150" text-anchor="middle" font-weight="bold">AI가 만든 코드</text>
+      <text x="230" y="150" text-anchor="middle" font-weight="bold">다른 컨테이너</text>
+      <text x="100" y="178" text-anchor="middle" font-size="13" fill="#686a63">namespace</text>
+      <text x="100" y="196" text-anchor="middle" font-size="13" fill="#686a63">cgroup</text>
+      <text x="230" y="178" text-anchor="middle" font-size="13" fill="#686a63">namespace</text>
+      <text x="230" y="196" text-anchor="middle" font-size="13" fill="#686a63">cgroup</text>
+      <path d="M58 270V318M272 270V318" stroke="#b44824" stroke-width="3"/>
+      <text x="165" y="300" text-anchor="middle" font-size="13" fill="#b35a42">시스템 콜이 바로 호스트 커널로</text>
+    </g>
+    <rect x="40" y="318" width="250" height="70" rx="8" fill="#b44824"/>
+    <text x="165" y="347" text-anchor="middle" fill="#fff" font-weight="bold">호스트 커널 하나를 함께 씀</text>
+    <text x="165" y="372" text-anchor="middle" fill="#fff" font-family="ui-monospace, Menlo, monospace" font-size="13">6.18.35-68.127.amzn2023</text>
+    <rect x="40" y="398" width="250" height="44" rx="8" fill="#f1f1eb"/>
+    <text x="165" y="426" text-anchor="middle">작업 PC (r8g.4xlarge)</text>
+    <text x="165" y="474" text-anchor="middle" font-size="14" font-weight="bold">컨테이너 안에서 본 값</text>
+    <text x="165" y="496" text-anchor="middle" font-size="13" fill="#686a63">커널·boot_id·uptime이 호스트와 같음</text>
+    <text x="165" y="516" text-anchor="middle" font-size="13" fill="#686a63">디스크 nvme0n1 (호스트 장치)</text>
+  
+    
+  </g>
+  <g transform="translate(-315 530)">
+    <text x="480" y="48" text-anchor="middle" font-size="21" font-weight="bold">Lambda MicroVMs</text>
+    <text x="480" y="72" text-anchor="middle" font-size="14" fill="#686a63">도쿄 리전 · 서버리스</text>
+<!-- column 2: lambda microvm -->
+    <rect x="335" y="92" width="290" height="440" rx="12" fill="#fff" stroke="#d6d6cf"/>
+    <rect x="352" y="112" width="256" height="216" rx="10" fill="#edf2ef" stroke="#62847b" stroke-width="4"/>
+    <text x="480" y="138" text-anchor="middle" font-weight="bold" fill="#3f6b5f">Firecracker microVM</text>
+    <rect x="372" y="152" width="216" height="58" rx="8" fill="#f6e7de" stroke="#b44824" stroke-width="1.5"/>
+    <text x="480" y="177" text-anchor="middle" font-weight="bold">AI가 만든 코드</text>
+    <text x="480" y="198" text-anchor="middle" font-size="13" fill="#686a63">Dockerfile로 만든 컨테이너</text>
+    <rect x="372" y="222" width="216" height="90" rx="8" fill="#62847b"/>
+    <text x="480" y="248" text-anchor="middle" fill="#fff" font-weight="bold">자체 게스트 커널</text>
+    <text x="480" y="272" text-anchor="middle" fill="#fff" font-family="ui-monospace, Menlo, monospace" font-size="12.5">6.1.189-236.400</text>
+    <text x="480" y="292" text-anchor="middle" fill="#fff" font-family="ui-monospace, Menlo, monospace" font-size="12.5">.amzn2023.aarch64.microvm</text>
+    <rect x="352" y="342" width="256" height="100" rx="8" fill="#f1f1eb" stroke="#97998f" stroke-dasharray="4 4"/>
+    <text x="480" y="378" text-anchor="middle" font-weight="bold">AWS가 운영하는 호스트</text>
+    <text x="480" y="402" text-anchor="middle" font-size="13" fill="#686a63">사용자에게 보이지 않음</text>
+    <text x="480" y="424" text-anchor="middle" font-size="13" fill="#686a63">Graviton3·4용 빌드 두 개</text>
+    <text x="480" y="474" text-anchor="middle" font-size="14" font-weight="bold">MicroVM 안에서 본 값</text>
+    <text x="480" y="496" text-anchor="middle" font-size="13" fill="#686a63">virtio 디스크 vda·vdb·vdc</text>
+    <text x="480" y="516" text-anchor="middle" font-size="13" fill="#686a63">첫 응답 때 uptime 약 23초 (스냅샷)</text>
+  
+    
+  </g>
+  <g transform="translate(-630 1060)">
+    <text x="795" y="48" text-anchor="middle" font-size="21" font-weight="bold">Nitro Sandboxes (EKS)</text>
+    <text x="795" y="72" text-anchor="middle" font-size="14" fill="#686a63">서울 리전 · m7g.xlarge 노드</text>
+<!-- column 3: nitro sandbox -->
+    <rect x="650" y="92" width="290" height="440" rx="12" fill="#fff" stroke="#d6d6cf"/>
+    <rect x="664" y="104" width="262" height="304" rx="10" fill="#f1f1eb" stroke="#97998f"/>
+    <text x="795" y="126" text-anchor="middle" font-weight="bold">내 EC2 노드 (EKS Auto Mode)</text>
+    <rect x="676" y="138" width="128" height="176" rx="10" fill="#edf2ef" stroke="#62847b" stroke-width="4"/>
+    <text x="740" y="160" text-anchor="middle" font-size="13" font-weight="bold" fill="#3f6b5f">Pod용 microVM</text>
+    <rect x="686" y="170" width="108" height="50" rx="7" fill="#f6e7de" stroke="#b44824" stroke-width="1.5"/>
+    <text x="740" y="190" text-anchor="middle" font-size="13" font-weight="bold">AI가 만든</text>
+    <text x="740" y="208" text-anchor="middle" font-size="13" font-weight="bold">코드</text>
+    <rect x="686" y="228" width="108" height="76" rx="7" fill="#62847b"/>
+    <text x="740" y="250" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">게스트 커널</text>
+    <text x="740" y="270" text-anchor="middle" fill="#fff" font-family="ui-monospace, Menlo, monospace" font-size="11.5">6.18.65 #1</text>
+    <text x="740" y="290" text-anchor="middle" fill="#fff" font-size="11.5">/dev/nsm 있음</text>
+    <rect x="814" y="138" width="102" height="176" rx="8" fill="#fff" stroke="#97998f" stroke-dasharray="6 5" stroke-width="2"/>
+    <text x="865" y="170" text-anchor="middle" font-size="13" font-weight="bold">일반 Pod</text>
+    <text x="865" y="190" text-anchor="middle" font-size="12" fill="#686a63">kubelet</text>
+    <text x="865" y="208" text-anchor="middle" font-size="12" fill="#686a63">containerd</text>
+    <path d="M865 314V330" stroke="#b44824" stroke-width="3"/>
+    <rect x="676" y="330" width="240" height="66" rx="8" fill="#b44824"/>
+    <text x="796" y="356" text-anchor="middle" fill="#fff" font-weight="bold">노드 커널</text>
+    <text x="796" y="380" text-anchor="middle" fill="#fff" font-family="ui-monospace, Menlo, monospace" font-size="13">6.18.65 #2 (다른 빌드)</text>
+    <rect x="664" y="414" width="262" height="30" rx="7" fill="#262724"/>
+    <text x="795" y="434" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Nitro 하이퍼바이저가 경계를 강제</text>
+    <text x="795" y="474" text-anchor="middle" font-size="14" font-weight="bold">샌드박스 Pod 안에서 본 값</text>
+    <text x="795" y="496" text-anchor="middle" font-size="13" fill="#686a63">boot_id·uptime이 노드와 다름</text>
+    <text x="795" y="516" text-anchor="middle" font-size="13" fill="#686a63">nproc 1 · 디스크 vda·vdb·vdc</text>
+  
+    
+  </g>
+  <g font-size="13.5">
+    <rect x="20" y="1600" width="26" height="16" rx="3" fill="#edf2ef" stroke="#62847b" stroke-width="4"/>
+    <text x="56" y="1613">하드웨어 가상화 경계 (자기 커널)</text>
+    <rect x="20" y="1630" width="26" height="16" rx="3" fill="#fff" stroke="#97998f" stroke-dasharray="6 5" stroke-width="2"/>
+    <text x="56" y="1643">namespace·cgroup 경계 (커널 공유)</text>
+    <rect x="20" y="1660" width="26" height="16" rx="3" fill="#b44824"/>
+    <text x="56" y="1673">여러 워크로드가 함께 쓰는 커널</text>
+  </g>
+  <text x="165" y="1710" text-anchor="middle" font-size="12" fill="#686a63">값은 2026년 12월 20일 실측 · uname -r, -v 출력</text>
+</svg>

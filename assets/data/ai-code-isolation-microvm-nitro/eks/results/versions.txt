@@ -1,0 +1,10 @@
+$ kubectl version
+Client Version: v1.36.2
+Kustomize Version: v5.8.1
+Server Version: v1.37.3-eks-609cc31
+$ kubectl get node -o wide
+NAME                  STATUS   ROLES    AGE   VERSION               INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                                                               KERNEL-VERSION    CONTAINER-RUNTIME
+i-0c1b8bcf319b10422   Ready    <none>   66m   v1.37.1-eks-577a51e   <NODE_IP>    <none>        Bottlerocket (EKS Auto, Standard) 2026.12.10 (aws-k8s-1.37-standard)   6.18.65 (arm64)   containerd://2.3.7+bottlerocket
+$ node labels (sandbox)
+{'beta.kubernetes.io/instance-type': 'm7g.xlarge', 'eks.amazonaws.com/nitro-sandbox': 'true', 'failure-domain.beta.kubernetes.io/zone': 'ap-northeast-2a', 'karpenter.sh/capacity-type': 'on-demand', 'node.kubernetes.io/instance-type': 'm7g.xlarge', 'topology.ebs.csi.eks.amazonaws.com/zone': 'ap-northeast-2a', 'topology.k8s.aws/zone-id': 'apne2-az1', 'topology.kubernetes.io/zone': 'ap-northeast-2a'}
+{'architecture': 'arm64', 'bootID': '3b400400-f67d-4c37-9969-13bdadb40fdb', 'containerRuntimeVersion': 'containerd://2.3.7+bottlerocket', 'kernelVersion': '6.18.65', 'kubeProxyVersion': '', 'kubeletVersion': 'v1.37.1-eks-577a51e', 'machineID': 'ec28e2b3f7cb01623e8c2817bc456abd', 'operatingSystem': 'linux', 'osImage': 'Bottlerocket (EKS Auto, Standard) 2026.12.10 (aws-k8s-1.37-standard)', 'runningInUserNamespace': False, 'swap': {'capacity': 1073737728}, 'systemUUID': 'ec28e2b3-f7cb-0162-3e8c-2817bc456abd'}

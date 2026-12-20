@@ -1,0 +1,52 @@
+$ kubectl get pod bench-sandbox-open -o jsonpath={.spec.overhead}
+{"eks.amazonaws.com/nitro-sandbox":"1","memory":"256Mi"}
+$ kubectl get runtimeclass
+NAME                   HANDLER                OVERHEAD
+confidential-sandbox   confidential-sandbox   map[eks.amazonaws.com/nitro-sandbox:1 memory:512Mi]
+isolated-sandbox       isolated-sandbox       map[eks.amazonaws.com/nitro-sandbox:1 memory:256Mi]
+$ kubectl exec bench-sandbox-open -- sh -c "nproc; free -m"
+1
+               total        used        free      shared  buff/cache   available
+Mem:            2156          84        1561           3         510        2039
+Swap:              0           0           0
+$ kubectl exec bench-plain -- sh -c "nproc; free -m; cat /sys/fs/cgroup/memory.max"
+4
+               total        used        free      shared  buff/cache   available
+Mem:           15672        3345        9579           2        2747       12103
+Swap:           1023           0        1023
+2147483648
+$ kubectl describe node i-0c1b8bcf319b10422 (Allocatable / Allocated)
+Capacity:
+  cpu:                              4
+  eks.amazonaws.com/nitro-sandbox:  20
+  ephemeral-storage:                85830139904
+  hugepages-1Gi:                    0
+  hugepages-2Mi:                    0
+  hugepages-32Mi:                   0
+  hugepages-64Ki:                   0
+  memory:                           16048268Ki
+  pods:                             56
+Allocatable:
+  cpu:                              3770m
+  eks.amazonaws.com/nitro-sandbox:  20
+  ephemeral-storage:                76173383962
+  hugepages-1Gi:                    0
+  hugepages-2Mi:                    0
+  hugepages-32Mi:                   0
+  hugepages-64Ki:                   0
+  memory:                           13513Mi
+  pods:                             56
+System Info:
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource                         Requests      Limits
+  --------                         --------      ------
+  cpu                              3400m (90%)   4 (106%)
+  memory                           6032Mi (44%)  7200Mi (53%)
+  ephemeral-storage                0 (0%)        0 (0%)
+  hugepages-1Gi                    0 (0%)        0 (0%)
+  hugepages-2Mi                    0 (0%)        0 (0%)
+  hugepages-32Mi                   0 (0%)        0 (0%)
+  hugepages-64Ki                   0 (0%)        0 (0%)
+  eks.amazonaws.com/nitro-sandbox  1             0
+Events:

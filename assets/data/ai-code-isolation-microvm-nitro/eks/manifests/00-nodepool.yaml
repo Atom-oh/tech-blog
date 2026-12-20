@@ -1,0 +1,41 @@
+# One node type only, so plain and sandboxed pods share the same m7g.xlarge node.
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+  name: tbri
+spec:
+  role: tbri-automode-node-role
+  subnetSelectorTerms:
+    - id: <PRIVATE_SUBNET_2A>
+    - id: <PRIVATE_SUBNET_2B>
+  securityGroupSelectorTerms:
+    - id: <CLUSTER_SG_ID>
+  tags:
+    Project: tech-blog-reinvent-isolation
+---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: tbri
+spec:
+  template:
+    spec:
+      nodeClassRef:
+        group: eks.amazonaws.com
+        kind: NodeClass
+        name: tbri
+      requirements:
+        - key: node.kubernetes.io/instance-type
+          operator: In
+          values: ["m7g.xlarge"]
+        - key: karpenter.sh/capacity-type
+          operator: In
+          values: ["on-demand"]
+        - key: topology.kubernetes.io/zone
+          operator: In
+          values: ["ap-northeast-2a"]
+  limits:
+    cpu: "4"
+  disruption:
+    consolidationPolicy: WhenEmpty
+    consolidateAfter: 30m
