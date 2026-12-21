@@ -1,0 +1,51 @@
+{
+ "Version": "2012-10-17",
+ "Statement": [
+  {
+   "Sid": "S3Read",
+   "Effect": "Allow",
+   "Action": [
+    "s3:ListBucket",
+    "s3:GetObject"
+   ],
+   "Resource": [
+    "arn:aws:s3:::ep06-wid-data-<ACCOUNT_ID>",
+    "arn:aws:s3:::ep06-wid-data-<ACCOUNT_ID>/*"
+   ]
+  },
+  {
+   "Sid": "OwnJwt",
+   "Effect": "Allow",
+   "Action": [
+    "sts:GetWebIdentityToken",
+    "sts:GetCertificate"
+   ],
+   "Resource": "*",
+   "Condition": {
+    "StringLike": {
+     "aws:OriginIdentity/Subject": "spiffe://ep06.lab.internal/ap-northeast-2/eks/ep06-wid/ns/ep06/*"
+    }
+   }
+  },
+  {
+   "Sid": "TrustBundles",
+   "Effect": "Allow",
+   "Action": "sts:GetTrustBundles",
+   "Resource": "*"
+  },
+  {
+   "Sid": "UsePcaViaSts",
+   "Effect": "Allow",
+   "Action": [
+    "acm-pca:IssueCertificate",
+    "acm-pca:GetCertificate"
+   ],
+   "Resource": "arn:aws:acm-pca:*:<ACCOUNT_ID>:certificate-authority/<CA_ID>",
+   "Condition": {
+    "Bool": {
+     "aws:ViaAWSService": "true"
+    }
+   }
+  }
+ ]
+}

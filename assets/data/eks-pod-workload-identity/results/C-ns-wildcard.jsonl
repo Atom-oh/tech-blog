@@ -1,0 +1,9 @@
+{"label":"C-ns-wildcard","pod":"research-1","t_start":1797831835.221744470,"t_end":1797831836.327136596,"op":"ListObjectsV2","result":"ok","detail":"1"}
+{"label":"C-ns-wildcard","pod":"analytics-1","t_start":1797831836.951340439,"t_end":1797831838.145298644,"op":"ListObjectsV2","result":"ok","detail":"1"}
+{"label":"C-ns-wildcard","pod":"other-research-1","t_start":1797831838.774273691,"t_end":1797831839.899605897,"op":"ListObjectsV2","result":"denied","detail":" aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: User: arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep0"}
+{"label":"C-ns-wildcard","pod":"research-1","t_start":1797831840.612802574,"t_end":1797831841.724546738,"op":"ListObjectsV2","result":"ok","detail":"1"}
+{"label":"C-ns-wildcard","pod":"analytics-1","t_start":1797831842.385695901,"t_end":1797831843.498626632,"op":"ListObjectsV2","result":"ok","detail":"1"}
+{"label":"C-ns-wildcard","pod":"other-research-1","t_start":1797831844.141766194,"t_end":1797831845.246709567,"op":"ListObjectsV2","result":"denied","detail":" aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: User: arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep0"}
+{"label":"C-ns-wildcard","pod":"research-1","t_start":1797831845.897210022,"t_end":1797831847.068113678,"op":"ListObjectsV2","result":"ok","detail":"1"}
+{"label":"C-ns-wildcard","pod":"analytics-1","t_start":1797831847.702029150,"t_end":1797831848.785891972,"op":"ListObjectsV2","result":"ok","detail":"1"}
+{"label":"C-ns-wildcard","pod":"other-research-1","t_start":1797831849.433652785,"t_end":1797831850.549739879,"op":"ListObjectsV2","result":"denied","detail":" aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: User: arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep0"}

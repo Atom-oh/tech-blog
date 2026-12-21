@@ -1,0 +1,79 @@
+[
+  {
+    "name": "eks-pod-identity-token",
+    "projected": {
+      "defaultMode": 420,
+      "sources": [
+        {
+          "serviceAccountToken": {
+            "audience": "pods.eks.amazonaws.com",
+            "expirationSeconds": 79568,
+            "path": "eks-pod-identity-token"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "kube-api-access-qjs5t",
+    "projected": {
+      "defaultMode": 420,
+      "sources": [
+        {
+          "serviceAccountToken": {
+            "expirationSeconds": 3607,
+            "path": "token"
+          }
+        },
+        {
+          "configMap": {
+            "items": [
+              {
+                "key": "ca.crt",
+                "path": "ca.crt"
+              }
+            ],
+            "name": "kube-root-ca.crt"
+          }
+        },
+        {
+          "downwardAPI": {
+            "items": [
+              {
+                "fieldRef": {
+                  "apiVersion": "v1",
+                  "fieldPath": "metadata.namespace"
+                },
+                "path": "namespace"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "csi": {
+      "driver": "spiffe.csi.eks.amazonaws.com",
+      "readOnly": true
+    },
+    "name": "eks-workload-identity-socket"
+  }
+]
+[
+  {
+    "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+    "name": "kube-api-access-qjs5t",
+    "readOnly": true
+  },
+  {
+    "mountPath": "/var/run/secrets/pods.eks.amazonaws.com/workloadidentity",
+    "name": "eks-workload-identity-socket",
+    "readOnly": true
+  },
+  {
+    "mountPath": "/var/run/secrets/pods.eks.amazonaws.com/serviceaccount",
+    "name": "eks-pod-identity-token",
+    "readOnly": true
+  }
+]

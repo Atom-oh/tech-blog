@@ -1,0 +1,5 @@
+{"Version":"2012-10-17","Statement":[
+{"Sid":"DenyOtherWorkloadsOfPodRole","Effect":"Deny","Principal":"*","Action":["s3:ListBucket","s3:GetObject"],"Resource":["arn:aws:s3:::ep06-wid-data-<ACCOUNT_ID>","arn:aws:s3:::ep06-wid-data-<ACCOUNT_ID>/*"],
+ "Condition":{"ArnEquals":{"aws:PrincipalArn":"arn:aws:iam::<ACCOUNT_ID>:role/ep06-wid-pod-role"},"StringNotEquals":{"aws:OriginIdentity/Subject":"spiffe://ep06.lab.internal/ap-northeast-2/eks/ep06-wid/ns/ep06/sa/research"}}},
+{"Sid":"DenyOtherProviders","Effect":"Deny","Principal":"*","Action":["s3:ListBucket","s3:GetObject"],"Resource":["arn:aws:s3:::ep06-wid-data-<ACCOUNT_ID>","arn:aws:s3:::ep06-wid-data-<ACCOUNT_ID>/*"],
+ "Condition":{"ArnEquals":{"aws:PrincipalArn":"arn:aws:iam::<ACCOUNT_ID>:role/ep06-wid-pod-role"},"StringNotEquals":{"aws:OriginIdentity/Issuer":"arn:aws:iam::<ACCOUNT_ID>:workload-identity-provider/ep06-wid"}}}]}

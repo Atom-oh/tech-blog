@@ -1,0 +1,3 @@
+{"Version":"2012-10-17","Statement":[
+{"Sid":"DenyByPodNameSessionTag","Effect":"Deny","Principal":"*","Action":["s3:ListBucket","s3:GetObject"],"Resource":["arn:aws:s3:::ep06-wid-data-<ACCOUNT_ID>","arn:aws:s3:::ep06-wid-data-<ACCOUNT_ID>/*"],
+ "Condition":{"ArnEquals":{"aws:PrincipalArn":"arn:aws:iam::<ACCOUNT_ID>:role/ep06-wid-pod-role"},"StringNotLike":{"aws:PrincipalTag/kubernetes-pod-name":["worker-a","research-1","t?r*"]}}}]}

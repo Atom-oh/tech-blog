@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 966" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
+<title>같은 IAM 역할을 쓰는 다섯 Pod의 S3 접근 결과</title><desc>버킷 정책 조건을 바꿔 가며 같은 역할(ep06-wid-pod-role)을 쓰는 Pod마다 ListObjectsV2를 호출한 결과. ID가 없을 때는 모두 허용, Subject를 research로 고정하면 research-1만 허용, 네임스페이스 와일드카드면 ep06 네임스페이스만 허용, Pod 단위 template이면 worker-a만 허용, 세션 태그 kubernetes-pod-name 조건으로도 worker-a만 허용되었다.</desc>
+<rect width="360" height="966" rx="16" fill="#faf9f6"/>
+<text x="20" y="38" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">같은 IAM 역할, 다른 결과</text>
+<text x="20" y="60" font-size="12.5" fill="#686a63" font-weight="normal" text-anchor="start">S3 ListObjectsV2 · 서울</text>
+<rect x="12" y="84" width="336" height="166" rx="12" fill="#fff" stroke="#d6d6cf"/>
+<text x="26" y="110" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">대조군</text>
+<text x="26" y="130" font-size="10.5" fill="#686a63" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ID·버킷 정책 없음</text>
+<text x="26" y="163" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="start">research-1</text>
+<rect x="220" y="144" width="114" height="27" rx="8" fill="#edf2ef" stroke="#3f6b5f" stroke-width="1"/>
+<text x="277" y="162.5" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="middle">허용 1/1</text>
+<text x="26" y="197" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="start">analytics-1</text>
+<rect x="220" y="178" width="114" height="27" rx="8" fill="#edf2ef" stroke="#3f6b5f" stroke-width="1"/>
+<text x="277" y="196.5" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="middle">허용 1/1</text>
+<text x="26" y="231" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="start">other-research-1</text>
+<rect x="220" y="212" width="114" height="27" rx="8" fill="#edf2ef" stroke="#3f6b5f" stroke-width="1"/>
+<text x="277" y="230.5" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="middle">허용 1/1</text>
+<rect x="12" y="264" width="336" height="166" rx="12" fill="#fff" stroke="#d6d6cf"/>
+<text x="26" y="290" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">SA 하나만 허용</text>
+<text x="26" y="310" font-size="10.5" fill="#686a63" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Subject = …/ns/ep06/sa/research</text>
+<text x="26" y="343" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="start">research-1</text>
+<rect x="220" y="324" width="114" height="27" rx="8" fill="#edf2ef" stroke="#3f6b5f" stroke-width="1"/>
+<text x="277" y="342.5" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="middle">허용 3/3</text>
+<text x="26" y="377" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="start">analytics-1</text>
+<rect x="220" y="358" width="114" height="27" rx="8" fill="#f6e7de" stroke="#b44824" stroke-width="1"/>
+<text x="277" y="376.5" font-size="13" fill="#b44824" font-weight="bold" text-anchor="middle">거부 3/3</text>
+<text x="26" y="411" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="start">other-research-1</text>
+<rect x="220" y="392" width="114" height="27" rx="8" fill="#f6e7de" stroke="#b44824" stroke-width="1"/>
+<text x="277" y="410.5" font-size="13" fill="#b44824" font-weight="bold" text-anchor="middle">거부 3/3</text>
+<rect x="12" y="444" width="336" height="166" rx="12" fill="#fff" stroke="#d6d6cf"/>
+<text x="26" y="470" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">네임스페이스 와일드카드</text>
+<text x="26" y="490" font-size="10.5" fill="#686a63" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Subject like …/ns/ep06/*</text>
+<text x="26" y="523" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="start">research-1</text>
+<rect x="220" y="504" width="114" height="27" rx="8" fill="#edf2ef" stroke="#3f6b5f" stroke-width="1"/>
+<text x="277" y="522.5" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="middle">허용 3/3</text>
+<text x="26" y="557" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="start">analytics-1</text>
+<rect x="220" y="538" width="114" height="27" rx="8" fill="#edf2ef" stroke="#3f6b5f" stroke-width="1"/>
+<text x="277" y="556.5" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="middle">허용 3/3</text>
+<text x="26" y="591" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="start">other-research-1</text>
+<rect x="220" y="572" width="114" height="27" rx="8" fill="#f6e7de" stroke="#b44824" stroke-width="1"/>
+<text x="277" y="590.5" font-size="13" fill="#b44824" font-weight="bold" text-anchor="middle">거부 3/3</text>
+<rect x="12" y="624" width="336" height="132" rx="12" fill="#fff" stroke="#d6d6cf"/>
+<text x="26" y="650" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">Pod 하나만 허용</text>
+<text x="26" y="670" font-size="10.5" fill="#686a63" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Subject = …/sa/worker/pod/worker-a</text>
+<text x="26" y="703" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="start">worker-a</text>
+<rect x="220" y="684" width="114" height="27" rx="8" fill="#edf2ef" stroke="#3f6b5f" stroke-width="1"/>
+<text x="277" y="702.5" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="middle">허용 3/3</text>
+<text x="26" y="737" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="start">worker-b</text>
+<rect x="220" y="718" width="114" height="27" rx="8" fill="#f6e7de" stroke="#b44824" stroke-width="1"/>
+<text x="277" y="736.5" font-size="13" fill="#b44824" font-weight="bold" text-anchor="middle">거부 3/3</text>
+<rect x="12" y="770" width="336" height="166" rx="12" fill="#fff" stroke="#d6d6cf"/>
+<text x="26" y="796" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">세션 태그(비교)</text>
+<text x="26" y="816" font-size="10.5" fill="#686a63" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">PrincipalTag/kubernetes-pod-name</text>
+<text x="26" y="849" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="start">analytics-1</text>
+<rect x="220" y="830" width="114" height="27" rx="8" fill="#f6e7de" stroke="#b44824" stroke-width="1"/>
+<text x="277" y="848.5" font-size="13" fill="#b44824" font-weight="bold" text-anchor="middle">거부 1/1</text>
+<text x="26" y="883" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="start">worker-a</text>
+<rect x="220" y="864" width="114" height="27" rx="8" fill="#edf2ef" stroke="#3f6b5f" stroke-width="1"/>
+<text x="277" y="882.5" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="middle">허용 1/1</text>
+<text x="26" y="917" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="start">worker-b</text>
+<rect x="220" y="898" width="114" height="27" rx="8" fill="#f6e7de" stroke="#b44824" stroke-width="1"/>
+<text x="277" y="916.5" font-size="13" fill="#b44824" font-weight="bold" text-anchor="middle">거부 1/1</text>
+</svg>

@@ -1,0 +1,196 @@
+[
+  {
+    "eventVersion": "1.11",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "invokedBy": "pods.eks.amazonaws.com",
+      "onBehalfOf": {
+        "workloadIdentityTemplateArn": "arn:aws:iam::<ACCOUNT_ID>:workload-identity-template/ep06-eks-sa",
+        "subject": "spiffe://ep06.lab.internal/ap-northeast-2/eks/ep06-wid/ns/ep06-other/sa/research",
+        "subjectType": "workload",
+        "issuer": "arn:aws:iam::<ACCOUNT_ID>:workload-identity-provider/ep06-wid"
+      }
+    },
+    "eventTime": "2026-12-21T05:41:34Z",
+    "eventSource": "sts.amazonaws.com",
+    "eventName": "AssumeRole",
+    "awsRegion": "ap-northeast-2",
+    "sourceIPAddress": "pods.eks.amazonaws.com",
+    "userAgent": "pods.eks.amazonaws.com",
+    "requestParameters": {
+      "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/ep06-wid-pod-role",
+      "roleSessionName": "eks-ep06-wid-other-rese-c75f740e-5440-4bf8-b970-d8ab50729c56",
+      "durationSeconds": 21600,
+      "tags": [
+        {
+          "key": "eks-cluster-arn",
+          "value": "arn:aws:eks:ap-northeast-2:<ACCOUNT_ID>:cluster/ep06-wid"
+        },
+        {
+          "key": "eks-cluster-name",
+          "value": "ep06-wid"
+        },
+        {
+          "key": "kubernetes-namespace",
+          "value": "ep06-other"
+        },
+        {
+          "key": "kubernetes-service-account",
+          "value": "research"
+        },
+        {
+          "key": "kubernetes-pod-name",
+          "value": "other-research-1"
+        },
+        {
+          "key": "kubernetes-pod-uid",
+          "value": "0ee9092f-626b-4a1e-b65c-c4fc537eac1b"
+        }
+      ],
+      "transitiveTagKeys": [
+        "eks-cluster-arn",
+        "eks-cluster-name",
+        "kubernetes-namespace",
+        "kubernetes-service-account",
+        "kubernetes-pod-name",
+        "kubernetes-pod-uid"
+      ],
+      "providedContexts": [
+        {
+          "providerArn": "arn:aws:iam::<ACCOUNT_ID>:workload-identity-provider/ep06-wid"
+        }
+      ]
+    },
+    "responseElements": {
+      "credentials": {
+        "accessKeyId": "<ACCESS_KEY_ID>",
+        "sessionToken": "<REDACTED>",
+        "expiration": "2026-12-21T11:41:33Z"
+      },
+      "assumedRoleUser": {
+        "assumedRoleId": "<ROLE_ID>:eks-ep06-wid-other-rese-c75f740e-5440-4bf8-b970-d8ab50729c56",
+        "arn": "arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-other-rese-c75f740e-5440-4bf8-b970-d8ab50729c56"
+      },
+      "packedPolicySize": 51,
+      "sessionTokenUtilization": 51,
+      "sessionTokenSize": 2128
+    },
+    "additionalEventData": {
+      "sourceAccount": "<ACCOUNT_ID>",
+      "sourceArn": "arn:aws:eks:ap-northeast-2:<ACCOUNT_ID>:cluster/ep06-wid",
+      "ExtendedRequestId": "<REDACTED>"
+    },
+    "requestID": "b70ac67e-ed75-4f55-8a94-a04e2da51335",
+    "eventID": "9f737eca-e8ad-3e08-bc9c-c9b4ff9cf227",
+    "readOnly": true,
+    "resources": [
+      {
+        "accountId": "<ACCOUNT_ID>",
+        "type": "AWS::IAM::Role",
+        "ARN": "arn:aws:iam::<ACCOUNT_ID>:role/ep06-wid-pod-role"
+      }
+    ],
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "<ACCOUNT_ID>",
+    "sharedEventID": "aa2b78f4-f27c-4e50-a28a-e0aca9578747",
+    "eventCategory": "Management"
+  },
+  {
+    "eventVersion": "1.11",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "invokedBy": "pods.eks.amazonaws.com",
+      "onBehalfOf": {
+        "workloadIdentityTemplateArn": "arn:aws:iam::<ACCOUNT_ID>:workload-identity-template/ep06-eks-sa",
+        "subject": "spiffe://ep06.lab.internal/ap-northeast-2/eks/ep06-wid/ns/ep06/sa/analytics",
+        "subjectType": "workload",
+        "issuer": "arn:aws:iam::<ACCOUNT_ID>:workload-identity-provider/ep06-wid"
+      }
+    },
+    "eventTime": "2026-12-21T05:41:32Z",
+    "eventSource": "sts.amazonaws.com",
+    "eventName": "AssumeRole",
+    "awsRegion": "ap-northeast-2",
+    "sourceIPAddress": "pods.eks.amazonaws.com",
+    "userAgent": "pods.eks.amazonaws.com",
+    "requestParameters": {
+      "roleArn": "arn:aws:iam::<ACCOUNT_ID>:role/ep06-wid-pod-role",
+      "roleSessionName": "eks-ep06-wid-analytics--17f2a3e7-9aef-45d7-a315-102449fbdded",
+      "durationSeconds": 21600,
+      "tags": [
+        {
+          "key": "eks-cluster-arn",
+          "value": "arn:aws:eks:ap-northeast-2:<ACCOUNT_ID>:cluster/ep06-wid"
+        },
+        {
+          "key": "eks-cluster-name",
+          "value": "ep06-wid"
+        },
+        {
+          "key": "kubernetes-namespace",
+          "value": "ep06"
+        },
+        {
+          "key": "kubernetes-service-account",
+          "value": "analytics"
+        },
+        {
+          "key": "kubernetes-pod-name",
+          "value": "analytics-1"
+        },
+        {
+          "key": "kubernetes-pod-uid",
+          "value": "a08da463-4a00-43bb-a0fa-6927f4aabb62"
+        }
+      ],
+      "transitiveTagKeys": [
+        "eks-cluster-arn",
+        "eks-cluster-name",
+        "kubernetes-namespace",
+        "kubernetes-service-account",
+        "kubernetes-pod-name",
+        "kubernetes-pod-uid"
+      ],
+      "providedContexts": [
+        {
+          "providerArn": "arn:aws:iam::<ACCOUNT_ID>:workload-identity-provider/ep06-wid"
+        }
+      ]
+    },
+    "responseElements": {
+      "credentials": {
+        "accessKeyId": "<ACCESS_KEY_ID>",
+        "sessionToken": "<REDACTED>",
+        "expiration": "2026-12-21T11:41:31Z"
+      },
+      "assumedRoleUser": {
+        "assumedRoleId": "<ROLE_ID>:eks-ep06-wid-analytics--17f2a3e7-9aef-45d7-a315-102449fbdded",
+        "arn": "arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-analytics--17f2a3e7-9aef-45d7-a315-102449fbdded"
+      },
+      "packedPolicySize": 51,
+      "sessionTokenUtilization": 51,
+      "sessionTokenSize": 2108
+    },
+    "additionalEventData": {
+      "sourceAccount": "<ACCOUNT_ID>",
+      "sourceArn": "arn:aws:eks:ap-northeast-2:<ACCOUNT_ID>:cluster/ep06-wid",
+      "ExtendedRequestId": "<REDACTED>"
+    },
+    "requestID": "b1ac9c4b-0d06-4f0c-aa0b-2f96681579d1",
+    "eventID": "450101b8-156b-30a5-965f-ccb9e5aae324",
+    "readOnly": true,
+    "resources": [
+      {
+        "accountId": "<ACCOUNT_ID>",
+        "type": "AWS::IAM::Role",
+        "ARN": "arn:aws:iam::<ACCOUNT_ID>:role/ep06-wid-pod-role"
+      }
+    ],
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "<ACCOUNT_ID>",
+    "sharedEventID": "0118f020-50c9-427a-9901-8992872dbdf5",
+    "eventCategory": "Management"
+  }
+]
