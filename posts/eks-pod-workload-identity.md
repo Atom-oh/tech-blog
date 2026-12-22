@@ -1,6 +1,7 @@
 ---
 title: "Pod 단위 워크로드 ID"
 date: 2026-12-21
+updated: 2026-12-22
 description: "같은 IAM 역할을 쓰는 EKS Pod들을 IAM agent and workload identity(프리뷰)로 서로 다른 SPIFFE ID로 나눠, S3 버킷 정책에서 허용·거부하고 CloudTrail에서 추적하고, 그 ID를 세 가지 방법으로 거뒀을 때 몇 초 만에 막히는지 서울 리전에서 실측했습니다."
 tags: eks, iam, pod-identity, security, spiffe
 ---
@@ -9,7 +10,7 @@ tags: eks, iam, pod-identity, security, spiffe
 
 <p class="lead">EKS에서 여러 Pod가 IAM 역할 하나를 함께 쓰면, S3는 그 역할만 봅니다. 어느 Pod가 불렀는지 가리려면 CloudTrail의 세션 이름을 뒤져야 하고, 한 Pod만 막으려면 역할을 쪼개야 합니다. re:Invent 2026에서 프리뷰로 나온 <strong>IAM agent and workload identity</strong>는 역할 세션에 워크로드의 이름(SPIFFE ID)을 함께 싣습니다. 이 글에서는 같은 역할을 쓰는 Pod들을 S3 버킷 정책에서 Pod 단위로 허용·거부할 수 있는지, CloudTrail에 그 이름이 어떻게 남는지, 그리고 그 ID를 거두면 몇 초 만에 막히는지를 서울 리전에서 쟀습니다. 측정은 2026년 12월 21일 UTC 05시 20분부터 06시 46분 사이에 했습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 버킷 정책은 초 단위, 발급 쪽 회수는 새 Pod에만</strong>같은 IAM 역할을 쓰는 Pod 세 개 중 <code>research</code> 서비스 계정만 S3 목록을 볼 수 있게 버킷 정책을 쓰자, 3회 모두 <code>research</code>만 성공하고 나머지는 <code>AccessDenied</code>였습니다. ID 없이 같은 역할을 쓰던 대조군에서는 셋 다 성공했습니다. CloudTrail의 <code>userIdentity.onBehalfOf.subject</code>에는 거부된 요청까지 Pod의 ID가 남았습니다. ID를 거두는 방법에 따라 막히는 대상과 시간이 달랐습니다. <strong>버킷 정책에서 거부하면 이미 떠 있는 Pod가 약 2초(5회 중앙값 2.0초) 만에 막혔지만</strong>, 5회 중 4회는 그 뒤 최대 49초 동안 성공이 가끔 섞였습니다. <strong>attestation 정책을 바꾸거나 template을 지우거나 association에서 ID를 끄면, 떠 있는 Pod는 150초 동안 막히지 않았습니다</strong>. 노드의 에이전트가 역할 세션(만료 6시간)을 Pod별로 캐시해 두고 다시 내주기 때문이고, 로그에 남은 캐시 갱신 주기는 3시간이었습니다. 새로 만든 Pod만 영향을 받았는데, attestation 변경 뒤 5~11초, template 삭제 뒤 6~9초 사이에 만든 Pod부터는 ID는 물론 AWS 자격 증명 자체를 받지 못했고, association을 끄면 바로 다음 Pod부터 ID 없는 역할 세션을 받았습니다. 기본 template의 ID는 서비스 계정 단위라서, 같은 서비스 계정의 Pod를 나누려면 Pod 이름을 넣은 사용자 template이 필요했습니다.</div>
+<div class="callout warn"><strong>먼저 결론: 버킷 정책은 초 단위, 발급 쪽 회수는 새 Pod에만</strong>같은 IAM 역할을 쓰는 Pod 세 개 중 <code>research</code> 서비스 계정만 S3 목록을 볼 수 있게 버킷 정책을 쓰자, 3회 모두 <code>research</code>만 성공하고 나머지는 <code>AccessDenied</code>였습니다. ID 없이 같은 역할을 쓰던 대조군에서는 셋 다 성공했습니다. CloudTrail의 <code>userIdentity.onBehalfOf.subject</code>에는 거부된 요청까지 Pod의 ID가 남았습니다. ID를 거두는 방법에 따라 막히는 대상과 시간이 달랐습니다. <strong>버킷 정책에서 거부하면 이미 떠 있는 Pod가 약 2초(5회 중앙값 2.0초) 만에 막혔지만</strong>, 5회 중 4회는 그 뒤 최대 49초 동안 성공이 가끔 섞였습니다. <strong>attestation 정책을 바꾸거나 template을 지우거나 association에서 ID를 끄면, 떠 있는 Pod는 150초 동안 막히지 않았습니다(S3 접근 기준)</strong>. 노드의 에이전트가 역할 세션(만료 6시간)을 Pod별로 캐시해 두고 다시 내주기 때문이고, 로그에 남은 캐시 갱신 주기는 3시간이었습니다. 새로 만든 Pod만 영향을 받았는데, attestation 변경 뒤 5~11초, template 삭제 뒤 6~9초 사이에 만든 Pod부터는 ID는 물론 AWS 자격 증명 자체를 받지 못했고, association을 끄면 바로 다음 Pod부터 ID 없는 역할 세션을 받았습니다. 기본 template의 ID는 서비스 계정 단위라서, 같은 서비스 계정의 Pod를 나누려면 Pod 이름을 넣은 사용자 template이 필요했습니다.</div>
 
 <nav class="toc" markdown="1">
 
@@ -185,11 +186,11 @@ X.509는 이 글의 질문(S3에서 Pod를 가르기)에는 필요하지 않았�
 
 회차마다 이미 떠 있는 Pod 안에서 폴러 두 개를 돌렸습니다. `fresh`는 매번 새 CLI 프로세스를 띄워 에이전트에 자격 증명을 다시 묻고, `cached`는 시작할 때 받은 자격 증명을 계속 씁니다(오래 사는 SDK 클라이언트와 같습니다). 호출 간격은 회차별 평균 1.18~1.37초이고, 이것이 시간 측정의 해상도입니다. 동작을 건 직후부터 약 5~10초 간격으로 새 Pod도 띄워, 무엇을 받는지(자격 증명, JWT의 `sub`) 확인했습니다. 동작 시각은 작업 PC에서, 폴러 시각은 노드에서 쟀습니다. 작업 PC는 Amazon Time Sync(`169.254.169.123`)에 맞춰져 있는 것을 확인했고, 노드는 EKS AL2023 AMI의 기본 시간 설정을 그대로 두었지만 따로 확인하지는 않았습니다.
 
-| 방법 (API) | API 응답 | 떠 있는 Pod (fresh / cached) | 동작 뒤 새로 만든 Pod | 되돌린 뒤 |
+| 방법 (API) | API 응답 | 떠 있는 Pod의 S3 접근 (fresh / cached) | 동작 뒤 새로 만든 Pod | 되돌린 뒤 |
 |---|---|---|---|---|
 | 버킷 정책에서 거부 (`PutBucketPolicy`) | 0.62~0.65초 | 처음 거부 1.84~2.48초 / 1.87~2.65초, 중앙값 2.02초 / 2.08초. 4회는 그 뒤 10~49초 사이에도 성공이 섞임 | 5회 모두 ID를 받음(발급은 막지 않음) | 복구 폴러가 시작한 약 6.7초에 이미 성공. 4회는 28초까지 거부가 2~3건 섞임 |
 | attestation 정책 좁히기 (`PutWorkloadIdentityTemplateAttestationPolicy`) | 1.04~1.10초 | 150초 동안 막히지 않음(5회, 일시 거부 1건) | 0초 Pod는 5회 모두 ID를 받음. 처음 막힌 Pod는 5.1~10.6초에 만든 것이고, 자격 증명 자체를 못 받음 | 0초에 만든 Pod가 5회 모두 ID를 받음 |
-| template 삭제 (`DeleteWorkloadIdentityTemplate`) | 1.06~1.11초 | 150초 동안 막히지 않음(5회) | 0초 Pod는 5회 모두 ID를 받음. 6.2~8.5초에 만든 Pod부터 자격 증명 자체를 못 받음 | 같은 이름으로 다시 만든 뒤, 2회는 0초 Pod가 바로 ID를 받았고 3회는 11.2~15.7초에 만든 Pod부터 받음 |
+| template 삭제 (`DeleteWorkloadIdentityTemplate`) | 1.06~1.11초 | S3 접근 기준 150초 동안 막히지 않음(5회) | 0초 Pod는 5회 모두 ID를 받음. 6.2~8.5초에 만든 Pod부터 자격 증명 자체를 못 받음 | 같은 이름으로 다시 만든 뒤, 2회는 0초 Pod가 바로 ID를 받았고 3회는 11.2~15.7초에 만든 Pod부터 받음 |
 | association에서 끄기 (`UpdatePodIdentityAssociation`) | 1.73~2.30초 | 150초 동안 막히지 않음(5회) | 0초 Pod부터 ID 없는 역할 세션(토큰 1,196자). JWT 요청은 `AccessDenied`, S3는 거부 | 0초에 만든 Pod가 5회 모두 ID를 받음 |
 
 원본은 [E1-bucket-deny.jsonl](/assets/data/eks-pod-workload-identity/results/E1-bucket-deny.jsonl), [E2-attestation.jsonl](/assets/data/eks-pod-workload-identity/results/E2-attestation.jsonl), [E3-template-delete.jsonl](/assets/data/eks-pod-workload-identity/results/E3-template-delete.jsonl), [E4-association-disable.jsonl](/assets/data/eks-pod-workload-identity/results/E4-association-disable.jsonl)에 있고, 폴러의 호출 하나하나는 같은 이름의 `-raw.jsonl`에 있습니다. 버킷 정책 거부는 관찰 창을 60초, 나머지는 150초로 잡았습니다. 버킷 정책 거부의 복구 폴러는 스크립트 순서 때문에 되돌린 뒤 약 6.7초에 시작해서, 그 전 몇 초 동안의 복구 시점은 재지 못했습니다.
@@ -204,7 +205,9 @@ X.509는 이 글의 질문(S3에서 Pod를 가르기)에는 필요하지 않았�
 
 숫자에서 읽은 것은 세 가지입니다.
 
-**발급 쪽 회수는 이미 나간 역할 세션을 거두지 않았습니다.** 떠 있는 Pod의 `fresh` 폴러는 매번 새 CLI 프로세스로 에이전트에 자격 증명을 다시 물었는데도 150초 동안 한 번도 막히지 않았습니다. association을 끈 회차에서도 `batch-a`의 `fresh` 폴러가 `batch` ID를 요구하는 버킷 정책을 계속 통과했으니, 받은 것은 ID가 실린 예전 세션입니다. 이유는 에이전트 로그에 있었습니다. 에이전트는 EKS Auth에서 받은 세션을 Pod UID별로 `"Storing creds in cache"`하며 `credsDuration`과 `evictionTtl`을 약 6시간(21,599초), `refreshTtl`을 3시간(10,800초)으로 남겼고, Pod가 지워질 때 `"Pod deleted, dropping its cached credentials"`를 남겼습니다. 그러니 attestation 정책, template, association의 변경은 에이전트가 EKS Auth를 다시 부를 때, 즉 새 Pod가 뜰 때나 캐시를 갱신할 때 반영됩니다. 이번 150초 창으로는 갱신 시점(로그상 3시간)까지 재지 못했습니다. 떠 있는 Pod를 바로 막아야 한다면 이번 측정에서 효과가 있었던 것은 리소스 쪽 거부, 즉 버킷 정책뿐이었습니다. IAM의 활성 세션 취소처럼 역할 세션 자체를 무효로 만드는 방법은 이번에 재지 않았습니다.
+**발급 쪽 회수는 이미 나간 역할 세션을 거두지 않았습니다.** 떠 있는 Pod의 `fresh` 폴러는 매번 새 CLI 프로세스로 에이전트에 자격 증명을 다시 물었는데도 150초 동안 한 번도 막히지 않았습니다. association을 끈 회차에서도 `batch-a`의 `fresh` 폴러가 `batch` ID를 요구하는 버킷 정책을 계속 통과했으니, 받은 것은 ID가 실린 예전 세션입니다. 이유는 에이전트 로그에 있었습니다. 에이전트는 EKS Auth에서 받은 세션을 Pod UID별로 `"Storing creds in cache"`하며 `credsDuration`과 `evictionTtl`을 약 6시간(21,599초), `refreshTtl`을 3시간(10,800초)으로 남겼고, Pod가 지워질 때 `"Pod deleted, dropping its cached credentials"`를 남겼습니다. 그러니 이미 받은 역할 세션으로 하는 S3 접근은 새 Pod가 뜨거나 에이전트가 세션을 다시 받을 때까지 바뀌지 않습니다. JWT 발급은 다릅니다. [7편](/eks-secretless-external-api/)에서 재니 template을 지운 지 7~9초 뒤 떠 있는 Pod의 새 JWT가 거부됐고, 한 번의 관찰에서는 약 28분 뒤 역할 자격 증명까지 잃었습니다. 이번 150초 창으로는 갱신 시점(로그상 3시간)까지 재지 못했고, 그 시점은 [7편의 회수 측정](/eks-secretless-external-api/#revoke)에서 확인했습니다. 떠 있는 Pod를 바로 막아야 한다면 이번 측정에서 효과가 있었던 것은 리소스 쪽 거부, 즉 버킷 정책뿐이었습니다. IAM의 활성 세션 취소처럼 역할 세션 자체를 무효로 만드는 방법은 이번에 재지 않았습니다.
+
+<div class="callout"><strong>정정 (2026-12-22)</strong>처음에는 template 변경도 새 Pod가 뜨거나 캐시를 갱신할 때만 반영된다고 적었습니다. 7편에서 재니 떠 있는 Pod의 새 JWT 발급은 template을 지운 지 7~9초 뒤 막혀서 위 문단을 고쳤습니다. 이 글의 150초 결과가 S3 접근 기준이라는 점도 밝혔습니다. 측정값은 바뀌지 않았습니다.</div>
 
 **버킷 정책 거부는 2초 만에 시작되지만 1분 가까이 흔들렸습니다.** 첫 거부는 fresh·cached 열 번 모두 2.7초 안이었지만, 네 번은 그 뒤 10~49초 사이에 성공이 다시 섞였습니다. 되돌릴 때도 거부가 28초까지 몇 건씩 섞였습니다. 사고 대응에서 "막았다"고 판단하려면 정책을 바꾼 뒤 1분쯤은 거부가 이어지는지 확인하는 편이 안전합니다.
 
