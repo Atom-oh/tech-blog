@@ -115,7 +115,7 @@
 <figure class="diagram" id="latency">
   <a href="../assets/configmap-stale-latency.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/configmap-stale-latency-mobile.svg" width="360" height="404">
-    <img src="../assets/configmap-stale-latency.svg" width="960" height="320" loading="lazy" alt="EKS(서울 리전, v1.37.4) 30회: 중앙값 41.7초, P95 74.8초, 최소 0.4초, 최대 82.2초. kind(로컬, v1.37.0) 30회: 중앙값 43.9초, P95 79.9초, 최소 0.3초, 최대 83.3초.">
+    <img class="configmap-stale-figure" src="../assets/configmap-stale-latency.svg" width="960" height="320" loading="lazy" alt="EKS(서울 리전, v1.37.4) 30회: 중앙값 41.7초, P95 74.8초, 최소 0.4초, 최대 82.2초. kind(로컬, v1.37.0) 30회: 중앙값 43.9초, P95 79.9초, 최소 0.3초, 최대 83.3초.">
   </picture></a>
   <figcaption>API 변경 완료부터 Pod 안에서 새 파일이 보일 때까지. 굵은 세로선은 중앙값입니다. <a href="../assets/configmap-stale-latency.svg">데스크톱 그림 확대</a> · <a href="../assets/configmap-stale-latency-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -153,7 +153,8 @@
 </tr>
 </tbody>
 </table>
-<p><strong>60초를 넘긴 경우가 있다는 점이 눈에 띕니다.</strong> <code>syncFrequency</code>가 60초니 늦어도 60초면 될 것 같지만, kubelet 소스는 다음 동기화까지의 간격을 <code>wait.Jitter(p.resyncInterval, workerResyncIntervalJitterFactor)</code>로 정합니다(<a href="https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/kubelet/pod_workers.go#L1531">pod_workers.go</a>). 이 상수는 <a href="https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/kubelet/pod_workers.go#L327">0.5</a>입니다. 60초에 무작위로 최대 50%를 더하므로 실제 간격은 60~90초입니다. 측정값에도 이 간격이 그대로 보입니다. 각 회차는 앞 회차의 새 파일이 보인 직후, 곧 동기화 직후부터 무작위 시간을 기다렸습니다. 그 시간이 60초보다 짧았던 회차라면 앞 회차에서 새 파일이 보인 때부터 이번에 보인 때까지가 동기화 간격 하나입니다. 이런 간격은 환경마다 19개였고, EKS는 62~90초, kind는 67~90초였습니다.</p>
+<p><strong>60초를 넘긴 경우가 있다는 점이 눈에 띕니다.</strong> <code>syncFrequency</code>가 60초니 늦어도 60초면 될 것 같지만, kubelet 소스는 다음 동기화까지의 간격을 <code>wait.Jitter(p.resyncInterval, workerResyncIntervalJitterFactor)</code>로 정합니다(<a href="https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/kubelet/pod_workers.go#L1531">pod_workers.go</a>). 이 상수는 <a href="https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/kubelet/pod_workers.go#L327">0.5</a>입니다. 60초에 무작위로 최대 50%를 더하므로 실제 간격은 60~90초입니다.</p>
+<p>측정값에도 이 간격이 그대로 보입니다. 각 회차는 앞 회차의 새 파일이 보인 직후, 곧 동기화 직후부터 무작위 시간을 기다렸습니다. 그 시간이 60초보다 짧았던 회차라면 앞 회차에서 새 파일이 보인 때부터 이번에 보인 때까지가 동기화 간격 하나입니다. 이런 간격은 환경마다 19개였고, EKS는 62~90초, kind는 67~90초였습니다.</p>
 <p>이 설명이 맞다면 <code>syncFrequency</code>를 10초로 줄일 때 지연의 상한은 15초쯤이어야 합니다. kind 노드 하나만 10초로 바꾸고, 주기가 짧아진 만큼 기다리는 시간도 2~17초로 줄여 다시 30번 재니 중앙값 5.2초, 최대 13.7초였습니다. 15초를 넘긴 적은 없었습니다.</p>
 <p>급할 때 쓸 방법도 있습니다. <a href="https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#mounted-configmaps-are-updated-automatically">공식 문서</a>는 Pod의 annotation을 하나 바꾸면 바로 갱신된다고 안내합니다. ConfigMap을 바꾼 직후 annotation을 고치는 방법을 10번 재니 EKS에서 0.07~0.24초, kind에서 0.09~0.17초 만에 새 파일이 보였습니다.</p>
 <h2 id="swap">3. 파일 수정이 아닌 링크 교체</h2>
@@ -200,7 +201,7 @@
 <figure class="diagram" id="flow">
   <a href="../assets/configmap-stale-flow.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/configmap-stale-flow-mobile.svg" width="360" height="716">
-    <img src="../assets/configmap-stale-flow.svg" width="960" height="366" loading="lazy" alt="변경 전에는 경로를 다시 열기, 열어 둔 fd 3, subPath 마운트가 모두 같은 INFO 파일을 가리키고, 환경변수와 메모리는 프로세스 안의 INFO 사본을 가리킵니다. 변경 후에는 경로를 다시 여는 방식 B만 ..data를 따라 새 DEBUG 파일에 닿습니다. 열어 둔 fd와 subPath 마운트는 이름이 지워져 링크 수가 0인 옛 INFO 파일을, 환경변수와 메모리는 프로세스 안의 INFO 사본을 그대로 가리킵니다.">
+    <img class="configmap-stale-figure" src="../assets/configmap-stale-flow.svg" width="960" height="366" loading="lazy" alt="변경 전에는 경로를 다시 열기, 열어 둔 fd 3, subPath 마운트가 모두 같은 INFO 파일을 가리키고, 환경변수와 메모리는 프로세스 안의 INFO 사본을 가리킵니다. 변경 후에는 경로를 다시 여는 방식 B만 ..data를 따라 새 DEBUG 파일에 닿습니다. 열어 둔 fd와 subPath 마운트는 이름이 지워져 링크 수가 0인 옛 INFO 파일을, 환경변수와 메모리는 프로세스 안의 INFO 사본을 그대로 가리킵니다.">
   </picture></a>
   <figcaption>EKS에서 기록한 변경 전후의 대상. 디렉터리 이름은 시각 부분만 적었습니다. <a href="../assets/configmap-stale-flow.svg">데스크톱 그림 확대</a> · <a href="../assets/configmap-stale-flow-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -336,7 +337,7 @@ volumeMounts:
 
 <p>재시작이 필요하다면 요청을 잃지 않고 할 수 있을까요? 레플리카 2개짜리 HTTP 서비스에 초당 200건을 보내면서 ConfigMap을 바꿨습니다. 요청마다 연결을 새로 맺었고, 3초 안에 정상 응답을 못 받으면 실패로 셌습니다. 요청은 로드 밸런서 없이 클러스터 안에서 <code>ClusterIP</code>로 보냈습니다.</p>
 <ul>
-<li><strong>공통</strong>: <code>maxSurge: 1</code>, <code>maxUnavailable: 0</code>, readiness 프로브 1초 간격(실패 1회면 제외), 앱 시작에 2초, <code>terminationGracePeriodSeconds: 30</code></li>
+<li><strong>공통</strong>: <code>maxSurge: 1</code>, <code>maxUnavailable: 0</code>, readiness 프로브 1초 간격(실패 1회면 제외), 앱 시작에 2초, 요청 처리에 0.02초, <code>terminationGracePeriodSeconds: 30</code>, kube-proxy <code>iptables</code> 모드</li>
 <li><strong>바로 종료</strong>: <code>SIGTERM</code>을 받으면 즉시 종료. <code>preStop</code> 없음</li>
 <li><strong>정리 후 종료</strong>: <code>preStop</code>에서 10초 대기한 뒤, 처리 중인 요청을 마치고 종료</li>
 <li><strong>리로드</strong>: 재시작 없이 <code>..data</code> 변경을 0.1초마다 확인해 다시 읽기</li>
@@ -397,7 +398,7 @@ volumeMounts:
 </tbody>
 </table>
 <p>마지막 열은 ConfigMap 변경이 끝난 때부터 이전 값을 돌려준 마지막 요청이 출발한 때까지이고, 실패한 요청은 빠져 있습니다. 그래서 '바로 종료'가 조금 빨라 보이지만, 마지막 실패 요청은 EKS에서 8.5~9.4초, kind에서 7.7~9.9초에 출발했습니다. 교체 없이 60초 동안 보낸 대조군은 환경마다 12,000건 중 실패가 0건이었습니다.</p>
-<p>readiness 프로브가 있어도 바로 종료하면 요청이 실패했습니다. Pod가 종료되는 일과 각 노드가 그 Pod로 보내기를 멈추는 일이 <strong>동시에</strong> 진행되기 때문입니다. 이미 죽은 Pod로 요청이 가는 틈이 생깁니다(<a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/">Pod 종료 문서</a>). 실패는 대부분 타임아웃과 연결 거부였고, 응답이 비거나 연결이 재설정된 요청도 EKS 27건, kind 29건 있었습니다. 처리 중에 프로세스가 끝나 끊긴 것으로 보입니다. <code>preStop</code>에서 잠시 기다리면 새 요청이 끊길 시간을 벌 수 있습니다. 다만 이 실험은 <code>preStop</code>과 앱의 종료 처리를 함께 바꿨으므로, 둘 중 어느 쪽이 얼마나 기여했는지는 나누어 재지 않았습니다.</p>
+<p>readiness 프로브가 있어도 바로 종료하면 요청이 실패했습니다. Pod가 종료되는 일과 각 노드가 그 Pod로 보내기를 멈추는 일이 <strong>동시에</strong> 진행되기 때문입니다. 이미 죽은 Pod로 요청이 가는 틈이 생깁니다(<a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/">Pod 종료 문서</a>). 실패는 대부분 타임아웃과 연결 거부였고, 응답이 비거나 연결이 재설정된 요청도 EKS 27건, kind 29건 있었습니다. 처리 중에 프로세스가 끝나 끊긴 것으로 보입니다. <code>preStop</code>에서 잠시 기다리면 그 Pod로 새 요청이 더 오지 않게 될 때까지 시간을 벌 수 있습니다. 다만 이 실험은 <code>preStop</code>과 앱의 종료 처리를 함께 바꿨으므로, 둘 중 어느 쪽이 얼마나 기여했는지는 나누어 재지 않았습니다.</p>
 <p>리로드도 실패가 0건이었지만 대가가 있습니다. 새 값으로 넘어가는 시점이 kubelet 동기화에 달려 있어서 <code>rollout restart</code>보다 늦었고, <strong>두 Pod의 시점이 서로 달랐습니다.</strong> EKS에서 이전 값과 새 값이 섞여 나온 시간은 재시작이 회차마다 4~5초, 리로드가 2~34초였습니다. 어느 쪽이든 이전 값과 새 값이 함께 나오는 시간이 있었습니다. 두 값이 잠시라도 섞이면 안 되는 설정이라면 리로드도 <code>rollout restart</code>도 그 자체로는 답이 아닙니다.</p>
 <p><code>preStop</code> 10초는 이 실험에서 충분했던 값입니다. 권장값이 아니니 자기 서비스에서 부하를 주며 확인하세요.</p>
 <h2 id="decision">10. 재시작 판단표</h2>
@@ -462,7 +463,7 @@ kubectl exec &lt;pod&gt; -- grep /config /proc/1/mountinfo
 <p><strong>측정한 것.</strong> 지연은 환경마다 노드 하나에 띄운 Pod 하나에서 쟀습니다. 횟수는 지연이 환경마다 30회, annotation 방법은 환경마다 10회, 컨테이너 재시작은 환경마다 6회, 부하 실험은 환경과 방법마다 5회(회차당 60~90초)입니다.</p>
 <p><strong>표본의 한계.</strong> P95는 30개 중 29번째로 작은 값이라 표본 하나에 크게 흔들립니다. 회차마다 동기화 직후부터 5~95초를 기다렸으므로 변경 시점이 동기화 주기 안에 완전히 고르게 퍼지지는 않았습니다. 간격이 60~90초로 고르다고 놓고 계산하면, 아무 때나 바꿀 때의 중앙값은 38초쯤으로, 같은 가정에서 이 방식의 계산값 44초보다 약 6초 짧습니다(측정이 아닌 계산). 최소와 최대의 범위는 달라지지 않습니다. 두 환경은 같은 난수 순서를 썼습니다.</p>
 <p><strong>함께 돌린 실험.</strong> 시간을 줄이려고 지연 측정의 앞부분에서 같은 클러스터에 부하 실험을 함께 돌렸고, EKS에서는 컨테이너 재시작 실험의 일부도 겹쳤습니다. <code>syncFrequency</code>를 10초로 바꾼 실험은 kind에서만, kind의 지연 측정이 도는 동안 다른 노드에서 했습니다.</p>
-<p><strong>측정하지 않은 것.</strong> Pod나 ConfigMap이 아주 많은 노드, <code>Watch</code>가 아닌 캐시 방식, <code>immutable</code> ConfigMap, Secret과 projected 볼륨, Windows 노드, EKS Auto Mode와 Fargate, 연결을 재사용하는 클라이언트, 로드 밸런서를 거치는 요청은 재지 않았습니다. 앱은 모두 시험용 Python 프로그램입니다. 실제 프레임워크나 로깅 라이브러리가 A~E 중 무엇인지는 그 제품의 문서나 <code>/proc</code>에서 확인해야 합니다.</p>
+<p><strong>측정하지 않은 것.</strong> Pod나 ConfigMap이 아주 많은 노드, <code>Watch</code>가 아닌 캐시 방식, <code>immutable</code> ConfigMap, Secret과 projected 볼륨, Windows 노드, EKS Auto Mode와 Fargate, 연결을 재사용하는 클라이언트, <code>iptables</code>가 아닌 kube-proxy 모드, 로드 밸런서를 거치는 요청은 재지 않았습니다. 앱은 모두 시험용 Python 프로그램입니다. 실제 프레임워크나 로깅 라이브러리가 A~E 중 무엇인지는 그 제품의 문서나 <code>/proc</code>에서 확인해야 합니다.</p>
 <p><strong>버린 결과.</strong> 부하 실험의 첫 시도는 부하 생성기가 출발지 포트를 너무 빨리 재사용해, 교체와 무관한 타임아웃이 섞였습니다. 포트를 순서대로 쓰게 고친 뒤 처음부터 다시 쟀습니다. 자세한 내용은 <a href="../assets/data/configmap-stale-value/README.md">데이터 폴더</a>에 적었습니다.</p>
 <p><strong>정리와 비용.</strong> kind 클러스터를 지웠습니다. EKS 클러스터, 노드 그룹, 시작 템플릿, IAM 역할 2개도 지우고, 조회가 not found를 돌려주는 것까지 확인했습니다(<a href="../assets/data/configmap-stale-value/eks/teardown.txt">teardown.txt</a>). EKS 클러스터 약 1.2시간($0.10/시간)과 t4g.medium 2대 약 0.9시간($0.0416/시간)으로 계산한 비용은 디스크와 이미지 내려받기를 더해도 $0.3 이하입니다.</p>
 <h2 id="refs">12. 참고 자료</h2>
