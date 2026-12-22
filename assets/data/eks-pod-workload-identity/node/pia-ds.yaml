@@ -1,0 +1,200 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  annotations:
+    deprecated.daemonset.template.generation: "2"
+  creationTimestamp: "2026-12-21T05:33:10Z"
+  generation: 2
+  labels:
+    app.kubernetes.io/instance: eks-pod-identity-agent
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: eks-pod-identity-agent
+    app.kubernetes.io/version: 0.3.0
+    helm.sh/chart: eks-pod-identity-agent-1.5.0
+  name: eks-pod-identity-agent
+  namespace: kube-system
+  resourceVersion: "2435"
+  uid: 6466d1b2-a067-43dc-87fa-b3941d4653ff
+spec:
+  minReadySeconds: 12
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: eks-pod-identity-agent
+      app.kubernetes.io/name: eks-pod-identity-agent
+  template:
+    metadata:
+      annotations:
+        eks.amazonaws.com/skip-containers: eks-pod-identity-agent,eks-pod-identity-agent-init
+      labels:
+        app.kubernetes.io/instance: eks-pod-identity-agent
+        app.kubernetes.io/name: eks-pod-identity-agent
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/os
+                operator: In
+                values:
+                - linux
+              - key: kubernetes.io/arch
+                operator: In
+                values:
+                - amd64
+                - arm64
+              - key: eks.amazonaws.com/compute-type
+                operator: NotIn
+                values:
+                - fargate
+                - hybrid
+                - auto
+      automountServiceAccountToken: true
+      containers:
+      - args:
+        - --port
+        - "80"
+        - --cluster-name
+        - ep06-wid
+        - --probe-port
+        - "2703"
+        - --enable-workload-identity=true
+        command:
+        - /go-runner
+        - /eks-pod-identity-agent
+        - server
+        env:
+        - name: AWS_REGION
+          value: ap-northeast-2
+        image: 602401143452.dkr.ecr.ap-northeast-2.amazonaws.com/eks/eks-pod-identity-agent:v0.3.0
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            host: localhost
+            path: /healthz
+            port: probes-port
+            scheme: HTTP
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 10
+        name: eks-pod-identity-agent
+        ports:
+        - containerPort: 80
+          name: proxy
+          protocol: TCP
+        - containerPort: 2703
+          name: probes-port
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 30
+          httpGet:
+            host: localhost
+            path: /readyz
+            port: probes-port
+            scheme: HTTP
+          initialDelaySeconds: 1
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 10
+        resources: {}
+        securityContext:
+          capabilities:
+            add:
+            - CAP_NET_BIND_SERVICE
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /var/run/secrets/pods.eks.amazonaws.com/workloadidentity
+          name: workload-identity-socket-dir
+        - mountPath: /var/lib/eks-pod-identity-agent
+          name: jwk-cache
+      - args:
+        - -v
+        - info
+        command:
+        - /go-runner
+        - /eks-pod-identity-csi-driver
+        env:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: spec.nodeName
+        image: 602401143452.dkr.ecr.ap-northeast-2.amazonaws.com/eks/eks-pod-identity-agent:v0.3.0
+        imagePullPolicy: Always
+        name: eks-pod-identity-agent-csi-driver
+        resources: {}
+        securityContext:
+          privileged: true
+          readOnlyRootFilesystem: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /var/run/secrets/pods.eks.amazonaws.com/workloadidentity
+          name: workload-identity-socket-dir
+          readOnly: true
+        - mountPath: /var/lib/kubelet/plugins/spiffe.csi.eks.amazonaws.com
+          name: csi-plugin-dir
+        - mountPath: /var/lib/kubelet/plugins_registry
+          name: csi-plugin-registration-dir
+        - mountPath: /var/lib/kubelet/pods
+          mountPropagation: Bidirectional
+          name: kubelet-pods-dir
+      dnsPolicy: ClusterFirst
+      hostNetwork: true
+      hostPID: true
+      initContainers:
+      - command:
+        - /go-runner
+        - /eks-pod-identity-agent
+        - initialize
+        image: 602401143452.dkr.ecr.ap-northeast-2.amazonaws.com/eks/eks-pod-identity-agent:v0.3.0
+        imagePullPolicy: Always
+        name: eks-pod-identity-agent-init
+        resources: {}
+        securityContext:
+          privileged: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      priorityClassName: system-node-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      tolerations:
+      - operator: Exists
+      volumes:
+      - hostPath:
+          path: /var/run/secrets/pods.eks.amazonaws.com/workloadidentity
+          type: DirectoryOrCreate
+        name: workload-identity-socket-dir
+      - hostPath:
+          path: /var/lib/kubelet/plugins/spiffe.csi.eks.amazonaws.com
+          type: DirectoryOrCreate
+        name: csi-plugin-dir
+      - hostPath:
+          path: /var/lib/kubelet/plugins_registry
+          type: DirectoryOrCreate
+        name: csi-plugin-registration-dir
+      - hostPath:
+          path: /var/lib/kubelet/pods
+          type: Directory
+        name: kubelet-pods-dir
+      - emptyDir: {}
+        name: jwk-cache
+  updateStrategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+    type: RollingUpdate
+status:
+  currentNumberScheduled: 2
+  desiredNumberScheduled: 2
+  numberAvailable: 2
+  numberMisscheduled: 0
+  numberReady: 2
+  observedGeneration: 2
+  updatedNumberScheduled: 2

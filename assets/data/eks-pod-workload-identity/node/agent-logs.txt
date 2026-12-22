@@ -1,0 +1,384 @@
+2026/12/21 05:39:16 Running command:
+Command env: (log-file=, also-stdout=false, redirect-stderr=true)
+Run from directory: 
+Executable path: /eks-pod-identity-agent
+Args (comma-delimited): /eks-pod-identity-agent,server,--port,80,--cluster-name,ep06-wid,--probe-port,2703,--enable-workload-identity=true
+2026/12/21 05:39:16 Now listening for interrupts
+2026/12/21 05:39:16 Setting logging verbosity level to: info (4)
+{"level":"info","msg":"token minter: ready, minting audience \"pods.eks.amazonaws.com\"","time":"2026-12-21T05:39:16Z"}
+{"cluster-name":"ep06-wid","level":"info","msg":"Public key cache refresh triggered","time":"2026-12-21T05:39:16Z"}
+{"level":"info","msg":"Workload identity is on: cluster ep06-wid, region ap-northeast-2, X.509-SVID lifetime 12h0m0s, JWT-SVID lifetime 1h0m0s, renewal at 0.5 of the issued lifetime (jitter 0.1), SO_PEERPIDFD pinning true","time":"2026-12-21T05:39:16Z"}
+{"bind-addr":"[fd00:ec2::23]:80","level":"info","msg":"Pod Identity Agent version 0.3.0","time":"2026-12-21T05:39:16Z"}
+{"bind-addr":"[fd00:ec2::23]:80","level":"info","msg":"Starting server...","time":"2026-12-21T05:39:16Z"}
+{"bind-addr":"169.254.170.23:80","level":"info","msg":"Pod Identity Agent version 0.3.0","time":"2026-12-21T05:39:16Z"}
+{"bind-addr":"169.254.170.23:80","level":"info","msg":"Starting server...","time":"2026-12-21T05:39:16Z"}
+{"bind-addr":"localhost:2703","level":"info","msg":"Pod Identity Agent version 0.3.0","time":"2026-12-21T05:39:16Z"}
+{"bind-addr":"localhost:2703","level":"info","msg":"Starting server...","time":"2026-12-21T05:39:16Z"}
+{"bind-addr":"/var/run/secrets/pods.eks.amazonaws.com/workloadidentity/agent.sock","level":"info","msg":"Pod Identity Agent version 0.3.0","time":"2026-12-21T05:39:16Z"}
+{"bind-addr":"/var/run/secrets/pods.eks.amazonaws.com/workloadidentity/agent.sock","level":"info","msg":"Starting workload identity gRPC server, pinning callers with the SO_PEERPIDFD","time":"2026-12-21T05:39:16Z"}
+{"bind-addr":"0.0.0.0:2705","level":"info","msg":"Pod Identity Agent version 0.3.0","time":"2026-12-21T05:39:16Z"}
+{"bind-addr":"0.0.0.0:2705","level":"info","msg":"Starting server...","time":"2026-12-21T05:39:16Z"}
+{"cluster-name":"ep06-wid","level":"info","msg":"Fetched public keys from JWKS endpoint","time":"2026-12-21T05:39:16Z"}
+{"cluster-name":"ep06-wid","level":"info","msg":"Public key cache refreshed with 1 keys","time":"2026-12-21T05:39:16Z"}
+{"bind-addr":"pod-store-sync","level":"info","msg":"CSIDriver \"spiffe.csi.eks.amazonaws.com\" declares tokenRequests audience \"pods.eks.amazonaws.com\"","time":"2026-12-21T05:39:16Z"}
+{"bind-addr":"pod-store-sync","level":"info","msg":"podstore: node-scoped pod informer synced","node":"<NODE_HOSTNAME>","pods":7,"time":"2026-12-21T05:39:16Z"}
+{"client-addr":"<PRIVATE_IP>:35956","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:35956","time":"2026-12-21T05:41:20Z"}
+{"client-addr":"<PRIVATE_IP>:35956","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"1fe95701-bfa5-4e28-9d84-2fc0ea1d68ea","time":"2026-12-21T05:41:20Z"}
+{"client-addr":"<PRIVATE_IP>:35956","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-research-1-b6d72dcc-0517-446a-a7e7-04d41aa40463","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-research-1-b6d72dcc-0517-446a-a7e7-04d41aa40463","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"1fe95701-bfa5-4e28-9d84-2fc0ea1d68ea","request_time_ms":147,"time":"2026-12-21T05:41:20Z"}
+{"client-addr":"<PRIVATE_IP>:35956","cluster-name":"ep06-wid","credsDuration":21598710161283,"evictionTtl":21598710161283,"level":"info","msg":"Storing creds in cache","podUID":"1fe95701-bfa5-4e28-9d84-2fc0ea1d68ea","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:41:20Z"}
+{"client-addr":"<PRIVATE_IP>:43176","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:43176","time":"2026-12-21T05:41:30Z"}
+{"client-addr":"<PRIVATE_IP>:60276","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:60276","time":"2026-12-21T05:41:32Z"}
+{"client-addr":"<PRIVATE_IP>:60276","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"a08da463-4a00-43bb-a0fa-6927f4aabb62","time":"2026-12-21T05:41:32Z"}
+{"client-addr":"<PRIVATE_IP>:60276","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-analytics--17f2a3e7-9aef-45d7-a315-102449fbdded","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-analytics--17f2a3e7-9aef-45d7-a315-102449fbdded","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"a08da463-4a00-43bb-a0fa-6927f4aabb62","request_time_ms":68,"time":"2026-12-21T05:41:32Z"}
+{"client-addr":"<PRIVATE_IP>:60276","cluster-name":"ep06-wid","credsDuration":21598238788815,"evictionTtl":21598238788815,"level":"info","msg":"Storing creds in cache","podUID":"a08da463-4a00-43bb-a0fa-6927f4aabb62","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:41:32Z"}
+{"client-addr":"<PRIVATE_IP>:53590","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:53590","time":"2026-12-21T05:41:34Z"}
+{"client-addr":"<PRIVATE_IP>:53590","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"0ee9092f-626b-4a1e-b65c-c4fc537eac1b","time":"2026-12-21T05:41:34Z"}
+{"client-addr":"<PRIVATE_IP>:53590","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-other-rese-c75f740e-5440-4bf8-b970-d8ab50729c56","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-other-rese-c75f740e-5440-4bf8-b970-d8ab50729c56","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"0ee9092f-626b-4a1e-b65c-c4fc537eac1b","request_time_ms":61,"time":"2026-12-21T05:41:34Z"}
+{"client-addr":"<PRIVATE_IP>:53590","cluster-name":"ep06-wid","credsDuration":21598382744524,"evictionTtl":21598382744524,"level":"info","msg":"Storing creds in cache","podUID":"0ee9092f-626b-4a1e-b65c-c4fc537eac1b","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:41:34Z"}
+{"client-addr":"<PRIVATE_IP>:53690","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:53690","time":"2026-12-21T05:42:21Z"}
+{"client-addr":"<PRIVATE_IP>:40194","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:40194","time":"2026-12-21T05:42:23Z"}
+{"client-addr":"<PRIVATE_IP>:55044","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:55044","time":"2026-12-21T05:42:25Z"}
+{"client-addr":"<PRIVATE_IP>:57138","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57138","time":"2026-12-21T05:42:27Z"}
+{"client-addr":"<PRIVATE_IP>:40198","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:40198","time":"2026-12-21T05:42:28Z"}
+{"client-addr":"<PRIVATE_IP>:55060","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:55060","time":"2026-12-21T05:42:30Z"}
+{"client-addr":"<PRIVATE_IP>:57150","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57150","time":"2026-12-21T05:42:32Z"}
+{"client-addr":"<PRIVATE_IP>:58450","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:58450","time":"2026-12-21T05:42:34Z"}
+{"client-addr":"<PRIVATE_IP>:42396","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:42396","time":"2026-12-21T05:42:35Z"}
+{"client-addr":"<PRIVATE_IP>:55472","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:55472","time":"2026-12-21T05:43:11Z"}
+{"client-addr":"<PRIVATE_IP>:55472","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"4ddee17b-146b-49d9-993f-168457440324","time":"2026-12-21T05:43:11Z"}
+{"client-addr":"<PRIVATE_IP>:55472","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-trail-rese-1ec11e41-7fb2-4e91-aca2-172a38b60472","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-trail-rese-1ec11e41-7fb2-4e91-aca2-172a38b60472","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"4ddee17b-146b-49d9-993f-168457440324","request_time_ms":114,"time":"2026-12-21T05:43:11Z"}
+{"client-addr":"<PRIVATE_IP>:55472","cluster-name":"ep06-wid","credsDuration":21598438936592,"evictionTtl":21598438936592,"level":"info","msg":"Storing creds in cache","podUID":"4ddee17b-146b-49d9-993f-168457440324","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:43:11Z"}
+{"association-id":"a-nv5qmyvaopdh1iekc","client-addr":"<PRIVATE_IP>:60276","cluster-name":"ep06-wid","level":"info","msg":"Pod deleted, dropping its cached credentials","pod-uid":"a08da463-4a00-43bb-a0fa-6927f4aabb62","podUID":"a08da463-4a00-43bb-a0fa-6927f4aabb62","time":"2026-12-21T05:43:20Z"}
+{"association-id":"a-nv5qmyvaopdh1iekc","client-addr":"<PRIVATE_IP>:60276","cluster-name":"ep06-wid","level":"info","msg":"Credentials evicted from cache","podUID":"a08da463-4a00-43bb-a0fa-6927f4aabb62","source":"auth-service","time":"2026-12-21T05:43:20Z"}
+{"association-id":"a-o43tmeazw5jnhwd9x","client-addr":"<PRIVATE_IP>:55472","cluster-name":"ep06-wid","level":"info","msg":"Pod deleted, dropping its cached credentials","pod-uid":"4ddee17b-146b-49d9-993f-168457440324","podUID":"4ddee17b-146b-49d9-993f-168457440324","time":"2026-12-21T05:43:20Z"}
+{"association-id":"a-o43tmeazw5jnhwd9x","client-addr":"<PRIVATE_IP>:55472","cluster-name":"ep06-wid","level":"info","msg":"Credentials evicted from cache","podUID":"4ddee17b-146b-49d9-993f-168457440324","source":"auth-service","time":"2026-12-21T05:43:20Z"}
+{"client-addr":"<PRIVATE_IP>:55836","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:55836","time":"2026-12-21T05:43:55Z"}
+{"client-addr":"<PRIVATE_IP>:38338","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:38338","time":"2026-12-21T05:43:57Z"}
+{"client-addr":"<PRIVATE_IP>:38338","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"dbe2f871-95f7-49b5-b081-28a06acae843","time":"2026-12-21T05:43:57Z"}
+{"client-addr":"<PRIVATE_IP>:38338","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-analytics--e0195edc-4d12-43d1-9c47-e73ddc2f4cfb","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-analytics--e0195edc-4d12-43d1-9c47-e73ddc2f4cfb","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"dbe2f871-95f7-49b5-b081-28a06acae843","request_time_ms":79,"time":"2026-12-21T05:43:57Z"}
+{"client-addr":"<PRIVATE_IP>:38338","cluster-name":"ep06-wid","credsDuration":21598183000864,"evictionTtl":21598183000864,"level":"info","msg":"Storing creds in cache","podUID":"dbe2f871-95f7-49b5-b081-28a06acae843","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:43:57Z"}
+{"client-addr":"<PRIVATE_IP>:52230","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:52230","time":"2026-12-21T05:43:59Z"}
+{"client-addr":"<PRIVATE_IP>:55844","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:55844","time":"2026-12-21T05:44:01Z"}
+{"client-addr":"<PRIVATE_IP>:38352","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:38352","time":"2026-12-21T05:44:03Z"}
+{"client-addr":"<PRIVATE_IP>:39934","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:39934","time":"2026-12-21T05:44:04Z"}
+{"client-addr":"<PRIVATE_IP>:41858","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:41858","time":"2026-12-21T05:44:06Z"}
+{"client-addr":"<PRIVATE_IP>:49082","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:49082","time":"2026-12-21T05:44:08Z"}
+{"client-addr":"<PRIVATE_IP>:39938","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:39938","time":"2026-12-21T05:44:10Z"}
+{"client-addr":"<PRIVATE_IP>:51770","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:51770","time":"2026-12-21T05:45:54Z"}
+{"client-addr":"<PRIVATE_IP>:51780","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:51780","time":"2026-12-21T05:45:56Z"}
+{"client-addr":"<PRIVATE_IP>:59862","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:59862","time":"2026-12-21T05:48:15Z"}
+{"client-addr":"<PRIVATE_IP>:59878","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:59878","time":"2026-12-21T05:48:17Z"}
+{"bind-addr":"/var/run/secrets/pods.eks.amazonaws.com/workloadidentity/agent.sock","client-addr":"@","error-label":"issuance_refused","level":"warning","msg":"Refusing the call: STS refused the certificate issuance for ep06/research-1: operation error STS: GetWorkloadIdentityCertificate, https response error StatusCode: 404, RequestID: 2bca99a2-93af-40f0-b79c-fd46fcd858d8, api error RegionalSignerUnavailableException: No X.509 Outbound Signer is active in this Region for the Provider.","pod":"ep06/research-1","pod-uid":"1fe95701-bfa5-4e28-9d84-2fc0ea1d68ea","rpc":"fetch_x509_svid","rpc-method":"/SpiffeWorkloadAPI/FetchX509SVID","time":"2026-12-21T05:48:18Z"}
+{"client-addr":"<PRIVATE_IP>:40380","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:40380","time":"2026-12-21T05:48:46Z"}
+{"client-addr":"<PRIVATE_IP>:40380","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"fb3e2952-d5b3-4b14-8443-db3906eb77a8","time":"2026-12-21T05:48:46Z"}
+{"client-addr":"<PRIVATE_IP>:40380","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-worker-a-c5c640d8-f6ff-462c-9a96-40b99619ac40","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-worker-a-c5c640d8-f6ff-462c-9a96-40b99619ac40","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"fb3e2952-d5b3-4b14-8443-db3906eb77a8","request_time_ms":98,"time":"2026-12-21T05:48:46Z"}
+{"client-addr":"<PRIVATE_IP>:40380","cluster-name":"ep06-wid","credsDuration":21598151373217,"evictionTtl":21598151373217,"level":"info","msg":"Storing creds in cache","podUID":"fb3e2952-d5b3-4b14-8443-db3906eb77a8","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:48:46Z"}
+{"client-addr":"<PRIVATE_IP>:54164","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:54164","time":"2026-12-21T05:49:18Z"}
+{"client-addr":"<PRIVATE_IP>:54178","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:54178","time":"2026-12-21T05:49:21Z"}
+{"client-addr":"<PRIVATE_IP>:45720","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:45720","time":"2026-12-21T05:49:25Z"}
+{"client-addr":"<PRIVATE_IP>:55234","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:55234","time":"2026-12-21T05:50:09Z"}
+{"client-addr":"<PRIVATE_IP>:45216","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:45216","time":"2026-12-21T05:50:13Z"}
+{"client-addr":"<PRIVATE_IP>:46984","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46984","time":"2026-12-21T05:51:19Z"}
+{"client-addr":"<PRIVATE_IP>:46984","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"db38e380-49a3-4637-8c0e-aacbdab37b3c","time":"2026-12-21T05:51:19Z"}
+{"client-addr":"<PRIVATE_IP>:46984","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-wn-b1-3227-5fda2365-5c77-46ea-9835-84184c7b0079","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-wn-b1-3227-5fda2365-5c77-46ea-9835-84184c7b0079","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"db38e380-49a3-4637-8c0e-aacbdab37b3c","request_time_ms":112,"time":"2026-12-21T05:51:19Z"}
+{"client-addr":"<PRIVATE_IP>:46984","cluster-name":"ep06-wid","credsDuration":21598033111879,"evictionTtl":21598033111879,"level":"info","msg":"Storing creds in cache","podUID":"db38e380-49a3-4637-8c0e-aacbdab37b3c","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:51:19Z"}
+{"client-addr":"<PRIVATE_IP>:46994","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46994","time":"2026-12-21T05:51:20Z"}
+{"client-addr":"<PRIVATE_IP>:47004","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47004","time":"2026-12-21T05:51:21Z"}
+{"client-addr":"<PRIVATE_IP>:35934","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:35934","time":"2026-12-21T05:51:23Z"}
+{"client-addr":"<PRIVATE_IP>:44020","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:44020","time":"2026-12-21T05:51:24Z"}
+{"client-addr":"<PRIVATE_IP>:44030","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:44030","time":"2026-12-21T05:51:25Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:46984","cluster-name":"ep06-wid","level":"info","msg":"Pod deleted, dropping its cached credentials","pod-uid":"db38e380-49a3-4637-8c0e-aacbdab37b3c","podUID":"db38e380-49a3-4637-8c0e-aacbdab37b3c","time":"2026-12-21T05:51:25Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:46984","cluster-name":"ep06-wid","level":"info","msg":"Credentials evicted from cache","podUID":"db38e380-49a3-4637-8c0e-aacbdab37b3c","source":"auth-service","time":"2026-12-21T05:51:25Z"}
+{"client-addr":"<PRIVATE_IP>:44036","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:44036","time":"2026-12-21T05:51:26Z"}
+{"client-addr":"<PRIVATE_IP>:44038","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:44038","time":"2026-12-21T05:51:27Z"}
+{"client-addr":"<PRIVATE_IP>:44046","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:44046","time":"2026-12-21T05:51:28Z"}
+{"client-addr":"<PRIVATE_IP>:44056","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:44056","time":"2026-12-21T05:51:30Z"}
+{"client-addr":"<PRIVATE_IP>:44062","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:44062","time":"2026-12-21T05:51:31Z"}
+{"client-addr":"<PRIVATE_IP>:44076","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:44076","time":"2026-12-21T05:51:32Z"}
+{"client-addr":"<PRIVATE_IP>:43730","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:43730","time":"2026-12-21T05:51:34Z"}
+{"client-addr":"<PRIVATE_IP>:48858","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:48858","time":"2026-12-21T05:51:34Z"}
+{"client-addr":"<PRIVATE_IP>:48858","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"eabbaeac-9001-468b-866b-12844e7fe200","time":"2026-12-21T05:51:34Z"}
+{"client-addr":"<PRIVATE_IP>:48858","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-wn-a10-322-192e5628-20a9-4eba-b1e2-e4d520bb4af8","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-wn-a10-322-192e5628-20a9-4eba-b1e2-e4d520bb4af8","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"eabbaeac-9001-468b-866b-12844e7fe200","request_time_ms":72,"time":"2026-12-21T05:51:34Z"}
+{"client-addr":"<PRIVATE_IP>:48858","cluster-name":"ep06-wid","credsDuration":21598284089561,"evictionTtl":21598284089561,"level":"info","msg":"Storing creds in cache","podUID":"eabbaeac-9001-468b-866b-12844e7fe200","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:51:34Z"}
+{"client-addr":"<PRIVATE_IP>:48864","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:48864","time":"2026-12-21T05:51:35Z"}
+{"client-addr":"<PRIVATE_IP>:43744","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:43744","time":"2026-12-21T05:51:35Z"}
+{"client-addr":"<PRIVATE_IP>:48874","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:48874","time":"2026-12-21T05:51:36Z"}
+{"client-addr":"<PRIVATE_IP>:43750","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:43750","time":"2026-12-21T05:51:37Z"}
+{"client-addr":"<PRIVATE_IP>:43754","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:43754","time":"2026-12-21T05:51:38Z"}
+{"client-addr":"<PRIVATE_IP>:43762","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:43762","time":"2026-12-21T05:51:40Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:48858","cluster-name":"ep06-wid","level":"info","msg":"Pod deleted, dropping its cached credentials","pod-uid":"eabbaeac-9001-468b-866b-12844e7fe200","podUID":"eabbaeac-9001-468b-866b-12844e7fe200","time":"2026-12-21T05:51:40Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:48858","cluster-name":"ep06-wid","level":"info","msg":"Credentials evicted from cache","podUID":"eabbaeac-9001-468b-866b-12844e7fe200","source":"auth-service","time":"2026-12-21T05:51:40Z"}
+{"client-addr":"<PRIVATE_IP>:43768","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:43768","time":"2026-12-21T05:51:41Z"}
+{"client-addr":"<PRIVATE_IP>:43778","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:43778","time":"2026-12-21T05:51:42Z"}
+{"client-addr":"<PRIVATE_IP>:57616","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57616","time":"2026-12-21T05:51:43Z"}
+{"client-addr":"<PRIVATE_IP>:57626","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57626","time":"2026-12-21T05:51:44Z"}
+{"client-addr":"<PRIVATE_IP>:57628","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57628","time":"2026-12-21T05:51:45Z"}
+{"client-addr":"<PRIVATE_IP>:57630","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57630","time":"2026-12-21T05:51:47Z"}
+{"client-addr":"<PRIVATE_IP>:57636","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57636","time":"2026-12-21T05:51:48Z"}
+{"client-addr":"<PRIVATE_IP>:57650","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57650","time":"2026-12-21T05:51:49Z"}
+{"client-addr":"<PRIVATE_IP>:57664","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57664","time":"2026-12-21T05:51:50Z"}
+{"client-addr":"<PRIVATE_IP>:57672","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57672","time":"2026-12-21T05:51:51Z"}
+{"client-addr":"<PRIVATE_IP>:57682","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57682","time":"2026-12-21T05:51:52Z"}
+{"client-addr":"<PRIVATE_IP>:33502","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:33502","time":"2026-12-21T05:51:54Z"}
+{"client-addr":"<PRIVATE_IP>:33504","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:33504","time":"2026-12-21T05:51:55Z"}
+{"client-addr":"<PRIVATE_IP>:33520","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:33520","time":"2026-12-21T05:51:56Z"}
+{"client-addr":"<PRIVATE_IP>:33528","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:33528","time":"2026-12-21T05:51:57Z"}
+{"client-addr":"<PRIVATE_IP>:33532","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:33532","time":"2026-12-21T05:51:58Z"}
+{"client-addr":"<PRIVATE_IP>:33544","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:33544","time":"2026-12-21T05:52:00Z"}
+{"client-addr":"<PRIVATE_IP>:33554","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:33554","time":"2026-12-21T05:52:01Z"}
+{"client-addr":"<PRIVATE_IP>:33566","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:33566","time":"2026-12-21T05:52:02Z"}
+{"client-addr":"<PRIVATE_IP>:56290","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:56290","time":"2026-12-21T05:52:03Z"}
+{"client-addr":"<PRIVATE_IP>:56306","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:56306","time":"2026-12-21T05:52:05Z"}
+{"client-addr":"<PRIVATE_IP>:56314","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:56314","time":"2026-12-21T05:52:06Z"}
+{"client-addr":"<PRIVATE_IP>:56326","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:56326","time":"2026-12-21T05:52:07Z"}
+{"client-addr":"<PRIVATE_IP>:56336","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:56336","time":"2026-12-21T05:52:08Z"}
+{"client-addr":"<PRIVATE_IP>:56340","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:56340","time":"2026-12-21T05:52:09Z"}
+{"client-addr":"<PRIVATE_IP>:56346","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:56346","time":"2026-12-21T05:52:11Z"}
+{"client-addr":"<PRIVATE_IP>:56348","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:56348","time":"2026-12-21T05:52:12Z"}
+{"client-addr":"<PRIVATE_IP>:56358","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:56358","time":"2026-12-21T05:52:13Z"}
+{"client-addr":"<PRIVATE_IP>:46412","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46412","time":"2026-12-21T05:52:14Z"}
+{"client-addr":"<PRIVATE_IP>:46424","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46424","time":"2026-12-21T05:52:15Z"}
+{"client-addr":"<PRIVATE_IP>:46432","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46432","time":"2026-12-21T05:52:16Z"}
+{"client-addr":"<PRIVATE_IP>:46442","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46442","time":"2026-12-21T05:52:17Z"}
+{"client-addr":"<PRIVATE_IP>:46454","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46454","time":"2026-12-21T05:52:19Z"}
+{"client-addr":"<PRIVATE_IP>:46468","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46468","time":"2026-12-21T05:52:20Z"}
+{"client-addr":"<PRIVATE_IP>:46478","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46478","time":"2026-12-21T05:52:21Z"}
+{"client-addr":"<PRIVATE_IP>:46494","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46494","time":"2026-12-21T05:52:22Z"}
+{"client-addr":"<PRIVATE_IP>:50866","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:50866","time":"2026-12-21T05:52:31Z"}
+{"client-addr":"<PRIVATE_IP>:50866","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"eec724d4-e1c7-49e7-82db-a426ffbdb1d7","time":"2026-12-21T05:52:31Z"}
+{"client-addr":"<PRIVATE_IP>:50866","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-wn-r10-323-4928663e-a22c-4074-bc89-c5be65213132","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-wn-r10-323-4928663e-a22c-4074-bc89-c5be65213132","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"eec724d4-e1c7-49e7-82db-a426ffbdb1d7","request_time_ms":70,"time":"2026-12-21T05:52:31Z"}
+{"client-addr":"<PRIVATE_IP>:50866","cluster-name":"ep06-wid","credsDuration":21598161763861,"evictionTtl":21598161763861,"level":"info","msg":"Storing creds in cache","podUID":"eec724d4-e1c7-49e7-82db-a426ffbdb1d7","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:52:31Z"}
+{"client-addr":"<PRIVATE_IP>:50870","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:50870","time":"2026-12-21T05:52:32Z"}
+{"client-addr":"<PRIVATE_IP>:49646","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:49646","time":"2026-12-21T05:52:33Z"}
+{"client-addr":"<PRIVATE_IP>:51888","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:51888","time":"2026-12-21T05:52:35Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:50866","cluster-name":"ep06-wid","level":"info","msg":"Pod deleted, dropping its cached credentials","pod-uid":"eec724d4-e1c7-49e7-82db-a426ffbdb1d7","podUID":"eec724d4-e1c7-49e7-82db-a426ffbdb1d7","time":"2026-12-21T05:52:36Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:50866","cluster-name":"ep06-wid","level":"info","msg":"Credentials evicted from cache","podUID":"eec724d4-e1c7-49e7-82db-a426ffbdb1d7","source":"auth-service","time":"2026-12-21T05:52:36Z"}
+{"client-addr":"<PRIVATE_IP>:51900","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:51900","time":"2026-12-21T05:52:37Z"}
+{"client-addr":"<PRIVATE_IP>:51916","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:51916","time":"2026-12-21T05:52:38Z"}
+{"client-addr":"<PRIVATE_IP>:51928","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:51928","time":"2026-12-21T05:52:39Z"}
+{"client-addr":"<PRIVATE_IP>:51932","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:51932","time":"2026-12-21T05:52:40Z"}
+{"client-addr":"<PRIVATE_IP>:51934","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:51934","time":"2026-12-21T05:52:41Z"}
+{"client-addr":"<PRIVATE_IP>:51946","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:51946","time":"2026-12-21T05:52:42Z"}
+{"client-addr":"<PRIVATE_IP>:34230","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:34230","time":"2026-12-21T05:52:43Z"}
+{"client-addr":"<PRIVATE_IP>:34236","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:34236","time":"2026-12-21T05:52:44Z"}
+{"client-addr":"<PRIVATE_IP>:34248","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:34248","time":"2026-12-21T05:52:46Z"}
+{"client-addr":"<PRIVATE_IP>:34256","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:34256","time":"2026-12-21T05:52:47Z"}
+{"client-addr":"<PRIVATE_IP>:34272","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:34272","time":"2026-12-21T05:52:48Z"}
+{"client-addr":"<PRIVATE_IP>:34276","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:34276","time":"2026-12-21T05:52:49Z"}
+{"client-addr":"<PRIVATE_IP>:34288","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:34288","time":"2026-12-21T05:52:50Z"}
+{"client-addr":"<PRIVATE_IP>:34304","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:34304","time":"2026-12-21T05:52:51Z"}
+{"client-addr":"<PRIVATE_IP>:34312","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:34312","time":"2026-12-21T05:52:52Z"}
+{"client-addr":"<PRIVATE_IP>:52800","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:52800","time":"2026-12-21T05:52:53Z"}
+{"client-addr":"<PRIVATE_IP>:52802","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:52802","time":"2026-12-21T05:52:55Z"}
+{"client-addr":"<PRIVATE_IP>:52806","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:52806","time":"2026-12-21T05:52:56Z"}
+{"client-addr":"<PRIVATE_IP>:52816","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:52816","time":"2026-12-21T05:52:57Z"}
+{"client-addr":"<PRIVATE_IP>:52820","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:52820","time":"2026-12-21T05:52:58Z"}
+{"client-addr":"<PRIVATE_IP>:52834","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:52834","time":"2026-12-21T05:52:59Z"}
+{"client-addr":"<PRIVATE_IP>:52848","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:52848","time":"2026-12-21T05:53:01Z"}
+{"client-addr":"<PRIVATE_IP>:52854","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:52854","time":"2026-12-21T05:53:02Z"}
+{"client-addr":"<PRIVATE_IP>:50654","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:50654","time":"2026-12-21T05:53:03Z"}
+{"client-addr":"<PRIVATE_IP>:50662","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:50662","time":"2026-12-21T05:53:04Z"}
+{"client-addr":"<PRIVATE_IP>:50672","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:50672","time":"2026-12-21T05:53:05Z"}
+{"client-addr":"<PRIVATE_IP>:35968","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:35968","time":"2026-12-21T05:53:11Z"}
+{"client-addr":"<PRIVATE_IP>:35968","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"895c8bb6-073b-4b4e-9fd9-912a0675bb24","time":"2026-12-21T05:53:11Z"}
+{"client-addr":"<PRIVATE_IP>:35968","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-t2r32387-8450d126-0f36-42a4-aaca-59b45306df8e","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-t2r32387-8450d126-0f36-42a4-aaca-59b45306df8e","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"895c8bb6-073b-4b4e-9fd9-912a0675bb24","request_time_ms":72,"time":"2026-12-21T05:53:11Z"}
+{"client-addr":"<PRIVATE_IP>:35968","cluster-name":"ep06-wid","credsDuration":21598059562434,"evictionTtl":21598059562434,"level":"info","msg":"Storing creds in cache","podUID":"895c8bb6-073b-4b4e-9fd9-912a0675bb24","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:53:11Z"}
+{"client-addr":"<PRIVATE_IP>:59324","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:59324","time":"2026-12-21T05:53:33Z"}
+{"client-addr":"<PRIVATE_IP>:59334","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:59334","time":"2026-12-21T05:53:34Z"}
+{"client-addr":"<PRIVATE_IP>:59338","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:59338","time":"2026-12-21T05:53:35Z"}
+{"client-addr":"<PRIVATE_IP>:59342","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:59342","time":"2026-12-21T05:53:37Z"}
+{"client-addr":"<PRIVATE_IP>:59354","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:59354","time":"2026-12-21T05:53:38Z"}
+{"client-addr":"<PRIVATE_IP>:59362","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:59362","time":"2026-12-21T05:53:39Z"}
+{"client-addr":"<PRIVATE_IP>:59370","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:59370","time":"2026-12-21T05:53:40Z"}
+{"client-addr":"<PRIVATE_IP>:59372","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:59372","time":"2026-12-21T05:53:41Z"}
+{"client-addr":"<PRIVATE_IP>:37510","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:37510","time":"2026-12-21T05:53:44Z"}
+{"client-addr":"<PRIVATE_IP>:37520","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:37520","time":"2026-12-21T05:53:45Z"}
+{"client-addr":"<PRIVATE_IP>:37524","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:37524","time":"2026-12-21T05:53:46Z"}
+{"client-addr":"<PRIVATE_IP>:37540","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:37540","time":"2026-12-21T05:53:47Z"}
+{"client-addr":"<PRIVATE_IP>:37554","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:37554","time":"2026-12-21T05:53:48Z"}
+{"client-addr":"<PRIVATE_IP>:37566","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:37566","time":"2026-12-21T05:53:50Z"}
+{"client-addr":"<PRIVATE_IP>:37568","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:37568","time":"2026-12-21T05:53:51Z"}
+{"client-addr":"<PRIVATE_IP>:37572","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:37572","time":"2026-12-21T05:53:52Z"}
+{"client-addr":"<PRIVATE_IP>:57442","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57442","time":"2026-12-21T05:53:53Z"}
+{"client-addr":"<PRIVATE_IP>:57458","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57458","time":"2026-12-21T05:53:54Z"}
+{"client-addr":"<PRIVATE_IP>:57472","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57472","time":"2026-12-21T05:53:56Z"}
+{"client-addr":"<PRIVATE_IP>:57474","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57474","time":"2026-12-21T05:53:57Z"}
+{"client-addr":"<PRIVATE_IP>:57476","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57476","time":"2026-12-21T05:53:58Z"}
+{"client-addr":"<PRIVATE_IP>:57490","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57490","time":"2026-12-21T05:53:59Z"}
+{"client-addr":"<PRIVATE_IP>:57496","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57496","time":"2026-12-21T05:54:00Z"}
+{"client-addr":"<PRIVATE_IP>:57498","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57498","time":"2026-12-21T05:54:02Z"}
+{"client-addr":"<PRIVATE_IP>:47684","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47684","time":"2026-12-21T05:54:03Z"}
+{"client-addr":"<PRIVATE_IP>:47696","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47696","time":"2026-12-21T05:54:04Z"}
+{"client-addr":"<PRIVATE_IP>:47698","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47698","time":"2026-12-21T05:54:06Z"}
+{"client-addr":"<PRIVATE_IP>:47710","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47710","time":"2026-12-21T05:54:07Z"}
+{"client-addr":"<PRIVATE_IP>:47726","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47726","time":"2026-12-21T05:54:08Z"}
+{"client-addr":"<PRIVATE_IP>:47728","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47728","time":"2026-12-21T05:54:09Z"}
+{"client-addr":"<PRIVATE_IP>:47732","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47732","time":"2026-12-21T05:54:11Z"}
+{"client-addr":"<PRIVATE_IP>:47738","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47738","time":"2026-12-21T05:54:12Z"}
+{"client-addr":"<PRIVATE_IP>:46450","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46450","time":"2026-12-21T05:54:13Z"}
+{"client-addr":"<PRIVATE_IP>:46456","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46456","time":"2026-12-21T05:54:14Z"}
+{"client-addr":"<PRIVATE_IP>:46462","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46462","time":"2026-12-21T05:54:15Z"}
+{"client-addr":"<PRIVATE_IP>:46470","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46470","time":"2026-12-21T05:54:16Z"}
+{"client-addr":"<PRIVATE_IP>:46474","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46474","time":"2026-12-21T05:54:18Z"}
+{"client-addr":"<PRIVATE_IP>:46478","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46478","time":"2026-12-21T05:54:19Z"}
+{"client-addr":"<PRIVATE_IP>:46480","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46480","time":"2026-12-21T05:54:20Z"}
+{"client-addr":"<PRIVATE_IP>:46496","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46496","time":"2026-12-21T05:54:21Z"}
+{"client-addr":"<PRIVATE_IP>:46500","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46500","time":"2026-12-21T05:54:22Z"}
+{"client-addr":"<PRIVATE_IP>:36730","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36730","time":"2026-12-21T05:54:23Z"}
+{"client-addr":"<PRIVATE_IP>:36736","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36736","time":"2026-12-21T05:54:25Z"}
+{"client-addr":"<PRIVATE_IP>:36744","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36744","time":"2026-12-21T05:54:26Z"}
+{"client-addr":"<PRIVATE_IP>:36752","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36752","time":"2026-12-21T05:54:27Z"}
+{"client-addr":"<PRIVATE_IP>:36758","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36758","time":"2026-12-21T05:54:28Z"}
+{"client-addr":"<PRIVATE_IP>:36772","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36772","time":"2026-12-21T05:54:30Z"}
+{"client-addr":"<PRIVATE_IP>:36786","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36786","time":"2026-12-21T05:54:31Z"}
+{"client-addr":"<PRIVATE_IP>:36802","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36802","time":"2026-12-21T05:54:32Z"}
+{"client-addr":"<PRIVATE_IP>:59014","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:59014","time":"2026-12-21T05:54:33Z"}
+{"client-addr":"<PRIVATE_IP>:54040","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:54040","time":"2026-12-21T05:54:46Z"}
+{"client-addr":"<PRIVATE_IP>:54042","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:54042","time":"2026-12-21T05:54:47Z"}
+{"client-addr":"<PRIVATE_IP>:54046","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:54046","time":"2026-12-21T05:54:48Z"}
+{"client-addr":"<PRIVATE_IP>:54050","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:54050","time":"2026-12-21T05:54:49Z"}
+{"client-addr":"<PRIVATE_IP>:54052","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:54052","time":"2026-12-21T05:54:50Z"}
+{"client-addr":"<PRIVATE_IP>:54056","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:54056","time":"2026-12-21T05:54:51Z"}
+{"client-addr":"<PRIVATE_IP>:54058","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:54058","time":"2026-12-21T05:54:52Z"}
+{"client-addr":"<PRIVATE_IP>:38212","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:38212","time":"2026-12-21T05:54:53Z"}
+{"client-addr":"<PRIVATE_IP>:38226","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:38226","time":"2026-12-21T05:54:54Z"}
+{"client-addr":"<PRIVATE_IP>:38230","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:38230","time":"2026-12-21T05:54:56Z"}
+{"client-addr":"<PRIVATE_IP>:38240","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:38240","time":"2026-12-21T05:54:57Z"}
+{"client-addr":"<PRIVATE_IP>:38244","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:38244","time":"2026-12-21T05:54:58Z"}
+{"client-addr":"<PRIVATE_IP>:38246","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:38246","time":"2026-12-21T05:54:59Z"}
+{"client-addr":"<PRIVATE_IP>:38252","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:38252","time":"2026-12-21T05:55:00Z"}
+{"client-addr":"<PRIVATE_IP>:38260","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:38260","time":"2026-12-21T05:55:02Z"}
+{"client-addr":"<PRIVATE_IP>:38272","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:38272","time":"2026-12-21T05:55:03Z"}
+{"client-addr":"<PRIVATE_IP>:36422","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36422","time":"2026-12-21T05:55:04Z"}
+{"client-addr":"<PRIVATE_IP>:36436","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36436","time":"2026-12-21T05:55:05Z"}
+{"client-addr":"<PRIVATE_IP>:36452","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36452","time":"2026-12-21T05:55:06Z"}
+{"client-addr":"<PRIVATE_IP>:36454","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36454","time":"2026-12-21T05:55:07Z"}
+{"client-addr":"<PRIVATE_IP>:36458","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36458","time":"2026-12-21T05:55:08Z"}
+{"client-addr":"<PRIVATE_IP>:36470","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36470","time":"2026-12-21T05:55:09Z"}
+{"client-addr":"<PRIVATE_IP>:36482","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36482","time":"2026-12-21T05:55:11Z"}
+{"client-addr":"<PRIVATE_IP>:36498","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36498","time":"2026-12-21T05:55:12Z"}
+{"client-addr":"<PRIVATE_IP>:36502","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36502","time":"2026-12-21T05:55:13Z"}
+{"client-addr":"<PRIVATE_IP>:49980","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:49980","time":"2026-12-21T05:55:14Z"}
+{"client-addr":"<PRIVATE_IP>:49982","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:49982","time":"2026-12-21T05:55:15Z"}
+{"client-addr":"<PRIVATE_IP>:57252","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57252","time":"2026-12-21T05:55:24Z"}
+{"client-addr":"<PRIVATE_IP>:57268","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57268","time":"2026-12-21T05:55:25Z"}
+{"client-addr":"<PRIVATE_IP>:57272","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57272","time":"2026-12-21T05:55:26Z"}
+{"client-addr":"<PRIVATE_IP>:57284","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57284","time":"2026-12-21T05:55:27Z"}
+{"client-addr":"<PRIVATE_IP>:57296","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57296","time":"2026-12-21T05:55:28Z"}
+{"client-addr":"<PRIVATE_IP>:57298","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57298","time":"2026-12-21T05:55:29Z"}
+{"client-addr":"<PRIVATE_IP>:57312","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57312","time":"2026-12-21T05:55:31Z"}
+{"client-addr":"<PRIVATE_IP>:57326","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:57326","time":"2026-12-21T05:55:32Z"}
+{"client-addr":"<PRIVATE_IP>:47828","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47828","time":"2026-12-21T05:55:33Z"}
+{"client-addr":"<PRIVATE_IP>:47834","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47834","time":"2026-12-21T05:55:34Z"}
+{"client-addr":"<PRIVATE_IP>:47838","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47838","time":"2026-12-21T05:55:35Z"}
+{"client-addr":"<PRIVATE_IP>:47850","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47850","time":"2026-12-21T05:55:37Z"}
+{"client-addr":"<PRIVATE_IP>:47866","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47866","time":"2026-12-21T05:55:38Z"}
+{"client-addr":"<PRIVATE_IP>:47874","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47874","time":"2026-12-21T05:55:39Z"}
+{"client-addr":"<PRIVATE_IP>:47878","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47878","time":"2026-12-21T05:55:40Z"}
+{"client-addr":"<PRIVATE_IP>:47880","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47880","time":"2026-12-21T05:55:41Z"}
+{"client-addr":"<PRIVATE_IP>:47886","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47886","time":"2026-12-21T05:55:43Z"}
+{"client-addr":"<PRIVATE_IP>:40702","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:40702","time":"2026-12-21T05:55:44Z"}
+{"client-addr":"<PRIVATE_IP>:40706","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:40706","time":"2026-12-21T05:55:45Z"}
+{"client-addr":"<PRIVATE_IP>:40708","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:40708","time":"2026-12-21T05:55:46Z"}
+{"client-addr":"<PRIVATE_IP>:40714","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:40714","time":"2026-12-21T05:55:47Z"}
+{"client-addr":"<PRIVATE_IP>:40716","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:40716","time":"2026-12-21T05:55:48Z"}
+{"client-addr":"<PRIVATE_IP>:40718","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:40718","time":"2026-12-21T05:55:50Z"}
+{"client-addr":"<PRIVATE_IP>:40732","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:40732","time":"2026-12-21T05:55:51Z"}
+{"client-addr":"<PRIVATE_IP>:40742","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:40742","time":"2026-12-21T05:55:52Z"}
+{"client-addr":"<PRIVATE_IP>:36720","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36720","time":"2026-12-21T05:55:53Z"}
+{"client-addr":"<PRIVATE_IP>:36726","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36726","time":"2026-12-21T05:55:54Z"}
+{"client-addr":"<PRIVATE_IP>:36730","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36730","time":"2026-12-21T05:55:55Z"}
+{"client-addr":"<PRIVATE_IP>:36732","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36732","time":"2026-12-21T05:55:57Z"}
+{"client-addr":"<PRIVATE_IP>:36746","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36746","time":"2026-12-21T05:55:58Z"}
+{"client-addr":"<PRIVATE_IP>:36750","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36750","time":"2026-12-21T05:55:59Z"}
+{"client-addr":"<PRIVATE_IP>:36754","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36754","time":"2026-12-21T05:56:00Z"}
+{"client-addr":"<PRIVATE_IP>:36760","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36760","time":"2026-12-21T05:56:02Z"}
+{"client-addr":"<PRIVATE_IP>:36766","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36766","time":"2026-12-21T05:56:03Z"}
+{"client-addr":"<PRIVATE_IP>:36686","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36686","time":"2026-12-21T05:56:04Z"}
+{"client-addr":"<PRIVATE_IP>:36696","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36696","time":"2026-12-21T05:56:05Z"}
+{"client-addr":"<PRIVATE_IP>:36700","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36700","time":"2026-12-21T05:56:07Z"}
+{"client-addr":"<PRIVATE_IP>:36704","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:36704","time":"2026-12-21T05:56:08Z"}
+2026/12/21 05:39:32 Running command:
+Command env: (log-file=, also-stdout=false, redirect-stderr=true)
+Run from directory: 
+Executable path: /eks-pod-identity-agent
+Args (comma-delimited): /eks-pod-identity-agent,server,--port,80,--cluster-name,ep06-wid,--probe-port,2703,--enable-workload-identity=true
+2026/12/21 05:39:32 Now listening for interrupts
+2026/12/21 05:39:32 Setting logging verbosity level to: info (4)
+{"level":"info","msg":"token minter: ready, minting audience \"pods.eks.amazonaws.com\"","time":"2026-12-21T05:39:32Z"}
+{"cluster-name":"ep06-wid","level":"info","msg":"Public key cache refresh triggered","time":"2026-12-21T05:39:32Z"}
+{"level":"info","msg":"Workload identity is on: cluster ep06-wid, region ap-northeast-2, X.509-SVID lifetime 12h0m0s, JWT-SVID lifetime 1h0m0s, renewal at 0.5 of the issued lifetime (jitter 0.1), SO_PEERPIDFD pinning true","time":"2026-12-21T05:39:32Z"}
+{"bind-addr":"[fd00:ec2::23]:80","level":"info","msg":"Pod Identity Agent version 0.3.0","time":"2026-12-21T05:39:32Z"}
+{"bind-addr":"[fd00:ec2::23]:80","level":"info","msg":"Starting server...","time":"2026-12-21T05:39:32Z"}
+{"bind-addr":"169.254.170.23:80","level":"info","msg":"Pod Identity Agent version 0.3.0","time":"2026-12-21T05:39:32Z"}
+{"bind-addr":"169.254.170.23:80","level":"info","msg":"Starting server...","time":"2026-12-21T05:39:32Z"}
+{"bind-addr":"0.0.0.0:2705","level":"info","msg":"Pod Identity Agent version 0.3.0","time":"2026-12-21T05:39:32Z"}
+{"bind-addr":"0.0.0.0:2705","level":"info","msg":"Starting server...","time":"2026-12-21T05:39:32Z"}
+{"bind-addr":"localhost:2703","level":"info","msg":"Pod Identity Agent version 0.3.0","time":"2026-12-21T05:39:32Z"}
+{"bind-addr":"localhost:2703","level":"info","msg":"Starting server...","time":"2026-12-21T05:39:32Z"}
+{"bind-addr":"/var/run/secrets/pods.eks.amazonaws.com/workloadidentity/agent.sock","level":"info","msg":"Pod Identity Agent version 0.3.0","time":"2026-12-21T05:39:32Z"}
+{"bind-addr":"/var/run/secrets/pods.eks.amazonaws.com/workloadidentity/agent.sock","level":"info","msg":"Starting workload identity gRPC server, pinning callers with the SO_PEERPIDFD","time":"2026-12-21T05:39:32Z"}
+{"cluster-name":"ep06-wid","level":"info","msg":"Fetched public keys from JWKS endpoint","time":"2026-12-21T05:39:32Z"}
+{"cluster-name":"ep06-wid","level":"info","msg":"Public key cache refreshed with 1 keys","time":"2026-12-21T05:39:32Z"}
+{"bind-addr":"pod-store-sync","level":"info","msg":"CSIDriver \"spiffe.csi.eks.amazonaws.com\" declares tokenRequests audience \"pods.eks.amazonaws.com\"","time":"2026-12-21T05:39:32Z"}
+{"bind-addr":"pod-store-sync","level":"info","msg":"podstore: node-scoped pod informer synced","node":"<NODE_HOSTNAME>","pods":6,"time":"2026-12-21T05:39:32Z"}
+{"client-addr":"<PRIVATE_IP>:52366","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:52366","time":"2026-12-21T05:43:31Z"}
+{"client-addr":"<PRIVATE_IP>:52366","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"601e2092-3f43-4127-810a-70c1d76ecf92","time":"2026-12-21T05:43:31Z"}
+{"client-addr":"<PRIVATE_IP>:52366","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-t1r31798-7e2de428-03bb-4cf4-badb-629450c21162","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-t1r31798-7e2de428-03bb-4cf4-badb-629450c21162","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"601e2092-3f43-4127-810a-70c1d76ecf92","request_time_ms":151,"time":"2026-12-21T05:43:32Z"}
+{"client-addr":"<PRIVATE_IP>:52366","cluster-name":"ep06-wid","credsDuration":21598849543746,"evictionTtl":21598849543746,"level":"info","msg":"Storing creds in cache","podUID":"601e2092-3f43-4127-810a-70c1d76ecf92","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:43:32Z"}
+{"association-id":"a-o43tmeazw5jnhwd9x","client-addr":"<PRIVATE_IP>:52366","cluster-name":"ep06-wid","level":"info","msg":"Pod deleted, dropping its cached credentials","pod-uid":"601e2092-3f43-4127-810a-70c1d76ecf92","podUID":"601e2092-3f43-4127-810a-70c1d76ecf92","time":"2026-12-21T05:47:43Z"}
+{"association-id":"a-o43tmeazw5jnhwd9x","client-addr":"<PRIVATE_IP>:52366","cluster-name":"ep06-wid","level":"info","msg":"Credentials evicted from cache","podUID":"601e2092-3f43-4127-810a-70c1d76ecf92","source":"auth-service","time":"2026-12-21T05:47:43Z"}
+{"client-addr":"<PRIVATE_IP>:48560","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:48560","time":"2026-12-21T05:47:48Z"}
+{"client-addr":"<PRIVATE_IP>:48560","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"079904f5-773a-4a7d-80de-9cde704dd229","time":"2026-12-21T05:47:48Z"}
+{"client-addr":"<PRIVATE_IP>:48560","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-t1a32060-55d8d342-e2af-48ef-9201-f9785375242a","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-t1a32060-55d8d342-e2af-48ef-9201-f9785375242a","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"079904f5-773a-4a7d-80de-9cde704dd229","request_time_ms":104,"time":"2026-12-21T05:47:48Z"}
+{"client-addr":"<PRIVATE_IP>:48560","cluster-name":"ep06-wid","credsDuration":21598603800555,"evictionTtl":21598603800555,"level":"info","msg":"Storing creds in cache","podUID":"079904f5-773a-4a7d-80de-9cde704dd229","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:47:48Z"}
+{"client-addr":"<PRIVATE_IP>:59820","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:59820","time":"2026-12-21T05:48:48Z"}
+{"client-addr":"<PRIVATE_IP>:59820","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"bb2e0fed-8830-40ba-8a39-7bce9d5745ba","time":"2026-12-21T05:48:48Z"}
+{"client-addr":"<PRIVATE_IP>:59820","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-worker-b-27e2cb89-2219-4f7a-a8b7-2571b2dfeb64","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-worker-b-27e2cb89-2219-4f7a-a8b7-2571b2dfeb64","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"bb2e0fed-8830-40ba-8a39-7bce9d5745ba","request_time_ms":76,"time":"2026-12-21T05:48:48Z"}
+{"client-addr":"<PRIVATE_IP>:59820","cluster-name":"ep06-wid","credsDuration":21598337414938,"evictionTtl":21598337414938,"level":"info","msg":"Storing creds in cache","podUID":"bb2e0fed-8830-40ba-8a39-7bce9d5745ba","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:48:48Z"}
+{"client-addr":"<PRIVATE_IP>:46178","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46178","time":"2026-12-21T05:49:20Z"}
+{"client-addr":"<PRIVATE_IP>:46184","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46184","time":"2026-12-21T05:49:23Z"}
+{"client-addr":"<PRIVATE_IP>:46190","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46190","time":"2026-12-21T05:49:26Z"}
+{"client-addr":"<PRIVATE_IP>:42426","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:42426","time":"2026-12-21T05:50:11Z"}
+{"association-id":"a-nv5qmyvaopdh1iekc","client-addr":"<PRIVATE_IP>:48560","cluster-name":"ep06-wid","level":"info","msg":"Pod deleted, dropping its cached credentials","pod-uid":"079904f5-773a-4a7d-80de-9cde704dd229","podUID":"079904f5-773a-4a7d-80de-9cde704dd229","time":"2026-12-21T05:53:10Z"}
+{"association-id":"a-nv5qmyvaopdh1iekc","client-addr":"<PRIVATE_IP>:48560","cluster-name":"ep06-wid","level":"info","msg":"Credentials evicted from cache","podUID":"079904f5-773a-4a7d-80de-9cde704dd229","source":"auth-service","time":"2026-12-21T05:53:10Z"}
+{"client-addr":"<PRIVATE_IP>:46326","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46326","time":"2026-12-21T05:53:30Z"}
+{"client-addr":"<PRIVATE_IP>:46326","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"1772abf6-3525-429d-bcfc-171c43045cd5","time":"2026-12-21T05:53:30Z"}
+{"client-addr":"<PRIVATE_IP>:46326","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-wn-b1-3240-dbcd5a2e-f6df-492a-b320-962c478e1d54","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-wn-b1-3240-dbcd5a2e-f6df-492a-b320-962c478e1d54","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"1772abf6-3525-429d-bcfc-171c43045cd5","request_time_ms":118,"time":"2026-12-21T05:53:30Z"}
+{"client-addr":"<PRIVATE_IP>:46326","cluster-name":"ep06-wid","credsDuration":21598287297480,"evictionTtl":21598287297480,"level":"info","msg":"Storing creds in cache","podUID":"1772abf6-3525-429d-bcfc-171c43045cd5","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:53:30Z"}
+{"client-addr":"<PRIVATE_IP>:46332","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46332","time":"2026-12-21T05:53:31Z"}
+{"client-addr":"<PRIVATE_IP>:46344","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:46344","time":"2026-12-21T05:53:32Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:46326","cluster-name":"ep06-wid","level":"info","msg":"Pod deleted, dropping its cached credentials","pod-uid":"1772abf6-3525-429d-bcfc-171c43045cd5","podUID":"1772abf6-3525-429d-bcfc-171c43045cd5","time":"2026-12-21T05:53:35Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:46326","cluster-name":"ep06-wid","level":"info","msg":"Credentials evicted from cache","podUID":"1772abf6-3525-429d-bcfc-171c43045cd5","source":"auth-service","time":"2026-12-21T05:53:35Z"}
+{"client-addr":"<PRIVATE_IP>:47298","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47298","time":"2026-12-21T05:53:44Z"}
+{"client-addr":"<PRIVATE_IP>:47298","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"634f78c5-9a31-4857-8b93-6855693e0093","time":"2026-12-21T05:53:44Z"}
+{"client-addr":"<PRIVATE_IP>:47298","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-wn-a10-324-b957287a-1628-418d-bfc3-db566e150bbb","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-wn-a10-324-b957287a-1628-418d-bfc3-db566e150bbb","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"634f78c5-9a31-4857-8b93-6855693e0093","request_time_ms":59,"time":"2026-12-21T05:53:45Z"}
+{"client-addr":"<PRIVATE_IP>:47298","cluster-name":"ep06-wid","credsDuration":21598968449991,"evictionTtl":21598968449991,"level":"info","msg":"Storing creds in cache","podUID":"634f78c5-9a31-4857-8b93-6855693e0093","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:53:45Z"}
+{"client-addr":"<PRIVATE_IP>:47304","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47304","time":"2026-12-21T05:53:45Z"}
+{"client-addr":"<PRIVATE_IP>:47308","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:47308","time":"2026-12-21T05:53:46Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:47298","cluster-name":"ep06-wid","level":"info","msg":"Pod deleted, dropping its cached credentials","pod-uid":"634f78c5-9a31-4857-8b93-6855693e0093","podUID":"634f78c5-9a31-4857-8b93-6855693e0093","time":"2026-12-21T05:53:49Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:47298","cluster-name":"ep06-wid","level":"info","msg":"Credentials evicted from cache","podUID":"634f78c5-9a31-4857-8b93-6855693e0093","source":"auth-service","time":"2026-12-21T05:53:49Z"}
+{"client-addr":"<PRIVATE_IP>:59180","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:59180","time":"2026-12-21T05:54:41Z"}
+{"client-addr":"<PRIVATE_IP>:59180","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"636f5931-7c9a-442b-9d32-a40c1f50c216","time":"2026-12-21T05:54:41Z"}
+{"client-addr":"<PRIVATE_IP>:59180","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-wn-r10-324-7559cf94-18e6-4cb5-9e85-091baa2955bb","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-wn-r10-324-7559cf94-18e6-4cb5-9e85-091baa2955bb","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"636f5931-7c9a-442b-9d32-a40c1f50c216","request_time_ms":65,"time":"2026-12-21T05:54:41Z"}
+{"client-addr":"<PRIVATE_IP>:59180","cluster-name":"ep06-wid","credsDuration":21598090178525,"evictionTtl":21598090178525,"level":"info","msg":"Storing creds in cache","podUID":"636f5931-7c9a-442b-9d32-a40c1f50c216","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:54:41Z"}
+{"client-addr":"<PRIVATE_IP>:59196","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:59196","time":"2026-12-21T05:54:42Z"}
+{"client-addr":"<PRIVATE_IP>:59210","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:59210","time":"2026-12-21T05:54:43Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:59180","cluster-name":"ep06-wid","level":"info","msg":"Pod deleted, dropping its cached credentials","pod-uid":"636f5931-7c9a-442b-9d32-a40c1f50c216","podUID":"636f5931-7c9a-442b-9d32-a40c1f50c216","time":"2026-12-21T05:54:47Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:59180","cluster-name":"ep06-wid","level":"info","msg":"Credentials evicted from cache","podUID":"636f5931-7c9a-442b-9d32-a40c1f50c216","source":"auth-service","time":"2026-12-21T05:54:47Z"}
+{"client-addr":"<PRIVATE_IP>:56378","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:56378","time":"2026-12-21T05:55:21Z"}
+{"client-addr":"<PRIVATE_IP>:56378","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"9b597ca9-f6aa-45b9-b8dd-65097a37c2be","time":"2026-12-21T05:55:21Z"}
+{"client-addr":"<PRIVATE_IP>:56378","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-wn-b2-3251-8a398d39-e272-45f3-9c0d-902b333959cb","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-wn-b2-3251-8a398d39-e272-45f3-9c0d-902b333959cb","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"9b597ca9-f6aa-45b9-b8dd-65097a37c2be","request_time_ms":85,"time":"2026-12-21T05:55:21Z"}
+{"client-addr":"<PRIVATE_IP>:56378","cluster-name":"ep06-wid","credsDuration":21598718755618,"evictionTtl":21598718755618,"level":"info","msg":"Storing creds in cache","podUID":"9b597ca9-f6aa-45b9-b8dd-65097a37c2be","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:55:21Z"}
+{"client-addr":"<PRIVATE_IP>:56384","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:56384","time":"2026-12-21T05:55:21Z"}
+{"client-addr":"<PRIVATE_IP>:56392","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:56392","time":"2026-12-21T05:55:22Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:56378","cluster-name":"ep06-wid","level":"info","msg":"Pod deleted, dropping its cached credentials","pod-uid":"9b597ca9-f6aa-45b9-b8dd-65097a37c2be","podUID":"9b597ca9-f6aa-45b9-b8dd-65097a37c2be","time":"2026-12-21T05:55:26Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:56378","cluster-name":"ep06-wid","level":"info","msg":"Credentials evicted from cache","podUID":"9b597ca9-f6aa-45b9-b8dd-65097a37c2be","source":"auth-service","time":"2026-12-21T05:55:26Z"}
+{"client-addr":"<PRIVATE_IP>:58272","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:58272","time":"2026-12-21T05:55:35Z"}
+{"client-addr":"<PRIVATE_IP>:58272","cluster-name":"ep06-wid","level":"info","msg":"Calling EKS Auth to fetch credentials","podUID":"458ca5c3-bcbf-4a44-a4c2-09b30fd5e20d","time":"2026-12-21T05:55:35Z"}
+{"client-addr":"<PRIVATE_IP>:58272","cluster-name":"ep06-wid","fetched_role_arn":"arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep06-wid-pod-role/eks-ep06-wid-wn-a20-325-ad601406-94ee-43b5-a26d-dcb9eea6977f","fetched_role_id":"<ROLE_ID>:eks-ep06-wid-wn-a20-325-ad601406-94ee-43b5-a26d-dcb9eea6977f","level":"info","msg":"Successfully fetched credentials from EKS Auth","podUID":"458ca5c3-bcbf-4a44-a4c2-09b30fd5e20d","request_time_ms":62,"time":"2026-12-21T05:55:35Z"}
+{"client-addr":"<PRIVATE_IP>:58272","cluster-name":"ep06-wid","credsDuration":21598515756940,"evictionTtl":21598515756940,"level":"info","msg":"Storing creds in cache","podUID":"458ca5c3-bcbf-4a44-a4c2-09b30fd5e20d","refreshTtl":10800000000000,"source":"auth-service","time":"2026-12-21T05:55:35Z"}
+{"client-addr":"<PRIVATE_IP>:58282","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:58282","time":"2026-12-21T05:55:36Z"}
+{"client-addr":"<PRIVATE_IP>:58298","cluster-name":"ep06-wid","level":"info","msg":"handling new request from <PRIVATE_IP>:58298","time":"2026-12-21T05:55:37Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:58272","cluster-name":"ep06-wid","level":"info","msg":"Pod deleted, dropping its cached credentials","pod-uid":"458ca5c3-bcbf-4a44-a4c2-09b30fd5e20d","podUID":"458ca5c3-bcbf-4a44-a4c2-09b30fd5e20d","time":"2026-12-21T05:55:41Z"}
+{"association-id":"a-uhlypxgdbyqxoj1mm","client-addr":"<PRIVATE_IP>:58272","cluster-name":"ep06-wid","level":"info","msg":"Credentials evicted from cache","podUID":"458ca5c3-bcbf-4a44-a4c2-09b30fd5e20d","source":"auth-service","time":"2026-12-21T05:55:41Z"}

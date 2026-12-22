@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1002" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
+<title>ID를 거두는 네 가지 방법과 막히기까지 걸린 시간</title><desc>방법마다 5회 반복. 버킷 정책 거부는 떠 있는 Pod를 약 2초 만에 막았지만 이후 50초가량 성공이 섞였다. attestation policy 변경, template 삭제, association 끄기는 150초 창 동안 떠 있는 Pod를 막지 못했고 새로 만든 Pod에만 적용되었다. 새 Pod는 attestation 변경 뒤 5~11초, template 삭제 뒤 6~9초 사이에 만든 것부터 자격 증명을 받지 못했고, association을 끄면 바로 ID 없는 역할 세션을 받았다.</desc>
+<rect width="360" height="1002" rx="16" fill="#faf9f6"/>
+<text x="20.0" y="38.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">ID를 거두면 언제 막히나</text>
+<text x="20.0" y="60.0" font-size="12.5" fill="#686a63" font-weight="normal" text-anchor="start">방법마다 5회 · 동작 API 응답 시각이 0초</text>
+<rect x="12" y="92" width="336" height="196" rx="12" fill="#fff" stroke="#d6d6cf"/>
+<text x="26.0" y="118.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">버킷 정책에서 거부</text>
+<text x="26.0" y="137.0" font-size="11.5" fill="#686a63" font-weight="normal" text-anchor="start">Subject 목록에서 Pod를 뺌</text>
+<text x="26.0" y="162.0" font-size="13" fill="#b44824" font-weight="bold" text-anchor="start">떠 있는 Pod: 처음 거부 2.0초(중앙값)</text>
+<text x="26.0" y="180.0" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">성공이 사라진 시각 최대 52초</text>
+<text x="26.0" y="204.0" font-size="12" fill="#262724" font-weight="bold" text-anchor="start">새 Pod(만든 시각, 초)</text>
+<circle cx="40.0" cy="218.0" r="3.8" fill="#3f6b5f"/>
+<circle cx="40.0" cy="229.0" r="3.8" fill="#3f6b5f"/>
+<circle cx="40.0" cy="240.0" r="3.8" fill="#3f6b5f"/>
+<circle cx="40.0" cy="251.0" r="3.8" fill="#3f6b5f"/>
+<circle cx="40.0" cy="262.0" r="3.8" fill="#3f6b5f"/>
+<path d="M40 277H336" stroke="#686a63"/>
+<text x="40.0" y="290.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">0</text>
+<text x="105.8" y="290.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">10</text>
+<text x="171.6" y="290.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">20</text>
+<text x="237.3" y="290.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">30</text>
+<text x="303.1" y="290.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">40</text>
+<rect x="12" y="302" width="336" height="196" rx="12" fill="#fff" stroke="#d6d6cf"/>
+<text x="26.0" y="328.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">attestation policy 좁히기</text>
+<text x="26.0" y="347.0" font-size="11.5" fill="#686a63" font-weight="normal" text-anchor="start">template의 발급 조건을 막음</text>
+<text x="26.0" y="372.0" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="start">떠 있는 Pod: 150초 동안 계속 허용</text>
+<text x="26.0" y="390.0" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">새로 만드는 Pod에만 적용</text>
+<text x="26.0" y="414.0" font-size="12" fill="#262724" font-weight="bold" text-anchor="start">새 Pod(만든 시각, 초)</text>
+<circle cx="40.0" cy="428.0" r="3.8" fill="#3f6b5f"/>
+<path d="M70.2 424.7L76.8 431.3M70.2 431.3L76.8 424.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M144.6 424.7L151.2 431.3M144.6 431.3L151.2 424.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M218.2 424.7L224.8 431.3M218.2 431.3L224.8 424.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="40.0" cy="439.0" r="3.8" fill="#3f6b5f"/>
+<circle cx="73.5" cy="439.0" r="3.8" fill="#3f6b5f"/>
+<path d="M103.8 435.7L110.4 442.3M103.8 442.3L110.4 435.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M176.8 435.7L183.4 442.3M176.8 442.3L183.4 435.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="40.0" cy="450.0" r="3.8" fill="#3f6b5f"/>
+<path d="M76.2 446.7L82.8 453.3M76.2 453.3L82.8 446.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M149.2 446.7L155.8 453.3M149.2 453.3L155.8 446.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M231.4 446.7L238.0 453.3M231.4 453.3L238.0 446.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="40.0" cy="461.0" r="3.8" fill="#3f6b5f"/>
+<circle cx="74.9" cy="461.0" r="3.8" fill="#3f6b5f"/>
+<path d="M105.1 457.7L111.7 464.3M105.1 464.3L111.7 457.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M178.1 457.7L184.7 464.3M178.1 464.3L184.7 457.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="40.0" cy="472.0" r="3.8" fill="#3f6b5f"/>
+<circle cx="74.9" cy="472.0" r="3.8" fill="#3f6b5f"/>
+<path d="M106.4 468.7L113.0 475.3M106.4 475.3L113.0 468.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M187.3 468.7L193.9 475.3M187.3 475.3L193.9 468.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M40 487H336" stroke="#686a63"/>
+<text x="40.0" y="500.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">0</text>
+<text x="105.8" y="500.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">10</text>
+<text x="171.6" y="500.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">20</text>
+<text x="237.3" y="500.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">30</text>
+<text x="303.1" y="500.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">40</text>
+<rect x="12" y="512" width="336" height="196" rx="12" fill="#fff" stroke="#d6d6cf"/>
+<text x="26.0" y="538.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">template 삭제</text>
+<text x="26.0" y="557.0" font-size="11.5" fill="#686a63" font-weight="normal" text-anchor="start">Pod 단위 template을 지움</text>
+<text x="26.0" y="582.0" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="start">떠 있는 Pod: 150초 동안 계속 허용</text>
+<text x="26.0" y="600.0" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">새로 만드는 Pod에만 적용</text>
+<text x="26.0" y="624.0" font-size="12" fill="#262724" font-weight="bold" text-anchor="start">새 Pod(만든 시각, 초)</text>
+<circle cx="40.0" cy="638.0" r="3.8" fill="#3f6b5f"/>
+<path d="M84.7 634.7L91.3 641.3M84.7 641.3L91.3 634.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M168.9 634.7L175.5 641.3M168.9 641.3L175.5 634.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M248.5 634.7L255.1 641.3M248.5 641.3L255.1 634.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="40.0" cy="649.0" r="3.8" fill="#3f6b5f"/>
+<path d="M77.5 645.7L84.1 652.3M77.5 652.3L84.1 645.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M161.7 645.7L168.3 652.3M161.7 652.3L168.3 645.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M270.2 645.7L276.8 652.3M270.2 652.3L276.8 645.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="40.0" cy="660.0" r="3.8" fill="#3f6b5f"/>
+<path d="M88.0 656.7L94.6 663.3M88.0 663.3L94.6 656.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M197.9 656.7L204.5 663.3M197.9 663.3L204.5 656.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M305.1 656.7L311.7 663.3M305.1 663.3L311.7 656.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="40.0" cy="671.0" r="3.8" fill="#3f6b5f"/>
+<path d="M92.6 667.7L99.2 674.3M92.6 674.3L99.2 667.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M199.8 667.7L206.4 674.3M199.8 674.3L206.4 667.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M310.3 667.7L316.9 674.3M310.3 674.3L316.9 667.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="40.0" cy="682.0" r="3.8" fill="#3f6b5f"/>
+<path d="M90.6 678.7L97.2 685.3M90.6 685.3L97.2 678.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M203.8 678.7L210.4 685.3M203.8 685.3L210.4 678.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M319.5 678.7L326.1 685.3M319.5 685.3L326.1 678.7" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M40 697H336" stroke="#686a63"/>
+<text x="40.0" y="710.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">0</text>
+<text x="105.8" y="710.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">10</text>
+<text x="171.6" y="710.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">20</text>
+<text x="237.3" y="710.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">30</text>
+<text x="303.1" y="710.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">40</text>
+<rect x="12" y="722" width="336" height="196" rx="12" fill="#fff" stroke="#d6d6cf"/>
+<text x="26.0" y="748.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">association에서 끄기</text>
+<text x="26.0" y="767.0" font-size="11.5" fill="#686a63" font-weight="normal" text-anchor="start">workload identity enabled=false</text>
+<text x="26.0" y="792.0" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="start">떠 있는 Pod: 150초 동안 계속 허용</text>
+<text x="26.0" y="810.0" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">새로 만드는 Pod에만 적용</text>
+<text x="26.0" y="834.0" font-size="12" fill="#262724" font-weight="bold" text-anchor="start">새 Pod(만든 시각, 초)</text>
+<circle cx="40.0" cy="848.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="86.7" cy="848.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="130.1" cy="848.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="169.6" cy="848.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="40.0" cy="859.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="82.1" cy="859.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="126.8" cy="859.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="163.0" cy="859.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="40.0" cy="870.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="87.4" cy="870.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="134.7" cy="870.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="182.7" cy="870.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="40.0" cy="881.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="86.7" cy="881.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="134.1" cy="881.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="180.8" cy="881.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="40.0" cy="892.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="89.3" cy="892.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="132.1" cy="892.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<circle cx="176.2" cy="892.0" r="2.8" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<path d="M40 907H336" stroke="#686a63"/>
+<text x="40.0" y="920.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">0</text>
+<text x="105.8" y="920.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">10</text>
+<text x="171.6" y="920.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">20</text>
+<text x="237.3" y="920.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">30</text>
+<text x="303.1" y="920.0" font-size="10" fill="#686a63" font-weight="normal" text-anchor="middle">40</text>
+<circle cx="28.0" cy="938.0" r="4.5" fill="#3f6b5f"/>
+<text x="40.0" y="942.0" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">ID 받음</text>
+<circle cx="110.0" cy="938.0" r="3.5" fill="#fff" stroke="#b44824" stroke-width="2"/>
+<text x="122.0" y="942.0" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">ID 없는 역할 세션</text>
+<path d="M24.0 958.0L32.0 966.0M24.0 966.0L32.0 958.0" stroke="#b44824" stroke-width="2.4" stroke-linecap="round"/>
+<text x="40.0" y="966.0" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">자격 증명 자체를 못 받음</text>
+</svg>

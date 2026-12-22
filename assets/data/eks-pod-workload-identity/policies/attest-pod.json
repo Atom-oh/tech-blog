@@ -1,0 +1,1 @@
+{"Version":"2012-10-17","Statement":[{"Sid":"OnlyEp06Cluster","Effect":"Allow","Principal":{"Service":"pods.eks.amazonaws.com"},"Action":"sts:IssueWorkloadIdentityContext","Condition":{"StringEquals":{"aws:SourceAccount":"<ACCOUNT_ID>"},"ArnEquals":{"aws:SourceArn":"arn:aws:eks:ap-northeast-2:<ACCOUNT_ID>:cluster/ep06-wid"}}}]}

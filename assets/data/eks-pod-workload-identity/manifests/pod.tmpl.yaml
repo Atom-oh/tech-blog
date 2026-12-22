@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: __NAME__
+  namespace: __NS__
+  labels: {app: ep06-probe, sa: __SA__}
+spec:
+  serviceAccountName: __SA__
+  terminationGracePeriodSeconds: 1
+  containers:
+  - name: probe
+    image: public.ecr.aws/aws-cli/aws-cli:2.44.5
+    command: ["sleep", "infinity"]
+    env:
+    - {name: AWS_REGION, value: ap-northeast-2}
+    - {name: BUCKET, value: __BUCKET__}
+    resources:
+      requests: {cpu: 50m, memory: 128Mi}
