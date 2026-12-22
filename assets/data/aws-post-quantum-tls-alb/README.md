@@ -25,4 +25,4 @@
 
 클라이언트 이름의 `pq`는 PQ 정책 리스너(ALB A:443), `mixed`는 같은 ALB의 2016-08 리스너(8443), `classic`은 다른 ALB의 2016-08 리스너를 뜻합니다. `openssl35-hrr`은 `X25519MLKEM768`을 지원 목록에만 넣고 key share는 x25519만 보내도록 설정한 클라이언트입니다. PQ 리스너는 HelloRetryRequest로 다시 요청해 X25519MLKEM768로 연결했습니다.
 
-`scripts/provision.sh`는 기존 VPC를 이름 태그로 찾고, 내부 ALB와 보안 그룹 참조만 씁니다. 다른 계정에서는 `<ACCOUNT_ID>`, `<VPC_NAME>`, `<PRIVATE_SUBNET_NAME>`을 바꾸세요. 측정 스크립트에서는 `<ALB_DNS>`, `<LOG_BUCKET>`, `<DOCKER_NET>`도 바꿔야 합니다. 이 스크립트에는 리스너와 타깃 등록이 들어 있지 않습니다. 기본 정책은 `aws elbv2 create-listener`에서 `--ssl-policy`를 빼고 만든 뒤 `describe-listeners`로 확인합니다. 측정이 끝나면 만든 리소스를 모두 지우고 조회 결과가 not found인지 확인하세요.
+`scripts/provision.sh`는 기존 VPC를 이름 태그로 찾고, 내부 ALB와 보안 그룹 참조만 씁니다. 다른 계정에서는 `<ACCOUNT_ID>`, `<VPC_NAME>`, `<PRIVATE_SUBNET_NAME>`을 바꾸세요. 측정 스크립트에서는 `<ALB_DNS>`, `<LOG_BUCKET>`, `<DOCKER_NET>`도 바꿔야 합니다. 리스너, 타깃 등록, `/old` 경로 규칙, CDK 배포 명령은 이 스크립트에 들어 있지 않습니다. 기본 정책은 `aws elbv2 create-listener`에서 `--ssl-policy`를 빼고 만든 뒤 `describe-listeners`로 확인합니다. 측정이 끝나면 만든 리소스를 모두 지우고 조회 결과가 not found인지 확인하세요.

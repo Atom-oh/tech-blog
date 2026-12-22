@@ -127,7 +127,7 @@ New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
 <source src="../assets/videos/aws-post-quantum-tls-alb/negotiate.mp4" type="video/mp4">
 <a href="../assets/videos/aws-post-quantum-tls-alb/negotiate.mp4">영상 열기</a>
 </video>
-<figcaption><strong>AL2023의 PQ 정책 전후와 기본값 ALB 비교 · 24초 · 소리 없음</strong><span><a href="../assets/videos/aws-post-quantum-tls-alb/negotiate.mp4">영상 열기</a> · <a href="/assets/data/aws-post-quantum-tls-alb/terminal/negotiate.txt">터미널 출력</a></span></figcaption>
+<figcaption><strong>AL2023의 PQ 하위 정책 전후와 기본값 ALB 비교 · 24초 · 소리 없음</strong><span><a href="../assets/videos/aws-post-quantum-tls-alb/negotiate.mp4">영상 열기</a> · <a href="/assets/data/aws-post-quantum-tls-alb/terminal/negotiate.txt">터미널 출력</a></span></figcaption>
 </figure>
 
 ### Go 1.25인데 꺼져 있는 프로그램
@@ -173,7 +173,7 @@ CloudFront는 시청자 쪽만 해당합니다. 같은 페이지는 CloudFront�
 
 AWS CLI에서도 버전만으로는 알 수 없었습니다. SDK 문서는 리눅스용 공식 설치 프로그램이 2.34.54부터 OpenSSL 3.5를 함께 담는다고 안내합니다. AL2023에 포함된 2.38.0은 그보다 새 버전이지만 시스템 OpenSSL과 정책을 따르기 때문에 고전으로 연결됐습니다.
 
-**예시.** Java를 21에 둔 채 켜려면 HTTP 클라이언트를 AWS CRT로 바꿉니다. SDK 문서에 따르면 2.35.11부터는 양자내성이 기본이라 아래의 `postQuantumTlsEnabled(true)`가 없어도 됩니다. 저는 바로 앞 버전인 2.35.10과 최신 2.61.5만 재서 바뀐 것을 확인했고, 2.35.11 자체는 재지 않았습니다. 그 이전 버전에서는 꼭 필요하고, 새 버전에서도 의도를 드러내는 역할은 합니다.
+**예시.** Java를 21에 둔 채 켜려면 HTTP 클라이언트를 AWS CRT로 바꿉니다. SDK 문서에 따르면 2.35.11부터는 양자내성이 기본이라 아래의 `postQuantumTlsEnabled(true)`가 없어도 됩니다. 저는 바로 앞 버전인 2.35.10과 최신 2.61.5만 재서 바뀐 것을 확인했고, 2.35.11 자체는 재지 않았습니다. 2.35.11 이전 버전에서는 꼭 필요하고, 새 버전에서도 의도를 드러내는 역할은 합니다.
 
 ```java
 SdkHttpClient http = AwsCrtHttpClient.builder()
@@ -443,7 +443,8 @@ done
 | 구분 | 항목 |
 |---|---|
 | 직접 잰 것 | 클라이언트별 key share와 협상 결과, CLI와 CDK(플래그 없음)의 ALB 기본 정책, ALB 앞뒤 구간, connection log 13번째 필드, S3와 KMS의 CloudTrail `keyExchange`, IAM 조건, ACM의 ML-DSA 거부, 배포판별 OpenSSH 기본값, 핸드셰이크 시간 |
-| 문서로만 확인한 것 | 콘솔의 기본 정책, CloudFront 오리진 구간, NLB와 API Gateway, KMS ML-DSA와 Private CA, OpenSSH 10.1의 경고, 서비스별 CloudTrail 지원 범위 |
+| 합성으로만 확인한 것 | CDK 기능 플래그를 켰을 때의 정책 |
+| 문서로만 확인한 것 | 콘솔의 기본 정책, Java SDK CRT 클라이언트의 기본값이 바뀐 버전(2.35.11), CloudFront 오리진 구간, NLB와 API Gateway, KMS ML-DSA와 Private CA, OpenSSH 10.1의 경고, 서비스별 CloudTrail 지원 범위 |
 | 확인하지 못한 것 | 다른 리전의 ACM, 인터넷 구간 방화벽이 커진 ClientHello를 막는지, NLB와 SCP에서의 IAM 조건 |
 
 측정이 끝난 뒤 ALB, 타깃 그룹, 인스턴스, 보안 그룹, 인증서, 버킷, IAM 역할, CloudFormation 스택을 지웠습니다. 하나씩 다시 조회해 not found(인스턴스는 terminated)로 확인했습니다. 비용은 ALB 두 대가 각 1시간분으로 약 $0.05, EC2가 $0.02, 컨테이너 이미지를 받은 NAT 데이터 처리가 $0.3 안팎으로, 모두 합쳐 **$0.5 이하**로 추정합니다. 단가는 Price List API로 확인했지만 NAT를 지난 데이터양은 재지 않고 어림한 값입니다.
