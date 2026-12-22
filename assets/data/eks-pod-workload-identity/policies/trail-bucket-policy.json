@@ -1,3 +1,0 @@
-{"Version":"2012-10-17","Statement":[
-{"Sid":"AclCheck","Effect":"Allow","Principal":{"Service":"cloudtrail.amazonaws.com"},"Action":"s3:GetBucketAcl","Resource":"arn:aws:s3:::ep06-wid-trail-<ACCOUNT_ID>","Condition":{"StringEquals":{"aws:SourceArn":"arn:aws:cloudtrail:ap-northeast-2:<ACCOUNT_ID>:trail/ep06-wid-trail"}}},
-{"Sid":"Write","Effect":"Allow","Principal":{"Service":"cloudtrail.amazonaws.com"},"Action":"s3:PutObject","Resource":"arn:aws:s3:::ep06-wid-trail-<ACCOUNT_ID>/AWSLogs/<ACCOUNT_ID>/*","Condition":{"StringEquals":{"s3:x-amz-acl":"bucket-owner-full-control","aws:SourceArn":"arn:aws:cloudtrail:ap-northeast-2:<ACCOUNT_ID>:trail/ep06-wid-trail"}}}]}

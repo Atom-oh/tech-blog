@@ -1,2 +1,0 @@
-{"AccessKeyId": "<redacted len=20>", "SecretAccessKey": "<redacted len=40>", "Token": "<redacted len=1200>", "AccountId": "<ACCOUNT_ID>", "Expiration": "2026-12-21T11:36:15Z"}
-seconds_to_expiry 21572

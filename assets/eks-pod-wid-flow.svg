@@ -1,89 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
-<title>같은 IAM 역할을 쓰는 Pod가 서로 다른 워크로드 ID를 받는 흐름</title>
-<desc>EKS 노드의 Pod Identity Agent가 Pod마다 EKS Auth와 STS에서 역할 세션을 받아 오고, STS는 template의 attestation policy를 통과한 Pod에만 SPIFFE ID를 세션에 싣는다. S3 버킷 정책은 aws:OriginIdentity/Subject로 research만 허용하고, CloudTrail은 userIdentity.onBehalfOf.subject에 ID를 남기며, 바깥 서비스는 공개 JWKS로 JWT-SVID를 검증한다.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif">
+<title>같은 IAM 역할을 쓰는 Pod가 서로 다른 워크로드 ID를 받는 흐름</title><desc>EKS가 Pod의 사실을 확인해 보고하면 STS가 attestation 정책을 평가하고 template으로 만든 이름을 역할 세션에 싣는다. S3 버킷 정책은 Subject와 Issuer를 확인하고 CloudTrail은 onBehalfOf에 이름을 남기며 AWS 밖의 서비스는 공개 키로 토큰이나 인증서를 검증한다.</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686a63"/></marker></defs>
-<rect width="960" height="640" rx="16" fill="#faf9f6"/>
-<text x="150" y="40" font-size="16" fill="#b44824" font-weight="bold" text-anchor="middle">① EKS 노드 (ep06-wid)</text>
-<text x="480" y="40" font-size="16" fill="#3f6b5f" font-weight="bold" text-anchor="middle">② 발급: EKS Auth · STS · IAM</text>
-<text x="805" y="40" font-size="16" fill="#2f5d8a" font-weight="bold" text-anchor="middle">③ ID를 쓰는 곳</text>
-<rect x="24" y="58" width="252" height="556" rx="12" fill="#f6e7de" stroke="#b44824" stroke-width="1.5"/>
-<rect x="42" y="78" width="216" height="100" rx="10" fill="#fff" stroke="#b44824" stroke-width="1.2"/>
-<text x="56" y="102" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">Pod research-1</text>
-<text x="56" y="124" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">ServiceAccount research</text>
-<text x="56" y="146" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">IAM 역할: ep06-wid-pod-role</text>
-<text x="56" y="166" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">(두 Pod 모두 같은 역할)</text>
-<rect x="42" y="196" width="216" height="100" rx="10" fill="#fff" stroke="#b44824" stroke-width="1.2"/>
-<text x="56" y="220" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">Pod analytics-1</text>
-<text x="56" y="242" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">ServiceAccount analytics</text>
-<text x="56" y="264" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">IAM 역할: ep06-wid-pod-role</text>
-<text x="56" y="284" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">(두 Pod 모두 같은 역할)</text>
-<rect x="42" y="322" width="216" height="150" rx="10" fill="#fff" stroke="#b44824" stroke-width="1.2"/>
-<text x="56" y="346" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">EKS Pod Identity Agent</text>
-<text x="56" y="368" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">add-on v1.5.0-eksbuild.3</text>
-<text x="56" y="390" font-size="12" fill="#262724" font-weight="normal" text-anchor="start">HTTP 169.254.170.23 → 역할 세션</text>
-<text x="56" y="410" font-size="12" fill="#262724" font-weight="normal" text-anchor="start">agent.sock (CSI로 Pod마다 마운트)</text>
-<text x="56" y="430" font-size="12" fill="#262724" font-weight="normal" text-anchor="start">→ JWT-SVID 1시간 · X.509 12시간</text>
-<text x="56" y="452" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">호출자 고정: SO_PEERPIDFD</text>
-<rect x="42" y="490" width="216" height="108" rx="10" fill="#fff" stroke="#a33a2a" stroke-width="1.2"/>
-<text x="56" y="514" font-size="14" fill="#a33a2a" font-weight="bold" text-anchor="start">놓치기 쉬운 한 줄</text>
-<text x="56" y="536" font-size="12" fill="#262724" font-weight="normal" text-anchor="start">add-on 설정</text>
-<text x="56" y="556" font-size="11" fill="#262724" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">workloadIdentity.enabled</text>
-<text x="56" y="572" font-size="11" fill="#262724" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">  = true</text>
-<text x="56" y="592" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">없으면 Pod가 ContainerCreating</text>
-<rect x="344" y="58" width="272" height="556" rx="12" fill="#edf2ef" stroke="#3f6b5f" stroke-width="1.5"/>
-<rect x="362" y="78" width="236" height="86" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
-<text x="376" y="102" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">EKS Auth</text>
-<text x="376" y="124" font-size="12" fill="#262724" font-weight="normal" text-anchor="start">SA 토큰을 검증하고 Pod 사실을 보고</text>
-<text x="376" y="144" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">클러스터·네임스페이스·SA·Pod 이름</text>
-<rect x="362" y="182" width="236" height="150" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
-<text x="376" y="206" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">IAM provider · template</text>
-<text x="376" y="228" font-size="12" fill="#262724" font-weight="normal" text-anchor="start">trust domain ep06.lab.internal</text>
-<text x="376" y="250" font-size="12" fill="#262724" font-weight="normal" text-anchor="start">attestation policy:</text>
-<text x="376" y="270" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">이 클러스터의 Pod만 발급</text>
-<text x="376" y="292" font-size="12" fill="#262724" font-weight="normal" text-anchor="start">path: …/ns/{Namespace}/sa/{SA}</text>
-<text x="376" y="312" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">(Pod 단위면 …/pod/{PodName})</text>
-<rect x="362" y="350" width="236" height="120" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
-<text x="376" y="374" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">STS 역할 세션 (6시간)</text>
-<text x="376" y="396" font-size="12" fill="#262724" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">aws:OriginIdentity/Subject</text>
-<text x="376" y="414" font-size="12" fill="#262724" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">aws:OriginIdentity/Issuer</text>
-<text x="376" y="436" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">세션 토큰 1,200자 → 2,040자</text>
-<text x="376" y="456" font-size="12" fill="#a33a2a" font-weight="normal" text-anchor="start">통과 못 하면 자격 증명 자체가 없음</text>
-<rect x="362" y="488" width="236" height="110" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
-<text x="376" y="512" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">Pod가 받는 이름</text>
-<text x="376" y="534" font-size="12" fill="#262724" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">spiffe://ep06.lab.internal/</text>
-<text x="376" y="552" font-size="12" fill="#262724" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ap-northeast-2/eks/ep06-wid/</text>
-<text x="376" y="570" font-size="12" fill="#262724" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">ns/ep06/sa/research</text>
-<text x="376" y="590" font-size="11" fill="#686a63" font-weight="normal" text-anchor="start">JWT sub · X.509 URI SAN도 같은 값</text>
-<rect x="664" y="58" width="272" height="556" rx="12" fill="#e6eef6" stroke="#2f5d8a" stroke-width="1.5"/>
-<rect x="682" y="78" width="236" height="170" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.2"/>
-<text x="696" y="102" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">S3 버킷 정책</text>
-<text x="696" y="124" font-size="12" fill="#262724" font-weight="normal" text-anchor="start">Deny if Subject ≠ …/sa/research</text>
-<text x="696" y="148" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="start">research-1 → 목록 나옴</text>
-<text x="696" y="170" font-size="13" fill="#a33a2a" font-weight="bold" text-anchor="start">analytics-1 → AccessDenied</text>
-<text x="696" y="194" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">ID 없는 세션도 Deny에 걸림</text>
-<text x="696" y="216" font-size="12" fill="#262724" font-weight="normal" text-anchor="start">와일드카드: …/ns/ep06/*</text>
-<text x="696" y="236" font-size="11" fill="#686a63" font-weight="normal" text-anchor="start">(StringNotLike로 Deny도 바꿈)</text>
-<rect x="682" y="266" width="236" height="150" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.2"/>
-<text x="696" y="290" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">CloudTrail</text>
-<text x="696" y="312" font-size="12" fill="#262724" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">userIdentity.onBehalfOf</text>
-<text x="696" y="330" font-size="12" fill="#262724" font-weight="normal" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">  .subject · .issuer</text>
-<text x="696" y="352" font-size="12" fill="#262724" font-weight="normal" text-anchor="start">AssumeRole(서울)와 S3 데이터 이벤트</text>
-<text x="696" y="372" font-size="12" fill="#262724" font-weight="normal" text-anchor="start">거부된 요청에도 남음</text>
-<text x="696" y="396" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">S3 기록은 전용 trail이 있어야 보임</text>
-<rect x="682" y="434" width="236" height="164" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.2"/>
-<text x="696" y="458" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">AWS 밖의 서비스</text>
-<text x="696" y="480" font-size="12" fill="#262724" font-weight="normal" text-anchor="start">JWT-SVID를 공개 JWKS로 검증</text>
-<text x="696" y="500" font-size="12" fill="#262724" font-weight="normal" text-anchor="start">AWS API 호출 없음 · 0.7ms</text>
-<text x="696" y="522" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">STS 경로: 매번 새 jti, 기본 300초</text>
-<text x="696" y="542" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">소켓 경로: 1시간, 같은 jti 캐시</text>
-<text x="696" y="564" font-size="12" fill="#262724" font-weight="normal" text-anchor="start">X.509: Private CA가 서명</text>
-<text x="696" y="584" font-size="11" fill="#686a63" font-weight="normal" text-anchor="start">(CA는 us-east-1 primary + 서울)</text>
-<line x1="258" y1="128" x2="360" y2="120" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
-<text x="305" y="112" font-size="12" fill="#686a63" font-weight="normal" text-anchor="middle">요청</text>
-<line x1="258" y1="246" x2="360" y2="400" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="480" y1="164" x2="480" y2="180" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="480" y1="332" x2="480" y2="348" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="598" y1="410" x2="680" y2="170" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="598" y1="430" x2="680" y2="330" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="598" y1="540" x2="680" y2="500" stroke="#686a63" stroke-width="2" marker-end="url(#ah)" stroke-dasharray="5 4"/>
+<rect width="960" height="430" rx="16" fill="#faf9f6"/>
+<rect x="24" y="56" width="272" height="354" rx="12" fill="#f6e7de" stroke="#a8401f" stroke-width="1.5"/>
+<text x="160.0" y="42" font-size="17" fill="#a8401f" font-weight="bold" text-anchor="middle">① EKS 노드</text>
+<rect x="344" y="56" width="272" height="354" rx="12" fill="#edf2ef" stroke="#3f6b5f" stroke-width="1.5"/>
+<text x="480.0" y="42" font-size="17" fill="#3f6b5f" font-weight="bold" text-anchor="middle">② 확인과 발급</text>
+<rect x="664" y="56" width="272" height="354" rx="12" fill="#e6eef6" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="800.0" y="42" font-size="17" fill="#2f5d8a" font-weight="bold" text-anchor="middle">③ 이름을 쓰는 곳</text>
+<rect x="40" y="74" width="240" height="92" rx="10" fill="#fff" stroke="#a8401f" stroke-width="1.2"/>
+<text x="52" y="101" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">Pod: checkout-sa</text>
+<text x="52" y="126" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">IAM 역할 A</text>
+<text x="52" y="149" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">서비스 계정마다 다른 이름</text>
+<rect x="40" y="186" width="240" height="92" rx="10" fill="#fff" stroke="#a8401f" stroke-width="1.2"/>
+<text x="52" y="213" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">Pod: 다른 서비스 계정</text>
+<text x="52" y="238" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">같은 IAM 역할 A</text>
+<text x="52" y="261" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">역할은 같고 이름은 다름</text>
+<rect x="40" y="298" width="240" height="92" rx="10" fill="#fff" stroke="#a8401f" stroke-width="1.2"/>
+<text x="52" y="325" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">Pod Identity Agent</text>
+<text x="52" y="350" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">자격 증명을 Pod에 전달</text>
+<text x="52" y="373" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">만료 전에 갱신</text>
+<rect x="360" y="74" width="240" height="92" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
+<text x="372" y="101" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">EKS</text>
+<text x="372" y="126" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">Pod의 사실을 확인해 보고</text>
+<text x="372" y="149" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">클러스터, 네임스페이스 등</text>
+<rect x="360" y="186" width="240" height="92" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
+<text x="372" y="213" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">attestation 정책 · template</text>
+<text x="372" y="238" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">사실이 맞는지 평가</text>
+<text x="372" y="261" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">맞으면 SPIFFE ID를 만듦</text>
+<rect x="360" y="298" width="240" height="92" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
+<text x="372" y="325" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">STS 역할 세션</text>
+<text x="372" y="350" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">권한은 역할이 정함</text>
+<text x="372" y="373" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">이름은 Subject와 Issuer</text>
+<rect x="680" y="74" width="240" height="92" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.2"/>
+<text x="692" y="101" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">S3 버킷 정책</text>
+<text x="692" y="126" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">Subject와 Issuer를 확인</text>
+<text x="692" y="149" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">둘을 함께 비교</text>
+<rect x="680" y="186" width="240" height="92" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.2"/>
+<text x="692" y="213" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">CloudTrail</text>
+<text x="692" y="238" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">userIdentity.onBehalfOf</text>
+<text x="692" y="261" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">이름, 발급자, template</text>
+<rect x="680" y="298" width="240" height="92" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.2"/>
+<text x="692" y="325" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">AWS 밖의 서비스</text>
+<text x="692" y="350" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">JWT나 X.509로 이름을 받음</text>
+<text x="692" y="373" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">공개 키로 검증</text>
+<path d="M280 328H320V120H358" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M480 166V184" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M480 278V296" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M360 362H282" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M40 344H32V120H38" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M32 232H38" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M600 330H632V120H678" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M632 232H678" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M160 410V421H648V344H678" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
 </svg>

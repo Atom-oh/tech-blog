@@ -1,6 +1,0 @@
-AWS_CONTAINER_CREDENTIALS_FULL_URI=http://169.254.170.23/v1/credentials
-AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE=/var/run/secrets/pods.eks.amazonaws.com/serviceaccount/eks-pod-identity-token
-AWS_REGION=ap-northeast-2
-PARTNER_API_KEY=ep07key_<redacted>
-SPIFFE_ENDPOINT_SOCKET=unix:///var/run/secrets/pods.eks.amazonaws.com/workloadidentity/agent.sock
-AWS_STS_REGIONAL_ENDPOINTS=regional
