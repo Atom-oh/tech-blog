@@ -20,11 +20,11 @@
 <path d="M148 217.0L217 217.0" stroke="#5f615a" stroke-width="2" fill="none"/><path d="M224 217.0l-9 -5v10z" fill="#5f615a"/>
 <path d="M148 289.0L217 289.0" stroke="#5f615a" stroke-width="2" fill="none"/><path d="M224 289.0l-9 -5v10z" fill="#5f615a"/>
 <rect x="224" y="44" width="116" height="202" rx="9" fill="#f0f0ea" stroke="#b9b9b0" stroke-width="1.6"/>
-<text x="282.0" y="134.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">INFO</text>
+<text x="282.0" y="133.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">INFO</text>
 <text x="282.0" y="153.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">파일</text>
 <text x="282.0" y="169.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">..10_38_44</text>
 <rect x="224" y="256" width="116" height="66" rx="9" fill="#f0f0ea" stroke="#b9b9b0" stroke-width="1.6"/>
-<text x="282.0" y="278.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">INFO</text>
+<text x="282.0" y="277.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">INFO</text>
 <text x="282.0" y="297.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">프로세스 안의</text>
 <text x="282.0" y="313.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">사본</text>
 </g><g transform="translate(10 366)">
@@ -49,15 +49,15 @@
 <path d="M148 217.0L217 217.0" stroke="#b44824" stroke-width="2" fill="none"/><path d="M224 217.0l-9 -5v10z" fill="#b44824"/>
 <path d="M148 289.0L217 289.0" stroke="#b44824" stroke-width="2" fill="none"/><path d="M224 289.0l-9 -5v10z" fill="#b44824"/>
 <rect x="224" y="38" width="116" height="70" rx="9" fill="#e4eee9" stroke="#3f6b5f" stroke-width="1.6"/>
-<text x="282.0" y="62.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">DEBUG</text>
+<text x="282.0" y="61.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">DEBUG</text>
 <text x="282.0" y="81.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">새 파일</text>
 <text x="282.0" y="97.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">..10_39_57</text>
 <rect x="224" y="116" width="116" height="130" rx="9" fill="#f6e7de" stroke="#b44824" stroke-width="1.6" stroke-dasharray="5 4"/>
-<text x="282.0" y="170.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">INFO</text>
+<text x="282.0" y="169.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">INFO</text>
 <text x="282.0" y="189.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">이름이 지워진</text>
 <text x="282.0" y="205.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">옛 파일 (링크 0)</text>
 <rect x="224" y="256" width="116" height="66" rx="9" fill="#f6e7de" stroke="#b44824" stroke-width="1.6"/>
-<text x="282.0" y="278.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">INFO</text>
+<text x="282.0" y="277.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">INFO</text>
 <text x="282.0" y="297.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">프로세스 안의</text>
 <text x="282.0" y="313.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">사본</text>
 </g></svg>

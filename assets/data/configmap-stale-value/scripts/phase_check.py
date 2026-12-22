@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """How the sampling scheme shifts the delay statistics.
-Each repetition waits gap_s starting right after the previous sync, so when no other sync fits in the gap,
-gap_s + delay_s is one observed kubelet sync interval. Then a model (not a measurement) compares the scheme used
+Each repetition waits gap_s starting right after the previous sync, so when no other sync fits in the gap (gap_s < 60),
+the time from the previous t_visible to this one is one observed kubelet sync interval. Then a model (not a measurement) compares the scheme used
 here with changes made at a fully random moment, assuming intervals drawn uniformly from 60-90 s.
 usage: phase_check.py <latency.jsonl>..."""
 import json, random, sys
 
 for p in sys.argv[1:]:
-    x = sorted(r["gap_s"] + r["delay_s"] for r in map(json.loads, open(p)) if r["gap_s"] < 60)
-    print(f"{p}: gap<60s in {len(x)} runs, gap+delay {x[0]:.1f}-{x[-1]:.1f} s")
+    rows = [json.loads(l) for l in open(p)]
+    x = sorted(b["t_visible"] - a["t_visible"] for a, b in zip(rows, rows[1:]) if b["gap_s"] < 60)
+    print(f"{p}: {len(x)} single intervals, {x[0]:.1f}-{x[-1]:.1f} s")
 rng = random.Random(1)
 for label, lo, hi, n in (("model, gap 5-95 s", 5, 95, 200000), ("model, random moment", 1000, 5000, 50000)):
     v = []

@@ -22,16 +22,17 @@ def t(x, y, s, size=14, color=INK, weight="normal", anchor="start"):
 
 
 def draw(W, mobile):
-    x0, x1 = (18, W - 18) if mobile else (250, W - 34)
+    x0, x1 = (18, W - 18) if mobile else (286, W - 34)
     top, rh = (92, 136) if mobile else (96, 92)
     X = lambda s: x0 + (x1 - x0) * s / XMAX
     H = top + rh * len(rows) + 40
+    sm = 13 if mobile else 15.5                        # the desktop figure is shown at about 83% size
     s = [t(18 if mobile else 28, 32, "변경 완료부터 새 파일이 보일 때까지", 17 if mobile else 19, INK, "bold"),
-         t(18 if mobile else 28, 54, f"점 하나가 1회 · 방식 B · 줄마다 {len(rows[0][2])}회", 13, MUTED)]
+         t(18 if mobile else 28, 54, f"점 하나가 1회 · 방식 B · 줄마다 {len(rows[0][2])}회", sm, MUTED)]
     for g in range(0, XMAX + 1, 20):
         s += [f'<path d="M{X(g):.1f} {top - 14}V{H - 34}" stroke="{ACC if g == 60 else GRID}" stroke-width="{1.6 if g == 60 else 1}"{DASH if g == 60 else ""}/>',
-              t(X(g), H - 14, f"{g}초" if g else "0", 13, MUTED, anchor="end" if g == XMAX else "middle")]
-    s.append(t(X(60), top - 20, "syncFrequency 60초", 13, INK, "bold", "middle"))
+              t(X(g), H - 14, f"{g}초" if g else "0", sm, MUTED, anchor="end" if g == XMAX else "middle")]
+    s.append(t(X(60), top - 20, "syncFrequency 60초", sm, INK, "bold", "middle"))
     for i, (label, subl, v, med, p95) in enumerate(rows):
         y = top + rh * i
         val = f"중앙값 {med:.1f} · P95 {p95:.1f} · 최대 {v[-1]:.1f}초"
@@ -39,7 +40,7 @@ def draw(W, mobile):
             s += [f'<rect x="{x0 - 4}" y="{y - 2}" width="{x1 - x0 + 8}" height="46" fill="{BG}"/>', t(x0, y + 15, label, 15, INK, "bold"), t(x0 + 8 + 15 * 0.62 * len(label) + 14, y + 15, subl, 13, MUTED), t(x0, y + 37, val, 13.5)]
             cy = y + 86
         else:
-            s += [t(28, y + 22, label, 16, INK, "bold"), t(28, y + 42, subl, 13, MUTED), t(28, y + 62, val.replace(" · 최대", "·최대").replace(" · P95", "·P95"), 13)]
+            s += [t(28, y + 22, label, 17, INK, "bold"), t(28, y + 42, subl, sm, MUTED), t(28, y + 62, val.replace(" · 최대", "·최대").replace(" · P95", "·P95"), sm)]
             cy = y + 38
         s.append(f'<path d="M{X(0)} {cy}H{X(XMAX)}" stroke="{GRID}"/>')
         used = []

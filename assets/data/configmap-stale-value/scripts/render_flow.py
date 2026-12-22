@@ -33,24 +33,24 @@ def arrow(x1, y1, x2, y2, c):
 def panel(ox, oy, w, new):
     lw, px, pw, rw = (148, 160, 50, 116) if w < 400 else (184, 212, 66, 146)
     rx, h, step = w - rw, 58, 72
-    f = 13 if w < 400 else 14.5
+    f, sm = (13, 13) if w < 400 else (16, 15.5)
     ys = [44 + i * step for i in range(4)]
     s = [f'<g transform="translate({ox} {oy})">', t(0, 20, "변경 후: DEBUG" if new else "변경 전: INFO", 17, INK, "bold")]
     readers = [("경로를 다시 열기", "방식 B"), (f"열어 둔 fd {fd['fd']}", "방식 C"), ("subPath 마운트", "방식 D"), ("환경변수·메모리", "방식 A·E")]
     for i, (a, b) in enumerate(readers):
         good = new and i == 0
         c = NEW if good else (OLD if new else LINE)
-        s += [box(0, ys[i], lw, h, "#fff", c), t(12, ys[i] + 25, a, f + 0.5, INK, "bold"), t(12, ys[i] + 45, b, 13, MUTED)]
+        s += [box(0, ys[i], lw, h, "#fff", c), t(12, ys[i] + 25, a, f + 0.5, INK, "bold"), t(12, ys[i] + 45, b, sm, MUTED)]
     mid = lambda i: ys[i] + h / 2
     c0, cx = (NEW if new else MUTED), (OLD if new else MUTED)
-    s += [box(px, mid(0) - 15, pw, 30, "#fff", c0), t(px + pw / 2, mid(0) + 5, "..data", 13, INK, "bold", "middle"),
+    s += [box(px, mid(0) - 15, pw, 30, "#fff", c0), t(px + pw / 2, mid(0) + 5, "..data", sm, INK, "bold", "middle"),
           f'<path d="M{lw} {mid(0)}H{px}" stroke="{c0}" stroke-width="2"/>', arrow(px + pw, mid(0), rx, mid(0), c0)]
     for i in (1, 2): s.append(arrow(lw, mid(i), rx, mid(i), cx))
     s.append(arrow(lw, mid(3), rx, mid(3), cx))
     cxr = rx + rw / 2
     def content(y, h_, level, l1, l2, fill, stroke, dash=False):
         s.append(box(rx, y, rw, h_, fill, stroke, dash)); m = y + h_ / 2
-        s.extend([t(cxr, m - 11, level, 17, INK, "bold", "middle"), t(cxr, m + 8, l1, 13, MUTED, "normal", "middle"), t(cxr, m + 24, l2, 13, MUTED, "normal", "middle")])
+        s.extend([t(cxr, m - 12, level, 17, INK, "bold", "middle"), t(cxr, m + 8, l1, sm, MUTED, "normal", "middle"), t(cxr, m + 24, l2, sm, MUTED, "normal", "middle")])
     if new:
         content(ys[0] - 6, h + 12, "DEBUG", "새 파일", short(after["data_link"]), NEW_BG, NEW)
         content(ys[1], step + h, "INFO", "이름이 지워진", "옛 파일 (링크 0)", OLD_BG, OLD, True)

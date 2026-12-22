@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Causality check: same kind cluster, but one worker's kubelet gets syncFrequency 10s. Run after the main kind runs.
+# Causality check: same kind cluster, but one worker's kubelet gets syncFrequency 10s. The gap between changes is shortened to 2-17 s to match.
+# In the published run this overlapped the main kind latency run, which was on the other worker.
 # Usage: KUBECONFIG=... OUT=<dir> kind-sync10s.sh
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); NODE=${NODE:-cmstale-worker2}

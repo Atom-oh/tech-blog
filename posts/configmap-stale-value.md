@@ -9,7 +9,7 @@ tags: eks, kubernetes, configmap, linux
 
 <p class="lead">로그 레벨을 <code>INFO</code>에서 <code>DEBUG</code>로 바꿨습니다. <code>kubectl get configmap</code>으로 봐도 <code>DEBUG</code>, Pod에 들어가 파일을 열어 봐도 <code>DEBUG</code>입니다. 그런데 애플리케이션은 여전히 <code>INFO</code>로 동작합니다. API에도 파일에도 없는 <code>INFO</code>를 누가 기억하고 있을까요? 같은 ConfigMap을 다섯 가지 방법으로 읽는 프로그램을 한 Pod에 띄우고, 값이 바뀌는 순간 각자가 무엇을 붙잡고 있는지 들여다봤습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 파일이 아니라 앱이 값을 읽는 방법을 보세요</strong>ConfigMap 볼륨은 파일 내용을 고치는 것이 아니라 <strong>새 파일을 만들고 이름표만 옮깁니다</strong>. 그래서 경로를 다시 여는 앱만 새 값을 봅니다. 열어 둔 파일, <code>subPath</code> 마운트, 환경변수, 메모리에 저장한 값은 이전 값에 머뭅니다. EKS에서 5~95초 간격으로 30번 바꿔 보니 새 파일이 보이기까지 중앙값 42초, 최대 82초가 걸렸습니다. 그러니 <strong>경로를 매번 다시 열면 기다리면 되고, 메모리에 저장하면 리로드가 필요하고, 환경변수와 <code>subPath</code>는 재시작이 필요합니다.</strong> 자세한 기준은 <a href="#decision">판단표</a>에 있습니다.</div>
+<div class="callout warn"><strong>먼저 결론: 파일이 아니라 앱이 값을 읽는 방법을 보세요</strong>ConfigMap 볼륨은 파일 내용을 고치는 것이 아니라 <strong>새 파일을 만들고 이름표만 옮깁니다</strong>. 그래서 경로를 다시 여는 앱만 새 값을 봅니다. 열어 둔 파일, <code>subPath</code> 마운트, 환경변수, 메모리에 저장한 값은 이전 값에 머뭅니다. EKS에서 5~95초 간격으로 30번 바꿔 보니 새 파일이 보이기까지 중앙값 42초, 최대 82초가 걸렸습니다. 그러니 <strong>경로를 매번 다시 열면 기다리면 되고, 메모리에 저장했거나 파일을 열어 둔 앱은 리로드가 필요하고(기능이 없으면 재시작), 환경변수와 <code>subPath</code>는 재시작이 필요합니다.</strong> 자세한 기준은 <a href="#decision">판단표</a>에 있습니다.</div>
 
 <nav class="toc" markdown="1">
 
@@ -55,16 +55,19 @@ tags: eks, kubernetes, configmap, linux
 [ConfigMap 문서](https://kubernetes.io/docs/concepts/configuration/configmap/#mounted-configmaps-are-updated-automatically)는 총 지연이 "kubelet 동기화 주기 + 캐시 전파 지연"만큼 길어질 수 있다고 설명합니다. 두 환경의 kubelet에 실제 설정을 물어보니 기본값 그대로였습니다.
 
 ```text
-$ kubectl get --raw /api/v1/nodes/<노드>/proxy/configz | jq .kubeletconfig
-"syncFrequency": "1m0s"
-"configMapAndSecretChangeDetectionStrategy": "Watch"
+$ kubectl get --raw /api/v1/nodes/<노드>/proxy/configz \
+    | jq '.kubeletconfig | {syncFrequency, configMapAndSecretChangeDetectionStrategy}'
+{
+  "syncFrequency": "1m0s",
+  "configMapAndSecretChangeDetectionStrategy": "Watch"
+}
 ```
 
 `Watch`는 kubelet이 변경 소식을 바로 받아 캐시에 넣는다는 뜻입니다. 소식은 빨리 오지만 **파일에 쓰는 일은 다음 동기화까지 기다립니다.** 변경 시점을 5~95초의 무작위 간격으로 흩뜨려 30번 쟀습니다.
 
 <figure class="diagram" id="latency">
   <a href="/assets/configmap-stale-latency.svg"><picture>
-    <source media="(max-width: 600px)" srcset="../assets/configmap-stale-latency-mobile.svg" width="360" height="404">
+    <source media="(max-width: 760px)" srcset="../assets/configmap-stale-latency-mobile.svg" width="360" height="404">
     <img src="/assets/configmap-stale-latency.svg" width="960" height="320" loading="lazy" alt="EKS(서울 리전, v1.37.4) 30회: 중앙값 41.7초, P95 74.8초, 최소 0.4초, 최대 82.2초. kind(로컬, v1.37.0) 30회: 중앙값 43.9초, P95 79.9초, 최소 0.3초, 최대 83.3초.">
   </picture></a>
   <figcaption>API 변경 완료부터 Pod 안에서 새 파일이 보일 때까지. 굵은 세로선은 중앙값입니다. <a href="/assets/configmap-stale-latency.svg">데스크톱 그림 확대</a> · <a href="/assets/configmap-stale-latency-mobile.svg">모바일 그림 확대</a></figcaption>
@@ -75,9 +78,9 @@ $ kubectl get --raw /api/v1/nodes/<노드>/proxy/configz | jq .kubeletconfig
 | EKS | 30회 | 41.7초 | 74.8초 | 0.4초 | 82.2초 | 7회 |
 | kind | 30회 | 43.9초 | 79.9초 | 0.3초 | 83.3초 | 8회 |
 
-**60초를 넘긴 경우가 있다는 점이 눈에 띕니다.** `syncFrequency`가 60초니 늦어도 60초면 될 것 같지만, kubelet 소스는 다음 동기화까지의 간격을 `wait.Jitter(p.resyncInterval, 0.5)`로 정합니다([pod_workers.go](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/kubelet/pod_workers.go#L1531)). 60초에 무작위로 최대 50%를 더하므로 실제 간격은 60~90초입니다. 측정값에도 이 간격이 그대로 보입니다. 각 회차는 앞 회차의 새 파일이 보인 직후, 곧 동기화 직후부터 무작위 시간을 기다렸습니다. 그 시간이 60초보다 짧았던 회차에서 기다린 시간과 지연을 더하면 동기화 간격 하나가 됩니다. EKS 20회와 kind 20회 모두 59~90초였습니다.
+**60초를 넘긴 경우가 있다는 점이 눈에 띕니다.** `syncFrequency`가 60초니 늦어도 60초면 될 것 같지만, kubelet 소스는 다음 동기화까지의 간격을 `wait.Jitter(p.resyncInterval, workerResyncIntervalJitterFactor)`로 정합니다([pod_workers.go](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/kubelet/pod_workers.go#L1531)). 이 상수는 [0.5](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/kubelet/pod_workers.go#L327)입니다. 60초에 무작위로 최대 50%를 더하므로 실제 간격은 60~90초입니다. 측정값에도 이 간격이 그대로 보입니다. 각 회차는 앞 회차의 새 파일이 보인 직후, 곧 동기화 직후부터 무작위 시간을 기다렸습니다. 그 시간이 60초보다 짧았던 회차라면 앞 회차에서 새 파일이 보인 때부터 이번에 보인 때까지가 동기화 간격 하나입니다. 이런 간격은 환경마다 19개였고, EKS는 62~90초, kind는 67~90초였습니다.
 
-이 설명이 맞다면 `syncFrequency`를 10초로 줄일 때 지연의 상한은 15초쯤이어야 합니다. kind 노드 하나만 10초로 바꿔 다시 30번 재니 중앙값 5.2초, 최대 13.7초였습니다. 15초를 넘긴 적은 없었습니다.
+이 설명이 맞다면 `syncFrequency`를 10초로 줄일 때 지연의 상한은 15초쯤이어야 합니다. kind 노드 하나만 10초로 바꾸고, 주기가 짧아진 만큼 변경 간격도 2~17초로 줄여 다시 30번 재니 중앙값 5.2초, 최대 13.7초였습니다. 15초를 넘긴 적은 없었습니다.
 
 급할 때 쓸 방법도 있습니다. [공식 문서](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#mounted-configmaps-are-updated-automatically)는 Pod의 annotation을 하나 바꾸면 바로 갱신된다고 안내합니다. ConfigMap을 바꾼 직후 annotation을 고치는 방법을 10번 재니 EKS에서 0.07~0.24초, kind에서 0.09~0.17초 만에 새 파일이 보였습니다.
 
@@ -94,7 +97,7 @@ $ kubectl get --raw /api/v1/nodes/<노드>/proxy/configz | jq .kubeletconfig
 
 1. 새 시각 디렉터리를 만들고 새 값을 **새 파일**로 씁니다.
 2. 그 디렉터리를 가리키는 임시 링크 `..data_tmp`를 만듭니다.
-3. `..data_tmp`의 이름을 `..data`로 바꿉니다. 이름 바꾸기는 한 번에 끝나므로 앱이 반쯤 바뀐 설정을 볼 일이 없습니다.
+3. `..data_tmp`의 이름을 `..data`로 바꿉니다. 이름 바꾸기는 한 번에 끝나므로 반쯤 쓰인 파일이 보이지는 않습니다. 다만 키가 여러 개라 파일을 차례로 연다면, 교체 전에 연 파일과 교체 후에 연 파일이 섞일 수 있습니다.
 4. 옛 디렉터리와 그 안의 파일을 지웁니다.
 
 책을 고쳐 쓴 것이 아니라 새 책을 꽂고 안내판을 돌린 뒤 옛 책을 서가에서 뺀 셈입니다. EKS에서 변경 전후를 비교하면 파일의 번호인 **inode**까지 달라졌습니다.
@@ -109,7 +112,7 @@ $ kubectl get --raw /api/v1/nodes/<노드>/proxy/configz | jq .kubeletconfig
 
 <figure class="diagram" id="flow">
   <a href="/assets/configmap-stale-flow.svg"><picture>
-    <source media="(max-width: 600px)" srcset="../assets/configmap-stale-flow-mobile.svg" width="360" height="716">
+    <source media="(max-width: 760px)" srcset="../assets/configmap-stale-flow-mobile.svg" width="360" height="716">
     <img src="/assets/configmap-stale-flow.svg" width="960" height="366" loading="lazy" alt="변경 전에는 경로를 다시 열기, 열어 둔 fd 3, subPath 마운트가 모두 같은 INFO 파일을 가리키고, 환경변수와 메모리는 프로세스 안의 INFO 사본을 가리킵니다. 변경 후에는 경로를 다시 여는 방식 B만 ..data를 따라 새 DEBUG 파일에 닿습니다. 열어 둔 fd와 subPath 마운트는 이름이 지워져 링크 수가 0인 옛 INFO 파일을, 환경변수와 메모리는 프로세스 안의 INFO 사본을 그대로 가리킵니다.">
   </picture></a>
   <figcaption>EKS에서 기록한 변경 전후의 대상. 디렉터리 이름은 시각 부분만 적었습니다. <a href="/assets/configmap-stale-flow.svg">데스크톱 그림 확대</a> · <a href="/assets/configmap-stale-flow-mobile.svg">모바일 그림 확대</a></figcaption>
@@ -127,18 +130,20 @@ $ kubectl get --raw /api/v1/nodes/<노드>/proxy/configz | jq .kubeletconfig
 
 `(deleted)`가 붙은 옛 파일입니다. [open(2)](https://man7.org/linux/man-pages/man2/open.2.html)은 경로가 나중에 지워지거나 다른 파일을 가리키게 돼도 fd의 참조는 영향을 받지 않는다고 설명합니다. fd는 이름이 아니라 **열 때 찾은 inode**를 붙잡기 때문입니다. 그리고 [unlink(2)](https://man7.org/linux/man-pages/man2/unlink.2.html)에 따르면 마지막 이름이 지워져도 누군가 열고 있으면 파일은 남습니다.
 
-도입의 장면이 여기서 풀립니다. 사람이 `cat`으로 확인할 때는 경로를 새로 열어 `DEBUG`를 봅니다. 앱은 지워진 `INFO`를 읽습니다. **둘 다 맞게 읽었지만 다른 파일을 읽었습니다.**
+도입의 앱이 방식 C였다면 장면이 여기서 풀립니다. 사람이 `cat`으로 확인할 때는 경로를 새로 열어 `DEBUG`를 봅니다. 앱은 지워진 `INFO`를 읽습니다. **둘 다 맞게 읽었지만 다른 파일을 읽었습니다.** 환경변수(A)와 메모리(E)도 겉으로는 똑같아 보이지만 이유가 다릅니다. 6장에서 다룹니다.
 
 <h2 id="subpath">5. 옛 파일에 고정된 subPath 마운트</h2>
 
 방식 D의 코드는 B와 똑같이 매번 경로를 새로 엽니다. 그런데도 `INFO`였습니다. 차이는 마운트에 있습니다.
 
 ```yaml
+# B 컨테이너: 디렉터리
 volumeMounts:
-# B: 디렉터리
 - name: config
   mountPath: /config
-# D: 파일 하나
+---
+# D 컨테이너: 파일 하나
+volumeMounts:
 - name: config
   mountPath: /config/log_level
   subPath: log_level
@@ -168,14 +173,16 @@ A와 E는 파일을 더 보지 않습니다. 환경변수는 컨테이너가 시
 | 감시 방법 | EKS | kind | 왜 |
 |---|---|---|---|
 | 파일의 쓰기 이벤트(`MODIFY`, `CLOSE_WRITE`)만 | 0/30 | 0/30 | 옛 파일에 쓰는 일이 없음 |
-| 파일의 모든 이벤트, 감시를 다시 걸지 않음 | 0/30 | 0/30 | 첫 교체 때 옛 파일과 함께 감시도 사라짐 |
+| 파일의 이벤트(읽기 제외), 감시를 다시 걸지 않음 | 0/30 | 0/30 | 첫 교체 때 옛 파일과 함께 감시도 사라짐 |
 | 디렉터리, 파일 이름 `log_level`만 | 0/30 | 0/30 | 이벤트의 이름이 `log_level`이 아니라 `..data` |
-| 파일의 모든 이벤트, 사라지면 다시 걸기 | 30/30 | 30/30 | 새 파일에 다시 감시를 검 |
+| 파일의 이벤트(읽기 제외), 사라지면 다시 걸기 | 30/30 | 30/30 | 새 파일에 다시 감시를 검 |
 | **디렉터리, `..data`로 이름이 바뀔 때(`MOVED_TO`)** | 30/30 | 30/30 | 교체 순간을 직접 봄 |
 
 두 번째가 특히 고약합니다. **첫 변경은 성공하고 두 번째부터 조용히 멈춥니다.** 한 번만 시험하면 통과합니다. 옛 파일이 지워지면 커널이 감시를 없애고 `IN_IGNORED`를 보내는데, 이때 다시 걸지 않으면 감시 대상이 없는 상태로 남습니다. 파일 감시 리로드는 **두 번 연속 바꿔서** 시험하세요.
 
-디렉터리의 `..data`를 보는 방법은 atomic_writer.go의 주석이 안내하는 방법이기도 합니다. 새 파일이 보인 시각과 이 감시가 새 값을 읽은 시각의 차이는 EKS에서 중앙값 1밀리초 미만였습니다.
+네 번째의 30/30에는 조건이 있습니다. 감시 프로그램에는 다른 컨테이너와 겹치지 않는 전용 볼륨을 줬습니다. 4장에서 봤듯이 누군가 옛 파일을 열고 있으면 이름이 지워져도 파일은 남습니다. 그동안에는 삭제가 끝나지 않아 `IN_IGNORED`도 오지 않고, 이 신호를 기다려 다시 거는 코드는 다음 변경을 놓칠 수 있습니다. 이 경우는 클러스터에서 재지 않았습니다. 디렉터리에서 `..data`를 보는 방법은 옛 파일이 지워지기를 기다리지 않으므로 이 문제가 없습니다.
+
+디렉터리의 `..data`를 보는 방법은 atomic_writer.go의 주석이 안내하는 방법이기도 합니다. 새 파일이 보인 시각과 이 감시가 새 값을 읽은 시각의 차이는 두 환경의 60회 모두 5밀리초 안이었습니다. 파일을 5밀리초마다 확인했으므로 그보다 작은 차이는 구분할 수 없습니다.
 
 <h2 id="restart">8. 컨테이너만 재시작한 결과</h2>
 
@@ -188,7 +195,7 @@ A와 E는 파일을 더 보지 않습니다. 환경변수는 컨테이너가 시
 | kind, 새 파일이 보인 뒤 | 새 값 3/3 | 새 값 3/3 | 새 값 3/3 | 새 값 3/3 |
 | kind, 변경 직후 | 새 값 3/3 | 새 값 3/3 | 새 값 3/3 | 새 값 3/3 |
 
-환경변수와 `subPath`까지 모두 새 값이 됐습니다. kubelet은 컨테이너를 다시 시작할 때 환경변수를 새로 만들고, [subpath_linux.go](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/volume/util/subpath/subpath_linux.go)에서 기존 마운트가 지금 경로의 파일과 다르면 풀고 다시 붙입니다(v1.37.0과 v1.37.4의 이 파일은 같습니다). 변경 직후 곧바로 종료한 경우에도 새 값이었습니다.
+환경변수와 `subPath`까지 모두 새 값이 됐습니다. kubelet은 컨테이너를 다시 시작할 때 환경변수를 새로 만들고([kubelet_pods.go](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/kubelet/kubelet_pods.go#L768)), [subpath_linux.go](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/volume/util/subpath/subpath_linux.go)에서 기존 마운트가 지금 경로의 파일과 다르면 풀고 다시 붙입니다(v1.37.0과 v1.37.4의 이 파일은 같습니다). 변경 직후 곧바로 종료한 경우에도 새 값이었습니다.
 
 그러니 이전 값이 붙어 있는 곳은 Pod가 아니라 **실행 중인 컨테이너**입니다. 뒤집어 보면 주의할 점이 됩니다. ConfigMap을 바꾸고 재시작을 미뤄 두면, 우연히 죽었다 살아난 컨테이너만 새 값으로 동작해 **같은 Deployment 안에서 설정이 섞일 수 있습니다.** 운영에서 컨테이너를 일부러 죽이는 것보다 다음 장의 `rollout restart`가 안전합니다. 순서대로 바꾸고 준비 상태를 확인하기 때문입니다.
 
@@ -201,7 +208,7 @@ A와 E는 파일을 더 보지 않습니다. 환경변수는 컨테이너가 시
 - **정리 후 종료**: `preStop`에서 10초 대기한 뒤, 처리 중인 요청을 마치고 종료
 - **리로드**: 재시작 없이 `..data` 변경을 0.1초마다 확인해 다시 읽기
 
-| 방법 | 환경 | 실패 / 전체 요청 | 회차별 실패 | 모든 응답이 새 값이 되기까지 |
+| 방법 | 환경 | 실패 / 전체 요청 | 회차별 실패 | 마지막 이전 값 응답까지 |
 |---|---|---|---|---|
 | 바로 종료 후 재시작 | EKS | **730** / 60,000 | 137·136·168·139·150 | 7.3~8.3초 |
 | 바로 종료 후 재시작 | kind | **818** / 60,000 | 165·174·169·156·154 | 6.4~8.7초 |
@@ -210,9 +217,11 @@ A와 E는 파일을 더 보지 않습니다. 환경변수는 컨테이너가 시
 | 리로드 | EKS | **0** / 70,360 | 0·0·0·0·0 | 36.8~54.7초 |
 | 리로드 | kind | **0** / 73,629 | 0·0·0·0·0 | 42.1~61.1초 |
 
-readiness 프로브가 있어도 바로 종료하면 요청이 실패했습니다. Pod가 종료되는 일과 각 노드가 그 Pod로 보내기를 멈추는 일이 **동시에** 진행되기 때문입니다. 이미 죽은 Pod로 요청이 가는 틈이 생깁니다. `preStop`에서 잠시 기다리면 새 요청이 끊긴 다음에 종료합니다. 다만 이 실험은 `preStop`과 앱의 종료 처리를 함께 바꿨으므로, 둘 중 어느 쪽이 얼마나 기여했는지는 나누어 재지 않았습니다.
+마지막 열은 ConfigMap 변경이 끝난 때부터 이전 값을 돌려준 마지막 요청이 출발한 때까지이고, 실패한 요청은 빠져 있습니다. 그래서 '바로 종료'가 조금 빨라 보이지만, 마지막 실패 요청은 EKS에서 8.5~9.4초, kind에서 7.7~9.9초에 출발했습니다. 교체 없이 60초 동안 보낸 대조군은 환경마다 12,000건 중 실패가 0건이었습니다.
 
-리로드도 실패가 0건이었지만 대가가 있습니다. 새 값으로 넘어가는 시점이 kubelet 동기화에 달려 있어서 `rollout restart`보다 늦었고, **두 Pod의 시점이 서로 달랐습니다.** EKS에서 이전 값과 새 값이 섞여 나온 시간은 재시작이 회차마다 4~5초, 리로드가 2~34초였습니다. 모든 Pod가 같은 값을 써야 하는 설정이라면 리로드가 된다는 이유만으로 고르면 안 됩니다.
+readiness 프로브가 있어도 바로 종료하면 요청이 실패했습니다. Pod가 종료되는 일과 각 노드가 그 Pod로 보내기를 멈추는 일이 **동시에** 진행되기 때문입니다. 이미 죽은 Pod로 요청이 가는 틈이 생깁니다. `preStop`에서 잠시 기다리면 새 요청이 끊길 시간을 벌 수 있습니다. 다만 이 실험은 `preStop`과 앱의 종료 처리를 함께 바꿨으므로, 둘 중 어느 쪽이 얼마나 기여했는지는 나누어 재지 않았습니다.
+
+리로드도 실패가 0건이었지만 대가가 있습니다. 새 값으로 넘어가는 시점이 kubelet 동기화에 달려 있어서 `rollout restart`보다 늦었고, **두 Pod의 시점이 서로 달랐습니다.** EKS에서 이전 값과 새 값이 섞여 나온 시간은 재시작이 회차마다 4~5초, 리로드가 2~34초였습니다. 어느 쪽이든 이전 값과 새 값이 함께 나오는 시간이 있었습니다. 두 값이 잠시라도 섞이면 안 되는 설정이라면 리로드도 `rollout restart`도 그 자체로는 답이 아닙니다.
 
 `preStop` 10초는 이 실험에서 충분했던 값입니다. 권장값이 아니니 자기 서비스에서 부하를 주며 확인하세요.
 
@@ -222,20 +231,22 @@ readiness 프로브가 있어도 바로 종료하면 요청이 실패했습니�
 
 | 읽기 방식 | 필요한 일 | 할 일 |
 |---|---|---|
-| B. 볼륨 파일을 쓸 때마다 다시 열기 | **기다리면 됨** | 기본 설정에서 최대 약 90초(소스 코드 기준, 실측 최대 83초). 급하면 Pod의 annotation 변경 |
+| B. 볼륨 파일을 쓸 때마다 다시 열기 | **기다리면 됨** | 기본 설정에서 대개 90초 안(소스 코드의 간격 기준, 실측 최대 83초). 동기화가 실패하거나 밀리면 더 걸림. 급하면 Pod의 annotation 변경 |
 | E. 시작할 때 읽고, 리로드 기능 있음 | **리로드 필요** | Pod 안의 파일이 바뀐 뒤 신호 전송. 자동 감시라면 디렉터리의 `..data` 감시 |
 | C. 파일을 열어 둔 채 계속 읽기 | **리로드 필요** | 닫고 다시 열게 함. 그런 기능이 없으면 재시작 |
 | E. 시작할 때 읽고, 리로드 기능 없음 | **재시작 필요** | `kubectl rollout restart` |
 | A. 환경변수 | **재시작 필요** | `kubectl rollout restart` |
 | D. `subPath` 마운트 | **재시작 필요** | `kubectl rollout restart`. 자주 바꾼다면 디렉터리 마운트로 변경 |
 
-어떤 방식인지 모르겠다면 새 파일이 보인 뒤에 컨테이너에서 세 가지를 확인합니다. 앱의 프로세스 번호가 1이라고 가정했습니다.
+재시작이 필요한 줄을 골랐다면 `rollout restart` 전에 9장의 `preStop`과 종료 처리부터 확인하세요. 9장에서 바로 종료하는 앱은 `rollout restart` 중에 요청을 잃었습니다. `immutable: true`인 ConfigMap은 값을 바꿀 수 없으니 이 표가 아니라 새 ConfigMap을 만들어 Pod가 그것을 쓰게 해야 합니다([문서](https://kubernetes.io/docs/concepts/configuration/configmap/#configmap-immutable)).
+
+어떤 방식인지 모르겠다면 ConfigMap을 바꾸고 90초 넘게 기다린 뒤 컨테이너에서 세 가지를 확인합니다. 앱의 프로세스 번호가 1이고 이미지에 셸이 있다고 가정했습니다. 컨테이너가 여럿이면 `-c <컨테이너>`를 붙이세요.
 
 ```bash
-# 새 값이면 볼륨은 정상, 이전 값이면 D
+# 새 값이면 볼륨은 정상, 이전 값이면 D를 의심
 kubectl exec <pod> -- cat /config/log_level
 # C: 지워진 파일을 열고 있는가
-kubectl exec <pod> -- sh -c 'ls -l /proc/1/fd | grep deleted'
+kubectl exec <pod> -- sh -c 'ls -l /proc/1/fd | grep "/config.*deleted"'
 # D: //deleted가 붙어 있는가
 kubectl exec <pod> -- grep /config /proc/1/mountinfo
 ```
@@ -247,13 +258,17 @@ kubectl exec <pod> -- grep /config /proc/1/mountinfo
 
 <h2 id="scope">11. 측정 범위와 정리</h2>
 
-**측정한 것.** 지연은 환경마다 30회, annotation 방법은 환경마다 10회, 컨테이너 재시작은 환경마다 6회, 부하 실험은 환경과 방법마다 5회(회차당 60~90초)입니다. P95는 30개 중 29번째로 작은 값이라 표본 하나에 크게 흔들립니다. 회차마다 동기화 직후부터 5~95초를 기다렸으므로 변경 시점이 동기화 주기 안에 완전히 고르게 퍼지지는 않았습니다. 간격이 60~90초로 고르다고 놓고 계산하면, 아무 때나 바꿀 때의 중앙값은 이 방식보다 약 6초 짧은 38초쯤입니다(측정이 아닌 계산). 최소와 최대의 범위는 달라지지 않습니다. 두 환경은 같은 난수 순서를 썼습니다. 지연 측정이 도는 동안 앞부분에서는 같은 노드에서 부하 실험도 함께 돌았습니다. `syncFrequency`를 10초로 바꾼 실험은 kind에서만 했습니다.
+**측정한 것.** 지연은 환경마다 노드 하나에 띄운 Pod 하나에서 쟀습니다. 횟수는 지연이 환경마다 30회, annotation 방법은 환경마다 10회, 컨테이너 재시작은 환경마다 6회, 부하 실험은 환경과 방법마다 5회(회차당 60~90초)입니다.
+
+**표본의 한계.** P95는 30개 중 29번째로 작은 값이라 표본 하나에 크게 흔들립니다. 회차마다 동기화 직후부터 5~95초를 기다렸으므로 변경 시점이 동기화 주기 안에 완전히 고르게 퍼지지는 않았습니다. 간격이 60~90초로 고르다고 놓고 계산하면, 아무 때나 바꿀 때의 중앙값은 이 방식보다 약 6초 짧은 38초쯤입니다(측정이 아닌 계산). 최소와 최대의 범위는 달라지지 않습니다. 두 환경은 같은 난수 순서를 썼습니다.
+
+**함께 돌린 실험.** 시간을 줄이려고 지연 측정의 앞부분에서 같은 클러스터에 부하 실험을 함께 돌렸고, EKS에서는 컨테이너 재시작 실험의 일부도 겹쳤습니다. `syncFrequency`를 10초로 바꾼 실험은 kind에서만, kind의 지연 측정이 도는 동안 다른 노드에서 했습니다.
 
 **측정하지 않은 것.** Pod나 ConfigMap이 아주 많은 노드, `Watch`가 아닌 캐시 방식, `immutable` ConfigMap, Secret과 projected 볼륨, Windows 노드, EKS Auto Mode와 Fargate, 연결을 재사용하는 클라이언트, 로드 밸런서를 거치는 요청은 재지 않았습니다. 앱은 모두 시험용 Python 프로그램입니다. 실제 프레임워크나 로깅 라이브러리가 A~E 중 무엇인지는 그 제품의 문서나 `/proc`에서 확인해야 합니다.
 
 **버린 결과.** 부하 실험의 첫 시도는 부하 생성기가 출발지 포트를 너무 빨리 재사용해, 교체와 무관한 타임아웃이 섞였습니다. 포트를 순서대로 쓰게 고친 뒤 처음부터 다시 쟀습니다. 자세한 내용은 [데이터 폴더](/assets/data/configmap-stale-value/)에 적었습니다.
 
-**정리와 비용.** kind 클러스터와 EKS 클러스터, 노드 그룹, 시작 템플릿, IAM 역할 2개를 지우고, 조회가 not found를 돌려주는 것까지 확인했습니다([teardown.txt](/assets/data/configmap-stale-value/eks/teardown.txt)). EKS 클러스터 약 1.2시간($0.10/시간)과 t4g.medium 2대 약 0.9시간($0.0416/시간)으로 계산한 비용은 디스크와 이미지 내려받기를 더해도 약 $0.3 이하입니다.
+**정리와 비용.** kind 클러스터와 EKS 클러스터, 노드 그룹, 시작 템플릿, IAM 역할 2개를 지우고, 조회가 not found를 돌려주는 것까지 확인했습니다([teardown.txt](/assets/data/configmap-stale-value/eks/teardown.txt)). EKS 클러스터 약 1.2시간($0.10/시간)과 t4g.medium 2대 약 0.9시간($0.0416/시간)으로 계산한 비용은 디스크와 이미지 내려받기를 더해도 $0.3 이하입니다.
 
 <h2 id="refs">12. 참고 자료</h2>
 
