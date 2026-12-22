@@ -43,7 +43,7 @@ LLM API를 쓰는 가장 쉬운 방법은 제공사 키를 발급받아 앱마�
 |---|---|---|
 | 2023년 3월 | 삼성전자 DS 부문이 챗GPT를 허용한 뒤 20일이 안 돼 설비정보 2건, 회의내용 1건이 입력됐다고 이코노미스트가 보도 | 밖으로 보내는 내용을 살필 지점이 없음 |
 | 2026년 2월 | 스타트업의 키가 도용돼 이틀 만에 $82,314.44가 청구됐다고 The Register가 보도 | 키 하나가 지갑이 되고, 정해 둔 금액에서 멈추는 장치가 없음 |
-| 2026년 2월 | 보안 회사 Truffle Security가 공개 웹에서 Gemini에 쓸 수 있는 Google 키 2,863개를 발견했다고 발표 | 키가 웹페이지와 코드에 흩어짐 |
+| 2026년 2월 | 보안 회사 Truffle Security가 공개 웹에서 Gemini에 쓸 수 있는 Google 키 2,863개를 발견했다고 발표 | 공개해도 된다고 안내받아 웹페이지에 넣은 키가 나중에 Gemini 접근 권한까지 얻음 |
 | 2026년 11월 | 도용된 LLM 접근권을 쓰거나 되파는 공격을 Google이 분석. 하루 피해가 $100,000를 넘은 사례와 누적 $1,000,000에 이른 조직을 소개 | 모델 접근권이 거래 대상이 됨 |
 
 게이트웨이가 있었다면 이 사고들을 막았을 것이라고 말할 수는 없습니다. 제공사 키가 이미 밖으로 나갔다면 공격자는 게이트웨이를 거치지 않고 제공사를 바로 부르면 됩니다. 말할 수 있는 것은 더 좁습니다. 앱에 제공사 키를 나눠 줄 필요가 줄고, 호출자마다 한도와 기록을 둘 수 있습니다.
@@ -69,11 +69,13 @@ LLM 게이트웨이를 한 문장으로 줄이면 "모델로 가는 문을 하�
 - **요청 수와 비용이 비례하지 않습니다.** 같은 한 번의 호출도 입력과 출력의 토큰 수에 따라 값이 달라집니다.
 - **응답이 끝나야 비용을 압니다.** 그래서 한도를 정확히 지키기 어렵습니다. 3절에서 다룹니다.
 - **응답이 조금씩 흘러나옵니다.** 출력을 검사하려면 모았다가 보내거나 나눠서 검사해야 합니다. 예를 들어 Cloudflare AI Gateway의 DLP(민감정보 유출 방지)는 스트리밍 응답을 모두 모은 뒤 검사하므로 첫 글자가 늦게 나옵니다.
-- **제공사마다 모델 이름과 API 형식이 다릅니다.** Bedrock Gateway는 이름을 별칭으로 맞춰 주지만 요청과 응답의 형식은 바꾸지 않습니다. 형식 변환은 제품마다 다릅니다.
+- **제공사마다 모델 이름과 API 형식이 다릅니다.** Bedrock Gateway는 이름을 별칭으로 맞춰 주지만 요청과 응답의 형식은 [바꾸지 않습니다](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-send-requests.html). 형식 변환은 제품마다 다릅니다.
 
 <h2 id="limit">3. $100 한도가 $108이 되는 이유</h2>
 
-LLM 요청의 값은 응답이 끝나야 정해집니다. 그래서 Bedrock Gateway는 잔액이 마이너스가 아니면 요청을 먼저 들여보내고, 응답이 나오는 동안 비용을 빼고, 끝나면 정산합니다. 남은 금액보다 비싼 요청도 끝까지 처리되고 잔액은 마이너스가 됩니다. 그다음 요청은 잔액이 다시 0 이상으로 채워질 때까지 `429 gateway_spending_limit_exceeded`로 거부됩니다.
+LLM 요청의 값은 응답이 끝나야 정해집니다. 그래서 Bedrock Gateway는 한도에 여유가 있으면 요청을 먼저 들여보내고, 응답이 나오는 동안 비용을 빼고, 끝나면 정산합니다. 남은 금액보다 비싼 요청도 끝까지 처리되고 잔액은 마이너스가 됩니다. 그다음 요청은 잔액이 다시 0 이상으로 채워질 때까지 `429 gateway_spending_limit_exceeded`로 거부됩니다.
+
+여유가 있는지는 잔액이 아니라 headroom으로 [판단합니다](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-spend.html). 잔액에서 방금 들어온 요청들의 사용량 추정치를 잠깐 뺀 값입니다. 그래서 요청이 몰린 뒤 몇 초 동안은 잔액이 남아 있어도 같은 `429`가 날 수 있습니다.
 
 AWS 문서의 예시는 이렇습니다. 하루 $100 한도에서 $8를 넘긴 채 하루가 끝나면, 다음 날 채워지는 $100에서 $8를 먼저 갚고 $92가 남습니다. 첫날 실제로 쓴 돈은 $108입니다. $108은 문서에 있는 숫자가 아니라 $100와 $8를 더한 값입니다.
 
@@ -107,7 +109,7 @@ AWS 문서의 예시는 이렇습니다. 하루 $100 한도에서 $8를 넘긴 �
 
 옮겨 쓸 때 볼 곳은 세 군데입니다.
 
-- **`group_by`가 잔액을 나누는 기준입니다.** `identity.caller_id`는 정책의 인증 부분에서 정한 이름표입니다. 이 이름표를 `aws:PrincipalArn`에 연결했다면 같은 IAM 역할을 쓰는 사람들은 $25를 나눠 씁니다. 사람마다 주려면 ID 공급자가 정하는 고정 태그나 토큰의 사용자 식별자를 써야 합니다. 역할을 맡는 사람이 고를 수 있는 세션 이름은 피해야 합니다. 이름을 바꿀 때마다 새 잔액이 생깁니다.
+- **`group_by`가 잔액을 나누는 기준입니다.** `identity.caller_id`는 정책의 인증 부분에서 정한 이름표입니다. 이 이름표를 `aws:PrincipalArn`에 연결했다면 같은 IAM 역할을 쓰는 사람들은 $25를 나눠 씁니다. 사람마다 주려면 ID 공급자가 정하는 고정 태그나 인증 토큰의 사용자 식별자를 써야 합니다. 역할을 맡는 사람이 고를 수 있는 세션 이름은 피해야 합니다. 이름을 바꿀 때마다 새 잔액이 생깁니다.
 - **`"period": "day"`는 00:00 UTC에 새로 시작합니다.** 한국 시간으로 바꾸면 오전 9시입니다. 자정에 맞추려면 문서에 나온 `"period": "P1D"`와 `starts` 조합을 씁니다.
 - **단위는 달러 또는 요청 수입니다.** 토큰 수로는 한도를 걸 수 없습니다. `limits`는 필수 항목이 아니므로, 적지 않은 정책에는 한도가 없습니다.
 
@@ -119,9 +121,9 @@ AWS 문서의 예시는 이렇습니다. 하루 $100 한도에서 $8를 넘긴 �
 
 | 숫자 | 어디서 보나 | 쓰임 | 주의할 점 |
 |---|---|---|---|
-| 한도에서 뺀 금액 | 응답 헤더 `x-amzn-gateway-limit-remaining`에 나오는 남은 금액. 잔액만 따로 조회하는 API는 없음 | 요청을 멈추는 기준 | 공개 온디맨드 가격으로 계산. 가격표에 없는 Bedrock 모델은 기본 단가를 쓰며, 그 표시가 응답 헤더와 로그에 없음 |
+| 한도에서 뺀 금액 | 응답 헤더 `x-amzn-gateway-limit-remaining`에 나오는 headroom(3절). 이번 요청의 비용을 빼기 전 값이고, 0 아래로는 표시되지 않음. 잔액만 따로 조회하는 API는 없음 | 요청을 멈추는 기준 | 공개 온디맨드 가격으로 계산. 가격표에 없는 Bedrock 모델은 기본 단가를 쓰며, 그 표시가 응답 헤더와 로그에 없음 |
 | 로그를 더한 금액 | 요청 로그의 `bedrock.request.cost` | 팀이나 사람별로 나눠 보기 | [달러 한도가 센 요청에만 남음](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-monitoring-logs.html). 요청 수 한도만 있으면 이 값이 없음. 빠진 기록이 있을 수 있어 문서는 정확한 잔액이 아니라 하한으로 보라고 안내 |
-| 청구액 | Cost and Usage Report 2.0 | 회계와 정산 | 나타나기까지 최대 24시간. IAM 주체별로 나눌 수 있지만 OAuth 토큰의 사용자별로는 나뉘지 않음 |
+| 청구액 | Cost and Usage Report 2.0 | 회계와 정산 | 나타나기까지 최대 24시간. IAM 주체별로 나눌 수 있지만 OAuth 토큰의 사용자별로는 [나뉘지 않음](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-manage-usage.html) |
 
 외부 제공사의 모델을 붙일 때는 한 가지를 더 확인해야 합니다. 정책이 가리키는 단가표(rate card)에 그 모델의 가격이 없으면 $0로 계산되고, 달러 한도는 그 모델을 막지 못합니다.
 
@@ -170,16 +172,16 @@ Bedrock Gateway 안내서에는 "기존 개인정보 Guardrail을 어떻게 유�
 
 | 자리 | 할 일 | 남는 위험 |
 |---|---|---|
-| 앱, 보내기 전 | 필요 없는 항목 빼기, 값을 토큰으로 바꾸기, `ApplyGuardrail` 입력 검사 | 탐지가 놓친 값, `ApplyGuardrail`에 전달되는 원문 |
+| 앱, 보내기 전 | 필요 없는 항목 빼기, 값을 `[PERSON_1]` 같은 대체 표시로 바꾸기, `ApplyGuardrail` 입력 검사 | 탐지가 놓친 값, `ApplyGuardrail`에 전달되는 원문 |
 | 게이트웨이 | 신원 확인, 모델 제한, 한도, 사용 기록 | 본문 기록을 켜면 받은 글이 쌓임 |
-| 앱, 받은 뒤 | 출력 검사, 토큰을 원래 값으로 되돌리기 | 스트리밍 응답이 늦어짐 |
+| 앱, 받은 뒤 | 출력 검사, 대체 표시를 원래 값으로 되돌리기 | 스트리밍 응답이 늦어짐 |
 | 로그 | 본문 끄기, 접근 제한, 보관 기간 정하기 | `metadata`와 이름표에 섞인 개인정보 |
 
 국내에서 쓸 때는 두 가지를 더 확인해야 합니다. 첫째, Guardrails 문서의 내장 개인정보 목록에서 한국 주민등록번호 항목을 찾지 못했습니다. 이런 번호는 정규식으로 직접 추가해야 합니다. 둘째, 이 필터는 도구 호출 인자처럼 검사하지 않는 부분이 있습니다. 모델이 고객의 이메일을 도구 인자로 넘기면 가려지지 않습니다.
 
 모델마다 다른 보관 조건도 봐야 합니다. Bedrock의 일부 모델은 입력과 출력을 사람이 검토할 수 있게 하는 것을 이용 조건으로 둡니다. 게이트웨이 로그를 꺼도 이 조건은 바뀌지 않습니다.
 
-그렇다면 앱에서는 얼마나 잘 가릴 수 있을까요. [금융 문서 개인정보 마스킹을 다룬 글](/pii-masking-decision-models/)에서는 문서를 분석 LLM에 넘기기 전에 개인정보를 토큰으로 바꾸는 단계를 측정했습니다. 미세 조정한 Gemma 4는 검사를 통과한 합성 문서에 있던 개인정보 3,428개 가운데 3,423개를 완전히 가렸습니다(99.85%). 뒤집어 보면 5개는 완전히 가리지 못했습니다. 그 글의 파이프라인이 Guardrails 검사를 한 번 더 두는 것도 이 때문입니다. 게이트웨이의 한도와 기록은 이 단계를 대신하지 않고, 그 뒤에 놓입니다.
+그렇다면 앱에서는 얼마나 잘 가릴 수 있을까요. [금융 문서 개인정보 마스킹을 다룬 글](/pii-masking-decision-models/)에서는 문서를 분석 LLM에 넘기기 전에 개인정보를 대체 표시로 바꾸는 단계를 측정했습니다. 미세 조정한 Gemma 4는 검사를 통과한 합성 문서에 있던 개인정보 3,428개 가운데 3,423개를 완전히 가렸습니다(99.85%). 뒤집어 보면 5개는 완전히 가리지 못했습니다. 그 글의 파이프라인이 Guardrails 검사를 한 번 더 두는 것도 이 때문입니다. 게이트웨이의 한도와 기록은 이 단계를 대신하지 않고, 그 뒤에 놓입니다.
 
 <h2 id="regulation">7. 공공·금융 규제에서 확인할 것</h2>
 
@@ -192,6 +194,8 @@ Bedrock Gateway 안내서에는 "기존 개인정보 Guardrail을 어떻게 유�
 공공과 금융 모두 데이터가 어디에서 처리되는지를 묻습니다. 그런데 Bedrock Gateway는 Bedrock 모델을 여러 리전을 묶은 추론 프로파일로만 제공하고, 고를 수 있는 지역 묶음에 한국만 있는 항목은 없습니다. 게이트웨이의 CloudTrail 기록으로는 요청이 실제로 처리된 리전을 알 수 없습니다. 지원 리전 목록은 공개 문서에서 찾지 못했습니다.
 
 그래서 아래 내용은 처리 지역을 한국으로 한정할 수 없다는 전제로 읽는 편이 안전합니다. 본문 기록을 켰다면 로그가 쌓이는 곳도 함께 봅니다. 요청 로그의 S3 버킷은 게이트웨이와 같은 리전에 둡니다.
+
+**외부 제공사로 보낸 요청은 AWS를 떠납니다.** 프롬프트와 응답이 AWS 밖으로 나가고, 그 제공사의 약관과 데이터 보관 조건이 [적용됩니다](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-routing.html). Bedrock의 데이터 보호는 Bedrock 모델이 처리한 요청에만 해당합니다. 별칭 하나에 Bedrock과 외부 제공사를 함께 넣으면 failover나 가중치 분배로도 요청이 밖으로 나갈 수 있습니다. AWS 안에 두어야 하는 요청이라면 그 별칭에는 예비 제공사까지 Bedrock만 넣어야 합니다.
 
 ### 공공기관
 
@@ -215,9 +219,9 @@ Bedrock Gateway 안내서에는 "기존 개인정보 Guardrail을 어떻게 유�
 
 **지정받을 때 보안대책도 따라옵니다.** 「금융분야 인공지능 가이드라인」이 든 예시에는 입출력 내역을 포함한 로그 기록, 개인신용정보 같은 중요 정보의 입력 방지, 이용자의 요청 횟수 제한이 있습니다. 로그와 횟수 제한은 게이트웨이가 일부를 맡을 수 있습니다. 중요 정보의 입력을 막는 일은 앱에 남습니다.
 
-**모델을 바꿀 때도 절차가 있습니다.** 2026년 4월 15일부터 단순한 모델 변경은 서면확인으로 줄었지만, 보안 영향이 크면 기존 변경 절차를 따릅니다. 게이트웨이에서 별칭이 가리키는 모델을 쉽게 바꿀 수 있어도 이 절차가 먼저입니다. Responses API에서 failover를 쓴다면, 장애 때 요청을 넘길 제공사도 미리 정해 두는 편이 안전합니다.
+**모델을 바꿀 때도 절차가 있습니다.** 2026년 4월 15일 금융위원회가 [발표한 혁신금융서비스 변경 절차](https://www.fsc.go.kr/no010101/86712)는 금융보안원이 서면확인서를 보고 보안 영향을 세 단계로 나눕니다. 경미하면 바로 출시할 수 있습니다. 시스템 구성은 그대로여도 답변이 크게 달라지는 "보통"이면 자체 보안대책을 내고 금융보안원의 평가를 거칩니다. 보안체계 자체가 바뀌는 "상당"이면 기존 변경 절차를 따릅니다. 게이트웨이에서 별칭이 가리키는 모델을 쉽게 바꿀 수 있어도 이 절차가 먼저입니다. Responses API에서 failover를 쓴다면, 장애 때 요청을 넘길 제공사도 미리 정해 두는 편이 안전합니다.
 
-**가동기록은 1년 이상 보존합니다.** 접속에 성공했는지와 상관없이 자동으로 남겨야 합니다(제13조 제1항 제9호). 5절에서 본 것처럼 인증에 실패한 요청은 게이트웨이 요청 로그에 없으므로, 이 로그만으로 요건을 채우기는 어렵습니다.
+**가동기록은 1년 이상 보존합니다.** 접속에 성공했는지와 상관없이 자동으로 남겨야 합니다(전자금융감독규정 제13조 제1항 제9호). 5절에서 본 것처럼 인증에 실패한 요청은 게이트웨이 요청 로그에 없으므로, 이 로그만으로 요건을 채우기는 어렵습니다.
 
 제도는 바뀌는 중입니다. 금융위원회는 2026년 11월 5일 망분리 규제 전면해제 TF를 구성한다고 발표했습니다. 실제 도입 전에는 그 시점의 규정을 다시 확인해야 합니다.
 
@@ -253,7 +257,7 @@ EU에서 서비스한다면 **EU AI Act**도 확인해야 합니다. 고위험 A
 
 **게이트웨이가 멈추면 앱도 멈춥니다.** 확인할 수 없을 때 어느 쪽으로 실패할지는 제품마다 다릅니다. Bedrock Gateway는 한도를 확인할 수 없으면 `503 admission_unavailable`로 요청을 거부합니다. 비용을 지키는 쪽입니다. AgentCore Gateway의 rate limit은 기본적으로 요청을 통과시킵니다. 서비스를 지키는 쪽입니다. 어느 쪽이 맞는지는 업무에 따라 다르므로 고르기 전에 정해야 합니다.
 
-**장애 대비는 저절로 되지 않습니다.** Bedrock Gateway의 재시도, 다른 제공사로 넘기기(failover), 고장 난 제공사 차단(circuit breaker)은 모두 기본으로 꺼져 있습니다. failover는 다른 모델로 바꾸는 기능이 아니라 같은 모델을 다른 제공사에 한 번 보내는 기능입니다. 이 기능은 [Responses API 요청에만 적용됩니다](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-reliability.html). Messages나 Chat Completions로 보낸 요청은 다른 제공사로 넘어가지 않습니다.
+**장애 대비는 저절로 되지 않습니다.** Bedrock Gateway의 재시도, 다른 제공사로 넘기기(failover), 고장 난 제공사 차단(circuit breaker)은 모두 기본으로 꺼져 있습니다. failover는 다른 모델로 바꾸는 기능이 아니라 같은 모델을 다른 제공사에 한 번 보내는 기능입니다. 이 기능은 [Responses API 요청에만 적용됩니다](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-reliability.html). Messages나 Chat Completions로 보낸 요청은 다른 제공사로 넘어가지 않습니다. 예비 제공사가 외부 회사라면 장애 때 프롬프트와 응답이 AWS 밖으로 나갑니다(7절).
 
 **옆문이 남습니다.** 게이트웨이를 거치지 않는 직접 호출은 한도와 기록 밖에 있습니다. AWS의 [게이트웨이 IAM 문서](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-iam.html)에 직접 호출을 막는 정책 예시가 있습니다. 적용하기 전에 시험용 역할에서 앱이 쓰는 모든 직접 호출 경로가 거부되고, 게이트웨이를 지나는 호출은 통과하는지 확인해야 합니다.
 
@@ -310,7 +314,7 @@ Bedrock Gateway를 고른다면 앱이 쓰는 API도 먼저 봅니다. Anthropic
 **Amazon Bedrock**
 
 - [Amazon Bedrock Gateway 프리뷰 발표](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/) (2026년 12월)
-- 사용 설명서: [처리 순서](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway.html), [한도](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-spend.html), [인증과 이름표](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-authentication.html), [정책](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-policies.html), [IAM](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-iam.html), [라우팅](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-routing.html), [안정성](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-reliability.html), [할당량](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-quotas.html), [모니터링](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-monitoring.html), [요청 로그](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-monitoring-logs.html), [IAM 주체별 비용](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-cost-by-principal.html), [오류 코드](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-troubleshooting.html), [안내서](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-gateway-guide.html)
+- 사용 설명서: [처리 순서](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway.html), [한도](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-spend.html), [인증과 이름표](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-authentication.html), [정책](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-policies.html), [요청 보내기](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-send-requests.html), [사용량 관리](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-manage-usage.html), [IAM](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-iam.html), [라우팅](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-routing.html), [안정성](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-reliability.html), [할당량](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-quotas.html), [모니터링](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-monitoring.html), [요청 로그](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-monitoring-logs.html), [IAM 주체별 비용](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-cost-by-principal.html), [오류 코드](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-troubleshooting.html), [안내서](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-gateway-guide.html)
 - [모델 호출 로그](https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html), [Guardrails 민감정보 필터](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html), [ApplyGuardrail API](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html), [Guardrails 교차 리전 추론](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region.html), [데이터 보관](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html)
 - [CloudTrail Event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html), [AWS Security Blog: 프롬프트 인젝션 대응](https://aws.amazon.com/blogs/security/safeguard-your-generative-ai-workloads-from-prompt-injections/) (2025-01-21)
 - [AWS 서비스 약관](https://aws.amazon.com/service-terms/) 2절 Betas and Previews
