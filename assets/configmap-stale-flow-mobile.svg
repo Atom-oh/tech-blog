@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 716" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>ConfigMap 변경 전후에 각 읽기 방식이 가리키는 대상</title><desc>변경 전에는 모든 방식이 INFO를 본다. 변경 후에는 경로를 다시 여는 방식만 ..data를 따라 새 파일 DEBUG에 닿고, 열어 둔 fd와 subPath 마운트는 이름이 지워진 옛 파일을, 환경변수와 메모리는 프로세스 안의 사본 INFO를 계속 본다.</desc><rect width="360" height="716" rx="14" fill="#faf9f6"/><g transform="translate(10 12)">
+<text x="0" y="20" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">변경 전: INFO</text>
+<rect x="0" y="44" width="148" height="58" rx="9" fill="#fff" stroke="#b9b9b0" stroke-width="1.6"/>
+<text x="12" y="69" font-size="13.5" fill="#262724" font-weight="bold" text-anchor="start">경로를 다시 열기</text>
+<text x="12" y="89" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="start">방식 B</text>
+<rect x="0" y="116" width="148" height="58" rx="9" fill="#fff" stroke="#b9b9b0" stroke-width="1.6"/>
+<text x="12" y="141" font-size="13.5" fill="#262724" font-weight="bold" text-anchor="start">열어 둔 fd 3</text>
+<text x="12" y="161" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="start">방식 C</text>
+<rect x="0" y="188" width="148" height="58" rx="9" fill="#fff" stroke="#b9b9b0" stroke-width="1.6"/>
+<text x="12" y="213" font-size="13.5" fill="#262724" font-weight="bold" text-anchor="start">subPath 마운트</text>
+<text x="12" y="233" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="start">방식 D</text>
+<rect x="0" y="260" width="148" height="58" rx="9" fill="#fff" stroke="#b9b9b0" stroke-width="1.6"/>
+<text x="12" y="285" font-size="13.5" fill="#262724" font-weight="bold" text-anchor="start">환경변수·메모리</text>
+<text x="12" y="305" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="start">방식 A·E</text>
+<rect x="160" y="58.0" width="50" height="30" rx="9" fill="#fff" stroke="#5f615a" stroke-width="1.6"/>
+<text x="185.0" y="78.0" font-size="13" fill="#262724" font-weight="bold" text-anchor="middle">..data</text>
+<path d="M148 73.0H160" stroke="#5f615a" stroke-width="2"/>
+<path d="M210 73.0L217 73.0" stroke="#5f615a" stroke-width="2" fill="none"/><path d="M224 73.0l-9 -5v10z" fill="#5f615a"/>
+<path d="M148 145.0L217 145.0" stroke="#5f615a" stroke-width="2" fill="none"/><path d="M224 145.0l-9 -5v10z" fill="#5f615a"/>
+<path d="M148 217.0L217 217.0" stroke="#5f615a" stroke-width="2" fill="none"/><path d="M224 217.0l-9 -5v10z" fill="#5f615a"/>
+<path d="M148 289.0L217 289.0" stroke="#5f615a" stroke-width="2" fill="none"/><path d="M224 289.0l-9 -5v10z" fill="#5f615a"/>
+<rect x="224" y="44" width="116" height="202" rx="9" fill="#f0f0ea" stroke="#b9b9b0" stroke-width="1.6"/>
+<text x="282.0" y="133.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">INFO</text>
+<text x="282.0" y="153.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">파일</text>
+<text x="282.0" y="169.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">..10_38_44</text>
+<rect x="224" y="256" width="116" height="66" rx="9" fill="#f0f0ea" stroke="#b9b9b0" stroke-width="1.6"/>
+<text x="282.0" y="277.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">INFO</text>
+<text x="282.0" y="297.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">프로세스 안의</text>
+<text x="282.0" y="313.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">사본</text>
+</g><g transform="translate(10 366)">
+<text x="0" y="20" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">변경 후: DEBUG</text>
+<rect x="0" y="44" width="148" height="58" rx="9" fill="#fff" stroke="#3f6b5f" stroke-width="1.6"/>
+<text x="12" y="69" font-size="13.5" fill="#262724" font-weight="bold" text-anchor="start">경로를 다시 열기</text>
+<text x="12" y="89" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="start">방식 B</text>
+<rect x="0" y="116" width="148" height="58" rx="9" fill="#fff" stroke="#b44824" stroke-width="1.6"/>
+<text x="12" y="141" font-size="13.5" fill="#262724" font-weight="bold" text-anchor="start">열어 둔 fd 3</text>
+<text x="12" y="161" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="start">방식 C</text>
+<rect x="0" y="188" width="148" height="58" rx="9" fill="#fff" stroke="#b44824" stroke-width="1.6"/>
+<text x="12" y="213" font-size="13.5" fill="#262724" font-weight="bold" text-anchor="start">subPath 마운트</text>
+<text x="12" y="233" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="start">방식 D</text>
+<rect x="0" y="260" width="148" height="58" rx="9" fill="#fff" stroke="#b44824" stroke-width="1.6"/>
+<text x="12" y="285" font-size="13.5" fill="#262724" font-weight="bold" text-anchor="start">환경변수·메모리</text>
+<text x="12" y="305" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="start">방식 A·E</text>
+<rect x="160" y="58.0" width="50" height="30" rx="9" fill="#fff" stroke="#3f6b5f" stroke-width="1.6"/>
+<text x="185.0" y="78.0" font-size="13" fill="#262724" font-weight="bold" text-anchor="middle">..data</text>
+<path d="M148 73.0H160" stroke="#3f6b5f" stroke-width="2"/>
+<path d="M210 73.0L217 73.0" stroke="#3f6b5f" stroke-width="2" fill="none"/><path d="M224 73.0l-9 -5v10z" fill="#3f6b5f"/>
+<path d="M148 145.0L217 145.0" stroke="#b44824" stroke-width="2" fill="none"/><path d="M224 145.0l-9 -5v10z" fill="#b44824"/>
+<path d="M148 217.0L217 217.0" stroke="#b44824" stroke-width="2" fill="none"/><path d="M224 217.0l-9 -5v10z" fill="#b44824"/>
+<path d="M148 289.0L217 289.0" stroke="#b44824" stroke-width="2" fill="none"/><path d="M224 289.0l-9 -5v10z" fill="#b44824"/>
+<rect x="224" y="38" width="116" height="70" rx="9" fill="#e4eee9" stroke="#3f6b5f" stroke-width="1.6"/>
+<text x="282.0" y="61.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">DEBUG</text>
+<text x="282.0" y="81.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">새 파일</text>
+<text x="282.0" y="97.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">..10_39_57</text>
+<rect x="224" y="116" width="116" height="130" rx="9" fill="#f6e7de" stroke="#b44824" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="282.0" y="169.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">INFO</text>
+<text x="282.0" y="189.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">이름이 지워진</text>
+<text x="282.0" y="205.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">옛 파일 (링크 0)</text>
+<rect x="224" y="256" width="116" height="66" rx="9" fill="#f6e7de" stroke="#b44824" stroke-width="1.6"/>
+<text x="282.0" y="277.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">INFO</text>
+<text x="282.0" y="297.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">프로세스 안의</text>
+<text x="282.0" y="313.0" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">사본</text>
+</g></svg>

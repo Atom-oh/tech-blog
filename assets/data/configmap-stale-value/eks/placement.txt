@@ -1,0 +1,2 @@
+load <NODE_HOSTNAME>
+readers <NODE_HOSTNAME>

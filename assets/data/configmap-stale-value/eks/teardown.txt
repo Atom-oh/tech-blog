@@ -1,0 +1,14 @@
+2026-12-22T11:28:50Z delete nodegroup: DELETING
+2026-12-22T11:37:05Z nodegroup NOT_FOUND (ResourceNotFoundException)
+2026-12-22T11:37:06Z delete cluster: DELETING
+2026-12-22T11:38:42Z cluster NOT_FOUND (ResourceNotFoundException)
+2026-12-22T11:38:43Z delete launch template: cmstale-lab-nodes
+2026-12-22T11:38:44Z launch-template NOT_FOUND (InvalidLaunchTemplateName.NotFoundException)
+2026-12-22T11:38:51Z role cmstale-lab-cluster NOT_FOUND (NoSuchEntity)
+2026-12-22T11:39:01Z role cmstale-lab-node NOT_FOUND (NoSuchEntity)
+2026-12-22T11:39:02Z instances none
+2026-12-22T11:39:03Z volumes none
+2026-12-22T11:39:04Z security-groups none
+2026-12-22T11:39:05Z cluster-enis none
+2026-12-22T11:39:05Z node-enis none
+2026-12-22T11:39:06Z log-groups none

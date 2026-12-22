@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>ConfigMap 변경이 Pod 안 파일에 보일 때까지의 지연</title><desc>EKS(서울 리전, v1.37.4) 30회: 중앙값 41.7초, P95 74.8초, 최소 0.4초, 최대 82.2초. kind(로컬, v1.37.0) 30회: 중앙값 43.9초, P95 79.9초, 최소 0.3초, 최대 83.3초. 세로 굵은 선은 중앙값.</desc><rect width="960" height="320" rx="14" fill="#faf9f6"/><text x="28.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">변경 완료부터 새 파일이 보일 때까지</text>
+<text x="28.0" y="54.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="start">점 하나가 1회 · 방식 B · 줄마다 30회</text>
+<path d="M286.0 82V286" stroke="#deded6" stroke-width="1"/>
+<text x="286.0" y="306.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="middle">0</text>
+<path d="M414.0 82V286" stroke="#deded6" stroke-width="1"/>
+<text x="414.0" y="306.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="middle">20초</text>
+<path d="M542.0 82V286" stroke="#deded6" stroke-width="1"/>
+<text x="542.0" y="306.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="middle">40초</text>
+<path d="M670.0 82V286" stroke="#b44824" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="670.0" y="306.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="middle">60초</text>
+<path d="M798.0 82V286" stroke="#deded6" stroke-width="1"/>
+<text x="798.0" y="306.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="middle">80초</text>
+<path d="M926.0 82V286" stroke="#deded6" stroke-width="1"/>
+<text x="926.0" y="306.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="end">100초</text>
+<text x="670.0" y="76.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="middle">syncFrequency 60초</text>
+<text x="28.0" y="118.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">EKS</text>
+<text x="28.0" y="138.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="start">서울 리전, v1.37.4</text>
+<text x="28.0" y="158.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">중앙값 41.7·P95 74.8·최대 82.2초</text>
+<path d="M286.0 134H926.0" stroke="#deded6"/>
+<circle cx="288.6" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="302.1" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="342.2" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="343.0" cy="141.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="387.8" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="395.1" cy="141.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="413.2" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="420.5" cy="141.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="442.5" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="492.9" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="501.3" cy="141.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="506.9" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="511.5" cy="141.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="521.7" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="551.3" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="554.6" cy="141.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="554.8" cy="126.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="558.5" cy="149.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="586.9" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="595.3" cy="141.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="612.6" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="633.2" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="649.4" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="695.6" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="701.4" cy="141.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="716.5" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="730.3" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="748.6" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="764.5" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="812.0" cy="134.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<path d="M553.0 106V162" stroke="#262724" stroke-width="2.5"/>
+<text x="28.0" y="210.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">kind</text>
+<text x="28.0" y="230.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="start">로컬, v1.37.0</text>
+<text x="28.0" y="250.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">중앙값 43.9·P95 79.9·최대 83.3초</text>
+<path d="M286.0 226H926.0" stroke="#deded6"/>
+<circle cx="287.7" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="334.4" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="343.0" cy="233.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="367.5" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="407.1" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="411.3" cy="233.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="436.4" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="453.0" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="491.6" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="502.2" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="522.2" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="542.3" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="550.2" cy="233.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="553.2" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="563.9" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="570.2" cy="233.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="583.5" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="587.0" cy="233.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="631.1" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="638.3" cy="233.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="663.3" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="666.3" cy="233.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="675.0" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="679.7" cy="233.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="683.4" cy="218.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="702.1" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="767.1" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="771.2" cy="233.5" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="797.6" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<circle cx="819.0" cy="226.0" r="4" fill="#2f5d8a" stroke="#faf9f6" stroke-width="1"/>
+<path d="M567.1 198V254" stroke="#262724" stroke-width="2.5"/></svg>

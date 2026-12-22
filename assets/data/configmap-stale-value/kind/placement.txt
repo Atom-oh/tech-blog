@@ -1,0 +1,2 @@
+load cmstale-worker2
+readers cmstale-worker

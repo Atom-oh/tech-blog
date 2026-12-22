@@ -1,0 +1,12 @@
+{
+  "node": "<NODE_HOSTNAME>",
+  "syncFrequency": "1m0s",
+  "configMapAndSecretChangeDetectionStrategy": "Watch",
+  "nodeStatusUpdateFrequency": "10s"
+}
+{
+  "node": "<NODE_HOSTNAME>",
+  "syncFrequency": "1m0s",
+  "configMapAndSecretChangeDetectionStrategy": "Watch",
+  "nodeStatusUpdateFrequency": "10s"
+}

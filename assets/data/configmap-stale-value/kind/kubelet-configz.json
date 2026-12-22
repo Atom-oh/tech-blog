@@ -1,0 +1,18 @@
+{
+  "node": "cmstale-control-plane",
+  "syncFrequency": "1m0s",
+  "configMapAndSecretChangeDetectionStrategy": "Watch",
+  "nodeStatusUpdateFrequency": "10s"
+}
+{
+  "node": "cmstale-worker",
+  "syncFrequency": "1m0s",
+  "configMapAndSecretChangeDetectionStrategy": "Watch",
+  "nodeStatusUpdateFrequency": "10s"
+}
+{
+  "node": "cmstale-worker2",
+  "syncFrequency": "1m0s",
+  "configMapAndSecretChangeDetectionStrategy": "Watch",
+  "nodeStatusUpdateFrequency": "10s"
+}

@@ -1,0 +1,292 @@
+{
+ "visible_delay_s": {
+  "n": 30,
+  "median": 43.92,
+  "p95": 79.93,
+  "min": 0.26,
+  "max": 83.28
+ },
+ "missed": 0,
+ "over_60s": 8,
+ "patch_call_ms": {
+  "n": 30,
+  "median": 8.78,
+  "p95": 19.93,
+  "min": 6.64,
+  "max": 42.53
+ },
+ "adoption_after_api": {
+  "env": {
+   "adopted": 0,
+   "of": 30
+  },
+  "keepfd": {
+   "adopted": 0,
+   "of": 30
+  },
+  "reopen": {
+   "adopted": 30,
+   "of": 30,
+   "delay_s": {
+    "n": 30,
+    "median": 43.92,
+    "p95": 79.93,
+    "min": 0.27,
+    "max": 83.28
+   }
+  },
+  "startup": {
+   "adopted": 30,
+   "of": 30,
+   "delay_s": {
+    "n": 30,
+    "median": 43.92,
+    "p95": 79.94,
+    "min": 0.27,
+    "max": 83.28
+   }
+  },
+  "subpath": {
+   "adopted": 0,
+   "of": 30
+  }
+ },
+ "watch_adoption_after_api": {
+  "dir-data": {
+   "adopted": 30,
+   "of": 30,
+   "delay_s": {
+    "n": 30,
+    "median": 43.92,
+    "p95": 79.93,
+    "min": 0.26,
+    "max": 83.28
+   }
+  },
+  "dir-filename": {
+   "adopted": 0,
+   "of": 30
+  },
+  "file-once": {
+   "adopted": 0,
+   "of": 30
+  },
+  "file-rearm": {
+   "adopted": 30,
+   "of": 30,
+   "delay_s": {
+    "n": 30,
+    "median": 43.92,
+    "p95": 79.93,
+    "min": 0.26,
+    "max": 83.28
+   }
+  },
+  "file-write": {
+   "adopted": 0,
+   "of": 30
+  }
+ },
+ "sighup_to_effective_ms": {
+  "n": 30,
+  "median": 4.27,
+  "p95": 8.75,
+  "min": 0.32,
+  "max": 9.8
+ },
+ "watch_minus_visible_ms": {
+  "n": 30,
+  "median": -1.83,
+  "p95": -0.07,
+  "min": -4.11,
+  "max": 0.68
+ },
+ "annotate_delay_s": {
+  "n": 10,
+  "median": 0.13,
+  "p95": 0.17,
+  "min": 0.09,
+  "max": 0.17
+ },
+ "inotify_events": {
+  "dir-data": {
+   "CREATE|ISDIR ..<timestamp>": 31,
+   "ATTRIB|ISDIR ..<timestamp>": 31,
+   "CREATE ..data_tmp": 31,
+   "MOVED_FROM ..data_tmp": 31,
+   "MOVED_TO ..data": 31,
+   "DELETE|ISDIR ..<timestamp>": 31
+  },
+  "dir-filename": {
+   "CREATE|ISDIR ..<timestamp>": 31,
+   "ATTRIB|ISDIR ..<timestamp>": 31,
+   "CREATE ..data_tmp": 31,
+   "MOVED_FROM ..data_tmp": 31,
+   "MOVED_TO ..data": 31,
+   "DELETE|ISDIR ..<timestamp>": 31
+  },
+  "file-rearm": {
+   "ATTRIB": 31,
+   "DELETE_SELF": 31,
+   "IGNORED": 31
+  },
+  "file-once": {
+   "ATTRIB": 1,
+   "DELETE_SELF": 1,
+   "IGNORED": 1
+  },
+  "file-write": {
+   "IGNORED": 1
+  }
+ },
+ "container_restart": {
+  "wait": {
+   "env": {
+    "DEBUG": 3
+   },
+   "reopen": {
+    "DEBUG": 3
+   },
+   "keepfd": {
+    "DEBUG": 3
+   },
+   "subpath": {
+    "DEBUG": 3
+   },
+   "startup": {
+    "DEBUG": 3
+   }
+  },
+  "now": {
+   "env": {
+    "DEBUG": 3
+   },
+   "reopen": {
+    "DEBUG": 3
+   },
+   "keepfd": {
+    "DEBUG": 3
+   },
+   "subpath": {
+    "DEBUG": 3
+   },
+   "startup": {
+    "DEBUG": 3
+   }
+  }
+ },
+ "container_restart_took_s": {
+  "n": 6,
+  "median": 1.52,
+  "p95": 2.43,
+  "min": 1.4,
+  "max": 2.43
+ },
+ "load": {
+  "baseline": {
+   "runs": 1,
+   "requests": 12000,
+   "failed": 0,
+   "failed_per_run": [
+    0
+   ],
+   "runs_with_failures": 0,
+   "errors": {},
+   "first_new_after_s": [
+    null
+   ],
+   "last_old_after_s": [
+    null
+   ]
+  },
+  "rollout-abrupt": {
+   "runs": 5,
+   "requests": 60000,
+   "failed": 818,
+   "failed_per_run": [
+    165,
+    174,
+    169,
+    156,
+    154
+   ],
+   "runs_with_failures": 5,
+   "errors": {
+    "RuntimeError": 24,
+    "ConnectionRefusedError": 412,
+    "TimeoutError": 377,
+    "ConnectionResetError": 5
+   },
+   "first_new_after_s": [
+    3.952,
+    3.434,
+    3.05,
+    4.749,
+    3.771
+   ],
+   "last_old_after_s": [
+    6.852,
+    6.389,
+    7.02,
+    8.734,
+    6.706
+   ]
+  },
+  "rollout-graceful": {
+   "runs": 5,
+   "requests": 60000,
+   "failed": 0,
+   "failed_per_run": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "runs_with_failures": 0,
+   "errors": {},
+   "first_new_after_s": [
+    3.874,
+    3.264,
+    3.409,
+    3.392,
+    3.861
+   ],
+   "last_old_after_s": [
+    8.004,
+    7.444,
+    7.524,
+    7.576,
+    9.051
+   ]
+  },
+  "reload": {
+   "runs": 5,
+   "requests": 73629,
+   "failed": 0,
+   "failed_per_run": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "runs_with_failures": 0,
+   "errors": {},
+   "first_new_after_s": [
+    34.209,
+    20.645,
+    19.648,
+    14.336,
+    7.179
+   ],
+   "last_old_after_s": [
+    61.055,
+    42.514,
+    54.348,
+    42.137,
+    43.004
+   ]
+  }
+ }
+}

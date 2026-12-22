@@ -1,0 +1,26 @@
+[
+  {
+    "name": "cmstale-control-plane",
+    "kubeletVersion": "v1.37.0",
+    "kernelVersion": "6.18.35-68.127.amzn2023.aarch64",
+    "osImage": "Debian GNU/Linux 13 (trixie)",
+    "containerRuntimeVersion": "containerd://2.3.4",
+    "architecture": "arm64"
+  },
+  {
+    "name": "cmstale-worker",
+    "kubeletVersion": "v1.37.0",
+    "kernelVersion": "6.18.35-68.127.amzn2023.aarch64",
+    "osImage": "Debian GNU/Linux 13 (trixie)",
+    "containerRuntimeVersion": "containerd://2.3.4",
+    "architecture": "arm64"
+  },
+  {
+    "name": "cmstale-worker2",
+    "kubeletVersion": "v1.37.0",
+    "kernelVersion": "6.18.35-68.127.amzn2023.aarch64",
+    "osImage": "Debian GNU/Linux 13 (trixie)",
+    "containerRuntimeVersion": "containerd://2.3.4",
+    "architecture": "arm64"
+  }
+]
