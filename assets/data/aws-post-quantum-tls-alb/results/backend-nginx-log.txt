@@ -1,0 +1,46 @@
+# new = nginx 1.29.8 + OpenSSL 3.5.5, old = nginx 1.28.0 + OpenSSL 3.0.17
+# curve = 협상된 그룹, curves = ALB가 백엔드 연결에서 제안한 그룹
+# 0x11ec/0x11eb/0x11ed: OpenSSL 3.0이 이름을 모르는 ML-KEM 하이브리드 그룹
+/new/classic/curl-al2023 ua="curl-al2023" proto=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 curve=prime256v1 curves=prime256v1:secp384r1:secp521r1
+/new/classic/curl-deb12 ua="curl-deb12" proto=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 curve=prime256v1 curves=prime256v1:secp384r1:secp521r1
+/new/classic/curl-deb13 ua="curl-deb13" proto=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 curve=prime256v1 curves=prime256v1:secp384r1:secp521r1
+/new/classic/curl-deb13-tls12 ua="curl-deb13-tls12" proto=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 curve=prime256v1 curves=prime256v1:secp384r1:secp521r1
+/new/classic/go123 ua="go1.23.12" proto=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 curve=prime256v1 curves=prime256v1:secp384r1:secp521r1
+/new/classic/go125 ua="go1.25.14" proto=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 curve=prime256v1 curves=prime256v1:secp384r1:secp521r1
+/new/classic/node2210slim ua="-" proto=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 curve=prime256v1 curves=prime256v1:secp384r1:secp521r1
+/new/classic/node24slim ua="-" proto=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 curve=prime256v1 curves=prime256v1:secp384r1:secp521r1
+/new/classic/openssl30-deb12 ua="openssl30-deb12" proto=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 curve=prime256v1 curves=prime256v1:secp384r1:secp521r1
+/new/classic/openssl30-ub24 ua="openssl30-ub24" proto=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 curve=prime256v1 curves=prime256v1:secp384r1:secp521r1
+/new/classic/openssl35-al2023 ua="openssl35-al2023" proto=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 curve=prime256v1 curves=prime256v1:secp384r1:secp521r1
+/new/classic/openssl35-deb13 ua="openssl35-deb13" proto=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 curve=prime256v1 curves=prime256v1:secp384r1:secp521r1
+/new/classic/openssl35-hrr ua="openssl35-hrr" proto=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 curve=prime256v1 curves=prime256v1:secp384r1:secp521r1
+/new/mixed/curl-al2023 ua="curl-al2023" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/mixed/curl-deb12 ua="curl-deb12" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/mixed/curl-deb13 ua="curl-deb13" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/mixed/curl-deb13-tls12 ua="curl-deb13-tls12" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/mixed/go123 ua="go1.23.12" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/mixed/go125 ua="go1.25.14" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/mixed/node2210slim ua="-" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/mixed/node24slim ua="-" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/mixed/openssl30-deb12 ua="openssl30-deb12" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/mixed/openssl30-ub24 ua="openssl30-ub24" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/mixed/openssl35-al2023 ua="openssl35-al2023" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/mixed/openssl35-deb13 ua="openssl35-deb13" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/mixed/openssl35-hrr ua="openssl35-hrr" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/pq/curl-al2023 ua="curl-al2023" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/pq/curl-deb12 ua="curl-deb12" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/pq/curl-deb13 ua="curl-deb13" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/pq/curl-deb13-tls12 ua="curl-deb13-tls12" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/pq/go123 ua="go1.23.12" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/pq/go125 ua="go1.25.14" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/pq/node2210slim ua="-" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/pq/node24slim ua="-" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/pq/openssl30-deb12 ua="openssl30-deb12" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/pq/openssl30-ub24 ua="openssl30-ub24" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/pq/openssl35-al2023 ua="openssl35-al2023" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/pq/openssl35-deb13 ua="openssl35-deb13" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/pq/openssl35-hrr ua="openssl35-hrr" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/old/x ua="oldbackend" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519 curves=0x11ec:0x11eb:0x11ed:X25519:prime256v1:secp384r1:secp521r1
+     10 ua="ELB-HealthChecker/2.0" proto=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 curve=prime256v1 curves=prime256v1:secp384r1:secp521r1
+     11 ua="ELB-HealthChecker/2.0" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519MLKEM768 curves=X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1:secp521r1
+/new/b2021/curl ua="b2021" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519 curves=X25519:prime256v1:secp384r1:secp521r1

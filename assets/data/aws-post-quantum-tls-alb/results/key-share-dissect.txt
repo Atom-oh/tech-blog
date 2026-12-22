@@ -1,0 +1,46 @@
+Success	== PQ client
+            Extension: supported_groups (len=18)
+                Type: supported_groups (10)
+                Length: 18
+                Supported Groups List Length: 16
+                Supported Groups (8 groups)
+                    Supported Group: X25519MLKEM768 (0x11ec)
+                    Supported Group: x25519 (0x001d)
+                    Supported Group: secp256r1 (0x0017)
+                    Supported Group: x448 (0x001e)
+                    Supported Group: secp384r1 (0x0018)
+                    Supported Group: secp521r1 (0x0019)
+                    Supported Group: ffdhe2048 (0x0100)
+                    Supported Group: ffdhe3072 (0x0101)
+            Extension: session_ticket (len=0)
+            Extension: key_share (len=1258) X25519MLKEM768, x25519
+                Type: key_share (51)
+                Length: 1258
+                Key Share extension
+                    Client Key Share Length: 1256
+                    Key Share Entry: Group: X25519MLKEM768, Key Exchange length: 1216
+                        Group: X25519MLKEM768 (4588)
+                        Key Exchange Length: 1216
+                        Key Exchange […]: 49fba429908aa7412d8d079575538054409da0196bf34ac64c649e43f046d323a6986210316c5e3fe82919167c909867204721f86c
+                    Key Share Entry: Group: x25519, Key Exchange length: 32
+                        Group: x25519 (29)
+                        Key Exchange Length: 32
+                        Key Exchange: eedd277ea1038705fcc3ec0155ebdf6ffdea04d9a6593c8aed64b6c1b0b42f43
+            Extension: compress_certificate (len=5)
+                Type: compress_certificate (27)
+                Length: 5
+                Algorithms Length: 4
+                Algorithm: zlib (1)
+                Algorithm: zstd (3)
+            [JA4: t13d301200_1d37bd780c83_ecd0401ec68b]
+== ServerHello
+            Extension: key_share (len=1124) X25519MLKEM768
+                Type: key_share (51)
+                Length: 1124
+                Key Share extension
+                    Key Share Entry: Group: X25519MLKEM768, Key Exchange length: 1120
+                        Group: X25519MLKEM768 (4588)
+                        Key Exchange Length: 1120
+                        Key Exchange […]: a4ae3f59174afba3accb8f9821e9f04767d75a2c80a14aa47539318a117c28566a0b8c3bec364818a7a2336423211c9f107164830e
+            [JA3S Fullstring: 771,4865,43-51]
+	

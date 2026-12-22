@@ -1,0 +1,7 @@
+$ aws elbv2 describe-listeners ... --query 'Listeners[].[Port,SslPolicy]' --output text
+# ALB A
+443	ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09	# --ssl-policy로 지정
+8443	ELBSecurityPolicy-2016-08	# aws elbv2 create-listener, --ssl-policy 생략
+# ALB B
+443	ELBSecurityPolicy-2016-08	# aws elbv2 create-listener, --ssl-policy 생략
+9443	ELBSecurityPolicy-2016-08	# aws-cdk-lib 2.279.0 ApplicationListener, sslPolicy 생략

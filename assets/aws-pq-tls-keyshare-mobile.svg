@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 494" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" fill="#262724" font-size="15">
+  <title>TLS 1.3 key_share의 크기 변화</title>
+  <desc>고전 클라이언트는 key_share에 x25519 공개 키 32바이트만 보냅니다. 양자내성 클라이언트는 ML-KEM-768 공개 키 1184바이트와 X25519 32바이트를 붙인 1216바이트를 보내고, 예비로 x25519 32바이트를 더 보냅니다. 서버는 ML-KEM-768 암호문 1088바이트와 X25519 32바이트, 모두 1120바이트로 답합니다.</desc>
+  <defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3f6b5f"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker></defs>
+  <rect width="330" height="494" rx="16" fill="#faf9f6"/>
+  <text x="16" y="36" font-size="18" fill="#262724" font-weight="bold">key_share에 담긴 바이트</text>
+  <text x="16" y="58" font-size="13" fill="#5f625a">패킷 캡처 실측</text>
+  <text x="16" y="98" font-size="15" fill="#b44824" font-weight="bold">고전 ClientHello</text>
+  <rect x="16" y="108" width="10" height="40" rx="3" fill="#b44824"/>
+  <text x="36" y="134" font-size="15" fill="#262724">x25519 32</text>
+  <text x="16" y="190" font-size="15" fill="#3f6b5f" font-weight="bold">양자내성 ClientHello</text>
+  <rect x="16" y="200" width="248.64" height="40" rx="3" fill="#dcebe4" stroke="#3f6b5f" stroke-width="2"/>
+  <text x="140.32" y="226" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">ML-KEM 공개 키 1184</text>
+  <rect x="264.64" y="200" width="10" height="40" rx="3" fill="#b44824"/>
+  <text x="16" y="264" font-size="15" fill="#3f6b5f" font-weight="bold">+ X25519 32 = 1216바이트</text>
+  <text x="16" y="286" font-size="13" fill="#b44824">예비로 x25519 32바이트를 하나 더</text>
+  <text x="16" y="336" font-size="15" fill="#3f6b5f" font-weight="bold">ALB의 ServerHello</text>
+  <rect x="16" y="346" width="228.48" height="40" rx="3" fill="#dcebe4" stroke="#3f6b5f" stroke-width="2"/>
+  <text x="130.24" y="372" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">ML-KEM 암호문 1088</text>
+  <rect x="244.48" y="346" width="10" height="40" rx="3" fill="#b44824"/>
+  <text x="16" y="410" font-size="15" fill="#3f6b5f" font-weight="bold">+ X25519 32 = 1120바이트</text>
+  <text x="16" y="454" font-size="13" fill="#5f625a">초록: 양자내성 재료, 주황: 고전 재료</text>
+  <text x="16" y="474" font-size="13" fill="#5f625a">한쪽이 깨져도 다른 쪽이 버팁니다.</text>
+</svg>

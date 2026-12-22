@@ -1,0 +1,23 @@
+client,endpoint,supported_groups,key_share(bytes),client_hello_bytes
+al2023-package-aws-cli-2.38.0-openssl3.5.8-DEFAULT,kms,x25519 secp256r1 x448 secp521r1 secp384r1 0x0100 0x0101 0x0102 0x0103 0x0104,x25519(32),508
+al2023-package-aws-cli-2.38.0-openssl3.5.8-DEFAULT,s3,x25519 secp256r1 x448 secp521r1 secp384r1 0x0100 0x0101 0x0102 0x0103 0x0104,x25519(32),508
+aws-cli-2.15.0-image,kms,x25519 secp256r1 x448 secp521r1 secp384r1,x25519(32),508
+aws-cli-2.15.0-image,s3,x25519 secp256r1 x448 secp521r1 secp384r1,x25519(32),508
+aws-cli-2.44.6-image,kms,X25519MLKEM768 x25519 secp256r1 x448 secp384r1 secp521r1 0x0100 0x0101,X25519MLKEM768(1216) + x25519(32),1545
+aws-cli-2.44.6-image,s3,X25519MLKEM768 x25519 secp256r1 x448 secp384r1 secp521r1 0x0100 0x0101,X25519MLKEM768(1216) + x25519(32),1544
+boto3-1.45.6-openssl3.0.22,kms,x25519 secp256r1 x448 secp521r1 secp384r1 0x0100 0x0101 0x0102 0x0103 0x0104,x25519(32),508
+boto3-1.45.6-openssl3.0.22,s3,x25519 secp256r1 x448 secp521r1 secp384r1 0x0100 0x0101 0x0102 0x0103 0x0104,x25519(32),508
+boto3-1.45.6-openssl3.5.10,kms,X25519MLKEM768 x25519 secp256r1 x448 secp384r1 secp521r1 0x0100 0x0101,X25519MLKEM768(1216) + x25519(32),1554
+boto3-1.45.6-openssl3.5.10,s3,X25519MLKEM768 x25519 secp256r1 x448 secp384r1 secp521r1 0x0100 0x0101,X25519MLKEM768(1216) + x25519(32),1553
+java21-sdk2.35.10-crt-default,kms,secp256r1 x25519 secp384r1,secp256r1(65),319
+java21-sdk2.35.10-crt-default,s3,secp256r1 x25519 secp384r1,secp256r1(65),318
+java21-sdk2.35.10-crt-postQuantumTlsEnabled(true),kms,X25519MLKEM768 SecP256r1MLKEM768 SecP256r1Kyber768Draft00 X25519Kyber768Draft00 0x2f3c 0x2f3d 0x2f3a 0x2f39 secp256r1 x25519 secp384r1,X25519MLKEM768(1216) + secp256r1(65),1551
+java21-sdk2.35.10-crt-postQuantumTlsEnabled(true),s3,X25519MLKEM768 SecP256r1MLKEM768 SecP256r1Kyber768Draft00 X25519Kyber768Draft00 0x2f3c 0x2f3d 0x2f3a 0x2f39 secp256r1 x25519 secp384r1,X25519MLKEM768(1216) + secp256r1(65),1550
+java21-sdk2.61.5-apache,kms,x25519 secp256r1 secp384r1 secp521r1 x448 0x0100 0x0101 0x0102 0x0103 0x0104,x25519(32) + secp256r1(65),454
+java21-sdk2.61.5-apache,s3,x25519 secp256r1 secp384r1 secp521r1 x448 0x0100 0x0101 0x0102 0x0103 0x0104,x25519(32) + secp256r1(65),453
+java21-sdk2.61.5-crt-default,kms,X25519MLKEM768 SecP256r1MLKEM768 SecP384r1MLKEM1024 0x0202 secp256r1 x25519 secp384r1,X25519MLKEM768(1216) + secp256r1(65),1547
+java21-sdk2.61.5-crt-default,s3,X25519MLKEM768 SecP256r1MLKEM768 SecP384r1MLKEM1024 0x0202 secp256r1 x25519 secp384r1,X25519MLKEM768(1216) + secp256r1(65),1546
+java21-sdk2.61.5-crt-postQuantumTlsEnabled(false),kms,secp256r1 x25519 secp384r1,secp256r1(65),319
+java21-sdk2.61.5-crt-postQuantumTlsEnabled(false),s3,secp256r1 x25519 secp384r1,secp256r1(65),318
+java27-sdk2.61.5-apache,kms,X25519MLKEM768 x25519 secp256r1 secp384r1 secp521r1 x448 0x0100 0x0101 0x0102,X25519MLKEM768(1216) + x25519(32),1610
+java27-sdk2.61.5-apache,s3,X25519MLKEM768 x25519 secp256r1 secp384r1 secp521r1 x448 0x0100 0x0101 0x0102,X25519MLKEM768(1216) + x25519(32),1609

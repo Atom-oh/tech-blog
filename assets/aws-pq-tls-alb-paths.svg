@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" fill="#262724" font-size="15">
+  <title>ALB 앞 구간과 뒤 구간의 키 교환 실측</title>
+  <desc>네 가지 경우를 비교합니다. PQ 정책에 양자내성 클라이언트가 붙으면 앞뒤 모두 X25519MLKEM768입니다. PQ 정책에 구형 클라이언트가 붙으면 앞은 x25519, 뒤는 X25519MLKEM768입니다. PQ 정책이라도 타깃이 OpenSSL 3.0이면 뒤가 x25519입니다. 기본값 2016-08 정책이면 양자내성 클라이언트라도 앞뒤 모두 TLS 1.2 secp256r1입니다.</desc>
+  <defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3f6b5f"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker></defs>
+  <rect width="960" height="520" rx="16" fill="#faf9f6"/>
+  <text x="30" y="40" font-size="18" fill="#262724" font-weight="bold">같은 ALB라도 앞과 뒤는 따로 협상합니다</text>
+  <text x="330" y="72" font-size="13" fill="#5f625a" text-anchor="middle">앞 구간: connection log에 남음</text>
+  <text x="668" y="72" font-size="13" fill="#5f625a" text-anchor="middle">뒤 구간: 타깃에서 확인</text>
+  <rect x="30" y="90" width="176" height="78" rx="10" fill="#fff" stroke="#8a8d84" stroke-width="1.5"/>
+  <text x="118" y="124" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="middle">양자내성 클라이언트</text>
+  <text x="118" y="147" font-size="12.5" fill="#5f625a" text-anchor="middle">OpenSSL 3.5.10</text>
+  <rect x="444" y="90" width="110" height="78" rx="10" fill="#dcebe4" stroke="#3f6b5f" stroke-width="2.5"/>
+  <text x="499" y="124" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">ALB</text>
+  <text x="499" y="147" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="middle">PQ 정책</text>
+  <rect x="794" y="90" width="136" height="78" rx="10" fill="#fff" stroke="#8a8d84" stroke-width="1.5"/>
+  <text x="862" y="135" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">OpenSSL 3.5 타깃</text>
+  <path d="M212 140L440 140" stroke="#3f6b5f" stroke-width="3" fill="none" marker-end="url(#g)"/>
+  <text x="326.0" y="126" font-size="14" fill="#3f6b5f" font-weight="bold" text-anchor="middle">X25519MLKEM768</text>
+  <text x="326.0" y="160" font-size="12.5" fill="#3f6b5f" text-anchor="middle">양자내성</text>
+  <path d="M560 140L790 140" stroke="#3f6b5f" stroke-width="3" fill="none" marker-end="url(#g)"/>
+  <text x="675.0" y="126" font-size="14" fill="#3f6b5f" font-weight="bold" text-anchor="middle">X25519MLKEM768</text>
+  <text x="675.0" y="160" font-size="12.5" fill="#3f6b5f" text-anchor="middle">양자내성</text>
+  <rect x="30" y="196" width="176" height="78" rx="10" fill="#fff" stroke="#8a8d84" stroke-width="1.5"/>
+  <text x="118" y="230" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="middle">구형 클라이언트</text>
+  <text x="118" y="253" font-size="12.5" fill="#5f625a" text-anchor="middle">OpenSSL 3.0.22</text>
+  <rect x="444" y="196" width="110" height="78" rx="10" fill="#dcebe4" stroke="#3f6b5f" stroke-width="2.5"/>
+  <text x="499" y="230" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">ALB</text>
+  <text x="499" y="253" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="middle">PQ 정책</text>
+  <rect x="794" y="196" width="136" height="78" rx="10" fill="#fff" stroke="#8a8d84" stroke-width="1.5"/>
+  <text x="862" y="241" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">OpenSSL 3.5 타깃</text>
+  <path d="M212 246L440 246" stroke="#b44824" stroke-width="3" fill="none" marker-end="url(#o)"/>
+  <text x="326.0" y="232" font-size="14" fill="#b44824" font-weight="bold" text-anchor="middle">x25519</text>
+  <text x="326.0" y="266" font-size="12.5" fill="#b44824" text-anchor="middle">고전</text>
+  <path d="M560 246L790 246" stroke="#3f6b5f" stroke-width="3" fill="none" marker-end="url(#g)"/>
+  <text x="675.0" y="232" font-size="14" fill="#3f6b5f" font-weight="bold" text-anchor="middle">X25519MLKEM768</text>
+  <text x="675.0" y="266" font-size="12.5" fill="#3f6b5f" text-anchor="middle">양자내성</text>
+  <rect x="30" y="302" width="176" height="78" rx="10" fill="#fff" stroke="#8a8d84" stroke-width="1.5"/>
+  <text x="118" y="336" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="middle">PQ가 꺼진 클라이언트</text>
+  <text x="118" y="359" font-size="12.5" fill="#5f625a" text-anchor="middle">AL2023 기본 curl</text>
+  <rect x="444" y="302" width="110" height="78" rx="10" fill="#dcebe4" stroke="#3f6b5f" stroke-width="2.5"/>
+  <text x="499" y="336" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">ALB</text>
+  <text x="499" y="359" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="middle">PQ 정책</text>
+  <rect x="794" y="302" width="136" height="78" rx="10" fill="#fff" stroke="#8a8d84" stroke-width="1.5"/>
+  <text x="862" y="347" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">OpenSSL 3.0 타깃</text>
+  <path d="M212 352L440 352" stroke="#b44824" stroke-width="3" fill="none" marker-end="url(#o)"/>
+  <text x="326.0" y="338" font-size="14" fill="#b44824" font-weight="bold" text-anchor="middle">x25519</text>
+  <text x="326.0" y="372" font-size="12.5" fill="#b44824" text-anchor="middle">고전</text>
+  <path d="M560 352L790 352" stroke="#b44824" stroke-width="3" fill="none" marker-end="url(#o)"/>
+  <text x="675.0" y="338" font-size="14" fill="#b44824" font-weight="bold" text-anchor="middle">x25519</text>
+  <text x="675.0" y="372" font-size="12.5" fill="#b44824" text-anchor="middle">고전</text>
+  <rect x="30" y="408" width="176" height="78" rx="10" fill="#fff" stroke="#8a8d84" stroke-width="1.5"/>
+  <text x="118" y="442" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="middle">양자내성 클라이언트</text>
+  <text x="118" y="465" font-size="12.5" fill="#5f625a" text-anchor="middle">OpenSSL 3.5.10</text>
+  <rect x="444" y="408" width="110" height="78" rx="10" fill="#f6e7de" stroke="#b44824" stroke-width="2.5"/>
+  <text x="499" y="442" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">ALB</text>
+  <text x="499" y="465" font-size="13" fill="#b44824" font-weight="bold" text-anchor="middle">2016-08</text>
+  <rect x="794" y="408" width="136" height="78" rx="10" fill="#fff" stroke="#8a8d84" stroke-width="1.5"/>
+  <text x="862" y="453" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">OpenSSL 3.5 타깃</text>
+  <path d="M212 458L440 458" stroke="#b44824" stroke-width="3" fill="none" marker-end="url(#o)"/>
+  <text x="326.0" y="444" font-size="14" fill="#b44824" font-weight="bold" text-anchor="middle">TLS 1.2 · secp256r1</text>
+  <text x="326.0" y="478" font-size="12.5" fill="#b44824" text-anchor="middle">고전</text>
+  <path d="M560 458L790 458" stroke="#b44824" stroke-width="3" fill="none" marker-end="url(#o)"/>
+  <text x="675.0" y="444" font-size="14" fill="#b44824" font-weight="bold" text-anchor="middle">TLS 1.2 · secp256r1</text>
+  <text x="675.0" y="478" font-size="12.5" fill="#b44824" text-anchor="middle">고전</text>
+</svg>

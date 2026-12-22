@@ -1,0 +1,5 @@
+# ap-northeast-2, 2026-12-22. 계정 ID는 가렸다.
+$ aws acm import-certificate --certificate fileb://mldsa.pem --private-key fileb://mldsa.key   # OpenSSL로 만든 ML-DSA-65 자체 서명 인증서
+An error occurred (ValidationException) when calling the ImportCertificate operation: Encryption Algorithm ML-DSA_65 is not supported in ap-northeast-2 region
+$ aws acm request-certificate --domain-name pqc-lab.example.com --validation-method DNS --key-algorithm ML_DSA_65
+An error occurred (ValidationException) when calling the RequestCertificate operation: Encryption Algorithm ML-DSA_65 is not supported in <ACCOUNT_ID> region

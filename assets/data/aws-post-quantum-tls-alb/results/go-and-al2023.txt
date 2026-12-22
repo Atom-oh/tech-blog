@@ -1,0 +1,19 @@
+Success	/s/goc/go1.23
+go1.23.12 
+/s/goc/go1.25
+DefaultGODEBUG go1.25.14 tlsmlkem=0 
+/s/goc125/go125m
+go1.25.14 
+go1.25.14 200 OK
+go1.25.14 200 OK
+policy DEFAULT
+Groups = *X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+backend=TLSv1.3 X25519MLKEM768
+Peer Temp Key: X25519, 253 bits
+policy DEFAULT:PQ
+Groups = *?X25519MLKEM768:?x25519_mlkem768:?SecP256r1MLKEM768:?p256_mlkem768:?SecP384r1MLKEM1024:?p384_mlkem1024/*X25519:secp256r1:X448:secp521r1:secp384r1:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192
+backend=TLSv1.3 X25519MLKEM768
+Negotiated TLS1.3 group: X25519MLKEM768
+backend=TLSv1.3 X25519
+/new/b2021/curl ua="b2021" proto=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 curve=X25519 curves=X25519:prime256v1:secp384r1:secp521r1
+	
