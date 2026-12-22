@@ -9,12 +9,12 @@
 <line x1="296.0" y1="98" x2="296.0" y2="178" stroke="#405267" stroke-width="2.5" stroke-dasharray="6 5"/>
 <line x1="296.0" y1="234" x2="296.0" y2="282" stroke="#405267" stroke-width="2.5" stroke-dasharray="6 5"/>
 <text x="16" y="122" font-size="16" font-weight="700" fill="#222e3b" text-anchor="start">첫째 날 쓴 금액</text>
-<rect x="16" y="132" width="279" height="44" rx="0" fill="#2a78d6" stroke="none" stroke-width="0" />
+<rect x="16" y="132" width="279" height="44" rx="0" fill="#2470cc" stroke="none" stroke-width="0" />
 <rect x="297.0" y="132" width="21.4" height="44" rx="3" fill="#c2570c" stroke="none" stroke-width="0" />
 <text x="26" y="160" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">한도 안에서 쓴 $100</text>
 <text x="344" y="196" font-size="15" font-weight="700" fill="#222e3b" text-anchor="end">넘친 $8, 합계 $108</text>
 <text x="16" y="226" font-size="16" font-weight="700" fill="#222e3b" text-anchor="start">다음 날 쓸 수 있는 금액</text>
-<rect x="16" y="236" width="256.6" height="44" rx="0" fill="#2a78d6" stroke="none" stroke-width="0" />
+<rect x="16" y="236" width="256.6" height="44" rx="0" fill="#2470cc" stroke="none" stroke-width="0" />
 <rect x="274.6" y="236" width="20.4" height="44" rx="3" fill="#d5d9dd" stroke="none" stroke-width="0" />
 <text x="26" y="264" font-size="16" font-weight="700" fill="#ffffff" text-anchor="start">남은 몫 $92</text>
 <text x="296.0" y="302" font-size="15" font-weight="400" fill="#222e3b" text-anchor="end">회색은 전날 초과분 $8를 뺀 자리</text>

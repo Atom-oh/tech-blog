@@ -18,14 +18,14 @@
 <text x="930.0" y="138" font-size="19" font-weight="700" fill="#222e3b" text-anchor="middle">한도 $100</text>
 <text x="206" y="220" font-size="22" font-weight="700" fill="#222e3b" text-anchor="end">첫째 날</text>
 <text x="206" y="248" font-size="18" font-weight="400" fill="#5b6875" text-anchor="end">쓴 금액</text>
-<rect x="230.0" y="190" width="699" height="64" rx="0" fill="#2a78d6" stroke="none" stroke-width="0" />
+<rect x="230.0" y="190" width="699" height="64" rx="0" fill="#2470cc" stroke="none" stroke-width="0" />
 <rect x="931.0" y="190" width="55" height="64" rx="4" fill="#c2570c" stroke="none" stroke-width="0" />
 <text x="251.0" y="230" font-size="20" font-weight="700" fill="#ffffff" text-anchor="start">한도 안에서 쓴 $100</text>
 <text x="998.0" y="216" font-size="20" font-weight="700" fill="#222e3b" text-anchor="start">넘친 $8</text>
 <text x="998.0" y="243" font-size="18" font-weight="400" fill="#5b6875" text-anchor="start">합계 $108</text>
 <text x="206" y="350" font-size="22" font-weight="700" fill="#222e3b" text-anchor="end">다음 날</text>
 <text x="206" y="378" font-size="18" font-weight="400" fill="#5b6875" text-anchor="end">쓸 수 있는 금액</text>
-<rect x="230.0" y="320" width="643" height="64" rx="0" fill="#2a78d6" stroke="none" stroke-width="0" />
+<rect x="230.0" y="320" width="643" height="64" rx="0" fill="#2470cc" stroke="none" stroke-width="0" />
 <rect x="875.0" y="320" width="54" height="64" rx="4" fill="#d5d9dd" stroke="none" stroke-width="0" />
 <text x="251.0" y="360" font-size="20" font-weight="700" fill="#ffffff" text-anchor="start">남은 몫 $92</text>
 <text x="944.0" y="346" font-size="19" font-weight="700" fill="#222e3b" text-anchor="start">전날 초과분</text>

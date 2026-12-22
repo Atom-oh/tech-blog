@@ -22,7 +22,7 @@
 <line x1="24" y1="282" x2="24" y2="338" stroke="#405267" stroke-width="2.5" marker-end="url(#a)"/>
 <rect x="16" y="340" width="328" height="62" rx="8" fill="#e3ecf8" stroke="#4a6fa5" stroke-width="2" />
 <text x="30" y="366" font-size="18" font-weight="700" fill="#1f3b63" text-anchor="start">3. 모델 이름 풀기</text>
-<text x="30" y="389" font-size="15" font-weight="400" fill="#33414f" text-anchor="start">별칭을 실제 모델 후보로 바꿈</text>
+<text x="30" y="389" font-size="15" font-weight="400" fill="#33414f" text-anchor="start">이름에 맞는 모델과 제공사 후보를 찾음</text>
 <rect x="34" y="408" width="310" height="36" rx="6" fill="#fff4df" stroke="#b58938" stroke-width="2" />
 <text x="42" y="431" font-size="15" font-weight="700" fill="#654814" text-anchor="start">400</text>
 <text x="75" y="431" font-size="14" font-weight="400" fill="#654814" text-anchor="start" font-family="Menlo,Consolas,'DejaVu Sans Mono',monospace">gateway_model_not_served</text>

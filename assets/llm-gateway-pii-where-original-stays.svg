@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 698" role="img" aria-labelledby="t d" font-family="'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 726" role="img" aria-labelledby="t d" font-family="'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
 <title id="t">개인정보 원문은 어디까지 가나</title>
-<desc id="d">그대로 보내면 앱, 게이트웨이, 모델, 로그에 모두 원문이 도착한다. 앱에서 먼저 가리면 이후 단계에는 가린 글이 도착하지만 탐지가 놓친 값은 원문으로 지나간다.</desc>
+<desc id="d">그대로 보내면 앱, 게이트웨이, 모델에 원문이 도착하고, 본문 기록을 켜면 로그에도 원문이 쌓인다. 앱에서 ApplyGuardrail로 먼저 가리면 게이트웨이부터 로그까지 가린 글이 도착한다. 다만 ApplyGuardrail 호출에는 원문이 전달되고, 먼저 가려도 탐지가 놓친 값은 원문으로 지나간다.</desc>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#405267"/></marker></defs>
-<rect width="1120" height="698" rx="20" fill="#fbfaf7"/>
+<rect width="1120" height="726" rx="20" fill="#fbfaf7"/>
 <text x="44" y="58" font-size="30" font-weight="700" fill="#222e3b" text-anchor="start">개인정보 원문은 어디까지 가나</text>
 <text x="44" y="92" font-size="20" font-weight="400" fill="#5b6875" text-anchor="start">가리는 자리에 따라 모델과 로그에 도착하는 글이 달라짐</text>
 <text x="152.0" y="146" font-size="23" font-weight="700" fill="#222e3b" text-anchor="middle">앱</text>
@@ -34,31 +34,32 @@
 <text x="878" y="279" font-size="18" font-weight="400" fill="#33414f" text-anchor="start">본문 기록을 켜면</text>
 <text x="878" y="305" font-size="18" font-weight="400" fill="#33414f" text-anchor="start">원문이 쌓임</text>
 <text x="44" y="386" font-size="21" font-weight="700" fill="#222e3b" text-anchor="start">앱에서 먼저 가릴 때</text>
-<rect x="44" y="402" width="216" height="118" rx="10" fill="#edf2ef" stroke="#62847b" stroke-width="2" />
+<rect x="44" y="402" width="216" height="146" rx="10" fill="#edf2ef" stroke="#62847b" stroke-width="2" />
 <rect x="62" y="426" width="16" height="16" rx="3" fill="#62847b"/>
 <text x="88" y="441" font-size="22" font-weight="700" fill="#245c4b" text-anchor="start">가린 글</text>
 <text x="62" y="475" font-size="18" font-weight="400" fill="#33414f" text-anchor="start">ApplyGuardrail로</text>
 <text x="62" y="501" font-size="18" font-weight="400" fill="#33414f" text-anchor="start">가린 뒤 전송</text>
-<line x1="266" y1="461" x2="310" y2="461" stroke="#405267" stroke-width="2.5" marker-end="url(#a)"/>
-<rect x="316" y="402" width="216" height="118" rx="10" fill="#edf2ef" stroke="#62847b" stroke-width="2" />
+<text x="62" y="527" font-size="17" font-weight="700" fill="#8a2c20" text-anchor="start">이 호출에는 원문이 전달됨</text>
+<line x1="266" y1="475" x2="310" y2="475" stroke="#405267" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="316" y="402" width="216" height="146" rx="10" fill="#edf2ef" stroke="#62847b" stroke-width="2" />
 <rect x="334" y="426" width="16" height="16" rx="3" fill="#62847b"/>
 <text x="360" y="441" font-size="22" font-weight="700" fill="#245c4b" text-anchor="start">가린 글</text>
 <text x="334" y="475" font-size="18" font-weight="400" fill="#33414f" text-anchor="start">가린 글만</text>
 <text x="334" y="501" font-size="18" font-weight="400" fill="#33414f" text-anchor="start">받음</text>
-<line x1="538" y1="461" x2="582" y2="461" stroke="#405267" stroke-width="2.5" marker-end="url(#a)"/>
-<rect x="588" y="402" width="216" height="118" rx="10" fill="#edf2ef" stroke="#62847b" stroke-width="2" />
+<line x1="538" y1="475" x2="582" y2="475" stroke="#405267" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="588" y="402" width="216" height="146" rx="10" fill="#edf2ef" stroke="#62847b" stroke-width="2" />
 <rect x="606" y="426" width="16" height="16" rx="3" fill="#62847b"/>
 <text x="632" y="441" font-size="22" font-weight="700" fill="#245c4b" text-anchor="start">가린 글</text>
 <text x="606" y="475" font-size="18" font-weight="400" fill="#33414f" text-anchor="start">가린 글로</text>
 <text x="606" y="501" font-size="18" font-weight="400" fill="#33414f" text-anchor="start">답을 만듦</text>
-<line x1="810" y1="461" x2="854" y2="461" stroke="#405267" stroke-width="2.5" marker-end="url(#a)"/>
-<rect x="860" y="402" width="216" height="118" rx="10" fill="#edf2ef" stroke="#62847b" stroke-width="2" />
+<line x1="810" y1="475" x2="854" y2="475" stroke="#405267" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="860" y="402" width="216" height="146" rx="10" fill="#edf2ef" stroke="#62847b" stroke-width="2" />
 <rect x="878" y="426" width="16" height="16" rx="3" fill="#62847b"/>
 <text x="904" y="441" font-size="22" font-weight="700" fill="#245c4b" text-anchor="start">가린 글</text>
 <text x="878" y="475" font-size="18" font-weight="400" fill="#33414f" text-anchor="start">본문 기록을 켜도</text>
 <text x="878" y="501" font-size="18" font-weight="400" fill="#33414f" text-anchor="start">가린 글이 쌓임</text>
-<rect x="44" y="548" width="1032" height="84" rx="10" fill="#ffffff" stroke="#c9ced3" stroke-width="2" />
-<text x="68" y="582" font-size="19" font-weight="700" fill="#8a2c20" text-anchor="start">탐지가 놓친 값은 아래 줄에서도 원문으로 지나감.</text>
-<text x="68" y="612" font-size="18" font-weight="400" fill="#33414f" text-anchor="start">로그는 게이트웨이 요청 로그와 모델 호출 로그. 둘 다 기본으로 꺼져 있음.</text>
-<text x="44" y="668" font-size="17" font-weight="400" fill="#5b6875" text-anchor="start">AWS 문서의 안내를 바탕으로 정리한 흐름. 프리뷰, 2026-12-22 기준.</text>
+<rect x="44" y="576" width="1032" height="84" rx="10" fill="#ffffff" stroke="#c9ced3" stroke-width="2" />
+<text x="68" y="610" font-size="19" font-weight="700" fill="#8a2c20" text-anchor="start">탐지가 놓친 값은 아래 줄에서도 원문으로 지나감.</text>
+<text x="68" y="640" font-size="18" font-weight="400" fill="#33414f" text-anchor="start">로그는 게이트웨이 요청 로그와 모델 호출 로그. 둘 다 기본으로 꺼져 있음.</text>
+<text x="44" y="696" font-size="17" font-weight="400" fill="#5b6875" text-anchor="start">AWS 문서의 안내를 바탕으로 정리한 흐름. 프리뷰, 2026-12-22 기준.</text>
 </svg>

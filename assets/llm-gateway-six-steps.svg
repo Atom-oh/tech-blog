@@ -23,7 +23,7 @@
 <text x="708" y="283" font-size="17.5" font-weight="400" fill="#654814" text-anchor="start" font-family="Menlo,Consolas,'DejaVu Sans Mono',monospace">access_denied</text>
 <rect x="44" y="344" width="500" height="86" rx="10" fill="#e3ecf8" stroke="#4a6fa5" stroke-width="2" />
 <text x="68" y="380" font-size="23" font-weight="700" fill="#1f3b63" text-anchor="start">3. 모델 이름 풀기</text>
-<text x="68" y="410" font-size="19" font-weight="400" fill="#33414f" text-anchor="start">별칭을 실제 모델 후보로 바꿈</text>
+<text x="68" y="410" font-size="19" font-weight="400" fill="#33414f" text-anchor="start">이름에 맞는 모델과 제공사 후보를 찾음</text>
 <line x1="294" y1="432" x2="294" y2="454" stroke="#405267" stroke-width="2.5" marker-end="url(#a)"/>
 <line x1="548" y1="387" x2="626" y2="387" stroke="#405267" stroke-width="2.5" marker-end="url(#a)" stroke-dasharray="7 5"/>
 <rect x="632" y="344" width="444" height="86" rx="10" fill="#fff4df" stroke="#b58938" stroke-width="2" />
