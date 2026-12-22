@@ -14,11 +14,11 @@
   <rect x="774.4" y="198" width="19" height="44" rx="3" fill="#faf9f6" stroke="#b44824" stroke-width="2" stroke-dasharray="4 3"/>
   <path d="M30 252v8H759.4v-8" stroke="#3f6b5f" stroke-width="2" fill="none"/>
   <text x="394.7" y="282" font-size="15" fill="#3f6b5f" font-weight="bold" text-anchor="middle">X25519MLKEM768 = 1184 + 32 = 1216바이트</text>
-  <text x="828.4" y="226" font-size="13" fill="#b44824">예비 x25519 32</text>
+  <text x="828.4" y="226" font-size="15" fill="#b44824">예비 x25519 32</text>
   <text x="30" y="336" font-size="15" fill="#3f6b5f" font-weight="bold">서버(ALB)가 답한 ServerHello</text>
   <rect x="30" y="348" width="652.8" height="44" rx="3" fill="#dcebe4" stroke="#3f6b5f" stroke-width="2"/>
   <text x="356.4" y="376" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">ML-KEM-768 암호문 1088바이트</text>
   <rect x="682.8" y="348" width="19" height="44" rx="3" fill="#b44824"/>
   <text x="712.8" y="376" font-size="15" fill="#3f6b5f" font-weight="bold">+ X25519 32 = 1120바이트</text>
-  <text x="30" y="440" font-size="14" fill="#5f625a">초록색은 양자내성 재료, 주황색은 고전 재료입니다. 두 비밀을 이어 붙여 세션 키를 만들기 때문에, 한쪽이 깨져도 다른 쪽이 버팁니다.</text>
+  <text x="30" y="440" font-size="15" fill="#5f625a">초록색은 양자내성 재료, 주황색은 고전 재료입니다. 두 비밀을 이어 붙여 세션 키를 만들기 때문에, 한쪽이 깨져도 다른 쪽이 버팁니다.</text>
 </svg>

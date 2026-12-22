@@ -31,7 +31,7 @@ tags: security, elb, tls, post-quantum
 
 이 글은 re:Invent 2026 시리즈 16편입니다. 출발점은 세션 [SEC204 「Post-quantum readiness at scale with AWS and DXC Technology」](https://youtu.be/AAWK9hHLnGo)입니다. 세션 소개문은 양자내성(post-quantum, PQ) 전환이 성공하려면 조직이 암호화 자산을 **발견하고, 소유자를 정하고, 계속 관리**할 수 있어야 한다고 말합니다. 저는 소개문까지만 확인했습니다. 그래서 아래의 TLS와 ALB 이야기는 세션 내용이 아니라 AWS 문서와 직접 잰 결과입니다.
 
-글 전체를 한 장으로 먼저 보면 이렇습니다. 용어는 뒤에서 하나씩 설명합니다. 앞 구간, 뒤 구간, AWS API 호출은 서로 다른 TLS 연결이라 **갈림길도, 확인하는 곳도 따로**입니다.
+글 전체를 한 장으로 먼저 보면 이렇습니다. 이 글에서 **고전**은 x25519나 secp256r1처럼 양자내성이 아닌 기존 키 교환을 가리킵니다. 나머지 용어는 뒤에서 하나씩 설명합니다. 앞 구간, 뒤 구간, AWS API 호출은 서로 다른 TLS 연결이라 **갈림길도, 확인하는 곳도 따로**입니다.
 
 <figure class="diagram" id="flow">
   <a href="/assets/aws-pq-tls-flow.svg"><picture>
@@ -73,7 +73,7 @@ Extension: key_share (len=1124) X25519MLKEM768
     Key Share Entry: Group: X25519MLKEM768, Key Exchange length: 1120
 ```
 
-숫자를 더해 보면 하이브리드라는 것이 보입니다. ML-KEM-768 공개 키는 1184바이트, 암호문은 1088바이트이고 X25519는 양쪽 모두 32바이트입니다. 1184 + 32 = **1216**, 1088 + 32 = **1120**입니다. 서버가 새 그룹을 모를 때를 대비해 x25519 32바이트도 따로 보냈습니다.
+숫자를 더해 보면 하이브리드라는 것이 보입니다. ML-KEM에서 클라이언트는 공개 키를 보내고, 서버는 그 키로 비밀 값을 감싼 암호문을 돌려줍니다. ML-KEM-768 공개 키는 1184바이트, 암호문은 1088바이트이고 X25519는 양쪽 모두 32바이트입니다. 1184 + 32 = **1216**, 1088 + 32 = **1120**입니다. 서버가 새 그룹을 모를 때를 대비해 x25519 32바이트도 따로 보냈습니다.
 
 <figure class="diagram" id="keyshare">
   <a href="/assets/aws-pq-tls-keyshare.svg"><picture>
@@ -83,7 +83,7 @@ Extension: key_share (len=1124) X25519MLKEM768
   <figcaption>캡처한 key_share의 크기. <a href="/assets/aws-pq-tls-keyshare.svg">데스크톱 그림 확대</a> · <a href="/assets/aws-pq-tls-keyshare-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-비용은 크기입니다. 같은 명령의 `ClientHello`가 OpenSSL 3.0.22에서는 332바이트, 3.5.10에서는 1,568바이트였습니다. MTU가 1,500바이트인 구간에서는 패킷 하나에 다 담기지 않습니다. AWS 문서도 오래된 프록시나 심층 패킷 검사 방화벽이 커진 메시지나 낯선 그룹을 막을 수 있으니 실제 네트워크 경로에서 시험해 보라고 안내합니다. 시간 차이는 작았습니다. 같은 VPC에서 ALB까지 TLS 핸드셰이크를 200번씩 번갈아 재니 중앙값이 X25519 4.82ms, X25519MLKEM768 5.05ms로 **약 0.2ms** 차이였습니다.
+비용은 크기입니다. 같은 명령의 `ClientHello`가 OpenSSL 3.0.22에서는 332바이트, 3.5.10에서는 1,568바이트였습니다. 한 번에 보낼 수 있는 패킷 크기(MTU)가 1,500바이트인 구간에서는 패킷 하나에 다 담기지 않습니다. AWS 문서도 오래된 프록시나 심층 패킷 검사 방화벽이 커진 메시지나 낯선 그룹을 막을 수 있으니 실제 네트워크 경로에서 시험해 보라고 안내합니다. 시간 차이는 작았습니다. 같은 VPC에서 ALB까지 TLS 핸드셰이크를 200번씩 번갈아 재니 중앙값이 X25519 4.82ms, X25519MLKEM768 5.05ms로 **약 0.2ms** 차이였습니다.
 
 TLS 1.2에는 `key_share`를 이렇게 주고받는 구조가 없습니다. ALB, CloudFront, S3 문서는 모두 양자내성 키 교환을 **TLS 1.3 연결에서만** 지원한다고 적습니다. 이 조건이 5장에서 중요해집니다.
 
@@ -92,7 +92,7 @@ TLS 1.2에는 `key_share`를 이렇게 주고받는 구조가 없습니다. ALB,
 
 <h2 id="client">3. 내 클라이언트는 제안하고 있을까</h2>
 
-협상은 클라이언트가 먼저 제안해야 시작됩니다. 그래서 같은 양자내성 리스너에 여러 클라이언트를 붙이고, `ClientHello`에 무엇이 담기는지와 실제로 무엇이 선택됐는지를 함께 봤습니다.
+협상은 클라이언트가 먼저 제안해야 시작됩니다. 그래서 보안 정책이 `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`인 같은 리스너에 여러 클라이언트를 붙이고, `ClientHello`에 무엇이 담기는지와 실제로 무엇이 선택됐는지를 함께 봤습니다.
 
 | 클라이언트 | TLS 라이브러리 | 캡처한 key_share | ALB가 고른 그룹 |
 |---|---|---|---|
@@ -156,15 +156,15 @@ tlsmlkem=0
 
 <h2 id="aws">4. AWS는 어디까지 받아 주나</h2>
 
-AWS의 준비 현황 페이지는 책임을 둘로 나눕니다.
+AWS의 준비 현황 페이지는 서비스마다 누가 무엇을 켜야 하는지 적습니다. 자주 쓰는 것을 추리면 이렇습니다.
 
 | 구분 | 누가 켜나 | 예 |
 |---|---|---|
 | AWS가 소유한 공개 엔드포인트 | 서버 쪽은 AWS가 켜 둠. 고객은 **클라이언트를 업데이트** | S3, KMS, STS, Secrets Manager API |
 | 고객 소유 리소스를 AWS가 운영 | 고객이 **보안 정책을 골라야** 함 | ALB와 NLB 리스너, API Gateway REST API |
-| CloudFront의 시청자 구간 | 기존 보안 정책 모두에서 자동 | 브라우저 → CloudFront |
+| CloudFront의 뷰어(최종 사용자) 구간 | 기존 보안 정책 모두에서 자동 | 브라우저 → CloudFront |
 
-CloudFront는 시청자 쪽만 해당합니다. 같은 페이지는 CloudFront에서 **오리진으로 가는 연결은 곧 지원 예정**이라고 적습니다. CloudFront 뒤에 ALB를 둔 구성이라면, 브라우저가 양자내성으로 붙어도 그다음 구간은 아직 아닐 수 있다는 뜻입니다. S3에도 예외가 있습니다. 다중 리전 액세스 포인트는 지원 대상이 아닙니다.
+CloudFront는 뷰어 쪽만 해당합니다. 같은 페이지는 CloudFront에서 **오리진으로 가는 연결은 곧 지원 예정**이라고 적습니다. CloudFront 뒤에 ALB를 둔 구성이라면, 브라우저가 양자내성으로 붙어도 그다음 구간은 아직 아닐 수 있다는 뜻입니다. S3에도 예외가 있습니다. 다중 리전 액세스 포인트는 지원 대상이 아닙니다.
 
 클라이언트 쪽은 AWS SDK와 CLI로 S3 `ListBuckets`와 KMS `ListKeys`를 불러 확인했습니다. 두 서비스의 결과가 모든 클라이언트에서 같은 쪽(양자내성 또는 고전)이었으므로 한 줄로 적었습니다.
 
@@ -183,7 +183,7 @@ CloudFront는 시청자 쪽만 해당합니다. 같은 페이지는 CloudFront�
 
 AWS CLI에서도 버전만으로는 알 수 없었습니다. SDK 문서는 리눅스용 공식 설치 프로그램이 2.34.54부터 OpenSSL 3.5를 함께 담는다고 안내합니다. AL2023에 포함된 2.38.0은 그보다 새 버전이지만 시스템 OpenSSL과 정책을 따르기 때문에 고전으로 연결됐습니다.
 
-**예시.** Java를 21에 둔 채 켜려면 HTTP 클라이언트를 AWS CRT로 바꿉니다. SDK 문서에 따르면 2.35.11부터는 양자내성이 기본이라 아래의 `postQuantumTlsEnabled(true)`가 없어도 됩니다. 저는 바로 앞 버전인 2.35.10과 최신 2.61.5만 재서 바뀐 것을 확인했고, 2.35.11 자체는 재지 않았습니다. 2.35.11 이전 버전에서는 꼭 필요하고, 새 버전에서도 의도를 드러내는 역할은 합니다.
+**예시.** Java를 21에 둔 채 켜려면 HTTP 클라이언트를 AWS CRT(Common Runtime, AWS가 만든 네이티브 통신 라이브러리)로 바꿉니다. SDK 문서에 따르면 2.35.11부터는 양자내성이 기본이라 아래의 `postQuantumTlsEnabled(true)`가 없어도 됩니다. 저는 바로 앞 버전인 2.35.10과 최신 2.61.5만 재서 바뀐 것을 확인했고, 2.35.11 자체는 재지 않았습니다. 2.35.11 이전 버전에서는 꼭 필요하고, 새 버전에서도 의도를 드러내는 역할은 합니다.
 
 ```java
 SdkHttpClient http = AwsCrtHttpClient.builder()
@@ -219,7 +219,7 @@ CDK에서는 **프로젝트를 언제 만들었는지**가 결과를 가릅니�
 | Debian 12 OpenSSL 3.0.22 | TLSv1.3, x25519 | TLSv1.2, secp256r1 |
 | Debian 13 `curl --tls-max 1.2` | TLSv1.2, x25519 | TLSv1.2, secp256r1 |
 
-PQ 정책은 양자내성을 모르는 클라이언트를 끊지 않습니다. ML-KEM을 모르는 클라이언트도, TLS 1.2로 제한한 클라이언트도 그대로 붙었습니다. 뒤집어 말하면 **PQ 정책은 양자내성을 강제하지 않습니다.** AWS 문서에 따르면 이름에 `PQ`가 든 정책은 호환성을 위해 고전 키 교환도 함께 지원합니다. 다만 권장 정책 `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`는 TLS 1.1 이하와, ECDHE와 GCM을 함께 쓰지 않는 TLS 1.2 암호 스위트를 받지 않습니다. 바꾸기 전에 connection log의 5번째(TLS 버전)와 6번째(암호 스위트) 필드로 그런 클라이언트가 있는지 확인하세요.
+이번에 쓴 `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`는 양자내성을 모르는 클라이언트를 끊지 않았습니다. ML-KEM을 모르는 클라이언트도, TLS 1.2로 제한한 클라이언트도 그대로 붙었습니다. 뒤집어 말하면 **PQ 정책은 양자내성을 강제하지 않습니다.** AWS 문서에 따르면 이름에 `PQ`가 든 정책은 호환성을 위해 고전 키 교환도 함께 지원합니다. 다만 위 정책은 TLS 1.1 이하와, ECDHE와 GCM을 함께 쓰지 않는 TLS 1.2 암호 스위트를 받지 않습니다. 이름이 `TLS13-1-3`으로 시작하는 PQ 정책은 TLS 1.3 전용이라 TLS 1.2 클라이언트도 받지 않습니다. 바꾸기 전에 connection log의 5번째(TLS 버전)와 6번째(암호 스위트) 필드로 그런 클라이언트가 있는지 확인하세요.
 
 **예시.** 한 줄이면 고쳐집니다. CLI와 CDK에서 정책을 명시합니다.
 
@@ -244,7 +244,7 @@ new elbv2.ApplicationListener(stack, 'Https', {
 });
 ```
 
-상수 이름에 속기 쉽습니다. `aws-cdk-lib` 2.279.0에서 `SslPolicy.RECOMMENDED`는 **`ELBSecurityPolicy-2016-08`**이고, `RECOMMENDED_TLS`는 양자내성이 없는 `ELBSecurityPolicy-TLS13-1-2-2021-06`입니다. 이름이 `_PQ`로 끝나는 상수를 골라야 합니다.
+상수 이름에 속기 쉽습니다. `aws-cdk-lib` 2.279.0에서 `SslPolicy.RECOMMENDED`는 **`ELBSecurityPolicy-2016-08`**이고, `RECOMMENDED_TLS`는 양자내성이 없는 `ELBSecurityPolicy-TLS13-1-2-2021-06`입니다. 이름이 `_PQ`로 끝나는 상수를 고르되, TLS 1.2 클라이언트가 남아 있다면 TLS 1.3 전용인 `TLS13_13_PQ`는 피하세요.
 
 ### 사람이 잊어도 막히게 하기
 
@@ -274,7 +274,7 @@ ELB에는 IAM 조건 키 `elasticloadbalancing:SecurityPolicy`가 있습니다. 
 | 기본 동작만 변경 | 허용 |
 | HTTP 리스너 생성 | 허용 |
 
-역할에 붙인 IAM 정책으로 ALB에서만 시험했습니다. 두 번째 문장은 요청에 보안 정책이 들어 있을 때만 거부합니다. 그래서 HTTP 리스너를 HTTPS로 바꾸면서 정책을 생략하는 `ModifyListener` 요청은 막지 못할 수 있고, 이 경우는 시험하지 않았습니다. SCP로 조직 전체에 걸거나 NLB(리스너 프로토콜이 TLS)에 쓰려면 조건을 맞춰 따로 시험해야 합니다.
+역할에 붙인 IAM 정책으로 ALB에서만 시험했습니다. 두 번째 문장은 요청에 보안 정책이 들어 있을 때만 거부합니다. 그래서 HTTP 리스너를 HTTPS로 바꾸면서 정책을 생략하는 `ModifyListener` 요청은 막지 못할 수 있고, 이 경우는 시험하지 않았습니다. 서비스 제어 정책(SCP)으로 조직 전체에 걸거나 NLB(리스너 프로토콜이 TLS)에 쓰려면 조건을 맞춰 따로 시험해야 합니다.
 
 <div class="callout"><strong>확인 문제 5</strong>2년 전에 만든 CDK 프로젝트의 코드에 <code>sslPolicy</code>가 없고, <code>cdk.json</code>에도 <code>usePostQuantumTlsPolicy</code> 플래그가 없습니다. 콘솔에서 만든 시험용 ALB는 양자내성으로 연결됐습니다. 이 CDK 스택을 배포하면 어떻게 될까요?
 <details><summary>정답 보기</summary><code>ELBSecurityPolicy-2016-08</code> 리스너가 만들어지고, 최신 클라이언트로 붙어도 TLS 1.2와 고전 키 교환으로 연결됩니다. 코드에 정책 이름을 직접 적어야 합니다.</details></div>
@@ -301,7 +301,7 @@ FIPS와 CNSA 정책에는 별도의 뒤 구간 정책이 있습니다. prime256v
   <figcaption>실측한 네 가지 조합. 둘째와 셋째 줄은 앞 구간이 똑같이 x25519인데 뒤 구간은 다릅니다. 앞만 보고 뒤를 짐작할 수 없습니다. <a href="/assets/aws-pq-tls-alb-paths.svg">데스크톱 그림 확대</a> · <a href="/assets/aws-pq-tls-alb-paths-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-**예시.** 타깃이 모르면 뒤 구간도 고전으로 내려갑니다. PQ 정책 ALB 뒤에 OpenSSL 3.0으로 도는 nginx를 두고 `$ssl_curve`(고른 그룹)와 `$ssl_curves`(제안받은 그룹)를 로그에 남겼습니다.
+**예시.** 타깃이 모르면 뒤 구간도 고전으로 내려갑니다. PQ 정책 ALB 뒤에 OpenSSL 3.0으로 도는 nginx를 두고 `$ssl_curve`(고른 그룹)와 `$ssl_curves`(제안받은 그룹)를 로그에 남겼습니다. 필요한 필드만 옮겼습니다.
 
 ```text
 /old/x  proto=TLSv1.3 curve=X25519  curves=0x11ec:0x11eb:0x11ed:X25519:prime256v1:secp384r1:secp521r1
@@ -325,21 +325,24 @@ FIPS와 CNSA 정책에는 별도의 뒤 구간 정책이 있습니다. prime256v
 2026-12-22T02:32:12.493228Z <CLIENT_IP> 40172 8443 TLSv1.2 ECDHE-RSA-AES128-GCM-SHA256 0.005 "-" - - Success <TID> secp256r1 app/pqc-lab-a/<ID> <ALB_NODE_IP>
 ```
 
-**예시.** 포트, TLS 버전, 키 교환별로 세면 남은 일의 크기가 보입니다. 클라이언트를 구분해 둔 연결 48건만 모은 [가린 로그](/assets/data/aws-post-quantum-tls-alb/results/connection-log-masked.txt)를 이렇게 셌습니다.
+**예시.** ALB, 포트, TLS 버전, 키 교환별로 세면 남은 일의 크기가 보입니다. 클라이언트를 구분해 둔 연결 48건만 모은 [가린 로그](/assets/data/aws-post-quantum-tls-alb/results/connection-log-masked.txt)를 이렇게 셌습니다.
 
 ```text
-$ awk '{print $4, $5, $13}' connection-log-masked.txt | sort | uniq -c
-      1 443 TLSv1.2 -
-     12 443 TLSv1.2 secp256r1
-      1 443 TLSv1.2 x25519
-      8 443 TLSv1.3 X25519MLKEM768
-     12 443 TLSv1.3 x25519
-      1 8443 TLSv1.2 -
-     12 8443 TLSv1.2 secp256r1
-      1 9443 TLSv1.2 secp256r1
+$ awk '{split($14, a, "/"); print a[2], $4, $5, $13}' connection-log-masked.txt | sort | uniq -c
+      1 pqc-lab-a 443 TLSv1.2 x25519
+      8 pqc-lab-a 443 TLSv1.3 X25519MLKEM768
+     11 pqc-lab-a 443 TLSv1.3 x25519
+      1 pqc-lab-a 8443 TLSv1.2 -
+     12 pqc-lab-a 8443 TLSv1.2 secp256r1
+      1 pqc-lab-b 443 TLSv1.2 -
+     12 pqc-lab-b 443 TLSv1.2 secp256r1
+      1 pqc-lab-b 443 TLSv1.3 x25519
+      1 pqc-lab-b 9443 TLSv1.2 secp256r1
 ```
 
-실제 로그는 gzip으로 압축돼 S3에 쌓이므로, 내려받은 파일을 `zcat`으로 풀어 같은 `awk`에 넘깁니다. 이때 `client_ip`(2번째 필드)로 묶어 아직 고전인 클라이언트의 주인을 찾으면 됩니다. mTLS를 켰다면 따옴표로 묶인 인증서 주체 이름에 공백이 들어갈 수 있으니, 단순한 `awk` 대신 따옴표를 처리하는 도구를 쓰세요. `-`로 찍힌 두 건은 2016-08 리스너에서 `AES128-GCM-SHA256`, 즉 RSA 키 교환으로 연결된 것입니다. 이 경우 순방향 비밀성(forward secrecy)도 없습니다. secp256r1을 빼고 그룹을 제안하도록 일부러 설정한 클라이언트였는데, 2016-08 정책이 이런 방식까지 허용한다는 증거입니다.
+`pqc-lab-a`의 443이 PQ 정책 리스너이고 8443은 2016-08입니다. `pqc-lab-b`의 443은 2016-08로 재다가 마지막에 PQ가 아닌 TLS 1.3 정책으로 바꿔 한 번 더 쟀고(6장 표의 둘째 줄), 9443은 CDK로 만든 리스너입니다.
+
+실제 로그는 gzip으로 압축돼 S3에 쌓이므로, 내려받은 파일을 `zcat`으로 풀어 같은 `awk`에 넘깁니다. 이때 `client_ip`(2번째 필드)로 묶어 아직 고전인 클라이언트의 주인을 찾으면 됩니다. 클라이언트 인증서까지 확인하는 상호 TLS(mTLS)를 켰다면 따옴표로 묶인 인증서 주체 이름에 공백이 들어갈 수 있으니, 단순한 `awk` 대신 따옴표를 처리하는 도구를 쓰세요. `-`로 찍힌 두 건은 2016-08 리스너에서 `AES128-GCM-SHA256`, 즉 RSA 키 교환으로 연결된 것입니다. 이 경우 순방향 비밀성(forward secrecy)도 없습니다. secp256r1을 빼고 그룹을 제안하도록 일부러 설정한 클라이언트였는데, 2016-08 정책이 이런 방식까지 허용한다는 증거입니다.
 
 ### CloudTrail의 tlsDetails.keyExchange
 
@@ -384,7 +387,7 @@ tshark -r tls.pcap -Y 'tls.handshake.type==1' -T fields \
 
 지금까지는 **내용을 감추는 키 교환** 이야기였습니다. TLS에는 하나가 더 있습니다. **상대가 진짜인지 확인하는 서명**, 곧 인증서입니다.
 
-**예시.** S3, KMS와 CloudFront로 제공되는 AWS 문서 사이트에 X25519MLKEM768로 연결한 다음 인증서 체인을 봤습니다.
+**예시.** S3, KMS와 CloudFront로 제공되는 AWS 문서 사이트에 X25519MLKEM768로 연결한 다음 인증서 체인을 봤습니다. S3의 결과에서 필요한 줄만 골라 순서를 바꿔 적었습니다.
 
 ```text
 Negotiated TLS1.3 group: X25519MLKEM768
@@ -393,7 +396,7 @@ Peer signature type: rsa_pss_rsae_sha256
    a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
 ```
 
-세 곳 모두 키 교환은 양자내성인데 핸드셰이크 서명과 체인은 RSA였습니다. 급한 순서가 다르기 때문입니다. 서명은 **연결하는 그 순간에** 위조할 수 있어야 공격이 됩니다. 나중에 RSA가 깨져도 오늘 이미 끝난 연결을 가로챌 수는 없습니다. 그래서 키 교환이 먼저이고, 인증서는 양자컴퓨터가 나오기 전까지 바꾸면 됩니다. Cloudflare는 이 일정도 서두르고 있습니다. 양자내성 인증서인 Merkle Tree Certificates를 발급할 준비를 **2027년 1분기**까지 마치겠다고 했습니다.
+세 곳 모두 키 교환은 양자내성인데 핸드셰이크 서명과 체인은 RSA였습니다. 급한 순서가 다르기 때문입니다. 서명은 **연결하는 그 순간에** 위조할 수 있어야 공격이 됩니다. 나중에 RSA가 깨져도 오늘 이미 끝난 연결을 가로챌 수는 없습니다. 그래서 키 교환이 먼저이고, 인증서는 양자컴퓨터가 나오기 전까지 교체를 마치면 됩니다. 다만 교체에는 시간이 걸리므로 준비는 미리 해야 합니다. Cloudflare는 이 일정도 서두르고 있습니다. 양자내성 인증서인 Merkle Tree Certificates를 발급할 준비를 **2027년 1분기**까지 마치겠다고 했습니다.
 
 AWS 안에서도 “양자내성 서명”이 여러 곳에 나와 헷갈리기 쉽습니다.
 
@@ -416,7 +419,7 @@ SSH도 저장해 두고 나중에 풀 수 있습니다. OpenSSH는 9.0부터 양
 | Debian 13 | 10.0p2 | `mlkem768x25519-sha256` (양자내성) |
 | Amazon Linux 2023, `DEFAULT` 정책 | 9.9p1 | `curve25519-sha256` (고전, 목록에 양자내성 없음) |
 
-여기서도 AL2023은 버전이 아니라 정책이 결과를 갈랐습니다.
+OpenSSH 9.9는 양자내성 방식을 지원하는 버전인데도 AL2023의 기본 목록에는 없습니다. 시스템 암호화 정책이 SSH의 키 교환 목록도 따로 정하기 때문으로 보입니다. `PQ` 하위 정책을 더한 뒤의 SSH 목록은 재지 않았습니다.
 
 <div class="callout"><strong>확인 문제 8</strong>KMS에서 ML-DSA 키를 만들면 내 웹사이트의 TLS 인증서도 양자내성이 될까요?
 <details><summary>정답 보기</summary>아닙니다. KMS의 ML-DSA 키는 내가 넘긴 데이터에 서명하는 키입니다. TLS 인증서가 양자내성이 되려면 인증 기관이 그런 인증서를 발급하고, 서버와 클라이언트가 모두 받아들여야 합니다.</details></div>
@@ -432,9 +435,9 @@ SSH도 저장해 두고 나중에 풀 수 있습니다. OpenSSH는 9.0부터 양
 5. **타깃을 확인합니다.** HTTPS 타깃의 TLS 라이브러리가 ML-KEM을 지원하는지, 실제로 협상되는지 봅니다.
 6. **AWS API를 부르는 클라이언트**는 CloudTrail의 `keyExchange`로 확인합니다. 업데이트할 때는 버전 숫자가 아니라 이 값으로 끝났는지 판단합니다.
 7. **AL2023**은 `update-crypto-policies --set DEFAULT:PQ`, **Go**는 `go.mod`의 버전, **Java**는 CRT 클라이언트나 JDK 27을 확인합니다.
-8. **되돌아가지 않게 막습니다.** IAM 조건 키로 PQ가 아닌 리스너를 거부하고, KMS 문서의 CloudWatch 지표 필터로 고전 호출에 경보를 겁니다. 이 경보에는 CloudTrail 추적을 CloudWatch Logs로 보내는 설정이 먼저 필요합니다.
+8. **되돌아가지 않게 막습니다.** IAM 조건 키로 PQ가 아닌 리스너를 거부하고, KMS 문서의 CloudWatch 지표 필터로 KMS의 고전 호출에 경보를 겁니다. 다른 서비스는 필터를 따로 만들어야 합니다. 이 경보에는 CloudTrail 추적을 CloudWatch Logs로 보내는 설정이 먼저 필요합니다.
 
-**예시.** 한 계정과 리전에서 PQ가 아닌 HTTPS 리스너를 모두 찾는 명령입니다.
+**예시.** 한 계정과 리전에서 PQ가 아닌 **ALB**의 HTTPS 리스너를 찾는 명령입니다. NLB의 TLS 리스너는 조건을 바꿔 따로 조회하세요. Classic Load Balancer는 이 명령에 나오지 않습니다. AWS 준비 현황 페이지는 양자내성 지원 계획이 없으니 다른 로드 밸런서로 옮기라고 안내합니다.
 
 ```bash
 for lb in $(aws elbv2 describe-load-balancers \
@@ -451,7 +454,7 @@ done
 
 <h2 id="method">10. 측정 방법, 확인 범위, 비용</h2>
 
-서울 리전의 기존 VPC에 내부(internal) ALB 두 대와 퍼블릭 IP가 없는 t4g.large 한 대를 두었습니다. 이 인스턴스가 클라이언트이면서 HTTPS 타깃이었습니다. 클라이언트마다 SNI에 이름표를 넣어 패킷을 구분했고, 패킷의 출발지 포트를 connection log의 `client_port`와 맞춰 48건을 모두 연결했습니다. 스크립트와 가린 원자료는 [데이터 폴더](/assets/data/aws-post-quantum-tls-alb/README.md)에 있습니다. 8장의 공개 엔드포인트 인증서와 CloudFront 협상만 VPC 밖의 작업 PC에서 확인했습니다. 원본 패킷 파일은 내부 IP가 들어 있어 올리지 않았습니다.
+서울 리전의 기존 VPC에 내부(internal) ALB 두 대와 퍼블릭 IP가 없는 t4g.large 한 대를 두었습니다. 이 인스턴스가 클라이언트이면서 HTTPS 타깃이었습니다. 클라이언트마다 접속할 서버 이름(SNI)에 이름표를 넣어 패킷을 구분했고, 패킷의 출발지 포트를 connection log의 `client_port`와 맞춰 48건을 모두 연결했습니다. 스크립트와 가린 원자료는 [데이터 폴더](/assets/data/aws-post-quantum-tls-alb/README.md)에 있습니다. 8장의 공개 엔드포인트 인증서와 CloudFront 협상만 VPC 밖의 작업 PC에서 확인했습니다. 원본 패킷 파일은 내부 IP가 들어 있어 올리지 않았습니다.
 
 | 구분 | 항목 |
 |---|---|
