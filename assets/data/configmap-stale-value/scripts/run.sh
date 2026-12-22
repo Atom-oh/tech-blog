@@ -33,7 +33,7 @@ restart(){ : > "$OUT/restart.jsonl"
     reader restart restart-config
     bg restart driver /shared/restart.jsonl /scripts/driver.py restart "$when"
     k exec restart -c driver -- cat /shared/restart.jsonl | jq -c --argjson rep $i '{rep:$rep}+.' >> "$OUT/restart.jsonl"
-    k get pod restart -o json | jq -c --argjson rep $i --arg when $when '{rep:$rep,when:$when,phase:"podstatus",uid_same:true,restarts:[.status.containerStatuses[]|{(.name):.restartCount}]|add}' >> "$OUT/restart.jsonl"
+    k get pod restart -o json | jq -c --argjson rep $i --arg when $when '{rep:$rep,when:$when,phase:"podstatus",restarts:[.status.containerStatuses[]|{(.name):.restartCount}]|add}' >> "$OUT/restart.jsonl"
     k delete pod restart --wait >/dev/null; k delete configmap restart-config >/dev/null
   done; done; }
 web(){ sed -e "s/__RELOAD__/$1/" -e "s/__ON_TERM__/$2/" -e "s/__LIFECYCLE__/$3/" "$HERE/manifests/web.tmpl.yaml" | k apply -f - >/dev/null; k rollout status deploy/web --timeout=180s >/dev/null

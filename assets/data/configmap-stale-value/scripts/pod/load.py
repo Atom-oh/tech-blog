@@ -1,7 +1,7 @@
 """Open-loop HTTP load with one new TCP connection per request, plus the action under test.
 usage: load.py <none|rollout|reload> <new_level> <rps> <out>
-Source ports are handed out in order over 10000-60999, so none is reused within conntrack's 120 s TIME_WAIT.
-Random ephemeral ports made one busy client hit stale conntrack entries for deleted Pods and time out long after the rollout.
+Source ports are handed out in order over 10000-60999, so none is reused while conntrack may still hold its old entry (120 s here).
+With random ephemeral ports, time-outs also appeared long after the rollout and before the action.
 Runs at least 60 s, and until the old level has been absent for 15 s (limit 180 s)."""
 import asyncio, collections, json, socket, sys, time
 from common import SA, api_patch, log, mono, read, set_level

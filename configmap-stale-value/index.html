@@ -38,7 +38,7 @@
 <header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>ConfigMap 변경 후에도 남아 있는 이전 설정값의 정체</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-22">2026.12.22</time></span></div><ul class="tags"><li><a href="../tags/index.html#eks">#eks</a></li><li><a href="../tags/index.html#kubernetes">#kubernetes</a></li><li><a href="../tags/index.html#configmap">#configmap</a></li><li><a href="../tags/index.html#linux">#linux</a></li></ul></header>
 <div class="prose"><p class="lead">로그 레벨을 <code>INFO</code>에서 <code>DEBUG</code>로 바꿨습니다. <code>kubectl get configmap</code>으로 봐도 <code>DEBUG</code>, Pod에 들어가 파일을 열어 봐도 <code>DEBUG</code>입니다. 그런데 애플리케이션은 여전히 <code>INFO</code>로 동작합니다. API에도 파일에도 없는 <code>INFO</code>를 누가 기억하고 있을까요? 같은 ConfigMap을 다섯 가지 방법으로 읽는 프로그램을 한 Pod에 띄우고, 값이 바뀌는 순간 각자가 무엇을 붙잡고 있는지 들여다봤습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 파일이 아니라 앱이 값을 읽는 방법을 보세요</strong>ConfigMap 볼륨은 파일 내용을 고치는 것이 아니라 <strong>새 파일을 만들고 이름표만 옮깁니다</strong>. 그래서 경로를 다시 여는 앱만 새 값을 봅니다. 열어 둔 파일, <code>subPath</code> 마운트, 환경변수, 메모리에 저장한 값은 이전 값에 머뭅니다. EKS에서 30번 바꿔 보니 새 파일이 보이기까지 중앙값 42초, 최대 82초가 걸렸습니다. 그러니 <strong>경로를 매번 다시 열면 기다리면 되고, 메모리에 저장하면 리로드가 필요하고, 환경변수와 <code>subPath</code>는 재시작이 필요합니다.</strong> 자세한 기준은 <a href="#decision">판단표</a>에 있습니다.</div>
+<div class="callout warn"><strong>먼저 결론: 파일이 아니라 앱이 값을 읽는 방법을 보세요</strong>ConfigMap 볼륨은 파일 내용을 고치는 것이 아니라 <strong>새 파일을 만들고 이름표만 옮깁니다</strong>. 그래서 경로를 다시 여는 앱만 새 값을 봅니다. 열어 둔 파일, <code>subPath</code> 마운트, 환경변수, 메모리에 저장한 값은 이전 값에 머뭅니다. EKS에서 5~95초 간격으로 30번 바꿔 보니 새 파일이 보이기까지 중앙값 42초, 최대 82초가 걸렸습니다. 그러니 <strong>경로를 매번 다시 열면 기다리면 되고, 메모리에 저장하면 리로드가 필요하고, 환경변수와 <code>subPath</code>는 재시작이 필요합니다.</strong> 자세한 기준은 <a href="#decision">판단표</a>에 있습니다.</div>
 
 <nav class="toc">
 <p><strong>목차</strong></p>
@@ -150,7 +150,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>60초를 넘긴 경우가 있다는 점이 눈에 띕니다.</strong> <code>syncFrequency</code>가 60초니 늦어도 60초면 될 것 같지만, kubelet 소스는 다음 동기화까지의 간격을 <code>wait.Jitter(p.resyncInterval, 0.5)</code>로 정합니다(<a href="https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/kubelet/pod_workers.go#L1531">pod_workers.go</a>). 60초에 무작위로 최대 50%를 더하므로 실제 간격은 60~90초입니다. 많은 Pod가 한꺼번에 동기화하지 않게 흩어 놓은 것입니다.</p>
+<p><strong>60초를 넘긴 경우가 있다는 점이 눈에 띕니다.</strong> <code>syncFrequency</code>가 60초니 늦어도 60초면 될 것 같지만, kubelet 소스는 다음 동기화까지의 간격을 <code>wait.Jitter(p.resyncInterval, 0.5)</code>로 정합니다(<a href="https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/kubelet/pod_workers.go#L1531">pod_workers.go</a>). 60초에 무작위로 최대 50%를 더하므로 실제 간격은 60~90초입니다. 측정값에도 이 간격이 그대로 보입니다. 각 회차는 앞 회차의 새 파일이 보인 직후, 곧 동기화 직후부터 무작위 시간을 기다렸습니다. 그 시간이 60초보다 짧았던 회차에서 기다린 시간과 지연을 더하면 동기화 간격 하나가 됩니다. EKS 20회와 kind 20회 모두 59~90초였습니다.</p>
 <p>이 설명이 맞다면 <code>syncFrequency</code>를 10초로 줄일 때 지연의 상한은 15초쯤이어야 합니다. kind 노드 하나만 10초로 바꿔 다시 30번 재니 중앙값 5.2초, 최대 13.7초였습니다. 15초를 넘긴 적은 없었습니다.</p>
 <p>급할 때 쓸 방법도 있습니다. <a href="https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#mounted-configmaps-are-updated-automatically">공식 문서</a>는 Pod의 annotation을 하나 바꾸면 바로 갱신된다고 안내합니다. ConfigMap을 바꾼 직후 annotation을 고치는 방법을 10번 재니 EKS에서 0.07~0.24초, kind에서 0.09~0.17초 만에 새 파일이 보였습니다.</p>
 <h2 id="swap">3. 파일 수정이 아닌 링크 교체</h2>
@@ -324,11 +324,11 @@
 </tr>
 </tbody>
 </table>
-<p>환경변수와 <code>subPath</code>까지 모두 새 값이 됐습니다. kubelet은 컨테이너를 다시 시작할 때 환경변수를 새로 만들고, <a href="https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/volume/util/subpath/subpath_linux.go">subpath_linux.go</a>에서 기존 마운트가 지금 경로의 파일과 다르면 풀고 다시 붙입니다. 변경 직후 곧바로 종료한 경우에도 새 값이었습니다.</p>
+<p>환경변수와 <code>subPath</code>까지 모두 새 값이 됐습니다. kubelet은 컨테이너를 다시 시작할 때 환경변수를 새로 만들고, <a href="https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/volume/util/subpath/subpath_linux.go">subpath_linux.go</a>에서 기존 마운트가 지금 경로의 파일과 다르면 풀고 다시 붙입니다(v1.37.0과 v1.37.4의 이 파일은 같습니다). 변경 직후 곧바로 종료한 경우에도 새 값이었습니다.</p>
 <p>그러니 이전 값이 붙어 있는 곳은 Pod가 아니라 <strong>실행 중인 컨테이너</strong>입니다. 뒤집어 보면 주의할 점이 됩니다. ConfigMap을 바꾸고 재시작을 미뤄 두면, 우연히 죽었다 살아난 컨테이너만 새 값으로 동작해 <strong>같은 Deployment 안에서 설정이 섞일 수 있습니다.</strong> 운영에서 컨테이너를 일부러 죽이는 것보다 다음 장의 <code>rollout restart</code>가 안전합니다. 순서대로 바꾸고 준비 상태를 확인하기 때문입니다.</p>
 <h2 id="load">9. 부하 중 재시작과 리로드의 실패 요청</h2>
 
-<p>재시작이 필요하다면 요청을 잃지 않고 할 수 있을까요? 레플리카 2개짜리 HTTP 서비스에 초당 200건을 보내면서 ConfigMap을 바꿨습니다. 요청마다 연결을 새로 맺었고, 로드 밸런서 없이 클러스터 안에서 <code>ClusterIP</code>로 보냈습니다.</p>
+<p>재시작이 필요하다면 요청을 잃지 않고 할 수 있을까요? 레플리카 2개짜리 HTTP 서비스에 초당 200건을 보내면서 ConfigMap을 바꿨습니다. 요청마다 연결을 새로 맺었고, 3초 안에 정상 응답을 못 받으면 실패로 셌습니다. 요청은 로드 밸런서 없이 클러스터 안에서 <code>ClusterIP</code>로 보냈습니다.</p>
 <ul>
 <li><strong>공통</strong>: <code>maxSurge: 1</code>, <code>maxUnavailable: 0</code>, readiness 프로브 1초 간격(실패 1회면 제외), 앱 시작에 2초, <code>terminationGracePeriodSeconds: 30</code></li>
 <li><strong>바로 종료</strong>: <code>SIGTERM</code>을 받으면 즉시 종료. <code>preStop</code> 없음</li>
@@ -390,7 +390,7 @@
 </tr>
 </tbody>
 </table>
-<p>readiness 프로브가 있어도 바로 종료하면 요청이 실패했습니다. Pod가 종료되는 일과 각 노드가 그 Pod로 보내기를 멈추는 일이 <strong>동시에</strong> 진행되기 때문입니다. 이미 죽은 Pod로 요청이 가는 틈이 생깁니다. <code>preStop</code>에서 잠시 기다리면 새 요청이 끊긴 다음에 종료합니다.</p>
+<p>readiness 프로브가 있어도 바로 종료하면 요청이 실패했습니다. Pod가 종료되는 일과 각 노드가 그 Pod로 보내기를 멈추는 일이 <strong>동시에</strong> 진행되기 때문입니다. 이미 죽은 Pod로 요청이 가는 틈이 생깁니다. <code>preStop</code>에서 잠시 기다리면 새 요청이 끊긴 다음에 종료합니다. 다만 이 실험은 <code>preStop</code>과 앱의 종료 처리를 함께 바꿨으므로, 둘 중 어느 쪽이 얼마나 기여했는지는 나누어 재지 않았습니다.</p>
 <p>리로드도 실패가 0건이었지만 대가가 있습니다. 새 값으로 넘어가는 시점이 kubelet 동기화에 달려 있어서 <code>rollout restart</code>보다 늦었고, <strong>두 Pod의 시점이 서로 달랐습니다.</strong> EKS에서 이전 값과 새 값이 섞여 나온 시간은 재시작이 회차마다 4~5초, 리로드가 2~34초였습니다. 모든 Pod가 같은 값을 써야 하는 설정이라면 리로드가 된다는 이유만으로 고르면 안 됩니다.</p>
 <p><code>preStop</code> 10초는 이 실험에서 충분했던 값입니다. 권장값이 아니니 자기 서비스에서 부하를 주며 확인하세요.</p>
 <h2 id="decision">10. 재시작 판단표</h2>
@@ -451,7 +451,7 @@ kubectl exec &lt;pod&gt; -- grep /config /proc/1/mountinfo
 
 <h2 id="scope">11. 측정 범위와 정리</h2>
 
-<p><strong>측정한 것.</strong> 지연은 환경마다 30회, annotation 방법은 환경마다 10회, 컨테이너 재시작은 환경마다 6회, 부하 실험은 환경과 방법마다 5회(회차당 60~90초)입니다. P95는 30개 중 29번째로 작은 값이라 표본 하나에 크게 흔들립니다. 지연 측정이 도는 동안 앞부분에서는 같은 노드에서 부하 실험도 함께 돌았습니다. <code>syncFrequency</code>를 10초로 바꾼 실험은 kind에서만 했습니다.</p>
+<p><strong>측정한 것.</strong> 지연은 환경마다 30회, annotation 방법은 환경마다 10회, 컨테이너 재시작은 환경마다 6회, 부하 실험은 환경과 방법마다 5회(회차당 60~90초)입니다. P95는 30개 중 29번째로 작은 값이라 표본 하나에 크게 흔들립니다. 회차마다 동기화 직후부터 5~95초를 기다렸으므로 변경 시점이 동기화 주기 안에 완전히 고르게 퍼지지는 않았습니다. 간격이 60~90초로 고르다고 놓고 계산하면, 아무 때나 바꿀 때의 중앙값은 이 방식보다 약 6초 짧은 38초쯤입니다(측정이 아닌 계산). 최소와 최대의 범위는 달라지지 않습니다. 두 환경은 같은 난수 순서를 썼습니다. 지연 측정이 도는 동안 앞부분에서는 같은 노드에서 부하 실험도 함께 돌았습니다. <code>syncFrequency</code>를 10초로 바꾼 실험은 kind에서만 했습니다.</p>
 <p><strong>측정하지 않은 것.</strong> Pod나 ConfigMap이 아주 많은 노드, <code>Watch</code>가 아닌 캐시 방식, <code>immutable</code> ConfigMap, Secret과 projected 볼륨, Windows 노드, EKS Auto Mode와 Fargate, 연결을 재사용하는 클라이언트, 로드 밸런서를 거치는 요청은 재지 않았습니다. 앱은 모두 시험용 Python 프로그램입니다. 실제 프레임워크나 로깅 라이브러리가 A~E 중 무엇인지는 그 제품의 문서나 <code>/proc</code>에서 확인해야 합니다.</p>
 <p><strong>버린 결과.</strong> 부하 실험의 첫 시도는 부하 생성기가 출발지 포트를 너무 빨리 재사용해, 교체와 무관한 타임아웃이 섞였습니다. 포트를 순서대로 쓰게 고친 뒤 처음부터 다시 쟀습니다. 자세한 내용은 <a href="../assets/data/configmap-stale-value/README.md">데이터 폴더</a>에 적었습니다.</p>
 <p><strong>정리와 비용.</strong> kind 클러스터와 EKS 클러스터, 노드 그룹, 시작 템플릿, IAM 역할 2개를 지우고, 조회가 not found를 돌려주는 것까지 확인했습니다(<a href="../assets/data/configmap-stale-value/eks/teardown.txt">teardown.txt</a>). EKS 클러스터 약 1.2시간($0.10/시간)과 t4g.medium 2대 약 0.9시간($0.0416/시간)으로 계산한 비용은 디스크와 이미지 내려받기를 더해도 약 $0.3 이하입니다.</p>
