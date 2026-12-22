@@ -181,7 +181,11 @@
  "template_recreated_old_pod": {
   "calls": 917,
   "ok": 0,
-  "watched_s": 475
+  "watched_s": 475,
+  "deletes_during_watch": 4,
+  "calls_template_absent": 504,
+  "calls_template_present": 413,
+  "ok_template_present": 0
  },
  "role_deny": {
   "1": [

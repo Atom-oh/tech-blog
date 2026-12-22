@@ -8,4 +8,5 @@ for r in 2 3 4 5; do
   a=$(date +%s.%N); $AWS iam delete-workload-identity-template --workload-identity-template-arn $T >/dev/null; echo "{\"rep\":$r,\"act\":\"delete\",\"t0\":$a,\"t1\":$(date +%s.%N)}" >> out/tda2; wait
   bash setup.sh template rep >/dev/null; echo "{\"rep\":$r,\"act\":\"recreate\",\"t\":$(date +%s)}" >> out/tda3; sleep 30
 done
+# results/4-template-recreate-actions.jsonl = the "recreate" lines of out/tda1 (rep 1) and out/tda3 (reps 2-5), time field renamed to "done"
 kubectl exec -n ep07 rep-1 -- cat /tmp/old.jsonl > results/4-template-recreated-old-pod.jsonl

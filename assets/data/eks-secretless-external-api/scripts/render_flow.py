@@ -33,7 +33,7 @@ DESC = "Pod에는 API 키가 없다. Pod는 STS GetWebIdentityToken이나 Pod Id
 POD = ("Pod (시크릿 없음)", ["*API 키도 클라이언트 시크릿도 없음", "IAM 역할 + SPIFFE ID를 받음", "토큰은 메모리에만 둠"])
 STS = ("경로 A: STS API", ["*GetWebIdentityToken", "*수명 60~3,600초 중 요청, 기본 300초", "매번 새 jti, 발급 p50 9.3ms"])
 SOCK = ("경로 B: 에이전트 소켓", ["*수명 3,600초 고정, 노드가 캐시", "절반쯤 지나면 에이전트가 자동 갱신", "처음 10.0ms, 캐시 1.5ms (p50)"])
-JWT = ("JWT-SVID 하나에 든 것", ["*sub: 이 Pod의 SPIFFE ID", "*aud: 이 외부 API 하나", "*iss · exp · iat · jti", "!가진 사람이 쓰는 토큰(bearer)"])
+JWT = ("JWT-SVID 하나에 든 것", ["*sub: SPIFFE ID (서비스 계정 단위)", "*aud: 이 외부 API 하나", "*iss · exp · iat · jti", "!가진 사람이 쓰는 토큰(bearer)"])
 IAM = ("IAM provider", ["서명 키는 IAM이 보관", "*공개 주소: OIDC discovery, JWKS"])
 API = ("외부 API (AWS 자격 증명 없음)", ["*① 공개 JWKS로 서명 확인", "*② iss · aud · exp 확인", "*③ sub가 허용 목록에 있나", "검증 0.5ms, 호출 p50 1.2ms"])
 NO = ("거절한 것", ["다른 aud · 만료 · 변조", "alg none · HS256", "!유효한 JWT라도 목록에 없으면 403"])
@@ -47,14 +47,14 @@ def desktop():
     y = put(360, 76, GREEN, STS); y = put(360, y + 16, GREEN, SOCK); put(360, y + 26, GREEN, IAM)
     y = put(680, 76, BLUE, API); put(680, 284, BLUE, NO)
     s += [path("M280 118H358"), path("M280 140C322 140 318 246 358 246"), text(319, 108, "요청", 12, MUTED, anchor="middle"),
-          path("M360 280C318 280 330 330 282 330"), text(322, 352, "토큰", 12, MUTED, anchor="middle"),
+          path("M360 164H336V322H282"), path("M360 280H338"), text(310, 342, "토큰", 12, MUTED, anchor="middle"),
           path("M160 410V440H640V243H800V206"), text(480, 435, "Authorization: Bearer <JWT>", 12, INK, anchor="middle", mono=True),
           path("M600 366H624V130H678", dashed=True), text(641, 122, "JWKS", 12, MUTED, anchor="middle")]
     return "\n".join([f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="{FONT}">', f'<title>{TITLE}</title><desc>{DESC}</desc>', HEAD, f'<rect width="{W}" height="{H}" rx="16" fill="{BG}"/>'] + s + ["</svg>"])
 
 def mobile():
     W, y, s = 360, 16, []
-    for c, b, t, ks in ((ORANGE, ORANGE_BG, "① 부르는 쪽: EKS Pod", (POD,)), (GREEN, GREEN_BG, "② 발급: AWS", (STS, SOCK, JWT)), (BLUE, BLUE_BG, "③ 검증: AWS 밖", (API, NO))):
+    for c, b, t, ks in ((ORANGE, ORANGE_BG, "① 부르는 쪽: EKS Pod", (POD,)), (GREEN, GREEN_BG, "② 발급: AWS", (STS, SOCK, JWT, IAM)), (BLUE, BLUE_BG, "③ 검증: AWS 밖", (API, NO))):
         top, y2, inner = y, y + 40, []
         for k in ks: r, h = card(26, y2, 308, c, *k); inner += r; y2 += h + 10
         s += [box(12, top, 336, y2 - top + 4, b, c), text(28, top + 26, t, 16, c, "bold")] + inner; y = y2 + 4

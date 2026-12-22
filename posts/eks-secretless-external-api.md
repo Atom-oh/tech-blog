@@ -9,7 +9,7 @@ tags: eks, iam, pod-identity, security, jwt, spiffe
 
 <p class="lead">Pod가 AWS 밖의 API를 부르려면 보통 API 키를 Kubernetes Secret에 넣어 줍니다. 그 키는 만료가 없고, 누가 쓰는지도 알려 주지 않습니다. <a href="/eks-pod-workload-identity/">6편</a>에서 Pod에 붙인 이름(SPIFFE ID)은 짧게 사는 JWT로 꺼내 바깥에 보여 줄 수 있습니다. 이 글에서는 저장된 시크릿 없이 그 JWT만으로 외부 API를 부르고, 토큰이 언제 갱신되는지, 만료되거나 거두면 무슨 일이 생기는지를 서울 리전에서 쟀습니다. 측정은 2026년 12월 22일 UTC 06시 55분부터 10시 55분까지 했습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 호출은 1ms 안팎 느려지고, 회수는 외부 API 쪽이 가장 빠릅니다</strong>AWS 자격 증명이 없는 외부 API가 공개 키만으로 Pod의 JWT를 검증했습니다. STS에서 토큰을 받는 데 p50 9.32ms, 호출은 API 키보다 0.5~1.5ms 더 걸렸습니다. Pod Identity Agent 소켓이 주는 1시간짜리 토큰은 <strong>발급 27~33분 뒤 저절로 새것으로 바뀌었습니다</strong>(19번 관찰). 거두는 방법에 따라 결과는 크게 달랐습니다. <strong>외부 API가 허용 목록에서 이름을 빼면 69ms 안에 막혔지만</strong>, AWS에서 발급을 끊어도 이미 나간 토큰은 만료까지, 길면 1시간 동안 통했습니다. <strong>attestation 정책을 바꾸거나 association에서 ID를 끈 경우에는 떠 있는 Pod가 약 3시간 동안 새 토큰까지 계속 받았고, 외부 API는 길게는 3.9시간 뒤까지 받아 줬습니다</strong>. 노드가 역할 세션을 3시간마다 갱신하기 때문입니다. 비교한 API 키는 Secret을 지운 지 1시간 뒤에도 통했습니다.</div>
+<div class="callout warn"><strong>먼저 결론: 호출은 1ms 안팎 느려지고, 회수는 외부 API 쪽이 가장 빠릅니다</strong><ul><li>AWS 자격 증명이 없는 외부 API가 공개 키만으로 Pod의 JWT를 검증했습니다. STS에서 토큰을 받는 데 p50 9.32ms, 호출은 API 키보다 0.5~1.5ms 더 걸렸습니다.</li><li>Pod Identity Agent 소켓이 주는 1시간짜리 토큰은 <strong>발급 27~33분 뒤 저절로 새것으로 바뀌었습니다</strong>(19번 관찰).</li><li><strong>외부 API가 허용 목록에서 이름을 빼면 69ms 안에 막혔습니다</strong>. 메모리에 목록을 둔 시험용 서버 기준이고, 상용 서비스에서 설정이 퍼지는 시간은 재지 않았습니다.</li><li>AWS에서 발급을 끊어도 이미 나간 토큰은 만료까지, 길면 1시간 동안 통했습니다.</li><li><strong>attestation 정책을 바꾸거나 association에서 ID를 끈 경우에는 떠 있는 Pod가 약 3시간 동안 새 토큰까지 계속 받았고, 외부 API는 길게는 3.9시간 뒤까지 받아 줬습니다</strong>. 노드가 역할 세션을 3시간마다 갱신하기 때문입니다. 이 시간은 방법마다 Pod 한 개에서 한 번 관찰한 값입니다.</li><li>비교한 API 키는 Secret을 지운 지 1시간 뒤에도 통했습니다.</li></ul></div>
 
 <nav class="toc" markdown="1">
 
@@ -46,16 +46,16 @@ tags: eks, iam, pod-identity, security, jwt, spiffe
 | D | 회수 다섯 가지 뒤 외부 API가 언제까지 받아 주나 | 3~5회, 긴 관찰은 1회씩 |
 | E | 같은 API를 Kubernetes Secret의 API 키로 부를 때의 교체와 회수 | 교체 5회 × Pod 2개 |
 
-시간은 모두 노드 안의 Pod에서 쟀고, 노드 두 대의 시계가 Amazon Time Sync에 맞춰진 것을 확인했습니다. 회수 시각만 작업 PC에서 찍었는데, 이 PC도 같은 시계를 씁니다. 스크립트와 원자료, 본문 숫자를 다시 계산하는 [analyze.py](/assets/data/eks-secretless-external-api/scripts/analyze.py)는 [데이터 폴더](/assets/data/eks-secretless-external-api/)에 있습니다.
+시간은 모두 노드 안의 Pod에서 쟀고, 노드 두 대의 시계가 Amazon Time Sync에 맞춰진 것을 확인했습니다. 회수 시각만 작업 PC에서 찍었는데, 이 PC도 같은 시계를 씁니다. 스크립트와 원자료, 본문의 지연·갱신·거부·회수·API 키 숫자를 다시 계산하는 [analyze.py](/assets/data/eks-secretless-external-api/scripts/analyze.py)는 [데이터 폴더](/assets/data/eks-secretless-external-api/)에 있습니다.
 
 <h2 id="flow">2. 흐름: 키 대신 이름을 보낸다</h2>
 
 <figure class="diagram" id="flow-figure">
   <a href="/assets/eks-jwt-flow.svg"><picture>
-    <source media="(max-width: 600px)" srcset="../assets/eks-jwt-flow-mobile.svg" width="360" height="942">
+    <source media="(max-width: 600px)" srcset="../assets/eks-jwt-flow-mobile.svg" width="360" height="1036">
     <img src="/assets/eks-jwt-flow.svg" width="960" height="470" loading="lazy" alt="Pod에는 API 키가 없다. Pod는 STS GetWebIdentityToken이나 Pod Identity Agent 소켓에서 JWT-SVID를 받아 외부 API에 보낸다. 외부 API는 AWS 자격 증명 없이 공개 JWKS로 서명을 검증하고 iss, aud, exp와 sub 허용 목록을 확인한다.">
   </picture></a>
-  <figcaption>이 측정에서 확인한 값으로 그린 흐름입니다. 실선은 토큰, 점선은 공개 키가 가는 길입니다. <a href="/assets/eks-jwt-flow.svg">데스크톱 그림 확대</a> · <a href="/assets/eks-jwt-flow-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>이 측정에서 확인한 값으로 그린 흐름입니다. 데스크톱 그림의 실선은 요청과 토큰, 점선은 공개 키가 가는 길입니다. 발급 시간과 호출 시간은 p50입니다. <a href="/assets/eks-jwt-flow.svg">데스크톱 그림 확대</a> · <a href="/assets/eks-jwt-flow-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 Pod가 JWT를 받는 길은 두 가지입니다. **경로 A**는 AWS SDK로 STS `GetWebIdentityToken`을 부르는 것이고, **경로 B**는 노드의 Pod Identity Agent가 Pod마다 꽂아 주는 소켓(SPIFFE Workload API)에 묻는 것입니다. 코드로는 몇 줄입니다.
@@ -75,7 +75,7 @@ from spiffe import WorkloadApiClient                             # 경로 B: SPI
 jwt = WorkloadApiClient().fetch_jwt_svid(audience={"https://partner-api.ep07.example"}).token
 ```
 
-Pod의 역할에는 `sts:GetWebIdentityToken`만 허용하면 되고, 6편처럼 `aws:OriginIdentity/Subject` 조건으로 어느 ID가 토큰을 받을 수 있는지 좁힐 수 있습니다. 토큰 안에는 `iss`, `sub`, `aud`, `exp`, `iat`, `jti`만 들어 있습니다. 외부 API는 `sub`를 보고 누구인지 압니다. 이번 측정에서는 `spiffe://ep07.lab.internal/main/ap-northeast-2/eks/ep07-jwt/ns/ep07/sa/main` 같은 값이었습니다.
+JWT만 쓴다면 Pod의 역할에는 `sts:GetWebIdentityToken`과 `sts:GetTrustBundles`를 허용합니다. `sts:GetTrustBundles`는 노드 역할에도 필요합니다([EKS 문서의 사전 요건](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-enabling.html), 측정에 쓴 [Pod 역할 정책](/assets/data/eks-secretless-external-api/policies/pod-role-policy.json)과 [노드 역할 정책](/assets/data/eks-secretless-external-api/policies/node-role-inline.json)). 어느 ID가 토큰을 받을 수 있는지는 6편처럼 `sts:GetWebIdentityToken`에 `aws:OriginIdentity/Subject` 조건을 붙여 좁힙니다. 토큰 안에는 `iss`, `sub`, `aud`, `exp`, `iat`, `jti`만 들어 있습니다. 외부 API는 `sub`를 보고 누구인지 압니다. 이번 측정에서는 `spiffe://ep07.lab.internal/main/ap-northeast-2/eks/ep07-jwt/ns/ep07/sa/main` 같은 값이었습니다. 이 ID는 서비스 계정 단위라서 같은 서비스 계정의 Pod는 모두 같은 `sub`를 씁니다. 외부 API가 그 `sub`를 빼면 그 Pod들이 함께 막힙니다.
 
 발표자는 검증에 `"You do not need AWS call to do that"`이라고 했습니다. AWS API 권한이 필요 없다는 뜻이고, 공개 JWKS 주소에는 한 번은 닿아야 합니다. 그래서 외부 서비스가 인터넷으로 나갈 수 있어야 하고, JWKS 캐시를 얼마나 오래 둘지도 정해야 합니다.
 
@@ -93,7 +93,7 @@ Pod의 역할에는 `sts:GetWebIdentityToken`만 허용하면 되고, 6편처럼
 | 외부 API 호출, JWT ES384 | 300 | 2.16ms | 3.5ms |
 | 외부 API 호출, API 키 | 300 | 0.67ms | 1.62ms |
 
-API 키와 비교한 추가 비용은 호출 한 번에 0.5~1.5ms였고, 대부분이 서명 검증(RS256 0.5ms, ES384 1.4ms, API 키 해시 비교 0.02ms)이었습니다. 토큰을 재사용하면 발급 시간은 수명마다 한 번만 듭니다. 반대로 요청마다 새 SDK 세션을 만들면 자격 증명부터 다시 받느라 p50이 141ms로 늘었습니다. STS 클라이언트는 하나를 만들어 계속 쓰는 편이 낫습니다. (원자료: [STS](/assets/data/eks-secretless-external-api/results/1-latency-sts.jsonl), [소켓](/assets/data/eks-secretless-external-api/results/1-latency-socket.jsonl), [API 호출](/assets/data/eks-secretless-external-api/results/1-latency-api.jsonl))
+API 키와 비교한 추가 비용은 호출 한 번에 0.5~1.5ms였고, 대부분이 서명 검증(RS256 0.5ms, ES384 1.4ms, API 키 해시 비교 0.02ms)이었습니다. 토큰을 재사용하면 발급 시간은 수명마다 한 번만 듭니다. 반대로 요청마다 새 SDK 세션을 만들면 p50이 141ms로 늘었습니다. 세션과 클라이언트를 만들고 자격 증명을 다시 받는 시간이 모두 든 값이고, 나눠 재지는 않았습니다. STS 클라이언트는 하나를 만들어 계속 쓰는 편이 낫습니다. (원자료: [STS](/assets/data/eks-secretless-external-api/results/1-latency-sts.jsonl), [소켓](/assets/data/eks-secretless-external-api/results/1-latency-socket.jsonl), [API 호출](/assets/data/eks-secretless-external-api/results/1-latency-api.jsonl))
 
 소켓에는 한도가 두 가지 있었습니다. Pod 하나가 캐시할 수 있는 audience 조합은 10개까지였고(열한 번째는 `already has the maximum of 10 cached JWT-SVID audience sets`), 쉬지 않고 부르면 27번째부터 `too many requests`가 섞였습니다. 요청마다 소켓에 묻기보다 받은 토큰을 만료 전까지 들고 있는 편이 안전합니다.
 
@@ -113,7 +113,7 @@ API 키와 비교한 추가 비용은 호출 한 번에 0.5~1.5ms였고, 대부�
 
 세 Pod에서 관찰한 19번의 교체는 모두 이전 토큰을 발급한 지 27~33분 뒤였고, 새 토큰은 발급된 지 4초 안에 Pod에 보였습니다. 에이전트 로그의 `renewal at 0.5 of the issued lifetime (jitter 0.1)`, 즉 수명의 절반에서 조금씩 어긋나게 갱신한다는 설정과 맞습니다. 그래서 정상일 때 소켓이 주는 토큰은 남은 수명이 가장 짧아도 27분이었습니다.
 
-갱신은 요청이 있어야 도는 것도 아니었습니다. 토큰을 한 번 받고 50분 동안 묻지 않은 audience에 다시 물으니, 처음 토큰이 아니라 30분째에 미리 바꿔 둔 토큰이 나왔습니다. 70분 뒤에 물은 audience는 이미 두 번 바뀌어 있었습니다(원자료 [2-watch-main.jsonl.gz](/assets/data/eks-secretless-external-api/results/2-watch-main.jsonl.gz)).
+갱신은 요청이 있어야 도는 것도 아니었습니다. 토큰을 한 번 받고 50분 동안 묻지 않은 audience에 다시 물으니, 처음 토큰이 아니라 30분째에 미리 바꿔 둔 토큰이 나왔습니다. 70분 뒤에 물은 audience의 토큰은 처음 것보다 61분 늦게 발급된 것이라, 그 사이 두 번 바뀐 것으로 보입니다(원자료 [2-watch-main.jsonl.gz](/assets/data/eks-secretless-external-api/results/2-watch-main.jsonl.gz)).
 
 <strong>자동 갱신은 에이전트의 캐시까지입니다.</strong> Pod가 받은 문자열을 변수에 넣어 두면 그 토큰은 그대로 만료됩니다. 3,600초짜리를 한 번만 받아 계속 쓴 폴러는 발급 3,596초 뒤까지 성공하고 3,601초부터 `ExpiredSignatureError`로 막혔습니다. 만료 경계도 따로 쟀습니다. 60초짜리 토큰으로 10번 재니 마지막 성공은 만료 3~50ms 전, 첫 거절은 만료 5~51ms 뒤였습니다. 외부 API에 여유 시간을 주지 않으면 만료는 이 정도로 정확합니다. 많은 JWT 라이브러리는 시계 오차를 봐주는 옵션이 있으니, 상대 서비스가 몇 초를 봐주는지는 따로 확인해야 합니다.
 
@@ -135,31 +135,33 @@ API 키와 비교한 추가 비용은 호출 한 번에 0.5~1.5ms였고, 대부�
 
 <h2 id="revoke">6. 측정 D: 거두면 언제까지 받아 주나</h2>
 
-JWT를 거둘 때는 시계가 두 개입니다. 하나는 **이미 나간 토큰이 언제까지 통하느냐**이고, 다른 하나는 **떠 있는 Pod가 언제까지 새 토큰을 받느냐**입니다. 외부 API는 AWS에 묻지 않고 서명과 만료만 보므로, 첫 번째 시계는 AWS에서 무엇을 하든 토큰의 `exp`까지 갑니다. 다섯 가지 방법을 서로 다른 서비스 계정에 걸고, 떠 있는 Pod에서 외부 API를 계속 불렀습니다.
+JWT를 거둘 때는 시계가 두 개입니다. 하나는 **이미 나간 토큰이 언제까지 통하느냐**이고, 다른 하나는 **떠 있는 Pod가 언제까지 새 토큰을 받느냐**입니다. 외부 API는 AWS에 묻지 않고 서명과 만료만 보므로, AWS에서 발급을 막아도 첫 번째 시계는 토큰의 `exp`까지 갑니다. 예외는 provider를 지우는 경우입니다. 공개 키 주소가 닫히므로([11장](#cleanup)), 외부 API의 JWKS 캐시가 끝나면 `exp` 전이라도 검증이 실패할 수 있습니다. 이 경우는 재지 않았습니다. 다섯 가지 방법을 서로 다른 서비스 계정에 걸고, 떠 있는 Pod에서 외부 API를 계속 불렀습니다.
 
 <figure class="diagram" id="revoke-figure">
   <a href="/assets/eks-jwt-revoke.svg"><picture>
-    <source media="(max-width: 600px)" srcset="../assets/eks-jwt-revoke-mobile.svg" width="360" height="634">
-    <img src="/assets/eks-jwt-revoke.svg" width="960" height="510" loading="lazy" alt="회수 방법별로 떠 있는 Pod가 새 토큰을 받은 마지막 시각과 외부 API가 토큰을 받아 준 마지막 시각. 외부 API 허용 목록에서 제거: 새 토큰 계속 발급, 통하는 토큰 69ms. template 삭제: 새 토큰 9초, 통하는 토큰 60분. Pod 역할에 Deny: 새 토큰 3분, 통하는 토큰 60분. attestation 정책 변경: 새 토큰 2.9시간, 통하는 토큰 3.5시간. association에서 ID 끄기: 새 토큰 2.9시간, 통하는 토큰 3.9시간. 비교: API 키 Secret 삭제: 새 토큰 해당 없음, 통하는 토큰 외부 API가 키를 폐기할 때까지.">
+    <source media="(max-width: 600px)" srcset="../assets/eks-jwt-revoke-mobile.svg" width="360" height="764">
+    <img src="/assets/eks-jwt-revoke.svg" width="960" height="532" loading="lazy" alt="회수 방법별로 떠 있는 Pod가 새 토큰을 받은 마지막 시각과 외부 API가 토큰을 받아 준 마지막 시각. 외부 API 허용 목록에서 제거: 새 토큰 계속 발급, 통하는 토큰 69ms. template 삭제: 새 토큰 9초, 통하는 토큰 60분. Pod 역할에 Deny: 새 토큰 3분, 통하는 토큰 60분. attestation 정책 변경: 새 토큰 2.9시간, 통하는 토큰 3.5시간. association에서 ID 끄기: 새 토큰 2.9시간, 통하는 토큰 3.9시간. 비교: API 키 Secret 삭제: 새 토큰 해당 없음, 통하는 토큰 외부 API가 키를 폐기할 때까지. 허용 목록은 시험용 서버의 메모리 목록 기준이고, 발급을 막은 뒤의 통하는 토큰 시간과 attestation·association의 값은 Pod 한 개에서 한 번 관찰했습니다.">
   </picture></a>
-  <figcaption>반복 측정에서 가장 늦은 값(허용 목록, template, 역할 Deny의 파란 막대)과 긴 관찰 1회의 값(나머지)입니다. 화살표는 끝이 없다는 뜻입니다. <a href="/assets/eks-jwt-revoke.svg">데스크톱 그림 확대</a> · <a href="/assets/eks-jwt-revoke-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>반복 측정에서 가장 늦은 값(허용 목록, template, 역할 Deny의 파란 막대)과 Pod 한 개를 한 번 길게 관찰한 값(나머지)입니다. 허용 목록의 시간은 메모리에 목록을 둔 시험용 서버 기준입니다. 화살표는 끝이 없다는 뜻입니다. <a href="/assets/eks-jwt-revoke.svg">데스크톱 그림 확대</a> · <a href="/assets/eks-jwt-revoke-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 | 방법 | 떠 있는 Pod의 새 토큰 (STS) | 떠 있는 Pod의 소켓 토큰 | 이미 나간 토큰 |
 |---|---|---|---|
-| 외부 API의 허용 목록에서 `sub` 제거 | 발급은 계속됨 | 발급은 계속됨 | **69ms 안에 403** (5회) |
-| template 삭제 | 7~9초 뒤부터 거부 (5회) | 56분까지 통과 | `exp`까지 통과 |
-| Pod 역할에 `sts:GetWebIdentityToken` Deny | 8~13초에 첫 거부, 성공이 74~182초까지 섞임 (3회 × Pod 2개) | 45분까지 통과 | `exp`까지 통과 |
-| attestation 정책 변경 | **176분 동안 계속 발급** | 212분까지 통과 | `exp`까지 통과 |
-| association에서 ID 끄기 | **176분 동안 계속 발급** | 235분까지 통과 | `exp`까지 통과 |
+| 외부 API의 허용 목록에서 `sub` 제거 | 발급은 계속됨 | 발급은 계속됨 | **69ms 안에 403** (5회, 메모리에 목록을 둔 시험용 서버) |
+| template 삭제 | 7~9초 뒤부터 거부 (5회) | 56분까지 통과 (1회) | `exp`까지 통과 |
+| Pod 역할에 `sts:GetWebIdentityToken` Deny | 8~13초에 첫 거부, 성공이 74~182초까지 섞임 (3회 × Pod 2개) | 45분까지 통과 (1회) | `exp`까지 통과 |
+| attestation 정책 변경 | **176분 동안 계속 발급** (1회) | 212분까지 통과 (1회) | `exp`까지 통과 |
+| association에서 ID 끄기 | **176분 동안 계속 발급** (1회) | 235분까지 통과 (1회) | `exp`까지 통과 |
 
-(원자료: [허용 목록](/assets/data/eks-secretless-external-api/results/4-allowlist-poll.jsonl), [template 삭제](/assets/data/eks-secretless-external-api/results/4-template-delete-poll.jsonl), [역할 Deny](/assets/data/eks-secretless-external-api/results/4-role-deny-poll-1.jsonl), [긴 관찰의 동작 시각](/assets/data/eks-secretless-external-api/results/4-long-actions.jsonl)과 같은 폴더의 `2-watch-*.jsonl.gz`, [에이전트 로그 발췌](/assets/data/eks-secretless-external-api/results/7-agent-log-excerpt.jsonl))
+(1회)는 Pod 한 개에서 한 번 관찰한 값입니다. 마지막 열의 아래 네 줄도 방법마다 Pod 한 개에서 봤습니다. (원자료: [허용 목록](/assets/data/eks-secretless-external-api/results/4-allowlist-poll.jsonl), [template 삭제](/assets/data/eks-secretless-external-api/results/4-template-delete-poll.jsonl), [역할 Deny](/assets/data/eks-secretless-external-api/results/4-role-deny-poll-1.jsonl), [긴 관찰의 동작 시각](/assets/data/eks-secretless-external-api/results/4-long-actions.jsonl)과 같은 폴더의 `2-watch-*.jsonl.gz`, [에이전트 로그 발췌](/assets/data/eks-secretless-external-api/results/7-agent-log-excerpt.jsonl))
 
-**가장 빠른 것은 외부 API 쪽 허용 목록이었습니다.** 토큰의 남은 수명이 1시간 가까이 있어도 다음 호출이 바로 403이었습니다. 급히 막아야 하면 먼저 외부 서비스에서 그 `sub`를 빼고, AWS 쪽은 그다음에 정리하는 순서가 맞습니다.
+**가장 빠른 것은 외부 API 쪽 허용 목록이었습니다.** 토큰의 남은 수명이 1시간 가까이 있어도 다음 호출이 바로 403이었습니다. 다만 69ms는 프로세스 하나가 메모리에 목록을 둔 시험용 서버의 값입니다. 상용 서비스에서는 설정이 퍼지는 시간이 더해질 수 있습니다. 급히 막아야 하면 먼저 외부 서비스에서 그 `sub`를 빼고, AWS 쪽은 그다음에 정리하는 순서가 맞습니다.
 
 **AWS에서 발급을 막아도 이미 나간 토큰은 `exp`까지 통했습니다.** 회수 직전에 받아 둔 300초 토큰은 네 방법 모두에서 286~289초까지, 3,600초 토큰은 약 1시간 뒤까지 200이었습니다. 소켓 토큰도 마찬가지입니다. 에이전트는 갱신이 실패하면 로그에 `keeping the previous token until …`을 남기고 이전 토큰을 만료 때까지 내줬습니다. 그래서 회수 뒤 소켓 토큰이 버티는 시간은 갱신 주기의 어디에서 막았느냐에 따라 달라지고, 최악은 1시간입니다. 수명을 짧게 두는 것이 회수 시간을 정하는 일인 셈입니다. 발표자가 에이전트를 멈추는 세 방법(`"there's three things you can do"`) 가운데 하나로 든 것도 자격 증명을 짧게 유지하는 것이었습니다.
 
-**template 삭제에는 뒤늦은 여파가 있었습니다.** 처음 약 28분 동안 이 Pod는 JWT만 못 받고 역할 자격 증명은 정상으로 받았습니다. 그런데 에이전트가 소켓 토큰을 갱신하려고 EKS Auth를 다시 부르다 거절당한 뒤로는, 새 SDK 세션이 역할 자격 증명까지 받지 못했습니다(`Error when retrieving credentials from container-role`). JWT만 끊으려던 조치가 30분쯤 뒤 그 Pod의 S3나 DynamoDB 호출까지 멈출 수 있다는 뜻입니다. 이 관찰은 Pod 한 개에서 한 번 했습니다.
+**template 삭제에는 뒤늦은 여파가 있었습니다.** 처음 약 28분 동안 이 Pod는 JWT만 못 받고 역할 자격 증명은 정상으로 받았습니다. 약 28분 뒤 에이전트가 캐시한 세션을 버렸고(`Session invalidated, dropping its session`), 다시 받으려는 요청을 EKS Auth가 거절했습니다. 그 뒤로는 새 SDK 세션이 역할 자격 증명까지 받지 못했습니다(`Error when retrieving credentials from container-role`). 에이전트가 그때 세션을 버린 이유는 로그에 없습니다. JWT만 끊으려던 조치가 30분쯤 뒤 그 Pod의 S3나 DynamoDB 호출까지 멈출 수 있다는 뜻입니다. 이 관찰은 Pod 한 개에서 한 번 했습니다.
+
+6편에서 template을 지워도 150초 동안 막히지 않은 것은 S3 접근이었습니다. 이미 받은 역할 세션은 계속 쓸 수 있지만, 새 JWT 발급은 STS가 거부했습니다.
 
 **attestation 변경과 association 끄기는 3시간짜리 시계를 따랐습니다.** 두 Pod는 회수한 뒤에도 약 176분 동안 새 JWT를 문제없이 받았고, 그 사이 소켓 토큰도 평소처럼 갱신됐습니다. 에이전트가 STS를 부를 때 쓰는 역할 세션이 노드에 캐시돼 있기 때문입니다. 6편에서는 로그의 `refreshTtl` 3시간만 보고 갱신되는 순간까지는 재지 못했는데, 이번에 그 시점을 확인했습니다. 세션을 처음 받은 06시 55분 02초(UTC)에서 3시간이 지난 09시 55분 35초에 에이전트가 두 Pod의 세션을 백그라운드에서 갱신했고, 그 순간 결과가 갈렸습니다.
 
@@ -204,13 +206,13 @@ JWT가 모든 위험을 없애지는 않습니다. **JWT도 가진 사람이 쓰
 
 <h2 id="audit">9. 외부 서비스의 기록과 CloudTrail 잇기</h2>
 
-CloudTrail의 `GetWebIdentityToken` 이벤트에는 `responseElements.webIdentityTokenId`가 남는데, 이 값이 JWT의 `jti`와 같았습니다. 외부 API가 `jti`를 기록해 두면 "이 호출에 쓴 토큰을 어느 Pod가 언제 받았나"를 양쪽에서 맞춰 볼 수 있습니다. 4분 동안의 발급 이벤트 184건을 읽어 외부 API 기록과 `jti`로 맞추니 69건이 겹쳤고, 69건 모두 `sub`도 같았습니다([집계](/assets/data/eks-secretless-external-api/results/6-cloudtrail-jti-match.json)). 소켓으로 받은 토큰도 에이전트가 STS를 부르므로 같은 이벤트로 남습니다. API 키에는 이런 연결 고리가 없습니다.
+CloudTrail의 `GetWebIdentityToken` 이벤트에는 `responseElements.webIdentityTokenId`가 남는데, 이 값이 JWT의 `jti`와 같았습니다. 외부 API가 `jti`를 기록해 두면 "이 호출에 쓴 토큰을 어느 Pod가 언제 받았나"를 양쪽에서 맞춰 볼 수 있습니다. 06시 57분 24초부터 59분 00초(UTC)까지 약 1분 36초 구간의 이벤트 300건 가운데 발급에 성공한 것은 184건이었습니다. 이를 외부 API 기록과 `jti`로 맞추니 69건이 겹쳤고, 69건 모두 `sub`도 같았습니다([집계](/assets/data/eks-secretless-external-api/results/6-cloudtrail-jti-match.json)). 소켓으로 받은 토큰도 에이전트가 STS를 부르므로 같은 이벤트로 남습니다. 발급 성공 184건 중 30건이 에이전트가 부른 것이었고, 외부 API 기록과 겹친 69건 중에는 1건뿐이었습니다. `sub`는 서비스 계정까지만 알려 주므로, Pod는 이벤트의 역할 세션 이름(`eks-ep07-jwt-role-1-…`처럼 Pod 이름이 들어 있습니다)으로 구분합니다. API 키에는 이런 연결 고리가 없습니다.
 
 <h2 id="pitfalls">10. 구성하며 막혔던 지점</h2>
 
 **`GetWebIdentityToken`이 `Operation not supported on STS global endpoint`로 실패했습니다.** Pod에 `AWS_REGION`이 있었지만 boto3는 이 변수를 읽지 않고(`AWS_DEFAULT_REGION`만 읽습니다), 리전을 모르면 STS 전역 엔드포인트로 갑니다. 이 API는 전역 엔드포인트에 없으므로 `region_name`을 적어야 합니다.
 
-**지운 template을 같은 이름으로 다시 만들어도 떠 있던 Pod는 토큰을 받지 못했습니다.** template을 지워 막힌 Pod를 그대로 둔 채 같은 이름의 template을 다시 만들고 475초 동안 매초 두 번쯤 물었지만 917번 모두 `AccessDenied`였습니다. 새 Pod 네 개는 문제없이 받았습니다. 되돌릴 계획이 있다면 template 삭제보다 다른 방법이 낫습니다.
+**지운 template을 같은 이름으로 다시 만들어도 떠 있던 Pod는 토큰을 받지 못했습니다.** template을 지워 막힌 Pod를 그대로 둔 채 같은 이름의 template을 다시 만들고 475초 동안 매초 두 번쯤, 모두 917번 물었습니다. 그 사이 반복 측정 때문에 이 template을 4번 더 지웠다가 만들었는데, template이 있던 동안의 413회도 모두 `AccessDenied`였습니다([호출 기록](/assets/data/eks-secretless-external-api/results/4-template-recreated-old-pod.jsonl), [다시 만든 시각](/assets/data/eks-secretless-external-api/results/4-template-recreate-actions.jsonl)). 다시 만든 뒤 새로 띄운 Pod 네 개는 문제없이 받았습니다. 되돌릴 계획이 있다면 template 삭제보다 다른 방법이 낫습니다.
 
 **호출 시간이 모두 약 50ms로 똑같이 나왔습니다.** JWT든 API 키든 차이가 없어 의심해 보니, 제가 만든 서버가 응답 헤더와 본문을 따로 보내 TCP의 지연 ACK에 걸린 것이었습니다. 서버를 고쳐 다시 쟀고, 처음 결과는 쓰지 않았습니다.
 
@@ -218,17 +220,17 @@ CloudTrail의 `GetWebIdentityToken` 이벤트에는 `responseElements.webIdentit
 
 <h2 id="cleanup">11. 정리와 비용</h2>
 
-마지막 토큰이 만료되는 것까지 본 뒤(10:56~11:07 UTC) 만든 리소스를 모두 지웠습니다. 삭제 중 상태로 끝내지 않고, 조회가 not found를 돌려줄 때까지 확인했습니다([teardown.jsonl](/assets/data/eks-secretless-external-api/results/teardown.jsonl), [teardown-verify.jsonl](/assets/data/eks-secretless-external-api/results/teardown-verify.jsonl)).
+마지막 토큰이 만료되는 것까지 본 뒤(10:56~11:07 UTC) 만든 리소스를 모두 지웠습니다. 삭제 중 상태로 끝내지 않고, association을 뺀 나머지는 조회가 not found나 빈 결과를 돌려줄 때까지 확인했습니다([teardown.jsonl](/assets/data/eks-secretless-external-api/results/teardown.jsonl), [teardown-verify.jsonl](/assets/data/eks-secretless-external-api/results/teardown-verify.jsonl)).
 
 | 지운 리소스 | 확인 |
 |---|---|
 | EKS 클러스터(애드온·Pod·Secret 포함), 노드 그룹(노드 2대와 EBS), 시작 템플릿 | `DescribeCluster`·시작 템플릿 조회 NotFound, 인스턴스 terminated, 볼륨·ENI·보안 그룹 조회 결과 없음 |
-| Pod Identity association 8개 | 클러스터와 함께 사라짐 |
+| Pod Identity association 8개 | 클러스터보다 먼저 하나씩 삭제. 별도 조회는 하지 않음 |
 | workload identity template 6개, provider | NoSuchEntity, provider 삭제 작업 `SUCCEEDED` |
 | IAM 역할 5개와 정책 | NoSuchEntity |
 | SSM 포트 포워딩 세션 | 지운 노드를 향한 활성 세션 없음 |
 
-provider를 지운 직후에도 공개 JWKS 주소는 한동안 200을 돌려줬습니다. 응답에 `cache-control: max-age=3600`이 붙어 CDN에 캐시돼 있었고, 이번에는 캐시가 만료될 무렵인 삭제 약 2분 뒤에 400으로 바뀌었습니다([기록](/assets/data/eks-secretless-external-api/results/7-jwks-after-provider-delete.jsonl)). 캐시가 막 채워진 때였다면 더 오래 남았을 것입니다. provider 삭제도 즉시 회수 수단으로 보면 안 됩니다.
+provider를 지운 직후에도 공개 JWKS 주소는 한동안 200을 돌려줬고, 삭제 약 2분 뒤에 400으로 바뀌었습니다([기록](/assets/data/eks-secretless-external-api/results/7-jwks-after-provider-delete.jsonl)). CDN 캐시 때문으로 짐작하지만 응답 헤더를 원자료로 남기지 않아 확인된 것은 아니고, 한 번 본 값이라 더 오래 걸릴 수도 있습니다. provider 삭제도 즉시 회수 수단으로 보면 안 됩니다.
 
 | 항목 | 사용량 | 추정 |
 |---|---|---|

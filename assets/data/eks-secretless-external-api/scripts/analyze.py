@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompute every number used in the post from results/. Usage: analyze.py <results dir>"""
+"""Recompute the latency, renewal, rejection, revocation and API key numbers of the post from results/. CloudTrail, cost and JWKS timing are not computed here. Usage: analyze.py <results dir>"""
 import collections, glob, gzip, json, os, statistics as S, sys
 D = sys.argv[1]
 def J(n): return [json.loads(l) for f in sorted(glob.glob(f"{D}/{n}") or glob.glob(f"{D}/{n}.gz")) for l in (gzip.open if f.endswith("gz") else open)(f, "rt") if l.startswith("{")]
@@ -32,6 +32,10 @@ def flips(poll, acts, on, off):
     return res
 tp = J("4-template-delete-poll.jsonl"); out["template_delete"] = [flips([p for p in tp if p["rep"] == a["rep"]], [a], "delete", "")[0] for a in J("4-template-delete-actions.jsonl")]   # one fresh Pod per rep
 o = J("4-template-recreated-old-pod.jsonl"); out["template_recreated_old_pod"] = {"calls": len(o), "ok": sum(x["ok"] for x in o), "watched_s": round(o[-1]["t1"] - o[0]["t0"])}
+# the same template was deleted four more times during that watch: absent = from the delete response to the end of the re-create
+gone = [(d["t1"], c["done"]) for d in J("4-template-delete-actions.jsonl") for c in J("4-template-recreate-actions.jsonl") if c["rep"] == d["rep"]]
+there = [x for x in o if not any(a <= x["t0"] < b for a, b in gone)]
+out["template_recreated_old_pod"].update({"deletes_during_watch": sum(o[0]["t0"] <= a <= o[-1]["t1"] for a, b in gone), "calls_template_absent": len(o) - len(there), "calls_template_present": len(there), "ok_template_present": sum(x["ok"] for x in there)})
 out["role_deny"] = {os.path.basename(f)[-7:-6]: flips(J(os.path.basename(f)), J("4-role-deny-actions.jsonl"), "put", "delete") for f in sorted(glob.glob(f"{D}/4-role-deny-poll-*.jsonl"))}
 al, ap = J("4-allowlist-actions.jsonl"), J("4-allowlist-poll.jsonl")
 out["allowlist_remove_first_403_ms"] = [round((min(p["t"] for p in ap if p["t"] >= a["t"] and p["code"] == 403) - a["t"]) * 1000) for a in al if a["act"] == "remove"]

@@ -1,1 +1,1 @@
-{"window_utc": "06:55-06:59", "cloudtrail_issued_events_read": 184, "also_seen_by_api_same_jti": 69, "same_sub": 69, "of_which_via_agent": 1}
+{"query_window_utc": "06:55-06:59", "events_first_utc": "2026-12-22T06:57:24Z", "events_last_utc": "2026-12-22T06:59:00Z", "cloudtrail_events_read": 300, "cloudtrail_issued_events_read": 184, "cloudtrail_denied_events_read": 116, "issued_via_agent": 30, "also_seen_by_api_same_jti": 69, "same_sub": 69, "of_which_via_agent": 1}

@@ -15,7 +15,7 @@
 <text x="54" y="166" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">토큰은 메모리에만 둠</text>
 <rect x="40" y="284" width="240" height="126" rx="10" fill="#fff" stroke="#b44824" stroke-width="1.2"/>
 <text x="54" y="309" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">JWT-SVID 하나에 든 것</text>
-<text x="54" y="332" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">sub: 이 Pod의 SPIFFE ID</text>
+<text x="54" y="332" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">sub: SPIFFE ID (서비스 계정 단위)</text>
 <text x="54" y="353" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">aud: 이 외부 API 하나</text>
 <text x="54" y="374" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">iss · exp · iat · jti</text>
 <text x="54" y="395" font-size="13" fill="#a33a2a" font-weight="normal" text-anchor="start">가진 사람이 쓰는 토큰(bearer)</text>
@@ -47,8 +47,9 @@
 <path d="M280 118H358" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
 <path d="M280 140C322 140 318 246 358 246" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
 <text x="319" y="108" font-size="12" fill="#686a63" font-weight="normal" text-anchor="middle">요청</text>
-<path d="M360 280C318 280 330 330 282 330" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
-<text x="322" y="352" font-size="12" fill="#686a63" font-weight="normal" text-anchor="middle">토큰</text>
+<path d="M360 164H336V322H282" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M360 280H338" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<text x="310" y="342" font-size="12" fill="#686a63" font-weight="normal" text-anchor="middle">토큰</text>
 <path d="M160 410V440H640V243H800V206" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
 <text x="480" y="435" font-size="12" fill="#262724" font-weight="normal" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Authorization: Bearer &lt;JWT&gt;</text>
 <path d="M600 366H624V130H678" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)" stroke-dasharray="5 4"/>
