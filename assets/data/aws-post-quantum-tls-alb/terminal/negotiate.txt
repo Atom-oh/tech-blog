@@ -1,0 +1,21 @@
+# 1. AL2023의 OpenSSL은 3.5인데, 기본 정책으로 PQ 리스너에 붙으면?
+$ openssl version; update-crypto-policies --show
+OpenSSL 3.5.8 25 Aug 2026 (Library: OpenSSL 3.5.8 25 Aug 2026)
+DEFAULT
+
+$ openssl s_client -connect pq.lab:443 </dev/null 2>/dev/null | grep -E "Temp Key|TLS1.3 group|^New"
+Peer Temp Key: X25519, 253 bits
+New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+
+# 2. 암호화 정책에 PQ를 더하고 같은 명령을 다시 실행합니다
+$ sudo update-crypto-policies --set DEFAULT:PQ 2>/dev/null | head -1
+Setting system policy to DEFAULT:PQ
+
+$ openssl s_client -connect pq.lab:443 </dev/null 2>/dev/null | grep -E "Temp Key|TLS1.3 group|^New"
+Negotiated TLS1.3 group: X25519MLKEM768
+New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+
+# 3. 같은 클라이언트로, 정책을 안 적고 만든 ALB(2016-08)에 붙으면?
+$ openssl s_client -connect classic.lab:443 </dev/null 2>/dev/null | grep -E "Temp Key|TLS1.3 group|^New"
+Peer Temp Key: ECDH, prime256v1, 256 bits
+New, TLSv1.2, Cipher is ECDHE-RSA-AES128-GCM-SHA256

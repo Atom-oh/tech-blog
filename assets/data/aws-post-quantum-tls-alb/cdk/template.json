@@ -1,0 +1,41 @@
+{
+ "Parameters": {
+  "AlbArn": {
+   "Type": "String"
+  },
+  "AlbSg": {
+   "Type": "String"
+  },
+  "CertArn": {
+   "Type": "String"
+  }
+ },
+ "Resources": {
+  "Listener828B0E81": {
+   "Type": "AWS::ElasticLoadBalancingV2::Listener",
+   "Properties": {
+    "Certificates": [
+     {
+      "CertificateArn": {
+       "Ref": "CertArn"
+      }
+     }
+    ],
+    "DefaultActions": [
+     {
+      "FixedResponseConfig": {
+       "MessageBody": "cdk-default\n",
+       "StatusCode": "200"
+      },
+      "Type": "fixed-response"
+     }
+    ],
+    "LoadBalancerArn": {
+     "Ref": "AlbArn"
+    },
+    "Port": 9443,
+    "Protocol": "HTTPS"
+   }
+  }
+ }
+}

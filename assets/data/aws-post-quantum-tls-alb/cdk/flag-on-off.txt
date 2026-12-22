@@ -1,0 +1,7 @@
+# cdk/app.js를 aws-cdk-lib 2.279.0으로 합성만 해서 비교 (배포하지 않음)
+# CDK_CONTEXT_JSON='{}' node app.js
+SslPolicy: 없음
+# CDK_CONTEXT_JSON='{"@aws-cdk/aws-elasticloadbalancingv2:usePostQuantumTlsPolicy":true}' node app.js
+SslPolicy: ELBSecurityPolicy-TLS13-1-2-PQ-2025-09
+# CDK CLI 2.1151.0의 cdk init이 만든 cdk.json
+"@aws-cdk/aws-elasticloadbalancingv2:usePostQuantumTlsPolicy": true

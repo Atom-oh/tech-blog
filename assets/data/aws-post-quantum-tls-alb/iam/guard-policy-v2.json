@@ -1,0 +1,24 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect": "Allow",
+      "Action": ["elasticloadbalancing:CreateListener", "elasticloadbalancing:ModifyListener", "elasticloadbalancing:DescribeListeners", "elasticloadbalancing:AddTags"],
+      "Resource": "*" },
+    { "Sid": "DenyCreateHttpsWithoutPq",
+      "Effect": "Deny",
+      "Action": "elasticloadbalancing:CreateListener",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": { "elasticloadbalancing:ListenerProtocol": "HTTPS" },
+        "StringNotLike": { "elasticloadbalancing:SecurityPolicy": "*-PQ-*" }
+      } },
+    { "Sid": "DenyDowngradeFromPq",
+      "Effect": "Deny",
+      "Action": "elasticloadbalancing:ModifyListener",
+      "Resource": "*",
+      "Condition": {
+        "Null": { "elasticloadbalancing:SecurityPolicy": "false" },
+        "StringNotLike": { "elasticloadbalancing:SecurityPolicy": "*-PQ-*" }
+      } }
+  ]
+}

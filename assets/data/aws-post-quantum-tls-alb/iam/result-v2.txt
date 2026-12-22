@@ -1,0 +1,7 @@
+[1] create, no --ssl-policy: aws: [ERROR]: An error occurred (AccessDenied) when calling the CreateListener operation: User: <ARN> is not authorized to perform: elasticloadbalancing:CreateListener on resource: <ARN> with an explicit deny in an identity-based 
+[2] create, 2016-08: aws: [ERROR]: An error occurred (AccessDenied) when calling the CreateListener operation: User: <ARN> is not authorized to perform: elasticloadbalancing:CreateListener on resource: <ARN> with an explicit deny in an identity-based 
+[3] create, PQ: 9444	ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09
+[4] modify to 2016-08: aws: [ERROR]: An error occurred (AccessDenied) when calling the ModifyListener operation: User: <ARN> is not authorized to perform: elasticloadbalancing:ModifyListener on resource: <ARN> with an explicit deny in an identity-based 
+[5] modify default action only: 9444	ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09
+[6] modify to PQ TLS1.3-only: 9444	ELBSecurityPolicy-TLS13-1-3-PQ-2025-09
+[7] create HTTP listener: 9445	None
