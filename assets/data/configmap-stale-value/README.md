@@ -5,7 +5,7 @@
 | 폴더 | 내용 |
 |---|---|
 | `scripts/pod/` | Pod 안에서 돈 프로그램. `app.py`(읽기 방식 A~E), `watch.py`(파일 감시 다섯 가지), `driver.py`(ConfigMap 변경, 지연·스냅숏·재시작 측정), `web.py`·`load.py`(부하 실험), `common.py`(공통 함수) |
-| `scripts/` | `run.sh`(두 환경에서 똑같이 돌린 진입점), `kind-sync10s.sh`(kubelet 동기화 주기를 10초로, 변경 간격을 2~17초로 바꾼 확인 실험), `eks-up.sh`·`eks-tunnel.sh`·`teardown.sh`(사설 전용 EKS 생성, SSM 터널, 삭제와 not found 확인), `summarize.py`(통계), `phase_check.py`(표본 방식의 영향), `render_flow.py`·`render_latency.py`(그림), `sanitize.py`(민감 값 가리기) |
+| `scripts/` | `run.sh`(두 환경에서 똑같이 돌린 진입점), `kind-sync10s.sh`(kubelet 동기화 주기를 10초로, 기다리는 시간을 2~17초로 바꾼 확인 실험), `eks-up.sh`·`eks-tunnel.sh`·`teardown.sh`(사설 전용 EKS 생성, SSM 터널, 삭제와 not found 확인), `summarize.py`(통계), `phase_check.py`(표본 방식의 영향), `render_flow.py`·`render_latency.py`(그림), `sanitize.py`(민감 값 가리기) |
 | `manifests/` | kind 클러스터, 권한과 ConfigMap(`base.yaml`), 읽기 방식별 컨테이너를 모은 Pod(`readers.tmpl.yaml`), 부하 대상(`web.tmpl.yaml`) |
 | `kind/`, `eks/`, `kind-sync10s/` | 환경별 원본 결과와 `summary.json`. 세 폴더의 값은 서로 섞지 않았습니다 |
 

@@ -9,7 +9,7 @@ tags: eks, kubernetes, configmap, linux
 
 <p class="lead">로그 레벨을 <code>INFO</code>에서 <code>DEBUG</code>로 바꿨습니다. <code>kubectl get configmap</code>으로 봐도 <code>DEBUG</code>, Pod에 들어가 파일을 열어 봐도 <code>DEBUG</code>입니다. 그런데 애플리케이션은 여전히 <code>INFO</code>로 동작합니다. API에도 파일에도 없는 <code>INFO</code>를 누가 기억하고 있을까요? 같은 ConfigMap을 다섯 가지 방법으로 읽는 프로그램을 한 Pod에 띄우고, 값이 바뀌는 순간 각자가 무엇을 붙잡고 있는지 들여다봤습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 파일이 아니라 앱이 값을 읽는 방법을 보세요</strong>ConfigMap 볼륨은 파일 내용을 고치는 것이 아니라 <strong>새 파일을 만들고 이름표만 옮깁니다</strong>. 그래서 경로를 다시 여는 앱만 새 값을 봅니다. 열어 둔 파일, <code>subPath</code> 마운트, 환경변수, 메모리에 저장한 값은 이전 값에 머뭅니다. EKS에서 5~95초 간격으로 30번 바꿔 보니 새 파일이 보이기까지 중앙값 42초, 최대 82초가 걸렸습니다. 그러니 <strong>경로를 매번 다시 열면 기다리면 되고, 메모리에 저장했거나 파일을 열어 둔 앱은 리로드가 필요하고(기능이 없으면 재시작), 환경변수와 <code>subPath</code>는 재시작이 필요합니다.</strong> 자세한 기준은 <a href="#decision">판단표</a>에 있습니다.</div>
+<div class="callout warn"><strong>먼저 결론: 파일이 아니라 앱이 값을 읽는 방법을 보세요</strong>ConfigMap 볼륨은 파일 내용을 고치는 것이 아니라 <strong>새 파일을 만들고 이름표만 옮깁니다</strong>. 그래서 경로를 다시 여는 앱만 새 값을 봅니다. 열어 둔 파일, <code>subPath</code> 마운트, 환경변수, 메모리에 저장한 값은 이전 값에 머뭅니다. EKS에서 새 파일이 보인 뒤 5~95초를 기다렸다가 다시 바꾸기를 30번 반복하니 새 파일이 보이기까지 중앙값 42초, 최대 82초가 걸렸습니다. 그러니 <strong>경로를 매번 다시 열면 기다리면 되고, 메모리에 저장했거나 파일을 열어 둔 앱은 리로드가 필요하고(기능이 없으면 재시작), 환경변수와 <code>subPath</code>는 재시작이 필요합니다.</strong> 자세한 기준은 <a href="#decision">판단표</a>에 있습니다.</div>
 
 <nav class="toc" markdown="1">
 
@@ -63,11 +63,11 @@ $ kubectl get --raw /api/v1/nodes/<노드>/proxy/configz \
 }
 ```
 
-`Watch`는 kubelet이 변경 소식을 바로 받아 캐시에 넣는다는 뜻입니다. 소식은 빨리 오지만 **파일에 쓰는 일은 다음 동기화까지 기다립니다.** 변경 시점을 5~95초의 무작위 간격으로 흩뜨려 30번 쟀습니다.
+`Watch`는 kubelet이 변경 소식을 바로 받아 캐시에 넣는다는 뜻입니다. 소식은 빨리 오지만 **파일에 쓰는 일은 다음 동기화까지 기다립니다.** 새 파일이 보인 뒤 5~95초를 무작위로 기다렸다가 다시 바꾸는 식으로 30번 쟀습니다.
 
 <figure class="diagram" id="latency">
   <a href="/assets/configmap-stale-latency.svg"><picture>
-    <source media="(max-width: 760px)" srcset="../assets/configmap-stale-latency-mobile.svg" width="360" height="404">
+    <source media="(max-width: 820px)" srcset="../assets/configmap-stale-latency-mobile.svg" width="360" height="404">
     <img src="/assets/configmap-stale-latency.svg" width="960" height="320" loading="lazy" alt="EKS(서울 리전, v1.37.4) 30회: 중앙값 41.7초, P95 74.8초, 최소 0.4초, 최대 82.2초. kind(로컬, v1.37.0) 30회: 중앙값 43.9초, P95 79.9초, 최소 0.3초, 최대 83.3초.">
   </picture></a>
   <figcaption>API 변경 완료부터 Pod 안에서 새 파일이 보일 때까지. 굵은 세로선은 중앙값입니다. <a href="/assets/configmap-stale-latency.svg">데스크톱 그림 확대</a> · <a href="/assets/configmap-stale-latency-mobile.svg">모바일 그림 확대</a></figcaption>
@@ -80,7 +80,7 @@ $ kubectl get --raw /api/v1/nodes/<노드>/proxy/configz \
 
 **60초를 넘긴 경우가 있다는 점이 눈에 띕니다.** `syncFrequency`가 60초니 늦어도 60초면 될 것 같지만, kubelet 소스는 다음 동기화까지의 간격을 `wait.Jitter(p.resyncInterval, workerResyncIntervalJitterFactor)`로 정합니다([pod_workers.go](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/kubelet/pod_workers.go#L1531)). 이 상수는 [0.5](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/kubelet/pod_workers.go#L327)입니다. 60초에 무작위로 최대 50%를 더하므로 실제 간격은 60~90초입니다. 측정값에도 이 간격이 그대로 보입니다. 각 회차는 앞 회차의 새 파일이 보인 직후, 곧 동기화 직후부터 무작위 시간을 기다렸습니다. 그 시간이 60초보다 짧았던 회차라면 앞 회차에서 새 파일이 보인 때부터 이번에 보인 때까지가 동기화 간격 하나입니다. 이런 간격은 환경마다 19개였고, EKS는 62~90초, kind는 67~90초였습니다.
 
-이 설명이 맞다면 `syncFrequency`를 10초로 줄일 때 지연의 상한은 15초쯤이어야 합니다. kind 노드 하나만 10초로 바꾸고, 주기가 짧아진 만큼 변경 간격도 2~17초로 줄여 다시 30번 재니 중앙값 5.2초, 최대 13.7초였습니다. 15초를 넘긴 적은 없었습니다.
+이 설명이 맞다면 `syncFrequency`를 10초로 줄일 때 지연의 상한은 15초쯤이어야 합니다. kind 노드 하나만 10초로 바꾸고, 주기가 짧아진 만큼 기다리는 시간도 2~17초로 줄여 다시 30번 재니 중앙값 5.2초, 최대 13.7초였습니다. 15초를 넘긴 적은 없었습니다.
 
 급할 때 쓸 방법도 있습니다. [공식 문서](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#mounted-configmaps-are-updated-automatically)는 Pod의 annotation을 하나 바꾸면 바로 갱신된다고 안내합니다. ConfigMap을 바꾼 직후 annotation을 고치는 방법을 10번 재니 EKS에서 0.07~0.24초, kind에서 0.09~0.17초 만에 새 파일이 보였습니다.
 
@@ -112,7 +112,7 @@ $ kubectl get --raw /api/v1/nodes/<노드>/proxy/configz \
 
 <figure class="diagram" id="flow">
   <a href="/assets/configmap-stale-flow.svg"><picture>
-    <source media="(max-width: 760px)" srcset="../assets/configmap-stale-flow-mobile.svg" width="360" height="716">
+    <source media="(max-width: 820px)" srcset="../assets/configmap-stale-flow-mobile.svg" width="360" height="716">
     <img src="/assets/configmap-stale-flow.svg" width="960" height="366" loading="lazy" alt="변경 전에는 경로를 다시 열기, 열어 둔 fd 3, subPath 마운트가 모두 같은 INFO 파일을 가리키고, 환경변수와 메모리는 프로세스 안의 INFO 사본을 가리킵니다. 변경 후에는 경로를 다시 여는 방식 B만 ..data를 따라 새 DEBUG 파일에 닿습니다. 열어 둔 fd와 subPath 마운트는 이름이 지워져 링크 수가 0인 옛 INFO 파일을, 환경변수와 메모리는 프로세스 안의 INFO 사본을 그대로 가리킵니다.">
   </picture></a>
   <figcaption>EKS에서 기록한 변경 전후의 대상. 디렉터리 이름은 시각 부분만 적었습니다. <a href="/assets/configmap-stale-flow.svg">데스크톱 그림 확대</a> · <a href="/assets/configmap-stale-flow-mobile.svg">모바일 그림 확대</a></figcaption>
@@ -195,7 +195,7 @@ A와 E는 파일을 더 보지 않습니다. 환경변수는 컨테이너가 시
 | kind, 새 파일이 보인 뒤 | 새 값 3/3 | 새 값 3/3 | 새 값 3/3 | 새 값 3/3 |
 | kind, 변경 직후 | 새 값 3/3 | 새 값 3/3 | 새 값 3/3 | 새 값 3/3 |
 
-환경변수와 `subPath`까지 모두 새 값이 됐습니다. kubelet은 컨테이너를 다시 시작할 때 환경변수를 새로 만들고([kubelet_pods.go](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/kubelet/kubelet_pods.go#L768)), [subpath_linux.go](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/volume/util/subpath/subpath_linux.go)에서 기존 마운트가 지금 경로의 파일과 다르면 풀고 다시 붙입니다(v1.37.0과 v1.37.4의 이 파일은 같습니다). 변경 직후 곧바로 종료한 경우에도 새 값이었습니다.
+환경변수와 `subPath`까지 모두 새 값이 됐습니다. kubelet은 컨테이너를 다시 시작할 때 환경변수를 새로 만들고([kubelet_pods.go](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/kubelet/kubelet_pods.go#L768)), [subpath_linux.go](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/volume/util/subpath/subpath_linux.go)에서 기존 마운트가 지금 경로의 파일과 다르면 풀고 다시 붙입니다(v1.37.0과 v1.37.4의 이 파일은 같습니다). 변경 직후 곧바로 종료한 경우에도 새 값이었습니다. 이때는 볼륨의 파일도 재시작을 마친 시점에 이미 새 값이라서, 파일을 다시 연 C와 E도 새 값을 읽었습니다.
 
 그러니 이전 값이 붙어 있는 곳은 Pod가 아니라 **실행 중인 컨테이너**입니다. 뒤집어 보면 주의할 점이 됩니다. ConfigMap을 바꾸고 재시작을 미뤄 두면, 우연히 죽었다 살아난 컨테이너만 새 값으로 동작해 **같은 Deployment 안에서 설정이 섞일 수 있습니다.** 운영에서 컨테이너를 일부러 죽이는 것보다 다음 장의 `rollout restart`가 안전합니다. 순서대로 바꾸고 준비 상태를 확인하기 때문입니다.
 
@@ -219,7 +219,7 @@ A와 E는 파일을 더 보지 않습니다. 환경변수는 컨테이너가 시
 
 마지막 열은 ConfigMap 변경이 끝난 때부터 이전 값을 돌려준 마지막 요청이 출발한 때까지이고, 실패한 요청은 빠져 있습니다. 그래서 '바로 종료'가 조금 빨라 보이지만, 마지막 실패 요청은 EKS에서 8.5~9.4초, kind에서 7.7~9.9초에 출발했습니다. 교체 없이 60초 동안 보낸 대조군은 환경마다 12,000건 중 실패가 0건이었습니다.
 
-readiness 프로브가 있어도 바로 종료하면 요청이 실패했습니다. Pod가 종료되는 일과 각 노드가 그 Pod로 보내기를 멈추는 일이 **동시에** 진행되기 때문입니다. 이미 죽은 Pod로 요청이 가는 틈이 생깁니다. `preStop`에서 잠시 기다리면 새 요청이 끊길 시간을 벌 수 있습니다. 다만 이 실험은 `preStop`과 앱의 종료 처리를 함께 바꿨으므로, 둘 중 어느 쪽이 얼마나 기여했는지는 나누어 재지 않았습니다.
+readiness 프로브가 있어도 바로 종료하면 요청이 실패했습니다. Pod가 종료되는 일과 각 노드가 그 Pod로 보내기를 멈추는 일이 **동시에** 진행되기 때문입니다. 이미 죽은 Pod로 요청이 가는 틈이 생깁니다([Pod 종료 문서](https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/)). 실패는 대부분 타임아웃과 연결 거부였고, 응답이 비거나 연결이 재설정된 요청도 EKS 27건, kind 29건 있었습니다. 처리 중에 프로세스가 끝나 끊긴 것으로 보입니다. `preStop`에서 잠시 기다리면 새 요청이 끊길 시간을 벌 수 있습니다. 다만 이 실험은 `preStop`과 앱의 종료 처리를 함께 바꿨으므로, 둘 중 어느 쪽이 얼마나 기여했는지는 나누어 재지 않았습니다.
 
 리로드도 실패가 0건이었지만 대가가 있습니다. 새 값으로 넘어가는 시점이 kubelet 동기화에 달려 있어서 `rollout restart`보다 늦었고, **두 Pod의 시점이 서로 달랐습니다.** EKS에서 이전 값과 새 값이 섞여 나온 시간은 재시작이 회차마다 4~5초, 리로드가 2~34초였습니다. 어느 쪽이든 이전 값과 새 값이 함께 나오는 시간이 있었습니다. 두 값이 잠시라도 섞이면 안 되는 설정이라면 리로드도 `rollout restart`도 그 자체로는 답이 아닙니다.
 
@@ -260,7 +260,7 @@ kubectl exec <pod> -- grep /config /proc/1/mountinfo
 
 **측정한 것.** 지연은 환경마다 노드 하나에 띄운 Pod 하나에서 쟀습니다. 횟수는 지연이 환경마다 30회, annotation 방법은 환경마다 10회, 컨테이너 재시작은 환경마다 6회, 부하 실험은 환경과 방법마다 5회(회차당 60~90초)입니다.
 
-**표본의 한계.** P95는 30개 중 29번째로 작은 값이라 표본 하나에 크게 흔들립니다. 회차마다 동기화 직후부터 5~95초를 기다렸으므로 변경 시점이 동기화 주기 안에 완전히 고르게 퍼지지는 않았습니다. 간격이 60~90초로 고르다고 놓고 계산하면, 아무 때나 바꿀 때의 중앙값은 이 방식보다 약 6초 짧은 38초쯤입니다(측정이 아닌 계산). 최소와 최대의 범위는 달라지지 않습니다. 두 환경은 같은 난수 순서를 썼습니다.
+**표본의 한계.** P95는 30개 중 29번째로 작은 값이라 표본 하나에 크게 흔들립니다. 회차마다 동기화 직후부터 5~95초를 기다렸으므로 변경 시점이 동기화 주기 안에 완전히 고르게 퍼지지는 않았습니다. 간격이 60~90초로 고르다고 놓고 계산하면, 아무 때나 바꿀 때의 중앙값은 38초쯤으로, 같은 가정에서 이 방식의 계산값 44초보다 약 6초 짧습니다(측정이 아닌 계산). 최소와 최대의 범위는 달라지지 않습니다. 두 환경은 같은 난수 순서를 썼습니다.
 
 **함께 돌린 실험.** 시간을 줄이려고 지연 측정의 앞부분에서 같은 클러스터에 부하 실험을 함께 돌렸고, EKS에서는 컨테이너 재시작 실험의 일부도 겹쳤습니다. `syncFrequency`를 10초로 바꾼 실험은 kind에서만, kind의 지연 측정이 도는 동안 다른 노드에서 했습니다.
 
@@ -268,11 +268,11 @@ kubectl exec <pod> -- grep /config /proc/1/mountinfo
 
 **버린 결과.** 부하 실험의 첫 시도는 부하 생성기가 출발지 포트를 너무 빨리 재사용해, 교체와 무관한 타임아웃이 섞였습니다. 포트를 순서대로 쓰게 고친 뒤 처음부터 다시 쟀습니다. 자세한 내용은 [데이터 폴더](/assets/data/configmap-stale-value/)에 적었습니다.
 
-**정리와 비용.** kind 클러스터와 EKS 클러스터, 노드 그룹, 시작 템플릿, IAM 역할 2개를 지우고, 조회가 not found를 돌려주는 것까지 확인했습니다([teardown.txt](/assets/data/configmap-stale-value/eks/teardown.txt)). EKS 클러스터 약 1.2시간($0.10/시간)과 t4g.medium 2대 약 0.9시간($0.0416/시간)으로 계산한 비용은 디스크와 이미지 내려받기를 더해도 $0.3 이하입니다.
+**정리와 비용.** kind 클러스터를 지웠습니다. EKS 클러스터, 노드 그룹, 시작 템플릿, IAM 역할 2개도 지우고, 조회가 not found를 돌려주는 것까지 확인했습니다([teardown.txt](/assets/data/configmap-stale-value/eks/teardown.txt)). EKS 클러스터 약 1.2시간($0.10/시간)과 t4g.medium 2대 약 0.9시간($0.0416/시간)으로 계산한 비용은 디스크와 이미지 내려받기를 더해도 $0.3 이하입니다.
 
 <h2 id="refs">12. 참고 자료</h2>
 
-- Kubernetes: [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Updating Configuration via a ConfigMap](https://kubernetes.io/docs/tutorials/configuration/updating-configuration-via-a-configmap/) · [Configure a Pod to Use a ConfigMap](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/) · [Pod 종료 과정](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination)
+- Kubernetes: [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Updating Configuration via a ConfigMap](https://kubernetes.io/docs/tutorials/configuration/updating-configuration-via-a-configmap/) · [Configure a Pod to Use a ConfigMap](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/) · [Pod 종료 과정](https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/)
 - 소스 코드(v1.37.4): [atomic_writer.go](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/volume/util/atomic_writer.go) · [pod_workers.go](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/kubelet/pod_workers.go) · [subpath_linux.go](https://github.com/kubernetes/kubernetes/blob/v1.37.4/pkg/volume/util/subpath/subpath_linux.go)
 - Linux man page: [open(2)](https://man7.org/linux/man-pages/man2/open.2.html) · [unlink(2)](https://man7.org/linux/man-pages/man2/unlink.2.html) · [inotify(7)](https://man7.org/linux/man-pages/man7/inotify.7.html)
 - 원리 문서: [cat과 시스템 콜](https://docs.atomai.click/kubernetes-docs/ko/kernel/00-cat-system-calls) · [컨테이너의 커널 공유](https://docs.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel) · [ConfigMap과 Secret](https://docs.atomai.click/kubernetes-docs/ko/core/05-configuration-secrets)
