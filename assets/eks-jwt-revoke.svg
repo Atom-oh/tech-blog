@@ -18,7 +18,7 @@
 <line x1="817.5" y1="106" x2="817.5" y2="490" stroke="#e2e1da"/>
 <text x="817.5" y="508" font-size="13" fill="#686a63" font-weight="normal" text-anchor="middle">1시간</text>
 <text x="28" y="129" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">외부 API 허용 목록에서 제거</text>
-<text x="28" y="150" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">시험용 서버의 메모리 목록에서 뺌</text>
+<text x="28" y="150" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">시험용 서버, 바로 다음 호출부터 403</text>
 <text x="296" y="127" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">발급은 그대로 계속</text>
 <rect x="290" y="137" width="79.6" height="18" rx="4" fill="#b44824"/>
 <text x="361.6" y="151" font-size="13" fill="#fff" font-weight="bold" text-anchor="end">69ms</text>

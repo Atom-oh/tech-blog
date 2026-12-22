@@ -10,7 +10,7 @@ def mint(g): s = L[g]["sts"]; return (s["last_ok_s"], s["first_not_ok_s"] is Non
 at, as_ = mint("attest"), mint("assoc"); held = lambda g: L[g]["held3600"]["last_ok_s"]
 # (title, how, new-token seconds or None, still going, accepted seconds, still going)
 KEYEND = 12 * 3600
-ROWS = [("외부 API 허용 목록에서 제거", "시험용 서버의 메모리 목록에서 뺌", None, False, al, False),
+ROWS = [("외부 API 허용 목록에서 제거", "시험용 서버, 바로 다음 호출부터 403", None, False, al, False),
         ("template 삭제", "IAM에서 ID 발급 규칙을 지움", td, False, held("tpl"), False),
         ("Pod 역할에 Deny", "sts:GetWebIdentityToken 거부", rd, False, held("role"), False),
         ("attestation 정책 변경", "이 클러스터를 발급 대상에서 뺌", at[0], at[1], L["attest"]["socket"]["last_ok_s"], L["attest"]["socket"]["first_not_ok_s"] is None),

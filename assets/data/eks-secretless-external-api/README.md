@@ -23,9 +23,9 @@ python3 scripts/render_renew.py results .
 
 - `4-template-recreated-old-pod.jsonl`을 재는 동안 같은 template을 네 번 더 지웠다가 만들었습니다. 지운 시각은 `4-template-delete-actions.jsonl`, 다시 만든 시각은 `4-template-recreate-actions.jsonl`(`done`은 만들기가 끝난 시각)에 있습니다. `analyze.py`는 삭제 API가 응답한 때부터 다시 만들기가 끝난 때까지를 template이 없던 시간으로 셉니다.
 - `6-cloudtrail-jti-match.json`의 `query_window_utc`는 조회한 창이고, 실제로 읽은 이벤트는 `events_first_utc`~`events_last_utc`의 300건입니다. CloudTrail 원본은 계정 정보가 많아 싣지 않았습니다.
-- `4-allowlist-*`의 시간은 허용 목록을 프로세스 하나의 메모리에 둔 `api.py` 기준입니다.
+- `4-allowlist-*`의 시간은 허용 목록을 프로세스 하나의 메모리에 둔 `api.py` 기준입니다. 폴러의 호출 간격이 67~80ms(대기 20ms 포함)라서, 5~69ms는 다음 호출까지의 간격입니다. 5번 모두 변경 뒤 첫 호출이 403이었습니다.
 - `4-role-deny-pilot-*`은 60초 간격으로 넣고 뺀 예비 측정입니다. 정책이 퍼지기 전에 되돌려 결론에 쓰지 않았습니다. 본문은 300초 간격의 `4-role-deny-poll-*`입니다. 예비 측정 때문에 `2-watch-role.jsonl.gz` 앞부분에도 거부가 섞여 있습니다.
 - `1-latency-socket.jsonl`의 첫 실행은 audience 10개 한도에 걸렸습니다. 거절된 호출은 지연 표본에서 뺐습니다.
-- 처음 외부 API 서버는 응답을 두 번에 나눠 보내 약 50ms가 더 걸렸습니다. 고친 서버로 다시 잰 값만 `1-latency-api.jsonl`에 있습니다.
+- 처음 외부 API 서버는 응답을 두 번에 나눠 보내 약 50ms가 더 걸렸습니다. 고친 서버를 따로 띄워 다시 잰 값이 `1-latency-api.jsonl`입니다. `2-watch-*`, `3-expiry-boundary`, `4-allowlist-*`는 고치기 전 서버로 쟀습니다.
 - `2-watch-*`의 폴러는 5초(main) 또는 10초 간격이라, 긴 관찰의 시각에는 그만큼의 오차가 있습니다.
 - `bench-1`~`bench-4`(지연과 API 키), `role-2`, `denyrep-2`, `rep-2`~`rep-5`는 `manifests/client.tmpl.yaml`에서 이름과 서비스 계정만 바꿔 띄운 Pod입니다. `tpl_reps.sh`는 2~5회차이고, 1회차는 같은 동작을 `rep-1`에서 따로 돌린 뒤 `4-template-delete-poll.jsonl`에 `rep` 번호로 합쳤습니다.
