@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 634" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif">
+<title>회수한 뒤 토큰이 통하는 시간 (모바일)</title><desc>회수 방법별로 떠 있는 Pod가 새 토큰을 받은 마지막 시각과 외부 API가 토큰을 받아 준 마지막 시각. 외부 API 허용 목록에서 제거: 새 토큰 계속 발급, 통하는 토큰 69ms. template 삭제: 새 토큰 9초, 통하는 토큰 60분. Pod 역할에 Deny: 새 토큰 3분, 통하는 토큰 60분. attestation 정책 변경: 새 토큰 2.9시간, 통하는 토큰 3.5시간. association에서 ID 끄기: 새 토큰 2.9시간, 통하는 토큰 3.9시간. 비교: API 키 Secret 삭제: 새 토큰 해당 없음, 통하는 토큰 외부 API가 키를 폐기할 때까지.</desc>
+<rect width="360" height="634" rx="14" fill="#faf9f6"/>
+<text x="18" y="32" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">거둔 뒤 언제까지 통하나</text>
+<rect x="18" y="45" width="14" height="12" rx="3" fill="#2f5d8a"/>
+<text x="38" y="56" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">떠 있는 Pod가 새 토큰을 받은 시간</text>
+<rect x="18" y="67" width="14" height="12" rx="3" fill="#b44824"/>
+<text x="38" y="78" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">외부 API가 이 Pod의 토큰을 받아 준 시간</text>
+<line x1="18.0" y1="124" x2="18.0" y2="588" stroke="#e2e1da"/>
+<text x="18.0" y="606" font-size="11" fill="#686a63" font-weight="normal" text-anchor="middle">10ms</text>
+<line x1="112.0" y1="124" x2="112.0" y2="588" stroke="#e2e1da"/>
+<text x="112.0" y="606" font-size="11" fill="#686a63" font-weight="normal" text-anchor="middle">1초</text>
+<line x1="195.6" y1="124" x2="195.6" y2="588" stroke="#e2e1da"/>
+<text x="195.6" y="606" font-size="11" fill="#686a63" font-weight="normal" text-anchor="middle">1분</text>
+<line x1="242.7" y1="124" x2="242.7" y2="588" stroke="#e2e1da"/>
+<text x="242.7" y="606" font-size="11" fill="#686a63" font-weight="normal" text-anchor="middle">10분</text>
+<line x1="279.3" y1="124" x2="279.3" y2="588" stroke="#e2e1da"/>
+<text x="279.3" y="606" font-size="11" fill="#686a63" font-weight="normal" text-anchor="middle">1시간</text>
+<text x="18" y="118" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">외부 API 허용 목록에서 제거</text>
+<text x="24" y="143" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">발급은 그대로 계속</text>
+<rect x="18" y="152" width="39.4" height="18" rx="4" fill="#b44824"/>
+<text x="65.4" y="166" font-size="12" fill="#b44824" font-weight="bold" text-anchor="start">69ms</text>
+<text x="18" y="200" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">template 삭제</text>
+<rect x="18" y="212" width="139.0" height="18" rx="4" fill="#2f5d8a"/>
+<text x="149.0" y="226" font-size="12" fill="#fff" font-weight="bold" text-anchor="end">9초</text>
+<rect x="18" y="234" width="261.2" height="18" rx="4" fill="#b44824"/>
+<text x="271.2" y="248" font-size="12" fill="#fff" font-weight="bold" text-anchor="end">60분</text>
+<text x="18" y="282" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">Pod 역할에 Deny</text>
+<rect x="18" y="294" width="200.3" height="18" rx="4" fill="#2f5d8a"/>
+<text x="210.3" y="308" font-size="12" fill="#fff" font-weight="bold" text-anchor="end">3분</text>
+<rect x="18" y="316" width="261.2" height="18" rx="4" fill="#b44824"/>
+<text x="271.2" y="330" font-size="12" fill="#fff" font-weight="bold" text-anchor="end">60분</text>
+<text x="18" y="364" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">attestation 정책 변경</text>
+<rect x="18" y="376" width="283.3" height="18" rx="4" fill="#2f5d8a"/>
+<text x="293.3" y="390" font-size="12" fill="#fff" font-weight="bold" text-anchor="end">2.9시간</text>
+<rect x="18" y="398" width="287.0" height="18" rx="4" fill="#b44824"/>
+<text x="297.0" y="412" font-size="12" fill="#fff" font-weight="bold" text-anchor="end">3.5시간</text>
+<text x="18" y="446" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">association에서 ID 끄기</text>
+<rect x="18" y="458" width="283.3" height="18" rx="4" fill="#2f5d8a"/>
+<text x="293.3" y="472" font-size="12" fill="#fff" font-weight="bold" text-anchor="end">2.9시간</text>
+<rect x="18" y="480" width="289.1" height="18" rx="4" fill="#b44824"/>
+<text x="299.1" y="494" font-size="12" fill="#fff" font-weight="bold" text-anchor="end">3.9시간</text>
+<text x="18" y="528" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">비교: API 키 Secret 삭제</text>
+<text x="24" y="553" font-size="12" fill="#686a63" font-weight="normal" text-anchor="start">해당 없음</text>
+<rect x="18" y="562" width="312.0" height="18" rx="4" fill="#b44824"/>
+<path d="M330.0 559l12 12l-12 12z" fill="#b44824"/>
+<text x="322.0" y="576" font-size="12" fill="#fff" font-weight="bold" text-anchor="end">외부 API가 키를 폐기할 때까지</text>
+<text x="342" y="624" font-size="11" fill="#686a63" font-weight="normal" text-anchor="end">로그 눈금, 0초 = 회수한 시각</text>
+</svg>

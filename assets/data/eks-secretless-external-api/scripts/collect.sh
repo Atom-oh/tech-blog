@@ -1,0 +1,2 @@
+# copy the long pollers' files out of the Pods (gzip, one at a time)
+for g in ${*:-main tpl assoc attest role}; do for i in 1 2 3; do timeout 40 kubectl exec -n ep07 $g-1 -- sh -c 'gzip -c /tmp/watch.jsonl | base64 -w0' > out/w-$g.b64 2>/dev/null && base64 -d out/w-$g.b64 2>/dev/null | gzip -dc > out/w-$g.x 2>/dev/null && mv out/w-$g.x results/2-watch-$g.jsonl && break; done; wc -l results/2-watch-$g.jsonl; done

@@ -1,0 +1,2 @@
+An error occurred (AccessDenied) when calling the GetWebIdentityToken operation: The caller's session does not carry a workload identity.
+arn:aws:sts::<ACCOUNT_ID>:assumed-role/ep07-jwt-pod-a-role/eks-ep07-jwt-tpl-1-9a5b6472-4d8f-4e78-9c44-93e3965d3be9

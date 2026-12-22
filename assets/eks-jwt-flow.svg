@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif">
+<title>Pod가 저장된 시크릿 없이 AWS 밖 API를 부르는 흐름</title><desc>Pod에는 API 키가 없다. Pod는 STS GetWebIdentityToken이나 Pod Identity Agent 소켓에서 JWT-SVID를 받아 외부 API에 보낸다. 외부 API는 AWS 자격 증명 없이 공개 JWKS로 서명을 검증하고 iss, aud, exp와 sub 허용 목록을 확인한다.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686a63"/></marker></defs>
+<rect width="960" height="470" rx="16" fill="#faf9f6"/>
+<text x="160" y="40" font-size="16" fill="#b44824" font-weight="bold" text-anchor="middle">① 부르는 쪽: EKS Pod</text>
+<text x="480" y="40" font-size="16" fill="#3f6b5f" font-weight="bold" text-anchor="middle">② 발급: AWS</text>
+<text x="800" y="40" font-size="16" fill="#2f5d8a" font-weight="bold" text-anchor="middle">③ 검증: AWS 밖</text>
+<rect x="24" y="56" width="272" height="394" rx="12" fill="#f6e7de" stroke="#b44824" stroke-width="1.5"/>
+<rect x="344" y="56" width="272" height="394" rx="12" fill="#edf2ef" stroke="#3f6b5f" stroke-width="1.5"/>
+<rect x="664" y="56" width="272" height="394" rx="12" fill="#e6eef6" stroke="#2f5d8a" stroke-width="1.5"/>
+<rect x="40" y="76" width="240" height="105" rx="10" fill="#fff" stroke="#b44824" stroke-width="1.2"/>
+<text x="54" y="101" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">Pod (시크릿 없음)</text>
+<text x="54" y="124" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">API 키도 클라이언트 시크릿도 없음</text>
+<text x="54" y="145" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">IAM 역할 + SPIFFE ID를 받음</text>
+<text x="54" y="166" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">토큰은 메모리에만 둠</text>
+<rect x="40" y="284" width="240" height="126" rx="10" fill="#fff" stroke="#b44824" stroke-width="1.2"/>
+<text x="54" y="309" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">JWT-SVID 하나에 든 것</text>
+<text x="54" y="332" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">sub: 이 Pod의 SPIFFE ID</text>
+<text x="54" y="353" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">aud: 이 외부 API 하나</text>
+<text x="54" y="374" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">iss · exp · iat · jti</text>
+<text x="54" y="395" font-size="13" fill="#a33a2a" font-weight="normal" text-anchor="start">가진 사람이 쓰는 토큰(bearer)</text>
+<rect x="360" y="76" width="240" height="105" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
+<text x="374" y="101" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">경로 A: STS API</text>
+<text x="374" y="124" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">GetWebIdentityToken</text>
+<text x="374" y="145" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">수명 60~3,600초 중 요청, 기본 300초</text>
+<text x="374" y="166" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">매번 새 jti, 발급 p50 9.3ms</text>
+<rect x="360" y="197" width="240" height="105" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
+<text x="374" y="222" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">경로 B: 에이전트 소켓</text>
+<text x="374" y="245" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">수명 3,600초 고정, 노드가 캐시</text>
+<text x="374" y="266" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">절반쯤 지나면 에이전트가 자동 갱신</text>
+<text x="374" y="287" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">처음 10.0ms, 캐시 1.5ms (p50)</text>
+<rect x="360" y="328" width="240" height="84" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
+<text x="374" y="353" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">IAM provider</text>
+<text x="374" y="376" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">서명 키는 IAM이 보관</text>
+<text x="374" y="397" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">공개 주소: OIDC discovery, JWKS</text>
+<rect x="680" y="76" width="240" height="126" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.2"/>
+<text x="694" y="101" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">외부 API (AWS 자격 증명 없음)</text>
+<text x="694" y="124" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">① 공개 JWKS로 서명 확인</text>
+<text x="694" y="145" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">② iss · aud · exp 확인</text>
+<text x="694" y="166" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">③ sub가 허용 목록에 있나</text>
+<text x="694" y="187" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">검증 0.5ms, 호출 p50 1.2ms</text>
+<rect x="680" y="284" width="240" height="105" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.2"/>
+<text x="694" y="309" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">거절한 것</text>
+<text x="694" y="332" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">다른 aud · 만료 · 변조</text>
+<text x="694" y="353" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">alg none · HS256</text>
+<text x="694" y="374" font-size="13" fill="#a33a2a" font-weight="normal" text-anchor="start">유효한 JWT라도 목록에 없으면 403</text>
+<path d="M280 118H358" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M280 140C322 140 318 246 358 246" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<text x="319" y="108" font-size="12" fill="#686a63" font-weight="normal" text-anchor="middle">요청</text>
+<path d="M360 280C318 280 330 330 282 330" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<text x="322" y="352" font-size="12" fill="#686a63" font-weight="normal" text-anchor="middle">토큰</text>
+<path d="M160 410V440H640V243H800V206" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<text x="480" y="435" font-size="12" fill="#262724" font-weight="normal" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Authorization: Bearer &lt;JWT&gt;</text>
+<path d="M600 366H624V130H678" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)" stroke-dasharray="5 4"/>
+<text x="641" y="122" font-size="12" fill="#686a63" font-weight="normal" text-anchor="middle">JWKS</text>
+</svg>

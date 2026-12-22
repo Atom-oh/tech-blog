@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: __NAME__, namespace: ep07, labels: {app: ep07-client}}
+spec:
+  serviceAccountName: __SA__
+  terminationGracePeriodSeconds: 1
+  containers:
+  - name: app
+    image: public.ecr.aws/docker/library/python:3.13-slim
+    command: [sh, -c, 'pip install -q --root-user-action=ignore boto3==1.45.6 spiffe==0.4.2 && touch /tmp/ready && exec sleep infinity']
+    env:
+    - {name: AWS_REGION, value: ap-northeast-2}
+    - {name: AUDIENCE, value: "__AUD__"}
+    - {name: PYTHONWARNINGS, value: ignore}
+    - name: PARTNER_API_KEY            # comparison only: the long-lived key as an environment variable
+      valueFrom: {secretKeyRef: {name: partner-api-key, key: api-key}}
+    readinessProbe: {exec: {command: [test, -f, /tmp/ready]}, periodSeconds: 2}
+    resources: {requests: {cpu: 50m, memory: 128Mi}}
+    volumeMounts:
+    - {name: code, mountPath: /code}
+    - {name: ca, mountPath: /ca}
+    - {name: key, mountPath: /key}
+    - {name: k8s-token, mountPath: /k8s-token}
+  volumes:
+  - {name: code, configMap: {name: code}}
+  - {name: ca, configMap: {name: partner-api-ca}}
+  - {name: key, secret: {secretName: partner-api-key}}
+  - name: k8s-token                    # reject test: a valid JWT from another issuer (this cluster)
+    projected: {sources: [{serviceAccountToken: {path: token, audience: "__AUD__", expirationSeconds: 3600}}]}
