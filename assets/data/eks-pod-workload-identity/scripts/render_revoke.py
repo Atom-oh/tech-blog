@@ -63,8 +63,8 @@ def running_summary(reps):
 
 HEAD = ('<title>ID를 거두는 네 가지 방법과 막히기까지 걸린 시간</title>'
         '<desc>방법마다 5회 반복. 버킷 정책 거부는 떠 있는 Pod를 약 2초 만에 막았지만 이후 50초가량 성공이 섞였다. '
-        'attestation policy 변경, template 삭제, association 끄기는 150초 창 동안 떠 있는 Pod를 막지 못했고 '
-        '새로 만든 Pod에만 적용되었다. 새 Pod는 attestation 변경 뒤 5~11초, template 삭제 뒤 6~9초 사이에 만든 것부터 자격 증명을 받지 못했고, '
+        'attestation policy 변경, template 삭제, association 끄기는 150초 창 동안 떠 있는 Pod의 S3 접근을 막지 못했고 '
+        'S3 접근은 새로 만든 Pod만 영향을 받았다. 새 Pod는 attestation 변경 뒤 5~11초, template 삭제 뒤 6~9초 사이에 만든 것부터 자격 증명을 받지 못했고, '
         'association을 끄면 바로 ID 없는 역할 세션을 받았다.</desc>')
 
 
@@ -165,7 +165,7 @@ def mobile(data):
             s_body.append(t(26, y + 88, f"성공이 사라진 시각 최대 {max(stable):.0f}초", 12, MUTED))
         else:
             s_body.append(t(26, y + 70, f"떠 있는 Pod: {int(win)}초 동안 계속 허용", 13, GREEN, "bold"))
-            s_body.append(t(26, y + 88, "새로 만드는 Pod에만 적용", 12, MUTED))
+            s_body.append(t(26, y + 88, "S3 접근 기준, 새로 만드는 Pod부터 적용", 12, MUTED))
         s_body.append(t(26, y + 112, "새 Pod(만든 시각, 초)", 12, INK, "bold"))
         base = y + 112 + 14 + 5 * 11 + 4
         for k, r in enumerate(reps):
