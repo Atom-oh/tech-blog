@@ -31,11 +31,13 @@ tags: security, elb, tls, post-quantum
 
 이 글은 re:Invent 2026 시리즈 16편입니다. 출발점은 세션 [SEC204 「Post-quantum readiness at scale with AWS and DXC Technology」](https://youtu.be/AAWK9hHLnGo)입니다. 세션 소개문은 양자내성(post-quantum, PQ) 전환이 성공하려면 조직이 암호화 자산을 **발견하고, 소유자를 정하고, 계속 관리**할 수 있어야 한다고 말합니다. 저는 소개문까지만 확인했습니다. 그래서 아래의 TLS와 ALB 이야기는 세션 내용이 아니라 AWS 문서와 직접 잰 결과입니다.
 
-글 전체를 한 장으로 먼저 보면 이렇습니다. 이 글에서 **고전**은 x25519나 secp256r1처럼 양자내성이 아닌 기존 키 교환을 가리킵니다. 나머지 용어는 뒤에서 하나씩 설명합니다. 앞 구간, 뒤 구간, AWS API 호출은 서로 다른 TLS 연결이라 **갈림길도, 확인하는 곳도 따로**입니다.
+글 전체를 한 장으로 먼저 보면 이렇습니다. 이 글에서 **고전**은 x25519나 secp256r1처럼 양자내성이 아닌 기존 키 교환과, RSA처럼 양자내성이 아닌 서명을 가리킵니다. 로그와 도구에 따라 `x25519`와 `X25519`로 다르게 적히지만 같은 방식입니다. 나머지 용어는 뒤에서 하나씩 설명합니다. 앞 구간, 뒤 구간, AWS API 호출은 서로 다른 TLS 연결이라 **갈림길도, 확인하는 곳도 따로**입니다.
+
+<style>@media (min-width: 541px) and (max-width: 831px) { #flow img, #keyshare img, #paths img { max-width: 420px; margin-inline: auto; } }</style>
 
 <figure class="diagram" id="flow">
   <a href="/assets/aws-pq-tls-flow.svg"><picture>
-    <source media="(max-width: 600px)" srcset="../assets/aws-pq-tls-flow-mobile.svg" width="330" height="1370">
+    <source media="(max-width: 831px)" srcset="../assets/aws-pq-tls-flow-mobile.svg" width="330" height="1370">
     <img src="/assets/aws-pq-tls-flow.svg" width="960" height="790" loading="lazy" alt="세 연결의 갈림길. 앞 구간은 클라이언트가 양자내성 그룹을 제안하고 리스너가 PQ 정책일 때만 X25519MLKEM768이고, 아니면 고전입니다. connection log 13번째 필드로 확인합니다. 뒤 구간은 이 ALB에 PQ 정책 리스너가 하나라도 있고 타깃이 양자내성 그룹을 지원할 때만 X25519MLKEM768이고, 아니면 고전입니다. 타깃 로그나 패킷으로 확인합니다. S3와 KMS API 호출은 클라이언트가 제안하면 X25519MLKEM768, 아니면 고전이고 CloudTrail의 keyExchange로 확인합니다.">
   </picture></a>
   <figcaption>연결마다 양자내성과 고전으로 갈리는 지점. 고전 쪽 값은 적어 둔 예시에서 잰 결과이고, 조건이 다르면 다른 고전 그룹이 나올 수 있습니다. <a href="/assets/aws-pq-tls-flow.svg">데스크톱 그림 확대</a> · <a href="/assets/aws-pq-tls-flow-mobile.svg">모바일 그림 확대</a></figcaption>
@@ -77,7 +79,7 @@ Extension: key_share (len=1124) X25519MLKEM768
 
 <figure class="diagram" id="keyshare">
   <a href="/assets/aws-pq-tls-keyshare.svg"><picture>
-    <source media="(max-width: 600px)" srcset="../assets/aws-pq-tls-keyshare-mobile.svg" width="330" height="494">
+    <source media="(max-width: 831px)" srcset="../assets/aws-pq-tls-keyshare-mobile.svg" width="330" height="494">
     <img src="/assets/aws-pq-tls-keyshare.svg" width="960" height="466" loading="lazy" alt="고전 클라이언트의 key_share는 x25519 32바이트뿐입니다. 양자내성 클라이언트는 ML-KEM-768 공개 키 1184바이트와 X25519 32바이트를 합친 1216바이트에 예비 x25519 32바이트를 더 보냅니다. ALB는 ML-KEM-768 암호문 1088바이트와 X25519 32바이트를 합친 1120바이트로 답합니다.">
   </picture></a>
   <figcaption>캡처한 key_share의 크기. <a href="/assets/aws-pq-tls-keyshare.svg">데스크톱 그림 확대</a> · <a href="/assets/aws-pq-tls-keyshare-mobile.svg">모바일 그림 확대</a></figcaption>
@@ -130,7 +132,7 @@ Negotiated TLS1.3 group: X25519MLKEM768
 New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
 ```
 
-영상에는 이 과정에 이어, 같은 클라이언트로 기본값 ALB에 붙는 장면까지 담았습니다. `pq.lab`과 `classic.lab`은 실습 호스트에만 등록한 이름입니다.
+영상에는 이 과정에 이어, 같은 클라이언트로 기본값 ALB에 붙는 장면까지 담았습니다. 마지막에 나오는 `prime256v1`은 secp256r1의 다른 이름입니다. `pq.lab`과 `classic.lab`은 실습 호스트에만 등록한 이름입니다.
 
 <figure class="video" id="video-negotiate">
 <video controls playsinline preload="none" muted style="aspect-ratio: 1428 / 902" poster="../assets/videos/aws-post-quantum-tls-alb/negotiate.jpg" aria-label="Amazon Linux 2023에서 양자내성 키 교환을 켜기 전과 후, 그리고 기본값 ALB 연결 비교 터미널 녹화">
@@ -181,7 +183,7 @@ CloudFront는 뷰어 쪽만 해당합니다. 같은 페이지는 CloudFront에�
 | Java 21, SDK 2.35.10, CRT 클라이언트 (설정 없음) | 고전 |
 | Java 21, SDK 2.35.10, CRT + `postQuantumTlsEnabled(true)` | **양자내성** |
 
-AWS CLI에서도 버전만으로는 알 수 없었습니다. SDK 문서는 리눅스용 공식 설치 프로그램이 2.34.54부터 OpenSSL 3.5를 함께 담는다고 안내합니다. AL2023에 포함된 2.38.0은 그보다 새 버전이지만 시스템 OpenSSL과 정책을 따르기 때문에 고전으로 연결됐습니다.
+AWS CLI에서도 버전만으로는 알 수 없었습니다. SDK 문서는 리눅스용 공식 설치 프로그램이 2.34.54부터 OpenSSL 3.5를 함께 담는다고 안내합니다. AL2023에 포함된 2.38.0은 그보다 새 버전인데도 고전으로 연결됐습니다. 이 CLI가 제안한 그룹 목록이 `DEFAULT` 정책의 목록과 같았으니, 시스템 OpenSSL과 정책을 따르기 때문으로 보입니다. 정책을 바꿔 다시 재지는 않았습니다.
 
 **예시.** Java를 21에 둔 채 켜려면 HTTP 클라이언트를 AWS CRT(Common Runtime, AWS가 만든 네이티브 통신 라이브러리)로 바꿉니다. SDK 문서에 따르면 2.35.11부터는 양자내성이 기본이라 아래의 `postQuantumTlsEnabled(true)`가 없어도 됩니다. 저는 바로 앞 버전인 2.35.10과 최신 2.61.5만 재서 바뀐 것을 확인했고, 2.35.11 자체는 재지 않았습니다. 2.35.11 이전 버전에서는 꼭 필요하고, 새 버전에서도 의도를 드러내는 역할은 합니다.
 
@@ -244,7 +246,7 @@ new elbv2.ApplicationListener(stack, 'Https', {
 });
 ```
 
-상수 이름에 속기 쉽습니다. `aws-cdk-lib` 2.279.0에서 `SslPolicy.RECOMMENDED`는 **`ELBSecurityPolicy-2016-08`**이고, `RECOMMENDED_TLS`는 양자내성이 없는 `ELBSecurityPolicy-TLS13-1-2-2021-06`입니다. 이름이 `_PQ`로 끝나는 상수를 고르되, TLS 1.2 클라이언트가 남아 있다면 TLS 1.3 전용인 `TLS13_13_PQ`는 피하세요.
+상수 이름에 속기 쉽습니다. `aws-cdk-lib` 2.279.0에서 `SslPolicy.RECOMMENDED`는 **`ELBSecurityPolicy-2016-08`**이고, `RECOMMENDED_TLS`는 양자내성이 없는 `ELBSecurityPolicy-TLS13-1-2-2021-06`입니다. 이름이 `_PQ`로 끝나는 상수를 고르되, TLS 1.2 클라이언트가 남아 있다면 TLS 1.3 전용인 `TLS13_13_PQ`와 `FIPS_TLS13_13_PQ`는 피하세요.
 
 ### 사람이 잊어도 막히게 하기
 
@@ -295,7 +297,7 @@ FIPS와 CNSA 정책에는 별도의 뒤 구간 정책이 있습니다. prime256v
 
 <figure class="diagram" id="paths">
   <a href="/assets/aws-pq-tls-alb-paths.svg"><picture>
-    <source media="(max-width: 600px)" srcset="../assets/aws-pq-tls-alb-paths-mobile.svg" width="330" height="1050">
+    <source media="(max-width: 831px)" srcset="../assets/aws-pq-tls-alb-paths-mobile.svg" width="330" height="1050">
     <img src="/assets/aws-pq-tls-alb-paths.svg" width="960" height="520" loading="lazy" alt="PQ 정책 ALB에 양자내성 클라이언트가 붙으면 앞뒤 모두 X25519MLKEM768입니다. 구형 클라이언트가 붙으면 앞은 x25519, 뒤는 X25519MLKEM768입니다. PQ 정책이라도 타깃이 OpenSSL 3.0이면 뒤가 x25519입니다. 기본값 2016-08 ALB에서는 양자내성 클라이언트도 앞뒤 모두 TLS 1.2 secp256r1입니다.">
   </picture></a>
   <figcaption>실측한 네 가지 조합. 둘째와 셋째 줄은 앞 구간이 똑같이 x25519인데 뒤 구간은 다릅니다. 앞만 보고 뒤를 짐작할 수 없습니다. <a href="/assets/aws-pq-tls-alb-paths.svg">데스크톱 그림 확대</a> · <a href="/assets/aws-pq-tls-alb-paths-mobile.svg">모바일 그림 확대</a></figcaption>
@@ -378,7 +380,7 @@ tshark -r tls.pcap -Y 'tls.handshake.type==1' -T fields \
   -e tls.handshake.extensions_key_share_group
 ```
 
-4588이 X25519MLKEM768, 29가 x25519, 23이 secp256r1입니다. 위 명령은 클라이언트의 제안을 보여 줍니다. 서버의 선택을 보려면 `tls.handshake.type==2`로 바꿉니다.
+4588이 X25519MLKEM768, 29가 x25519, 23이 secp256r1입니다. 위 명령은 클라이언트의 제안을 보여 줍니다. 서버의 선택을 보려면 `tls.handshake.type==2`로 바꿉니다. ALB 뒤 구간을 볼 때는 443을 타깃 포트로 바꾸고, `tshark`에 `-d tcp.port==<타깃 포트>,tls`를 더합니다.
 
 <div class="callout"><strong>확인 문제 7</strong>로그에 <code>TLSv1.3</code>과 <code>TLS_AES_256_GCM_SHA384</code>가 찍혔습니다. 양자내성 연결이라고 볼 수 있을까요?
 <details><summary>정답 보기</summary>알 수 없습니다. TLS 1.3의 암호 스위트 이름에는 키 교환이 들어 있지 않습니다. ALB connection log의 13번째 필드나 CloudTrail의 <code>keyExchange</code>를 봐야 합니다.</details></div>
@@ -435,7 +437,7 @@ OpenSSH 9.9는 양자내성 방식을 지원하는 버전인데도 AL2023의 기
 5. **타깃을 확인합니다.** HTTPS 타깃의 TLS 라이브러리가 ML-KEM을 지원하는지, 실제로 협상되는지 봅니다.
 6. **AWS API를 부르는 클라이언트**는 CloudTrail의 `keyExchange`로 확인합니다. 업데이트할 때는 버전 숫자가 아니라 이 값으로 끝났는지 판단합니다.
 7. **AL2023**은 `update-crypto-policies --set DEFAULT:PQ`, **Go**는 `go.mod`의 버전, **Java**는 CRT 클라이언트나 JDK 27을 확인합니다.
-8. **되돌아가지 않게 막습니다.** IAM 조건 키로 PQ가 아닌 리스너를 거부하고, KMS 문서의 CloudWatch 지표 필터로 KMS의 고전 호출에 경보를 겁니다. 다른 서비스는 필터를 따로 만들어야 합니다. 이 경보에는 CloudTrail 추적을 CloudWatch Logs로 보내는 설정이 먼저 필요합니다.
+8. **되돌아가지 않게 막습니다.** IAM 조건 키로 PQ가 아닌 리스너를 거부하고, KMS 문서의 CloudWatch 지표 필터로 KMS의 고전 호출에 경보를 겁니다. 다른 서비스는 CloudTrail에 `keyExchange`가 남는지부터 확인하고 필터를 따로 만들어야 합니다. 이 경보에는 CloudTrail 추적을 CloudWatch Logs로 보내는 설정이 먼저 필요합니다.
 
 **예시.** 한 계정과 리전에서 PQ가 아닌 **ALB**의 HTTPS 리스너를 찾는 명령입니다. NLB의 TLS 리스너는 조건을 바꿔 따로 조회하세요. Classic Load Balancer는 이 명령에 나오지 않습니다. AWS 준비 현황 페이지는 양자내성 지원 계획이 없으니 다른 로드 밸런서로 옮기라고 안내합니다.
 
@@ -460,7 +462,7 @@ done
 |---|---|
 | 직접 잰 것 | 클라이언트별 key share와 협상 결과, CLI와 CDK(플래그 없음)의 ALB 기본 정책, ALB 앞뒤 구간, connection log 13번째 필드, S3와 KMS의 CloudTrail `keyExchange`, IAM 조건, ACM의 ML-DSA 거부, 배포판별 OpenSSH 기본값, 핸드셰이크 시간 |
 | 합성으로만 확인한 것 | CDK 기능 플래그를 켰을 때의 정책 |
-| 문서로만 확인한 것 | 콘솔의 기본 정책, Java SDK CRT 클라이언트의 기본값이 바뀐 버전(2.35.11), CloudFront 오리진 구간, NLB와 API Gateway, KMS ML-DSA와 Private CA, OpenSSH 10.1의 경고, 서비스별 CloudTrail 지원 범위 |
+| 문서로만 확인한 것 | 콘솔의 기본 정책, Java SDK CRT 클라이언트의 기본값이 바뀐 버전(2.35.11), CloudFront 오리진 구간, NLB와 API Gateway, KMS ML-DSA와 Private CA, OpenSSH 10.1의 경고, TLS 1.3 전용 PQ 정책의 동작, Classic Load Balancer의 지원 계획, 서비스별 CloudTrail 지원 범위 |
 | 확인하지 못한 것 | 다른 리전의 ACM, 인터넷 구간 방화벽이 커진 ClientHello를 막는지, NLB와 SCP에서의 IAM 조건 |
 
 측정이 끝난 뒤 ALB, 타깃 그룹, 인스턴스, 보안 그룹, 인증서, 버킷, IAM 역할, CloudFormation 스택을 지웠습니다. 하나씩 다시 조회해 not found(인스턴스는 terminated)로 확인했습니다. 비용은 ALB 두 대가 각 1시간분으로 약 $0.05, EC2가 $0.02, 컨테이너 이미지를 받은 NAT 데이터 처리가 $0.3 안팎으로, 모두 합쳐 **$0.5 이하**로 추정합니다. 단가는 Price List API로 확인했지만 NAT를 지난 데이터양은 재지 않고 어림한 값입니다.
