@@ -255,35 +255,7 @@ EU에서 서비스한다면 **EU AI Act**도 확인해야 합니다. 고위험 A
 
 **장애 대비는 저절로 되지 않습니다.** Bedrock Gateway의 재시도, 다른 제공사로 넘기기(failover), 고장 난 제공사 차단(circuit breaker)은 모두 기본으로 꺼져 있습니다. failover는 다른 모델로 바꾸는 기능이 아니라 같은 모델을 다른 제공사에 한 번 보내는 기능입니다. 이 기능은 [Responses API 요청에만 적용됩니다](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-reliability.html). Messages나 Chat Completions로 보낸 요청은 다른 제공사로 넘어가지 않습니다.
 
-**옆문이 남습니다.** 게이트웨이를 거치지 않는 직접 호출은 한도와 기록 밖에 있습니다. AWS의 [게이트웨이 IAM 문서](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-iam.html)는 IAM Deny 두 문장으로 직접 호출을 막는 정책을 제시합니다. 하나는 게이트웨이를 거치지 않은 `bedrock:InvokeModel`을, 다른 하나는 `bedrock-mantle` 엔드포인트의 작업 전체를 거부합니다. 첫 문장은 기존의 `Converse`와 `InvokeModel` 직접 호출도 막으므로, 문서는 클라이언트로 먼저 시험하라고 안내합니다.
-
-이 예시를 옮겨 쓸 때는 스트리밍과 배치 호출도 함께 점검해야 합니다. 첫 문장의 `Action`에는 `bedrock:InvokeModel`만 있는데, 같은 사용 설명서의 다른 두 문서는 추론 권한을 더 넓게 다룹니다. [추론 준비 문서](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-prereq.html)는 스트리밍 API인 `InvokeModelWithResponseStream`과 `ConverseStream` 호출을 허용하는 권한이 `bedrock:InvokeModelWithResponseStream`이라고 설명합니다. [IAM 정책 예시 문서](https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html)에서 모델 추론을 거부하는 예시는 여기에 배치 작업을 만드는 `bedrock:CreateModelInvocationJob`까지 세 가지를 적습니다.
-
-세 가지를 첫 문장에 모두 넣으면 이렇게 됩니다. **문서를 바탕으로 고친 예시입니다.** 적용하기 전에 시험용 역할에서 직접 호출은 경로마다 거부되고 게이트웨이를 지나는 호출은 통과하는지 확인하세요. `bedrock-mantle`을 거부하는 두 번째 문장은 원래 예시대로 따로 필요합니다.
-
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "RequireGatewayOnBedrockRuntime",
-      "Effect": "Deny",
-      "Action": [
-        "bedrock:InvokeModel",
-        "bedrock:InvokeModelWithResponseStream",
-        "bedrock:CreateModelInvocationJob"
-      ],
-      "Resource": "*",
-      "Condition": { "Null": { "bedrock:GatewayArn": "true" } }
-    }
-  ]
-}
-```
-
-특히 두 가지를 봅니다.
-
-- **배치 작업도 함께 막힙니다.** 위 조건은 요청에 `bedrock:GatewayArn`이 없을 때 거부한다는 뜻입니다. 문서는 이 키를 게이트웨이를 지나는 요청이 갖는 값으로 설명합니다. 그런데 게이트웨이 경로는 런타임 엔드포인트에 있고, [배치 작업](https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-create.html)은 컨트롤 플레인 엔드포인트로 만듭니다. 게이트웨이가 지원하는 API에도 배치 작업은 없습니다. 이 설명대로라면 배치 작업을 만드는 요청은 이 조건에 걸려 모두 거부됩니다. 다만 이 키가 `CreateModelInvocationJob`에 어떻게 적용되는지 직접 밝힌 문서는 찾지 못했습니다. 배치를 쓰는 팀이 있다면 이 `Action`을 빼거나, 그 팀의 역할을 정책 대상에서 제외해야 합니다. 그렇게 허용한 배치 작업은 게이트웨이의 한도와 기록 밖에 있으므로 따로 관리합니다.
-- **게이트웨이를 지나는 스트리밍도 시험해야 합니다.** 게이트웨이는 스트리밍 요청을 받으면 모델마다 `bedrock:InvokeModelWithResponseStream` 권한도 확인합니다. 그런데 문서는 `bedrock:GatewayArn`을 게이트웨이에 대한 `bedrock:InvokeModel`에 쓰는 키로 설명할 뿐, 이 스트리밍 권한을 확인할 때도 들어가는지는 밝히지 않습니다. 정상적인 스트리밍까지 거부되지 않는지 시험용 역할에서 먼저 확인해야 합니다.
+**옆문이 남습니다.** 게이트웨이를 거치지 않는 직접 호출은 한도와 기록 밖에 있습니다. AWS의 [게이트웨이 IAM 문서](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-iam.html)에 직접 호출을 막는 정책 예시가 있습니다. 적용하기 전에 시험용 역할에서 앱이 쓰는 모든 직접 호출 경로가 거부되고, 게이트웨이를 지나는 호출은 통과하는지 확인해야 합니다.
 
 <h2 id="options">9. 무엇을 고를까</h2>
 
@@ -321,12 +293,12 @@ Bedrock Gateway를 고른다면 앱이 쓰는 API도 먼저 봅니다. Anthropic
 2. **앱에서 개인정보를 가립니다.** 게이트웨이로 보내기 전과 사용자에게 돌려주기 전에 검사합니다. 실제 개인정보를 다루기 전까지는 지어낸 데이터로만 시험합니다.
 3. **기록을 켭니다. 본문은 끕니다.** 누가 어떤 모델을 얼마어치 쓰는지부터 봅니다. 저장소의 암호화와 보관 기간, 읽을 수 있는 사람을 먼저 정합니다. 팀별 비용을 더할 때 쓰는 `bedrock.request.cost`는 [달러 한도가 센 요청에만 남습니다](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-monitoring-logs.html). 그래서 관찰하는 동안에도 넉넉한 달러 한도를 함께 겁니다.
 4. **한도를 낮춥니다.** 기록에서 본 사용량을 바탕으로 정하고, 넘칠 수 있는 만큼 예산보다 낮게 잡습니다.
-5. **옆문을 닫습니다.** 앱이 모두 게이트웨이로 옮겨 온 것을 확인한 뒤 직접 호출을 거부합니다. 먼저 닫으면 아직 옮기지 못한 앱이 멈춥니다. 이때 일반 호출뿐 아니라 스트리밍과 배치 호출도 [8절의 정책](#tradeoffs)을 참고해 함께 점검합니다.
+5. **옆문을 닫습니다.** 앱이 모두 게이트웨이로 옮겨 온 것을 확인한 뒤 직접 호출을 거부합니다. 먼저 닫으면 아직 옮기지 못한 앱이 멈춥니다. 거부 정책을 적용하기 전에는 시험용 역할에서 앱이 쓰는 모든 직접 호출 경로가 거부되고, 게이트웨이를 지나는 호출은 통과하는지 확인합니다.
 
 <h2 id="limits">11. 이 글의 한계</h2>
 
 - Bedrock Gateway는 프리뷰라 동작과 문서가 바뀔 수 있습니다. 모든 내용은 2026년 12월 22일에 읽은 공개 문서 기준입니다.
-- Bedrock Gateway에 관한 설명은 본문에 링크한 공개 문서에서 확인할 수 있는 내용만 담았고, 지연 시간이나 넘친 금액의 실제 크기 같은 측정값은 싣지 않았습니다. 3절의 정책 예시는 문서에서 옮겼고, 8절의 정책 예시는 문서를 바탕으로 고쳤습니다. 적용하기 전에 각자의 환경에서 확인해야 합니다.
+- Bedrock Gateway에 관한 설명은 본문에 링크한 공개 문서에서 확인할 수 있는 내용만 담았고, 지연 시간이나 넘친 금액의 실제 크기 같은 측정값은 싣지 않았습니다. 3절의 정책 예시는 문서에서 옮겼습니다. 적용하기 전에 각자의 환경에서 확인해야 합니다.
 - 계정이나 조직 단위로 강제한 Guardrail이 게이트웨이 경로에도 적용되는지는 문서에서 확인하지 못했습니다.
 - Bedrock Gateway의 문서끼리 다른 곳도 있습니다. 예를 들어 요청 하나의 최대 시도 횟수가 안정성 문서에는 3회, 할당량 문서에는 4회로 적혀 있습니다.
 - 1절의 삼성전자와 스타트업 사례는 언론 보도에 근거합니다. 스타트업 기사의 근거는 개발자가 Reddit에 쓴 글이고, 청구액이 최종적으로 어떻게 처리됐는지는 확인하지 못했습니다.
@@ -343,8 +315,7 @@ Bedrock Gateway를 고른다면 앱이 쓰는 API도 먼저 봅니다. Anthropic
 - [CloudTrail Event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html), [AWS Security Blog: 프롬프트 인젝션 대응](https://aws.amazon.com/blogs/security/safeguard-your-generative-ai-workloads-from-prompt-injections/) (2025-01-21)
 - [AWS 서비스 약관](https://aws.amazon.com/service-terms/) 2절 Betas and Previews
 - AWS의 CSAP: [등급과 대상 리전](https://aws.amazon.com/compliance/csap/), [범위에 든 서비스](https://aws.amazon.com/compliance/services-in-scope/csap/)
-- IAM: [추론 준비와 권한](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-prereq.html), [정책 예시](https://docs.aws.amazon.com/bedrock/latest/userguide/security_iam_id-based-policy-examples.html), [배치 작업 만들기](https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-create.html), [Null 조건 연산자](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html)
-- 3절의 정책 예시는 AWS 문서의 코드이고, 8절의 정책 예시는 AWS 문서의 코드를 고친 것입니다. AWS 문서는 [CC BY-SA 4.0, 코드는 MIT-0](https://aws.amazon.com/terms/)으로 제공됩니다.
+- 3절의 정책 예시는 AWS 문서의 코드입니다. AWS 문서는 [CC BY-SA 4.0, 코드는 MIT-0](https://aws.amazon.com/terms/)으로 제공됩니다.
 
 **사건과 보안 분석**
 
