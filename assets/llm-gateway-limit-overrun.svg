@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 530" role="img" aria-labelledby="t d" font-family="'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+<title id="t">하루 100달러 한도에서 8달러를 넘겼을 때</title>
+<desc id="d">첫째 날에 108달러를 쓰면 다음 날에는 100달러에서 초과분 8달러를 뺀 92달러를 쓸 수 있다. 100, 8, 92는 AWS 문서의 예시이고 108은 계산값이다.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#405267"/></marker></defs>
+<rect width="1120" height="530" rx="20" fill="#fbfaf7"/>
+<text x="44" y="58" font-size="30" font-weight="700" fill="#222e3b" text-anchor="start">하루 $100 한도에서 $8를 넘기면</text>
+<text x="44" y="92" font-size="20" font-weight="400" fill="#5b6875" text-anchor="start">넘친 $8는 사라지지 않고 다음 날 몫에서 빠짐</text>
+<line x1="230.0" y1="150" x2="230.0" y2="420" stroke="#c9ced3" stroke-width="2.5"/>
+<text x="230.0" y="448" font-size="18" font-weight="400" fill="#5b6875" text-anchor="middle">$0</text>
+<line x1="405.0" y1="150" x2="405.0" y2="420" stroke="#c9ced3" stroke-width="2.5"/>
+<text x="405.0" y="448" font-size="18" font-weight="400" fill="#5b6875" text-anchor="middle">$25</text>
+<line x1="580.0" y1="150" x2="580.0" y2="420" stroke="#c9ced3" stroke-width="2.5"/>
+<text x="580.0" y="448" font-size="18" font-weight="400" fill="#5b6875" text-anchor="middle">$50</text>
+<line x1="755.0" y1="150" x2="755.0" y2="420" stroke="#c9ced3" stroke-width="2.5"/>
+<text x="755.0" y="448" font-size="18" font-weight="400" fill="#5b6875" text-anchor="middle">$75</text>
+<line x1="930.0" y1="150" x2="930.0" y2="420" stroke="#405267" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="930.0" y="448" font-size="18" font-weight="400" fill="#5b6875" text-anchor="middle">$100</text>
+<text x="930.0" y="138" font-size="19" font-weight="700" fill="#222e3b" text-anchor="middle">한도 $100</text>
+<text x="206" y="220" font-size="22" font-weight="700" fill="#222e3b" text-anchor="end">첫째 날</text>
+<text x="206" y="248" font-size="18" font-weight="400" fill="#5b6875" text-anchor="end">쓴 금액</text>
+<rect x="230.0" y="190" width="699" height="64" rx="0" fill="#2a78d6" stroke="none" stroke-width="0" />
+<rect x="931.0" y="190" width="55" height="64" rx="4" fill="#c2570c" stroke="none" stroke-width="0" />
+<text x="251.0" y="230" font-size="20" font-weight="700" fill="#ffffff" text-anchor="start">한도 안에서 쓴 $100</text>
+<text x="998.0" y="216" font-size="20" font-weight="700" fill="#222e3b" text-anchor="start">넘친 $8</text>
+<text x="998.0" y="243" font-size="18" font-weight="400" fill="#5b6875" text-anchor="start">합계 $108</text>
+<text x="206" y="350" font-size="22" font-weight="700" fill="#222e3b" text-anchor="end">다음 날</text>
+<text x="206" y="378" font-size="18" font-weight="400" fill="#5b6875" text-anchor="end">쓸 수 있는 금액</text>
+<rect x="230.0" y="320" width="643" height="64" rx="0" fill="#2a78d6" stroke="none" stroke-width="0" />
+<rect x="875.0" y="320" width="54" height="64" rx="4" fill="#d5d9dd" stroke="none" stroke-width="0" />
+<text x="251.0" y="360" font-size="20" font-weight="700" fill="#ffffff" text-anchor="start">남은 몫 $92</text>
+<text x="944.0" y="346" font-size="19" font-weight="700" fill="#222e3b" text-anchor="start">전날 초과분</text>
+<text x="944.0" y="372" font-size="18" font-weight="400" fill="#5b6875" text-anchor="start">$8를 뺌</text>
+<text x="44" y="500" font-size="18" font-weight="400" fill="#5b6875" text-anchor="start">$100, $8, $92는 AWS 문서의 예시. $108은 $100 + $8로 이 글에서 계산한 값.</text>
+</svg>

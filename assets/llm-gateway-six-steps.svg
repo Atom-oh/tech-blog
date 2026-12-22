@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 840" role="img" aria-labelledby="t d" font-family="'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+<title id="t">요청 하나가 지나가는 여섯 단계</title>
+<desc id="d">인증, 입장 권한, 모델 이름 풀기, 거르기와 한도, 모델 권한과 전송, 과금과 반환의 순서와 각 단계에서 거부될 때의 대표 응답 코드.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10z" fill="#405267"/></marker></defs>
+<rect width="1120" height="840" rx="20" fill="#fbfaf7"/>
+<text x="44" y="58" font-size="30" font-weight="700" fill="#222e3b" text-anchor="start">요청 하나가 지나가는 여섯 단계</text>
+<text x="44" y="92" font-size="20" font-weight="400" fill="#5b6875" text-anchor="start">왼쪽은 통과하는 길, 오른쪽은 막혔을 때 돌아오는 대표 응답</text>
+<rect x="44" y="120" width="500" height="86" rx="10" fill="#e3ecf8" stroke="#4a6fa5" stroke-width="2" />
+<text x="68" y="156" font-size="23" font-weight="700" fill="#1f3b63" text-anchor="start">1. 인증</text>
+<text x="68" y="186" font-size="19" font-weight="400" fill="#33414f" text-anchor="start">누가 불렀는지 확인하고 이름표를 붙임</text>
+<line x1="294" y1="208" x2="294" y2="230" stroke="#405267" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="548" y1="163" x2="626" y2="163" stroke="#405267" stroke-width="2.5" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<rect x="632" y="120" width="444" height="86" rx="10" fill="#fff4df" stroke="#b58938" stroke-width="2" />
+<text x="654" y="171" font-size="22" font-weight="700" fill="#654814" text-anchor="start">401</text>
+<text x="708" y="171" font-size="19" font-weight="400" fill="#654814" text-anchor="start">자격 증명을 받아들이지 않음</text>
+<rect x="44" y="232" width="500" height="86" rx="10" fill="#e3ecf8" stroke="#4a6fa5" stroke-width="2" />
+<text x="68" y="268" font-size="23" font-weight="700" fill="#1f3b63" text-anchor="start">2. 입장 권한</text>
+<text x="68" y="298" font-size="19" font-weight="400" fill="#33414f" text-anchor="start">이 게이트웨이를 써도 되는지 확인</text>
+<line x1="294" y1="320" x2="294" y2="342" stroke="#405267" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="548" y1="275" x2="626" y2="275" stroke="#405267" stroke-width="2.5" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<rect x="632" y="232" width="444" height="86" rx="10" fill="#fff4df" stroke="#b58938" stroke-width="2" />
+<text x="654" y="283" font-size="22" font-weight="700" fill="#654814" text-anchor="start">403</text>
+<text x="708" y="283" font-size="17.5" font-weight="400" fill="#654814" text-anchor="start" font-family="Menlo,Consolas,'DejaVu Sans Mono',monospace">access_denied</text>
+<rect x="44" y="344" width="500" height="86" rx="10" fill="#e3ecf8" stroke="#4a6fa5" stroke-width="2" />
+<text x="68" y="380" font-size="23" font-weight="700" fill="#1f3b63" text-anchor="start">3. 모델 이름 풀기</text>
+<text x="68" y="410" font-size="19" font-weight="400" fill="#33414f" text-anchor="start">별칭을 실제 모델 후보로 바꿈</text>
+<line x1="294" y1="432" x2="294" y2="454" stroke="#405267" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="548" y1="387" x2="626" y2="387" stroke="#405267" stroke-width="2.5" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<rect x="632" y="344" width="444" height="86" rx="10" fill="#fff4df" stroke="#b58938" stroke-width="2" />
+<text x="654" y="395" font-size="22" font-weight="700" fill="#654814" text-anchor="start">400</text>
+<text x="708" y="395" font-size="17.5" font-weight="400" fill="#654814" text-anchor="start" font-family="Menlo,Consolas,'DejaVu Sans Mono',monospace">gateway_model_not_served</text>
+<rect x="44" y="456" width="500" height="86" rx="10" fill="#e3ecf8" stroke="#4a6fa5" stroke-width="2" />
+<text x="68" y="492" font-size="23" font-weight="700" fill="#1f3b63" text-anchor="start">4. 거르기와 한도</text>
+<text x="68" y="522" font-size="19" font-weight="400" fill="#33414f" text-anchor="start">조건에 안 맞거나 한도가 찬 후보를 뺌</text>
+<line x1="294" y1="544" x2="294" y2="566" stroke="#405267" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="548" y1="499" x2="626" y2="499" stroke="#405267" stroke-width="2.5" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<rect x="632" y="456" width="444" height="86" rx="10" fill="#fff4df" stroke="#b58938" stroke-width="2" />
+<text x="654" y="492" font-size="22" font-weight="700" fill="#654814" text-anchor="start">429</text>
+<text x="708" y="492" font-size="17.5" font-weight="400" fill="#654814" text-anchor="start" font-family="Menlo,Consolas,'DejaVu Sans Mono',monospace">gateway_spending_limit_exceeded</text>
+<text x="654" y="523" font-size="22" font-weight="700" fill="#654814" text-anchor="start">503</text>
+<text x="708" y="523" font-size="17.5" font-weight="400" fill="#654814" text-anchor="start" font-family="Menlo,Consolas,'DejaVu Sans Mono',monospace">admission_unavailable</text>
+<rect x="44" y="568" width="500" height="86" rx="10" fill="#e3ecf8" stroke="#4a6fa5" stroke-width="2" />
+<text x="68" y="604" font-size="23" font-weight="700" fill="#1f3b63" text-anchor="start">5. 모델 권한과 전송</text>
+<text x="68" y="634" font-size="19" font-weight="400" fill="#33414f" text-anchor="start">남은 후보의 권한을 보고 순서대로 보냄</text>
+<line x1="294" y1="656" x2="294" y2="678" stroke="#405267" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="548" y1="611" x2="626" y2="611" stroke="#405267" stroke-width="2.5" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<rect x="632" y="568" width="444" height="86" rx="10" fill="#fff4df" stroke="#b58938" stroke-width="2" />
+<text x="654" y="619" font-size="22" font-weight="700" fill="#654814" text-anchor="start">403</text>
+<text x="708" y="619" font-size="17.5" font-weight="400" fill="#654814" text-anchor="start" font-family="Menlo,Consolas,'DejaVu Sans Mono',monospace">access_denied</text>
+<rect x="44" y="680" width="500" height="86" rx="10" fill="#edf2ef" stroke="#62847b" stroke-width="2" />
+<text x="68" y="716" font-size="23" font-weight="700" fill="#245c4b" text-anchor="start">6. 과금과 반환</text>
+<text x="68" y="746" font-size="19" font-weight="400" fill="#33414f" text-anchor="start">쓴 만큼 한도에서 빼고 응답을 돌려줌</text>
+<text x="632" y="723" font-size="19" font-weight="400" fill="#5b6875" text-anchor="start">응답 헤더에 게이트웨이 처리 정보가 붙음</text>
+<text x="44" y="810" font-size="17" font-weight="400" fill="#5b6875" text-anchor="start">AWS 사용 설명서의 처리 순서와 오류 코드 표를 바탕으로 정리. 프리뷰, 2026-12-22 기준.</text>
+</svg>
