@@ -1,2 +1,0 @@
-rpc error: code = FailedPrecondition desc = STS refused the certificate issuance for ep06/research-1
-command terminated with exit code 1

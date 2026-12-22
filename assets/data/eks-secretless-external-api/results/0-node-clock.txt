@@ -1,7 +1,0 @@
-Reference ID    : A9FEA97B (169.254.169.123)
-System time     : 0.000005385 seconds slow of NTP time
-Last offset     : -0.000002189 seconds
-	Reference ID    : A9FEA97B (169.254.169.123)
-System time     : 0.000005286 seconds slow of NTP time
-Last offset     : -0.000003501 seconds
-

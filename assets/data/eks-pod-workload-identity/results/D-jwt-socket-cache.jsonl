@@ -1,4 +1,0 @@
-{"fetch": 1, "now": 1797832088, "sub": "spiffe://ep06.lab.internal/ap-northeast-2/eks/ep06-wid/ns/ep06/sa/research", "jti": "dd7590c1-3abd-41a2-9a09-a9d6ed037891", "iat": 1797832076, "exp": 1797835676, "lifetime_s": 3600}
-{"fetch": 2, "now": 1797832091, "sub": "spiffe://ep06.lab.internal/ap-northeast-2/eks/ep06-wid/ns/ep06/sa/research", "jti": "dd7590c1-3abd-41a2-9a09-a9d6ed037891", "iat": 1797832076, "exp": 1797835676, "lifetime_s": 3600}
-{"source":"sts-GetWebIdentityToken","jti":"ffdada51-4861-4c09-9f07-83d888e5d543","iat":1797832096,"lifetime_s":300}
-{"source":"sts-GetWebIdentityToken","jti":"d67fbba4-ff9c-4c00-af4a-6cc2d44897c6","iat":1797832097,"lifetime_s":300}

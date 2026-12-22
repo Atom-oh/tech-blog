@@ -1,2 +1,0 @@
-{"case": "guest_valid_jwt", "t": 1797922644.7301514, "code": 403, "why": "SubjectNotAllowed", "verify_us": 559, "exp_minus_now": 299.27}
-{"case": "guest_same_api_key", "t": 1797922644.7799697, "code": 200, "why": "ok", "verify_us": 26, "exp_minus_now": null}
