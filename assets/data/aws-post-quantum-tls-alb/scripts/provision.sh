@@ -20,12 +20,12 @@ for p in 10443 11443; do aws ec2 authorize-security-group-ingress --group-id $LA
 aws s3api create-bucket --bucket $BUCKET --create-bucket-configuration LocationConstraint=$AWS_REGION >/dev/null
 aws s3api put-public-access-block --bucket $BUCKET --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
 aws s3api put-bucket-tagging --bucket $BUCKET --tagging "TagSet=[{$T}]"
-aws s3api put-bucket-policy --bucket $BUCKET --policy "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"logdelivery.elasticloadbalancing.amazonaws.com\"},\"Action\":\"s3:PutObject\",\"Resource\":\"<ARN>"}]}"
+aws s3api put-bucket-policy --bucket $BUCKET --policy "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"logdelivery.elasticloadbalancing.amazonaws.com\"},\"Action\":\"s3:PutObject\",\"Resource\":\"arn:aws:s3:::$BUCKET/*\"}]}"
 # --- role
 echo '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"ec2.amazonaws.com"},"Action":"sts:AssumeRole"}]}' > trust.json
 aws iam create-role --role-name $P-lab --assume-role-policy-document file://trust.json --tags $T >/dev/null
-aws iam attach-role-policy --role-name $P-lab --policy-arn <ARN>
-aws iam put-role-policy --role-name $P-lab --policy-name lab --policy-document "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":[\"s3:ListAllMyBuckets\",\"kms:ListKeys\",\"kms:GenerateRandom\"],\"Resource\":\"*\"},{\"Effect\":\"Allow\",\"Action\":[\"s3:PutObject\",\"s3:GetObject\"],\"Resource\":\"<ARN>"}]}"
+aws iam attach-role-policy --role-name $P-lab --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+aws iam put-role-policy --role-name $P-lab --policy-name lab --policy-document "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":[\"s3:ListAllMyBuckets\",\"kms:ListKeys\",\"kms:GenerateRandom\"],\"Resource\":\"*\"},{\"Effect\":\"Allow\",\"Action\":[\"s3:PutObject\",\"s3:GetObject\"],\"Resource\":\"arn:aws:s3:::$BUCKET/lab/*\"}]}"
 aws iam create-instance-profile --instance-profile-name $P-lab --tags $T >/dev/null
 aws iam add-role-to-instance-profile --instance-profile-name $P-lab --role-name $P-lab; put ROLE $P-lab
 sleep 12

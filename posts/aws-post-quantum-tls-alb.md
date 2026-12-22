@@ -1,7 +1,7 @@
 ---
 title: "AWS 양자내성 TLS 점검: 콘솔과 CDK의 ALB 기본 정책 차이"
 date: 2026-12-22
-description: "내 AWS 트래픽이 양자내성 키 교환을 쓰는지 패킷 캡처, ALB connection log, CloudTrail로 확인하고 켜는 방법을 정리했습니다. CLI와 CDK로 만든 ALB는 기본값이 2016년 정책이고, OpenSSL 3.5가 있어도 꺼져 있는 클라이언트가 있었습니다."
+description: "내 AWS 트래픽이 양자내성 키 교환을 쓰는지 패킷 캡처, ALB connection log, CloudTrail로 확인하고 켜는 방법을 정리했습니다. CLI로 만든 ALB와 기능 플래그가 없는 CDK 프로젝트의 ALB는 기본값이 2016년 정책이고, OpenSSL 3.5가 있어도 꺼져 있는 클라이언트가 있었습니다."
 tags: security, elb, tls, post-quantum
 ---
 
@@ -9,7 +9,7 @@ tags: security, elb, tls, post-quantum
 
 <p class="lead">누군가 오늘 내 HTTPS 트래픽을 통째로 저장해 두었다가, 10년 뒤 양자컴퓨터로 풀어 볼 수 있습니다. AWS는 이미 이 위험을 막는 키 교환을 대부분의 API 엔드포인트와 로드 밸런서에 넣었습니다. 그렇다면 <strong>지금 내 AWS 트래픽은 이 위험에서 벗어났을까요?</strong> 여러 클라이언트와 ALB 두 대를 서울 리전의 VPC 안에 두고 패킷, connection log, CloudTrail을 직접 열어 봤습니다. 측정은 2026년 12월 22일에 했습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 아직 아닐 수 있습니다. 세 곳을 확인하세요</strong>양자내성 TLS는 클라이언트와 서버가 <strong>둘 다</strong> 지원해야 켜지고, 한쪽이라도 모르면 오류 없이 기존 방식으로 연결됩니다. 이번 측정에서 걸린 곳은 셋이었습니다. <strong>첫째, ALB 기본값.</strong> CLI와 CDK에서 보안 정책을 적지 않고 만든 리스너는 <code>ELBSecurityPolicy-2016-08</code>이 됐고, 최신 클라이언트로 붙어도 TLS 1.2로 연결됐습니다. <strong>둘째, 클라이언트 설정.</strong> Amazon Linux 2023은 OpenSSL 3.5.8이 있어도 기본 상태에서 양자내성 키 교환을 제안하지 않았고, Go 1.25로 빌드한 프로그램도 <code>go.mod</code>에 <code>go 1.23</code>이라고 적혀 있으면 꺼졌습니다. <strong>셋째, ALB 뒤 구간.</strong> 앞 구간과 따로 협상하므로 타깃도 지원해야 합니다.</div>
+<div class="callout warn"><strong>먼저 결론: 아직 아닐 수 있습니다. 세 곳을 확인하세요</strong>양자내성 TLS는 클라이언트와 서버가 <strong>둘 다</strong> 지원해야 켜지고, 한쪽이라도 모르면 오류 없이 기존 방식으로 연결됩니다. 이번 측정에서 걸린 곳은 셋이었습니다. <strong>첫째, ALB 기본값.</strong> CLI와, 새 기능 플래그가 없는 CDK 프로젝트에서 보안 정책을 적지 않고 만든 리스너는 <code>ELBSecurityPolicy-2016-08</code>이 됐고, 최신 클라이언트로 붙어도 TLS 1.2로 연결됐습니다. <strong>둘째, 클라이언트 설정.</strong> Amazon Linux 2023은 OpenSSL 3.5.8이 있어도 기본 상태에서 양자내성 키 교환을 제안하지 않았고, Go 1.25로 빌드한 프로그램도 <code>go.mod</code>에 <code>go 1.23</code>이라고 적혀 있으면 꺼졌습니다. <strong>셋째, ALB 뒤 구간.</strong> 앞 구간과 따로 협상하므로 타깃도 지원해야 합니다.</div>
 
 <nav class="toc" markdown="1">
 
@@ -29,7 +29,7 @@ tags: security, elb, tls, post-quantum
 
 </nav>
 
-이 글은 re:Invent 2026 시리즈 16편입니다. 출발점은 세션 [SEC204 「Post-quantum readiness at scale with AWS and DXC Technology」](https://youtu.be/AAWK9hHLnGo)입니다. 세션 소개문은 포스트 양자 전환이 성공하려면 조직이 암호화 자산을 **발견하고, 소유자를 정하고, 계속 관리**할 수 있어야 한다고 말합니다. 저는 소개문까지만 확인했습니다. 그래서 아래의 TLS와 ALB 이야기는 세션 내용이 아니라 AWS 문서와 직접 잰 결과입니다.
+이 글은 re:Invent 2026 시리즈 16편입니다. 출발점은 세션 [SEC204 「Post-quantum readiness at scale with AWS and DXC Technology」](https://youtu.be/AAWK9hHLnGo)입니다. 세션 소개문은 양자내성(post-quantum, PQ) 전환이 성공하려면 조직이 암호화 자산을 **발견하고, 소유자를 정하고, 계속 관리**할 수 있어야 한다고 말합니다. 저는 소개문까지만 확인했습니다. 그래서 아래의 TLS와 ALB 이야기는 세션 내용이 아니라 AWS 문서와 직접 잰 결과입니다.
 
 <h2 id="why">1. 왜 지금인가: 저장해 두고 나중에 풀기</h2>
 
@@ -73,7 +73,7 @@ Extension: key_share (len=1124) X25519MLKEM768
   <figcaption>캡처한 key_share의 크기. <a href="/assets/aws-pq-tls-keyshare.svg">데스크톱 그림 확대</a> · <a href="/assets/aws-pq-tls-keyshare-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-비용은 크기입니다. 같은 명령의 `ClientHello`가 OpenSSL 3.0.22에서는 332바이트, 3.5.10에서는 1,568바이트였습니다. MTU가 1,500바이트인 구간에서는 패킷 하나에 다 담기지 않습니다. AWS 문서도 오래된 프록시나 심층 패킷 검사 방화벽이 커진 메시지나 낯선 그룹을 막을 수 있으니 실제 네트워크 경로에서 시험해 보라고 안내합니다. 시간 차이는 작았습니다. 같은 VPC에서 ALB까지 TLS 핸드셰이크를 200번씩 번갈아 재니 중앙값이 X25519 4.82ms, X25519MLKEM768 5.05ms로 **약 0.24ms** 차이였습니다.
+비용은 크기입니다. 같은 명령의 `ClientHello`가 OpenSSL 3.0.22에서는 332바이트, 3.5.10에서는 1,568바이트였습니다. MTU가 1,500바이트인 구간에서는 패킷 하나에 다 담기지 않습니다. AWS 문서도 오래된 프록시나 심층 패킷 검사 방화벽이 커진 메시지나 낯선 그룹을 막을 수 있으니 실제 네트워크 경로에서 시험해 보라고 안내합니다. 시간 차이는 작았습니다. 같은 VPC에서 ALB까지 TLS 핸드셰이크를 200번씩 번갈아 재니 중앙값이 X25519 4.82ms, X25519MLKEM768 5.05ms로 **약 0.2ms** 차이였습니다.
 
 TLS 1.2에는 `key_share`를 이렇게 주고받는 구조가 없습니다. ALB, CloudFront, S3 문서는 모두 양자내성 키 교환을 **TLS 1.3 연결에서만** 지원한다고 적습니다. 이 조건이 5장에서 중요해집니다.
 
@@ -101,7 +101,7 @@ OpenSSL 3.5의 릴리스 노트는 기본 key share를 X25519MLKEM768과 X25519�
 
 ### OpenSSL 3.5인데 꺼져 있는 Amazon Linux 2023
 
-**예시.** AL2023.12에는 OpenSSL 3.5.8이 들어 있습니다. 하지만 시스템 전체 암호화 정책이 그룹 목록을 따로 정하고, 기본 정책 `DEFAULT`의 목록에는 ML-KEM이 없습니다. AWS 문서가 안내하는 하위 정책 `PQ`를 더하면 켜집니다.
+**예시.** 실습에 쓴 AL2023에는 OpenSSL 3.5.8이 들어 있습니다. 하지만 시스템 전체 암호화 정책이 그룹 목록을 따로 정하고, 기본 정책 `DEFAULT`의 목록에는 ML-KEM이 없습니다. AWS 문서가 안내하는 하위 정책 `PQ`(AL2023.12 이상)를 더하면 켜집니다. 5장에 나오는 ALB의 PQ 보안 정책과는 다른, 운영체제의 설정입니다.
 
 ```text
 $ openssl version; update-crypto-policies --show
@@ -173,11 +173,11 @@ CloudFront는 시청자 쪽만 해당합니다. 같은 페이지는 CloudFront�
 
 AWS CLI에서도 버전만으로는 알 수 없었습니다. SDK 문서는 리눅스용 공식 설치 프로그램이 2.34.54부터 OpenSSL 3.5를 함께 담는다고 안내합니다. AL2023에 포함된 2.38.0은 그보다 새 버전이지만 시스템 OpenSSL과 정책을 따르기 때문에 고전으로 연결됐습니다.
 
-**예시.** Java를 21에 둔 채 켜려면 HTTP 클라이언트를 AWS CRT로 바꿉니다. 2.35.11부터는 양자내성이 기본이라 아래의 `postQuantumTlsEnabled(true)`가 없어도 됩니다. 그 이전 버전에서는 꼭 필요하고, 새 버전에서도 의도를 드러내는 역할은 합니다.
+**예시.** Java를 21에 둔 채 켜려면 HTTP 클라이언트를 AWS CRT로 바꿉니다. SDK 문서에 따르면 2.35.11부터는 양자내성이 기본이라 아래의 `postQuantumTlsEnabled(true)`가 없어도 됩니다. 저는 바로 앞 버전인 2.35.10과 최신 2.61.5만 재서 바뀐 것을 확인했고, 2.35.11 자체는 재지 않았습니다. 그 이전 버전에서는 꼭 필요하고, 새 버전에서도 의도를 드러내는 역할은 합니다.
 
 ```java
 SdkHttpClient http = AwsCrtHttpClient.builder()
-    .postQuantumTlsEnabled(true)   // 2.35.11 이상에서는 기본값
+    .postQuantumTlsEnabled(true)   // 2.35.11 이상에서는 기본값 (문서)
     .build();
 S3Client s3 = S3Client.builder().httpClient(http).build();
 ```
@@ -193,9 +193,12 @@ ALB는 고객이 정책을 골라야 하는 쪽입니다. 그런데 고르지 �
 |---|---|---|
 | 콘솔 | `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09` | [문서](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html) (콘솔에서 직접 만들어 보지는 않음) |
 | AWS CLI `create-listener` | `ELBSecurityPolicy-2016-08` | 실측 |
-| CDK `ApplicationListener` → CloudFormation | `ELBSecurityPolicy-2016-08` | 실측 (`aws-cdk-lib` 2.279.0) |
+| CDK `ApplicationListener`, 기능 플래그 없음 | `ELBSecurityPolicy-2016-08` | 실측 (`aws-cdk-lib` 2.279.0으로 배포) |
+| CDK `ApplicationListener`, `usePostQuantumTlsPolicy` 플래그 켬 | `ELBSecurityPolicy-TLS13-1-2-PQ-2025-09` | 템플릿 합성으로 확인 (배포하지는 않음) |
 
-콘솔로 시험해 보고 “양자내성이 기본이네”라고 확인한 다음 운영 환경을 CDK로 만들면, 운영 쪽은 2016년 정책이 됩니다. CDK가 합성한 템플릿에는 `SslPolicy` 속성이 아예 없었습니다. CDK가 옛 정책을 고른 것이 아니라, 비워 둔 자리를 서비스 기본값이 채운 것입니다.
+콘솔로 시험해 보고 “양자내성이 기본이네”라고 확인한 다음 운영 환경을 기존 CDK 프로젝트로 만들면, 운영 쪽은 2016년 정책이 될 수 있습니다. 플래그 없이 CDK가 합성한 템플릿에는 `SslPolicy` 속성이 아예 없었습니다. CDK가 옛 정책을 고른 것이 아니라, 비워 둔 자리를 서비스 기본값이 채운 것입니다.
+
+CDK에서는 **프로젝트를 언제 만들었는지**가 결과를 가릅니다. `aws-cdk-lib` 2.245.0에 기능 플래그 `@aws-cdk/aws-elasticloadbalancingv2:usePostQuantumTlsPolicy`가 생겼고, 최신 CDK CLI(2.1151.0)의 `cdk init`은 이 값을 `cdk.json`에 `true`로 넣어 줍니다. 라이브러리만 올린 예전 프로젝트에는 플래그가 없으므로 2016-08이 그대로 나옵니다. 플래그가 고르는 정책은 이름에 `Res`가 없는 쪽이라, 콘솔 기본값과 달리 TLS 1.2에서 AES-CBC 암호 스위트도 받습니다. `cdk.json`을 확인하고, 어느 쪽이든 아래처럼 정책을 직접 적는 편이 분명합니다.
 
 `ELBSecurityPolicy-2016-08`은 TLS 1.0, 1.1, 1.2만 지원합니다. **TLS 1.3이 없으니 양자내성도 있을 수 없습니다.** 같은 클라이언트들을 두 리스너에 붙인 connection log입니다.
 
@@ -235,7 +238,7 @@ new elbv2.ApplicationListener(stack, 'Https', {
 
 ### 사람이 잊어도 막히게 하기
 
-ELB에는 IAM 조건 키 `elasticloadbalancing:SecurityPolicy`가 있습니다. 처음에는 “HTTPS 리스너인데 정책 이름에 `-PQ-`가 없으면 거부”라는 문장 하나를 생성과 수정에 함께 걸었습니다. 만들기는 막혔는데 **이미 있는 PQ 리스너를 2016-08로 바꾸는 요청은 통과했습니다.** 정책만 바꾸는 `ModifyListener` 요청에서는 `ListenerProtocol` 조건이 맞지 않은 것으로 보입니다. 두 작업을 나누자 의도대로 동작했습니다.
+ELB에는 IAM 조건 키 `elasticloadbalancing:SecurityPolicy`가 있습니다. 처음에는 “HTTPS 리스너인데 정책 이름에 `-PQ-`가 없으면 거부”라는 문장 하나를 생성과 수정에 함께 걸었습니다. 만들기는 막혔는데 **이미 있는 PQ 리스너를 2016-08로 바꾸는 요청은 통과했습니다.** 정책만 바꾸는 `ModifyListener` 요청에서는 `ListenerProtocol` 조건이 맞지 않은 것으로 보입니다. 두 작업을 나누자 의도대로 동작했습니다. 아래는 정책의 `Statement` 가운데 Deny 문장 두 개만 옮긴 것이고, 전체 문서는 [guard-policy-v2.json](/assets/data/aws-post-quantum-tls-alb/iam/guard-policy-v2.json)에 있습니다.
 
 ```json
 [
@@ -261,9 +264,9 @@ ELB에는 IAM 조건 키 `elasticloadbalancing:SecurityPolicy`가 있습니다. 
 | 기본 동작만 변경 | 허용 |
 | HTTP 리스너 생성 | 허용 |
 
-역할에 붙인 IAM 정책으로 ALB에서만 시험했습니다. SCP로 조직 전체에 걸거나 NLB(리스너 프로토콜이 TLS)에 쓰려면 조건을 맞춰 따로 시험해야 합니다.
+역할에 붙인 IAM 정책으로 ALB에서만 시험했습니다. 두 번째 문장은 요청에 보안 정책이 들어 있을 때만 거부합니다. 그래서 HTTP 리스너를 HTTPS로 바꾸면서 정책을 생략하는 `ModifyListener` 요청은 막지 못할 수 있고, 이 경우는 시험하지 않았습니다. SCP로 조직 전체에 걸거나 NLB(리스너 프로토콜이 TLS)에 쓰려면 조건을 맞춰 따로 시험해야 합니다.
 
-<div class="callout"><strong>확인 문제 5</strong>CDK 코드에 <code>sslPolicy</code>가 없습니다. 콘솔에서 만든 시험용 ALB는 양자내성으로 연결됐습니다. 이 CDK 스택을 배포하면 어떻게 될까요?
+<div class="callout"><strong>확인 문제 5</strong>2년 전에 만든 CDK 프로젝트의 코드에 <code>sslPolicy</code>가 없고, <code>cdk.json</code>에도 <code>usePostQuantumTlsPolicy</code> 플래그가 없습니다. 콘솔에서 만든 시험용 ALB는 양자내성으로 연결됐습니다. 이 CDK 스택을 배포하면 어떻게 될까요?
 <details><summary>정답 보기</summary><code>ELBSecurityPolicy-2016-08</code> 리스너가 만들어지고, 최신 클라이언트로 붙어도 TLS 1.2와 고전 키 교환으로 연결됩니다. 코드에 정책 이름을 직접 적어야 합니다.</details></div>
 
 <h2 id="backend">6. ALB 뒤 구간</h2>
@@ -346,7 +349,7 @@ boto3를 OpenSSL만 바꿔 부른 KMS `ListKeys` 이벤트의 `tlsDetails`입니
 {"tlsVersion":"TLSv1.3","cipherSuite":"TLS_AES_256_GCM_SHA384","clientProvidedHostHeader":"kms.ap-northeast-2.amazonaws.com","keyExchange":"X25519MLKEM768"}
 ```
 
-두 줄은 TLS 버전도 암호 스위트도 똑같습니다. **`keyExchange`를 봐야만 구분됩니다.** S3와 KMS에 보낸 22건 모두 이 필드가 남았고, 패킷 캡처와 같은 결과였습니다. 다만 모든 서비스가 그런 것은 아닙니다. AWS 준비 현황 페이지에는 아직 키 교환이 CloudTrail에 나오지 않고 “곧 지원”이라고 적힌 서비스가 많습니다. S3 서버 액세스 로그에도 키 교환은 없습니다.
+두 줄은 TLS 버전도 암호 스위트도 똑같습니다. **`keyExchange`를 봐야만 구분됩니다.** S3와 KMS에 보낸 22건(4장 표의 20건과, 비교용으로 CRT의 양자내성을 끈 2건) 모두 이 필드가 남았고, 패킷 캡처에서 서버가 고른 그룹과 같았습니다. 다만 모든 서비스가 그런 것은 아닙니다. AWS 준비 현황 페이지에는 아직 키 교환이 CloudTrail에 나오지 않고 “곧 지원”이라고 적힌 서비스가 많습니다. S3 서버 액세스 로그에도 키 교환은 없습니다.
 
 ### 패킷 캡처
 
@@ -387,7 +390,7 @@ AWS 안에서도 “양자내성 서명”이 여러 곳에 나와 헷갈리기 
 | AWS Private CA | ML-DSA 키로 사설 인증서 발급 | 지원 알고리즘 목록에 있음 (문서) |
 | ACM | ML-DSA 인증서 요청과 가져오기 | 서울 리전에서 둘 다 거부됨 (실측) |
 
-KMS의 ML-DSA 키는 펌웨어, 코드, 문서처럼 오래 검증해야 할 것에 서명할 때 씁니다. `RAW` 방식으로는 4KB까지 서명할 수 있고, 더 큰 메시지는 64바이트 대표값 μ를 밖에서 계산해 `EXTERNAL_MU`로 넘깁니다. ACM은 ML-DSA-65 자체 서명 인증서를 가져오려 하자 “Encryption Algorithm ML-DSA_65 is not supported”라는 오류를 돌려줬습니다. 따라서 이날 기준으로는 ACM 인증서를 쓰는 ALB에 ML-DSA 인증서를 걸 수 없었습니다.
+KMS의 ML-DSA 키는 펌웨어, 코드, 문서처럼 오래 검증해야 할 것에 서명할 때 씁니다. `RAW` 방식으로는 4KB까지 서명할 수 있고, 더 큰 메시지는 64바이트 대표값 μ를 밖에서 계산해 `EXTERNAL_MU`로 넘깁니다. ACM은 ML-DSA-65 자체 서명 인증서를 가져오려 하자 “Encryption Algorithm ML-DSA_65 is not supported in ap-northeast-2 region”이라는 오류를 돌려줬습니다. 따라서 이날 서울 리전에서는 ACM 인증서를 쓰는 ALB에 ML-DSA 인증서를 걸 수 없었습니다.
 
 ### SSH는 어떨까
 
@@ -410,7 +413,7 @@ SSH도 저장해 두고 나중에 풀 수 있습니다. OpenSSH는 9.0부터 양
 처음 질문으로 돌아가겠습니다. 지금 내 AWS 트래픽은 위험에서 벗어났을까요? 아래 항목에 답할 수 있으면 알 수 있습니다.
 
 1. **오래 비밀이어야 하는 데이터**가 지나는 연결부터 고릅니다.
-2. **리스너 정책을 조회합니다.** `describe-listeners`의 `SslPolicy`에 `-PQ-`가 없으면 후보입니다. CLI, CloudFormation, CDK로 만든 ALB부터 봅니다.
+2. **리스너 정책을 조회합니다.** `describe-listeners`의 `SslPolicy`에 `-PQ-`가 없으면 후보입니다. CLI, CloudFormation, 플래그가 없는 CDK 프로젝트로 만든 ALB부터 봅니다.
 3. **코드에 정책 이름을 적습니다.** 권장 정책 `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`는 TLS 1.2 클라이언트도 받습니다.
 4. **connection log를 켜고** 13번째 필드로 아직 고전인 클라이언트를 찾습니다.
 5. **타깃을 확인합니다.** HTTPS 타깃의 TLS 라이브러리가 ML-KEM을 지원하는지, 실제로 협상되는지 봅니다.
@@ -439,7 +442,7 @@ done
 
 | 구분 | 항목 |
 |---|---|
-| 직접 잰 것 | 클라이언트별 key share와 협상 결과, CLI와 CDK의 ALB 기본 정책, ALB 앞뒤 구간, connection log 13번째 필드, S3와 KMS의 CloudTrail `keyExchange`, IAM 조건, ACM의 ML-DSA 거부, 배포판별 OpenSSH 기본값, 핸드셰이크 시간 |
+| 직접 잰 것 | 클라이언트별 key share와 협상 결과, CLI와 CDK(플래그 없음)의 ALB 기본 정책, ALB 앞뒤 구간, connection log 13번째 필드, S3와 KMS의 CloudTrail `keyExchange`, IAM 조건, ACM의 ML-DSA 거부, 배포판별 OpenSSH 기본값, 핸드셰이크 시간 |
 | 문서로만 확인한 것 | 콘솔의 기본 정책, CloudFront 오리진 구간, NLB와 API Gateway, KMS ML-DSA와 Private CA, OpenSSH 10.1의 경고, 서비스별 CloudTrail 지원 범위 |
 | 확인하지 못한 것 | 다른 리전의 ACM, 인터넷 구간 방화벽이 커진 ClientHello를 막는지, NLB와 SCP에서의 IAM 조건 |
 
