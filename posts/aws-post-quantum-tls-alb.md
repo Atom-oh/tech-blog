@@ -7,7 +7,7 @@ tags: security, elb, tls, post-quantum
 
 # AWS 양자내성 TLS 점검: 콘솔과 CDK의 ALB 기본 정책 차이
 
-<p class="lead">누군가 오늘 내 HTTPS 트래픽을 통째로 저장해 두었다가, 10년 뒤 양자컴퓨터로 풀어 볼 수 있습니다. AWS는 이미 이 위험을 막는 키 교환을 대부분의 API 엔드포인트와 로드 밸런서에 넣었습니다. 그렇다면 <strong>지금 내 AWS 트래픽은 이 위험에서 벗어났을까요?</strong> 여러 클라이언트와 ALB 두 대를 서울 리전의 VPC 안에 두고 패킷, connection log, CloudTrail을 직접 열어 봤습니다. 측정은 2026년 12월 22일에 했습니다.</p>
+<p class="lead">누군가 오늘 내 HTTPS 트래픽을 통째로 저장해 두었다가, 10년 뒤 양자컴퓨터로 풀려고 할 수 있습니다. AWS는 이미 이 위험을 막는 키 교환을 대부분의 API 엔드포인트와 로드 밸런서에 넣었습니다. 그렇다면 <strong>지금 내 AWS 트래픽은 이 위험에서 벗어났을까요?</strong> 여러 클라이언트와 ALB 두 대를 서울 리전의 VPC 안에 두고 패킷, connection log, CloudTrail을 직접 열어 봤습니다. 측정은 2026년 12월 22일에 했습니다.</p>
 
 <div class="callout warn"><strong>먼저 결론: 아직 아닐 수 있습니다. 세 곳을 확인하세요</strong>양자내성 TLS는 클라이언트와 서버가 <strong>둘 다</strong> 지원해야 켜지고, 한쪽이라도 모르면 오류 없이 기존 방식으로 연결됩니다. 이번 측정에서 걸린 곳은 셋이었습니다. <strong>첫째, ALB 기본값.</strong> CLI와, 새 기능 플래그가 없는 CDK 프로젝트에서 보안 정책을 적지 않고 만든 리스너는 <code>ELBSecurityPolicy-2016-08</code>이 됐고, 최신 클라이언트로 붙어도 TLS 1.2로 연결됐습니다. <strong>둘째, 클라이언트 설정.</strong> Amazon Linux 2023은 OpenSSL 3.5.8이 있어도 기본 상태에서 양자내성 키 교환을 제안하지 않았고, Go 1.25로 빌드한 프로그램도 <code>go.mod</code>에 <code>go 1.23</code>이라고 적혀 있으면 꺼졌습니다. <strong>셋째, ALB 뒤 구간.</strong> 앞 구간과 따로 협상하므로 타깃도 지원해야 합니다.</div>
 
@@ -30,6 +30,16 @@ tags: security, elb, tls, post-quantum
 </nav>
 
 이 글은 re:Invent 2026 시리즈 16편입니다. 출발점은 세션 [SEC204 「Post-quantum readiness at scale with AWS and DXC Technology」](https://youtu.be/AAWK9hHLnGo)입니다. 세션 소개문은 양자내성(post-quantum, PQ) 전환이 성공하려면 조직이 암호화 자산을 **발견하고, 소유자를 정하고, 계속 관리**할 수 있어야 한다고 말합니다. 저는 소개문까지만 확인했습니다. 그래서 아래의 TLS와 ALB 이야기는 세션 내용이 아니라 AWS 문서와 직접 잰 결과입니다.
+
+글 전체를 한 장으로 먼저 보면 이렇습니다. 용어는 뒤에서 하나씩 설명합니다. 앞 구간, 뒤 구간, AWS API 호출은 서로 다른 TLS 연결이라 **갈림길도, 확인하는 곳도 따로**입니다.
+
+<figure class="diagram" id="flow">
+  <a href="/assets/aws-pq-tls-flow.svg"><picture>
+    <source media="(max-width: 600px)" srcset="../assets/aws-pq-tls-flow-mobile.svg" width="330" height="1370">
+    <img src="/assets/aws-pq-tls-flow.svg" width="960" height="790" loading="lazy" alt="세 연결의 갈림길. 앞 구간은 클라이언트가 양자내성 그룹을 제안하고 리스너가 PQ 정책일 때만 X25519MLKEM768이고, 아니면 고전입니다. connection log 13번째 필드로 확인합니다. 뒤 구간은 이 ALB에 PQ 정책 리스너가 하나라도 있고 타깃이 양자내성 그룹을 지원할 때만 X25519MLKEM768이고, 아니면 고전입니다. 타깃 로그나 패킷으로 확인합니다. S3와 KMS API 호출은 클라이언트가 제안하면 X25519MLKEM768, 아니면 고전이고 CloudTrail의 keyExchange로 확인합니다.">
+  </picture></a>
+  <figcaption>연결마다 양자내성과 고전으로 갈리는 지점. 고전 쪽 값은 적어 둔 예시에서 잰 결과이고, 조건이 다르면 다른 고전 그룹이 나올 수 있습니다. <a href="/assets/aws-pq-tls-flow.svg">데스크톱 그림 확대</a> · <a href="/assets/aws-pq-tls-flow-mobile.svg">모바일 그림 확대</a></figcaption>
+</figure>
 
 <h2 id="why">1. 왜 지금인가: 저장해 두고 나중에 풀기</h2>
 
@@ -209,7 +219,7 @@ CDK에서는 **프로젝트를 언제 만들었는지**가 결과를 가릅니�
 | Debian 12 OpenSSL 3.0.22 | TLSv1.3, x25519 | TLSv1.2, secp256r1 |
 | Debian 13 `curl --tls-max 1.2` | TLSv1.2, x25519 | TLSv1.2, secp256r1 |
 
-PQ 정책은 양자내성을 모르는 클라이언트를 끊지 않습니다. ML-KEM을 모르는 클라이언트도, TLS 1.2로 제한한 클라이언트도 그대로 붙었습니다. 뒤집어 말하면 **PQ 정책은 양자내성을 강제하지 않습니다.** AWS 문서에 따르면 이름에 `PQ`가 든 정책은 호환성을 위해 고전 키 교환도 함께 지원합니다. 다만 이 정책은 TLS 1.1 이하와, ECDHE와 GCM을 함께 쓰지 않는 TLS 1.2 암호 스위트를 받지 않습니다. 바꾸기 전에 connection log의 5번째(TLS 버전)와 6번째(암호 스위트) 필드로 그런 클라이언트가 있는지 확인하세요.
+PQ 정책은 양자내성을 모르는 클라이언트를 끊지 않습니다. ML-KEM을 모르는 클라이언트도, TLS 1.2로 제한한 클라이언트도 그대로 붙었습니다. 뒤집어 말하면 **PQ 정책은 양자내성을 강제하지 않습니다.** AWS 문서에 따르면 이름에 `PQ`가 든 정책은 호환성을 위해 고전 키 교환도 함께 지원합니다. 다만 권장 정책 `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`는 TLS 1.1 이하와, ECDHE와 GCM을 함께 쓰지 않는 TLS 1.2 암호 스위트를 받지 않습니다. 바꾸기 전에 connection log의 5번째(TLS 버전)와 6번째(암호 스위트) 필드로 그런 클라이언트가 있는지 확인하세요.
 
 **예시.** 한 줄이면 고쳐집니다. CLI와 CDK에서 정책을 명시합니다.
 
@@ -297,7 +307,7 @@ FIPS와 CNSA 정책에는 별도의 뒤 구간 정책이 있습니다. prime256v
 /old/x  proto=TLSv1.3 curve=X25519  curves=0x11ec:0x11eb:0x11ed:X25519:prime256v1:secp384r1:secp521r1
 ```
 
-앞의 `0x11ec:0x11eb:0x11ed`가 ALB가 제안한 하이브리드 그룹 세 개입니다. OpenSSL 3.0은 이름을 몰라 숫자로만 적었고, X25519를 골랐습니다. nginx 이미지를 OpenSSL 3.5로 빌드된 것으로 바꾸자 X25519MLKEM768이 됐습니다. 타깃 그룹이 HTTP라면 뒤 구간에는 TLS 자체가 없습니다.
+앞의 `0x11ec:0x11eb:0x11ed`가 ALB가 제안한 하이브리드 그룹 세 개입니다. OpenSSL 3.0은 이름을 몰라 숫자로만 적었고, X25519를 골랐습니다. 같은 ALB 뒤에 나란히 둔 OpenSSL 3.5 nginx는 X25519MLKEM768로 연결됐습니다. 타깃 그룹이 HTTP라면 뒤 구간에는 TLS 자체가 없습니다.
 
 <div class="callout"><strong>확인 문제 6</strong>connection log에 X25519MLKEM768이 찍혔습니다. ALB에서 타깃까지도 양자내성으로 보호된다고 말할 수 있을까요?
 <details><summary>정답 보기</summary>아닙니다. connection log는 클라이언트와 ALB 사이만 기록합니다. 뒤 구간은 타깃 웹 서버의 로그나 패킷으로 따로 확인해야 합니다.</details></div>
@@ -315,10 +325,10 @@ FIPS와 CNSA 정책에는 별도의 뒤 구간 정책이 있습니다. prime256v
 2026-12-22T02:32:12.493228Z <CLIENT_IP> 40172 8443 TLSv1.2 ECDHE-RSA-AES128-GCM-SHA256 0.005 "-" - - Success <TID> secp256r1 app/pqc-lab-a/<ID> <ALB_NODE_IP>
 ```
 
-**예시.** 포트, TLS 버전, 키 교환별로 세면 남은 일의 크기가 보입니다. 클라이언트를 구분해 둔 연결 48건을 이렇게 셌습니다.
+**예시.** 포트, TLS 버전, 키 교환별로 세면 남은 일의 크기가 보입니다. 클라이언트를 구분해 둔 연결 48건만 모은 [가린 로그](/assets/data/aws-post-quantum-tls-alb/results/connection-log-masked.txt)를 이렇게 셌습니다.
 
 ```text
-$ zcat conn_log*.gz | awk '{print $4, $5, $13}' | sort | uniq -c
+$ awk '{print $4, $5, $13}' connection-log-masked.txt | sort | uniq -c
       1 443 TLSv1.2 -
      12 443 TLSv1.2 secp256r1
       1 443 TLSv1.2 x25519
@@ -329,18 +339,21 @@ $ zcat conn_log*.gz | awk '{print $4, $5, $13}' | sort | uniq -c
       1 9443 TLSv1.2 secp256r1
 ```
 
-실제 로그 버킷에서는 `client_ip`(2번째 필드)로 묶어 아직 고전인 클라이언트의 주인을 찾으면 됩니다. mTLS를 켰다면 따옴표로 묶인 인증서 주체 이름에 공백이 들어갈 수 있으니, 단순한 `awk` 대신 따옴표를 처리하는 도구를 쓰세요. `-`로 찍힌 두 건은 2016-08 리스너에서 `AES128-GCM-SHA256`, 즉 RSA 키 교환으로 연결된 것입니다. 이 경우 순방향 비밀성(forward secrecy)도 없습니다. secp256r1을 빼고 그룹을 제안하도록 일부러 설정한 클라이언트였는데, 2016-08 정책이 이런 방식까지 허용한다는 증거입니다.
+실제 로그는 gzip으로 압축돼 S3에 쌓이므로, 내려받은 파일을 `zcat`으로 풀어 같은 `awk`에 넘깁니다. 이때 `client_ip`(2번째 필드)로 묶어 아직 고전인 클라이언트의 주인을 찾으면 됩니다. mTLS를 켰다면 따옴표로 묶인 인증서 주체 이름에 공백이 들어갈 수 있으니, 단순한 `awk` 대신 따옴표를 처리하는 도구를 쓰세요. `-`로 찍힌 두 건은 2016-08 리스너에서 `AES128-GCM-SHA256`, 즉 RSA 키 교환으로 연결된 것입니다. 이 경우 순방향 비밀성(forward secrecy)도 없습니다. secp256r1을 빼고 그룹을 제안하도록 일부러 설정한 클라이언트였는데, 2016-08 정책이 이런 방식까지 허용한다는 증거입니다.
 
 ### CloudTrail의 tlsDetails.keyExchange
 
 AWS API 호출은 CloudTrail에 남습니다. `ListBuckets`와 `ListKeys`는 관리 이벤트라 추적을 새로 만들지 않아도 이벤트 기록에서 바로 찾을 수 있습니다.
 
 ```bash
-aws cloudtrail lookup-events \
+aws cloudtrail lookup-events --max-results 50 \
   --lookup-attributes AttributeKey=EventName,AttributeValue=ListKeys \
   --query 'Events[].CloudTrailEvent' --output text \
-| jq -c '{eventTime, userAgent, keyExchange: .tlsDetails.keyExchange}'
+| jq -c 'select(.userIdentity.invokedBy == null)
+    | {eventTime, userAgent, keyExchange: .tlsDetails.keyExchange}'
 ```
+
+최근 이벤트 50건만 봅니다. `select`로 AWS 서비스가 대신 부른 호출을 뺐습니다. KMS 문서에 따르면 그런 이벤트에는 `tlsDetails`가 없어서, 그대로 두면 `keyExchange`가 `null`로 나옵니다. 고전이라는 뜻이 아닙니다.
 
 boto3를 OpenSSL만 바꿔 부른 KMS `ListKeys` 이벤트의 `tlsDetails`입니다.
 
@@ -419,7 +432,7 @@ SSH도 저장해 두고 나중에 풀 수 있습니다. OpenSSH는 9.0부터 양
 5. **타깃을 확인합니다.** HTTPS 타깃의 TLS 라이브러리가 ML-KEM을 지원하는지, 실제로 협상되는지 봅니다.
 6. **AWS API를 부르는 클라이언트**는 CloudTrail의 `keyExchange`로 확인합니다. 업데이트할 때는 버전 숫자가 아니라 이 값으로 끝났는지 판단합니다.
 7. **AL2023**은 `update-crypto-policies --set DEFAULT:PQ`, **Go**는 `go.mod`의 버전, **Java**는 CRT 클라이언트나 JDK 27을 확인합니다.
-8. **되돌아가지 않게 막습니다.** IAM 조건 키로 PQ가 아닌 리스너를 거부하고, KMS 문서의 CloudWatch 지표 필터로 고전 호출에 경보를 겁니다.
+8. **되돌아가지 않게 막습니다.** IAM 조건 키로 PQ가 아닌 리스너를 거부하고, KMS 문서의 CloudWatch 지표 필터로 고전 호출에 경보를 겁니다. 이 경보에는 CloudTrail 추적을 CloudWatch Logs로 보내는 설정이 먼저 필요합니다.
 
 **예시.** 한 계정과 리전에서 PQ가 아닌 HTTPS 리스너를 모두 찾는 명령입니다.
 

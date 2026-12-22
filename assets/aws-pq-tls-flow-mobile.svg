@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 1370" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" fill="#262724" font-size="15">
+  <title>양자내성 키 교환의 갈림길과 확인 위치</title>
+  <desc>세 구간을 따로 판정합니다. 앞 구간(클라이언트에서 ALB)은 클라이언트가 양자내성 그룹을 제안하고 리스너가 PQ 정책이면 X25519MLKEM768, 하나라도 아니면 고전이며 connection log 13번째 필드로 확인합니다. 뒤 구간(ALB에서 HTTPS 타깃)은 이 ALB에 PQ 정책 리스너가 하나라도 있고 타깃이 양자내성 그룹을 지원하면 X25519MLKEM768, 아니면 고전이며 타깃 로그나 패킷으로 확인합니다. AWS API 호출(S3, KMS)은 ALB와 별개로, 클라이언트가 제안하면 X25519MLKEM768, 아니면 고전이며 CloudTrail의 keyExchange로 확인합니다.</desc>
+  <defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3f6b5f"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a03c1c"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f625a"/></marker></defs>
+  <rect width="330" height="1370" rx="16" fill="#faf9f6"/>
+  <text x="16" y="32" font-size="16.5" fill="#262724" font-weight="bold">양자내성 키 교환의 갈림길과 확인 위치</text>
+  <rect x="16" y="46" width="14" height="14" rx="10" fill="#dcebe4" stroke="#3f6b5f" stroke-width="2"/>
+  <text x="36" y="58" font-size="14" fill="#3f6b5f" font-weight="bold">양자내성</text>
+  <rect x="104" y="46" width="14" height="14" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+  <text x="124" y="58" font-size="14" fill="#a03c1c" font-weight="bold">고전</text>
+  <text x="314" y="58" font-size="14" fill="#5f625a" text-anchor="end">예시와 값은 실측</text>
+  <rect x="8" y="78" width="314" height="420" rx="12" fill="#f1efe9"/>
+  <text x="20" y="104" font-size="15.5" fill="#262724" font-weight="bold">앞 구간: 클라이언트 → ALB</text>
+  <rect x="20" y="118" width="290" height="54" rx="10" fill="#fff" stroke="#262724" stroke-width="2"/>
+  <text x="165" y="141" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">클라이언트가 양자내성</text>
+  <text x="165" y="161" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">그룹을 제안하나?</text>
+  <path d="M190 174L190 197" stroke="#a03c1c" stroke-width="2.5" fill="none" marker-end="url(#o)"/>
+  <text x="202" y="191" font-size="14" fill="#a03c1c" font-weight="bold">아니요</text>
+  <rect x="76" y="200" width="234" height="50" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+  <text x="193" y="221" font-size="14.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">고전 · x25519</text>
+  <text x="193" y="241" font-size="14" fill="#262724" text-anchor="middle">OpenSSL 3.0, AL2023 기본 설정</text>
+  <path d="M40 174L40 265" stroke="#3f6b5f" stroke-width="2.5" fill="none" marker-end="url(#g)"/>
+  <text x="50" y="230" font-size="14" fill="#3f6b5f" font-weight="bold">예</text>
+  <rect x="20" y="268" width="290" height="54" rx="10" fill="#fff" stroke="#262724" stroke-width="2"/>
+  <text x="165" y="291" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">리스너 보안 정책이</text>
+  <text x="165" y="311" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">PQ 정책인가?</text>
+  <path d="M190 324L190 347" stroke="#a03c1c" stroke-width="2.5" fill="none" marker-end="url(#o)"/>
+  <text x="202" y="341" font-size="14" fill="#a03c1c" font-weight="bold">아니요</text>
+  <rect x="76" y="350" width="234" height="50" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+  <text x="193" y="371" font-size="14.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">고전 · TLS 1.2 · secp256r1</text>
+  <text x="193" y="391" font-size="14" fill="#262724" text-anchor="middle">2016-08 정책</text>
+  <path d="M40 324L40 415" stroke="#3f6b5f" stroke-width="2.5" fill="none" marker-end="url(#g)"/>
+  <text x="50" y="380" font-size="14" fill="#3f6b5f" font-weight="bold">예</text>
+  <rect x="20" y="418" width="290" height="34" rx="10" fill="#dcebe4" stroke="#3f6b5f" stroke-width="2.5"/>
+  <text x="165" y="441" font-size="15" fill="#3f6b5f" font-weight="bold" text-anchor="middle">양자내성 · X25519MLKEM768</text>
+  <path d="M20 462L310 462" stroke="#b9b6ac" stroke-width="1"/>
+  <text x="20" y="484" font-size="15" fill="#262724" font-weight="bold">확인: connection log 13번째 필드</text>
+  <rect x="8" y="510" width="314" height="462" rx="12" fill="#f1efe9"/>
+  <text x="20" y="536" font-size="15.5" fill="#262724" font-weight="bold">뒤 구간: ALB → HTTPS 타깃</text>
+  <text x="20" y="558" font-size="14" fill="#5f625a">앞 구간의 결과와 상관없이 따로 협상</text>
+  <rect x="20" y="572" width="290" height="54" rx="10" fill="#fff" stroke="#262724" stroke-width="2"/>
+  <text x="165" y="595" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">이 ALB에 PQ 정책 리스너가</text>
+  <text x="165" y="615" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">하나라도 있나?</text>
+  <path d="M190 628L190 651" stroke="#a03c1c" stroke-width="2.5" fill="none" marker-end="url(#o)"/>
+  <text x="202" y="645" font-size="14" fill="#a03c1c" font-weight="bold">아니요</text>
+  <rect x="76" y="654" width="234" height="50" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+  <text x="193" y="675" font-size="14.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">고전 · TLS 1.2 · secp256r1</text>
+  <text x="193" y="695" font-size="14" fill="#262724" text-anchor="middle">리스너가 모두 2016-08</text>
+  <path d="M40 628L40 719" stroke="#3f6b5f" stroke-width="2.5" fill="none" marker-end="url(#g)"/>
+  <text x="50" y="684" font-size="14" fill="#3f6b5f" font-weight="bold">예</text>
+  <rect x="20" y="722" width="290" height="54" rx="10" fill="#fff" stroke="#262724" stroke-width="2"/>
+  <text x="165" y="745" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">타깃이 양자내성</text>
+  <text x="165" y="765" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">그룹을 지원하나?</text>
+  <path d="M190 778L190 801" stroke="#a03c1c" stroke-width="2.5" fill="none" marker-end="url(#o)"/>
+  <text x="202" y="795" font-size="14" fill="#a03c1c" font-weight="bold">아니요</text>
+  <rect x="76" y="804" width="234" height="50" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+  <text x="193" y="825" font-size="14.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">고전 · x25519</text>
+  <text x="193" y="845" font-size="14" fill="#262724" text-anchor="middle">OpenSSL 3.0 타깃</text>
+  <path d="M40 778L40 869" stroke="#3f6b5f" stroke-width="2.5" fill="none" marker-end="url(#g)"/>
+  <text x="50" y="834" font-size="14" fill="#3f6b5f" font-weight="bold">예</text>
+  <rect x="20" y="872" width="290" height="34" rx="10" fill="#dcebe4" stroke="#3f6b5f" stroke-width="2.5"/>
+  <text x="165" y="895" font-size="15" fill="#3f6b5f" font-weight="bold" text-anchor="middle">양자내성 · X25519MLKEM768</text>
+  <path d="M20 916L310 916" stroke="#b9b6ac" stroke-width="1"/>
+  <text x="20" y="938" font-size="15" fill="#262724" font-weight="bold">확인: 타깃 로그, 패킷</text>
+  <text x="20" y="958" font-size="14" fill="#a03c1c">connection log에 없음</text>
+  <rect x="8" y="984" width="314" height="374" rx="12" fill="#f1efe9"/>
+  <text x="20" y="1010" font-size="15.5" fill="#262724" font-weight="bold">AWS API 호출: 클라이언트 → S3, KMS</text>
+  <text x="20" y="1032" font-size="14" fill="#5f625a">ALB를 지나지 않는 별개의 연결</text>
+  <rect x="20" y="1046" width="290" height="54" rx="10" fill="#fff" stroke="#262724" stroke-width="2"/>
+  <text x="165" y="1069" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">클라이언트가 양자내성</text>
+  <text x="165" y="1089" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">그룹을 제안하나?</text>
+  <path d="M190 1102L190 1125" stroke="#a03c1c" stroke-width="2.5" fill="none" marker-end="url(#o)"/>
+  <text x="202" y="1119" font-size="14" fill="#a03c1c" font-weight="bold">아니요</text>
+  <rect x="76" y="1128" width="234" height="50" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+  <text x="193" y="1149" font-size="14.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">고전 · x25519</text>
+  <text x="193" y="1169" font-size="14" fill="#262724" text-anchor="middle">boto3 + OpenSSL 3.0</text>
+  <path d="M40 1102L40 1193" stroke="#3f6b5f" stroke-width="2.5" fill="none" marker-end="url(#g)"/>
+  <text x="50" y="1158" font-size="14" fill="#3f6b5f" font-weight="bold">예</text>
+  <rect x="20" y="1196" width="290" height="54" rx="10" fill="#dcebe4" stroke="#3f6b5f" stroke-width="2"/>
+  <text x="165" y="1219" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">서버 쪽은 AWS가</text>
+  <text x="165" y="1239" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">이미 켜 둠</text>
+  <path d="M40 1252L40 1275" stroke="#3f6b5f" stroke-width="2.5" fill="none" marker-end="url(#g)"/>
+  <rect x="20" y="1278" width="290" height="34" rx="10" fill="#dcebe4" stroke="#3f6b5f" stroke-width="2.5"/>
+  <text x="165" y="1301" font-size="15" fill="#3f6b5f" font-weight="bold" text-anchor="middle">양자내성 · X25519MLKEM768</text>
+  <path d="M20 1322L310 1322" stroke="#b9b6ac" stroke-width="1"/>
+  <text x="20" y="1344" font-size="15" fill="#262724" font-weight="bold">확인: CloudTrail keyExchange</text>
+</svg>
