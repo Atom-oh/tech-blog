@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: driver}
+---
+# The drivers may change only the ConfigMaps, Pod and Deployment under test.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: driver}
+rules:
+- {apiGroups: [""], resources: [configmaps], resourceNames: [readers-config, web-config, restart-config], verbs: [get, patch]}
+- {apiGroups: [""], resources: [pods], resourceNames: [readers], verbs: [patch]}
+- {apiGroups: [apps], resources: [deployments], resourceNames: [web], verbs: [patch]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: driver}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: driver}
+subjects: [{kind: ServiceAccount, name: driver}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: readers-config}
+data: {log_level: INFO}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: web-config}
+data: {log_level: INFO}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: load}
+spec:
+  serviceAccountName: driver
+  terminationGracePeriodSeconds: 1
+  volumes: [{name: scripts, configMap: {name: scripts}}, {name: shared, emptyDir: {}}]
+  containers:
+  - name: load
+    image: public.ecr.aws/docker/library/python:3.13-slim
+    command: [sleep, infinity]
+    volumeMounts: [{name: scripts, mountPath: /scripts}, {name: shared, mountPath: /shared}]

@@ -1,0 +1,65 @@
+# __NAME__: Pod name, __CM__: ConfigMap it reads. One container per reading method, all on one node.
+apiVersion: v1
+kind: Pod
+metadata: {name: __NAME__}
+spec:
+  serviceAccountName: driver
+  shareProcessNamespace: true          # lets the driver read /proc/<pid> of the other containers
+  terminationGracePeriodSeconds: 1
+  volumes:
+  - {name: scripts, configMap: {name: scripts}}
+  - {name: shared, emptyDir: {}}
+  - {name: config, configMap: {name: __CM__}}
+  - {name: config-watch, configMap: {name: __CM__}}   # own copy, so open fds elsewhere do not affect inotify
+  containers:
+  - name: driver
+    image: public.ecr.aws/docker/library/python:3.13-slim
+    command: [sleep, infinity]
+    env: [{name: CM, value: __CM__}, {name: POD, value: __NAME__}]
+    volumeMounts:
+    - {name: scripts, mountPath: /scripts}
+    - {name: shared, mountPath: /shared}
+    - {name: config, mountPath: /config}
+  - name: a-env
+    image: public.ecr.aws/docker/library/python:3.13-slim
+    command: [python3, -u, /scripts/app.py, env, "8001"]
+    env: [{name: LOG_LEVEL, valueFrom: {configMapKeyRef: {name: __CM__, key: log_level}}}]
+    volumeMounts:
+    - {name: scripts, mountPath: /scripts}
+    - {name: shared, mountPath: /shared}
+  - name: b-reopen
+    image: public.ecr.aws/docker/library/python:3.13-slim
+    command: [python3, -u, /scripts/app.py, reopen, "8002"]
+    volumeMounts:
+    - {name: scripts, mountPath: /scripts}
+    - {name: shared, mountPath: /shared}
+    - {name: config, mountPath: /config}
+  - name: c-keepfd
+    image: public.ecr.aws/docker/library/python:3.13-slim
+    command: [python3, -u, /scripts/app.py, keepfd, "8003"]
+    volumeMounts:
+    - {name: scripts, mountPath: /scripts}
+    - {name: shared, mountPath: /shared}
+    - {name: config, mountPath: /config}
+  - name: d-subpath
+    image: public.ecr.aws/docker/library/python:3.13-slim
+    command: [python3, -u, /scripts/app.py, subpath, "8004"]
+    volumeMounts:
+    - {name: scripts, mountPath: /scripts}
+    - {name: shared, mountPath: /shared}
+    - {name: config, mountPath: /config/log_level, subPath: log_level}
+  - name: e-startup
+    image: public.ecr.aws/docker/library/python:3.13-slim
+    command: [python3, -u, /scripts/app.py, startup, "8005"]
+    volumeMounts:
+    - {name: scripts, mountPath: /scripts}
+    - {name: shared, mountPath: /shared}
+    - {name: config, mountPath: /config}
+  - name: e-watch
+    image: public.ecr.aws/docker/library/python:3.13-slim
+    command: [python3, -u, /scripts/watch.py]
+    securityContext: {runAsUser: 10001}
+    volumeMounts:
+    - {name: scripts, mountPath: /scripts}
+    - {name: shared, mountPath: /shared}
+    - {name: config-watch, mountPath: /config-watch}

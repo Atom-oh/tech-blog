@@ -1,0 +1,142 @@
+{
+ "visible_delay_s": {
+  "n": 30,
+  "median": 5.23,
+  "p95": 12.99,
+  "min": 0.1,
+  "max": 13.74
+ },
+ "missed": 0,
+ "over_60s": 0,
+ "patch_call_ms": {
+  "n": 30,
+  "median": 8.55,
+  "p95": 15.32,
+  "min": 7.16,
+  "max": 17.61
+ },
+ "adoption_after_api": {
+  "env": {
+   "adopted": 0,
+   "of": 30
+  },
+  "keepfd": {
+   "adopted": 0,
+   "of": 30
+  },
+  "reopen": {
+   "adopted": 30,
+   "of": 30,
+   "delay_s": {
+    "n": 30,
+    "median": 5.24,
+    "p95": 12.99,
+    "min": 0.11,
+    "max": 13.73
+   }
+  },
+  "startup": {
+   "adopted": 30,
+   "of": 30,
+   "delay_s": {
+    "n": 30,
+    "median": 5.24,
+    "p95": 13.0,
+    "min": 0.11,
+    "max": 13.74
+   }
+  },
+  "subpath": {
+   "adopted": 0,
+   "of": 30
+  }
+ },
+ "watch_adoption_after_api": {
+  "dir-data": {
+   "adopted": 30,
+   "of": 30,
+   "delay_s": {
+    "n": 30,
+    "median": 5.23,
+    "p95": 12.99,
+    "min": 0.1,
+    "max": 13.73
+   }
+  },
+  "dir-filename": {
+   "adopted": 0,
+   "of": 30
+  },
+  "file-once": {
+   "adopted": 1,
+   "of": 30,
+   "delay_s": {
+    "n": 1,
+    "median": 4.98,
+    "p95": 4.98,
+    "min": 4.98,
+    "max": 4.98
+   }
+  },
+  "file-rearm": {
+   "adopted": 30,
+   "of": 30,
+   "delay_s": {
+    "n": 30,
+    "median": 5.23,
+    "p95": 12.99,
+    "min": 0.1,
+    "max": 13.73
+   }
+  },
+  "file-write": {
+   "adopted": 0,
+   "of": 30
+  }
+ },
+ "sighup_to_effective_ms": {
+  "n": 30,
+  "median": 6.48,
+  "p95": 9.52,
+  "min": 0.18,
+  "max": 9.54
+ },
+ "watch_minus_visible_ms": {
+  "n": 30,
+  "median": -1.54,
+  "p95": 0.52,
+  "min": -4.31,
+  "max": 0.59
+ },
+ "inotify_events": {
+  "file-once": {
+   "ATTRIB": 1,
+   "DELETE_SELF": 1,
+   "IGNORED": 1
+  },
+  "dir-filename": {
+   "CREATE|ISDIR ..<timestamp>": 30,
+   "ATTRIB|ISDIR ..<timestamp>": 30,
+   "CREATE ..data_tmp": 30,
+   "MOVED_FROM ..data_tmp": 30,
+   "MOVED_TO ..data": 30,
+   "DELETE|ISDIR ..<timestamp>": 30
+  },
+  "file-rearm": {
+   "ATTRIB": 30,
+   "DELETE_SELF": 30,
+   "IGNORED": 30
+  },
+  "dir-data": {
+   "CREATE|ISDIR ..<timestamp>": 30,
+   "ATTRIB|ISDIR ..<timestamp>": 30,
+   "CREATE ..data_tmp": 30,
+   "MOVED_FROM ..data_tmp": 30,
+   "MOVED_TO ..data": 30,
+   "DELETE|ISDIR ..<timestamp>": 30
+  },
+  "file-write": {
+   "IGNORED": 1
+  }
+ }
+}

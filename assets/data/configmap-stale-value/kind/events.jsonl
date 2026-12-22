@@ -1,0 +1,469 @@
+{"mono": 176263.399169689, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_35_34.870215394"}
+{"mono": 176263.399437538, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_35_34.870215394"}
+{"mono": 176263.399542135, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 176263.39969975, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 176263.3997516, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_35_34.870215394"}
+{"mono": 176263.399794851, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176263.39985642, "watcher": "file-once", "events": ["ATTRIB"], "name": ""}
+{"mono": 176263.399950622, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_35_34.870215394"}
+{"mono": 176263.399989346, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176263.400090845, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176263.400119166, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176263.400153836, "watcher": "file-once", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 176263.40019529, "watcher": "file-once", "events": ["IGNORED"], "name": ""}
+{"mono": 176263.400056917, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176263.400239634, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176263.400309506, "watcher": "file-write", "events": ["IGNORED"], "name": ""}
+{"mono": 176263.400355447, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 176263.400829171, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_34_28.3590112765"}
+{"mono": 176263.400952182, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_34_28.3590112765"}
+{"mono": 176328.396590625, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_36_39.4113895183"}
+{"mono": 176328.397502464, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_36_39.4113895183"}
+{"mono": 176328.397652111, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_36_39.4113895183"}
+{"mono": 176328.397707569, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_36_39.4113895183"}
+{"mono": 176328.398255815, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176328.398317827, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176328.398425833, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176328.398465004, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176328.398572916, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176328.398604799, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176328.398787447, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 176328.398886092, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 176328.398930653, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 176328.399036663, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_35_34.870215394"}
+{"mono": 176328.399078029, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_35_34.870215394"}
+{"mono": 176472.27839767, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_39_03.3021166310"}
+{"mono": 176472.27850515, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_39_03.3021166310"}
+{"mono": 176472.278543115, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176472.278573744, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176472.27860271, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176472.278695727, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_36_39.4113895183"}
+{"mono": 176472.278748549, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_39_03.3021166310"}
+{"mono": 176472.278781756, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_39_03.3021166310"}
+{"mono": 176472.278804474, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176472.278830281, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176472.278859952, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176472.278890079, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_36_39.4113895183"}
+{"mono": 176472.278930388, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 176472.279003885, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 176472.279042348, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 176622.33708616, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_41_33.897758875"}
+{"mono": 176622.337152638, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_41_33.897758875"}
+{"mono": 176622.337294671, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_41_33.897758875"}
+{"mono": 176622.337376075, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 176622.337418085, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176622.337445695, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_41_33.897758875"}
+{"mono": 176622.337522788, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176622.337601981, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176622.337700882, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176622.33774294, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176622.33787456, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176622.337948027, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 176622.337993818, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_39_03.3021166310"}
+{"mono": 176622.338109023, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 176622.338164031, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_39_03.3021166310"}
+{"mono": 176712.319646352, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_43_03.1112590124"}
+{"mono": 176712.319712093, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_43_03.1112590124"}
+{"mono": 176712.319848099, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 176712.319908787, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_43_03.1112590124"}
+{"mono": 176712.320013439, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_43_03.1112590124"}
+{"mono": 176712.320054977, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176712.320165645, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176712.320226405, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176712.320276073, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 176712.320310871, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176712.320342577, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176712.320425976, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176712.320505814, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 176712.320579604, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_41_33.897758875"}
+{"mono": 176712.320637604, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_41_33.897758875"}
+{"mono": 176781.350203415, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_44_12.1826243476"}
+{"mono": 176781.350263798, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_44_12.1826243476"}
+{"mono": 176781.350395561, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 176781.350439483, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_44_12.1826243476"}
+{"mono": 176781.350467597, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_44_12.1826243476"}
+{"mono": 176781.35058678, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176781.350603922, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176781.350703027, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176781.350747128, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 176781.350777655, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176781.350831301, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176781.350850434, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176781.35091146, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_43_03.1112590124"}
+{"mono": 176781.350958439, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 176781.351066445, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_43_03.1112590124"}
+{"mono": 176867.364434063, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_45_38.3277820390"}
+{"mono": 176867.364564652, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 176867.364682625, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 176867.364728212, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 176867.364791179, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_45_38.3277820390"}
+{"mono": 176867.364822662, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176867.364853141, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176867.364883179, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176867.364956369, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_44_12.1826243476"}
+{"mono": 176867.364993331, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_45_38.3277820390"}
+{"mono": 176867.365022315, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_45_38.3277820390"}
+{"mono": 176867.365050427, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176867.365080589, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176867.365108075, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176867.365136064, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_44_12.1826243476"}
+{"mono": 176944.260478158, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_46_55.1513651466"}
+{"mono": 176944.260575948, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_46_55.1513651466"}
+{"mono": 176944.260616433, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176944.260647967, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176944.260675879, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176944.260703305, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_45_38.3277820390"}
+{"mono": 176944.26129586, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_46_55.1513651466"}
+{"mono": 176944.261408207, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_46_55.1513651466"}
+{"mono": 176944.261488172, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 176944.261556248, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 176944.261622588, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 176944.261818857, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 176944.26205874, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 176944.26214646, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_45_38.3277820390"}
+{"mono": 176944.262172073, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 177028.330022011, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_48_19.4097364353"}
+{"mono": 177028.330081162, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_48_19.4097364353"}
+{"mono": 177028.330194503, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 177028.330279699, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_48_19.4097364353"}
+{"mono": 177028.330311748, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_48_19.4097364353"}
+{"mono": 177028.33037636, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177028.330459847, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177028.330522452, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177028.330597361, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177028.330633435, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177028.330685604, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 177028.330706627, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177028.330747005, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_46_55.1513651466"}
+{"mono": 177028.330836417, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 177028.330928484, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_46_55.1513651466"}
+{"mono": 177097.326226286, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_49_28.1589397868"}
+{"mono": 177097.326615406, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_49_28.1589397868"}
+{"mono": 177097.326707996, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_49_28.1589397868"}
+{"mono": 177097.326752431, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_49_28.1589397868"}
+{"mono": 177097.32753721, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177097.327606106, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177097.327699957, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177097.327723403, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177097.327760013, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177097.327834686, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177097.327997107, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 177097.328087828, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 177097.328130503, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 177097.328230952, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_48_19.4097364353"}
+{"mono": 177097.32827026, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_48_19.4097364353"}
+{"mono": 177164.355554087, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_50_35.3322986662"}
+{"mono": 177164.355667142, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_50_35.3322986662"}
+{"mono": 177164.355710521, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177164.355741569, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177164.355773554, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177164.355872892, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_49_28.1589397868"}
+{"mono": 177164.355909781, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_50_35.3322986662"}
+{"mono": 177164.355943488, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_50_35.3322986662"}
+{"mono": 177164.355974504, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177164.356002954, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177164.356031713, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177164.356056871, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_49_28.1589397868"}
+{"mono": 177164.35609506, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 177164.356166041, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 177164.356204911, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 177245.355055327, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 177245.355137869, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_51_56.4216087470"}
+{"mono": 177245.356307526, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_51_56.4216087470"}
+{"mono": 177245.356068135, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_51_56.4216087470"}
+{"mono": 177245.356457044, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_51_56.4216087470"}
+{"mono": 177245.356520403, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177245.356580304, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177245.356661285, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177245.356718366, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177245.356775731, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177245.356839561, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177245.356891828, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_50_35.3322986662"}
+{"mono": 177245.357406472, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 177245.357492275, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_50_35.3322986662"}
+{"mono": 177245.357519901, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 177313.311285995, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_53_04.907963936"}
+{"mono": 177313.311346401, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_53_04.907963936"}
+{"mono": 177313.311452041, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_53_04.907963936"}
+{"mono": 177313.311496139, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_53_04.907963936"}
+{"mono": 177313.31154152, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 177313.311609018, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177313.311726235, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177313.311798506, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177313.3118561, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177313.3118803, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 177313.311920498, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177313.311988075, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177313.312083871, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 177313.312133128, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_51_56.4216087470"}
+{"mono": 177313.312227295, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_51_56.4216087470"}
+{"mono": 177396.335060945, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_54_27.214861345"}
+{"mono": 177396.335187553, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_54_27.214861345"}
+{"mono": 177396.335677684, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_54_27.214861345"}
+{"mono": 177396.335743351, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_54_27.214861345"}
+{"mono": 177396.33593225, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177396.335981596, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177396.336074581, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177396.336110637, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177396.336144023, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177396.336172876, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177396.336406214, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 177396.336488701, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 177396.336525695, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 177396.336618543, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_53_04.907963936"}
+{"mono": 177396.336656349, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_53_04.907963936"}
+{"mono": 177485.319973899, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_55_56.3240322373"}
+{"mono": 177485.320084753, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_55_56.3240322373"}
+{"mono": 177485.320118693, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177485.320174209, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177485.3202132, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177485.320258561, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_55_56.3240322373"}
+{"mono": 177485.320443557, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_54_27.214861345"}
+{"mono": 177485.320527908, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_55_56.3240322373"}
+{"mono": 177485.320572658, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 177485.320690765, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177485.320733959, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 177485.320776728, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177485.320837115, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 177485.320951481, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177485.321089586, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_54_27.214861345"}
+{"mono": 177574.349517165, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_57_25.996621572"}
+{"mono": 177574.349614002, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_57_25.996621572"}
+{"mono": 177574.34969125, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177574.349824574, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_57_25.996621572"}
+{"mono": 177574.34990184, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 177574.349995196, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177574.350241843, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 177574.350289433, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 177574.350342587, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177574.350374864, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_55_56.3240322373"}
+{"mono": 177574.350394165, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_57_25.996621572"}
+{"mono": 177574.350425852, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177574.350451421, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177574.350478796, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177574.350540916, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_55_56.3240322373"}
+{"mono": 177664.372747261, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_58_55.554873703"}
+{"mono": 177664.37280808, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_10_58_55.554873703"}
+{"mono": 177664.372939145, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 177664.372984518, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_58_55.554873703"}
+{"mono": 177664.373008084, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_10_58_55.554873703"}
+{"mono": 177664.373079129, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177664.373148743, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177664.373244193, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177664.37326749, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177664.373325846, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 177664.373344688, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177664.373393439, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177664.373426279, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_57_25.996621572"}
+{"mono": 177664.373501067, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 177664.373592579, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_57_25.996621572"}
+{"mono": 177744.403289547, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_00_15.3502364011"}
+{"mono": 177744.403465893, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_00_15.3502364011"}
+{"mono": 177744.403511279, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_00_15.3502364011"}
+{"mono": 177744.403551936, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_00_15.3502364011"}
+{"mono": 177744.403829593, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177744.403898494, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177744.404000197, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 177744.404060917, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177744.404136921, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177744.404163346, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177744.40423734, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177744.404335078, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_58_55.554873703"}
+{"mono": 177744.404425043, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 177744.404460418, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_10_58_55.554873703"}
+{"mono": 177744.404513609, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 177876.268389351, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_02_27.2715290835"}
+{"mono": 177876.268476971, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_02_27.2715290835"}
+{"mono": 177876.269414785, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_02_27.2715290835"}
+{"mono": 177876.269489182, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177876.269581948, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_02_27.2715290835"}
+{"mono": 177876.269622065, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 177876.269656323, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177876.269684266, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177876.26971647, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_00_15.3502364011"}
+{"mono": 177876.269734968, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 177876.269845383, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 177876.269890971, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 177876.269952496, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 177876.269981068, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 177876.27007122, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_00_15.3502364011"}
+{"mono": 178022.329423871, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_04_53.3877467690"}
+{"mono": 178022.329489821, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_04_53.3877467690"}
+{"mono": 178022.329621419, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_04_53.3877467690"}
+{"mono": 178022.329661441, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 178022.329700473, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_04_53.3877467690"}
+{"mono": 178022.329779584, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178022.32985327, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178022.329944488, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178022.329982668, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178022.330031756, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 178022.330085494, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178022.330129222, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178022.330195985, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 178022.330239985, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_02_27.2715290835"}
+{"mono": 178022.330347747, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_02_27.2715290835"}
+{"mono": 178091.383674024, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_06_02.2368397744"}
+{"mono": 178091.383736807, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_06_02.2368397744"}
+{"mono": 178091.383865044, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_06_02.2368397744"}
+{"mono": 178091.383896875, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_06_02.2368397744"}
+{"mono": 178091.383961688, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178091.383991028, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 178091.384028271, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178091.384102337, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178091.384130322, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178091.384222366, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178091.384261135, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178091.384370605, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_04_53.3877467690"}
+{"mono": 178091.384422057, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 178091.384510967, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_04_53.3877467690"}
+{"mono": 178091.384538644, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 178174.359797971, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_07_25.3011177399"}
+{"mono": 178174.359860415, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_07_25.3011177399"}
+{"mono": 178174.359981338, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_07_25.3011177399"}
+{"mono": 178174.360050307, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 178174.360106716, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_07_25.3011177399"}
+{"mono": 178174.36013902, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178174.360230147, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178174.360264538, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178174.360356414, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178174.360383884, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178174.360411886, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 178174.360518226, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178174.360685385, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_06_02.2368397744"}
+{"mono": 178174.360710874, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 178174.360756731, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_06_02.2368397744"}
+{"mono": 178262.374651147, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_08_53.1444235563"}
+{"mono": 178262.37477388, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_08_53.1444235563"}
+{"mono": 178262.374824177, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_08_53.1444235563"}
+{"mono": 178262.374948744, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_08_53.1444235563"}
+{"mono": 178262.375003082, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 178262.375056486, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178262.375183991, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178262.375249433, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178262.375336805, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178262.375414525, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 178262.375479426, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_07_25.3011177399"}
+{"mono": 178262.37549658, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178262.375612208, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178262.375705587, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 178262.375816967, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_07_25.3011177399"}
+{"mono": 178417.421848016, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_11_28.391689763"}
+{"mono": 178417.421909162, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_11_28.391689763"}
+{"mono": 178417.421999036, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_11_28.391689763"}
+{"mono": 178417.422039339, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_11_28.391689763"}
+{"mono": 178417.42212514, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178417.422187107, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178417.422226778, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 178417.42226179, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178417.422342553, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178417.422439058, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178417.422517182, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_08_53.1444235563"}
+{"mono": 178417.422567066, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178417.42261463, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 178417.422731154, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 178417.422781735, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_08_53.1444235563"}
+{"mono": 178489.35391386, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_12_40.1399271114"}
+{"mono": 178489.353977128, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_12_40.1399271114"}
+{"mono": 178489.354102465, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_12_40.1399271114"}
+{"mono": 178489.354166114, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_12_40.1399271114"}
+{"mono": 178489.354228298, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 178489.354271367, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178489.354306891, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178489.354373229, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178489.354393577, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178489.354470674, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178489.354493568, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178489.354621438, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_11_28.391689763"}
+{"mono": 178489.354697432, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 178489.354729698, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_11_28.391689763"}
+{"mono": 178489.354782191, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 178561.384565417, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_13_52.4006725224"}
+{"mono": 178561.384627289, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_13_52.4006725224"}
+{"mono": 178561.384743007, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_13_52.4006725224"}
+{"mono": 178561.384794661, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178561.384836071, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 178561.384878479, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_13_52.4006725224"}
+{"mono": 178561.384900595, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178561.384960148, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178561.385042161, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_12_40.1399271114"}
+{"mono": 178561.385061944, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178561.385138354, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178561.385180642, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 178561.385212101, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178561.385292163, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 178561.385385009, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_12_40.1399271114"}
+{"mono": 178651.366586487, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_15_22.1868248891"}
+{"mono": 178651.366714626, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_15_22.1868248891"}
+{"mono": 178651.366759982, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_15_22.1868248891"}
+{"mono": 178651.36692906, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178651.36697893, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_15_22.1868248891"}
+{"mono": 178651.36701562, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178651.367113141, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178651.367148969, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178651.36718566, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178651.367215748, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178651.367545194, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_13_52.4006725224"}
+{"mono": 178651.367612887, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 178651.367762259, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 178651.367816673, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 178651.367897962, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_13_52.4006725224"}
+{"mono": 178739.425494422, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_16_50.3275250972"}
+{"mono": 178739.425616585, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_16_50.3275250972"}
+{"mono": 178739.425690948, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_16_50.3275250972"}
+{"mono": 178739.425777446, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 178739.4258149, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178739.425882125, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_16_50.3275250972"}
+{"mono": 178739.425970987, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178739.42599345, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178739.426085702, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178739.426139983, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178739.42618722, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 178739.426225987, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_15_22.1868248891"}
+{"mono": 178739.426260328, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178739.426345557, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 178739.426442332, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_15_22.1868248891"}
+{"mono": 178809.338609895, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_18_00.3336880437"}
+{"mono": 178809.338681843, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_18_00.3336880437"}
+{"mono": 178809.338790483, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_18_00.3336880437"}
+{"mono": 178809.338825204, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_18_00.3336880437"}
+{"mono": 178809.338892569, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 178809.338932031, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178809.338965115, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178809.339037476, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178809.339054746, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178809.33912064, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178809.339188447, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178809.339283275, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_16_50.3275250972"}
+{"mono": 178809.339378173, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 178809.339474117, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_16_50.3275250972"}
+{"mono": 178809.339501241, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 178880.345530302, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_19_11.1724412866"}
+{"mono": 178880.345593663, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_19_11.1724412866"}
+{"mono": 178880.345721363, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 178880.345759036, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_19_11.1724412866"}
+{"mono": 178880.345829537, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_19_11.1724412866"}
+{"mono": 178880.345890962, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178880.345949473, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178880.346038965, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178880.346077622, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178880.346130168, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178880.346152267, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 178880.346200261, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178880.346288658, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_18_00.3336880437"}
+{"mono": 178880.346348915, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}
+{"mono": 178880.346500949, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_18_00.3336880437"}
+{"mono": 178967.376139851, "watcher": "dir-filename", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_20_38.2027374307"}
+{"mono": 178967.376205754, "watcher": "dir-data", "events": ["CREATE", "ISDIR"], "name": "..2026_12_22_11_20_38.2027374307"}
+{"mono": 178967.376340643, "watcher": "dir-filename", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_20_38.2027374307"}
+{"mono": 178967.37636792, "watcher": "dir-data", "events": ["ATTRIB", "ISDIR"], "name": "..2026_12_22_11_20_38.2027374307"}
+{"mono": 178967.376452079, "watcher": "file-rearm", "events": ["ATTRIB"], "name": ""}
+{"mono": 178967.376489742, "watcher": "dir-data", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178967.376511901, "watcher": "dir-filename", "events": ["CREATE"], "name": "..data_tmp"}
+{"mono": 178967.37662688, "watcher": "dir-filename", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178967.376645114, "watcher": "dir-data", "events": ["MOVED_FROM"], "name": "..data_tmp"}
+{"mono": 178967.376700954, "watcher": "dir-filename", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178967.376754116, "watcher": "dir-data", "events": ["MOVED_TO"], "name": "..data"}
+{"mono": 178967.376849065, "watcher": "file-rearm", "events": ["DELETE_SELF"], "name": ""}
+{"mono": 178967.376871907, "watcher": "dir-filename", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_19_11.1724412866"}
+{"mono": 178967.376971928, "watcher": "dir-data", "events": ["DELETE", "ISDIR"], "name": "..2026_12_22_11_19_11.1724412866"}
+{"mono": 178967.377001059, "watcher": "file-rearm", "events": ["IGNORED"], "name": ""}

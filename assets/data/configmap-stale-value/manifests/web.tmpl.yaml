@@ -1,0 +1,31 @@
+# __RELOAD__: none | watch, __ON_TERM__: exit | drain, __LIFECYCLE__: {} or a preStop sleep
+apiVersion: v1
+kind: Service
+metadata: {name: web}
+spec: {selector: {app: web}, ports: [{port: 8080}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: web}}
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+  template:
+    metadata: {labels: {app: web}}
+    spec:
+      terminationGracePeriodSeconds: 30
+      topologySpreadConstraints:
+      - {maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: {matchLabels: {app: web}}}
+      volumes: [{name: scripts, configMap: {name: scripts}}, {name: config, configMap: {name: web-config}}]
+      containers:
+      - name: web
+        image: public.ecr.aws/docker/library/python:3.13-slim
+        command: [python3, -u, /scripts/web.py]
+        env:
+        - {name: RELOAD, value: __RELOAD__}
+        - {name: ON_TERM, value: __ON_TERM__}
+        - {name: POD, valueFrom: {fieldRef: {fieldPath: metadata.name}}}
+        readinessProbe: {httpGet: {path: /ready, port: 8080}, periodSeconds: 1, failureThreshold: 1}
+        lifecycle: __LIFECYCLE__
+        volumeMounts: [{name: scripts, mountPath: /scripts}, {name: config, mountPath: /config}]
