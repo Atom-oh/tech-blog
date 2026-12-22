@@ -1,0 +1,3 @@
+G="spiffe://$TD/main/$AWS_REGION/eks/$CLUSTER/ns/ep07/sa/guest"; ON=$(jq -c ". + [\"$G\"]" out/allow.json); OFF=$(cat out/allow.json)
+bash admin.sh "{\"allow\":$ON}" >/dev/null; kubectl exec -n ep07 guest-1 -- sh -c 'cd /tmp/c; python allowpoll.py 32' > results/4-allowlist-poll.jsonl & sleep 4; : > results/4-allowlist-actions.jsonl
+for r in 1 2 3 4 5; do bash admin.sh "{\"allow\":$OFF}" | jq -c "{rep:$r,act:\"remove\",t}" >> results/4-allowlist-actions.jsonl; sleep 2; bash admin.sh "{\"allow\":$ON}" | jq -c "{rep:$r,act:\"add\",t}" >> results/4-allowlist-actions.jsonl; sleep 1.5; done; wait; bash admin.sh "{\"allow\":$OFF}" >/dev/null

@@ -1,0 +1,2 @@
+{"MetadataOptions":{"HttpTokens":"required","HttpPutResponseHopLimit":1,"HttpEndpoint":"enabled"},
+ "TagSpecifications":[{"ResourceType":"instance","Tags":[{"Key":"Project","Value":"tech-blog-reinvent-ep07"}]},{"ResourceType":"volume","Tags":[{"Key":"Project","Value":"tech-blog-reinvent-ep07"}]}]}

@@ -1,0 +1,4 @@
+{"Version":"2012-10-17","Statement":[
+ {"Sid":"OwnJwt","Effect":"Allow","Action":"sts:GetWebIdentityToken","Resource":"*",
+  "Condition":{"StringLike":{"aws:OriginIdentity/Subject":"spiffe://ep07.lab.internal/*"}}},
+ {"Sid":"TrustBundles","Effect":"Allow","Action":"sts:GetTrustBundles","Resource":"*"}]}

@@ -1,0 +1,2 @@
+{"Version":"2012-10-17","Statement":[{"Sid":"StopNewJwt","Effect":"Deny","Action":"sts:GetWebIdentityToken","Resource":"*",
+ "Condition":{"StringLike":{"aws:OriginIdentity/Subject":"spiffe://ep07.lab.internal/*"}}}]}

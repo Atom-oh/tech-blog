@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 702" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
-<title>ID를 거두는 네 가지 방법과 막히기까지 걸린 시간</title><desc>방법마다 5회 반복. 버킷 정책 거부는 떠 있는 Pod를 약 2초 만에 막았지만 이후 50초가량 성공이 섞였다. attestation policy 변경, template 삭제, association 끄기는 150초 창 동안 떠 있는 Pod를 막지 못했고 새로 만든 Pod에만 적용되었다. 새 Pod는 attestation 변경 뒤 5~11초, template 삭제 뒤 6~9초 사이에 만든 것부터 자격 증명을 받지 못했고, association을 끄면 바로 ID 없는 역할 세션을 받았다.</desc>
+<title>ID를 거두는 네 가지 방법과 막히기까지 걸린 시간</title><desc>방법마다 5회 반복. 버킷 정책 거부는 떠 있는 Pod를 약 2초 만에 막았지만 이후 50초가량 성공이 섞였다. attestation policy 변경, template 삭제, association 끄기는 150초 창 동안 떠 있는 Pod의 S3 접근을 막지 못했고 S3 접근은 새로 만든 Pod만 영향을 받았다. 새 Pod는 attestation 변경 뒤 5~11초, template 삭제 뒤 6~9초 사이에 만든 것부터 자격 증명을 받지 못했고, association을 끄면 바로 ID 없는 역할 세션을 받았다.</desc>
 <rect width="960" height="702" rx="16" fill="#faf9f6"/>
 <text x="28.0" y="40.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">ID를 거두면 언제 막히나</text>
 <text x="28.0" y="64.0" font-size="13" fill="#686a63" font-weight="normal" text-anchor="start">방법마다 5회 · 떠 있는 Pod는 약 1.2~1.4초 간격으로 S3를 호출 · 동작 API가 돌아온 시각이 0초</text>

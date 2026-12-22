@@ -1,0 +1,27 @@
+# External API: separate namespace, no Pod Identity association, no service account token, ClusterIP only
+apiVersion: v1
+kind: Pod
+metadata: {name: partner-api, namespace: ep07-ext, labels: {app: partner-api}}
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - name: api
+    image: public.ecr.aws/docker/library/python:3.13-slim
+    command: [sh, -c, 'pip install -q --root-user-action=ignore "pyjwt[crypto]==2.15.1" && exec python -u /code/api.py']
+    env:
+    - {name: ISSUER, value: "__ISSUER__"}
+    - {name: AUDIENCE, value: "__AUD__"}
+    - {name: ALLOW, value: '__ALLOW__'}
+    ports: [{containerPort: 8443}]
+    readinessProbe: {tcpSocket: {port: 8443}, periodSeconds: 2}
+    resources: {requests: {cpu: 200m, memory: 128Mi}}
+    volumeMounts: [{name: code, mountPath: /code}, {name: tls, mountPath: /tls}, {name: log, mountPath: /log}]
+  volumes:
+  - {name: code, configMap: {name: code}}
+  - {name: tls, secret: {secretName: partner-api-tls}}
+  - {name: log, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: partner-api, namespace: ep07-ext}
+spec: {type: ClusterIP, selector: {app: partner-api}, ports: [{port: 8443}]}

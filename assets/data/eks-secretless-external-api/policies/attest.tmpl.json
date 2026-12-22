@@ -1,0 +1,1 @@
+{"Version":"2012-10-17","Statement":[{"Sid":"OnlyEp07Cluster","Effect":"Allow","Principal":{"Service":"pods.eks.amazonaws.com"},"Action":"sts:IssueWorkloadIdentityContext","Condition":{"StringEquals":{"aws:SourceAccount":"__ACCT__"},"ArnEquals":{"aws:SourceArn":"arn:aws:eks:ap-northeast-2:__ACCT__:cluster/ep07-jwt"}}}]}
