@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 618" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
+<title>같은 IAM 역할을 쓰는 Pod가 서로 다른 워크로드 ID를 받는 흐름 (모바일)</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686a63"/></marker></defs>
+<rect width="360" height="618" rx="14" fill="#faf9f6"/>
+<rect x="12" y="16" width="336" height="188" rx="12" fill="#f6e7de" stroke="#b44824" stroke-width="1.5"/>
+<text x="28" y="44" font-size="16" fill="#b44824" font-weight="bold" text-anchor="start">① EKS 노드</text>
+<text x="28" y="70" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">research-1, analytics-1</text>
+<text x="28" y="94" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">두 Pod 모두 같은 IAM 역할</text>
+<text x="28" y="118" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">Pod Identity Agent v1.5.0-eksbuild.3</text>
+<text x="28" y="142" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">add-on: workloadIdentity.enabled=true</text>
+<text x="28" y="166" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">agent.sock (CSI, Pod마다)</text>
+<text x="28" y="190" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">호출자 고정: SO_PEERPIDFD</text>
+<line x1="180.0" y1="206" x2="180.0" y2="220" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="12" y="226" width="336" height="188" rx="12" fill="#edf2ef" stroke="#3f6b5f" stroke-width="1.5"/>
+<text x="28" y="254" font-size="16" fill="#3f6b5f" font-weight="bold" text-anchor="start">② 발급</text>
+<text x="28" y="280" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">EKS Auth: SA 토큰 검증, Pod 사실 보고</text>
+<text x="28" y="304" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">template attestation policy 통과 시</text>
+<text x="28" y="328" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">STS 세션에 aws:OriginIdentity/Subject</text>
+<text x="28" y="352" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">세션 토큰 1,200자 → 2,040자</text>
+<text x="28" y="376" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">통과 못 하면 자격 증명 자체가 없음</text>
+<text x="28" y="400" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">…/ns/ep06/sa/research</text>
+<line x1="180.0" y1="416" x2="180.0" y2="430" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="12" y="436" width="336" height="164" rx="12" fill="#e6eef6" stroke="#2f5d8a" stroke-width="1.5"/>
+<text x="28" y="464" font-size="16" fill="#2f5d8a" font-weight="bold" text-anchor="start">③ ID를 쓰는 곳</text>
+<text x="28" y="490" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">S3: research만 목록, analytics 거부</text>
+<text x="28" y="514" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">CloudTrail: onBehalfOf.subject</text>
+<text x="28" y="538" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">거부된 요청에도 기록</text>
+<text x="28" y="562" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">JWT-SVID: 공개 JWKS로 검증</text>
+<text x="28" y="586" font-size="13" fill="#262724" font-weight="normal" text-anchor="start">X.509: Private CA 서명</text>
+</svg>

@@ -1,0 +1,2 @@
+{"pod":"worker-a","sub":"spiffe://ep06.lab.internal/ap-northeast-2/eks/ep06-wid/ns/ep06/sa/worker/pod/worker-a"}
+{"pod":"worker-b","sub":"spiffe://ep06.lab.internal/ap-northeast-2/eks/ep06-wid/ns/ep06/sa/worker/pod/worker-b"}

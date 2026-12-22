@@ -1,0 +1,1 @@
+{"Version":"2012-10-17","Statement":[{"Sid":"OnlyEp06ClusterNamespaceNone","Effect":"Allow","Principal":{"Service":"pods.eks.amazonaws.com"},"Action":"sts:IssueWorkloadIdentityContext","Condition":{"StringEquals":{"aws:SourceAccount":"","aws:WorkloadAttestation/aws/eks/Namespace":"revoked-none"},"ArnEquals":{"aws:SourceArn":"arn:aws:eks:ap-northeast-2::cluster/ep06-wid"}}}]}
