@@ -76,7 +76,11 @@ $ sudo sshd -t && sudo systemctl restart sshd
 kex: algorithm: mlkem768x25519-sha256
 ```
 
-경고는 접속한 클라이언트(OpenSSH 10.6p2)가 띄운 것이고, 정책을 바꾼 뒤에는 사라졌습니다. 두 번째 줄의 패키지 업데이트는 AWS 문서의 절차이고, 최신 AMI를 쓴 이번 실험에서는 실행하지 않았습니다. 컨테이너에서 `sshd -T`를 앞뒤로 비교하니 sshd 설정에서 달라진 것은 키 교환 목록에 `mlkem768x25519-sha256`이 더해진 것뿐이었습니다. 다만 이 정책은 시스템 전체의 TLS 설정도 바꾸므로 시험 서버에서 먼저 적용해 보세요. 이미 떠 있는 다른 프로그램은 다시 시작해야 새 정책을 따르고, 명령의 안내문은 시스템 재시작을 권합니다. 되돌릴 때는 `--set` 뒤에 처음 `--show`로 본 값을 넣고 sshd를 다시 시작합니다. 사용자 키는 이 정책으로도 켜지지 않았습니다. OpenSSH 9.9에 그 기능 자체가 없기 때문입니다.
+경고는 접속한 클라이언트(OpenSSH 10.6p2)가 띄운 것이고, 정책을 바꾼 뒤에는 사라졌습니다. 패키지 업데이트(`dnf update`)는 AWS 문서의 절차이고 `sshd -t`는 설정 오류를 먼저 거르려고 더한 것으로, 이번 실험에서는 둘 다 실행하지 않았습니다. 컨테이너에서 `sshd -T`를 앞뒤로 비교하니 sshd 설정에서 달라진 것은 키 교환 목록에 `mlkem768x25519-sha256`이 더해진 것뿐이었습니다.
+
+이 정책은 시스템 전체의 TLS 설정도 바꾸므로 시험 서버에서 먼저 적용해 보세요. 이미 떠 있는 다른 프로그램은 다시 시작해야 새 정책을 따르고, 명령의 안내문은 시스템 재시작을 권합니다. 되돌릴 때는 `--set` 뒤에 처음 `--show`로 본 값을 넣고 sshd를 다시 시작합니다.
+
+사용자 키는 이 정책으로도 켜지지 않았습니다. OpenSSH 9.9에 그 기능 자체가 없기 때문입니다.
 
 <div class="callout"><strong>확인 문제 1</strong>접속 로그에 <code>mlkem768x25519-sha256</code>이 보입니다. 이 서버는 양자내성 사용자 키도 받아 줄까요?
 <details><summary>정답 보기</summary>알 수 없습니다. 그 이름은 키 교환만 말해 줍니다. 위의 AL2023은 키 교환을 양자내성으로 바꾼 뒤에도 양자내성 사용자 키는 지원하지 않았습니다.</details></div>
@@ -318,7 +322,7 @@ ssh -v -F /dev/null -i ~/.ssh/id_mldsa44_ed25519 \
 
 `Server accepts key: … MLDSA44-ED25519`와 `Authenticated to`가 나오면 통과입니다. `-F /dev/null`은 `~/.ssh/config`와 `/etc/ssh/ssh_config`를 모두 무시하므로, 배스천이나 다른 포트를 쓴다면 `-J`와 `-p`를 직접 적습니다.
 
-그래서 이 시험만으로는 부족합니다. `~/.ssh/config`에 `IdentityFile`로 옛 키를 적어 두었다면 새 키 경로로 바꾸고, **평소 설정이 새 키를 막지 않는지** 한 번 더 봅니다.
+그래서 이 시험만으로는 부족합니다. `~/.ssh/config`의 **이 서버용 `Host` 항목에만** `IdentityFile ~/.ssh/id_mldsa44_ed25519`를 적습니다. `Host *`처럼 여러 서버가 함께 쓰는 항목의 옛 키를 새 키로 바꾸면, 아직 ED25519만 받는 AL2023 같은 서버에 못 들어갈 수 있습니다. 그다음 **평소 설정이 새 키를 막지 않는지** 한 번 더 봅니다.
 
 ```bash
 ssh -v -i ~/.ssh/id_mldsa44_ed25519 \
@@ -329,24 +333,24 @@ ssh -v -i ~/.ssh/id_mldsa44_ed25519 \
 
 여기서도 `Server accepts key: … MLDSA44-ED25519`가 나와야 다음으로 갑니다. Fedora 45 컨테이너의 클라이언트는 앞의 시험을 통과하고도 이 시험에서 `Skipping`과 `Permission denied`를 냈습니다. 이 상태로 옛 키를 지우면 평소 쓰던 `ssh` 명령으로는 들어갈 수 없습니다. 4장의 클라이언트 설정을 먼저 넣으세요. 이 서버에 접속하는 **다른 사람과 배포 도구**도 새 키로 들어오는지 같은 방법으로 확인합니다.
 
-**4단계. 새 키로 연 세션에서 옛 키 줄을 지웁니다.** 백업을 먼저 남기고 편집기로 옛 키 한 줄만 지웁니다. 0단계의 세션은 6단계가 끝날 때까지 닫지 않습니다.
+**4단계. 새 키로 연 세션에서 옛 키 줄을 지웁니다.** `ssh -F /dev/null -i ~/.ssh/id_mldsa44_ed25519 -o IdentitiesOnly=yes -o IdentityAgent=none ubuntu@서버`로 세션을 하나 열고, 백업을 남긴 뒤 편집기로 옛 키 한 줄만 지웁니다. `nano`가 없으면 `vi`를 씁니다. 0단계의 세션은 6단계가 끝날 때까지 닫지 않습니다.
 
 ```bash
 cp ~/.ssh/authorized_keys ~/.ssh/authorized_keys.bak
 nano ~/.ssh/authorized_keys
 ```
 
-**5단계. 새 키로 다시 들어가 봅니다.** 줄을 잘못 지우면 새 키까지 못 쓰게 됩니다. 새 터미널에서 3단계의 첫 번째 명령을 다시 실행하고, 이어서 옵션 없이 평소처럼 `ssh ubuntu@서버`로도 들어가 봅니다. 하나라도 실패하면 열어 둔 세션에서 `cp ~/.ssh/authorized_keys.bak ~/.ssh/authorized_keys`로 되돌립니다.
+**5단계. 새 키로 다시 들어가 봅니다.** 줄을 잘못 지우면 새 키까지 못 쓰게 됩니다. 새 터미널에서 3단계의 첫 번째 명령을 다시 실행하고, 이어서 평소 설정 그대로 `ssh -o ControlPath=none ubuntu@서버`로도 들어가 봅니다. `ControlPath=none`은 열어 둔 세션의 연결을 재사용해 인증 없이 성공하는 일을 막습니다. 하나라도 실패하면 열어 둔 세션에서 `cp ~/.ssh/authorized_keys.bak ~/.ssh/authorized_keys`로 되돌립니다.
 
 **6단계. 옛 키만으로 접속해 거부되는지 확인합니다.** 3단계의 첫 번째 명령에서 `-i`만 옛 키로 바꿉니다. `Offering` 다음에 `Permission denied`가 나와야 거부된 것입니다. `Permission denied`가 없으면 접속 자체가 실패했을 수 있으니 판단을 미룹니다. 배스천을 거친다면 그 앞의 주소가 대상 서버인지도 확인합니다. 실패를 짧은 간격으로 되풀이하면 OpenSSH 9.8 이상의 sshd가 그 주소의 접속을 잠시 막을 수 있으니 몇 초씩 쉬어 가며 시험하세요.
 
-**7단계. 다른 계정에 남은 옛 키를 찾습니다.** 6단계의 결과는 접속한 계정 하나에만 해당합니다. cloud-init은 [같은 키를 root의 `authorized_keys`에도](https://github.com/canonical/cloud-init/blob/26.2/cloudinit/config/cc_ssh.py) 넣습니다. 기본값에서는 안내문만 보여 주고 끊는 제한이 붙습니다. 다른 계정에 옛 키를 넣어 둔 서버도 있습니다. 주석은 서버마다 다를 수 있으니 옛 공개 키의 두 번째 칸(`AAAA…`)으로 찾습니다.
+**7단계. 다른 계정에 남은 옛 키를 찾습니다.** 6단계의 결과는 접속한 계정 하나에만 해당합니다. cloud-init은 [같은 키를 root의 `authorized_keys`에도](https://github.com/canonical/cloud-init/blob/26.2/cloudinit/config/cc_ssh.py) 넣습니다. 기본값에서는 안내문만 보여 주고 끊는 제한이 붙습니다. 다른 계정에 옛 키를 넣어 둔 서버도 있습니다. 주석은 서버마다 다를 수 있으니 옛 공개 키의 두 번째 칸(`AAAA…`) **전체**로 찾습니다. 앞부분은 다른 ED25519 키와 같습니다.
 
 ```bash
-sudo sh -c 'grep -rlF "옛 공개 키의 AAAA로 시작하는 부분" /root/.ssh /home/*/.ssh'
+sudo sh -c 'grep -rlF "옛 공개 키의 두 번째 칸 전체" /root/.ssh /home/*/.ssh'
 ```
 
-`sh -c`로 감싸지 않으면 `*`가 일반 사용자 권한으로 풀려, 읽을 수 없는 계정이 오류 없이 빠질 수 있습니다. 4단계에서 만든 `.bak`도 결과에 나옵니다. sshd는 이 파일을 읽지 않으니 전환을 마친 뒤 지우면 됩니다. 홈 디렉터리가 `/home` 밖에 있거나 sshd 설정의 `AuthorizedKeysFile`을 바꿨다면 그 위치도 봅니다.
+`sh -c`로 감싸지 않으면 `*`가 일반 사용자 권한으로 풀려, 읽을 수 없는 계정이 오류 없이 빠질 수 있습니다. 4단계에서 만든 `.bak`도 결과에 나옵니다. sshd는 이 파일을 읽지 않으니 전환을 마친 뒤 지우면 됩니다. 다른 계정에서 찾은 옛 키는 그 계정도 새 키로 들어가는지 3~5단계로 확인한 뒤에 지웁니다. 홈 디렉터리가 `/home` 밖에 있거나 sshd 설정의 `AuthorizedKeysFile`을 바꿨다면 그 위치도 봅니다.
 
 아래는 실험에서 확인한 결과입니다.
 
@@ -362,7 +366,7 @@ sudo sh -c 'grep -rlF "옛 공개 키의 AAAA로 시작하는 부분" /root/.ssh
 
 옛 키를 지운 Ubuntu 27.04 개발판 서버로 AMI를 만들고 두 대를 켰습니다. `--key-name`으로 ED25519 키 페어를 지정한 복제본은 **그 키로 다시 로그인됐습니다.** 새 인스턴스의 첫 부팅에서 cloud-init이 키 페어의 공개 키를 `authorized_keys`에 다시 넣기 때문입니다. 키 페어를 지정하지 않은 복제본은 새 키만 받았습니다. 전환을 끝냈다면 시작 템플릿과 Auto Scaling 설정의 키 페어 이름과 user data에 적힌 옛 키도 정리 대상입니다.
 
-<div class="callout warn"><strong>키 페어부터 빼지 마세요</strong>새 키가 들어 있지 않은 AMI를 쓰면 새로 뜨는 서버에 로그인 키가 하나도 없게 됩니다. 새 키가 든 AMI나 <code>runcmd</code>로 <strong>키 페어 없이</strong> 시험 인스턴스를 켜고, 새 키로 들어가 본 다음에 빼세요.</div>
+<div class="callout warn"><strong>키 페어부터 빼지 마세요</strong>새 키가 들어 있지 않은 AMI를 쓰면 새로 뜨는 서버에 로그인 키가 하나도 없게 됩니다. 새 키가 든 AMI나 <code>runcmd</code>로 <strong>키 페어 없이</strong> 시험 인스턴스를 켜고, 새 키로 들어가 본 다음에 빼세요. 키 페어 없이 <code>runcmd</code>만 쓰는 방법은 이번에 시험하지 않았습니다.</div>
 
 EC2 Instance Connect를 켜 둔 서버도 IAM 권한이 있는 사람은 ED25519 임시 키로 들어올 수 있습니다.
 
@@ -389,7 +393,7 @@ EC2 Instance Connect를 켜 둔 서버도 IAM 권한이 있는 사람은 ED25519
 | 구분 | 항목 |
 |---|---|
 | 직접 잰 것 | 두 등록 API의 응답과 길이 경계, 네 서버의 경로별 로그인, 첫 부팅과 AMI 복제본의 호스트 키, AL2023의 `DEFAULT:PQ` 전후 키 교환, 키와 서명 크기, 접속 시간(서버 2종 × 키 2종 × 30회), 전환 순서와 재부팅 |
-| 컨테이너에서만 잰 것 | OpenSSH 10.5p1의 실험판 키, Ubuntu 26.10의 cloud-init, Fedora 클라이언트가 새 키를 건너뛰는 동작, Fedora에서 `+` 설정이 정책별로 더 허용하는 형식, Fedora 기본 정책의 호스트 키 제시 여부, AL2023 sshd의 거부 로그, `DEFAULT:PQ` 전후의 sshd 설정 차이 |
+| 컨테이너에서만 잰 것 | OpenSSH 10.5p1의 실험판 키와 10.5p1 서버의 정식판 키 거부, Ubuntu 26.10의 cloud-init, Fedora 클라이언트가 새 키를 건너뛰는 동작, Fedora에서 `+` 설정이 정책별로 더 허용하는 형식, Fedora 기본 정책의 호스트 키 제시 여부, AL2023 sshd의 거부 로그, `DEFAULT:PQ` 전후의 sshd 설정 차이 |
 | 문서로만 확인한 것 | 키 페어와 EC2 Instance Connect의 지원 형식, 저장 후 해독 위험의 설명, GitLab의 지원, cloud-init 수정안의 상태, cloud-init이 root에 넣는 키(소스) |
 | 확인하지 못한 것 | 키 페어 API의 내부 검사 방식, 키 페어 없이 `runcmd`만으로 넣은 키의 로그인, EC2에서 정책을 되돌리는 동작, 다른 리전, 콘솔 화면, Ubuntu 27.04 정식판, Windows, 하드웨어 보안 키, SSH 인증서, 왕복 시간이 긴 회선, EC2 Instance Connect Endpoint |
 
