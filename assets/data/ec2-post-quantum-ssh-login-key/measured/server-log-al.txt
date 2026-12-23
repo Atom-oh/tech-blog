@@ -1,0 +1,2 @@
+      1 AuthorizedKeysCommand /opt/aws/bin/eic_run_authorized_keys ec2-user SHA256:<FINGERPRINT> failed, status 255
+      1 AuthorizedKeysCommand /opt/aws/bin/eic_run_authorized_keys ec2-user SHA256:<FINGERPRINT> failed, status 255

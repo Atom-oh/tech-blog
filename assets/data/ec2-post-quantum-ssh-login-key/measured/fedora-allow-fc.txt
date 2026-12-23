@@ -1,0 +1,13 @@
+openssh-server-10.6p1-1.fc45.aarch64
+crypto-policies-20260713-2.gitc42da77.fc45.noarch
+DEFAULT
+PubkeyAcceptedAlgorithms, added or removed by the drop-in:
+> ssh-mldsa44-ed25519
+> ssh-mldsa44-ed25519-cert
+> webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com
+> webauthn-sk-ecdsa-sha2-nistp256@openssh.com
+HostKeyAlgorithms, added or removed by the drop-in:
+> ssh-mldsa44-ed25519
+> ssh-mldsa44-ed25519-cert
+> webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com
+> webauthn-sk-ecdsa-sha2-nistp256@openssh.com

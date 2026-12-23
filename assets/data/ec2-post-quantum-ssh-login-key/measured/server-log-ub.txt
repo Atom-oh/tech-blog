@@ -1,0 +1,6 @@
+      1 ec2-instance-connect-harvest-hostkeys.service: Deactivated successfully.
+      1 Starting ec2-instance-connect-harvest-hostkeys.service - EC2 Instance Connect Host Key Harvesting...
+      1 Finished ec2-instance-connect-harvest-hostkeys.service - EC2 Instance Connect Host Key Harvesting.
+      1 AuthorizedKeysCommand /usr/share/ec2-instance-connect/eic_run_authorized_keys ubuntu SHA256:<FINGERPRINT> failed, status 255
+      1 AuthorizedKeysCommand /usr/share/ec2-instance-connect/eic_run_authorized_keys ubuntu SHA256:<FINGERPRINT> failed, status 255
+      1 AuthorizedKeysCommand /usr/share/ec2-instance-connect/eic_run_authorized_keys ubuntu SHA256:<FINGERPRINT> failed, status 22

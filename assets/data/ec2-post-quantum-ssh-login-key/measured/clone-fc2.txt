@@ -1,0 +1,32 @@
+os: Fedora Linux 45 (Cloud Edition)
+sshd: OpenSSH_10.6p1, OpenSSL 4.0.4 1 Dec 2026
+cloud-init: /usr/sbin/cloud-init 26.2
+host keys on disk:
+  00:10:41 /etc/ssh/ssh_host_ecdsa_key
+  00:10:41 /etc/ssh/ssh_host_ed25519_key
+  00:10:41 /etc/ssh/ssh_host_rsa_key
+HostKey in sshd -T:
+  HostKey /etc/ssh/ssh_host_rsa_key
+  HostKey /etc/ssh/ssh_host_ecdsa_key
+  HostKey /etc/ssh/ssh_host_ed25519_key
+  HostKey /etc/ssh/ssh_host_mldsa44_ed25519_key
+mldsa entries in PubkeyAcceptedAlgorithms: 2
+authorized_keys:
+  ssh-ed25519 lab-ed_ud
+  ssh-ed25519 pqssh-lab-ed
+  ssh-mldsa44-ed25519 lab-pq_rc
+  ssh-ed25519 lab-ed_dir
+  ssh-mldsa44-ed25519 lab-pq_dir
+metadata key: ssh-ed25519
+cloud-init.log lines naming a key type (ssh-keygen runs and any warning):
+  2026-12-22 23:53:22,842 - subp.py[DEBUG]: Running command ['ssh-keygen', '-t', 'rsa', '-N', '', '-f', '/etc/ssh/ssh_host_rsa_key'] with allowed return codes [0] (shell=False, capture=True)
+  2026-12-22 23:53:23,599 - performance.py[DEBUG]: Running ['ssh-keygen', '-t', 'rsa', '-N', '', '-f', '/etc/ssh/ssh_host_rsa_key'] took 0.758 seconds
+  2026-12-22 23:53:23,604 - subp.py[DEBUG]: Running command ['ssh-keygen', '-t', 'ecdsa', '-N', '', '-f', '/etc/ssh/ssh_host_ecdsa_key'] with allowed return codes [0] (shell=False, capture=True)
+  2026-12-22 23:53:23,614 - subp.py[DEBUG]: Running command ['ssh-keygen', '-t', 'ed25519', '-N', '', '-f', '/etc/ssh/ssh_host_ed25519_key'] with allowed return codes [0] (shell=False, capture=True)
+  2026-12-23 00:10:40,137 - util.py[DEBUG]: Attempting to remove /etc/ssh/ssh_host_mldsa44_ed25519_key.pub
+  2026-12-23 00:10:40,137 - util.py[DEBUG]: Attempting to remove /etc/ssh/ssh_host_mldsa44_ed25519_key
+  2026-12-23 00:10:40,138 - subp.py[DEBUG]: Running command ['ssh-keygen', '-t', 'rsa', '-N', '', '-f', '/etc/ssh/ssh_host_rsa_key'] with allowed return codes [0] (shell=False, capture=True)
+  2026-12-23 00:10:41,883 - performance.py[DEBUG]: Running ['ssh-keygen', '-t', 'rsa', '-N', '', '-f', '/etc/ssh/ssh_host_rsa_key'] took 1.745 seconds
+  2026-12-23 00:10:41,896 - subp.py[DEBUG]: Running command ['ssh-keygen', '-t', 'ecdsa', '-N', '', '-f', '/etc/ssh/ssh_host_ecdsa_key'] with allowed return codes [0] (shell=False, capture=True)
+  2026-12-23 00:10:41,906 - subp.py[DEBUG]: Running command ['ssh-keygen', '-t', 'ed25519', '-N', '', '-f', '/etc/ssh/ssh_host_ed25519_key'] with allowed return codes [0] (shell=False, capture=True)
+authorized_keys module lines mentioning mldsa: 2

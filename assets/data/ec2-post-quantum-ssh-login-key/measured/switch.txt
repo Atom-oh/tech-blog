@@ -1,0 +1,17 @@
+## 0. only the old key (ed_dir)
+  ssh-ed25519 lab-ed_dir
+## 1. add the new key (pq_dir)
+  ssh-ed25519 lab-ed_dir
+  ssh-mldsa44-ed25519 lab-pq_dir
+## 2. new session, one key at a time
+  login with only pq_dir -> OK
+  login with only ed_dir -> OK
+## 3. remove the old key, from a session opened with the new key
+  ssh-mldsa44-ed25519 lab-pq_dir
+## 4. new session, one key at a time
+  login with only pq_dir -> OK
+  login with only ed_dir -> Permission denied
+## 5. after a reboot
+  login with only pq_dir -> OK
+  login with only ed_dir -> Permission denied
+  login with only ed_kp -> Permission denied

@@ -1,0 +1,4 @@
+#cloud-config
+runcmd:
+  - ssh-keygen -A
+  - systemctl restart ssh

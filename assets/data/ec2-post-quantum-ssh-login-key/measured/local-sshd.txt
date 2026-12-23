@@ -1,0 +1,36 @@
+== al2023
+debug1: userauth_pubkey: publickey test pkalg ssh-ed25519 pkblob ED25519 SHA256:<FINGERPRINT> [preauth]
+Accepted key ED25519 SHA256:<FINGERPRINT> found at <LOCAL_PATH>
+Accepted key ED25519 SHA256:<FINGERPRINT> found at <LOCAL_PATH>
+Accepted publickey for lab from <PRIVATE_IP> port 48036 ssh2: ED25519 SHA256:<FINGERPRINT>
+userauth_pubkey: unsupported public key algorithm: ssh-mldsa44-ed25519 [preauth]
+== al2023b
+debug1: userauth_pubkey: publickey test pkalg ssh-ed25519 pkblob ED25519 SHA256:<FINGERPRINT> [preauth]
+Accepted key ED25519 SHA256:<FINGERPRINT> found at <LOCAL_PATH>
+Accepted key ED25519 SHA256:<FINGERPRINT> found at <LOCAL_PATH>
+Accepted publickey for lab from <PRIVATE_IP> port 55050 ssh2: ED25519 SHA256:<FINGERPRINT>
+debug1: userauth_pubkey: publickey test pkalg ssh-mldsa44-ed25519 pkblob MLDSA44-ED25519 SHA256:<FINGERPRINT> [preauth]
+Accepted key MLDSA44-ED25519 SHA256:<FINGERPRINT> found at <LOCAL_PATH>
+Accepted key MLDSA44-ED25519 SHA256:<FINGERPRINT> found at <LOCAL_PATH>
+Accepted publickey for lab from <PRIVATE_IP> port 55052 ssh2: MLDSA44-ED25519 SHA256:<FINGERPRINT>
+== fc45
+debug1: userauth_pubkey: publickey test pkalg ssh-ed25519 pkblob ED25519 SHA256:<FINGERPRINT> [preauth]
+Accepted key ED25519 SHA256:<FINGERPRINT> found at <LOCAL_PATH>
+Accepted key ED25519 SHA256:<FINGERPRINT> found at <LOCAL_PATH>
+Accepted publickey for lab from <PRIVATE_IP> port 46986 ssh2: ED25519 SHA256:<FINGERPRINT>
+userauth_pubkey: signature algorithm ssh-mldsa44-ed25519 not in PubkeyAcceptedAlgorithms [preauth]
+== ub2704
+debug1: userauth_pubkey: publickey test pkalg ssh-ed25519 pkblob ED25519 SHA256:<FINGERPRINT> [preauth]
+Accepted key ED25519 SHA256:<FINGERPRINT> found at <LOCAL_PATH>
+Accepted key ED25519 SHA256:<FINGERPRINT> found at <LOCAL_PATH>
+Accepted publickey for lab from <PRIVATE_IP> port 33528 ssh2: ED25519 SHA256:<FINGERPRINT>
+debug1: userauth_pubkey: publickey test pkalg ssh-mldsa44-ed25519 pkblob MLDSA44-ED25519 SHA256:<FINGERPRINT> [preauth]
+Accepted key MLDSA44-ED25519 SHA256:<FINGERPRINT> found at <LOCAL_PATH>
+Accepted key MLDSA44-ED25519 SHA256:<FINGERPRINT> found at <LOCAL_PATH>
+Accepted publickey for lab from <PRIVATE_IP> port 33538 ssh2: MLDSA44-ED25519 SHA256:<FINGERPRINT>
+== ub2610
+debug1: userauth_pubkey: publickey test pkalg ssh-ed25519 pkblob ED25519 SHA256:<FINGERPRINT> [preauth]
+Accepted key ED25519 SHA256:<FINGERPRINT> found at <LOCAL_PATH>
+Accepted key ED25519 SHA256:<FINGERPRINT> found at <LOCAL_PATH>
+Accepted publickey for lab from <PRIVATE_IP> port 60564 ssh2: ED25519 SHA256:<FINGERPRINT>
+userauth_pubkey: unsupported public key algorithm: ssh-mldsa44-ed25519 [preauth]

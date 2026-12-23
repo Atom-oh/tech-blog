@@ -1,0 +1,8 @@
+Enforcing
+Dec 22 23:53:20 <HOSTNAME> audit[700]: AVC avc:  denied  { unlink } for  pid=700 comm="systemd-hostnam" name="default-hostname" dev="tmpfs" ino=655 scontext=system_u:system_r:systemd_hostnamed_t:s0 tcontext=system_u:object_r:init_var_run_t:s0 tclass=file permissive=
+Dec 22 23:58:39 <HOSTNAME> audit[1220]: AVC avc:  denied  { setpgid } for  pid=1220 comm="timeout" scontext=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 tcontext=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 tclass=process permissive=0
+Dec 22 23:58:39 <HOSTNAME> ec2-instance-connect[1323]: Querying EC2 Instance Connect keys for matching fingerprint: SHA256:<FINGERPRINT>
+Dec 22 23:58:39 <HOSTNAME> audit[1346]: AVC avc:  denied  { execute } for  pid=1346 comm="eic_parse_autho" name="ssh-keygen" dev="nvme0n1p2" ino=3602 scontext=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 tcontext=system_u:object_r:ssh_keygen_exec_t:s0 tclass=file
+Dec 22 23:58:39 <HOSTNAME> audit[1346]: AVC avc:  denied  { execute } for  pid=1346 comm="eic_parse_autho" name="ssh-keygen" dev="nvme0n1p2" ino=3602 scontext=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 tcontext=system_u:object_r:ssh_keygen_exec_t:s0 tclass=file
+Dec 22 23:58:39 <HOSTNAME> audit[1346]: AVC avc:  denied  { read } for  pid=1346 comm="eic_parse_autho" name="ssh-keygen" dev="nvme0n1p2" ino=3602 scontext=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 tcontext=system_u:object_r:ssh_keygen_exec_t:s0 tclass=file pe
+Dec 22 23:58:39 <HOSTNAME> sshd-session[1215]: AuthorizedKeysCommand /usr/bin/eic_run_authorized_keys fedora SHA256:<FINGERPRINT> failed, status 255

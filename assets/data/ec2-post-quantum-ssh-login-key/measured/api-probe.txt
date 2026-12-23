@@ -1,0 +1,7 @@
+ImportKeyPair ed-1536 raw=1536 base64=2048: accepted
+ImportKeyPair ed-1537 raw=1537 base64=2052: aws: [ERROR]: An error occurred (InvalidParameterValue) when calling the ImportKeyPair operation: Value for parameter PublicKeyMaterial is invalid. Length exceeds maximum of 2048.
+ImportKeyPair pq-nocomment raw=1848 base64=2464: aws: [ERROR]: An error occurred (InvalidParameterValue) when calling the ImportKeyPair operation: Value for parameter PublicKeyMaterial is invalid. Length exceeds maximum of 2048.
+ImportKeyPair ecdsa raw=170 base64=228: aws: [ERROR]: An error occurred (InvalidKey.Format) when calling the ImportKeyPair operation: Key is not in valid OpenSSH public key format
+SendSSHPublicKey ed-1859 raw=1859: True
+SendSSHPublicKey ecdsa raw=170: aws: [ERROR]: An error occurred (InvalidArgsException) when calling the SendSSHPublicKey operation: Invalid input parameter received for Illegal argument exception: SSH Public key is invalid
+SendSSHPublicKey pq-nocomment raw=1848: aws: [ERROR]: An error occurred (InvalidArgsException) when calling the SendSSHPublicKey operation: Invalid input parameter received for Illegal argument exception: SSH Public key is invalid

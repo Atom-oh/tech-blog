@@ -1,0 +1,19 @@
+## before
+debug1: kex: algorithm: curve25519-sha256
+debug1: kex: host key algorithm: ssh-ed25519
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+openssh-server-9.9p1-16.amzn2023.0.1.aarch64
+DEFAULT
+
+## sudo update-crypto-policies --set DEFAULT:PQ; sudo systemctl restart sshd
+Setting system policy to DEFAULT:PQ
+Note: System-wide crypto policies are applied on application start-up.
+It is recommended to restart the system for the change of policies
+to fully take place.
+mldsa in PubkeyAcceptedAlgorithms: 0
+
+## after
+debug1: kex: algorithm: mlkem768x25519-sha256
+debug1: kex: host key algorithm: ssh-ed25519
+openssh-server-9.9p1-16.amzn2023.0.1.aarch64
+DEFAULT:PQ

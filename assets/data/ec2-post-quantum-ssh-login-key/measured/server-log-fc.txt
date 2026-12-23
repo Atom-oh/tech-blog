@@ -1,0 +1,6 @@
+      7 userauth_pubkey: signature algorithm ssh-mldsa44-ed25519 not in PubkeyAcceptedAlgorithms [preauth]
+      2 AVC avc:  denied  { execute } for  pid=1814 comm="eic_parse_autho" name="ssh-keygen" dev="nvme0n1p2" ino=3602 scontext=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 tcontext=system_u:object_r:ssh_keygen_exec_t:s0 tclass=file per
+      2 AVC avc:  denied  { execute } for  pid=1346 comm="eic_parse_autho" name="ssh-keygen" dev="nvme0n1p2" ino=3602 scontext=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 tcontext=system_u:object_r:ssh_keygen_exec_t:s0 tclass=file per
+      2 AuthorizedKeysCommand /usr/bin/eic_run_authorized_keys fedora SHA256:<FINGERPRINT> failed, status 255
+      1 AVC avc:  denied  { read } for  pid=1814 comm="eic_parse_autho" name="ssh-keygen" dev="nvme0n1p2" ino=3602 scontext=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 tcontext=system_u:object_r:ssh_keygen_exec_t:s0 tclass=file permis
+      1 AVC avc:  denied  { read } for  pid=1346 comm="eic_parse_autho" name="ssh-keygen" dev="nvme0n1p2" ino=3602 scontext=system_u:system_r:sshd_session_t:s0-s0:c0.c1023 tcontext=system_u:object_r:ssh_keygen_exec_t:s0 tclass=file permis
