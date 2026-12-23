@@ -401,8 +401,12 @@ runcmd:
   | grep -E 'Skipping|Offering|Server accepts|Authenticated|Permission denied'
 </code></pre>
 <p>여기서도 <code>Server accepts key: … MLDSA44-ED25519</code>가 나와야 다음으로 갑니다. Fedora 45 컨테이너의 클라이언트는 앞의 시험을 통과하고도 이 시험에서 <code>Skipping</code>과 <code>Permission denied</code>를 냈습니다. 이 상태로 옛 키를 지우면 평소 쓰던 <code>ssh</code> 명령으로는 들어갈 수 없습니다. 4장의 클라이언트 설정을 먼저 넣으세요. 이 서버에 접속하는 <strong>다른 사람과 배포 도구</strong>도 새 키로 들어오는지 같은 방법으로 확인합니다.</p>
-<p><strong>4단계. 새 키로 연 세션에서 옛 키 줄을 지웁니다.</strong> <code>ssh -F /dev/null -i ~/.ssh/id_mldsa44_ed25519 -o IdentitiesOnly=yes -o IdentityAgent=none ubuntu@서버</code>로 세션을 하나 열고, 백업을 남긴 뒤 편집기로 옛 키 한 줄만 지웁니다. <code>nano</code>가 없으면 <code>vi</code>를 씁니다. 0단계의 세션은 6단계가 끝날 때까지 닫지 않습니다.</p>
-<pre><code class="language-bash">cp ~/.ssh/authorized_keys ~/.ssh/authorized_keys.bak
+<p><strong>4단계. 새 키로 연 세션에서 옛 키 줄을 지웁니다.</strong> 첫 명령으로 새 키 세션을 열고, 그 안에서 백업을 남긴 뒤 편집기로 옛 키 한 줄만 지웁니다. <code>nano</code>가 없으면 <code>vi</code>를 씁니다. 0단계의 세션은 6단계가 끝날 때까지 닫지 않습니다.</p>
+<pre><code class="language-bash">ssh -F /dev/null -i ~/.ssh/id_mldsa44_ed25519 \
+  -o IdentitiesOnly=yes -o IdentityAgent=none ubuntu@서버
+</code></pre>
+<pre><code class="language-bash"># 위에서 연 서버 세션 안에서
+cp ~/.ssh/authorized_keys ~/.ssh/authorized_keys.bak
 nano ~/.ssh/authorized_keys
 </code></pre>
 <p><strong>5단계. 새 키로 다시 들어가 봅니다.</strong> 줄을 잘못 지우면 새 키까지 못 쓰게 됩니다. 새 터미널에서 3단계의 첫 번째 명령을 다시 실행하고, 이어서 평소 설정 그대로 <code>ssh -o ControlPath=none ubuntu@서버</code>로도 들어가 봅니다. <code>ControlPath=none</code>은 열어 둔 세션의 연결을 재사용해 인증 없이 성공하는 일을 막습니다. 하나라도 실패하면 열어 둔 세션에서 <code>cp ~/.ssh/authorized_keys.bak ~/.ssh/authorized_keys</code>로 되돌립니다.</p>
@@ -410,7 +414,8 @@ nano ~/.ssh/authorized_keys
 <p><strong>7단계. 다른 계정에 남은 옛 키를 찾습니다.</strong> 6단계의 결과는 접속한 계정 하나에만 해당합니다. cloud-init은 <a href="https://github.com/canonical/cloud-init/blob/26.2/cloudinit/config/cc_ssh.py">같은 키를 root의 <code>authorized_keys</code>에도</a> 넣습니다. 기본값에서는 안내문만 보여 주고 끊는 제한이 붙습니다. 다른 계정에 옛 키를 넣어 둔 서버도 있습니다. 주석은 서버마다 다를 수 있으니 옛 공개 키의 두 번째 칸(<code>AAAA…</code>) <strong>전체</strong>로 찾습니다. 앞부분은 다른 ED25519 키와 같습니다.</p>
 <pre><code class="language-bash">sudo sh -c 'grep -rlF &quot;옛 공개 키의 두 번째 칸 전체&quot; /root/.ssh /home/*/.ssh'
 </code></pre>
-<p><code>sh -c</code>로 감싸지 않으면 <code>*</code>가 일반 사용자 권한으로 풀려, 읽을 수 없는 계정이 오류 없이 빠질 수 있습니다. 4단계에서 만든 <code>.bak</code>도 결과에 나옵니다. sshd는 이 파일을 읽지 않으니 전환을 마친 뒤 지우면 됩니다. 다른 계정에서 찾은 옛 키는 그 계정도 새 키로 들어가는지 3~5단계로 확인한 뒤에 지웁니다. 홈 디렉터리가 <code>/home</code> 밖에 있거나 sshd 설정의 <code>AuthorizedKeysFile</code>을 바꿨다면 그 위치도 봅니다.</p>
+<p><code>sh -c</code>로 감싸지 않으면 <code>*</code>가 일반 사용자 권한으로 풀려, 읽을 수 없는 계정이 오류 없이 빠질 수 있습니다. 4단계에서 만든 <code>.bak</code>도 결과에 나옵니다. sshd는 이 파일을 읽지 않으니 전환을 마친 뒤 지우면 됩니다. 홈 디렉터리가 <code>/home</code> 밖에 있거나 sshd 설정의 <code>AuthorizedKeysFile</code>을 바꿨다면 그 위치도 봅니다.</p>
+<p>찾은 옛 키는 계정에 따라 다르게 정리합니다. SSH로 직접 로그인하는 계정이면 그 계정으로 2~6단계를 되풀이합니다. root처럼 직접 로그인하지 않는 계정에는 새 키를 넣지 말고, 0단계의 다른 길과 <code>sudo</code>가 되는지 확인한 뒤 옛 키 줄만 지웁니다.</p>
 <p>아래는 실험에서 확인한 결과입니다.</p>
 <table>
 <thead>
@@ -496,7 +501,7 @@ nano ~/.ssh/authorized_keys
 <tr>
 <td><strong>기다림</strong></td>
 <td>호스트 키 자동 생성</td>
-<td>cloud-init 수정판. 급하면 첫 부팅에 <code>ssh-keygen -A</code></td>
+<td>cloud-init 수정판. 급하면 5장의 방법으로 첫 부팅에 생성</td>
 </tr>
 </tbody>
 </table>
