@@ -27,7 +27,13 @@ for s in al2023:22 al2023b:2222 fc45:22 ub2704:22 ub2610:22; do n=${s%:*}
   echo "[{\"server\":\"$n\",\"host\":\"pqssh-s-$n\",\"port\":${s#*:},\"user\":\"lab\",\"keys\":[\"ed\",\"pq\",\"pqold\"]}]" > "$W/out/t-$n.json"
   docker exec pqssh-c python3 /c/matrix.py /w/out/t-$n.json /w/keys /w/out/m-$n.jsonl 4 & done; wait
 cat "$W"/out/m-*.jsonl > "$W/out/local-matrix.jsonl"; rm "$W"/out/m-*.jsonl "$W"/out/t-*.json
-for n in al2023 al2023b fc45 ub2704 ub2610; do docker logs "pqssh-s-$n" > "$W/out/local-sshd-$n.log" 2>&1; done
+for n in al2023 al2023b fc45 ub2704 ub2610; do echo "== $n"; docker logs "pqssh-s-$n" 2>&1 | grep -E "userauth_pubkey:|^Accepted" || true; done > "$W/out/local-sshd.txt"
 for n in al2023 fc45 ub2704 ub2610; do echo "== $n"; docker run --rm -v "$W/keys:/k:ro" "pqssh-$n" bash -c 'cloud-init --version 2>&1; useradd -m t; python3 -c "
 from cloudinit import ssh_util
 ssh_util.setup_user_keys({open(\"/k/ed.pub\").read().strip(), open(\"/k/pq.pub\").read().strip()}, \"t\")"; cut -d" " -f1,3 ~t/.ssh/authorized_keys'; done > "$W/out/local-cloud-init.txt" 2>&1
+# Fedora 45: client list, and whether sshd offers the new host key before and after the drop-in.
+hk(){ docker exec pqssh-c bash -c 'ssh -v -F /dev/null -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o HostKeyAlgorithms=ssh-mldsa44-ed25519 lab@pqssh-s-fc45 true 2>&1 | grep -E "kex: host key algorithm|no matching host key"' || true; }
+{ echo '== ssh -Q key'; docker exec pqssh-s-fc45 ssh -Q key; echo '== ssh -G (client)'; docker exec pqssh-s-fc45 ssh -G example.invalid | grep -i '^pubkeyacceptedalgorithms'
+  echo '== host key file'; docker exec pqssh-s-fc45 ls /etc/ssh | grep mldsa; echo '== default policy'; hk
+  docker exec pqssh-s-fc45 bash -c 'echo "HostKeyAlgorithms +ssh-mldsa44-ed25519" > /etc/ssh/sshd_config.d/10-pqssh.conf; kill -HUP 1'; sleep 2
+  echo '== with HostKeyAlgorithms +ssh-mldsa44-ed25519'; hk; } > "$W/out/local-fedora-policy.txt" 2>&1

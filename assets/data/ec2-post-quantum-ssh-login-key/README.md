@@ -19,12 +19,12 @@ cd scripts
 ./2-servers.sh           # 경로 1과 3, 서버 3대
 ./on.sh remote/inspect.sh firstboot al fc ub
 ./3-routes.sh            # 10.6p2 빌드, 경로 4와 2, 로그인 시험
-./import_probe.sh <아무 ECDSA 공개 키>   # 두 API의 길이와 형식 경계
+./import_probe.sh <아무 ECDSA 공개 키> | tee "$WORKDIR/out/api-probe.txt"   # 두 API의 길이와 형식 경계
 ./4-fedora-and-logs.sh; ./5-bench.sh; ./6-switch.sh; ./7-hostkey-ami.sh; ./8-al2023-kex.sh
 ./9-teardown.sh          # 태그가 붙은 것만 삭제하고 없어질 때까지 조회
 ```
 
-이미지는 실행하는 시점의 최신 공식 AMI를 고르므로 버전이 달라질 수 있습니다. 이번에 쓴 이미지는 `measured/images.txt`에 있습니다. `WORKDIR`에는 계정 정보가 들어 있으니 공개하기 전에 `sanitize.py`로 가리세요.
+이미지는 실행하는 시점의 최신 공식 AMI를 고르므로 버전이 달라질 수 있습니다. 이번에 쓴 이미지는 `measured/images.txt`에 있습니다. `WORKDIR`에는 계정 정보가 들어 있으니 공개하기 전에 가리세요: `ACCOUNT_ID=$EXPECTED_ACCOUNT python3 sanitize.py "$WORKDIR/out" <대상 폴더>`.
 
 ## 키 이름
 
@@ -41,6 +41,6 @@ cd scripts
 | `server-log-*.txt`, `eic-helper-*.txt`, `fedora-eic-selinux.txt`, `fedora-allow-fc.txt` | 거부 이유와 서버 설정 |
 | `bench.jsonl` | 키와 서명 크기, 접속 시간 표본 120개 |
 | `switch.txt`, `al2023-kex.txt`, `build-al.txt`, `teardown.txt` | 전환 순서, 키 교환 전후, 빌드 검증, 삭제 확인 |
-| `local-*` | 컨테이너 결과. `pqold`는 OpenSSH 10.5p1로 만든 실험판 키 |
+| `local-*` | 컨테이너 결과. `local-sshd.txt`는 서버 로그에서 사용자 키 판정 줄만 모은 것이고, `local-fedora-policy.txt`는 Fedora 45의 클라이언트 목록과 호스트 키 제시 여부. `pqold`는 OpenSSH 10.5p1로 만든 실험판 키 |
 
 `route2-eic-login-pq_eic.jsonl`의 실패는 API가 키를 거부한 뒤의 결과라 당연한 실패입니다. Fedora 45의 `ed_eic` 실패는 SELinux가 도우미의 `ssh-keygen` 실행을 막은 것으로, `fedora-eic-selinux.txt`에 근거가 있습니다. AL2023의 ed25519 호스트 키 파일은 그룹 읽기 권한(0640)이라 직접 빌드한 sshd가 읽기를 거부합니다. 그래서 2222번 포트의 sshd는 전용 ed25519 호스트 키를 따로 씁니다.

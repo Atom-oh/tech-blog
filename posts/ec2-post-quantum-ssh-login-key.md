@@ -34,7 +34,7 @@ tags: security, ec2, ssh, post-quantum
 
 1. **키 교환.** 두 컴퓨터가 대화를 잠글 비밀 값을 함께 만듭니다. 지키는 것은 **대화 내용**입니다.
 2. **호스트 키.** 서버가 서명으로 자신을 증명합니다. 처음 접속할 때 나오는 "The authenticity of host … can't be established" 질문이 이 키를 확인하는 자리입니다. 지키는 것은 **서버의 신원**입니다.
-3. **사용자 키.** 내가 서명으로 나를 증명합니다. `~/.ssh/id_ed25519`가 여기에 쓰입니다. 지키는 것은 **내 신원**입니다.
+3. **사용자 키.** 내가 서명으로 나를 증명합니다. `~/.ssh/id_ed25519`가 여기에 쓰입니다. 지키는 것은 **내 신원**입니다. 서버는 `~/.ssh/authorized_keys` 파일에 적힌 공개 키와 맞는지 확인합니다. 이 글에서 '등록'은 그 파일에 내 공개 키를 넣는 일입니다.
 
 **예시.** 누군가 오늘 여러분의 SSH 접속을 통째로 녹화해 두고, 10년 뒤 충분히 큰 양자컴퓨터를 손에 넣었다고 해 보겠습니다. 키 교환이 고전 방식이었다면 그때 녹화본을 풀어 화면에 친 내용을 읽을 수 있습니다. 하지만 사용자 키를 깨도 **10년 전에 끝난 로그인을 가로챌 수는 없습니다**. 서명 위조는 접속하는 그 순간에 해야 하니, 그 시점에 동작하는 양자컴퓨터가 있어야 합니다.
 
@@ -56,7 +56,7 @@ tags: security, ec2, ssh, post-quantum
 
 ### AL2023의 키 교환은 지금 켤 수 있다
 
-가장 먼저 할 일은 AL2023의 키 교환입니다. AWS가 TLS용으로 [안내하는](https://docs.aws.amazon.com/linux/al2023/ug/crypto-policies-pq.html) `PQ` 하위 정책이 SSH에도 적용됐습니다. 기본 sshd 9.9p1 그대로입니다.
+가장 먼저 할 일은 AL2023의 키 교환입니다. AWS가 TLS용으로 [안내하는](https://docs.aws.amazon.com/linux/al2023/ug/crypto-policies-pq.html) `PQ` 하위 정책이 SSH에도 적용됐습니다. 기본 sshd 9.9p1 그대로입니다. AWS 문서는 **AL2023.12 이상**을 요구합니다. `cat /etc/os-release`로 버전을 먼저 확인하세요.
 
 ```text
 # 바꾸기 전 (ssh -v 출력)
@@ -64,6 +64,7 @@ kex: algorithm: curve25519-sha256
 ** WARNING: connection is not using a post-quantum key exchange algorithm.
 
 $ sudo dnf -y install crypto-policies-scripts
+$ sudo dnf -y update crypto-policies crypto-policies-scripts
 $ sudo update-crypto-policies --set DEFAULT:PQ
 $ sudo systemctl restart sshd
 
@@ -71,7 +72,7 @@ $ sudo systemctl restart sshd
 kex: algorithm: mlkem768x25519-sha256
 ```
 
-경고는 접속한 클라이언트(OpenSSH 10.6p2)가 띄운 것이고, 정책을 바꾼 뒤에는 사라졌습니다. 이 정책은 SSH뿐 아니라 시스템 전체의 TLS 설정도 바꾸므로 시험 서버에서 먼저 적용해 보세요. 사용자 키는 이 정책으로도 켜지지 않았습니다. OpenSSH 9.9에 그 기능 자체가 없기 때문입니다.
+경고는 접속한 클라이언트(OpenSSH 10.6p2)가 띄운 것이고, 정책을 바꾼 뒤에는 사라졌습니다. 이 정책은 SSH뿐 아니라 시스템 전체의 TLS 설정도 바꾸므로 시험 서버에서 먼저 적용해 보세요. 되돌릴 때는 `sudo update-crypto-policies --set DEFAULT`를 실행하고 sshd를 다시 시작합니다. 사용자 키는 이 정책으로도 켜지지 않았습니다. OpenSSH 9.9에 그 기능 자체가 없기 때문입니다.
 
 <div class="callout"><strong>확인 문제 1</strong>접속 로그에 <code>mlkem768x25519-sha256</code>이 보입니다. 이 서버는 양자내성 사용자 키도 받아 줄까요?
 <details><summary>정답 보기</summary>알 수 없습니다. 그 이름은 키 교환만 말해 줍니다. 위의 AL2023은 키 교환을 양자내성으로 바꾼 뒤에도 양자내성 사용자 키는 지원하지 않았습니다.</details></div>
@@ -130,14 +131,15 @@ EC2 문서가 RSA와 ED25519만 지원한다고 적은 대로, 길이 다음에�
 ### EC2 Instance Connect: 형식에서 막힌다
 
 ```text
-$ aws ec2-instance-connect send-ssh-public-key --instance-id ... --ssh-public-key file://pq.pub
+$ aws ec2-instance-connect send-ssh-public-key --instance-id ... \
+    --instance-os-user ubuntu --ssh-public-key file://pq.pub
 An error occurred (InvalidArgsException) when calling the SendSSHPublicKey operation:
 Invalid input parameter received for Illegal argument exception: SSH Public key is invalid
 ```
 
 이번에는 길이가 문제가 아닙니다. 같은 1,859바이트로 늘린 ED25519 키는 통과했고, 170바이트짜리 ECDSA 키는 똑같은 문구로 거부됐습니다. 문서의 지원 형식도 RSA와 ED25519뿐입니다.
 
-ED25519 키는 API가 받아 줬고 AL2023과 Ubuntu에서 로그인됐습니다. Fedora 45에서는 **API가 성공을 돌려줬는데 로그인은 실패**했습니다. 서버 로그를 보니 SELinux가 EC2 Instance Connect 도우미의 `ssh-keygen` 실행을 막고 있었습니다. 키 종류와는 관계없는 문제입니다.
+ED25519 키는 API가 받아 줬고 AL2023과 Ubuntu에서 로그인됐습니다. Fedora 45에서는 **API가 성공을 돌려줬는데 로그인은 실패**했습니다. 서버 로그에는 SELinux가 EC2 Instance Connect 도우미의 `ssh-keygen` 실행을 막은 기록이 있었습니다. SELinux를 풀고 다시 시험하지는 않았지만, ED25519도 실패했으니 새 키만의 문제는 아닙니다.
 
 ### user data: 아무 말 없이 사라진다
 
@@ -152,9 +154,9 @@ ssh_authorized_keys:
 
 부팅은 정상으로 끝났습니다. 그런데 세 이미지 모두 이 목록에서 **ED25519 줄만** `authorized_keys`에 들어갔고, cloud-init 로그에는 키를 건너뛰었다는 경고도 오류도 없었습니다.
 
-이유는 cloud-init 소스에 있습니다. 받아들일 키 형식의 이름을 [목록으로 적어 두고](https://github.com/canonical/cloud-init/blob/main/cloudinit/ssh_util.py), 목록에 없는 줄은 조용히 건너뜁니다. AL2023의 22.2.2부터 Ubuntu 27.04 개발판의 26.3까지, 시험한 배포판 네 곳 모두 목록에 새 형식이 없었습니다. [이슈 #7303](https://github.com/canonical/cloud-init/issues/7303)이 12월 5일에 열렸고, 형식을 추가하고 경고도 남기는 [수정안 #7434](https://github.com/canonical/cloud-init/pull/7434)는 12월 23일 현재 병합 전입니다.
+이유는 cloud-init 소스에 있습니다. 받아들일 키 형식의 이름을 [목록으로 적어 두고](https://github.com/canonical/cloud-init/blob/main/cloudinit/ssh_util.py), 목록에 없는 줄은 조용히 건너뜁니다. EC2의 세 이미지(22.2.2, 26.2, 26.3)와 컨테이너로 본 Ubuntu 26.10(26.2) 모두 목록에 새 형식이 없었습니다. [이슈 #7303](https://github.com/canonical/cloud-init/issues/7303)이 12월 5일에 열렸고, 형식을 추가하고 경고도 남기는 [수정안 #7434](https://github.com/canonical/cloud-init/pull/7434)는 12월 23일 현재 병합 전입니다.
 
-**이 키 하나만 적고 인스턴스를 켰다면 SSH로 들어갈 방법이 없습니다.** 수정판이 나오기 전까지는 cloud-init의 형식 검사를 거치지 않는 `runcmd`로 넣을 수 있습니다. ED25519 키 페어를 함께 지정한 상태로 시험했고, 새 키를 지원하는 서버에서 로그인까지 됐습니다.
+**키 페어 없이 이 키 하나만 적고 인스턴스를 켰다면 그 키로는 들어갈 수 없습니다.** AL2023과 Ubuntu라면 EC2 Instance Connect의 ED25519 임시 키로, 미리 준비해 두었다면 Session Manager로 들어가 고쳐야 합니다. 수정판이 나오기 전까지는 cloud-init의 형식 검사를 거치지 않는 `runcmd`로 넣을 수 있습니다. ED25519 키 페어를 함께 지정한 상태로 시험했고, 새 키를 지원하는 서버에서 로그인까지 됐습니다.
 
 ```yaml
 #cloud-config
@@ -215,7 +217,7 @@ Fedora를 **클라이언트**로 쓸 때도 같은 목록이 문제가 될 수 �
 
 ### AL2023에서 꼭 써야 한다면
 
-기본 sshd를 바꾸지 않고 10.6을 다른 포트에 띄울 수 있습니다. [빌드 스크립트](/assets/data/ec2-post-quantum-ssh-login-key/scripts/remote/build-openssh.sh)가 서명 확인부터 systemd 등록까지 합니다. 하지만 직접 빌드한 sshd는 **보안 업데이트도 직접** 해야 합니다. 10.6p2만 해도 일부 Linux 환경의 치명적인 인증 우회를 막으려고 10.6p1이 나온 지 한 달 만에 나온 버전입니다. 저는 시험용으로만 권합니다.
+기본 sshd를 바꾸지 않고 10.6을 다른 포트에 띄울 수 있습니다. [빌드 스크립트](/assets/data/ec2-post-quantum-ssh-login-key/scripts/remote/build-openssh.sh)가 서명 확인부터 systemd 등록까지 합니다. 하지만 직접 빌드한 sshd는 **보안 업데이트도 직접** 해야 합니다. 10.6p2는 musl libc를 쓰고 PAM을 끈 Linux의 비밀번호 인증 우회를 막으려고 10.6p1이 나온 지 한 달 만에 나왔습니다. AL2023의 이 빌드는 그 조건에 해당하지 않지만, 이런 수정이 나올 때마다 직접 판단하고 다시 빌드해야 합니다. 저는 시험용으로만 권합니다.
 
 <div class="callout"><strong>확인 문제 3</strong><code>ssh -V</code>가 10.6p1인 서버에서 새 키가 거부됩니다. <code>authorized_keys</code>에는 줄이 있습니다. 어떤 명령으로 확인할까요?
 <details><summary>정답 보기</summary><code>sudo sshd -T</code>의 <code>PubkeyAcceptedAlgorithms</code>에 <code>ssh-mldsa44-ed25519</code>가 있는지 봅니다. 배포판 정책이 뺐을 수 있습니다.</details></div>
@@ -245,8 +247,10 @@ util.py[DEBUG]: Attempting to remove /etc/ssh/ssh_host_mldsa44_ed25519_key
 #cloud-config
 runcmd:
   - ssh-keygen -A
-  - systemctl restart ssh   # Fedora라면 sshd
+  - systemctl restart ssh
 ```
+
+위 예제는 Ubuntu용입니다. **Fedora 45는 키를 만드는 것만으로 부족합니다.** 컨테이너에서 키만 만들어 두니 sshd가 새 키를 제시하지 않았고, 4장의 `HostKeyAlgorithms +ssh-mldsa44-ed25519`를 넣은 뒤에야 제시했습니다. 호스트 키도 같은 암호화 정책이 막는 것입니다.
 
 호스트 키가 생겨도 클라이언트는 여전히 `ssh-ed25519`를 먼저 골랐습니다. 새 키로 서버를 확인하려면 클라이언트 설정에 `HostKeyAlgorithms ^ssh-mldsa44-ed25519`를 넣고, 새 호스트 키를 `known_hosts`에 등록해야 합니다. 이때 지문은 접속 화면에서 그냥 받아들이지 말고 Session Manager로 들어가 확인하세요.
 
@@ -257,8 +261,8 @@ runcmd:
 
 <figure class="diagram" id="fig-cost">
   <a href="/assets/pq-ssh-cost.svg"><picture>
-    <source media="(max-width: 831px)" srcset="../assets/pq-ssh-cost-mobile.svg" width="360" height="740">
-    <img class="pq-ssh-figure" src="/assets/pq-ssh-cost.svg" width="960" height="590" loading="lazy" alt="공개 키 한 줄은 ED25519 80글자, mldsa44-ed25519 1,848글자. 서명은 64바이트와 2,484바이트. 접속 1회에 보낸 양은 2,828바이트와 7,916바이트. 접속 시간 중앙값은 Ubuntu 27.04 개발판에서 225.5와 224.2밀리초, AL2023에 직접 빌드한 10.6p2에서 229.9와 230.0밀리초로 차이가 없습니다.">
+    <source media="(max-width: 831px)" srcset="../assets/pq-ssh-cost-mobile.svg" width="360" height="762">
+    <img class="pq-ssh-figure" src="/assets/pq-ssh-cost.svg" width="960" height="612" loading="lazy" alt="공개 키 한 줄은 ED25519 80글자, mldsa44-ed25519 1,848글자. 서명은 64바이트와 2,484바이트. 접속 1회에 보낸 양은 2,828바이트와 7,916바이트. 접속 시간 중앙값은 Ubuntu 27.04 개발판에서 225.5와 224.2밀리초, AL2023에 직접 빌드한 10.6p2에서 229.9와 230.0밀리초로 차이가 없습니다.">
   </picture></a>
   <figcaption>크기는 크게 늘었지만 접속 시간은 구분되지 않았습니다. 굵은 세로선이 중앙값입니다. <a href="/assets/pq-ssh-cost.svg">데스크톱 그림 확대</a> · <a href="/assets/pq-ssh-cost-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -276,22 +280,25 @@ runcmd:
 
 두 서버 모두 중앙값 차이가 1.3ms 이하로, 한 번 한 번의 흔들림보다 훨씬 작습니다. 같은 서브넷에서 잰 값이라 왕복 시간이 긴 회선은 다를 수 있습니다. 적어도 이 조건에서는 접속 속도가 전환을 미룰 이유가 되지 않았습니다.
 
-크기가 문제 되는 곳은 따로 있습니다. 3장의 키 페어 API처럼 **짧은 키를 가정하고 정해 둔 길이 한도**입니다. 키를 저장하는 데이터베이스 칼럼, 배포 도구의 입력칸, 사내 키 관리 화면도 1,850글자를 받는지 확인해 두세요.
+크기가 문제 되는 곳은 따로 있습니다. 3장의 키 페어 API처럼 **짧은 키를 가정하고 정해 둔 길이 한도**입니다. 키를 저장하는 데이터베이스 칼럼, 배포 도구의 입력칸, 사내 키 관리 화면도 **주석까지 포함해 2,000글자 이상**을 받는지 확인해 두세요. 1,848글자는 주석을 뺀 길이입니다.
 
 <h2 id="switch">7. 잠기지 않는 전환 순서</h2>
 
 원칙은 하나입니다. **새 키만으로 들어가 보기 전에는 옛 키를 지우지 않습니다.** Ubuntu 27.04 개발판 서버에서 이 순서대로 바꿔 봤습니다.
 
-**0단계. 되돌아올 길을 확보합니다.** 지금 접속한 세션을 끝날 때까지 닫지 않습니다. 가능하면 Session Manager처럼 SSH 키가 필요 없는 길도 열어 둡니다.
+**0단계. 되돌아올 길을 확보합니다.** 지금 접속한 세션을 끝날 때까지 닫지 않습니다. 가능하면 Session Manager처럼 SSH 키가 필요 없는 길도 열어 둡니다. SSM Agent와 인스턴스의 IAM 역할이 필요하고 잠긴 뒤에는 준비하기 어려우니, 지금 한 번 접속해 봅니다.
 
 **1단계. 서버가 받을 수 있는지 먼저 봅니다.** 4장의 `sshd -T` 명령이 1을 돌려줘야 합니다. 0이면 여기서 멈춥니다.
 
 **2단계. 새 키를 추가합니다.** 옛 키는 그대로 둡니다.
 
 ```bash
-ssh -i ~/.ssh/id_ed25519 ubuntu@서버 'cat >> ~/.ssh/authorized_keys' \
+ssh -i ~/.ssh/id_ed25519 ubuntu@서버 \
+  'f=~/.ssh/authorized_keys; [ -z "$(tail -c1 $f)" ] || echo >> $f; cat >> $f' \
   < ~/.ssh/id_mldsa44_ed25519.pub
 ```
+
+가운데 줄은 파일이 줄바꿈 없이 끝났을 때 줄바꿈을 먼저 넣습니다. 이 처리가 없으면 새 키가 옛 키와 한 줄로 붙어, 옛 키까지 못 쓰게 될 수 있습니다.
 
 **3단계. 새 터미널에서 새 키만으로 로그인합니다.** 그냥 접속하면 ssh-agent나 설정 파일의 옛 키로 들어가고도 성공으로 착각할 수 있습니다. 그래서 다른 키를 모두 끕니다.
 
@@ -299,14 +306,14 @@ ssh -i ~/.ssh/id_ed25519 ubuntu@서버 'cat >> ~/.ssh/authorized_keys' \
 ssh -v -F /dev/null -i ~/.ssh/id_mldsa44_ed25519 \
   -o IdentitiesOnly=yes -o IdentityAgent=none \
   -o PreferredAuthentications=publickey ubuntu@서버 true 2>&1 \
-  | grep -E 'Offering|Server accepts|Authenticated'
+  | grep -E 'Offering|Server accepts|Authenticated|Permission denied'
 ```
 
-`Server accepts key: … MLDSA44-ED25519`와 `Authenticated to`가 나오면 통과입니다.
+`Server accepts key: … MLDSA44-ED25519`와 `Authenticated to`가 나오면 통과입니다. `-F /dev/null`은 `~/.ssh/config`를 통째로 무시하므로, 배스천이나 다른 포트를 쓴다면 `-J`와 `-p`를 직접 적습니다.
 
 **4단계. 새 키로 연 세션에서 옛 키 줄을 지웁니다.** 백업(`cp authorized_keys authorized_keys.bak`)을 먼저 남깁니다.
 
-**5단계. 옛 키만으로 접속해 거부되는지 확인합니다.** 3단계 명령에서 `-i`만 옛 키로 바꿉니다.
+**5단계. 옛 키만으로 접속해 거부되는지 확인합니다.** 3단계 명령에서 `-i`만 옛 키로 바꿉니다. `Offering` 다음에 `Permission denied`가 나와야 거부된 것입니다. 둘 다 없으면 접속 자체가 실패한 것이니 판단을 미룹니다.
 
 | 시점 | 새 키만 | 옛 키만 |
 |---|---|---|
@@ -318,7 +325,7 @@ ssh -v -F /dev/null -i ~/.ssh/id_mldsa44_ed25519 \
 
 ### 지운 옛 키가 돌아오는 경우
 
-옛 키를 지운 서버로 AMI를 만들고 두 대를 켰습니다. `--key-name`으로 ED25519 키 페어를 지정한 복제본은 **그 키로 다시 로그인됐습니다.** 새 인스턴스의 첫 부팅에서 cloud-init이 키 페어의 공개 키를 `authorized_keys`에 다시 넣기 때문입니다. 키 페어를 지정하지 않은 복제본은 새 키만 받았습니다. 전환을 끝냈다면 시작 템플릿과 Auto Scaling 설정의 키 페어 이름도 함께 정리하세요. EC2 Instance Connect를 켜 둔 서버도 IAM 권한이 있는 사람은 ED25519 임시 키로 들어올 수 있습니다.
+옛 키를 지운 서버로 AMI를 만들고 두 대를 켰습니다. `--key-name`으로 ED25519 키 페어를 지정한 복제본은 **그 키로 다시 로그인됐습니다.** 새 인스턴스의 첫 부팅에서 cloud-init이 키 페어의 공개 키를 `authorized_keys`에 다시 넣기 때문입니다. 키 페어를 지정하지 않은 복제본은 새 키만 받았습니다. 전환을 끝냈다면 시작 템플릿과 Auto Scaling 설정의 키 페어 이름과 user data에 적힌 옛 키도 함께 정리하세요. EC2 Instance Connect를 켜 둔 서버도 IAM 권한이 있는 사람은 ED25519 임시 키로 들어올 수 있습니다.
 
 <div class="callout"><strong>확인 문제 5</strong>새 키를 추가하고 <code>ssh ubuntu@서버</code>를 쳤더니 잘 들어갑니다. 옛 키를 지워도 될까요?
 <details><summary>정답 보기</summary>아직 아닙니다. ssh-agent나 설정 파일의 옛 키로 들어갔을 수 있습니다. 새 키만 내밀게 한 명령에서 <code>MLDSA44-ED25519</code>로 인증된 것을 본 다음에 지웁니다.</details></div>
@@ -330,7 +337,7 @@ ssh -v -F /dev/null -i ~/.ssh/id_mldsa44_ed25519 \
 | **지금** | AL2023의 키 교환 | `DEFAULT:PQ`를 시험 서버부터 적용 |
 | **지금** | GitLab처럼 새 키를 받는 서비스 | 새 키를 따로 만들어 등록하고, 확인한 뒤 옛 키 제거 |
 | **지금** | user data로 키를 넣는 자동화 | 새 형식이 조용히 버려진다는 사실을 공유하고, 옛 키나 Session Manager를 함께 유지 |
-| **지금** | 키를 저장하는 사내 도구 | 1,850글자 공개 키를 받는지 확인 |
+| **지금** | 키를 저장하는 사내 도구 | 주석을 포함해 2,000글자 이상을 받는지 확인 |
 | **시험만** | OpenSSH 10.6 이상 서버의 사용자 키 | `sshd -T`로 허용 목록을 보고 7장 순서로 전환 |
 | **기다림** | 키 페어, EC2 Instance Connect | AWS가 형식을 지원할 때까지 ED25519 유지 |
 | **기다림** | AL2023 기본 sshd의 사용자 키 | 10.6 이상 패키지가 나올 때까지 ED25519 유지 |
@@ -343,7 +350,7 @@ ssh -v -F /dev/null -i ~/.ssh/id_mldsa44_ed25519 \
 | 구분 | 항목 |
 |---|---|
 | 직접 잰 것 | 두 등록 API의 응답과 길이 경계, 네 서버의 경로별 로그인, 첫 부팅과 AMI 복제본의 호스트 키, AL2023의 `DEFAULT:PQ` 전후 키 교환, 키와 서명 크기, 접속 시간(서버 2종 × 키 2종 × 30회), 전환 순서와 재부팅 |
-| 컨테이너에서만 잰 것 | OpenSSH 10.5p1의 실험판 키, Fedora 클라이언트의 허용 목록, AL2023 sshd의 거부 로그 |
+| 컨테이너에서만 잰 것 | OpenSSH 10.5p1의 실험판 키, Ubuntu 26.10의 cloud-init, Fedora 클라이언트의 허용 목록, Fedora 기본 정책의 호스트 키 제시 여부, AL2023 sshd의 거부 로그 |
 | 문서로만 확인한 것 | 키 페어와 EC2 Instance Connect의 지원 형식, 저장 후 해독 위험의 설명, GitLab의 지원, cloud-init 수정안의 상태 |
 | 확인하지 못한 것 | 다른 리전, 콘솔 화면, Ubuntu 27.04 정식판, Windows, 하드웨어 보안 키, SSH 인증서, 왕복 시간이 긴 회선, EC2 Instance Connect Endpoint |
 

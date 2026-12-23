@@ -86,7 +86,7 @@ D3 = " ".join(f"{n}: ED25519 {a:,}{u}, mldsa44-ed25519 {c:,}{u}." for n, u, a, c
 def fig3(W, mob):
     m = 16 if mob else 28; fs = 14 if mob else 16; b = [t(m, 32 if mob else 40, T3, 17.5 if mob else 21, INK, "bold")]; y = 52 if mob else 66
     for k, x in ((ED, m), (PQ, m + 90)): b += [box(x, y - 11, 13, 13, COL[k], rx=3), t(x + 19, y, k, fs, COL[k], "bold")]
-    y += 30; x0 = m if mob else 250; full = W - m - x0 - (62 if mob else 80)
+    b.append(t(m, y + 22, "막대 길이는 항목별 비율입니다", fs, MUTED)); y += 52; x0 = m if mob else 250; full = W - m - x0 - (62 if mob else 80)
     for n, u, a, c in SIZES:
         b.append(t(m, y if mob else y + 26, f"{n} ({u})", fs + .5, INK, "bold")); yy = y + 8 if mob else y
         for i, (v, k) in enumerate(((a, ED), (c, PQ))): w = max(3, full * v / c); b += [box(x0, yy + i * 21, w, 16, COL[k], rx=3), t(x0 + w + 7, yy + i * 21 + 13.5, f"{v:,}", fs, INK, "bold" if i else "normal")]

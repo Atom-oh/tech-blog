@@ -421,7 +421,7 @@ SSH도 저장해 두고 나중에 풀 수 있습니다. OpenSSH는 9.0부터 양
 | Debian 13 | 10.0p2 | `mlkem768x25519-sha256` (양자내성) |
 | Amazon Linux 2023, `DEFAULT` 정책 | 9.9p1 | `curve25519-sha256` (고전, 목록에 양자내성 없음) |
 
-OpenSSH 9.9는 양자내성 방식을 지원하는 버전인데도 AL2023의 기본 목록에는 없습니다. 시스템 암호화 정책이 SSH의 키 교환 목록도 따로 정하기 때문으로 보입니다. `PQ` 하위 정책을 더한 뒤의 SSH 목록은 재지 않았습니다.
+OpenSSH 9.9는 양자내성 방식을 지원하는 버전인데도 AL2023의 기본 목록에는 없습니다. 시스템 암호화 정책이 SSH의 키 교환 목록도 따로 정하기 때문으로 보입니다. `PQ` 하위 정책을 더하면 SSH의 키 교환도 양자내성으로 바뀝니다. [EC2 양자내성 SSH 로그인 키](/ec2-post-quantum-ssh-login-key/#parts)에서 쟀습니다.
 
 <div class="callout"><strong>확인 문제 8</strong>KMS에서 ML-DSA 키를 만들면 내 웹사이트의 TLS 인증서도 양자내성이 될까요?
 <details><summary>정답 보기</summary>아닙니다. KMS의 ML-DSA 키는 내가 넘긴 데이터에 서명하는 키입니다. TLS 인증서가 양자내성이 되려면 인증 기관이 그런 인증서를 발급하고, 서버와 클라이언트가 모두 받아들여야 합니다.</details></div>
