@@ -17,6 +17,7 @@ tar xzf openssh-$V.tar.gz; cd openssh-$V
 { ./configure --prefix=$P --sysconfdir=$P/etc --with-pam --with-privsep-path=/var/empty/sshd --with-pid-dir=/run && make -j"$(nproc)" && make install-nokeys; } > "$W/build.log" 2>&1 || { tail -20 "$W/build.log"; exit 1; }
 # Host keys live under the standard names so that cloud-init's handling of them can be observed.
 # The distro's ed25519 host key is group-readable (0640, ssh_keys), which upstream sshd refuses to load, so this sshd gets its own.
+# That key sits outside /etc/ssh, so cloud-init does not delete it: delete it before imaging this server, or every copy shares it.
 [ -f $P/etc/ssh_host_ed25519_key ] || $P/bin/ssh-keygen -q -t ed25519 -N '' -C '' -f $P/etc/ssh_host_ed25519_key
 [ -f /etc/ssh/ssh_host_mldsa44_ed25519_key ] || $P/bin/ssh-keygen -q -t mldsa44-ed25519 -N '' -C '' -f /etc/ssh/ssh_host_mldsa44_ed25519_key
 cat > $P/etc/sshd_config <<C

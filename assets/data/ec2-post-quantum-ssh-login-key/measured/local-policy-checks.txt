@@ -1,0 +1,47 @@
+== Fedora 45
+openssh-server-10.6p1-1.fc45.aarch64
+crypto-policies-20260713-2.gitc42da77.fc45.noarch
+-- server allows the new user key (PubkeyAcceptedAlgorithms line only); client with -F /dev/null
+debug1: Offering public key: /root/pq MLDSA44-ED25519 SHA256:<FINGERPRINT> explicit
+debug1: Server accepts key: /root/pq MLDSA44-ED25519 SHA256:<FINGERPRINT> explicit
+Authenticated to 127.0.0.1 ([127.0.0.1]:2200) using "publickey".
+-- same server, client with its normal configuration
+debug1: Skipping ssh-mldsa44-ed25519 key /root/pq - corresponding algorithm not in PubkeyAcceptedAlgorithms
+lab@127.0.0.1: Permission denied (publickey,gssapi-keyex,gssapi-with-mic,password).
+-- same, client adds PubkeyAcceptedAlgorithms +ssh-mldsa44-ed25519
+debug1: Offering public key: /root/pq MLDSA44-ED25519 SHA256:<FINGERPRINT> explicit
+debug1: Server accepts key: /root/pq MLDSA44-ED25519 SHA256:<FINGERPRINT> explicit
+Authenticated to 127.0.0.1 ([127.0.0.1]:2200) using "publickey".
+-- policy DEFAULT: user key types that the + line adds
+ssh-mldsa44-ed25519
+ssh-mldsa44-ed25519-cert
+webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com
+webauthn-sk-ecdsa-sha2-nistp256@openssh.com
+-- policy FUTURE: user key types that the + line adds
+ssh-mldsa44-ed25519
+ssh-mldsa44-ed25519-cert
+webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com
+webauthn-sk-ecdsa-sha2-nistp256@openssh.com
+-- policy FIPS: user key types that the + line adds
+sk-ecdsa-sha2-nistp256-cert-v01@openssh.com
+sk-ecdsa-sha2-nistp256@openssh.com
+sk-ssh-ed25519-cert-v01@openssh.com
+sk-ssh-ed25519@openssh.com
+ssh-ed25519
+ssh-ed25519-cert-v01@openssh.com
+ssh-mldsa44-ed25519
+ssh-mldsa44-ed25519-cert
+webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com
+webauthn-sk-ecdsa-sha2-nistp256@openssh.com
+== Amazon Linux 2023.12.20261219
+openssh-server-9.9p1-16.amzn2023.0.1.aarch64
+crypto-policies-20260224-1.gitea0f072.amzn2023.0.6.noarch
+-- sshd -T, DEFAULT vs DEFAULT:PQ
+set DEFAULT:PQ -> show: DEFAULT:PQ
+>   mlkem768x25519-sha256
+-- --set replaces the base policy
+set FUTURE -> show: FUTURE
+set DEFAULT:PQ -> show: DEFAULT:PQ
+set FUTURE -> show: FUTURE
+set FUTURE:PQ -> show: FUTURE:PQ
+kexalgorithms mlkem768x25519-sha256,curve25519-sha256,curve2

@@ -59,13 +59,13 @@ b = [t(28, 40, T2, 21, INK, "bold"), t(476, 82, "ED25519", 18, INK, "bold", "mid
 for i, (n, api, pq) in enumerate(ROUTES):
     y = 98 + i * 86; b += [box(20, y, 924, 76, PANEL, rx=12), t(38, y + 33, n, 18, INK, "bold"), t(38, y + 57, api, 15.5, MUTED)]
     b += cell(366, y + 9, 220, 58, "ok", edl(i), 16.5) + cell(606, y + 9, 326, 58, *pq, 16.5)
-b.append(t(28, 98 + 4 * 86 + 18, "* SELinux가 EC2 Instance Connect 도우미의 ssh-keygen 실행을 막음. 키 종류와 무관", 15.5, MUTED))
+b.append(t(28, 98 + 4 * 86 + 18, "* ED25519인데도 실패. 서버 로그에 SELinux가 도우미의 ssh-keygen 실행을 막은 기록", 15.5, MUTED))
 save("pq-ssh-routes.svg", 960, 98 + 4 * 86 + 38, T2, D2, b)
 b = [t(16, 30, T2, 17.5, INK, "bold")]; y = 44
 for i, (n, api, pq) in enumerate(ROUTES):
     b += [box(8, y, 344, 164, PANEL, rx=12), t(20, y + 26, f"{i + 1}. {n}", 16, INK, "bold"), t(20, y + 46, api, 14, MUTED), t(20, y + 86, "ED25519", 14.5, INK, "bold"), t(20, y + 132, "mldsa44", 14.5, INK, "bold"), t(20, y + 149, "-ed25519", 14.5, INK, "bold")]
     b += cell(104, y + 58, 238, 44, "ok", edl(i), 15) + cell(104, y + 110, 238, 46, *pq, 15); y += 172
-b += [t(16, y + 16, "* SELinux가 도우미의 ssh-keygen 실행을 막음.", 14, MUTED), t(16, y + 35, "  키 종류와 무관", 14, MUTED)]
+b += [t(16, y + 16, "* ED25519인데도 실패. SELinux가 도우미의", 14, MUTED), t(16, y + 35, "  ssh-keygen 실행을 막은 기록이 있음", 14, MUTED)]
 save("pq-ssh-routes-mobile.svg", 360, y + 48, T2, D2, b)
 
 # ---- 3. sizes and login time

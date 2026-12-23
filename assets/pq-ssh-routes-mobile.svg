@@ -45,6 +45,6 @@
 <rect x="104.0" y="670.0" width="238.0" height="46.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
 <text x="223.0" y="688.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="middle">파일에는 들어감</text>
 <text x="223.0" y="708.8" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">sshd가 허용하면 로그인됨</text>
-<text x="16.0" y="748.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">* SELinux가 도우미의 ssh-keygen 실행을 막음.</text>
-<text x="16.0" y="767.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">  키 종류와 무관</text>
+<text x="16.0" y="748.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">* ED25519인데도 실패. SELinux가 도우미의</text>
+<text x="16.0" y="767.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">  ssh-keygen 실행을 막은 기록이 있음</text>
 </svg>
