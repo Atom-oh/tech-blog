@@ -53,7 +53,7 @@ ROUTES = [("키 페어 가져오기", "import-key-pair", ("no", ["API가 거부"
           ("user data", "ssh_authorized_keys", ("no", ["경고 없이 버려짐", "cloud-init이 모르는 형식"])),
           ("직접 추가", "authorized_keys에 한 줄", ("mid", ["파일에는 들어감", "sshd가 허용하면 로그인됨"]))]
 T2 = "등록 경로 4개와 키 2종의 결과"
-D2 = "ED25519는 네 경로 모두 등록되고 로그인됨(Fedora 45의 EC2 Instance Connect만 SELinux 때문에 실패). mldsa44-ed25519는 키 페어 가져오기와 EC2 Instance Connect에서 API가 거부하고, user data의 ssh_authorized_keys에서는 경고 없이 버려지며, authorized_keys에 직접 추가하면 sshd가 허용하는 서버에서 로그인됨."
+D2 = "ED25519는 네 경로 모두 등록되고 로그인됨(Fedora 45의 EC2 Instance Connect만 실패, SELinux 차단 기록 있음). mldsa44-ed25519는 키 페어 가져오기와 EC2 Instance Connect에서 API가 거부하고, user data의 ssh_authorized_keys에서는 경고 없이 버려지며, authorized_keys에 직접 추가하면 sshd가 허용하는 서버에서 로그인됨."
 edl = lambda i: ["등록, 로그인됨"] + (["Fedora 45만 실패*"] if i == 1 else [])
 b = [t(28, 40, T2, 21, INK, "bold"), t(476, 82, "ED25519", 18, INK, "bold", "middle"), t(770, 82, "mldsa44-ed25519 (양자내성)", 18, INK, "bold", "middle")]
 for i, (n, api, pq) in enumerate(ROUTES):

@@ -61,7 +61,7 @@
 <ol>
 <li><strong>키 교환.</strong> 두 컴퓨터가 대화를 잠글 비밀 값을 함께 만듭니다. 지키는 것은 <strong>대화 내용</strong>입니다.</li>
 <li><strong>호스트 키.</strong> 서버가 서명으로 자신을 증명합니다. 처음 접속할 때 나오는 "The authenticity of host … can't be established" 질문이 이 키를 확인하는 자리입니다. 지키는 것은 <strong>서버의 신원</strong>입니다.</li>
-<li><strong>사용자 키.</strong> 내가 서명으로 나를 증명합니다. <code>~/.ssh/id_ed25519</code>가 여기에 쓰입니다. 지키는 것은 <strong>내 신원</strong>입니다. 서버는 <code>~/.ssh/authorized_keys</code> 파일에 적힌 공개 키와 맞는지 확인합니다. 이 글에서 '등록'은 그 파일에 내 공개 키를 넣는 일입니다.</li>
+<li><strong>사용자 키.</strong> 내가 서명으로 나를 증명합니다. <code>~/.ssh/id_ed25519</code>가 여기에 쓰입니다. 지키는 것은 <strong>내 신원</strong>입니다. 서버는 그 키가 허용된 키인지 확인합니다. 허용할 공개 키는 보통 <code>~/.ssh/authorized_keys</code> 파일에 적어 둡니다. 이 글에서 '등록'은 서버가 내 공개 키를 허용하게 만드는 일입니다. EC2 Instance Connect만은 파일에 적지 않고 공개 키를 60초 동안 임시로 전달합니다.</li>
 </ol>
 <p><strong>예시.</strong> 누군가 오늘 여러분의 SSH 접속을 통째로 녹화해 두고, 10년 뒤 충분히 큰 양자컴퓨터를 손에 넣었다고 해 보겠습니다. 키 교환이 고전 방식이었다면 그때 녹화본을 풀어 화면에 친 내용을 읽을 수 있습니다. 하지만 사용자 키를 깨도 <strong>10년 전에 끝난 로그인을 가로챌 수는 없습니다</strong>. 서명 위조는 접속하는 그 순간에 해야 하니, 그 시점에 동작하는 양자컴퓨터가 있어야 합니다.</p>
 <p>그래서 순서가 정해집니다. 키 교환은 이미 녹화되고 있을지 모르니 먼저 바꿉니다. 서명 키는 그런 컴퓨터가 나오기 <strong>전까지</strong> 바꾸면 됩니다. OpenSSH 프로젝트도 서명에는 저장 후 해독에 해당하는 위험이 없고, 급한 일은 양자컴퓨터가 현실이 되기 전에 고전 서명 키를 모두 은퇴시키는 것뿐이라고 <a href="https://www.openssh.org/pq.html">설명합니다</a>. 같은 글은 그런 컴퓨터가 나올 시점의 추정이 5~20년으로 갈린다고 적습니다.</p>
@@ -90,7 +90,7 @@ $ sudo systemctl restart sshd
 # 바꾼 뒤
 kex: algorithm: mlkem768x25519-sha256
 </code></pre>
-<p>경고는 접속한 클라이언트(OpenSSH 10.6p2)가 띄운 것이고, 정책을 바꾼 뒤에는 사라졌습니다. 이 정책은 SSH뿐 아니라 시스템 전체의 TLS 설정도 바꾸므로 시험 서버에서 먼저 적용해 보세요. 되돌릴 때는 <code>sudo update-crypto-policies --set DEFAULT</code>를 실행하고 sshd를 다시 시작합니다. 사용자 키는 이 정책으로도 켜지지 않았습니다. OpenSSH 9.9에 그 기능 자체가 없기 때문입니다.</p>
+<p>경고는 접속한 클라이언트(OpenSSH 10.6p2)가 띄운 것이고, 정책을 바꾼 뒤에는 사라졌습니다. 두 번째 줄의 패키지 업데이트는 AWS 문서의 절차이고, 최신 AMI를 쓴 이번 실험에서는 실행하지 않았습니다. 이 정책은 SSH뿐 아니라 시스템 전체의 TLS 설정도 바꾸므로 시험 서버에서 먼저 적용해 보세요. 되돌릴 때는 <code>sudo update-crypto-policies --set DEFAULT</code>를 실행하고 sshd를 다시 시작합니다. 사용자 키는 이 정책으로도 켜지지 않았습니다. OpenSSH 9.9에 그 기능 자체가 없기 때문입니다.</p>
 <div class="callout"><strong>확인 문제 1</strong>접속 로그에 <code>mlkem768x25519-sha256</code>이 보입니다. 이 서버는 양자내성 사용자 키도 받아 줄까요?
 <details><summary>정답 보기</summary>알 수 없습니다. 그 이름은 키 교환만 말해 줍니다. 위의 AL2023은 키 교환을 양자내성으로 바꾼 뒤에도 양자내성 사용자 키는 지원하지 않았습니다.</details></div>
 
@@ -145,7 +145,7 @@ ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkA
 <figure class="diagram" id="fig-routes">
   <a href="../assets/pq-ssh-routes.svg"><picture>
     <source media="(max-width: 831px)" srcset="../assets/pq-ssh-routes-mobile.svg" width="360" height="780">
-    <img class="pq-ssh-figure" src="../assets/pq-ssh-routes.svg" width="960" height="480" loading="lazy" alt="ED25519는 네 경로 모두 등록되고 로그인됩니다. 단 Fedora 45의 EC2 Instance Connect는 SELinux 때문에 실패했습니다. mldsa44-ed25519는 키 페어 가져오기와 EC2 Instance Connect에서 API가 거부하고, user data의 ssh_authorized_keys에서는 경고 없이 버려지며, authorized_keys에 직접 추가하면 sshd가 허용하는 서버에서 로그인됩니다.">
+    <img class="pq-ssh-figure" src="../assets/pq-ssh-routes.svg" width="960" height="480" loading="lazy" alt="ED25519는 네 경로 모두 등록되고 로그인됩니다. 단 Fedora 45의 EC2 Instance Connect는 로그인에 실패했고 SELinux 차단 기록이 있었습니다. mldsa44-ed25519는 키 페어 가져오기와 EC2 Instance Connect에서 API가 거부하고, user data의 ssh_authorized_keys에서는 경고 없이 버려지며, authorized_keys에 직접 추가하면 sshd가 허용하는 서버에서 로그인됩니다.">
   </picture></a>
   <figcaption>같은 조건에서 두 키를 시험한 결과. <a href="../assets/pq-ssh-routes.svg">데스크톱 그림 확대</a> · <a href="../assets/pq-ssh-routes-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -306,7 +306,7 @@ runcmd:
   - systemctl restart ssh
 </code></pre>
 <p>위 예제는 Ubuntu용입니다. <strong>Fedora 45는 키를 만드는 것만으로 부족합니다.</strong> 컨테이너에서 키만 만들어 두니 sshd가 새 키를 제시하지 않았고, 4장의 <code>HostKeyAlgorithms +ssh-mldsa44-ed25519</code>를 넣은 뒤에야 제시했습니다. 호스트 키도 같은 암호화 정책이 막는 것입니다.</p>
-<p>호스트 키가 생겨도 클라이언트는 여전히 <code>ssh-ed25519</code>를 먼저 골랐습니다. 새 키로 서버를 확인하려면 클라이언트 설정에 <code>HostKeyAlgorithms ^ssh-mldsa44-ed25519</code>를 넣고, 새 호스트 키를 <code>known_hosts</code>에 등록해야 합니다. 이때 지문은 접속 화면에서 그냥 받아들이지 말고 Session Manager로 들어가 확인하세요.</p>
+<p>호스트 키가 생겨도 클라이언트는 여전히 <code>ssh-ed25519</code>를 먼저 골랐습니다. 새 키로 서버를 확인하려면 클라이언트 설정에 <code>HostKeyAlgorithms ^ssh-mldsa44-ed25519</code>를 넣고(목록 맨 앞에 두라는 뜻), 새 호스트 키를 <code>known_hosts</code>에 등록해야 합니다. 이때 지문은 접속 화면에서 그냥 받아들이지 말고 Session Manager로 들어가 확인하세요.</p>
 <div class="callout"><strong>확인 문제 4</strong>골든 AMI를 만들기 전에 <code>ssh-keygen -A</code>를 실행해 두었습니다. 이 AMI로 켠 서버 100대는 양자내성 호스트 키를 갖게 될까요?
 <details><summary>정답 보기</summary>시험한 버전에서는 아닙니다. cloud-init이 새 인스턴스의 첫 부팅에서 지우고 다시 만들지 않습니다. AMI가 아니라 각 인스턴스의 첫 부팅에서 만들어야 합니다.</details></div>
 
@@ -389,7 +389,7 @@ runcmd:
 </code></pre>
 <p><code>Server accepts key: … MLDSA44-ED25519</code>와 <code>Authenticated to</code>가 나오면 통과입니다. <code>-F /dev/null</code>은 <code>~/.ssh/config</code>를 통째로 무시하므로, 배스천이나 다른 포트를 쓴다면 <code>-J</code>와 <code>-p</code>를 직접 적습니다.</p>
 <p><strong>4단계. 새 키로 연 세션에서 옛 키 줄을 지웁니다.</strong> 백업(<code>cp authorized_keys authorized_keys.bak</code>)을 먼저 남깁니다.</p>
-<p><strong>5단계. 옛 키만으로 접속해 거부되는지 확인합니다.</strong> 3단계 명령에서 <code>-i</code>만 옛 키로 바꿉니다. <code>Offering</code> 다음에 <code>Permission denied</code>가 나와야 거부된 것입니다. 둘 다 없으면 접속 자체가 실패한 것이니 판단을 미룹니다.</p>
+<p><strong>5단계. 옛 키만으로 접속해 거부되는지 확인합니다.</strong> 3단계 명령에서 <code>-i</code>만 옛 키로 바꿉니다. <code>Offering</code> 다음에 <code>Permission denied</code>가 나와야 거부된 것입니다. <code>Permission denied</code>가 없으면 접속 자체가 실패했을 수 있으니 판단을 미룹니다. 배스천을 거친다면 그 앞의 주소가 대상 서버인지도 확인합니다.</p>
 <table>
 <thead>
 <tr>
