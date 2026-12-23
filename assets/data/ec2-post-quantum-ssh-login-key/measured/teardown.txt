@@ -1,0 +1,17 @@
+2026-12-23T00:14:25Z terminate 8 instances
+2026-12-23T00:15:14Z instances (not terminated) none
+2026-12-23T00:15:15Z volumes none
+2026-12-23T00:15:15Z network-interfaces none
+2026-12-23T00:15:16Z images none
+2026-12-23T00:15:16Z snapshots none
+2026-12-23T00:15:17Z security-groups none
+2026-12-23T00:15:18Z key-pairs none
+2026-12-23T00:17:59Z instances (not terminated) none
+2026-12-23T00:18:00Z volumes none
+2026-12-23T00:18:01Z network-interfaces none
+2026-12-23T00:18:01Z images none
+2026-12-23T00:18:02Z snapshots none
+2026-12-23T00:18:03Z security-groups none
+2026-12-23T00:18:03Z key-pairs none
+2026-12-23T00:18:04Z role NOT_FOUND (NoSuchEntity)
+2026-12-23T00:18:06Z instance-profile NOT_FOUND (NoSuchEntity)

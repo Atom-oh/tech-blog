@@ -1,0 +1,30 @@
+ubuntu27.04 [default] kex: host key algorithm: ssh-ed25519
+
+ubuntu27.04 [ssh-mldsa44-ed25519] kex: host key algorithm: ssh-mldsa44-ed25519
+
+fedora45 [default] kex: host key algorithm: ssh-ed25519
+
+fedora45 [ssh-mldsa44-ed25519] kex: host key algorithm: ssh-mldsa44-ed25519
+
+al2023+10.6 [default] kex: host key algorithm: ssh-ed25519
+
+al2023+10.6 [ssh-mldsa44-ed25519] kex: host key algorithm: ssh-mldsa44-ed25519
+
+ubuntu-copy [default] kex: host key algorithm: ssh-ed25519
+
+ubuntu-copy [ssh-mldsa44-ed25519] kex: host key algorithm: (no match)
+ no matching host key type found. Their offer: rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp256,ssh-ed25519
+
+ubuntu-copy+ssh-keygen-A [default] kex: host key algorithm: ssh-ed25519
+
+ubuntu-copy+ssh-keygen-A [ssh-mldsa44-ed25519] kex: host key algorithm: ssh-mldsa44-ed25519
+
+fedora-copy [default] kex: host key algorithm: ssh-ed25519
+
+fedora-copy [ssh-mldsa44-ed25519] kex: host key algorithm: (no match)
+ no matching host key type found. Their offer: rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp256,ssh-ed25519
+
+al2023+10.6-copy [default] kex: host key algorithm: ssh-ed25519
+
+al2023+10.6-copy [ssh-mldsa44-ed25519] kex: host key algorithm: (no match)
+ no matching host key type found. Their offer: ssh-ed25519

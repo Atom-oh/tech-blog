@@ -1,0 +1,28 @@
+os: Amazon Linux 2023.12.20261219
+sshd: OpenSSH_9.9p1, OpenSSL 3.5.8 25 Aug 2026
+cloud-init: /usr/bin/cloud-init 22.2.2
+host keys on disk:
+  00:10:22 /etc/ssh/ssh_host_ecdsa_key
+  00:10:22 /etc/ssh/ssh_host_ed25519_key
+HostKey in sshd -T:
+  hostkey /etc/ssh/ssh_host_rsa_key
+  hostkey /etc/ssh/ssh_host_ecdsa_key
+  hostkey /etc/ssh/ssh_host_ed25519_key
+mldsa entries in PubkeyAcceptedAlgorithms: 0
+authorized_keys:
+  ssh-ed25519 pqssh-lab-ed
+  ssh-ed25519 lab-ed_ud
+  ssh-mldsa44-ed25519 lab-pq_rc
+  ssh-ed25519 lab-ed_dir
+  ssh-mldsa44-ed25519 lab-pq_dir
+metadata key: ssh-ed25519
+cloud-init.log lines naming a key type (ssh-keygen runs and any warning):
+  2026-12-22 23:53:03,881 - subp.py[DEBUG]: Running command ['ssh-keygen', '-t', 'ed25519', '-N', '', '-f', '/etc/ssh/ssh_host_ed25519_key'] with allowed return codes [0] (shell=False, capture=True)
+  2026-12-22 23:53:03,904 - subp.py[DEBUG]: Running command ['ssh-keygen', '-t', 'ecdsa', '-N', '', '-f', '/etc/ssh/ssh_host_ecdsa_key'] with allowed return codes [0] (shell=False, capture=True)
+  2026-12-22 23:53:04,548 - cc_yum_variables.py[INFO]: cfg = {'runcmd': ["u=$(getent passwd 1000 | cut -d: -f1); h=$(getent passwd 1000 | cut -d: -f6)\necho 'ssh-mldsa44-ed25519 <PUBLIC_KEY>
+  2026-12-23 00:10:22,539 - util.py[DEBUG]: Attempting to remove /etc/ssh/ssh_host_mldsa44_ed25519_key
+  2026-12-23 00:10:22,539 - util.py[DEBUG]: Attempting to remove /etc/ssh/ssh_host_mldsa44_ed25519_key.pub
+  2026-12-23 00:10:22,539 - subp.py[DEBUG]: Running command ['ssh-keygen', '-t', 'ed25519', '-N', '', '-f', '/etc/ssh/ssh_host_ed25519_key'] with allowed return codes [0] (shell=False, capture=True)
+  2026-12-23 00:10:22,559 - subp.py[DEBUG]: Running command ['ssh-keygen', '-t', 'ecdsa', '-N', '', '-f', '/etc/ssh/ssh_host_ecdsa_key'] with allowed return codes [0] (shell=False, capture=True)
+  2026-12-23 00:10:23,269 - cc_yum_variables.py[INFO]: cfg = {'power_state': {'delay': 'now', 'mode': 'reboot', 'message': 'Rebooting machine to apply SELinux kernel commandline setting', 'condition': 'test -f /run/cloud-i
+authorized_keys module lines mentioning mldsa: 3

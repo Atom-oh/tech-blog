@@ -1,0 +1,3 @@
+Ubuntu Tenacious T-Rex (development branch) tenacious
+OpenSSH_10.6p2 Ubuntu-1ubuntu2, OpenSSL 4.0.3 29 Sep 2026
+openssh-client	1:10.6p2-1ubuntu2

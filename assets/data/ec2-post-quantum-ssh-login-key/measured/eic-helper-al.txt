@@ -1,0 +1,21 @@
+Amazon Linux 2023.12.20261219
+ec2-instance-connect-1.1-19.amzn2023.noarch
+/tmp/r.sh: line 1: dpkg-query: command not found
+authorizedkeyscommand /opt/aws/bin/eic_run_authorized_keys %u %f
+authorizedkeyscommanduser ec2-instance-connect
+ls: cannot access '/usr/share/ec2-instance-connect': No such file or directory
+/opt/aws/bin:
+cfn-ca-uninstall
+cfn-elect-cmd-leader
+cfn-get-metadata
+cfn-hup
+cfn-init
+cfn-send-cmd-event
+cfn-send-cmd-result
+cfn-signal
+eic_curl_authorized_keys
+eic_parse_authorized_keys
+eic_run_authorized_keys
+
+/usr/lib/systemd/system/sshd-keygen@.service.d:
+disable-sshd-keygen-if-cloud-init-active.conf

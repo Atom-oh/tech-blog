@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 612" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>키 크기와 접속 시간</title><desc>공개 키 한 줄: ED25519 80글자, mldsa44-ed25519 1,848글자. 서명: ED25519 64바이트, mldsa44-ed25519 2,484바이트. 접속 1회 보낸 양: ED25519 2,828바이트, mldsa44-ed25519 7,916바이트. Ubuntu 27.04 개발판 ed25519 30회: 중앙값 225.5, P95 232.6, 최소 218.9, 최대 234.0밀리초. Ubuntu 27.04 개발판 mldsa44-ed25519 30회: 중앙값 224.2, P95 232.8, 최소 216.9, 최대 233.0밀리초. AL2023 + 직접 빌드한 10.6p2 ed25519 30회: 중앙값 229.9, P95 257.9, 최소 202.1, 최대 258.8밀리초. AL2023 + 직접 빌드한 10.6p2 mldsa44-ed25519 30회: 중앙값 230.0, P95 259.1, 최소 191.5, 최대 259.5밀리초.</desc><rect width="960" height="612" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="40.0" font-size="21" fill="#262724" font-weight="bold" text-anchor="start">키 크기와 접속 시간</text>
+<rect x="28.0" y="55.0" width="13.0" height="13.0" rx="3" fill="#2f5d8a" stroke="none" stroke-width="2"/>
+<text x="47.0" y="66.0" font-size="16" fill="#2f5d8a" font-weight="bold" text-anchor="start">ed25519</text>
+<rect x="118.0" y="55.0" width="13.0" height="13.0" rx="3" fill="#b44824" stroke="none" stroke-width="2"/>
+<text x="137.0" y="66.0" font-size="16" fill="#b44824" font-weight="bold" text-anchor="start">mldsa44-ed25519</text>
+<text x="28.0" y="88.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">막대 길이는 항목별 비율입니다</text>
+<text x="28.0" y="144.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">공개 키 한 줄 (글자)</text>
+<rect x="250.0" y="118.0" width="26.1" height="16.0" rx="3" fill="#2f5d8a" stroke="none" stroke-width="2"/>
+<text x="283.1" y="131.5" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">80</text>
+<rect x="250.0" y="139.0" width="602.0" height="16.0" rx="3" fill="#b44824" stroke="none" stroke-width="2"/>
+<text x="859.0" y="152.5" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">1,848</text>
+<text x="28.0" y="202.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">서명 (바이트)</text>
+<rect x="250.0" y="176.0" width="15.5" height="16.0" rx="3" fill="#2f5d8a" stroke="none" stroke-width="2"/>
+<text x="272.5" y="189.5" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">64</text>
+<rect x="250.0" y="197.0" width="602.0" height="16.0" rx="3" fill="#b44824" stroke="none" stroke-width="2"/>
+<text x="859.0" y="210.5" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">2,484</text>
+<text x="28.0" y="260.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">접속 1회 보낸 양 (바이트)</text>
+<rect x="250.0" y="234.0" width="215.1" height="16.0" rx="3" fill="#2f5d8a" stroke="none" stroke-width="2"/>
+<text x="472.1" y="247.5" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">2,828</text>
+<rect x="250.0" y="255.0" width="602.0" height="16.0" rx="3" fill="#b44824" stroke="none" stroke-width="2"/>
+<text x="859.0" y="268.5" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">7,916</text>
+<path d="M28 288H932" stroke="#deded6" stroke-width="1.5"/>
+<text x="28.0" y="316.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">접속 시간 (ms) · 점 하나가 1회 · 30회씩</text>
+<path d="M330.0 358V580" stroke="#deded6" stroke-dasharray="3 4"/>
+<text x="330.0" y="598.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">180</text>
+<path d="M528.7 358V580" stroke="#deded6" stroke-dasharray="3 4"/>
+<text x="528.7" y="598.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="middle">210</text>
+<path d="M727.3 358V580" stroke="#deded6" stroke-dasharray="3 4"/>
+<text x="727.3" y="598.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="middle">240</text>
+<path d="M926.0 358V580" stroke="#deded6" stroke-dasharray="3 4"/>
+<text x="926.0" y="598.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="end">270</text>
+<text x="28.0" y="352.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">Ubuntu 27.04 개발판</text>
+<text x="28.0" y="377.0" font-size="16" fill="#2f5d8a" font-weight="normal" text-anchor="start">중앙값 225.5 · P95 232.6</text>
+<path d="M330.0 374H926.0" stroke="#deded6"/>
+<circle cx="587.4" cy="374.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="587.7" cy="380.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="589.6" cy="368.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="592.5" cy="386.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="593.6" cy="362.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="594.3" cy="392.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="607.6" cy="374.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="612.3" cy="380.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="614.9" cy="368.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="622.1" cy="374.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="624.2" cy="380.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="628.0" cy="368.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="629.4" cy="386.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="629.7" cy="362.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="631.2" cy="374.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="631.3" cy="392.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="633.1" cy="380.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="636.2" cy="368.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="637.1" cy="386.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="638.3" cy="362.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="639.8" cy="374.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="641.8" cy="380.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="645.7" cy="368.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="651.3" cy="374.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="660.9" cy="374.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="666.7" cy="380.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="666.7" cy="368.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="674.8" cy="374.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="678.5" cy="380.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="687.7" cy="374.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<path d="M631.2 355V393" stroke="#262724" stroke-width="2.4"/>
+<text x="28.0" y="425.0" font-size="16" fill="#b44824" font-weight="normal" text-anchor="start">중앙값 224.2 · P95 232.8</text>
+<path d="M330.0 422H926.0" stroke="#deded6"/>
+<circle cx="574.4" cy="422.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="593.5" cy="422.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="596.5" cy="428.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="596.9" cy="416.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="597.3" cy="434.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="602.6" cy="422.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="607.9" cy="428.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="611.4" cy="422.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="612.7" cy="416.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="613.2" cy="434.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="613.5" cy="410.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="614.9" cy="440.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="616.3" cy="428.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="621.0" cy="422.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="622.5" cy="416.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="623.4" cy="434.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="626.0" cy="428.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="626.7" cy="410.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="627.7" cy="440.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="629.0" cy="422.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="631.1" cy="416.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="635.1" cy="428.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="636.3" cy="434.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="647.9" cy="422.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="649.2" cy="428.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="652.8" cy="416.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="665.2" cy="422.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="668.8" cy="428.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="679.6" cy="422.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="681.1" cy="428.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<path d="M623.0 403V441" stroke="#262724" stroke-width="2.4"/>
+<text x="28.0" y="474.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">AL2023 + 직접 빌드한 10.6p2</text>
+<text x="28.0" y="499.0" font-size="16" fill="#2f5d8a" font-weight="normal" text-anchor="start">중앙값 229.9 · P95 257.9</text>
+<path d="M330.0 496H926.0" stroke="#deded6"/>
+<circle cx="476.5" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="517.4" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="520.5" cy="502.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="530.0" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="533.0" cy="502.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="536.3" cy="490.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="537.0" cy="508.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="583.8" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="587.2" cy="502.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="588.4" cy="490.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="593.5" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="594.7" cy="508.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="598.2" cy="502.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="604.4" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="658.7" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="662.4" cy="502.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="687.5" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="705.8" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="717.9" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="722.6" cy="502.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="725.0" cy="490.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="730.4" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="736.1" cy="502.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="739.2" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="755.2" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="778.3" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="796.8" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="800.8" cy="502.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="846.1" cy="496.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="852.0" cy="502.0" r="3.6" fill="#2f5d8a" stroke="#faf9f6" stroke-width=".8"/>
+<path d="M660.6 477V515" stroke="#262724" stroke-width="2.4"/>
+<text x="28.0" y="547.0" font-size="16" fill="#b44824" font-weight="normal" text-anchor="start">중앙값 230.0 · P95 259.1</text>
+<path d="M330.0 544H926.0" stroke="#deded6"/>
+<circle cx="406.0" cy="544.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="519.9" cy="544.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="526.5" cy="550.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="526.9" cy="538.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="531.5" cy="544.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="533.9" cy="556.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="586.8" cy="544.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="588.9" cy="550.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="592.3" cy="538.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="593.4" cy="556.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="597.1" cy="544.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="599.1" cy="550.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="607.1" cy="544.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="646.6" cy="544.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="656.0" cy="544.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="666.4" cy="544.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="722.7" cy="544.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="725.8" cy="550.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="730.4" cy="544.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="735.0" cy="550.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="737.5" cy="538.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="783.5" cy="544.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="785.6" cy="550.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="788.6" cy="538.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="799.8" cy="544.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="800.6" cy="550.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="803.6" cy="538.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="816.6" cy="544.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="853.8" cy="544.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<circle cx="856.5" cy="550.0" r="3.6" fill="#b44824" stroke="#faf9f6" stroke-width=".8"/>
+<path d="M661.2 525V563" stroke="#262724" stroke-width="2.4"/>
+</svg>

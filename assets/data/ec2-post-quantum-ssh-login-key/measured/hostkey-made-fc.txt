@@ -1,0 +1,4 @@
+before: ssh_host_ecdsa_key ssh_host_ed25519_key ssh_host_rsa_key
+ssh-keygen: generating new host keys: MLDSA44-ED25519
+after:  ssh_host_ecdsa_key ssh_host_ed25519_key ssh_host_mldsa44_ed25519_key ssh_host_rsa_key
+512 SHA256:<FINGERPRINT> (MLDSA44-ED25519)

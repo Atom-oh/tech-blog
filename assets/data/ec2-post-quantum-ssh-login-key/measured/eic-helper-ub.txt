@@ -1,0 +1,16 @@
+Ubuntu Tenacious T-Rex (development branch)
+/tmp/r.sh: line 1: rpm: command not found
+ec2-instance-connect	1.1.17-0ubuntu2
+AuthorizedKeysCommand none
+AuthorizedKeysCommandUser none
+ExecStart=/usr/sbin/sshd -D -o "AuthorizedKeysCommand /usr/share/ec2-instance-connect/eic_run_authorized_keys %%u %%f" -o "AuthorizedKeysCommandUser ec2-instance-connect" $SSHD_OPTS
+ExecStart=/usr/sbin/sshd -D -o "AuthorizedKeysCommand /usr/share/ec2-instance-connect/eic_run_authorized_keys %%u %%f" -o "AuthorizedKeysCommandUser ec2-instance-connect" $SSHD_OPTS
+ls: cannot access '/opt/aws/bin': No such file or directory
+/usr/lib/systemd/system/ssh.service.d:
+ec2-instance-connect.conf
+
+/usr/share/ec2-instance-connect:
+eic_curl_authorized_keys
+eic_harvest_hostkeys
+eic_parse_authorized_keys
+eic_run_authorized_keys

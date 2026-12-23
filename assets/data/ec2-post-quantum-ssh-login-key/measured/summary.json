@@ -1,0 +1,104 @@
+{
+ "login": {
+  "al2023": {
+   "ed_kp": true,
+   "ed_ud": true,
+   "pq_ud": false,
+   "pq_rc": false,
+   "ed_dir": true,
+   "pq_dir": false,
+   "ed_eic": true,
+   "pq_eic": false
+  },
+  "al2023+10.6": {
+   "ed_kp": true,
+   "ed_ud": true,
+   "pq_ud": false,
+   "pq_rc": true,
+   "ed_dir": true,
+   "pq_dir": true,
+   "ed_eic": true,
+   "pq_eic": false
+  },
+  "fedora45": {
+   "ed_kp": true,
+   "ed_ud": true,
+   "pq_ud": false,
+   "pq_rc": false,
+   "ed_dir": true,
+   "pq_dir": false,
+   "ed_eic": false,
+   "pq_eic": false
+  },
+  "ubuntu27.04": {
+   "ed_kp": true,
+   "ed_ud": true,
+   "pq_ud": false,
+   "pq_rc": true,
+   "ed_dir": true,
+   "pq_dir": true,
+   "ed_eic": true,
+   "pq_eic": false
+  },
+  "fedora45 + 10-pqssh.conf": {
+   "ed_dir": true,
+   "pq_ud": false,
+   "pq_rc": true,
+   "pq_dir": true
+  }
+ },
+ "bench": {
+  "ubuntu27.04": {
+   "ed25519": {
+    "n": 30,
+    "median": 225.5,
+    "p95": 232.6,
+    "min": 218.9,
+    "max": 234.0
+   },
+   "mldsa44-ed25519": {
+    "n": 30,
+    "median": 224.2,
+    "p95": 232.8,
+    "min": 216.9,
+    "max": 233.0
+   }
+  },
+  "al2023+10.6": {
+   "ed25519": {
+    "n": 30,
+    "median": 229.9,
+    "p95": 257.9,
+    "min": 202.1,
+    "max": 258.8
+   },
+   "mldsa44-ed25519": {
+    "n": 30,
+    "median": 230.0,
+    "p95": 259.1,
+    "min": 191.5,
+    "max": 259.5
+   }
+  }
+ },
+ "sizes": {
+  "ed25519": {
+   "type": "ssh-ed25519",
+   "public_key_raw": 32,
+   "public_key_blob": 51,
+   "public_key_line_no_comment": 80,
+   "signature_raw": 64,
+   "signature_blob": 83,
+   "sig_alg": "ssh-ed25519"
+  },
+  "mldsa44-ed25519": {
+   "type": "ssh-mldsa44-ed25519",
+   "public_key_raw": 1344,
+   "public_key_blob": 1371,
+   "public_key_line_no_comment": 1848,
+   "signature_raw": 2484,
+   "signature_blob": 2511,
+   "sig_alg": "ssh-mldsa44-ed25519"
+  }
+ }
+}

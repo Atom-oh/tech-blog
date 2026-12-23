@@ -1,0 +1,13 @@
+Fedora Linux 45 (Cloud Edition)
+ec2-instance-connect-1.1.17-8.fc45.noarch
+/tmp/r.sh: line 1: dpkg-query: command not found
+AuthorizedKeysCommand none
+AuthorizedKeysCommandUser none
+ExecStart=/usr/sbin/sshd -D -o "AuthorizedKeysCommand /usr/bin/eic_run_authorized_keys %%u %%f" -o "AuthorizedKeysCommandUser ec2-instance-connect" $SSHD_OPTS
+ls: cannot access '/opt/aws/bin': No such file or directory
+ls: cannot access '/usr/share/ec2-instance-connect': No such file or directory
+/usr/lib/systemd/system/sshd-keygen@.service.d:
+disable-sshd-keygen-if-cloud-init-active.conf
+
+/usr/lib/systemd/system/sshd.service.d:
+ec2-instance-connect.conf

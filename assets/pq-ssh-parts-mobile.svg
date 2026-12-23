@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 806" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>SSH 연결의 세 부분과 기본 상태의 양자내성</title><desc>기본 AMI의 첫 부팅 상태. 키 교환: Amazon Linux 2023은 고전, Fedora 45와 Ubuntu 27.04 개발판은 양자내성. 호스트 키: 세 서버 모두 양자내성 호스트 키가 없음. 사용자 키: Amazon Linux 2023은 미지원, Fedora 45는 암호화 정책이 막음, Ubuntu 27.04 개발판은 로그인됨.</desc><rect width="360" height="806" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="30.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">SSH의 세 부분과 양자내성</text>
+<text x="16.0" y="52.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">기본 AMI로 처음 부팅한 상태에서 측정</text>
+<rect x="8.0" y="66.0" width="344.0" height="236.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="94.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">키 교환</text>
+<text x="96.0" y="94.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">대화 내용을 감춘다</text>
+<text x="20.0" y="116.0" font-size="14" fill="#a03c1c" font-weight="normal" text-anchor="start">저장 후 해독 위험: 먼저</text>
+<text x="20.0" y="149.0" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="start">Amazon Linux 2023</text>
+<text x="20.0" y="168.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">OpenSSH 9.9p1</text>
+<rect x="190.0" y="128.0" width="152.0" height="50.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="266.0" y="148.1" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="middle">고전</text>
+<text x="266.0" y="168.8" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">PQ 정책으로 켬</text>
+<text x="20.0" y="206.0" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="start">Fedora 45</text>
+<text x="20.0" y="225.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">OpenSSH 10.6p1</text>
+<rect x="190.0" y="185.0" width="152.0" height="50.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="266.0" y="205.1" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="middle">양자내성</text>
+<text x="266.0" y="225.8" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">기본값</text>
+<text x="20.0" y="263.0" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="start">Ubuntu 27.04 개발판</text>
+<text x="20.0" y="282.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">OpenSSH 10.6p2</text>
+<rect x="190.0" y="242.0" width="152.0" height="50.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="266.0" y="262.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="middle">양자내성</text>
+<text x="266.0" y="282.7" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">기본값</text>
+<rect x="8.0" y="312.0" width="344.0" height="236.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="340.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">호스트 키</text>
+<text x="113.0" y="340.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">서버가 진짜임을 증명</text>
+<text x="20.0" y="362.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">접속하는 순간의 위조만 위험</text>
+<text x="20.0" y="395.0" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="start">Amazon Linux 2023</text>
+<text x="20.0" y="414.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">OpenSSH 9.9p1</text>
+<rect x="190.0" y="374.0" width="152.0" height="50.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="266.0" y="404.4" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="middle">미지원</text>
+<text x="20.0" y="452.0" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="start">Fedora 45</text>
+<text x="20.0" y="471.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">OpenSSH 10.6p1</text>
+<rect x="190.0" y="431.0" width="152.0" height="50.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="266.0" y="451.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="middle">키 없음</text>
+<text x="266.0" y="471.7" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">정책에서도 빠짐</text>
+<text x="20.0" y="509.0" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="start">Ubuntu 27.04 개발판</text>
+<text x="20.0" y="528.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">OpenSSH 10.6p2</text>
+<rect x="190.0" y="488.0" width="152.0" height="50.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="266.0" y="508.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="middle">키 없음</text>
+<text x="266.0" y="528.8" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">만들면 동작</text>
+<rect x="8.0" y="558.0" width="344.0" height="236.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="586.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">사용자 키</text>
+<text x="113.0" y="586.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">내가 나임을 증명</text>
+<text x="20.0" y="608.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">접속하는 순간의 위조만 위험</text>
+<text x="20.0" y="641.0" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="start">Amazon Linux 2023</text>
+<text x="20.0" y="660.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">OpenSSH 9.9p1</text>
+<rect x="190.0" y="620.0" width="152.0" height="50.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="266.0" y="650.4" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="middle">미지원</text>
+<text x="20.0" y="698.0" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="start">Fedora 45</text>
+<text x="20.0" y="717.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">OpenSSH 10.6p1</text>
+<rect x="190.0" y="677.0" width="152.0" height="50.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="266.0" y="697.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="middle">정책이 막음</text>
+<text x="266.0" y="717.8" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">설정 추가로 켬</text>
+<text x="20.0" y="755.0" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="start">Ubuntu 27.04 개발판</text>
+<text x="20.0" y="774.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">OpenSSH 10.6p2</text>
+<rect x="190.0" y="734.0" width="152.0" height="50.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="266.0" y="754.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="middle">로그인됨</text>
+<text x="266.0" y="774.8" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">기본값</text>
+</svg>

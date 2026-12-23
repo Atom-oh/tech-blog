@@ -1,0 +1,4 @@
+$ aws ec2 import-key-pair --key-name pqssh-lab-ed --public-key-material fileb://ed.pub   (91 bytes)
+pqssh-lab-ed	<FINGERPRINT>
+$ aws ec2 import-key-pair --key-name pqssh-lab-pq --public-key-material fileb://pq.pub   (1859 bytes)
+aws: [ERROR]: An error occurred (InvalidParameterValue) when calling the ImportKeyPair operation: Value for parameter PublicKeyMaterial is invalid. Length exceeds maximum of 2048.

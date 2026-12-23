@@ -1,0 +1,12 @@
+== al2023
+/usr/bin/cloud-init 22.2.2
+ssh-ed25519 lab-ed
+== fc45
+/usr/sbin/cloud-init 26.2
+ssh-ed25519 lab-ed
+== ub2704
+/usr/bin/cloud-init 26.3~2gbf8cbbec-0ubuntu2
+ssh-ed25519 lab-ed
+== ub2610
+/usr/bin/cloud-init 26.2-0ubuntu3~26.10.2
+ssh-ed25519 lab-ed

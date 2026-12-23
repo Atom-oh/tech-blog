@@ -1,0 +1,12 @@
+$ send-ssh-public-key --instance-os-user ec2-user --ssh-public-key file://ed_eic.pub   (server al)
+True
+$ send-ssh-public-key --instance-os-user fedora --ssh-public-key file://ed_eic.pub   (server fc)
+True
+$ send-ssh-public-key --instance-os-user ubuntu --ssh-public-key file://ed_eic.pub   (server ub)
+True
+$ send-ssh-public-key --instance-os-user ec2-user --ssh-public-key file://pq_eic.pub   (server al)
+aws: [ERROR]: An error occurred (InvalidArgsException) when calling the SendSSHPublicKey operation: Invalid input parameter received for Illegal argument exception: SSH Public key is invalid
+$ send-ssh-public-key --instance-os-user fedora --ssh-public-key file://pq_eic.pub   (server fc)
+aws: [ERROR]: An error occurred (InvalidArgsException) when calling the SendSSHPublicKey operation: Invalid input parameter received for Illegal argument exception: SSH Public key is invalid
+$ send-ssh-public-key --instance-os-user ubuntu --ssh-public-key file://pq_eic.pub   (server ub)
+aws: [ERROR]: An error occurred (InvalidArgsException) when calling the SendSSHPublicKey operation: Invalid input parameter received for Illegal argument exception: SSH Public key is invalid
