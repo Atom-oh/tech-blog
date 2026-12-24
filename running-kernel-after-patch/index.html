@@ -152,7 +152,7 @@ $ sudo dnf upgrade --releasever=2023.12.20261219
 </tr>
 </tbody>
 </table>
-<p>1, 2, 4번은 같은 서버 5대, 3번은 1대에서 봤습니다. 5대 중 한 대에는 커널과 관계없는 패키지(<code>network-flow-monitor-agent</code>)의 업데이트가 따로 남아 있었는데, 표에서는 뺐습니다.</p>
+<p>1, 2, 4번은 같은 서버 5대, 3번은 1대에서 봤습니다. 5대 중 한 대에는 커널과 관계없는 패키지(<code>network-flow-monitor-agent</code>)의 업데이트와 보안 공지 2건이 따로 남아 있었는데, 표에서는 뺐습니다.</p>
 <p>굵은 글씨가 안심하기 쉬운 답입니다. 1번은 <strong>세 도구가 모두 괜찮다고 답하는데 취약한</strong> 상태입니다. 새 릴리스가 있다는 안내문을 빼면 안전한 4번과 답이 똑같습니다. 3번은 공지에 적힌 대로 <code>--advisory</code>를 써서 커널만 올린 경우입니다. 저장소 고정은 그대로 남아서 목록이 계속 비어 있습니다.</p>
 <p>반가운 결과도 있었습니다. 저장소를 새 버전으로 옮긴 2번에서 <code>dnf</code>는 새 커널이 설치됐는데도 공지를 지우지 않았습니다. 실행 중인 커널까지 보고 답한 것입니다. <code>needs-restarting -r</code>도 재부팅이 필요하다고 정확히 알렸습니다. 다만 이 도구는 "부팅한 뒤 바뀐 패키지가 있나"만 답합니다. 업데이트를 아예 안 한 1번에서는 재부팅이 필요 없다고 합니다.</p>
 <div class="callout"><strong>확인 문제 1</strong>옆 팀 서버에서 <code>dnf update</code>는 할 일이 없다고 하고 <code>needs-restarting -r</code>은 재부팅이 필요 없다고 합니다. 이 서버는 수정됐을까요?
@@ -172,8 +172,8 @@ $ sudo dnf upgrade --releasever=2023.12.20261219
 <p><strong>A. 업데이트만.</strong> 다섯 대 모두 설치된 커널은 <code>.422</code>, 실행 중인 커널은 <code>.421</code>이었습니다. 부팅마다 바뀌는 식별자 <code>boot_id</code>도 그대로였습니다. 기다린다고 바뀌지 않습니다.</p>
 <p><strong>B. 업데이트 후 재부팅.</strong> 업데이트에 28초(28초~30초), 재부팅을 요청하고 새 커널이 첫 응답을 하기까지 18초(18초~22초)가 걸렸습니다. 그림의 <strong>47초</strong>(46초~50초)는 서버마다 두 시간을 더한 뒤 구한 중앙값이라 두 중앙값의 합과 조금 다릅니다. 두 단계 사이에 상태를 기록한 약 10초는 뺐습니다. 그 사이 서비스가 끊긴 시간은 중앙값 <strong>16초(16초~20초)</strong>였습니다. 부팅하자마자 뜨는 작은 웹 앱으로 잰 값이라, 준비가 오래 걸리는 앱은 그만큼 더 끊깁니다.</p>
 <p><strong>C. 라이브 패치.</strong> 이 CVE에는 쓸 수 없었습니다. <a href="#livepatch">5장</a>에서 설명합니다.</p>
-<p><strong>D. EKS 노드 교체.</strong> 관리형 노드 그룹의 노드 두 대를 수정된 AMI로 바꿨습니다. 옛 노드가 모두 사라지기까지 중앙값 <strong>9분 40초</strong>(3번 측정, 8분 43초~9분 55초)가 걸렸습니다. 첫 새 노드는 58초 만에 준비됐지만, 그 뒤 Pod를 옮기고 옛 노드를 하나씩 비우는 데 시간이 듭니다. <strong>그동안은 옛 커널의 노드도 계속 요청을 처리합니다.</strong> 복제본 2개짜리 앱은 7분 11초(중앙값)까지 옛 커널에서 응답했습니다. 명령을 실행한 순간이 아니라 옛 노드가 사라진 순간이 수정이 끝난 때입니다.</p>
-<p><strong>E. 컨테이너 이미지만 새로 배포.</strong> Pod는 모두 새것으로 바뀌었고 Python 버전도 3.13에서 3.14로 올랐습니다. 그런데 새 Pod 안에서 본 <code>uname -r</code>과 <code>boot_id</code>는 배포 전과 같았습니다. 컨테이너는 자기 커널이 없고 <a href="https://www.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel">노드의 커널을 함께 씁니다</a>. 이미지에 무엇을 넣어도 노드의 커널은 바뀌지 않습니다.</p>
+<p><strong>D. EKS 노드 교체.</strong> 관리형 노드 그룹의 노드 두 대를 수정된 AMI로 바꿨습니다. 옛 노드가 모두 사라지기까지 중앙값 <strong>9분 40초</strong>(3번 측정, 8분 43초~9분 55초)가 걸렸습니다. 첫 새 노드는 58초(43초~64초) 만에 준비됐지만, 그 뒤 Pod를 옮기고 옛 노드를 하나씩 비우는 데 시간이 듭니다. <strong>그동안은 옛 커널의 노드도 계속 요청을 처리합니다.</strong> 복제본 2개짜리 앱은 7분 11초(중앙값)까지 옛 커널에서 응답했습니다. 명령을 실행한 순간이 아니라 옛 노드가 사라진 순간이 수정이 끝난 때입니다.</p>
+<p><strong>E. 컨테이너 이미지만 새로 배포.</strong> Pod는 모두 새것으로 바뀌었고 Python 버전도 3.13에서 3.14로 올랐습니다. 그런데 새 Pod 안에서 본 <code>uname -r</code>과 <code>boot_id</code>는 그 Pod가 뜬 노드의 배포 전 값과 같았습니다. 컨테이너는 자기 커널이 없고 <a href="https://www.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel">노드의 커널을 함께 씁니다</a>. 이미지에 무엇을 넣어도 노드의 커널은 바뀌지 않습니다.</p>
 <h2 id="livepatch">5. 라이브 패치: 켜져 있어도 비어 있을 수 있다</h2>
 
 <p>커널 라이브 패치는 실행 중인 커널의 함수만 메모리에서 바꿔 끼우는 기능입니다. 재부팅이 필요 없으니 이번에도 이걸로 끝나면 좋겠지만, 그렇지 않았습니다.</p>
@@ -266,7 +266,7 @@ $ sudo dnf versionlock list
 kernel6.12-1:6.12.120-145.219.amzn2023.*
 ...
 </code></pre>
-<p>첫째, 패키지 이름이 다릅니다. 쿠버네티스 1.33~1.35의 EKS AMI는 <code>kernel6.12</code>를, 1.36과 1.37은 <code>kernel6.18</code>을 씁니다(<a href="https://github.com/awslabs/amazon-eks-ami/releases/tag/v20261220">릴리스 노트</a>). <code>rpm -q kernel</code>을 그대로 쓰는 점검 스크립트는 EKS 노드에서 빈손으로 돌아옵니다. 둘째, EKS AMI는 커널 버전을 <code>versionlock</code>으로 <strong>잠가 둡니다</strong>. 저장소 버전을 지정한 <code>dnf upgrade</code>를 노드 한 대에서 설치 없이 모의 실행해 보니 올릴 목록에 커널이 없었고, 잠금을 무시하게 하자 그제야 수정된 커널이 나타났습니다.</p>
+<p>첫째, 패키지 이름이 다릅니다. 쿠버네티스 1.33~1.35의 EKS AMI는 <code>kernel6.12</code>를, 1.36과 1.37은 <code>kernel6.18</code>을 씁니다. 1.32의 표준 AMI는 <code>kernel</code>(6.1)입니다(<a href="https://github.com/awslabs/amazon-eks-ami/releases/tag/v20261220">릴리스 노트</a>). <code>rpm -q kernel</code>을 그대로 쓰는 점검 스크립트는 1.33 이상의 노드에서 빈손으로 돌아옵니다. 둘째, EKS AMI는 커널 버전을 <code>versionlock</code>으로 <strong>잠가 둡니다</strong>. 저장소 버전을 지정한 <code>dnf upgrade</code>를 노드 한 대에서 설치 없이 모의 실행해 보니 올릴 목록에 커널이 없었고, 잠금을 무시하게 하자 그제야 수정된 커널이 나타났습니다.</p>
 <p>EKS 노드는 고쳐 쓰지 않고 바꾸는 것이 기본입니다.</p>
 <pre><code class="language-bash"># 지금 노드 그룹의 AMI 버전
 aws eks describe-nodegroup --cluster-name &lt;클러스터&gt; --nodegroup-name &lt;노드 그룹&gt; \
@@ -386,7 +386,7 @@ $ sudo python3 -I kernel-check.py CVE-2026-145930
 </tr>
 </tbody>
 </table>
-<p>공지를 읽지 못했거나, 실행 중인 커널이 이 서버의 패키지가 아니거나, AL2023이 아니면 "판단 불가"로 답합니다. 네트워크가 끊겨도 <code>dnf</code>는 오류 없이 빈 목록을 내므로, 공지를 찾지 못했다는 답을 "영향 없음"으로 읽지 마세요. 지금은 수정됐어도 다음 부팅에 쓸 커널이 옛것이면 함께 알려 줍니다. 종료 코드는 수정됨 0, 재부팅 필요 10, 업데이트 필요 20, 판단 불가 30이라 여러 서버를 한꺼번에 점검할 때 쓸 수 있습니다. 다른 CVE 번호를 넣어도 됩니다.</p>
+<p>공지를 읽지 못했거나, 실행 중인 커널이 이 서버의 패키지가 아니거나, AL2023이 아니면 "판단 불가"로 답합니다. 네트워크가 끊겨도 <code>dnf</code>는 오류 없이 빈 목록을 내므로, 공지를 찾지 못했다는 답을 "영향 없음"으로 읽지 마세요. 지금은 수정됐어도 다음 부팅에 쓸 커널이 옛것이면 함께 알려 줍니다. 이 알림은 측정이 끝난 뒤에 넣어 가짜 명령으로만 시험했습니다. 위 표의 판정 규칙은 그대로입니다. 종료 코드는 수정됨 0, 재부팅 필요 10, 업데이트 필요 20, 판단 불가 30이라 여러 서버를 한꺼번에 점검할 때 쓸 수 있습니다. 다른 CVE 번호를 넣어도 됩니다.</p>
 <p>6.18 계열에서는 스크립트가 공지에 적힌 135.195를 기준으로 답합니다. 회수된 빌드이니 설치할 때는 135.196 이상을 고르세요.</p>
 <h2 id="when">9. 지금 재부팅할 곳과 정기 점검 때 할 곳</h2>
 
@@ -408,7 +408,7 @@ $ sudo python3 -I kernel-check.py CVE-2026-145930
 <ul>
 <li>다음 부팅에 쓸 커널이 수정 빌드인지: <code>sudo grubby --default-kernel</code></li>
 <li>한 번에 다 내리지 않기: 로드 밸런서 뒤라면 한 대씩 빼고 재부팅하기</li>
-<li>재부팅한 뒤 <code>uname -r</code>을 <strong>다시</strong> 확인하기</li>
+<li>재부팅한 뒤 <code>uname -r</code>을 <strong>다시</strong> 확인하기. 커널을 고쳐도 그 전에 이미 침입당했는지는 알 수 없으니, 의심되는 서버는 따로 조사하기</li>
 </ul>
 <h2 id="scope">10. 측정 범위와 비용</h2>
 
@@ -442,7 +442,7 @@ $ sudo python3 -I kernel-check.py CVE-2026-145930
 </tr>
 </tbody>
 </table>
-<p>EC2는 t4g.small, EKS는 1.35의 t4g.small 노드(arm64, 가용 영역 1개)입니다. B의 업데이트 시간에는 새 저장소의 목록을 받는 시간이 들어 있고, 상태를 기록하느라 쓴 시간은 뺐습니다. D는 한 번에 18분쯤 걸려 3번으로 줄였습니다. 노드 상태는 3초마다 조회해서 그만큼의 오차가 있습니다.</p>
+<p>EC2는 t4g.small, EKS는 1.35의 t4g.small 노드(arm64, 가용 영역 1개)입니다. B의 업데이트 시간에는 새 저장소의 목록을 받는 시간이 들어 있고, 상태를 기록하느라 쓴 시간은 뺐습니다. D는 노드 그룹을 만들고 지우는 시간까지 한 번에 18분쯤 걸려 3번으로 줄였습니다. 노드 상태는 3초마다 조회해서 그만큼의 오차가 있습니다.</p>
 <p>모든 서버는 사설 서브넷에 두고 Session Manager로만 관리했습니다. 끝난 뒤 클러스터, 노드 그룹, 인스턴스, 볼륨, 시작 템플릿, 보안 그룹, IAM 역할을 지우고 조회로 확인했습니다(<a href="../assets/data/running-kernel-after-patch/measured/teardown.txt">teardown.txt</a>). 비용은 <strong>1달러 이하</strong>(EKS 클러스터 시간당 $0.10, t4g.small 시간당 $0.0208에 디스크를 더한 계산. NAT 데이터 처리량은 재지 않음)로 추정합니다.</p>
 <h2 id="refs">11. 참고 자료</h2>
 
