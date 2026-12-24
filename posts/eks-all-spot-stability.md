@@ -17,7 +17,7 @@ tags: eks, karpenter, spot, opensearch, dynamodb, istio
 <track kind="captions" src="../assets/videos/eks-all-spot-stability/explainer.ko.vtt" srclang="ko" label="한국어">
 <a href="../assets/videos/eks-all-spot-stability/explainer.mp4">영상 열기</a>
 </video>
-<figcaption><strong>해설 · 1분 58초</strong> <span><a href="../assets/videos/eks-all-spot-stability/explainer.mp4">영상 열기</a> · <a href="../assets/videos/eks-all-spot-stability/explainer.ko.srt">한국어 자막</a></span></figcaption>
+<figcaption><strong>해설 · 1분 57초</strong> <span><a href="../assets/videos/eks-all-spot-stability/explainer.mp4">영상 열기</a> · <a href="../assets/videos/eks-all-spot-stability/explainer.ko.srt">한국어 자막</a></span></figcaption>
 </figure>
 
 <nav class="toc" markdown="1">
@@ -119,12 +119,12 @@ Karpenter는 회수 통지를 받으면 새 노드를 만들면서 기존 노드
 제어기는 시스템 노드에 2개를 띄우고 하나만 일합니다. 아래 영상은 평소 부하에서 3대를 회수하고 제어기를 쓴 첫 회차의 기록입니다.
 
 <figure class="video" id="spot-notice">
-<video controls playsinline muted preload="none" poster="../assets/videos/eks-all-spot-stability/reclaim.jpg" aria-label="Spot 노드 3대 회수 통지부터 임시 Pod 준비와 마지막 종료 신호의 추정 시각까지">
+<video controls playsinline muted preload="none" poster="../assets/videos/eks-all-spot-stability/reclaim.jpg" aria-label="Spot 노드 3대 회수 시험에서 임시 Pod 준비와 마지막 종료 신호 시각 추정">
 <source src="../assets/videos/eks-all-spot-stability/reclaim.mp4" type="video/mp4">
 <track kind="captions" src="../assets/videos/eks-all-spot-stability/reclaim.ko.vtt" srclang="ko" label="한국어">
 <a href="../assets/videos/eks-all-spot-stability/reclaim.mp4">영상 열기</a>
 </video>
-<figcaption><strong>회수 통지 후 2분 · 26초 · 무음</strong> <span><a href="../assets/videos/eks-all-spot-stability/reclaim.mp4">영상 열기</a> · <a href="../assets/videos/eks-all-spot-stability/reclaim.ko.srt">한국어 자막</a></span></figcaption>
+<figcaption><strong>회수 시험 시작 후 2분 · 26초 · 무음</strong> <span><a href="../assets/videos/eks-all-spot-stability/reclaim.mp4">영상 열기</a> · <a href="../assets/videos/eks-all-spot-stability/reclaim.ko.srt">한국어 자막</a></span></figcaption>
 </figure>
 
 **제어기가 멈춰도 노드는 비워져야 합니다.** 그래서 Karpenter를 끄지 않고 늦춥니다. 제어기의 큐는 통지를 바로 받고, Karpenter의 큐에는 SQS `DelaySeconds`로 60초를 둡니다. 제어기가 일을 마쳤으면 Karpenter가 할 일은 없고, 제어기가 멈췄으면 60초 뒤 Karpenter가 이어받습니다.
