@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>Spot 서버가 하나 떠나도 남는 서버와 데이터</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#4a2c28" opacity=".15"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke="#4a2c28" stroke-width="2" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#f9e7d8"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#4a2c28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="166" cy="243" rx="128" ry="16" fill="url(#hatch)" stroke="none"/>
+    <g transform="translate(30 196) scale(1.32)">
+      <path d="m0 0 19-16h87v30L87 30H0Z" fill="#fbc899"/>
+      <path d="M87 0l19-16v30L87 30Z" fill="#b54936"/>
+      <rect width="87" height="30" rx="4" fill="#f17f4e"/>
+      <circle cx="15" cy="15" r="5" fill="#fffdf4" stroke-width="3"/>
+      <path d="M48 15h25" stroke-width="5"/>
+    </g>
+    <g transform="translate(30 151) scale(1.32)">
+      <path d="m0 0 19-16h87v30L87 30H0Z" fill="#fbc899"/>
+      <path d="M87 0l19-16v30L87 30Z" fill="#b54936"/>
+      <rect width="87" height="30" rx="4" fill="#f17f4e"/>
+      <circle cx="15" cy="15" r="5" fill="#fffdf4" stroke-width="3"/>
+      <path d="M48 15h25" stroke-width="5"/>
+    </g>
+    <g transform="translate(38 72) rotate(-9) scale(1.32)" stroke-dasharray="7 7">
+      <path d="m0 0 19-16h87v30L87 30H0Z" fill="#fffdf4"/>
+      <path d="M87 0v30M0 0h87l19-16" fill="none"/>
+      <circle cx="15" cy="15" r="5" fill="none" stroke-width="3" stroke-dasharray="none"/>
+    </g>
+    <path d="M52 46 42 30m34 8-3-19m33 13 6-17"/>
+    <path d="M203 134v78c0 12 20 21 45 21s45-9 45-21v-78" fill="#ffca57"/>
+    <path d="M203 160c0 12 20 21 45 21s45-9 45-21M203 186c0 12 20 21 45 21s45-9 45-21"/>
+    <ellipse cx="248" cy="134" rx="45" ry="20" fill="#fffdf4"/>
+    <circle cx="248" cy="82" r="27" fill="#f17f4e"/>
+    <path d="m236 83 9 9 16-19" stroke="#fffdf4" stroke-width="7"/>
+  </g>
+</svg>
