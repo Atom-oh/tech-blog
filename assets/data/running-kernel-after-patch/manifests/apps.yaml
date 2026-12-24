@@ -1,4 +1,4 @@
-# web: 2 replicas on different nodes + PodDisruptionBudget. single: 1 replica, no PDB. Everything else is identical.
+# web: 2 replicas + PodDisruptionBudget. Spreading is only a preference (ScheduleAnyway): after the image update both Pods sat on one node. single: 1 replica, no PDB. Everything else is identical.
 apiVersion: v1
 kind: Service
 metadata: {name: web}

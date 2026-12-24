@@ -1,4 +1,4 @@
-# The load generator and an Amazon Linux container (to try kernel-check.py inside a container) stay on the tools node.
+# The load generator stays on the tools node, which is never replaced during the test.
 apiVersion: v1
 kind: Pod
 metadata: {name: load}

@@ -60,7 +60,7 @@ $ uname -r
 
 <h2 id="case">2. 사례: Dirty Wrap과 위험의 조건</h2>
 
-이 글은 2026년 12월 16일에 공개된 **Dirty Wrap(CVE-2026-145930)**을 예로 씁니다. 리눅스 커널이 TLS 암호화를 직접 처리하는 기능(kTLS)의 결함입니다. [공개 글](https://seclists.org/oss-sec/2026/q4/1214)에 따르면 권한 없는 사용자가 읽기만 할 수 있는 파일의 메모리 사본을 바꿔 관리자 권한을 얻을 수 있습니다.
+이 글은 2026년 12월 16일에 공개된 **Dirty Wrap(CVE-2026-145930)**을 예로 씁니다. 리눅스 커널이 TLS 암호화를 직접 처리하는 기능(kTLS)의 결함입니다. [Amazon Linux의 설명](https://explore.alas.aws.amazon.com/CVE-2026-145930.html)에 따르면 권한 없는 사용자가 읽기만 할 수 있는 파일의 메모리 사본을 바꿔 관리자 권한을 얻을 수 있습니다.
 
 먼저 **조건**을 봐야 합니다. Amazon Linux는 이 결함의 점수를 7.8(Important)로 매기고 공격 경로를 '로컬'로 [분류합니다](https://explore.alas.aws.amazon.com/CVE-2026-145930.html). 공격자가 **이미 그 서버에서 코드를 실행할 수 있어야** 합니다. 인터넷에 열린 포트만으로 바로 뚫리는 종류가 아닙니다. 대신 남의 코드를 실행하는 서버라면 급합니다. 같은 페이지는 **일부 컨테이너 구성에서는 컨테이너를 벗어나 호스트까지** 갈 수 있다고도 적습니다. AL2023이나 EKS의 기본 구성에서도 그런지는 확인하지 않았습니다. 누가 코드를 실행할 수 있는지로 순서를 정하는 방법은 [9장](#when)에 있습니다.
 
@@ -85,7 +85,7 @@ $ sudo dnf -q updateinfo list --security
 
 공지는 6일 전에 나왔는데 업데이트할 것도, 남은 공지도 없다고 합니다. 서버는 여전히 옛 커널입니다.
 
-이유는 **저장소 버전 고정**입니다. AL2023은 기본으로 AMI를 만든 시점의 저장소만 봅니다. 같은 AMI로 켠 서버가 언제나 같은 패키지를 받게 하려는 [설계](https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades.html)입니다. 12월 17일에 멈춘 저장소에는 18일의 공지도, 수정 빌드도 없습니다. 출력 위쪽의 "A newer release … is available"이 유일한 단서입니다.
+이유는 **저장소 버전 고정**입니다. AL2023은 기본으로 AMI를 만든 시점의 저장소만 봅니다. 같은 AMI로 켠 서버가 언제나 같은 패키지를 받게 하려는 [설계](https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades.html)입니다. 12월 17일에 멈춘 저장소에는 18일의 공지도, 수정 빌드도 없습니다. 출력 위쪽의 "A newer release … is available"이 유일한 단서입니다. 이 설정을 바꾸지 않은 AMI로 잰 결과이니, 저장소 버전을 `latest`로 바꿔 둔 서버라면 답이 다를 수 있습니다.
 
 저장소 버전을 직접 지정하면 비로소 보입니다.
 
@@ -98,7 +98,7 @@ ALAS2023-2026-3658 Important/Sec. kernel-tools-1:6.1.193-244.422.amzn2023.aarch6
 $ sudo dnf upgrade --releasever=2023.12.20261219
 ```
 
-**20261218이 아니라 20261219를 쓰세요.** 공지에 적힌 명령은 `--releasever 2023.12.20261218`이지만, 그 릴리스는 6.18 계열 커널 패키지의 문제로 [회수됐습니다](https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261218.html). 릴리스 노트는 20261219에 고친 빌드가 들어 있다고 안내합니다. 운영 서버에서는 `latest`로 확인만 하고, 설치할 때는 시험을 마친 날짜를 적는 편이 안전합니다.
+**20261218이 아니라 20261219를 쓰세요.** 공지에 적힌 명령은 `--releasever 2023.12.20261218`이지만, 그 릴리스는 6.18 계열 커널 패키지의 문제로 [회수됐습니다](https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261218.html). 릴리스 노트는 20261219에 고친 빌드가 들어 있다고 안내합니다. 운영 서버에서는 `latest`로 확인만 하고, 설치할 때는 시험을 마친 날짜를 적는 편이 안전합니다. 위 명령은 **커널만이 아니라 다른 패키지도 새 릴리스로 올립니다.** 이번 서버에서도 AWS CLI와 `expat`이 함께 바뀌었으니, 운영 서버보다 시험 서버에서 먼저 실행하세요.
 
 ### 도구마다 답하는 질문이 다르다
 
@@ -127,14 +127,14 @@ $ sudo dnf upgrade --releasever=2023.12.20261219
 <figure class="diagram" id="fig-times">
   <a href="/assets/running-kernel-times.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/running-kernel-times-mobile.svg" width="360" height="690">
-    <img class="running-kernel-figure" src="/assets/running-kernel-times.svg" width="960" height="506" loading="lazy" alt="A 업데이트만: 수정 커널로 바뀌지 않음. 중단 없음. B 업데이트 + 재부팅: 수정 커널로 바뀌기까지 중앙값 47초, 범위 46초~50초. 중단 16초, 범위 16초~20초. C 라이브 패치: 이 CVE용 패치가 없음. 중단 없음. D EKS 노드 교체: 수정 커널로 바뀌기까지 중앙값 9분 40초, 범위 8분 43초~9분 55초. 복제본 2개: 중단 없음, 복제본 1개: 1.5초. E 이미지만 새로 배포: 수정 커널로 바뀌지 않음. 중단은 재지 않음.">
+    <img class="running-kernel-figure" src="/assets/running-kernel-times.svg" width="960" height="506" loading="lazy" alt="A 업데이트만: 수정 커널로 바뀌지 않음. 중단 없음. B 업데이트 + 재부팅: 수정 커널로 바뀌기까지 중앙값 47초, 범위 46초~50초. 중단 16초, 범위 16초~20초. C 라이브 패치: 이 CVE용 패치가 없음. 중단 없음. D EKS 노드 교체: 수정 커널로 바뀌기까지 중앙값 9분 40초, 범위 8분 43초~9분 55초. 복제본 2개: 실패 0건, 복제본 1개: 1.5초. E 이미지만 새로 배포: 수정 커널로 바뀌지 않음. 중단은 재지 않음.">
   </picture></a>
   <figcaption>수정된 커널로 바뀐 것은 B와 D뿐입니다. D는 노드 두 대를 차례로 바꾸는 시간이고, 노드 수와 앱의 종료 시간에 따라 달라집니다. <a href="/assets/running-kernel-times.svg">데스크톱 그림 확대</a> · <a href="/assets/running-kernel-times-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 **A. 업데이트만.** 다섯 대 모두 설치된 커널은 `.422`, 실행 중인 커널은 `.421`이었습니다. 부팅마다 바뀌는 식별자 `boot_id`도 그대로였습니다. 기다린다고 바뀌지 않습니다.
 
-**B. 업데이트 후 재부팅.** 업데이트에 28초(28초~30초), 재부팅을 요청하고 새 커널이 첫 응답을 하기까지 18초(18초~22초)가 걸렸습니다. 그 사이 서비스가 끊긴 시간은 중앙값 **16초(16초~20초)**였습니다. 부팅하자마자 뜨는 작은 웹 앱으로 잰 값이라, 준비가 오래 걸리는 앱은 그만큼 더 끊깁니다.
+**B. 업데이트 후 재부팅.** 업데이트에 28초(28초~30초), 재부팅을 요청하고 새 커널이 첫 응답을 하기까지 18초(18초~22초)가 걸렸습니다. 그림의 **47초**(46초~50초)는 서버마다 두 시간을 더한 뒤 구한 중앙값이라 두 중앙값의 합과 조금 다릅니다. 두 단계 사이에 상태를 기록한 약 10초는 뺐습니다. 그 사이 서비스가 끊긴 시간은 중앙값 **16초(16초~20초)**였습니다. 부팅하자마자 뜨는 작은 웹 앱으로 잰 값이라, 준비가 오래 걸리는 앱은 그만큼 더 끊깁니다.
 
 **C. 라이브 패치.** 이 CVE에는 쓸 수 없었습니다. [5장](#livepatch)에서 설명합니다.
 
@@ -160,7 +160,7 @@ Loaded patch modules:
 (비어 있음)
 ```
 
-버전이 `1.0-0`인 이 패키지에는 파일이 하나도 없습니다. 패키지 설명에도 "version 0 (no real livepatches)"라고 적혀 있습니다. 앞으로 나올 패치를 구독하는 자리일 뿐입니다. 다섯 대 모두 같았고, 실행 중인 커널은 여전히 취약했습니다. `rpm -q`로 라이브 패치 패키지가 있는지만 보는 점검은 여기서 틀립니다.
+버전이 `1.0-0`인 이 패키지에는 파일이 하나도 없습니다. 패키지 설명에도 "version 0 (no real livepatches)"라고 적혀 있습니다. 앞으로 나올 패치를 구독하는 자리일 뿐입니다([저장소 조회 결과](/assets/data/running-kernel-after-patch/measured/repo-packages.txt)). 다섯 대 모두 같았고, 실행 중인 커널은 여전히 취약했습니다. `rpm -q`로 라이브 패치 패키지가 있는지만 보는 점검은 여기서 틀립니다.
 
 **제대로 걸린 라이브 패치는 이렇게 보입니다.** 원리를 보려고 더 오래된 AMI(2023.12.20261029, 6.1.189-236.399)에서 **다른 결함인 CVE-2026-98432**의 라이브 패치를 걸었습니다. Dirty Wrap과는 관계없는 예입니다.
 
@@ -182,15 +182,15 @@ AWS 문서도 한계를 분명히 적습니다. 기본으로 꺼져 있고, 커�
 
 <h2 id="version">6. 버전 숫자의 함정</h2>
 
-[공개 글](https://seclists.org/oss-sec/2026/q4/1214)에 따르면 kernel.org의 원본 커널은 6.1.195에서 고쳐졌습니다. 그런데 수정된 Amazon Linux 커널은 **6.1.193**입니다. 숫자만 비교하면 멀쩡한 서버를 취약하다고 판정합니다. 배포판은 원본의 새 버전으로 통째로 올라가는 대신, 필요한 수정만 쓰던 버전에 옮겨 넣기 때문입니다. 백포트라고 합니다.
+[CVE 기록](https://www.cve.org/CVERecord?id=CVE-2026-145930)에 따르면 kernel.org의 원본 커널은 6.1.195에서 고쳐졌습니다. 그런데 수정된 Amazon Linux 커널은 **6.1.193**입니다. 숫자만 비교하면 멀쩡한 서버를 취약하다고 판정합니다. 배포판은 원본의 새 버전으로 통째로 올라가는 대신, 필요한 수정만 쓰던 버전에 옮겨 넣기 때문입니다. 백포트라고 합니다.
 
 | 커널 계열 | 원본 커널의 수정 | AL2023의 수정 빌드 | 공지 |
 |---|---|---|---|
-| 6.1 | 6.1.195 | 6.1.193-244.**422** | [ALAS2023-2026-3658](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3658.html) |
-| 6.12 | 6.12.122 | 6.12.120-145.**220** | [ALAS2023-2026-3660](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3660.html) |
-| 6.18 | 6.18.68 | 6.18.65-135.**195**, 회수 뒤 135.**196** | [ALAS2023-2026-3661](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3661.html) |
+| 6.1 | 6.1.195 | 6.1.193-**244.422** | [ALAS2023-2026-3658](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3658.html) |
+| 6.12 | 6.12.122 | 6.12.120-**145.220** | [ALAS2023-2026-3660](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3660.html) |
+| 6.18 | 6.18.68 | 6.18.65-**135.195**, 회수 뒤 **135.196** | [ALAS2023-2026-3661](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3661.html) |
 
-봐야 할 것은 하이픈 뒤의 빌드 번호입니다. 직전 빌드와는 끝자리 하나만 다릅니다. 변경 기록을 비교하면 그 하나가 무엇인지 보입니다.
+봐야 할 것은 하이픈 뒤의 빌드 번호 **전체**입니다. 6.1과 6.12는 직전 빌드와 끝 번호만 하나 다르지만, 6.18은 **133.195에서 135.195로** 바뀌어 끝 번호가 같습니다. 끝만 보면 취약한 6.18 서버를 수정됐다고 판정합니다. 변경 기록을 비교하면 수정이 들어 있는지 보입니다.
 
 ```text
 $ for k in $(rpm -q kernel); do echo "$k: $(rpm -q --changelog $k | grep -c 'tls: set the copy cursor')"; done
@@ -198,7 +198,7 @@ kernel-6.1.193-244.421.amzn2023.aarch64: 0
 kernel-6.1.193-244.422.amzn2023.aarch64: 1
 ```
 
-`tls: set the copy cursor before cloning plaintext`가 수정의 제목입니다. 6.12 계열도 `.219`에는 없고 `.220`에는 있었습니다. 6.18은 직접 확인하지 않았습니다.
+`tls: set the copy cursor before cloning plaintext`가 수정의 제목입니다. 6.12 계열도 `.219`에는 없고 `.220`에는 있었습니다. 6.18은 부팅해 보지 않고 저장소의 패키지 기록만 [조회했습니다](/assets/data/running-kernel-after-patch/measured/repo-packages.txt). 133.195에는 없고 135.195와 135.196에는 있었습니다.
 
 비교할 때 지킬 것은 세 가지입니다.
 
@@ -249,11 +249,11 @@ aws eks describe-nodegroup --cluster-name <클러스터> --nodegroup-name <노�
 # 내 리전의 권장 버전 (1.35, arm64 예시)
 aws ssm get-parameter --name /aws/service/eks/optimized-ami/1.35/amazon-linux-2023/arm64/standard/recommended/release_version \
   --query Parameter.Value --output text
-# 수정된 AMI로 교체
-aws eks update-nodegroup-version --cluster-name <클러스터> --nodegroup-name <노드 그룹> --release-version 1.35.12-20261220
+# 수정된 AMI로 교체. 노드가 차례로 비워지니 아래 '교체 중에 서비스를 지키는 조건'을 먼저 확인하세요
+aws eks update-nodegroup-version --cluster-name <클러스터> --nodegroup-name <노드 그룹> --release-version <위에서 조회한 버전>
 ```
 
-AMI **v20261216은 수정 전, v20261220은 수정 후**입니다. 1.35의 두 AMI로 노드를 띄워 변경 기록으로 확인했습니다. 12월 24일 23시 29분(한국 시간)에 GitHub의 Latest 표시와 서울 리전의 SSM 권장값(1.33~1.37)은 모두 20261220이었습니다. 이 표시는 바뀔 수 있으니 직접 조회하세요.
+조회한 버전의 끝이 **20261220 이상**인지 보고 교체하세요. AMI **v20261216은 수정 전, v20261220은 수정 후**입니다. 1.35의 두 AMI로 노드를 띄워 변경 기록으로 확인했습니다. 12월 24일 23시 29분(한국 시간)에 GitHub의 Latest 표시와 서울 리전의 SSM 권장값(1.33~1.37)은 모두 20261220이었습니다. 이 표시는 바뀔 수 있으니 직접 조회하세요.
 
 Bottlerocket을 쓴다면 [1.72.0](https://github.com/bottlerocket-os/bottlerocket/releases/tag/v1.72.0) 릴리스 노트에 이 CVE의 수정이 적혀 있습니다. 이번에 시험하지는 않았습니다.
 
@@ -266,9 +266,9 @@ Bottlerocket을 쓴다면 [1.72.0](https://github.com/bottlerocket-os/bottlerock
 | 복제본 2개 | PodDisruptionBudget(PDB) `minAvailable: 1` | **0개** (37,672개 중) |
 | 복제본 1개 | PDB 없음 | 교체 한 번에 28~30개, 끊긴 시간 1.5초(1.4초~1.5초) |
 
-PDB는 "한꺼번에 이만큼은 내리지 말라"는 약속입니다. 이번에는 세 번 모두 이미지를 새로 배포한 뒤 두 Pod가 한 노드에 몰려 있었습니다. 이럴 때 PDB가 없으면 둘이 함께 내려갈 수 있지만, 하나는 남겨 둬야 하니 차례로 옮겨졌고 실패가 없었습니다. PDB를 뺀 복제본 2개와는 비교하지 않았습니다.
+PDB는 "한꺼번에 이만큼은 내리지 말라"는 약속입니다. 이번에는 세 번 모두 이미지를 새로 배포한 뒤 두 Pod가 한 노드에 몰려 있었습니다. 이럴 때 PDB가 없으면 둘이 함께 내려갈 수 있지만, 하나는 남겨 둬야 하니 차례로 옮겨졌고 실패가 없었습니다. PDB를 뺀 복제본 2개와는 비교하지 않았습니다. 작은 앱으로 세 번 잰 결과이지 **무중단을 보장하지는 않습니다.** PDB는 노드 교체처럼 계획된 작업에만 적용되고, 노드가 갑자기 죽는 것은 [막지 못합니다](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/).
 
-복제본이 하나인 앱은 옮겨 가는 사이에 끊겼습니다. 이번 앱은 이미지가 작고 바로 뜨며, 종료 전에 5초를 더 버티게(`preStop`) 해 둬서 짧게 끝났습니다. 준비에 1분 걸리는 앱이라면 1분 가까이 끊긴다고 봐야 합니다.
+복제본이 하나인 앱은 옮겨 가는 사이에 약 1.4초 끊겼습니다. 표의 1.5초는 그 뒤에 따로 실패한 요청까지 더한 값입니다(세 번 중 두 번, 한 개씩. 원인은 확인하지 않았습니다). 이번 앱은 이미지가 작고 바로 뜨며, 종료 전에 5초를 더 버티게(`preStop`) 해 둬서 짧게 끝났습니다. 준비에 1분 걸리는 앱이라면 1분 가까이 끊긴다고 봐야 합니다.
 
 반대로 PDB가 너무 빡빡하면 교체가 멈춥니다. 복제본이 하나인데 `minAvailable: 1`이면 내릴 수 있는 Pod가 없습니다. AWS 문서는 Pod가 15분 안에 노드를 떠나지 못하면 강제 옵션이 없는 업데이트가 `PodEvictionFailure`로 [실패한다고](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html) 설명합니다. 이 경우는 시험하지 않았습니다.
 
@@ -300,11 +300,12 @@ rpm -q kernel                                                               # 4.
 
 ### 판정 스크립트
 
-같은 순서를 [kernel-check.py](/assets/data/running-kernel-after-patch/scripts/kernel-check.py)로 만들었습니다. AL2023 서버에서 실행하면 네 가지 중 하나로 답합니다. 패키지나 설정은 바꾸지 않고, `dnf`가 공지 목록을 내려받아 캐시에 저장하는 것이 전부입니다. 관리자 권한으로 실행하는 스크립트이니 먼저 내용을 읽어 보세요.
+같은 순서를 [kernel-check.py](/assets/data/running-kernel-after-patch/scripts/kernel-check.py)로 만들었습니다. AL2023 서버에서 실행하면 네 가지 중 하나로 답합니다. 패키지나 설정은 바꾸지 않고, `dnf`와 `rpm`이 스스로 남기는 캐시와 로그만 생깁니다. 관리자 권한으로 실행하는 스크립트이니 먼저 내용을 읽어 보세요. `-I`는 같은 폴더에 누군가 놓아둔 파이썬 파일을 관리자 권한으로 불러오지 않게 하는 옵션이니 빼지 마세요.
 
 ```text
-$ curl -sO https://blog.atomai.click/assets/data/running-kernel-after-patch/scripts/kernel-check.py
-$ sudo python3 kernel-check.py CVE-2026-145930
+$ curl -fsSO https://blog.atomai.click/assets/data/running-kernel-after-patch/scripts/kernel-check.py
+$ less kernel-check.py
+$ sudo python3 -I kernel-check.py CVE-2026-145930
 실행 중인 커널: 6.1.193-244.421.amzn2023.aarch64
 설치된 커널: 6.1.193-244.421.amzn2023, 6.1.193-244.422.amzn2023
 공지의 수정 빌드: 6.1.193-244.422.amzn2023 (ALAS2023-2026-3658)
@@ -328,7 +329,7 @@ $ sudo python3 kernel-check.py CVE-2026-145930
 | EKS 노드, 수정된 AMI로 교체(D) | 수정됨 |
 | 컨테이너 안에서 실행 | 판단 불가 |
 
-공지를 읽지 못했거나, 실행 중인 커널이 이 서버의 패키지가 아니거나, AL2023이 아니면 "판단 불가"로 답합니다. 종료 코드는 수정됨 0, 재부팅 필요 10, 업데이트 필요 20, 판단 불가 30이라 여러 서버를 한꺼번에 점검할 때 쓸 수 있습니다. 다른 CVE 번호를 넣어도 됩니다.
+공지를 읽지 못했거나, 실행 중인 커널이 이 서버의 패키지가 아니거나, AL2023이 아니면 "판단 불가"로 답합니다. 네트워크가 끊겨도 `dnf`는 오류 없이 빈 목록을 내므로, 공지를 찾지 못했다는 답을 "영향 없음"으로 읽지 마세요. 지금은 수정됐어도 다음 부팅에 쓸 커널이 옛것이면 함께 알려 줍니다. 종료 코드는 수정됨 0, 재부팅 필요 10, 업데이트 필요 20, 판단 불가 30이라 여러 서버를 한꺼번에 점검할 때 쓸 수 있습니다. 다른 CVE 번호를 넣어도 됩니다.
 
 6.18 계열에서는 스크립트가 공지에 적힌 135.195를 기준으로 답합니다. 회수된 빌드이니 설치할 때는 135.196 이상을 고르세요.
 
@@ -349,7 +350,7 @@ Dirty Wrap처럼 로컬 코드 실행이 필요한 결함은 **누가 이 서버
 
 이쪽도 **업데이트 설치는 지금** 해 두는 편이 좋습니다. 설치만으로는 고쳐지지 않지만, 다음 재부팅이 곧 수정이 됩니다. 대신 재부팅 날짜를 함께 적어 두세요. 날짜 없는 "나중에"가 이 글의 첫 장면을 만듭니다.
 
-당장 재부팅할 수 없는 급한 서버라면, [2장](#case)의 공개 글에 `tls` 모듈을 아예 불러오지 못하게 막는 임시 조치가 있습니다. kTLS를 쓰는 프로그램에 영향을 줄 수 있고, 그 명령은 네트워크 카드를 묶는 `bonding` 모듈도 함께 내립니다. 본딩을 쓰는 서버에서는 네트워크가 끊길 수 있으니, 쓰는지 먼저 확인하세요. 이번에 시험하지 않았습니다. 재부팅을 대신하지는 못합니다.
+당장 재부팅할 수 없는 급한 서버라면, [Ubuntu의 CVE 페이지](https://ubuntu.com/security/CVE-2026-145930)에 `tls` 모듈을 아예 불러오지 못하게 막는 임시 조치가 있습니다. Ubuntu용 안내이고, 드라이버나 프로그램이 `tls`를 쓰고 있으면 막지 못할 수 있다고 적혀 있습니다. 그 명령은 네트워크 카드를 묶는 `bonding` 모듈도 함께 내립니다. 본딩을 쓰는 서버에서는 네트워크가 끊길 수 있으니, 쓰는지 먼저 확인하세요. AL2023에서는 시험하지 않았습니다. 재부팅을 대신하지는 못합니다.
 
 ### 재부팅 전에 볼 것
 
@@ -361,9 +362,9 @@ Dirty Wrap처럼 로컬 코드 실행이 필요한 결함은 **누가 이 서버
 
 | 구분 | 항목 |
 |---|---|
-| 직접 잰 것 | 조건 A와 B(같은 서버 5대에서 이어서), C(시작 AMI 5대, 다른 CVE의 원리 5대), D와 E(3번, 노드 2대씩). 도구별 답, 6.1과 6.12 계열 변경 기록의 수정 여부, 판정 스크립트의 답, 라이브 패치 저장소의 공지 목록 |
+| 직접 잰 것 | 조건 A와 B(같은 서버 5대에서 이어서), C(시작 AMI 5대, 다른 CVE의 원리 5대), D와 E(3번, 노드 2대씩). 도구별 답, 6.1과 6.12 계열 변경 기록의 수정 여부(6.18은 저장소 조회만), 판정 스크립트의 답, 라이브 패치 저장소의 공지 목록 |
 | 한 번만 확인한 것 | `--advisory`로 커널만 올린 서버의 도구별 답, EKS 노드의 `versionlock`이 커널을 막는지 |
-| 문서로만 확인한 것 | 결함의 조건과 영향(일부 구성의 컨테이너 탈출 포함), 원본 커널의 수정 버전, 6.18 계열의 빌드 번호와 릴리스 회수, 라이브 패치의 제공 기간과 한계, Bottlerocket의 수정, PDB 때문에 업데이트가 실패하는 조건 |
+| 문서로만 확인한 것 | 결함의 조건과 영향(일부 구성의 컨테이너 탈출 포함), 원본 커널의 수정 버전, 릴리스 회수, 라이브 패치의 제공 기간과 한계, Bottlerocket의 수정, PDB 때문에 업데이트가 실패하는 조건 |
 | 제 판단 | 재부팅을 서두를 곳과 정기 점검 때 할 곳의 구분 |
 | 확인하지 못한 것 | AL2023이나 EKS에서 이 결함이 실제로 악용되는지, AL2023과 EKS의 컨테이너에서 노드로 넘어올 수 있는지, `tls` 모듈을 막는 임시 조치의 영향, x86_64 서버, Auto Mode와 Karpenter, Fargate, 직접 만든 AMI, 다른 리전 |
 
@@ -373,7 +374,7 @@ EC2는 t4g.small, EKS는 1.35의 t4g.small 노드(arm64, 가용 영역 1개)입�
 
 <h2 id="refs">11. 참고 자료</h2>
 
-- 결함과 공지: [Dirty Wrap 공개 글](https://seclists.org/oss-sec/2026/q4/1214) · [Amazon Linux의 CVE-2026-145930](https://explore.alas.aws.amazon.com/CVE-2026-145930.html) · [ALAS2023-2026-3658](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3658.html)
+- 결함과 공지: [Amazon Linux의 CVE-2026-145930](https://explore.alas.aws.amazon.com/CVE-2026-145930.html) · [CVE 기록(원본 커널의 수정 버전)](https://www.cve.org/CVERecord?id=CVE-2026-145930) · [Ubuntu의 CVE-2026-145930(임시 조치)](https://ubuntu.com/security/CVE-2026-145930) · [ALAS2023-2026-3658](https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3658.html)
 - Amazon Linux 2023: [저장소 버전 고정](https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades.html) · [고정된 저장소에서 업데이트하기](https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades-usage.html) · [커널 라이브 패치](https://docs.aws.amazon.com/linux/al2023/ug/live-patching.html) · [20261218 릴리스 회수](https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261218.html)
 - 점검: [AWS re:Post의 보안 취약점과 패키지 점검](https://repost.aws/knowledge-center/linux-security-vulnerabilities-packages)
 - EKS: [관리형 노드 그룹의 업데이트 단계](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html) · [EKS AMI 릴리스](https://github.com/awslabs/amazon-eks-ami/releases) · [Bottlerocket 1.72.0](https://github.com/bottlerocket-os/bottlerocket/releases/tag/v1.72.0)

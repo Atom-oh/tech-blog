@@ -1,10 +1,11 @@
 #!/usr/bin/python3
 """이 서버에서 실행 중인 커널이 특정 CVE의 수정을 포함하는지 판정합니다. (Amazon Linux 2023 전용)
 
-사용법: sudo python3 kernel-check.py CVE-2026-145930 [--json] [--releasever latest]
+사용법: sudo python3 -I kernel-check.py CVE-2026-145930 [--json] [--releasever latest]
 종료 코드: 0 수정됨 / 10 재부팅 필요 / 20 업데이트 필요 / 30 판단 불가
 
-패키지, 설정, 커널을 바꾸지 않습니다. dnf가 공지 목록을 받아 자기 캐시에 저장하는 것이 유일한 쓰기입니다.
+-I는 같은 폴더에 놓인 다른 파이썬 파일을 root로 불러오지 않게 합니다.
+패키지, 설정, 커널을 바꾸지 않습니다. dnf와 rpm이 스스로 남기는 캐시와 로그(/var/cache/dnf, /var/log 등)만 생깁니다.
 확신할 근거가 하나라도 없으면 "수정됨"이 아니라 "판단 불가"로 답합니다.
 """
 import argparse, json, os, re, subprocess, sys
@@ -110,6 +111,14 @@ def max_evr(evrs):
     return best
 
 
+def next_boot(stream, need):
+    """다음 부팅에 쓸 커널이 수정 빌드인지. (True/False, 경로), 확인하지 못하면 (None, "")"""
+    try: rc, out, _ = run("grubby", "--default-kernel") if os.geteuid() == 0 or ROOT else (1, "", "")
+    except Unknown: rc, out = 1, ""
+    path = out.strip(); own = packages("-f", path) if rc == 0 and path else []
+    return (own[0][0] == stream and evrcmp(own[0][1], need) >= 0, path) if own else (None, "")
+
+
 def check(cve, releasever):
     r = {"cve": cve, "running": os.uname().release if not ROOT else run("uname", "-r")[1].strip(), "installed": [], "fixed_build": None,
          "advisory": None, "livepatch": None, "notes": []}
@@ -125,18 +134,21 @@ def check(cve, releasever):
         r["installed"] = [show(e) for e in installed]
         rows = advisories(cve, releasever)
         fix = [(a, evr) for a, n, evr in rows if n == stream]
-        if not fix: raise Unknown(f"{stream} 패키지에 대한 {cve} 공지를 찾지 못함 (영향이 없거나, CVE 번호가 틀렸거나, 아직 공지 전)")
+        if not fix: raise Unknown(f"{stream} 패키지에 대한 {cve} 공지를 찾지 못함. 영향이 없다는 뜻이 아님 "
+                                   "(네트워크 문제로 공지를 받지 못했거나, CVE 번호가 틀렸거나, 아직 공지 전이거나, 영향이 없음)")   # dnf는 저장소에 닿지 못해도 rc 0과 빈 목록을 냄
         need = max_evr([e for _, e in fix])
         r["advisory"], r["fixed_build"] = next(a for a, e in fix if e == need), show(need)
         patched, r["livepatch"] = livepatch(r["running"], rows)
-        if evrcmp(running, need) >= 0: r["verdict"] = "수정됨"; r["reason"] = "실행 중인 커널이 공지의 수정 빌드와 같거나 더 새 빌드"
+        if evrcmp(running, need) >= 0: 
+            r["verdict"] = "수정됨"; r["reason"] = "실행 중인 커널이 공지의 수정 빌드와 같거나 더 새 빌드"
+            good, path = next_boot(stream, need)
+            if good is False: r["notes"].append(f"주의: 지금은 수정됐지만 다음에 재부팅하면 수정 빌드가 아닌 커널로 돌아감: {path}")
         elif patched: r["verdict"] = "수정됨"; r["reason"] = "커널 빌드는 옛것이지만 이 CVE의 라이브 패치가 적용 중"
         elif installed and evrcmp(max_evr(installed), need) >= 0:
             r["verdict"] = "재부팅 필요"; r["reason"] = "수정 빌드는 디스크에 있지만 메모리에서는 옛 커널이 실행 중"
-            rc, boot, _ = run("grubby", "--default-kernel") if os.geteuid() == 0 or ROOT else (1, "", "")
-            nxt = packages("-f", boot.strip()) if rc == 0 and boot.strip() else []
-            if not nxt: r["notes"].append("다음 부팅에 쓸 커널을 확인하지 못함 (root로 실행하면 확인)")
-            elif nxt[0][0] != stream or evrcmp(nxt[0][1], need) < 0: r["notes"].append(f"주의: 다음 부팅에 쓸 커널이 수정 빌드가 아님: {boot.strip()}")
+            good, path = next_boot(stream, need)
+            if good is None: r["notes"].append("다음 부팅에 쓸 커널을 확인하지 못함 (root 권한과 grubby가 필요). 재부팅 전에 직접 확인하세요")
+            elif not good: r["notes"].append(f"주의: 다음 부팅에 쓸 커널이 수정 빌드가 아님: {path}")
         else: r["verdict"] = "업데이트 필요"; r["reason"] = "수정 빌드가 디스크에도 없음"
         if r["verdict"] == "업데이트 필요":
             if os.path.isdir(ROOT + "/etc/eks"): r["notes"].append("EKS 노드입니다. 노드 안에서 dnf로 올리지 말고 수정된 AMI로 노드를 교체하세요")

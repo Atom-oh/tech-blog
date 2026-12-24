@@ -13,9 +13,11 @@ FAKE = r'''#!/usr/bin/env python3
 import json, os, sys
 s = json.load(open(os.environ["FAKE_STATE"])); cmd = os.path.basename(sys.argv[0]); a = sys.argv[1:]
 if cmd == "uname": print(s["running"])
+elif cmd == "grubby" and s.get("no_grubby"): sys.exit(1)
 elif cmd == "grubby": print("/boot/vmlinuz-" + s["boot"])
 elif cmd == "dnf":
     if s.get("dnf_fails"): sys.exit("Error: Failed to download metadata")
+    if s.get("offline"): sys.exit(0)          # what the real dnf -q does without a network: no output, exit code 0
     if "--releasever=latest" in a: print("\n".join(s["advisories"]))
 elif cmd == "rpm":
     if "-ql" in a: print("\n".join(s.get("modules", [])))
@@ -65,6 +67,23 @@ class KernelCheckTests(unittest.TestCase):
     def test_rebooted_into_the_fix_or_a_later_build(self):
         for running in (NEW, "6.1.193-244.1000.amzn2023", "6.1.200-1.1.amzn2023"):
             self.assertVerdict(self.check(running=running, installed=(OLD, running)), "수정됨", 0)
+
+    def test_fixed_now_but_the_next_boot_would_return_to_the_old_kernel(self):
+        r = self.check(running=NEW, installed=(OLD, NEW), boot=OLD); self.assertVerdict(r, "수정됨", 0); self.assertIn("돌아감", r["notes"][0])
+        self.assertEqual(self.check(running=NEW, installed=(OLD, NEW))["notes"], [])
+
+    def test_unknown_next_boot_is_reported(self):
+        r = self.check(installed=(OLD, NEW), no_grubby=True); self.assertVerdict(r, "재부팅 필요", 10); self.assertIn("확인하지 못함", r["notes"][0])
+
+    def test_unreachable_repository_is_not_reported_as_unaffected(self):
+        r = self.check(running=NEW, installed=(NEW,), offline=True); self.assertVerdict(r, "판단 불가", 30)
+        self.assertIn("영향이 없다는 뜻이 아님", r["reason"]); self.assertIn("네트워크", r["reason"])
+
+    def test_618_builds_that_share_the_last_number(self):
+        row = ["ALAS2023-2026-3661 Important/Sec. kernel6.18-1:6.18.65-135.195.amzn2023.aarch64"]
+        for build, verdict, code in (("133.195", "업데이트 필요", 20), ("135.195", "수정됨", 0), ("135.196", "수정됨", 0)):
+            running = f"6.18.65-{build}.amzn2023"
+            with self.subTest(build): self.assertVerdict(self.check(running=running, installed=(running,), name="kernel6.18", advisories=row), verdict, code)
 
     def test_build_numbers_are_compared_as_numbers(self):
         self.assertVerdict(self.check(running="6.1.193-244.99.amzn2023", installed=("6.1.193-244.99.amzn2023",)), "업데이트 필요", 20)

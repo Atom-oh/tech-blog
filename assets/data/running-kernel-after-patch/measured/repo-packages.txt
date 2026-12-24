@@ -1,0 +1,24 @@
+# public Amazon Linux 2023 repository, queried from the amazonlinux:2023 container image (aarch64); nothing installed
+checked at 2026-12-24T14:46:39Z
+$ dnf repoquery --info kernel-livepatch-6.1.193-244.421
+Name         : kernel-livepatch-6.1.193-244.421
+Epoch        : 1
+Version      : 1.0
+Release      : 0.amzn2023
+Architecture : aarch64
+Size         : 46 k
+Source       : kernel-6.1.193-244.421.amzn2023.src.rpm
+Repository   : amazonlinux
+Summary      : Livepatches for the Linux Kernel
+URL          : http://www.kernel.org/
+License      : GPLv2 and Redistributable, no modification permitted
+Description  : This package contains the live patch modules for bug fixes
+             : against the version of the kernel. This package contains
+             : version 0 (no real livepatches) and helps subscribe to
+             : the kernel livepatch updates for the kernel.
+$ dnf repoquery -l kernel-livepatch-6.1.193-244.421
+Package kernel-livepatch-6.1.193-244.421-1:1.0-0.amzn2023.aarch64 contains no files
+# how often 'set the copy cursor before cloning plaintext' appears in the package changelog
+kernel6.18-6.18.65-133.195.amzn2023: 0
+kernel6.18-6.18.65-135.195.amzn2023: 1
+kernel6.18-6.18.65-135.196.amzn2023: 1
