@@ -62,6 +62,7 @@ python3 summarize.py "$WORKDIR/out" > summary.json
 | `measured/eks-*/` | 교체 한 번마다의 노드와 Pod의 상태(`state-*`), 노드 안의 판정(`node-*`), 3초 간격 상태(`watch.jsonl`), 부하(`load.jsonl`), 사건 시각(`events.jsonl`) |
 | `measured/check-in-*.txt` | 컨테이너 안에서 실행한 판정 스크립트 |
 | `measured/eks-node-dnf.txt` | EKS 노드에서 저장소 버전을 지정해도 커널이 올라가지 않는지 확인(설치하지 않는 모의 실행) |
+| `measured/eks-ami-recommended.txt` | GitHub의 Latest 표시와 서울 리전 SSM의 EKS AMI 권장값, 조회 시각 |
 | `measured/teardown.txt` | 삭제와 조회 결과 |
 
 그림은 `python3 scripts/render.py measured/summary.json <출력 폴더>`로 다시 만듭니다. `tests/test_kernel_check.py`는 가짜 명령으로 판정 스크립트를, `tests/test_kernelpatch_teardown.py`는 삭제 스크립트를 시험합니다.

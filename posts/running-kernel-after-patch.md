@@ -62,9 +62,9 @@ $ uname -r
 
 이 글은 2026년 12월 16일에 공개된 **Dirty Wrap(CVE-2026-145930)**을 예로 씁니다. 리눅스 커널이 TLS 암호화를 직접 처리하는 기능(kTLS)의 결함입니다. [공개 글](https://seclists.org/oss-sec/2026/q4/1214)에 따르면 권한 없는 사용자가 읽기만 할 수 있는 파일의 메모리 사본을 바꿔 관리자 권한을 얻을 수 있습니다.
 
-먼저 **조건**을 봐야 합니다. Amazon Linux는 이 결함의 점수를 7.8(Important)로 매기고 공격 경로를 '로컬'로 [분류합니다](https://explore.alas.aws.amazon.com/CVE-2026-145930.html). 공격자가 **이미 그 서버에서 코드를 실행할 수 있어야** 합니다. 인터넷에 열린 포트만으로 바로 뚫리는 종류가 아닙니다. 대신 남의 코드를 실행하는 서버라면 급합니다. 같은 페이지는 **일부 컨테이너 구성에서는 컨테이너를 벗어나 호스트까지** 갈 수 있다고도 적습니다. AL2023이나 EKS의 기본 구성에서도 그런지는 확인하지 않았습니다. 이 구분은 [9장](#when)에서 씁니다.
+먼저 **조건**을 봐야 합니다. Amazon Linux는 이 결함의 점수를 7.8(Important)로 매기고 공격 경로를 '로컬'로 [분류합니다](https://explore.alas.aws.amazon.com/CVE-2026-145930.html). 공격자가 **이미 그 서버에서 코드를 실행할 수 있어야** 합니다. 인터넷에 열린 포트만으로 바로 뚫리는 종류가 아닙니다. 대신 남의 코드를 실행하는 서버라면 급합니다. 같은 페이지는 **일부 컨테이너 구성에서는 컨테이너를 벗어나 호스트까지** 갈 수 있다고도 적습니다. AL2023이나 EKS의 기본 구성에서도 그런지는 확인하지 않았습니다. 누가 코드를 실행할 수 있는지로 순서를 정하는 방법은 [9장](#when)에 있습니다.
 
-Amazon Linux는 12월 18일에 수정 빌드를 공지했습니다. Amazon Linux 2의 5.4, 5.10, 5.15 커널 공지도 같은 페이지에 있지만, 이 글은 AL2023만 다룹니다. 공지에는 **"System reboot is required in order to complete this update"**라고 적혀 있습니다.
+Amazon Linux는 12월 18일에 수정 빌드를 공지했습니다. 공지에는 **"System reboot is required in order to complete this update"**라고 적혀 있습니다. Amazon Linux 2의 5.4, 5.10, 5.15 커널 공지도 CVE 페이지에 있지만, 이 글은 AL2023만 다룹니다.
 
 이 글에서는 공격 코드를 쓰지 않았습니다. 취약 여부는 공지, 패키지 버전, 패키지 변경 기록으로만 판단합니다.
 
@@ -146,7 +146,7 @@ $ sudo dnf upgrade --releasever=2023.12.20261219
 
 커널 라이브 패치는 실행 중인 커널의 함수만 메모리에서 바꿔 끼우는 기능입니다. 재부팅이 필요 없으니 이번에도 이걸로 끝나면 좋겠지만, 그렇지 않았습니다.
 
-**이 CVE의 라이브 패치는 없습니다.** 12월 24일 23시 7분(한국 시간) 기준으로 서울 리전의 AL2023 라이브 패치 저장소에 있는 공지 405건 가운데 CVE-2026-145930을 다룬 것은 0건입니다(arm64와 x86_64 모두). 나중에 나올 수도 있으니 [CVE 페이지](https://explore.alas.aws.amazon.com/CVE-2026-145930.html)나 저장소의 공지를 직접 세는 [livepatch-feed.py](/assets/data/running-kernel-after-patch/scripts/livepatch-feed.py)로 다시 확인하세요. 8장의 판정 스크립트는 이미 설치된 라이브 패치만 봅니다.
+**이 CVE의 라이브 패치는 없습니다.** 12월 24일 23시 7분(한국 시간) 기준으로 서울 리전의 AL2023 라이브 패치 저장소에 있는 공지 405건 가운데 CVE-2026-145930을 다룬 것은 0건입니다(arm64와 x86_64 모두). 나중에 나올 수도 있으니 [CVE 페이지](https://explore.alas.aws.amazon.com/CVE-2026-145930.html)나 저장소의 공지를 직접 세는 [livepatch-feed.py](/assets/data/running-kernel-after-patch/scripts/livepatch-feed.py)로 다시 확인하세요(`python3 livepatch-feed.py CVE-2026-145930`). 8장의 판정 스크립트는 이미 설치된 라이브 패치만 봅니다.
 
 그런데 켜 보면 **무언가 설치되기는 합니다.**
 
@@ -253,7 +253,7 @@ aws ssm get-parameter --name /aws/service/eks/optimized-ami/1.35/amazon-linux-20
 aws eks update-nodegroup-version --cluster-name <클러스터> --nodegroup-name <노드 그룹> --release-version 1.35.12-20261220
 ```
 
-AMI **v20261216은 수정 전, v20261220은 수정 후**입니다. 1.35의 두 AMI로 노드를 띄워 변경 기록으로 확인했습니다. 12월 24일 21시 42분(한국 시간)에 GitHub의 Latest 표시와 서울 리전의 SSM 권장값(1.33~1.37)은 모두 20261220이었습니다. 이 표시는 바뀔 수 있으니 직접 조회하세요.
+AMI **v20261216은 수정 전, v20261220은 수정 후**입니다. 1.35의 두 AMI로 노드를 띄워 변경 기록으로 확인했습니다. 12월 24일 23시 29분(한국 시간)에 GitHub의 Latest 표시와 서울 리전의 SSM 권장값(1.33~1.37)은 모두 20261220이었습니다. 이 표시는 바뀔 수 있으니 직접 조회하세요.
 
 Bottlerocket을 쓴다면 [1.72.0](https://github.com/bottlerocket-os/bottlerocket/releases/tag/v1.72.0) 릴리스 노트에 이 CVE의 수정이 적혀 있습니다. 이번에 시험하지는 않았습니다.
 
@@ -272,7 +272,7 @@ PDB는 "한꺼번에 이만큼은 내리지 말라"는 약속입니다. 이번�
 
 반대로 PDB가 너무 빡빡하면 교체가 멈춥니다. 복제본이 하나인데 `minAvailable: 1`이면 내릴 수 있는 Pod가 없습니다. AWS 문서는 Pod가 15분 안에 노드를 떠나지 못하면 강제 옵션이 없는 업데이트가 `PodEvictionFailure`로 [실패한다고](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html) 설명합니다. 이 경우는 시험하지 않았습니다.
 
-교체 중에는 노드가 잠시 늘어납니다. 이번에는 가용 영역 하나만 쓰는 두 대짜리 노드 그룹이 네 대까지 늘었습니다. AWS [문서](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html)에 따르면 **가용 영역 수의 2배**와 `maxUnavailable` 중 큰 값까지 더 늘 수 있습니다. 가용 영역 세 개를 쓰면 여섯 대까지입니다. 서브넷의 남은 IP와 인스턴스 한도를 먼저 확인하세요.
+교체 중에는 노드가 잠시 늘어납니다. 이번에는 가용 영역 하나만 쓰는 두 대짜리 노드 그룹이 네 대까지 늘었습니다. AWS [문서](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html)에 따르면 **가용 영역 수의 2배**와 `maxUnavailable` 중 큰 값까지 더 늘 수 있습니다. 가용 영역이 세 개면 **원래 노드에 더해** 최대 여섯 대가 잠시 더 뜹니다(`maxUnavailable`이 6 이하일 때). 서브넷의 남은 IP와 인스턴스 한도를 먼저 확인하세요.
 
 <div class="callout"><strong>확인 문제 3</strong>보안팀이 "모든 이미지를 최신으로 다시 빌드해 배포했으니 커널 취약점도 해결됐다"고 합니다. 무엇을 보여 주면 될까요?
 <details><summary>정답 보기</summary><code>kubectl get nodes</code>의 <code>KERNEL</code> 열입니다. 배포 전과 같다면 커널은 그대로입니다. 이미지가 아니라 노드의 AMI를 바꿔야 합니다.</details></div>
@@ -349,7 +349,7 @@ Dirty Wrap처럼 로컬 코드 실행이 필요한 결함은 **누가 이 서버
 
 이쪽도 **업데이트 설치는 지금** 해 두는 편이 좋습니다. 설치만으로는 고쳐지지 않지만, 다음 재부팅이 곧 수정이 됩니다. 대신 재부팅 날짜를 함께 적어 두세요. 날짜 없는 "나중에"가 이 글의 첫 장면을 만듭니다.
 
-당장 재부팅할 수 없는 급한 서버라면, [2장](#case)의 공개 글에 `tls` 모듈을 아예 불러오지 못하게 막는 임시 조치가 있습니다. kTLS를 쓰는 프로그램에 영향을 줄 수 있고, 그 명령은 네트워크 카드를 묶는 `bonding` 모듈도 함께 내리므로 그대로 복사하면 안 됩니다. 이번에 시험하지 않았습니다. 재부팅을 대신하지는 못합니다.
+당장 재부팅할 수 없는 급한 서버라면, [2장](#case)의 공개 글에 `tls` 모듈을 아예 불러오지 못하게 막는 임시 조치가 있습니다. kTLS를 쓰는 프로그램에 영향을 줄 수 있고, 그 명령은 네트워크 카드를 묶는 `bonding` 모듈도 함께 내립니다. 본딩을 쓰는 서버에서는 네트워크가 끊길 수 있으니, 쓰는지 먼저 확인하세요. 이번에 시험하지 않았습니다. 재부팅을 대신하지는 못합니다.
 
 ### 재부팅 전에 볼 것
 
