@@ -1,0 +1,14 @@
+# The load generator and an Amazon Linux container (to try kernel-check.py inside a container) stay on the tools node.
+apiVersion: v1
+kind: Pod
+metadata: {name: load}
+spec:
+  nodeSelector: {role: tools}
+  automountServiceAccountToken: false
+  restartPolicy: Never
+  volumes: [{name: scripts, configMap: {name: scripts}}]
+  containers:
+  - name: load
+    image: public.ecr.aws/docker/library/python:3.13-alpine
+    command: [python3, -u, /scripts/load.py, "20", /tmp/load.jsonl, web, single]
+    volumeMounts: [{name: scripts, mountPath: /scripts}]

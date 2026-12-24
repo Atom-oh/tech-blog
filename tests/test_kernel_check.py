@@ -1,0 +1,97 @@
+"""kernel-check.py must never answer "수정됨" without proof. All system commands are fakes; no network or AWS call is made."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+LAB = Path(__file__).resolve().parents[1] / "assets/data/running-kernel-after-patch/scripts"
+OLD, NEW = "6.1.193-244.421.amzn2023", "6.1.193-244.422.amzn2023"
+FAKE = r'''#!/usr/bin/env python3
+import json, os, sys
+s = json.load(open(os.environ["FAKE_STATE"])); cmd = os.path.basename(sys.argv[0]); a = sys.argv[1:]
+if cmd == "uname": print(s["running"])
+elif cmd == "grubby": print("/boot/vmlinuz-" + s["boot"])
+elif cmd == "dnf":
+    if s.get("dnf_fails"): sys.exit("Error: Failed to download metadata")
+    if "--releasever=latest" in a: print("\n".join(s["advisories"]))
+elif cmd == "rpm":
+    if "-ql" in a: print("\n".join(s.get("modules", [])))
+    else:
+        q = a[-1]; hit = [p for p in s["packages"] if p[0] == q or ("-f" in a and q == "/boot/vmlinuz-" + p[2] + "-" + p[3] + ".aarch64")]
+        if not hit: sys.exit("not installed")
+        for p in hit: print(*p)
+'''
+AMZN = 'NAME="Amazon Linux"\nVERSION="2023"\nID="amzn"\nVERSION_ID="2023"\n'
+
+
+def kernel(build, name="kernel"):
+    version, release = build.split("-")
+    return [name, "1", version, release]
+
+
+class KernelCheckTests(unittest.TestCase):
+    def check(self, running=OLD, installed=(OLD,), advisories=None, name="kernel", os_release=AMZN, sysfs=None, extra=(), boot=None, **state):
+        rows = [f"i ALAS2023-2026-3658 Important/Sec. kernel-1:{NEW}.aarch64"] if advisories is None else advisories
+        state.update(running=running + ".aarch64", advisories=rows, packages=[kernel(b, name) for b in installed] + list(extra),
+                     boot=(boot or (installed[-1] if installed else OLD)) + ".aarch64")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "bin").mkdir(); (root / "etc").mkdir(); (root / "etc/os-release").write_text(os_release)
+            for c in ("uname", "grubby", "dnf", "rpm"):
+                (root / "bin" / c).write_text(FAKE); (root / "bin" / c).chmod(0o755)
+            for path, value in (sysfs or {}).items():
+                f = root / "sys/kernel/livepatch" / path; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(value)
+            (root / "state.json").write_text(json.dumps(state))
+            env = {**os.environ, "PATH": f"{root}/bin{os.pathsep}{os.environ['PATH']}", "FAKE_STATE": str(root / "state.json"), "KERNEL_CHECK_ROOT": str(root)}
+            p = subprocess.run([sys.executable, str(LAB / "kernel-check.py"), "CVE-2026-145930", "--json"], env=env, capture_output=True, text=True, timeout=30)
+            result = json.loads(p.stdout); result["exit"] = p.returncode
+            return result
+
+    def assertVerdict(self, result, verdict, code):
+        self.assertEqual((result["verdict"], result["exit"]), (verdict, code), result)
+
+    def test_not_updated(self):
+        self.assertVerdict(self.check(), "업데이트 필요", 20)
+
+    def test_installed_but_not_rebooted_even_though_dnf_marks_the_advisory_installed(self):
+        r = self.check(installed=(OLD, NEW)); self.assertVerdict(r, "재부팅 필요", 10); self.assertEqual(r["notes"], [])
+
+    def test_warns_when_the_next_boot_would_still_use_the_old_kernel(self):
+        r = self.check(installed=(OLD, NEW), boot=OLD); self.assertVerdict(r, "재부팅 필요", 10); self.assertIn("수정 빌드가 아님", r["notes"][0])
+
+    def test_rebooted_into_the_fix_or_a_later_build(self):
+        for running in (NEW, "6.1.193-244.1000.amzn2023", "6.1.200-1.1.amzn2023"):
+            self.assertVerdict(self.check(running=running, installed=(OLD, running)), "수정됨", 0)
+
+    def test_build_numbers_are_compared_as_numbers(self):
+        self.assertVerdict(self.check(running="6.1.193-244.99.amzn2023", installed=("6.1.193-244.99.amzn2023",)), "업데이트 필요", 20)
+
+    def test_other_kernel_streams_are_never_compared(self):
+        r = self.check(running="6.12.120-145.219.amzn2023", installed=("6.12.120-145.219.amzn2023",), name="kernel6.12")
+        self.assertVerdict(r, "판단 불가", 30)          # 6.12 > 6.1.193, yet the 6.1 advisory proves nothing about it
+
+    def test_missing_evidence_is_unknown_not_fixed(self):
+        cases = {"no advisory": dict(running=NEW, installed=(NEW,), advisories=[]), "dnf fails": dict(running=NEW, installed=(NEW,), dnf_fails=True),
+                 "other distribution or container": dict(running=NEW, installed=(NEW,), os_release='ID="alpine"\n'),
+                 "kernel package not on this system": dict(running=NEW, installed=()), "unreadable advisory row": dict(running=NEW, installed=(NEW,), advisories=["ALAS2023-2026-3658 Important/Sec. garbage"])}
+        for name, case in cases.items():
+            with self.subTest(name): self.assertVerdict(self.check(**case), "판단 불가", 30)
+
+    LP = dict(extra=[["kernel-livepatch-6.1.193-244.421", "1", "1.0", "1.amzn2023"]], modules=["/var/lib/kpatch/x/livepatch-CVE-2026-145930.ko"])
+    LP_ROW = "i ALAS2023LIVEPATCH-2026-999 Important/Sec. kernel-livepatch-6.1.193-244.421-1:1.0-1.amzn2023.aarch64"
+    ON = {"livepatch_CVE_2026_145930/enabled": "1\n", "livepatch_CVE_2026_145930/transition": "0\n"}
+    KROW = f"ALAS2023-2026-3658 Important/Sec. kernel-1:{NEW}.aarch64"
+
+    def test_live_patch_counts_only_when_announced_for_this_cve_and_active(self):
+        self.assertVerdict(self.check(advisories=[self.KROW, self.LP_ROW], sysfs=self.ON, **self.LP), "수정됨", 0)
+        off = {**self.ON, "livepatch_CVE_2026_145930/enabled": "0\n"}; moving = {**self.ON, "livepatch_CVE_2026_145930/transition": "1\n"}
+        for name, rows, sysfs in (("another CVE", [self.KROW], self.ON), ("not loaded", [self.KROW, self.LP_ROW], {}), ("disabled", [self.KROW, self.LP_ROW], off),
+                                  ("still in transition", [self.KROW, self.LP_ROW], moving), ("newer live patch needed", [self.KROW, self.LP_ROW.replace("1.0-1", "1.0-2")], self.ON)):
+            with self.subTest(name): self.assertVerdict(self.check(advisories=rows, sysfs=sysfs, **self.LP), "업데이트 필요", 20)
+
+
+if __name__ == "__main__":
+    unittest.main()

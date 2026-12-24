@@ -1,0 +1,10 @@
+# kernel-check.py inside an application container
+실행 중인 커널: 6.12.120-145.219.amzn2023.aarch64
+설치된 커널: -
+공지의 수정 빌드: -
+라이브 패치: -
+
+판정: 판단 불가
+이유: Amazon Linux 2023이 아님 (컨테이너 안이라면 노드에서 실행하세요)
+command terminated with exit code 30
+exit=30

@@ -1,0 +1,166 @@
+#!/usr/bin/python3
+"""이 서버에서 실행 중인 커널이 특정 CVE의 수정을 포함하는지 판정합니다. (Amazon Linux 2023 전용)
+
+사용법: sudo python3 kernel-check.py CVE-2026-145930 [--json] [--releasever latest]
+종료 코드: 0 수정됨 / 10 재부팅 필요 / 20 업데이트 필요 / 30 판단 불가
+
+패키지, 설정, 커널을 바꾸지 않습니다. dnf가 공지 목록을 받아 자기 캐시에 저장하는 것이 유일한 쓰기입니다.
+확신할 근거가 하나라도 없으면 "수정됨"이 아니라 "판단 불가"로 답합니다.
+"""
+import argparse, json, os, re, subprocess, sys
+
+ROOT = os.environ.get("KERNEL_CHECK_ROOT", "")          # 시험할 때만 바꿉니다
+CODES = {"수정됨": 0, "재부팅 필요": 10, "업데이트 필요": 20, "판단 불가": 30}
+
+
+class Unknown(Exception):
+    """판정에 필요한 근거를 얻지 못함"""
+
+
+def run(*cmd):
+    try:
+        p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, timeout=180,
+                           env={**os.environ, "LC_ALL": "C"})
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise Unknown(f"{cmd[0]} 실행 실패: {e}")
+    return p.returncode, p.stdout, p.stderr
+
+
+def read(path):
+    try:
+        with open(ROOT + path) as f: return f.read().strip()
+    except OSError:
+        return None
+
+
+def vercmp(a, b):
+    """rpm의 버전 비교 규칙. 숫자는 숫자로 비교합니다(244.99 < 244.422)."""
+    if a == b: return 0
+    x, y = (re.findall(r"\d+|[a-zA-Z]+|~|\^", s) for s in (a, b))
+    for i in range(max(len(x), len(y))):
+        p, q = (s[i] if i < len(s) else None for s in (x, y))
+        if p == q: continue
+        for m, less in (("~", True), ("^", False)):     # ~는 빈 문자열보다 작고, ^는 빈 문자열보다 크지만 다른 글자보다 작음
+            if p == m: return -1 if less or q is not None else 1
+            if q == m: return 1 if less or p is not None else -1
+        if p is None: return -1
+        if q is None: return 1
+        if p.isdigit() != q.isdigit(): return 1 if p.isdigit() else -1
+        if p.isdigit(): p, q = int(p), int(q)
+        if p != q: return 1 if p > q else -1
+    return 0
+
+
+def evrcmp(a, b):
+    for p, q in zip(a, b):
+        c = vercmp(p, q)
+        if c: return c
+    return 0
+
+
+def show(evr): return f"{evr[1]}-{evr[2]}"
+
+
+def nevra(text):
+    m = re.fullmatch(r"(.+)-(?:(\d+):)?([^-:]+)-([^-]+)\.([^.]+)", text)
+    if not m: raise Unknown(f"패키지 이름을 해석하지 못함: {text}")
+    return m[1], (m[2] or "0", m[3], m[4])
+
+
+def packages(*query):
+    """rpm 조회 결과를 (이름, EVR) 목록으로. 없으면 빈 목록."""
+    rc, out, _ = run("rpm", "-q", "--qf", r"%{NAME} %{EPOCHNUM} %{VERSION} %{RELEASE}\n", *query)
+    return [(f[0], tuple(f[1:])) for f in (l.split() for l in out.splitlines()) if len(f) == 4] if rc == 0 else []
+
+
+def advisories(cve, releasever):
+    """공지에 적힌 (공지 번호, 패키지 이름, 수정 EVR). 잠긴 저장소에는 새 공지가 없으므로 releasever를 꼭 넘깁니다."""
+    rc, out, err = run("dnf", "-q", f"--releasever={releasever}", "updateinfo", "list", "all", "--cve", cve)
+    if rc: raise Unknown("dnf에서 공지를 읽지 못함: " + (err.strip().splitlines() or ["원인 모름"])[-1][:200])
+    rows = []
+    for l in out.splitlines():
+        f = l.split()
+        if f and f[0] == "i": f = f[1:]                 # i = 설치된 적 있음. "실행 중"이라는 뜻이 아니므로 쓰지 않음
+        if len(f) == 3 and f[0].startswith("ALAS"): rows.append((f[0], *nevra(f[2])))
+    return rows
+
+
+def livepatch(release, rows):
+    """이 CVE를 고친다고 공지된 라이브 패치가 지금 커널에 실제로 걸려 있는지. (적용됨, 설명)"""
+    name = "kernel-livepatch-" + re.sub(r"\.amzn2023\.[^.]+$", "", release)
+    have = packages(name)
+    fixes = [(a, evr) for a, n, evr in rows if n == name]
+    if not have: return False, "이 커널용 라이브 패치가 설치돼 있지 않음"
+    evr = max_evr([e for _, e in have])
+    if not fixes and evr[2].split(".")[0] == "0": return False, f"{name} {show(evr)}는 패치가 들어 있지 않은 빈 패키지"
+    if not fixes: return False, f"{name} 설치됨, 그러나 이 CVE를 고친다는 공지는 없음"
+    adv, need = next(f for f in fixes if f[1] == max_evr([e for _, e in fixes]))
+    if evrcmp(evr, need) < 0: return False, f"{name} {show(evr)}는 {adv}의 {show(need)}보다 낮음"
+    _, out, _ = run("rpm", "-ql", name)
+    mods = [os.path.basename(p)[:-3].replace("-", "_") for p in out.split() if p.endswith(".ko")]
+    off = [m for m in mods if (read(f"/sys/kernel/livepatch/{m}/enabled"), read(f"/sys/kernel/livepatch/{m}/transition")) != ("1", "0")]
+    if not mods or off: return False, f"{adv} 패키지는 있지만 커널에 걸려 있지 않음: {', '.join(off) or name}"
+    return True, f"{adv} 적용 중 ({', '.join(mods)})"
+
+
+def max_evr(evrs):
+    best = evrs[0]
+    for e in evrs[1:]:
+        if evrcmp(e, best) > 0: best = e
+    return best
+
+
+def check(cve, releasever):
+    r = {"cve": cve, "running": os.uname().release if not ROOT else run("uname", "-r")[1].strip(), "installed": [], "fixed_build": None,
+         "advisory": None, "livepatch": None, "notes": []}
+    try:
+        osr = read("/etc/os-release") or ""
+        if not (re.search(r'^ID="?amzn"?$', osr, re.M) and re.search(r'^VERSION_ID="?2023"?$', osr, re.M)):
+            raise Unknown("Amazon Linux 2023이 아님 (컨테이너 안이라면 노드에서 실행하세요)")
+        owner = packages("-f", f"/boot/vmlinuz-{r['running']}")
+        if len(owner) != 1: raise Unknown("실행 중인 커널이 이 시스템의 rpm 패키지가 아님 (컨테이너 안이거나, 직접 만든 커널이거나, 패키지가 지워짐)")
+        stream, running = owner[0]                      # kernel, kernel6.12, kernel6.18 중 하나. 서로 다른 줄기는 비교하지 않음
+        r["stream"] = stream
+        installed = [e for _, e in packages(stream)]
+        r["installed"] = [show(e) for e in installed]
+        rows = advisories(cve, releasever)
+        fix = [(a, evr) for a, n, evr in rows if n == stream]
+        if not fix: raise Unknown(f"{stream} 패키지에 대한 {cve} 공지를 찾지 못함 (영향이 없거나, CVE 번호가 틀렸거나, 아직 공지 전)")
+        need = max_evr([e for _, e in fix])
+        r["advisory"], r["fixed_build"] = next(a for a, e in fix if e == need), show(need)
+        patched, r["livepatch"] = livepatch(r["running"], rows)
+        if evrcmp(running, need) >= 0: r["verdict"] = "수정됨"; r["reason"] = "실행 중인 커널이 공지의 수정 빌드와 같거나 더 새 빌드"
+        elif patched: r["verdict"] = "수정됨"; r["reason"] = "커널 빌드는 옛것이지만 이 CVE의 라이브 패치가 적용 중"
+        elif installed and evrcmp(max_evr(installed), need) >= 0:
+            r["verdict"] = "재부팅 필요"; r["reason"] = "수정 빌드는 디스크에 있지만 메모리에서는 옛 커널이 실행 중"
+            rc, boot, _ = run("grubby", "--default-kernel") if os.geteuid() == 0 or ROOT else (1, "", "")
+            nxt = packages("-f", boot.strip()) if rc == 0 and boot.strip() else []
+            if not nxt: r["notes"].append("다음 부팅에 쓸 커널을 확인하지 못함 (root로 실행하면 확인)")
+            elif nxt[0][0] != stream or evrcmp(nxt[0][1], need) < 0: r["notes"].append(f"주의: 다음 부팅에 쓸 커널이 수정 빌드가 아님: {boot.strip()}")
+        else: r["verdict"] = "업데이트 필요"; r["reason"] = "수정 빌드가 디스크에도 없음"
+        if r["verdict"] == "업데이트 필요":
+            if os.path.isdir(ROOT + "/etc/eks"): r["notes"].append("EKS 노드입니다. 노드 안에서 dnf로 올리지 말고 수정된 AMI로 노드를 교체하세요")
+            elif read("/etc/dnf/vars/releasever") != "latest":
+                r["notes"].append("저장소 버전이 고정돼 있으면 dnf update만으로는 수정 빌드가 보이지 않음. dnf upgrade --releasever=<새 버전>을 쓰세요")
+    except Unknown as e:
+        r["verdict"], r["reason"] = "판단 불가", str(e)
+    return r
+
+
+def main():
+    p = argparse.ArgumentParser(description="실행 중인 커널이 CVE 수정을 포함하는지 판정 (Amazon Linux 2023)")
+    p.add_argument("cve"); p.add_argument("--json", action="store_true"); p.add_argument("--releasever", default="latest")
+    a = p.parse_args()
+    if not re.fullmatch(r"CVE-\d{4}-\d{4,}", a.cve): p.error("CVE-2026-145930 형식으로 적어 주세요")
+    r = check(a.cve, a.releasever)
+    if a.json: print(json.dumps(r, ensure_ascii=False))
+    else:
+        for k, v in (("실행 중인 커널", r["running"]), ("설치된 커널", ", ".join(r["installed"]) or "-"), ("공지의 수정 빌드", f"{r['fixed_build']} ({r['advisory']})" if r["fixed_build"] else "-"),
+                     ("라이브 패치", r["livepatch"] or "-")): print(f"{k}: {v}")
+        print(f"\n판정: {r['verdict']}\n이유: {r['reason']}")
+        for n in r["notes"]: print("참고:", n)
+    return CODES[r["verdict"]]
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,41 @@
+### uname -r
+6.12.120-145.220.amzn2023.aarch64
+### cat /proc/sys/kernel/random/boot_id
+5c7e3ee6-35a5-497a-9d37-918b0752d54c
+### rpm -q kernel
+package kernel is not installed
+### rpm -qa 'kernel*' | grep -E '^kernel[0-9.]*-[0-9]' | sort -V
+kernel6.12-6.12.120-145.220.amzn2023.aarch64
+### rpm -q system-release
+system-release-2023.12.20261219-0.amzn2023.noarch
+### for k in $(rpm -qa 'kernel*' | grep -E '^kernel(6\.1[28])?-6'); do echo $k $(rpm -q --changelog $k | grep -c 'set the copy cursor before cloning plaintext'); done
+kernel6.12-6.12.120-145.220.amzn2023.aarch64 1
+### dnf versionlock list
+Last metadata expiration check: 0:05:16 ago on Thu Dec 24 13:48:35 2026.
+kernel-srpm-macros-0:1.0-14.amzn2023.0.3.*
+kernel6.12-1:6.12.120-145.220.amzn2023.*
+kernel-livepatch-repo-s3-0:2023.12.20261219-0.amzn2023.*
+kernel6.12-devel-1:6.12.120-145.220.amzn2023.*
+kernel6.12-headers-1:6.12.120-145.220.amzn2023.*
+amazon-ec2-net-utils-0:2.7.7-1.amzn2023.0.1.*
+containerd-0:2.3.7-1.amzn2023.0.5.*
+### dnf -q updateinfo list --security
+### dnf -q --releasever=latest updateinfo list all --cve CVE-2026-145930
+i ALAS2023-2026-3660 Important/Sec. kernel6.12-1:6.12.120-145.220.amzn2023.aarch64
+i ALAS2023-2026-3660 Important/Sec. kernel6.12-devel-1:6.12.120-145.220.amzn2023.aarch64
+i ALAS2023-2026-3660 Important/Sec. kernel6.12-headers-1:6.12.120-145.220.amzn2023.aarch64
+### needs-restarting -r
+bash: line 1: needs-restarting: command not found
+### lsmod | grep -w ^tls
+### python3 /opt/kernel-check.py CVE-2026-145930
+실행 중인 커널: 6.12.120-145.220.amzn2023.aarch64
+설치된 커널: 6.12.120-145.220.amzn2023
+공지의 수정 빌드: 6.12.120-145.220.amzn2023 (ALAS2023-2026-3660)
+라이브 패치: 이 커널용 라이브 패치가 설치돼 있지 않음
+
+판정: 수정됨
+이유: 실행 중인 커널이 공지의 수정 빌드와 같거나 더 새 빌드
+exit=0
+### python3 /opt/kernel-check.py CVE-2026-145930 --json
+{"cve": "CVE-2026-145930", "running": "6.12.120-145.220.amzn2023.aarch64", "installed": ["6.12.120-145.220.amzn2023"], "fixed_build": "6.12.120-145.220.amzn2023", "advisory": "ALAS2023-2026-3660", "livepatch": "이 커널용 라이브 패치가 설치돼 있지 않음", "notes": [], "stream": "kernel6.12", "verdict": "수정됨", "reason": "실행 중인 커널이 공지의 수정 빌드와 같거나 더 새 빌드"}
+	

@@ -1,0 +1,37 @@
+{"kind": "fail", "service": "single", "t": 1798118982.7319489, "after_ms": 1, "error": "ConnectionResetError"}
+{"kind": "fail", "service": "single", "t": 1798118982.7812393, "after_ms": 1, "error": "ConnectionRefusedError"}
+{"kind": "fail", "service": "single", "t": 1798118982.831538, "after_ms": 1, "error": "ConnectionRefusedError"}
+{"kind": "fail", "service": "single", "t": 1798118982.881901, "after_ms": 1, "error": "ConnectionRefusedError"}
+{"kind": "fail", "service": "single", "t": 1798118982.9313545, "after_ms": 1, "error": "ConnectionRefusedError"}
+{"kind": "fail", "service": "single", "t": 1798118983.0814087, "after_ms": 0, "error": "ConnectionRefusedError"}
+{"kind": "fail", "service": "single", "t": 1798118983.1318321, "after_ms": 0, "error": "ConnectionRefusedError"}
+{"kind": "fail", "service": "single", "t": 1798118983.1813283, "after_ms": 0, "error": "ConnectionRefusedError"}
+{"kind": "fail", "service": "single", "t": 1798118983.2316172, "after_ms": 0, "error": "ConnectionRefusedError"}
+{"kind": "fail", "service": "single", "t": 1798118983.2819304, "after_ms": 0, "error": "ConnectionRefusedError"}
+{"kind": "fail", "service": "single", "t": 1798118983.3313684, "after_ms": 0, "error": "ConnectionRefusedError"}
+{"kind": "fail", "service": "single", "t": 1798118982.9818516, "after_ms": 1000, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118983.031255, "after_ms": 1001, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118984.0835128, "after_ms": 1, "error": "ConnectionRefusedError"}
+{"kind": "fail", "service": "single", "t": 1798118983.3817377, "after_ms": 1000, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118983.4320834, "after_ms": 1001, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118983.4817595, "after_ms": 1001, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118983.531381, "after_ms": 1001, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118983.5820186, "after_ms": 1000, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118983.6316776, "after_ms": 1000, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118983.6821196, "after_ms": 1001, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118983.7315617, "after_ms": 1000, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118983.7811496, "after_ms": 1001, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118983.831413, "after_ms": 1001, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118983.8819652, "after_ms": 1000, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118983.9313986, "after_ms": 1001, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118983.9818041, "after_ms": 1000, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118984.0323083, "after_ms": 1000, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798118984.1317542, "after_ms": 1000, "error": "TimeoutError"}
+{"kind": "fail", "service": "single", "t": 1798119083.2818112, "after_ms": 1000, "error": "TimeoutError"}
+{"kind": "total", "rps": 20.0, "requests_per_service": 12892, "start": 1798118757.9804635, "end": 1798119402.5816584}
+{"kind": "ok", "service": "web", "pod": "web-58d986c88f-txql9", "python": "3.14.11", "kernel": "6.12.120-145.219.amzn2023.aarch64", "boot_id": "e40dbc7a-762e-44b5-9bc5-4d7237ccf7ec", "first": 1798118757.9806314, "last": 1798119204.2315602, "n": 4500}
+{"kind": "ok", "service": "single", "pod": "single-5849c59c58-lflzv", "python": "3.14.11", "kernel": "6.12.120-145.219.amzn2023.aarch64", "boot_id": "10b1b1a5-ca63-407b-a8b7-cdcf10528bec", "first": 1798118757.9810014, "last": 1798118982.681261, "n": 4495}
+{"kind": "ok", "service": "web", "pod": "web-58d986c88f-nzmj7", "python": "3.14.11", "kernel": "6.12.120-145.219.amzn2023.aarch64", "boot_id": "e40dbc7a-762e-44b5-9bc5-4d7237ccf7ec", "first": 1798118758.0314262, "last": 1798119143.8811138, "n": 3921}
+{"kind": "ok", "service": "single", "pod": "single-5849c59c58-5hll8", "python": "3.14.11", "kernel": "6.12.120-145.220.amzn2023.aarch64", "boot_id": "ba9d515c-9ac3-4ce6-a1ec-107d94cee75e", "first": 1798118984.181361, "last": 1798119402.5320399, "n": 8367}
+{"kind": "ok", "service": "web", "pod": "web-58d986c88f-2drpt", "python": "3.14.11", "kernel": "6.12.120-145.220.amzn2023.aarch64", "boot_id": "a3c23cfd-1465-4a12-b2f8-5fd76c3266ea", "first": 1798119150.5316112, "last": 1798119402.5317338, "n": 2545}
+{"kind": "ok", "service": "web", "pod": "web-58d986c88f-j4wdn", "python": "3.14.11", "kernel": "6.12.120-145.220.amzn2023.aarch64", "boot_id": "ba9d515c-9ac3-4ce6-a1ec-107d94cee75e", "first": 1798119206.980935, "last": 1798119402.0809002, "n": 1926}

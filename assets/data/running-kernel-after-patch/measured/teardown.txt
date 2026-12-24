@@ -1,0 +1,23 @@
+2026-12-24T13:56:54Z delete nodegroup kernelpatch-lab-tools: DELETING
+2026-12-24T14:05:08Z nodegroup kernelpatch-lab-tools NOT_FOUND (ResourceNotFoundException)
+2026-12-24T14:05:09Z delete cluster: 
+aws: [ERROR]: An error occurred (ResourceInUseException) when calling the DeleteCluster operation: Cannot delete because cluster kernelpatch-lab currently has an update in progress
+
+Additional error details:
+clusterName: kernelpatch-lab
+2026-12-24T14:05:09Z terminate 1 instances
+2026-12-24T14:10:41Z delete cluster: DELETING 
+2026-12-24T14:14:09Z cluster NOT_FOUND (ResourceNotFoundException)
+2026-12-24T14:14:40Z instances (not terminated) none
+2026-12-24T14:14:41Z volumes none
+2026-12-24T14:14:42Z network-interfaces none
+2026-12-24T14:14:42Z node-interfaces none
+2026-12-24T14:14:43Z cluster-interfaces none
+2026-12-24T14:14:44Z security-groups none
+2026-12-24T14:14:45Z cluster-security-groups none
+2026-12-24T14:14:45Z log-groups none
+2026-12-24T14:14:46Z launch-template NOT_FOUND (InvalidLaunchTemplateName.NotFoundException)
+2026-12-24T14:14:47Z role kernelpatch-lab-cluster NOT_FOUND (NoSuchEntity)
+2026-12-24T14:14:48Z role kernelpatch-lab-node NOT_FOUND (NoSuchEntity)
+2026-12-24T14:14:52Z role kernelpatch-lab-ec2 NOT_FOUND (NoSuchEntity)
+2026-12-24T14:14:53Z instance-profile NOT_FOUND (NoSuchEntity)
