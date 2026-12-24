@@ -284,8 +284,8 @@
   ],
   "upgrade_s": {
    "n": 5,
-   "median": 28.2,
-   "min": 27.7,
+   "median": 28.23,
+   "min": 27.66,
    "max": 29.9
   },
   "reboot_to_fixed_response_s": {
@@ -492,9 +492,9 @@
   ],
   "enable_and_apply_s": {
    "n": 5,
-   "median": 30.6,
-   "min": 30.2,
-   "max": 30.7
+   "median": 30.63,
+   "min": 30.25,
+   "max": 30.73
   }
  },
  "c2": {
@@ -511,7 +511,7 @@
      "verdict_other_cve": "업데이트 필요",
      "dnf_update_nothing_to_do": true,
      "dnf_default_lists_kernel_advisory": false,
-     "dnf_latest_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
      "needs_restarting_says_reboot": false,
      "livepatch_loaded": [],
      "tls_module_loaded": false,
@@ -526,7 +526,7 @@
      "verdict_other_cve": "수정됨",
      "dnf_update_nothing_to_do": true,
      "dnf_default_lists_kernel_advisory": false,
-     "dnf_latest_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
      "needs_restarting_says_reboot": false,
      "livepatch_loaded": [
       "livepatch_CVE_2026_98432 [enabled]",
@@ -550,7 +550,7 @@
      "verdict_other_cve": "업데이트 필요",
      "dnf_update_nothing_to_do": true,
      "dnf_default_lists_kernel_advisory": false,
-     "dnf_latest_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
      "needs_restarting_says_reboot": false,
      "livepatch_loaded": [],
      "tls_module_loaded": false,
@@ -565,7 +565,7 @@
      "verdict_other_cve": "수정됨",
      "dnf_update_nothing_to_do": true,
      "dnf_default_lists_kernel_advisory": false,
-     "dnf_latest_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
      "needs_restarting_says_reboot": false,
      "livepatch_loaded": [
       "livepatch_CVE_2026_98432 [enabled]",
@@ -589,7 +589,7 @@
      "verdict_other_cve": "업데이트 필요",
      "dnf_update_nothing_to_do": true,
      "dnf_default_lists_kernel_advisory": false,
-     "dnf_latest_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
      "needs_restarting_says_reboot": false,
      "livepatch_loaded": [],
      "tls_module_loaded": false,
@@ -604,7 +604,7 @@
      "verdict_other_cve": "수정됨",
      "dnf_update_nothing_to_do": true,
      "dnf_default_lists_kernel_advisory": false,
-     "dnf_latest_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
      "needs_restarting_says_reboot": false,
      "livepatch_loaded": [
       "livepatch_CVE_2026_98432 [enabled]",
@@ -628,7 +628,7 @@
      "verdict_other_cve": "업데이트 필요",
      "dnf_update_nothing_to_do": true,
      "dnf_default_lists_kernel_advisory": false,
-     "dnf_latest_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
      "needs_restarting_says_reboot": false,
      "livepatch_loaded": [],
      "tls_module_loaded": false,
@@ -643,7 +643,7 @@
      "verdict_other_cve": "수정됨",
      "dnf_update_nothing_to_do": true,
      "dnf_default_lists_kernel_advisory": false,
-     "dnf_latest_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
      "needs_restarting_says_reboot": false,
      "livepatch_loaded": [
       "livepatch_CVE_2026_98432 [enabled]",
@@ -667,7 +667,7 @@
      "verdict_other_cve": "업데이트 필요",
      "dnf_update_nothing_to_do": true,
      "dnf_default_lists_kernel_advisory": false,
-     "dnf_latest_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
      "needs_restarting_says_reboot": false,
      "livepatch_loaded": [],
      "tls_module_loaded": false,
@@ -682,7 +682,7 @@
      "verdict_other_cve": "수정됨",
      "dnf_update_nothing_to_do": false,
      "dnf_default_lists_kernel_advisory": false,
-     "dnf_latest_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
      "needs_restarting_says_reboot": false,
      "livepatch_loaded": [
       "livepatch_CVE_2026_98432 [enabled]",
@@ -697,9 +697,9 @@
   ],
   "enable_and_apply_s": {
    "n": 5,
-   "median": 31.0,
-   "min": 29.9,
-   "max": 32.5
+   "median": 30.98,
+   "min": 29.85,
+   "max": 32.51
   }
  },
  "eks": {

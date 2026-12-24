@@ -85,6 +85,10 @@ class KernelCheckTests(unittest.TestCase):
     ON = {"livepatch_CVE_2026_145930/enabled": "1\n", "livepatch_CVE_2026_145930/transition": "0\n"}
     KROW = f"ALAS2023-2026-3658 Important/Sec. kernel-1:{NEW}.aarch64"
 
+    def test_empty_placeholder_live_patch_is_named_and_does_not_count(self):
+        r = self.check(advisories=[self.KROW], extra=[["kernel-livepatch-6.1.193-244.421", "1", "1.0", "0.amzn2023"]])
+        self.assertVerdict(r, "업데이트 필요", 20); self.assertIn("빈 패키지", json.dumps(r, ensure_ascii=False))
+
     def test_live_patch_counts_only_when_announced_for_this_cve_and_active(self):
         self.assertVerdict(self.check(advisories=[self.KROW, self.LP_ROW], sysfs=self.ON, **self.LP), "수정됨", 0)
         off = {**self.ON, "livepatch_CVE_2026_145930/enabled": "0\n"}; moving = {**self.ON, "livepatch_CVE_2026_145930/transition": "1\n"}

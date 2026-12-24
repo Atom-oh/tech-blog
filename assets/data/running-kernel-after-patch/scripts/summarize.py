@@ -9,13 +9,14 @@ FIX = {"kernel": "6.1.193-244.422", "eks": "6.12.120-145.220"}
 
 def stat(v):
     v = [x for x in v if x is not None]
-    return {"n": len(v), "median": round(statistics.median(v), 1), "min": round(min(v), 1), "max": round(max(v), 1)} if v else None
+    return {"n": len(v), "median": round(statistics.median(v), 2), "min": round(min(v), 2), "max": round(max(v), 2)} if v else None
 
 
 def phases(f): return {p["phase"]: p for part in L(f) for p in part}
 def verdict(p, k="check"): return json.loads(p["checks"][k]["out"])["verdict"]
 def out(p, k): return p["checks"][k]["out"]
-def lists_kernel(t): return any(" kernel-1:" in " " + l for l in t.splitlines())
+def lists_kernel(t):   # None: the saved output was cut at 60 lines, so a missing row proves nothing
+    return True if any(" kernel-1:" in " " + l for l in t.splitlines()) else None if len(t.splitlines()) >= 60 else False
 
 
 def ec2(kind):
