@@ -119,6 +119,13 @@ class KernelCheckTests(unittest.TestCase):
         r = self.check(running=NEW, installed=(NEW,), advisories=[self.KROW, f"ALAS2023-2026-3658 Important/Sec. {name}-1:1.0-0.amzn2023.aarch64"], extra=[[name, "1", "1.0", "0.amzn2023"]])
         self.assertVerdict(r, "수정됨", 0); self.assertIn("빈 패키지", r["livepatch"])
 
+    def test_loaded_patch_for_another_cve_is_not_proof_when_two_kernel_advisories_name_the_cve(self):
+        """Seen in the real metadata (CVE-2026-31456): the earlier kernel advisory lists its own empty 1.0-0 live patch, so any later live patch looked new enough."""
+        old, new, name = "6.12.88-119.157.amzn2023", "6.12.90-120.164.amzn2023", "kernel-livepatch-6.12.88-119.157"
+        rows = [f"i ALAS2023-2026-1753 Important/Sec. kernel6.12-1:{old}.aarch64", f"i ALAS2023-2026-1753 Important/Sec. {name}-1:1.0-0.amzn2023.aarch64", f"ALAS2023-2026-1816 Important/Sec. kernel6.12-1:{new}.aarch64"]
+        r = self.check(running=old, installed=(old,), name="kernel6.12", advisories=rows, extra=[[name, "1", "1.0", "8.amzn2023"]], modules=self.LP["modules"], sysfs=self.ON, files=self.SAME)
+        self.assertVerdict(r, "업데이트 필요", 20)
+
     def test_live_patch_counts_only_when_announced_for_this_cve_and_active(self):
         self.assertVerdict(self.check(advisories=[self.KROW, self.LP_ROW], sysfs=self.ON, files=self.SAME, **self.LP), "수정됨", 0)
         off = {**self.ON, "livepatch_CVE_2026_145930/enabled": "0\n"}; moving = {**self.ON, "livepatch_CVE_2026_145930/transition": "1\n"}
@@ -134,7 +141,7 @@ class KernelCheckTests(unittest.TestCase):
             for name, files in cases.items():
                 with self.subTest(name, installed=installed):
                     r = self.check(installed=installed, advisories=[self.KROW, self.LP_ROW], sysfs=self.ON, files=files, **self.LP)
-                    self.assertVerdict(r, "판단 불가", 30); self.assertIn("Build ID", r["notes"][0])
+                    self.assertVerdict(r, "판단 불가", 30); self.assertIn("Build ID", r["notes"][0]); self.assertEqual(len(r["notes"]), len(installed))
 
     def test_one_stale_module_among_several_is_enough_for_unknown(self):
         lp = {**self.LP, "modules": ["/" + self.KO, "/var/lib/kpatch/x/livepatch-other.ko"]}; on = {**self.ON, "livepatch_other/enabled": "1", "livepatch_other/transition": "0"}

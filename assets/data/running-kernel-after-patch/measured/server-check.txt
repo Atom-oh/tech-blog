@@ -1,6 +1,7 @@
-# kernel-check.py as published, run on one Amazon Linux 2023 server (t4g.small, arm64, Seoul, started from AMI 2023.12.20261029), 2026-12-24 UTC
+# kernel-check.py, run on one Amazon Linux 2023 server (t4g.small, arm64, Seoul, started from AMI 2023.12.20261029), 2026-12-24 UTC
 # States were visited in the order D, C, reboot into the old kernel, B, E, F, then A (fixed kernel removed again). Before that, an earlier draft of the script
 # gave the same verdicts in the natural order: before the update, after 'dnf update --advisory', after the reboot, after changing the default boot entry.
+# Changed after this run: live patch fixes are taken only from ALAS2023LIVEPATCH advisories, and one more hint next to an unproven live patch. See container-check.txt.
 ### [A] fixed kernel not installed
 $ uname -r; sudo grubby --default-kernel
 6.1.189-236.399.amzn2023.aarch64

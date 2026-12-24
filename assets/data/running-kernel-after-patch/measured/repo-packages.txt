@@ -32,3 +32,16 @@ kernel6.18-6.18.65-135.195.amzn2023: 0 (changelog lines: 200)
 # repositories unreachable (a proxy that refuses connections), empty cache: no output and exit code 0
 $ dnf -q --releasever=latest updateinfo list all --cve CVE-2026-145930
 exit=0
+
+# install script of the live patch package kernel-livepatch-6.1.189-236.399-1.0-2.amzn2023 (rpm -qp --scripts)
+postinstall scriptlet (using /bin/sh):
+systemctl restart kpatch.service >/dev/null 2>&1
+# WARNING WARNING WARNING
+# This might reload patches otherwise disabled by the admin
+# We don't support that use case, TBD in the future
+#postun does not work for kpatch.service, since we want
+#to restart the service on first/every install, not only
+#only on upgrades, kpatch.service is a oneshot service
+#and is applicable to multiple versions of the kernel
+#kpatch will only load new modules, not loaded.
+#try-restart does not work for kpatch.service

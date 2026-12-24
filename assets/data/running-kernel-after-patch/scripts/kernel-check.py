@@ -104,7 +104,8 @@ def livepatch(release, rows):
     """이 CVE를 고친다고 공지된 라이브 패치가 지금 커널에 실제로 걸려 있는지. (적용됨, 설명). 걸린 모듈의 빌드를 확인하지 못하면 적용됨은 None"""
     name = "kernel-livepatch-" + re.sub(r"\.amzn2023\.[^.]+$", "", release)
     have = packages(name)
-    fixes = [(a, evr) for a, n, evr in rows if n == name]
+    # 커널 공지에도 그 빌드용 빈 라이브 패치(1.0-0)가 함께 적혀 있음. 수정으로 세지 않도록 라이브 패치 공지만 봄
+    fixes = [(a, evr) for a, n, evr in rows if n == name and a.startswith("ALAS2023LIVEPATCH-")]
     if not have: return False, "이 커널용 라이브 패치가 설치돼 있지 않음"
     evr = max_evr([e for _, e in have])
     if evr[2].split(".")[0] == "0": return False, f"{name} {show(evr)}는 패치가 들어 있지 않은 빈 패키지"
@@ -163,6 +164,7 @@ def check(cve, releasever):
         elif patched is None:
             r["notes"].append("확인 방법: readelf -n <디스크의 .ko>의 Build ID와 sudo xxd -p /sys/module/<모듈>/notes/.note.gnu.build-id의 끝 20바이트를 비교하세요. "
                               "다르면 옛 모듈이 걸려 있는 것이고, 재부팅해야 바뀝니다. kpatch list로는 구분되지 않습니다")
+            if installed and evrcmp(max_evr(installed), need) >= 0: r["notes"].append("수정 빌드가 디스크에 있으니, 그 커널로 재부팅하면 이 확인 없이도 해결됩니다")
             raise Unknown("라이브 패치 모듈의 이름은 맞지만, 메모리에 걸린 것이 설치된 개정판인지 확인하지 못함")
         elif installed and evrcmp(max_evr(installed), need) >= 0:
             r["verdict"] = "재부팅 필요"; r["reason"] = "수정 빌드는 디스크에 있지만 메모리에서는 옛 커널이 실행 중"
