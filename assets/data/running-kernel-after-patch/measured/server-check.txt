@@ -1,0 +1,91 @@
+# kernel-check.py as published, run on one Amazon Linux 2023 server (t4g.small, arm64, Seoul, started from AMI 2023.12.20261029), 2026-12-24 UTC
+# States were visited in the order D, C, reboot into the old kernel, B, E, F, then A (fixed kernel removed again). Before that, an earlier draft of the script
+# gave the same verdicts in the natural order: before the update, after 'dnf update --advisory', after the reboot, after changing the default boot entry.
+### [A] fixed kernel not installed
+$ uname -r; sudo grubby --default-kernel
+6.1.189-236.399.amzn2023.aarch64
+/boot/vmlinuz-6.1.189-236.399.amzn2023.aarch64
+$ sudo python3 -I kernel-check.py CVE-2026-145930
+실행 중인 커널: 6.1.189-236.399.amzn2023.aarch64
+설치된 커널: 6.1.189-236.399.amzn2023
+공지의 수정 빌드: 6.1.193-244.422.amzn2023 (ALAS2023-2026-3658)
+라이브 패치: kernel-livepatch-6.1.189-236.399 설치됨, 그러나 이 CVE를 고친다는 공지는 없음
+
+판정: 업데이트 필요
+이유: 수정 빌드가 디스크에도 없음
+참고: 저장소 버전이 고정돼 있으면 dnf update만으로는 수정 빌드가 보이지 않음. dnf upgrade --releasever=<새 버전>을 쓰세요
+exit=20
+
+### [B] updated, not running the fixed kernel yet: fixed kernel on disk and default, old kernel in memory
+$ uname -r; sudo grubby --default-kernel
+6.1.189-236.399.amzn2023.aarch64
+/boot/vmlinuz-6.1.193-244.422.amzn2023.aarch64
+$ sudo python3 -I kernel-check.py CVE-2026-145930
+실행 중인 커널: 6.1.189-236.399.amzn2023.aarch64
+설치된 커널: 6.1.189-236.399.amzn2023, 6.1.193-244.422.amzn2023
+공지의 수정 빌드: 6.1.193-244.422.amzn2023 (ALAS2023-2026-3658)
+라이브 패치: kernel-livepatch-6.1.189-236.399 설치됨, 그러나 이 CVE를 고친다는 공지는 없음
+
+판정: 재부팅 필요
+이유: 수정 빌드는 디스크에 있지만 메모리에서는 옛 커널이 실행 중
+exit=10
+
+### [C] updated and rebooted: running the fixed kernel, default boot entry is the fixed kernel
+$ uname -r; sudo grubby --default-kernel
+6.1.193-244.422.amzn2023.aarch64
+/boot/vmlinuz-6.1.193-244.422.amzn2023.aarch64
+$ sudo python3 -I kernel-check.py CVE-2026-145930
+실행 중인 커널: 6.1.193-244.422.amzn2023.aarch64
+설치된 커널: 6.1.189-236.399.amzn2023, 6.1.193-244.422.amzn2023
+공지의 수정 빌드: 6.1.193-244.422.amzn2023 (ALAS2023-2026-3658)
+라이브 패치: kernel-livepatch-6.1.193-244.422 1.0-0.amzn2023는 패치가 들어 있지 않은 빈 패키지
+
+판정: 수정됨
+이유: 실행 중인 커널이 공지의 수정 빌드와 같거나 더 새 빌드
+exit=0
+
+### [D] running the fixed kernel, default boot entry changed to the old kernel (not rebooted)
+$ uname -r; sudo grubby --default-kernel
+6.1.193-244.422.amzn2023.aarch64
+/boot/vmlinuz-6.1.189-236.399.amzn2023.aarch64
+$ sudo python3 -I kernel-check.py CVE-2026-145930
+실행 중인 커널: 6.1.193-244.422.amzn2023.aarch64
+설치된 커널: 6.1.189-236.399.amzn2023, 6.1.193-244.422.amzn2023
+공지의 수정 빌드: 6.1.193-244.422.amzn2023 (ALAS2023-2026-3658)
+라이브 패치: kernel-livepatch-6.1.193-244.422 1.0-0.amzn2023는 패치가 들어 있지 않은 빈 패키지
+
+판정: 수정됨
+이유: 실행 중인 커널이 공지의 수정 빌드와 같거나 더 새 빌드
+참고: 주의: 지금은 수정됐지만 다음에 재부팅하면 수정 빌드가 아닌 커널로 돌아감: /boot/vmlinuz-6.1.189-236.399.amzn2023.aarch64
+exit=0
+
+### [E] live patches for ANOTHER flaw (CVE-2026-98432) loaded on the old kernel
+$ sudo kpatch list
+Loaded patch modules:
+livepatch_CVE_2026_98432 [enabled]
+livepatch_inet_reject [enabled]
+$ sudo python3 -I kernel-check.py CVE-2026-98432
+실행 중인 커널: 6.1.189-236.399.amzn2023.aarch64
+설치된 커널: 6.1.189-236.399.amzn2023, 6.1.193-244.422.amzn2023
+공지의 수정 빌드: 6.1.189-236.400.amzn2023 (ALAS2023-2026-3365)
+라이브 패치: ALAS2023LIVEPATCH-2026-443 적용 중 (livepatch_CVE_2026_98432, livepatch_inet_reject)
+
+판정: 수정됨
+이유: 커널 빌드는 옛것이지만 이 CVE의 라이브 패치가 적용 중
+exit=0
+
+loaded modules: srcversion is the same for both, the build ID is not
+livepatch_CVE_2026_98432 srcversion=B604E50A68A85A604473820 build-id=8059f9a0300bb74e872f384aca21c9df37a37829
+livepatch_inet_reject srcversion=B604E50A68A85A604473820 build-id=3e2559cfd81d625d13f3251934540f6abb7b5211
+
+### [F] the same, but the file on disk replaced by a different module: stands for a revision that is installed but not loaded
+$ sudo python3 -I kernel-check.py CVE-2026-98432
+실행 중인 커널: 6.1.189-236.399.amzn2023.aarch64
+설치된 커널: 6.1.189-236.399.amzn2023, 6.1.193-244.422.amzn2023
+공지의 수정 빌드: 6.1.189-236.400.amzn2023 (ALAS2023-2026-3365)
+라이브 패치: kernel-livepatch-6.1.189-236.399 1.0-2.amzn2023가 설치돼 있지만, 메모리에 걸린 모듈이 이 패키지의 것인지 확인하지 못함: livepatch_CVE_2026_98432
+
+판정: 판단 불가
+이유: 라이브 패치 모듈의 이름은 맞지만, 메모리에 걸린 것이 설치된 개정판인지 확인하지 못함
+참고: 확인 방법: readelf -n <디스크의 .ko>의 Build ID와 sudo xxd -p /sys/module/<모듈>/notes/.note.gnu.build-id의 끝 20바이트를 비교하세요. 다르면 옛 모듈이 걸려 있는 것이고, 재부팅해야 바뀝니다. kpatch list로는 구분되지 않습니다
+exit=30

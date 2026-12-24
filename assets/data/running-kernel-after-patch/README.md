@@ -54,7 +54,7 @@ kubectl run al2023 --rm -i --restart=Never --image=public.ecr.aws/amazonlinux/am
 ## 원자료를 읽을 때
 
 - `eks-*/node-*.txt`의 판정 뒤에 적힌 `exit=0`은 판정 스크립트의 종료 코드가 아니라 뒤에 붙인 `tail`의 종료 코드입니다. 판정은 `판정:` 줄이나 JSON의 `verdict`를 보세요. `scripts/host/node.sh`는 측정한 뒤에 고쳤습니다.
-- 측정 중에 `kernel-check.py`의 **안내 문구**를 다듬었습니다. A, B, C와 첫 번째 EKS 교체의 원자료에는 예전 문구가 있습니다. 판정 규칙은 같습니다. 측정이 모두 끝난 뒤에는 "수정됨"일 때 다음 부팅의 커널도 확인하는 알림과 공지를 찾지 못했을 때의 안내를 더했습니다. 이 둘은 실험 서버에서 돌려 보지 않았고 가짜 명령으로 시험했습니다. "빈 패키지"라는 문구는 나중에 넣어서 원자료에 없고, `tests/test_kernel_check.py`에서 시험합니다.
+- 측정 중에 `kernel-check.py`의 **안내 문구**를 다듬었습니다. A, B, C와 첫 번째 EKS 교체의 원자료에는 예전 문구가 있습니다. 판정 규칙은 같습니다. 측정이 모두 끝난 뒤에는 "수정됨"일 때 다음 부팅의 커널도 확인하는 알림과 공지를 찾지 못했을 때의 안내를 더했습니다. 라이브 패치는 메모리에 걸린 모듈과 디스크의 파일이 같은 빌드일 때만 "수정됨"으로 답하고, 확인하지 못하면 "판단 불가"로 답하게 바꿨습니다. 보완한 스크립트는 서버 한 대에서 다시 확인했습니다(`measured/server-check.txt`). 이 서버의 시작 AMI는 라이브 패치가 있는 2023.12.20261029입니다. "빈 패키지"라는 문구는 나중에 넣어서 원자료에 없고, `tests/test_kernel_check.py`에서 시험합니다.
 - 긴 출력은 끝의 60줄만 저장했습니다. 공지가 많은 이전 AMI(`c2`)는 `updateinfo_latest`가 잘려 있어 `summary.json`에 `null`로 적었습니다.
 - `eks-*/state-*.txt`의 AMI ID는 AWS가 공개한 EKS AMI라서 가리지 않았습니다.
 
@@ -72,6 +72,7 @@ kubectl run al2023 --rm -i --restart=Never --image=public.ecr.aws/amazonlinux/am
 | `measured/check-in-*.txt` | 컨테이너 안에서 실행한 판정 스크립트 |
 | `measured/eks-node-dnf.txt` | EKS 노드에서 저장소 버전을 지정해도 커널이 올라가지 않는지 확인(설치하지 않는 모의 실행) |
 | `measured/eks-ami-recommended.txt` | GitHub의 Latest 표시와 서울 리전 SSM의 EKS AMI 권장값, 조회 시각 |
+| `measured/server-check.txt` | 보완한 판정 스크립트를 서버 한 대의 여섯 상태에서 실행한 결과 |
 | `measured/repo-packages.txt` | 공개 저장소에서 조회한 빈 라이브 패치 패키지의 설명과 파일 목록, 6.18 계열 변경 기록의 수정 여부, 변경 기록에 CVE 번호가 없다는 확인, 저장소에 닿지 못할 때 `dnf`의 답(설치하지 않고 조회만) |
 | `measured/teardown.txt` | 삭제와 조회 결과 |
 

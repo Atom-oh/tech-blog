@@ -34,6 +34,20 @@ def read(path):
         return None
 
 
+def raw(path):
+    try:
+        with open(ROOT + path, "rb") as f: return f.read()
+    except OSError:
+        return b""
+
+
+def same_module(name, ko):
+    """메모리에 걸린 모듈이 디스크의 파일과 같은 빌드인지. 확인하지 못하면 False.
+    패키지를 올려도 이미 걸린 같은 이름의 모듈은 바뀌지 않습니다. srcversion은 서로 다른 라이브 패치끼리도 같아서 쓰지 않고 build ID를 봅니다."""
+    note = raw(f"/sys/module/{name}/notes/.note.gnu.build-id")
+    return len(note) >= 32 and note[12:16] == b"GNU\0" and note in raw(ko)
+
+
 def vercmp(a, b):
     """rpm의 버전 비교 규칙. 숫자는 숫자로 비교합니다(244.99 < 244.422)."""
     if a == b: return 0
@@ -87,20 +101,22 @@ def advisories(cve, releasever):
 
 
 def livepatch(release, rows):
-    """이 CVE를 고친다고 공지된 라이브 패치가 지금 커널에 실제로 걸려 있는지. (적용됨, 설명)"""
+    """이 CVE를 고친다고 공지된 라이브 패치가 지금 커널에 실제로 걸려 있는지. (적용됨, 설명). 걸린 모듈의 빌드를 확인하지 못하면 적용됨은 None"""
     name = "kernel-livepatch-" + re.sub(r"\.amzn2023\.[^.]+$", "", release)
     have = packages(name)
     fixes = [(a, evr) for a, n, evr in rows if n == name]
     if not have: return False, "이 커널용 라이브 패치가 설치돼 있지 않음"
     evr = max_evr([e for _, e in have])
-    if not fixes and evr[2].split(".")[0] == "0": return False, f"{name} {show(evr)}는 패치가 들어 있지 않은 빈 패키지"
+    if evr[2].split(".")[0] == "0": return False, f"{name} {show(evr)}는 패치가 들어 있지 않은 빈 패키지"
     if not fixes: return False, f"{name} 설치됨, 그러나 이 CVE를 고친다는 공지는 없음"
     adv, need = next(f for f in fixes if f[1] == max_evr([e for _, e in fixes]))
     if evrcmp(evr, need) < 0: return False, f"{name} {show(evr)}는 {adv}의 {show(need)}보다 낮음"
     _, out, _ = run("rpm", "-ql", name)
-    mods = [os.path.basename(p)[:-3].replace("-", "_") for p in out.split() if p.endswith(".ko")]
+    mods = {os.path.basename(p)[:-3].replace("-", "_"): p for p in out.split() if p.endswith(".ko")}
     off = [m for m in mods if (read(f"/sys/kernel/livepatch/{m}/enabled"), read(f"/sys/kernel/livepatch/{m}/transition")) != ("1", "0")]
     if not mods or off: return False, f"{adv} 패키지는 있지만 커널에 걸려 있지 않음: {', '.join(off) or name}"
+    stale = [m for m, ko in mods.items() if not same_module(m, ko)]
+    if stale: return None, f"{name} {show(evr)}가 설치돼 있지만, 메모리에 걸린 모듈이 이 패키지의 것인지 확인하지 못함: {', '.join(stale)}"
     return True, f"{adv} 적용 중 ({', '.join(mods)})"
 
 
@@ -144,6 +160,10 @@ def check(cve, releasever):
             good, path = next_boot(stream, need)
             if good is False: r["notes"].append(f"주의: 지금은 수정됐지만 다음에 재부팅하면 수정 빌드가 아닌 커널로 돌아감: {path}")
         elif patched: r["verdict"] = "수정됨"; r["reason"] = "커널 빌드는 옛것이지만 이 CVE의 라이브 패치가 적용 중"
+        elif patched is None:
+            r["notes"].append("확인 방법: readelf -n <디스크의 .ko>의 Build ID와 sudo xxd -p /sys/module/<모듈>/notes/.note.gnu.build-id의 끝 20바이트를 비교하세요. "
+                              "다르면 옛 모듈이 걸려 있는 것이고, 재부팅해야 바뀝니다. kpatch list로는 구분되지 않습니다")
+            raise Unknown("라이브 패치 모듈의 이름은 맞지만, 메모리에 걸린 것이 설치된 개정판인지 확인하지 못함")
         elif installed and evrcmp(max_evr(installed), need) >= 0:
             r["verdict"] = "재부팅 필요"; r["reason"] = "수정 빌드는 디스크에 있지만 메모리에서는 옛 커널이 실행 중"
             good, path = next_boot(stream, need)

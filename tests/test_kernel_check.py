@@ -26,6 +26,7 @@ elif cmd == "rpm":
         if not hit: sys.exit("not installed")
         for p in hit: print(*p)
 '''
+NOTE_B = b"\x04\0\0\0\x14\0\0\0\x03\0\0\0GNU\0" + b"b" * 20
 AMZN = 'NAME="Amazon Linux"\nVERSION="2023"\nID="amzn"\nVERSION_ID="2023"\n'
 
 
@@ -35,7 +36,7 @@ def kernel(build, name="kernel"):
 
 
 class KernelCheckTests(unittest.TestCase):
-    def check(self, running=OLD, installed=(OLD,), advisories=None, name="kernel", os_release=AMZN, sysfs=None, extra=(), boot=None, **state):
+    def check(self, running=OLD, installed=(OLD,), advisories=None, name="kernel", os_release=AMZN, sysfs=None, extra=(), boot=None, files=None, **state):
         rows = [f"i ALAS2023-2026-3658 Important/Sec. kernel-1:{NEW}.aarch64"] if advisories is None else advisories
         state.update(running=running + ".aarch64", advisories=rows, packages=[kernel(b, name) for b in installed] + list(extra),
                      boot=(boot or (installed[-1] if installed else OLD)) + ".aarch64")
@@ -46,6 +47,8 @@ class KernelCheckTests(unittest.TestCase):
                 (root / "bin" / c).write_text(FAKE); (root / "bin" / c).chmod(0o755)
             for path, value in (sysfs or {}).items():
                 f = root / "sys/kernel/livepatch" / path; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(value)
+            for path, value in (files or {}).items():
+                f = root / path; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(value)
             (root / "state.json").write_text(json.dumps(state))
             env = {**os.environ, "PATH": f"{root}/bin{os.pathsep}{os.environ['PATH']}", "FAKE_STATE": str(root / "state.json"), "KERNEL_CHECK_ROOT": str(root)}
             p = subprocess.run([sys.executable, str(LAB / "kernel-check.py"), "CVE-2026-145930", "--json"], env=env, capture_output=True, text=True, timeout=30)
@@ -102,18 +105,44 @@ class KernelCheckTests(unittest.TestCase):
     LP = dict(extra=[["kernel-livepatch-6.1.193-244.421", "1", "1.0", "1.amzn2023"]], modules=["/var/lib/kpatch/x/livepatch-CVE-2026-145930.ko"])
     LP_ROW = "i ALAS2023LIVEPATCH-2026-999 Important/Sec. kernel-livepatch-6.1.193-244.421-1:1.0-1.amzn2023.aarch64"
     ON = {"livepatch_CVE_2026_145930/enabled": "1\n", "livepatch_CVE_2026_145930/transition": "0\n"}
+    NOTE = lambda c: b"\x04\0\0\0\x14\0\0\0\x03\0\0\0GNU\0" + c * 20
+    KO, LOADED = "var/lib/kpatch/x/livepatch-CVE-2026-145930.ko", "sys/module/livepatch_CVE_2026_145930/notes/.note.gnu.build-id"
+    SAME = {KO: b"\x7fELF" + NOTE(b"a") + b"code", LOADED: NOTE(b"a")}
     KROW = f"ALAS2023-2026-3658 Important/Sec. kernel-1:{NEW}.aarch64"
 
     def test_empty_placeholder_live_patch_is_named_and_does_not_count(self):
         r = self.check(advisories=[self.KROW], extra=[["kernel-livepatch-6.1.193-244.421", "1", "1.0", "0.amzn2023"]])
         self.assertVerdict(r, "업데이트 필요", 20); self.assertIn("빈 패키지", json.dumps(r, ensure_ascii=False))
 
+    def test_placeholder_listed_in_the_kernel_advisory_is_still_called_empty(self):
+        name = "kernel-livepatch-6.1.193-244.422"                      # the real kernel advisory lists this empty package next to the kernel
+        r = self.check(running=NEW, installed=(NEW,), advisories=[self.KROW, f"ALAS2023-2026-3658 Important/Sec. {name}-1:1.0-0.amzn2023.aarch64"], extra=[[name, "1", "1.0", "0.amzn2023"]])
+        self.assertVerdict(r, "수정됨", 0); self.assertIn("빈 패키지", r["livepatch"])
+
     def test_live_patch_counts_only_when_announced_for_this_cve_and_active(self):
-        self.assertVerdict(self.check(advisories=[self.KROW, self.LP_ROW], sysfs=self.ON, **self.LP), "수정됨", 0)
+        self.assertVerdict(self.check(advisories=[self.KROW, self.LP_ROW], sysfs=self.ON, files=self.SAME, **self.LP), "수정됨", 0)
         off = {**self.ON, "livepatch_CVE_2026_145930/enabled": "0\n"}; moving = {**self.ON, "livepatch_CVE_2026_145930/transition": "1\n"}
         for name, rows, sysfs in (("another CVE", [self.KROW], self.ON), ("not loaded", [self.KROW, self.LP_ROW], {}), ("disabled", [self.KROW, self.LP_ROW], off),
                                   ("still in transition", [self.KROW, self.LP_ROW], moving), ("newer live patch needed", [self.KROW, self.LP_ROW.replace("1.0-1", "1.0-2")], self.ON)):
-            with self.subTest(name): self.assertVerdict(self.check(advisories=rows, sysfs=sysfs, **self.LP), "업데이트 필요", 20)
+            with self.subTest(name): self.assertVerdict(self.check(advisories=rows, sysfs=sysfs, files=self.SAME, **self.LP), "업데이트 필요", 20)
+
+    def test_loaded_module_of_unproven_revision_is_unknown(self):
+        """The package on disk is new enough and a module of the same name is enabled, but memory may still hold the older revision."""
+        cases = {"older revision in memory": {**self.SAME, self.LOADED: NOTE_B}, "no build ID in sysfs": {self.KO: self.SAME[self.KO]}, "empty note": {**self.SAME, self.LOADED: b""},
+                 "cut note": {**self.SAME, self.LOADED: self.SAME[self.LOADED][:16]}, "not a GNU note": {self.KO: b"x" * 99, self.LOADED: b"x" * 36}, "module file missing": {self.LOADED: self.SAME[self.LOADED]}}
+        for installed in ((OLD,), (OLD, NEW)):
+            for name, files in cases.items():
+                with self.subTest(name, installed=installed):
+                    r = self.check(installed=installed, advisories=[self.KROW, self.LP_ROW], sysfs=self.ON, files=files, **self.LP)
+                    self.assertVerdict(r, "판단 불가", 30); self.assertIn("Build ID", r["notes"][0])
+
+    def test_one_stale_module_among_several_is_enough_for_unknown(self):
+        lp = {**self.LP, "modules": ["/" + self.KO, "/var/lib/kpatch/x/livepatch-other.ko"]}; on = {**self.ON, "livepatch_other/enabled": "1", "livepatch_other/transition": "0"}
+        self.assertVerdict(self.check(advisories=[self.KROW, self.LP_ROW], sysfs=on, files=self.SAME, **lp), "판단 불가", 30)
+
+    def test_unproven_module_does_not_matter_once_the_fixed_kernel_runs(self):
+        row = self.LP_ROW.replace("244.421", "244.422"); extra = [["kernel-livepatch-6.1.193-244.422", "1", "1.0", "1.amzn2023"]]
+        self.assertVerdict(self.check(running=NEW, installed=(NEW,), advisories=[self.KROW, row], sysfs=self.ON, extra=extra, modules=self.LP["modules"]), "수정됨", 0)
 
 
 if __name__ == "__main__":

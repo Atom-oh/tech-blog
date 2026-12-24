@@ -197,6 +197,7 @@ $ uname -r
 6.1.189-236.399.amzn2023.aarch64     ← 그대로
 </code></pre>
 <p>켜는 데 31초(30초~33초)가 걸렸고 웹 요청은 하나도 실패하지 않았습니다(5대). 여기서 <code>uname -r</code>이 <strong>바뀌지 않는 것이 정상</strong>입니다. 라이브 패치를 쓰는 서버는 버전만 보면 안 되고 <code>kpatch list</code>를 함께 봐야 합니다. 이 다섯 대도 Dirty Wrap은 고쳐지지 않은 상태였습니다. 라이브 패치는 결함마다 따로입니다.</p>
+<p><code>kpatch list</code>도 모듈의 <strong>이름만</strong> 보여 줍니다. 라이브 패치 패키지의 설치 스크립트에는 이미 걸린 모듈은 다시 읽지 않는다고 적혀 있습니다. 같은 이름의 모듈이 개정되면 디스크에는 새것이, 메모리에는 옛것이 있을 수 있다는 뜻입니다. 8장의 판정 스크립트는 둘의 빌드 식별자(build ID)가 같을 때만 라이브 패치로 수정됐다고 답합니다.</p>
 <p>AWS 문서도 한계를 분명히 적습니다. 기본으로 꺼져 있고, 커널 버전마다 나온 뒤 <strong>최대 3개월</strong>만 제공하며, 중요한 결함이라도 <strong>모두 나오지는 않습니다</strong>(<a href="https://docs.aws.amazon.com/linux/al2023/ug/live-patching.html">문서</a>). 재부팅을 미룰 시간을 벌어 주는 도구이지, 재부팅을 없애 주는 도구는 아닙니다.</p>
 <div class="callout"><strong>확인 문제 2</strong><code>rpm -qa | grep kernel-livepatch-6</code>에 지금 커널용 패키지가 나옵니다. 재부팅하지 않아도 될까요?
 <details><summary>정답 보기</summary>아직 모릅니다. 버전이 <code>1.0-0</code>이면 빈 패키지입니다. <code>kpatch list</code>에 <code>[enabled]</code>인 패치가 있고, 그 패치의 공지가 내가 걱정하는 CVE를 다뤄야 합니다.</details></div>
@@ -384,9 +385,18 @@ $ sudo python3 -I kernel-check.py CVE-2026-145930
 <td>컨테이너 안에서 실행</td>
 <td>판단 불가</td>
 </tr>
+<tr>
+<td>EC2, 재부팅까지 했지만 다음 부팅 기본값이 옛 커널</td>
+<td>수정됨. 재부팅하면 옛 커널로 돌아간다는 주의가 함께 나옴</td>
+</tr>
+<tr>
+<td>EC2, 걸린 라이브 패치와 디스크의 파일이 다름</td>
+<td>판단 불가. 확인 방법이 함께 나옴</td>
+</tr>
 </tbody>
 </table>
-<p>공지를 읽지 못했거나, 실행 중인 커널이 이 서버의 패키지가 아니거나, AL2023이 아니면 "판단 불가"로 답합니다. 받아 둔 캐시가 없으면 네트워크가 끊겨도 <code>dnf</code>는 오류 없이 빈 목록을 내므로, 공지를 찾지 못했다는 답을 "영향 없음"으로 읽지 마세요. 지금은 수정됐어도 다음 부팅에 쓸 커널이 옛것이면 함께 알려 줍니다. 이 알림은 측정이 끝난 뒤에 넣어 가짜 명령으로만 시험했습니다. 위 표의 판정 규칙은 그대로입니다. 종료 코드는 수정됨 0, 재부팅 필요 10, 업데이트 필요 20, 판단 불가 30이라 여러 서버를 한꺼번에 점검할 때 쓸 수 있습니다. 다른 CVE 번호를 넣어도 됩니다.</p>
+<p>마지막 두 줄은 측정이 끝난 뒤 스크립트를 보완하고 서버 한 대에서 따로 확인했습니다. 업데이트 전, 업데이트만, 재부팅 뒤의 답도 그 서버에서 <a href="../assets/data/running-kernel-after-patch/measured/server-check.txt">다시 확인했습니다</a>. 라이브 패치가 다른 상태는 디스크의 파일을 다른 모듈로 바꿔서 만들었습니다.</p>
+<p>공지를 읽지 못했거나, 실행 중인 커널이 이 서버의 패키지가 아니거나, AL2023이 아니면 "판단 불가"로 답합니다. 받아 둔 캐시가 없으면 네트워크가 끊겨도 <code>dnf</code>는 오류 없이 빈 목록을 내므로, 공지를 찾지 못했다는 답을 "영향 없음"으로 읽지 마세요. 종료 코드는 수정됨 0, 재부팅 필요 10, 업데이트 필요 20, 판단 불가 30이라 여러 서버를 한꺼번에 점검할 때 쓸 수 있습니다. 다른 CVE 번호를 넣어도 됩니다.</p>
 <p>6.18 계열에서는 스크립트가 공지에 적힌 135.195를 기준으로 답합니다. 회수된 빌드이니 설치할 때는 135.196 이상을 고르세요.</p>
 <h2 id="when">9. 지금 재부팅할 곳과 정기 점검 때 할 곳</h2>
 
@@ -427,7 +437,7 @@ $ sudo python3 -I kernel-check.py CVE-2026-145930
 </tr>
 <tr>
 <td>한 번만 확인한 것</td>
-<td><code>--advisory</code>로 커널만 올린 서버의 도구별 답, EKS 노드의 <code>versionlock</code>이 커널을 막는지</td>
+<td><code>--advisory</code>로 커널만 올린 서버의 도구별 답, EKS 노드의 <code>versionlock</code>이 커널을 막는지, 보완한 판정 스크립트의 답(서버 1대)</td>
 </tr>
 <tr>
 <td>문서로만 확인한 것</td>
@@ -444,7 +454,7 @@ $ sudo python3 -I kernel-check.py CVE-2026-145930
 </tbody>
 </table>
 <p>EC2는 t4g.small, EKS는 1.35의 t4g.small 노드(arm64, 가용 영역 1개)입니다. B의 업데이트 시간에는 새 저장소의 목록을 받는 시간이 들어 있고, 상태를 기록하느라 쓴 시간은 뺐습니다. D는 노드 그룹을 만들고 지우는 시간까지 한 번에 18분쯤 걸려 3번으로 줄였습니다. 노드 상태는 3초마다 조회해서 그만큼의 오차가 있습니다.</p>
-<p>모든 서버는 사설 서브넷에 두고 Session Manager로만 관리했습니다. 끝난 뒤 클러스터, 노드 그룹, 인스턴스, 볼륨, 시작 템플릿, 보안 그룹, IAM 역할을 지우고 조회로 확인했습니다(<a href="../assets/data/running-kernel-after-patch/measured/teardown.txt">teardown.txt</a>). 비용은 <strong>1달러 이하</strong>(EKS 클러스터 시간당 $0.10, t4g.small 시간당 $0.0208에 디스크를 더한 계산. NAT 데이터 처리량은 재지 않음)로 추정합니다.</p>
+<p>모든 서버는 사설 서브넷에 두고 Session Manager로만 관리했습니다. 끝난 뒤 클러스터, 노드 그룹, 인스턴스, 볼륨, 시작 템플릿, 보안 그룹, IAM 역할을 지우고 조회로 확인했습니다(<a href="../assets/data/running-kernel-after-patch/measured/teardown.txt">teardown.txt</a>). 비용은 <strong>1달러 이하</strong>(<a href="https://aws.amazon.com/eks/pricing/">EKS 클러스터</a> 시간당 $0.10, 서울 리전의 <a href="https://aws.amazon.com/ec2/pricing/on-demand/">t4g.small</a> 시간당 $0.0208에 디스크를 더한 계산. NAT 데이터 처리량은 재지 않음)로 추정합니다.</p>
 <h2 id="refs">11. 참고 자료</h2>
 
 <ul>
