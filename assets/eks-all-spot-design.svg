@@ -7,60 +7,60 @@
 <text x="44" y="52" font-size="16" fill="#3f6b5f" font-weight="bold" text-anchor="start">Spot 우선, 없으면 온디맨드</text>
 <text x="44" y="73" font-size="13" fill="#55574f" text-anchor="start">노드가 사라져도 다시 만들 수 있는 것</text>
 <rect x="44" y="90" width="192" height="106" rx="9" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
-<text x="56" y="113" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">조회 · 예매 Pod</text>
-<text x="56" y="133" font-size="12" fill="#55574f" text-anchor="start">AZ마다 Deployment 따로</text>
-<text x="56" y="151" font-size="12" fill="#55574f" text-anchor="start">평소 조회 3개, 예매 2개</text>
-<text x="56" y="169" font-size="12" fill="#55574f" text-anchor="start">특가 때 조회 27개까지</text>
+<text x="56" y="114" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">조회 · 예매 Pod</text>
+<text x="56" y="135" font-size="14" fill="#55574f" text-anchor="start">AZ마다 Deployment 따로</text>
+<text x="56" y="154" font-size="14" fill="#55574f" text-anchor="start">평소 조회 3, 예매 2개</text>
+<text x="56" y="173" font-size="14" fill="#55574f" text-anchor="start">확정 단계 조회 최소 27</text>
 <rect x="252" y="90" width="192" height="106" rx="9" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
-<text x="264" y="113" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">임시 Pod</text>
-<text x="264" y="133" font-size="12" fill="#55574f" text-anchor="start">평소 0개</text>
-<text x="264" y="151" font-size="12" fill="#55574f" text-anchor="start">통지를 받으면 잃을 만큼</text>
-<text x="264" y="169" font-size="12" fill="#55574f" text-anchor="start">온디맨드를 선호</text>
+<text x="264" y="114" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">임시 Pod</text>
+<text x="264" y="135" font-size="14" fill="#55574f" text-anchor="start">평소 0개</text>
+<text x="264" y="154" font-size="14" fill="#55574f" text-anchor="start">통지를 받으면 잃을 만큼</text>
+<text x="264" y="173" font-size="14" fill="#55574f" text-anchor="start">온디맨드를 선호</text>
 <rect x="44" y="212" width="400" height="108" rx="9" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
-<text x="56" y="235" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">OpenSearch search replica</text>
-<text x="56" y="255" font-size="12" fill="#55574f" text-anchor="start">AZ마다 노드 1대, 디스크 없이 emptyDir</text>
-<text x="56" y="273" font-size="12" fill="#55574f" text-anchor="start">색인은 S3에서 다시 받음</text>
-<text x="56" y="291" font-size="12" fill="#55574f" text-anchor="start">조회는 온디맨드의 복사본과 나눠 받음</text>
+<text x="56" y="236" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">OpenSearch search replica</text>
+<text x="56" y="257" font-size="14" fill="#55574f" text-anchor="start">AZ마다 노드 1대, 디스크 없이 emptyDir</text>
+<text x="56" y="276" font-size="14" fill="#55574f" text-anchor="start">색인은 S3에서 다시 받음</text>
+<text x="56" y="295" font-size="14" fill="#55574f" text-anchor="start">조회는 온디맨드의 복사본과 나눠 받음</text>
 <rect x="496" y="24" width="440" height="316" rx="12" fill="#e6eef6" stroke="#2f5d8a" stroke-width="1.5"/>
 <text x="516" y="52" font-size="16" fill="#2f5d8a" font-weight="bold" text-anchor="start">온디맨드 노드</text>
 <text x="516" y="73" font-size="13" fill="#55574f" text-anchor="start">사라지면 곤란한 것</text>
 <rect x="516" y="90" width="192" height="106" rx="9" fill="#fff" stroke="#2f5d8a" stroke-width="1.2"/>
-<text x="528" y="113" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">회수 제어기</text>
-<text x="528" y="133" font-size="12" fill="#55574f" text-anchor="start">2개, 리더 하나</text>
-<text x="528" y="151" font-size="12" fill="#55574f" text-anchor="start">통지 → 임시 Pod → PDB</text>
-<text x="528" y="169" font-size="12" fill="#55574f" text-anchor="start">멈추면 Karpenter가 대신</text>
+<text x="528" y="114" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">회수 제어기</text>
+<text x="528" y="135" font-size="14" fill="#55574f" text-anchor="start">2개, 리더 하나</text>
+<text x="528" y="154" font-size="14" fill="#55574f" text-anchor="start">통지→임시 Pod→PDB</text>
+<text x="528" y="173" font-size="14" fill="#55574f" text-anchor="start">멈추면 Karpenter가 대신</text>
 <rect x="724" y="90" width="192" height="106" rx="9" fill="#fff" stroke="#2f5d8a" stroke-width="1.2"/>
-<text x="736" y="113" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">시스템</text>
-<text x="736" y="133" font-size="12" fill="#55574f" text-anchor="start">Karpenter · KEDA</text>
-<text x="736" y="151" font-size="12" fill="#55574f" text-anchor="start">Istio · CoreDNS</text>
-<text x="736" y="169" font-size="12" fill="#55574f" text-anchor="start">AZ마다 하나씩</text>
+<text x="736" y="114" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">시스템 노드 AZ마다 1대</text>
+<text x="736" y="135" font-size="14" fill="#55574f" text-anchor="start">Karpenter · KEDA 2개씩</text>
+<text x="736" y="154" font-size="14" fill="#55574f" text-anchor="start">istiod · CoreDNS 3개씩</text>
+<text x="736" y="173" font-size="14" fill="#55574f" text-anchor="start">(AZ마다 1개)</text>
 <rect x="516" y="212" width="400" height="108" rx="9" fill="#fff" stroke="#2f5d8a" stroke-width="1.2"/>
-<text x="528" y="235" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">OpenSearch cluster manager · primary · write replica</text>
-<text x="528" y="255" font-size="12" fill="#55574f" text-anchor="start">AZ마다 노드 1대, EBS</text>
-<text x="528" y="273" font-size="12" fill="#55574f" text-anchor="start">클라이언트는 여기로만 접속</text>
-<text x="528" y="291" font-size="12" fill="#55574f" text-anchor="start">search 노드가 모두 없으면 조회를 전부 받음</text>
+<text x="528" y="236" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">OpenSearch manager · primary · write replica</text>
+<text x="528" y="257" font-size="14" fill="#55574f" text-anchor="start">AZ마다 노드 1대, EBS</text>
+<text x="528" y="276" font-size="14" fill="#55574f" text-anchor="start">클라이언트는 여기로만 접속</text>
+<text x="528" y="295" font-size="14" fill="#55574f" text-anchor="start">search 노드가 모두 없으면 조회를 전부 받음</text>
 <path d="M444 266H514" fill="none" stroke="#686a63" stroke-width="1.8" marker-end="url(#a0)"/>
 <path d="M516 288H446" fill="none" stroke="#686a63" stroke-width="1.8" marker-end="url(#a0)"/>
 <rect x="24" y="372" width="440" height="204" rx="12" fill="#f6e7de" stroke="#b44824" stroke-width="1.5"/>
-<text x="44" y="400" font-size="16" fill="#b44824" font-weight="bold" text-anchor="start">회수 통지 (2분 전)</text>
+<text x="44" y="400" font-size="16" fill="#b44824" font-weight="bold" text-anchor="start">회수 통지 (약 2분 전)</text>
 <rect x="44" y="416" width="120" height="60" rx="9" fill="#fff" stroke="#b44824" stroke-width="1.2"/>
-<text x="56" y="439" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">EventBridge</text>
-<text x="56" y="459" font-size="12" fill="#55574f" text-anchor="start">EC2 통지</text>
+<text x="56" y="440" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">EventBridge</text>
+<text x="56" y="461" font-size="14" fill="#55574f" text-anchor="start">EC2 통지</text>
 <rect x="222" y="416" width="222" height="60" rx="9" fill="#fff" stroke="#b44824" stroke-width="1.2"/>
-<text x="234" y="439" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">제어기 큐</text>
-<text x="234" y="459" font-size="12" fill="#55574f" text-anchor="start">바로 전달</text>
+<text x="234" y="440" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">제어기 큐</text>
+<text x="234" y="461" font-size="14" fill="#55574f" text-anchor="start">바로 전달</text>
 <rect x="222" y="494" width="222" height="64" rx="9" fill="#fff" stroke="#b44824" stroke-width="1.2"/>
-<text x="234" y="517" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">Karpenter 큐</text>
-<text x="234" y="537" font-size="12" fill="#55574f" text-anchor="start">60초 늦게 전달 (SQS DelaySeconds)</text>
+<text x="234" y="518" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">Karpenter 큐</text>
+<text x="234" y="539" font-size="14" fill="#55574f" text-anchor="start">60초 늦게 (DelaySeconds)</text>
 <path d="M164 446H220" fill="none" stroke="#b44824" stroke-width="1.8" marker-end="url(#a1)"/>
 <path d="M104 476V526H220" fill="none" stroke="#b44824" stroke-width="1.8" marker-end="url(#a1)" stroke-dasharray="5 5"/>
 <path d="M444 446H482V206H612V198" fill="none" stroke="#b44824" stroke-width="1.8" marker-end="url(#a1)"/>
 <rect x="496" y="372" width="440" height="204" rx="12" fill="#f4eee0" stroke="#8a6d2f" stroke-width="1.5"/>
 <text x="516" y="400" font-size="16" fill="#8a6d2f" font-weight="bold" text-anchor="start">노드 밖의 저장소</text>
 <rect x="516" y="416" width="400" height="64" rx="9" fill="#fff" stroke="#8a6d2f" stroke-width="1.2"/>
-<text x="528" y="439" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">DynamoDB 예매 원장</text>
-<text x="528" y="459" font-size="12" fill="#55574f" text-anchor="start">멱등 키와 좌석 감소를 한 트랜잭션으로</text>
+<text x="528" y="440" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">DynamoDB 예매 원장</text>
+<text x="528" y="461" font-size="14" fill="#55574f" text-anchor="start">멱등 키와 좌석 감소를 한 트랜잭션으로</text>
 <rect x="516" y="494" width="400" height="64" rx="9" fill="#fff" stroke="#8a6d2f" stroke-width="1.2"/>
-<text x="528" y="517" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">S3 remote store</text>
-<text x="528" y="537" font-size="12" fill="#55574f" text-anchor="start">segment · translog · cluster state</text>
+<text x="528" y="518" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">S3 remote store</text>
+<text x="528" y="539" font-size="14" fill="#55574f" text-anchor="start">segment · translog · cluster state</text>
 </svg>
