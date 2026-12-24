@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1010" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
 <title>사라져도 되는 것만 Spot에 둔 구성</title>
-<desc>조회와 예매 Pod, OpenSearch search replica는 Spot 노드에 있고 Spot이 없으면 온디맨드 노드로 대체된다. 시스템 구성 요소와 OpenSearch primary는 온디맨드 노드에, 예매 원장은 DynamoDB에, 색인 원본은 S3에 있다. 회수 통지는 제어기 큐에 바로, Karpenter 큐에는 60초 늦게 도착한다.</desc>
+<desc>조회와 예매 Pod, OpenSearch search replica는 Spot 노드에 있고 Spot이 없으면 온디맨드 노드로 대체된다. 시스템 구성 요소와 OpenSearch primary는 온디맨드 노드에, 예매 원장은 DynamoDB에, 색인 원본은 S3에 있다. 회수 통지는 제어기 큐에 바로, Karpenter 큐는 메시지를 60초 동안 보이지 않게 둔다.</desc>
 <defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686a63"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker></defs>
 <rect width="360" height="1010" rx="16" fill="#faf9f6"/>
 <rect x="16" y="16" width="328" height="360" rx="12" fill="#e7f2ec" stroke="#3f6b5f" stroke-width="1.5"/>
@@ -37,7 +37,7 @@
 <rect x="16" y="742" width="328" height="122" rx="12" fill="#f6e7de" stroke="#b44824" stroke-width="1.5"/>
 <text x="30" y="769" font-size="16" fill="#b44824" font-weight="bold" text-anchor="start">회수 통지 (약 2분 전)</text>
 <text x="30" y="796" font-size="13" fill="#262724" text-anchor="start">제어기 큐: 바로 전달</text>
-<text x="30" y="820" font-size="13" fill="#262724" text-anchor="start">Karpenter 큐: 60초 늦게 전달</text>
+<text x="30" y="820" font-size="13" fill="#262724" text-anchor="start">Karpenter 큐: 60초 뒤 보임</text>
 <text x="30" y="843" font-size="13" fill="#55574f" text-anchor="start">(SQS DelaySeconds)</text>
 <rect x="16" y="878" width="328" height="116" rx="12" fill="#f4eee0" stroke="#8a6d2f" stroke-width="1.5"/>
 <text x="30" y="905" font-size="16" fill="#8a6d2f" font-weight="bold" text-anchor="start">노드 밖의 저장소</text>

@@ -36,7 +36,7 @@
 <main id="main" class="wrap">
 <article>
 <header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>앱 전체를 Spot으로 운영하는 EKS의 안정성</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-25">2026.12.25</time></span></div><ul class="tags"><li><a href="../tags/index.html#eks">#eks</a></li><li><a href="../tags/index.html#karpenter">#karpenter</a></li><li><a href="../tags/index.html#spot">#spot</a></li><li><a href="../tags/index.html#opensearch">#opensearch</a></li><li><a href="../tags/index.html#dynamodb">#dynamodb</a></li><li><a href="../tags/index.html#istio">#istio</a></li></ul></header>
-<div class="prose"><p class="lead">Spot은 온디맨드보다 싸지만 AWS가 도로 가져갈 수 있습니다. EC2가 중단 약 2분 전에 통지하려고 시도하지만 전달은 보장되지 않습니다. 그래서 보통은 "없어져도 되는 일"에만 씁니다. 그렇다면 항공권 예매처럼 없어지면 안 되는 앱을 <strong>전부 Spot에 올려도 될까요?</strong> 상태가 없는 예매 앱과 상태가 있는 검색 엔진(OpenSearch)을 서울 리전의 EKS에 올리고 노드를 회수하며 쟀습니다. 예매 앱은 특가로 요청이 10배가 된 순간에, OpenSearch는 특가 없이 초당 480건의 일정한 조회를 받는 동안 회수했습니다.</p>
+<div class="prose"><p class="lead">Spot은 온디맨드보다 싸지만 AWS가 도로 가져갈 수 있습니다. EC2가 중단 약 2분 전에 통지하려고 시도하지만 전달은 보장되지 않습니다. 그래서 보통은 "없어져도 되는 일"에만 씁니다. 그렇다면 항공권 예매처럼 없어지면 안 되는 앱을 <strong>전부 Spot에 올려도 될까요?</strong> 상태가 없는 예매 앱과 상태가 있는 검색 엔진(OpenSearch)을 서울 리전의 EKS에 올리고 노드를 회수하며 쟀습니다. 예매 앱은 특가로 요청이 평소의 10배인 동안, OpenSearch는 특가 없이 초당 480건의 일정한 조회를 받는 동안 회수했습니다.</p>
 
 <div class="callout"><strong>먼저 결론</strong>상태가 없는 예매 앱을 전부 Spot에 올리고 특가 중에 노드 3대를 회수했습니다. <strong>이 구성에서는 3회 모두 회수 이후 추가 실패가 없었고</strong>, Spot을 살 수 없을 때는 온디맨드가 이어받았습니다. 대조한 예매 1,502만여 건에서 유실과 초과 판매는 0건입니다. 다만 <strong>Spot을 한꺼번에 모두 회수하면 3회 중 2회에서 실패가 다시 생겼습니다</strong>. 특가가 열린 첫 1분의 실패는 소문을 읽고 조회 Pod를 78개 미리 띄우자 0건이 됐지만, 회수 시험은 45개를 띄운 구성에서만 했습니다. 한 달 99.95%는 나쁜 배포를 재지 않아 <strong>판정하지 못했습니다</strong>. 상태가 있는 OpenSearch는 <strong>조회용 복사본만 Spot에 두면</strong> 회수해도 색인을 잃지 않았고 가정한 한 달의 조회 실패도 예산 안이었습니다. 하지만 전부 회수한 뒤 조회가 느려져 미리 정한 합격 조건 하나를 <strong>넘지 못했습니다</strong>.</div>
 
@@ -97,14 +97,14 @@
 </tr>
 </tbody>
 </table>
-<p>핵심 합격 기준과 이를 바꾼 시점은 <a href="https://github.com/Atom-oh/eks-all-spot-demo/blob/main/CRITERIA.md">변경 기록</a>에 적었습니다. 한 달로 환산하는 세부 가정은 45개 구성의 결과를 본 뒤에 정했습니다(<a href="#slo">9장</a>). 예매는 유실, 중복, 초과 판매가 <strong>한 건이라도</strong> 나오면 불합격이고, 가용성은 "가정한 한 달의 사건을 모두 더해도 99.95% 예산의 절반 안"이어야 합니다.</p>
+<p>핵심 합격 기준과 이를 바꾼 시점은 <a href="https://github.com/Atom-oh/eks-all-spot-demo/blob/main/CRITERIA.md">변경 기록</a>에 적었습니다. 한 달로 환산하는 세부 가정은 조회 Pod 45개를 미리 띄운 구성의 결과를 본 뒤에 정했습니다(<a href="#slo">9장</a>). 예매는 유실, 중복, 초과 판매가 <strong>한 건이라도</strong> 나오면 불합격이고, 가용성은 "가정한 한 달의 사건을 모두 더해도 99.95% 예산의 절반 안"이어야 합니다.</p>
 <h2 id="design">2. 구성: 사라져도 되는 것만 Spot에</h2>
 
 <p>"전부 Spot"은 모든 노드가 Spot이라는 뜻이 아닙니다. 사라졌을 때 <strong>다시 만들 수 있는 것</strong>을 Spot에 두고, 다시 만들 수 없는 것은 Spot 밖에 둡니다.</p>
 <figure class="diagram" id="design-figure">
   <a href="../assets/eks-all-spot-design.svg"><picture>
     <source media="(max-width: 600px)" srcset="../assets/eks-all-spot-design-mobile.svg" width="360" height="1010">
-    <img src="../assets/eks-all-spot-design.svg" width="960" height="600" loading="lazy" alt="왼쪽 Spot 영역에는 조회와 예매 Pod, OpenSearch search replica가 있습니다. Spot이 없으면 Karpenter가 온디맨드 노드를 대신 삽니다. 오른쪽 온디맨드 영역에는 Karpenter, 제어기, Istio 같은 시스템 구성 요소와 OpenSearch의 cluster manager, primary, write replica가 있습니다. 아래쪽 노드 밖에는 예매 원장 DynamoDB와 색인 원본을 보관하는 S3가 있습니다. 회수 통지는 EventBridge에서 제어기의 큐로 바로 가고, Karpenter의 큐에는 60초 늦게 도착합니다.">
+    <img src="../assets/eks-all-spot-design.svg" width="960" height="600" loading="lazy" alt="왼쪽 Spot 영역에는 조회와 예매 Pod, OpenSearch search replica가 있습니다. Spot이 없으면 Karpenter가 온디맨드 노드를 대신 삽니다. 오른쪽 온디맨드 영역에는 Karpenter, 제어기, Istio 같은 시스템 구성 요소와 OpenSearch의 cluster manager, primary, write replica가 있습니다. 아래쪽 노드 밖에는 예매 원장 DynamoDB와 색인 원본을 보관하는 S3가 있습니다. 회수 통지는 EventBridge에서 두 큐로 갑니다. 제어기는 바로 읽고, Karpenter의 큐는 메시지를 60초 동안 보이지 않게 둡니다.">
   </picture></a>
   <figcaption>사라져도 되는 것은 Spot에, 사라지면 안 되는 것은 온디맨드 노드나 관리형 저장소에 둡니다. <a href="../assets/eks-all-spot-design.svg">데스크톱 그림 확대</a> · <a href="../assets/eks-all-spot-design-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -262,7 +262,7 @@
 <tr>
 <td>정지</td>
 <td style="text-align: right;">60초</td>
-<td style="text-align: right;"><strong>통지 후 125.8초</strong></td>
+<td style="text-align: right;"><strong>FIS 작업 시작 후 125.8초</strong></td>
 <td style="text-align: right;">180,000건 중 32건</td>
 <td style="text-align: right;">525건 중 0건</td>
 </tr>
@@ -332,7 +332,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Spot을 살 수 없어도 특가를 받아 냈고, 대신 비용이 두 배 남짓 들었습니다.</strong> 같은 특가를 Spot으로 받으면 추가 비용은 $0.51~0.61입니다. 특가가 끝나 Pod가 줄면 온디맨드 Pod부터 지우므로, 15분 특가가 끝난 뒤 약 9~10분 뒤에는 온디맨드 노드가 모두 사라졌습니다.</p>
+<p><strong>Spot을 살 수 없어도 특가를 받아 냈고, 대신 비용이 두 배 남짓 들었습니다.</strong> 같은 특가를 Spot으로 받으면 추가 비용은 $0.51~0.61입니다. 특가가 끝나 Pod가 줄면 온디맨드 Pod부터 지우므로, 15분 특가가 끝나고 약 9~10분이 지나자 온디맨드 노드가 모두 사라졌습니다.</p>
 <p>이 글의 추가 비용은 <strong>앱 노드의 EC2 요금만 추정한 값</strong>입니다. FIS, DynamoDB 등은 넣지 않았습니다. 측정 도구의 오류로 7회는 노드 시간이 최대 2.1% 적게 집계됐습니다. 이 글의 표에서는 위 1회차, <a href="#sale">5장</a>의 미리 늘리지 않은 1·2회차, 81개를 띄운 3회차, 전부 회수 1·2회차이고, 나머지 하나는 표에 없는 대기열 구성입니다.</p>
 <p>실패율이 회수가 없을 때(0.780%)보다 낮지만 온디맨드가 더 낫다는 뜻은 아닙니다. 이 3회는 시작 직후 Pod가 더 빨리 늘었습니다. 열린 지 20초에 준비된 조회 Pod가 54·53·54개로, 회수가 없을 때의 47·45·46개보다 많았습니다. 기존 노드의 빈자리 때문인지는 분리해 측정하지 않았습니다.</p>
 <p>시험 중에 실제 부족도 만났습니다. 예비 실행에서 EC2가 <code>UnfulfillableCapacity</code>를 돌려주자 Karpenter는 약 20초 만에 온디맨드로 넘어갔습니다. 이 글의 모의 시험은 NodePool에서 Spot을 빼는 방식이라 "다음 순서로 넘어가는지"만 보여 줍니다. 온디맨드까지 없는 상황은 <a href="#limits">10장</a>에 적었습니다.</p>
@@ -839,7 +839,7 @@ spec:
 </tr>
 </tbody>
 </table>
-<p><strong>배포를 뺀 이 사건들은 가정한 횟수에서 예산 안에 듭니다.</strong> 예산을 정하는 것은 특가입니다. 45개 구성은 특가 한 번에 조회 29,279건이 실패하고 78개 구성은 0건입니다. 어느 쪽이든 소문을 놓치면 173,082건이 실패합니다(3회 중앙값). 위의 합계에 특가를 더해도 예산의 절반에 드는 최대 횟수는 다음과 같습니다. 고객 전체와 실패가 가장 많은 AZ의 고객으로 각각 계산해 작은 쪽을 적었습니다. 50% 줄은 기대 실패 건수로 계산했으므로, 소문을 연달아 놓치는 달에는 횟수가 더 적습니다.</p>
+<p><strong>배포를 뺀 이 사건들은 가정한 횟수에서 예산 안에 듭니다.</strong> 예산을 정하는 것은 특가입니다. 45개 구성은 특가 한 번에 조회 29,279건이 실패하고 78개 구성은 0건입니다. 어느 쪽이든 소문을 놓치면 173,082건이 실패합니다(3회 중앙값). 위의 합계에 특가를 더해도 예산의 절반에 드는 최대 횟수는 다음과 같습니다. 고객 전체와 실패가 가장 많은 AZ의 고객으로 각각 계산해 작은 쪽을 적었습니다. 소문 포착률 50% 행은 기대 실패 건수로 계산했으므로, 소문을 연달아 놓치는 달에는 횟수가 더 적습니다.</p>
 <table>
 <thead>
 <tr>
@@ -909,8 +909,8 @@ scripts/07-search.sh up      # OpenSearch
 scripts/99-down.sh           # 지우고, 남은 것이 없는지 태그와 API로 확인
 </code></pre>
 <p>예매 앱만 평소 부하로 켜 두면 서울 리전에서 <strong>시간당 약 $1.7</strong>로 추정합니다(2026년 12월 23일 기준). 이 가운데 대부분은 앱을 돌리는 Spot이 아니라 온디맨드 시스템 노드, NAT, EKS 요금 같은 고정비입니다. 특가 시험은 앱 노드의 EC2만 한 번에 $0.35~2.45가 더 듭니다. FIS와 DynamoDB 등은 따로입니다. OpenSearch를 켜면 시간당 약 $0.8이 더해집니다. 온디맨드 3대가 $0.39, S3 요청이 $0.27, Spot 3대가 $0.15쯤입니다. S3 요청 비용은 시험 사이의 쉬는 시간까지 섞은 평균입니다. 부하를 준 시간은 절반이 안 되므로, 색인을 쉬지 않고 넣으면 더 많이 듭니다. 실험이 끝나면 바로 지우세요.</p>
-<p>회수 시험은 AWS FIS로 합니다. 시험 도구가 주입 직전에 고른 노드에만 태그를 붙입니다. 통지가 있는 회수 시험은 그 태그가 있는 Spot 인스턴스만 대상으로 하지만, <strong>통지 없는 종료 시험은 온디맨드 앱 노드도 고를 수 있습니다.</strong></p>
-<p><strong>전부 회수 시험은 다른 워크로드가 없는 격리된 계정에서 하세요.</strong> 같은 계정과 리전의 다른 클러스터까지 EC2 호출이 제한될 수 있습니다. 시험 도구는 <code>MASS_RECLAIM=approved</code>를 지정하지 않으면 전부 회수를 시작하지 않습니다.</p>
+<p>회수 시험은 AWS FIS로 합니다. 시험 도구가 주입 직전에 고른 노드에만 그 회차의 태그를 붙이고, 태그가 붙은 인스턴스가 고른 것과 다르면 시작하지 않습니다. 통지가 있는 회수 시험은 그 태그가 있는 Spot 인스턴스만 대상으로 하지만, <strong>통지 없는 종료 시험은 온디맨드 앱 노드도 고를 수 있습니다.</strong></p>
+<p><strong>전부 회수 시험은 다른 워크로드가 없는 격리된 계정에서 하세요.</strong> 같은 계정과 리전의 다른 클러스터까지 EC2 호출이 제한될 수 있습니다. 예매 앱의 Spot 노드를 모두 회수하는 두 시험(특가 중, 열리기 5분 전)에는 계정 소유자의 승인이 필요하고, 도구는 <code>MASS_RECLAIM=approved</code>가 없으면 이 둘을 시작하지 않습니다. OpenSearch의 search 노드 3대를 회수하는 시험은 여기에 들지 않습니다.</p>
 <h2 id="refs">12. 참고 자료</h2>
 
 <ul>
