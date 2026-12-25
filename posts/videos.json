@@ -110,9 +110,5 @@
   "/assets/videos/eks-all-spot-stability/compare.mp4": {
     "uploadDate": "2026-12-25T00:00:00+09:00",
     "duration": "PT26S"
-  },
-  "/assets/videos/eks-all-spot-stability/explainer.mp4": {
-    "uploadDate": "2026-12-25T00:00:00+09:00",
-    "duration": "PT1M56.7S"
   }
 }

@@ -11,15 +11,6 @@ tags: eks, karpenter, spot, opensearch, dynamodb, istio
 
 <div class="callout"><strong>먼저 결론</strong>상태가 없는 예매 앱을 전부 Spot에 올리고 특가 중에 노드 3대를 회수했습니다. <strong>이 구성에서는 3회 모두 회수 이후 추가 실패가 없었고</strong>, Spot을 살 수 없을 때는 온디맨드가 이어받았습니다. 대조한 예매 1,502만여 건에서 유실과 초과 판매는 0건입니다. 다만 <strong>Spot을 한꺼번에 모두 회수하면 3회 중 2회에서 실패가 다시 생겼습니다</strong>. 특가가 열린 첫 1분의 실패는 소문을 읽고 조회 Pod를 78개 미리 띄우자 0건이 됐지만, 회수 시험은 45개를 띄운 구성에서만 했습니다. 한 달 99.95%는 나쁜 배포를 재지 않아 <strong>판정하지 못했습니다</strong>. 상태가 있는 OpenSearch는 <strong>조회용 복사본만 Spot에 두면</strong> 회수해도 색인을 잃지 않았고 가정한 한 달의 조회 실패도 예산 안이었습니다. 하지만 전부 회수한 뒤 조회가 느려져 미리 정한 합격 조건 하나를 <strong>넘지 못했습니다</strong>.</div>
 
-<figure class="video" id="spot-overview">
-<video controls playsinline preload="none" poster="../assets/videos/eks-all-spot-stability/explainer.jpg" aria-label="예매 앱 전체를 Spot에 올려도 될까? 특가와 회수, OpenSearch 시험">
-<source src="../assets/videos/eks-all-spot-stability/explainer.mp4" type="video/mp4">
-<track kind="captions" src="../assets/videos/eks-all-spot-stability/explainer.ko.vtt" srclang="ko" label="한국어">
-<a href="../assets/videos/eks-all-spot-stability/explainer.mp4">영상 열기</a>
-</video>
-<figcaption><strong>해설 · 1분 57초</strong> <span><a href="../assets/videos/eks-all-spot-stability/explainer.mp4">영상 열기</a> · <a href="../assets/videos/eks-all-spot-stability/explainer.ko.srt">한국어 자막</a></span></figcaption>
-</figure>
-
 <nav class="toc" markdown="1">
 
 **목차**
