@@ -7,7 +7,7 @@
   <title>앱 전체를 Spot으로 운영하는 EKS의 안정성</title>
   <meta name="description" content="예매 앱은 요청이 10배로 몰리는 특가 중에, OpenSearch는 일정한 조회 부하에서 Spot 노드를 회수하며 실패율과 유실을 쟀습니다. 예매와 색인 유실은 0건이었지만, 전부 회수에서는 두 앱 모두 실패가 늘었습니다.">
   <link rel="canonical" href="https://blog.atomai.click/eks-all-spot-stability/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/eks-all-spot-stability/#article","mainEntityOfPage":"https://blog.atomai.click/eks-all-spot-stability/","url":"https://blog.atomai.click/eks-all-spot-stability/","headline":"앱 전체를 Spot으로 운영하는 EKS의 안정성","description":"예매 앱은 요청이 10배로 몰리는 특가 중에, OpenSearch는 일정한 조회 부하에서 Spot 노드를 회수하며 실패율과 유실을 쟀습니다. 예매와 색인 유실은 0건이었지만, 전부 회수에서는 두 앱 모두 실패가 늘었습니다.","datePublished":"2026-12-25","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/eks-all-spot-stability.svg","https://blog.atomai.click/assets/videos/eks-all-spot-stability/explainer.jpg","https://blog.atomai.click/assets/videos/eks-all-spot-stability/reclaim.jpg","https://blog.atomai.click/assets/videos/eks-all-spot-stability/compare.jpg"],"keywords":["eks","karpenter","spot","opensearch","dynamodb","istio"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-all-spot-stability/#video-1","name":"예매 앱 전체를 Spot에 올려도 될까? 특가와 회수, OpenSearch 시험","description":"해설 · 1분 57초","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-all-spot-stability/explainer.jpg"],"uploadDate":"2026-12-25T00:00:00+09:00","duration":"PT1M56.7S","contentUrl":"https://blog.atomai.click/assets/videos/eks-all-spot-stability/explainer.mp4","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-all-spot-stability/#video-2","name":"Spot 노드 3대 회수 시험에서 임시 Pod 준비와 마지막 종료 신호 시각 추정","description":"회수 시험 시작 후 2분 · 26초 · 무음","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-all-spot-stability/reclaim.jpg"],"uploadDate":"2026-12-25T00:00:00+09:00","duration":"PT26S","contentUrl":"https://blog.atomai.click/assets/videos/eks-all-spot-stability/reclaim.mp4","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-all-spot-stability/#video-3","name":"조회 Pod 45개와 78개로 시작한 특가 첫 1분 비교와 구성별 3회 결과","description":"78개를 미리 띄운 특가 3회 모두 실패 0건 · 26초 · 무음","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-all-spot-stability/compare.jpg"],"uploadDate":"2026-12-25T00:00:00+09:00","duration":"PT26S","contentUrl":"https://blog.atomai.click/assets/videos/eks-all-spot-stability/compare.mp4","inLanguage":"ko"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/eks-all-spot-stability/#article","mainEntityOfPage":"https://blog.atomai.click/eks-all-spot-stability/","url":"https://blog.atomai.click/eks-all-spot-stability/","headline":"앱 전체를 Spot으로 운영하는 EKS의 안정성","description":"예매 앱은 요청이 10배로 몰리는 특가 중에, OpenSearch는 일정한 조회 부하에서 Spot 노드를 회수하며 실패율과 유실을 쟀습니다. 예매와 색인 유실은 0건이었지만, 전부 회수에서는 두 앱 모두 실패가 늘었습니다.","datePublished":"2026-12-25","dateModified":"2026-12-25","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/eks-all-spot-stability.svg","https://blog.atomai.click/assets/videos/eks-all-spot-stability/reclaim.jpg","https://blog.atomai.click/assets/videos/eks-all-spot-stability/compare.jpg"],"keywords":["eks","karpenter","spot","opensearch","dynamodb","istio"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-all-spot-stability/#video-1","name":"Spot 노드 3대 회수 시험에서 임시 Pod 준비와 마지막 종료 신호 시각 추정","description":"회수 시험 시작 후 2분 · 26초 · 무음","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-all-spot-stability/reclaim.jpg"],"uploadDate":"2026-12-25T00:00:00+09:00","duration":"PT26S","contentUrl":"https://blog.atomai.click/assets/videos/eks-all-spot-stability/reclaim.mp4","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-all-spot-stability/#video-2","name":"조회 Pod 45개와 78개로 시작한 특가 첫 1분 비교와 구성별 3회 결과","description":"78개를 미리 띄운 특가 3회 모두 실패 0건 · 26초 · 무음","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-all-spot-stability/compare.jpg"],"uploadDate":"2026-12-25T00:00:00+09:00","duration":"PT26S","contentUrl":"https://blog.atomai.click/assets/videos/eks-all-spot-stability/compare.mp4","inLanguage":"ko"}]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="앱 전체를 Spot으로 운영하는 EKS의 안정성">
   <meta property="og:description" content="예매 앱은 요청이 10배로 몰리는 특가 중에, OpenSearch는 일정한 조회 부하에서 Spot 노드를 회수하며 실패율과 유실을 쟀습니다. 예매와 색인 유실은 0건이었지만, 전부 회수에서는 두 앱 모두 실패가 늘었습니다.">
@@ -39,15 +39,6 @@
 <div class="prose"><p class="lead">Spot은 온디맨드보다 싸지만 AWS가 도로 가져갈 수 있습니다. EC2가 중단 약 2분 전에 통지하려고 시도하지만 전달은 보장되지 않습니다. 그래서 보통은 "없어져도 되는 일"에만 씁니다. 그렇다면 항공권 예매처럼 없어지면 안 되는 앱을 <strong>전부 Spot에 올려도 될까요?</strong> 상태가 없는 예매 앱과 상태가 있는 검색 엔진(OpenSearch)을 서울 리전의 EKS에 올리고 노드를 회수하며 쟀습니다. 예매 앱은 특가로 요청이 평소의 10배인 동안, OpenSearch는 특가 없이 초당 480건의 일정한 조회를 받는 동안 회수했습니다.</p>
 
 <div class="callout"><strong>먼저 결론</strong>상태가 없는 예매 앱을 전부 Spot에 올리고 특가 중에 노드 3대를 회수했습니다. <strong>이 구성에서는 3회 모두 회수 이후 추가 실패가 없었고</strong>, Spot을 살 수 없을 때는 온디맨드가 이어받았습니다. 대조한 예매 1,502만여 건에서 유실과 초과 판매는 0건입니다. 다만 <strong>Spot을 한꺼번에 모두 회수하면 3회 중 2회에서 실패가 다시 생겼습니다</strong>. 특가가 열린 첫 1분의 실패는 소문을 읽고 조회 Pod를 78개 미리 띄우자 0건이 됐지만, 회수 시험은 45개를 띄운 구성에서만 했습니다. 한 달 99.95%는 나쁜 배포를 재지 않아 <strong>판정하지 못했습니다</strong>. 상태가 있는 OpenSearch는 <strong>조회용 복사본만 Spot에 두면</strong> 회수해도 색인을 잃지 않았고 가정한 한 달의 조회 실패도 예산 안이었습니다. 하지만 전부 회수한 뒤 조회가 느려져 미리 정한 합격 조건 하나를 <strong>넘지 못했습니다</strong>.</div>
-
-<figure class="video" id="spot-overview">
-<video controls playsinline preload="none" poster="../assets/videos/eks-all-spot-stability/explainer.jpg" aria-label="예매 앱 전체를 Spot에 올려도 될까? 특가와 회수, OpenSearch 시험">
-<source src="../assets/videos/eks-all-spot-stability/explainer.mp4" type="video/mp4">
-<track kind="captions" src="../assets/videos/eks-all-spot-stability/explainer.ko.vtt" srclang="ko" label="한국어">
-<a href="../assets/videos/eks-all-spot-stability/explainer.mp4">영상 열기</a>
-</video>
-<figcaption><strong>해설 · 1분 57초</strong> <span><a href="../assets/videos/eks-all-spot-stability/explainer.mp4">영상 열기</a> · <a href="../assets/videos/eks-all-spot-stability/explainer.ko.srt">한국어 자막</a></span></figcaption>
-</figure>
 
 <nav class="toc">
 <p><strong>목차</strong></p>
@@ -706,23 +697,26 @@ spec:
 </tbody>
 </table>
 <p>※ 275초인 회차에는 시험이 끝나기 전에 <strong>AWS의 실제 Spot 회수가 한 번 더</strong> 있었습니다(통지 후 198초, 1대). 결과를 보고 빼지 않는다는 규칙대로 그대로 넣었습니다.</p>
+<p>시험마다 새로 붙은 서버의 종류도 달랐습니다. 그래서 1대와 3대의 차이를 회수 대수만의 영향으로 볼 수 없습니다. 자세한 내용은 그림 아래에 적었습니다.</p>
 <figure class="diagram" id="search-figure">
   <a href="../assets/eks-all-spot-search.svg"><picture>
     <source media="(max-width: 600px)" srcset="../assets/eks-all-spot-search-mobile.svg" width="360" height="790">
     <img src="../assets/eks-all-spot-search.svg" width="960" height="350" loading="lazy" alt="회수 통지 뒤 5분 동안의 조회 실패율을 세 시험으로 나눠 그렸습니다. 1대 회수에서는 실패율이 1%를 넘지 않습니다. 3대를 모두 회수한 두 시험에서는 온디맨드만 조회를 받는 동안 실패가 거의 없다가, 통지 2분 20초에서 2분 50초 사이에 10초 구간 실패율이 16~22%까지 오른 뒤 0으로 돌아옵니다.">
   </picture></a>
-  <figcaption>온디맨드만 조회를 받는 동안(파란 구간)이 아니라 새 search 노드가 조회를 다시 받기 시작할 무렵에 실패가 몰렸습니다. <a href="../assets/eks-all-spot-search.svg">데스크톱 그림 확대</a> · <a href="../assets/eks-all-spot-search-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>온디맨드만 조회를 받는 동안(파란 구간)이 아니라 새 search 노드가 조회를 다시 받기 시작할 무렵에 실패가 몰렸습니다. 시험마다 새로 붙은 서버의 종류가 달라 회수 대수만의 비교는 아닙니다. <a href="../assets/eks-all-spot-search.svg">데스크톱 그림 확대</a> · <a href="../assets/eks-all-spot-search-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 <p><strong>확인 응답을 받은 색인은 하나도 사라지지 않았습니다.</strong> 위의 11회에서 성공 응답을 받은 문서 1,283,090건을 ID로 다시 읽고 각 ID의 <code>n</code>과 <code>run</code> 값을 대조했습니다. 유실은 0건입니다. 시험한 만큼의 결과이고, 앞으로도 없다는 보장은 아닙니다.</p>
-<p><strong>실패는 노드가 사라질 때가 아니라 돌아올 때 났습니다.</strong> 세 대가 모두 없는 69~95초 동안 온디맨드는 조회를 거의 실패 없이 받았습니다. 그런데 새 노드에 search replica가 붙는 무렵 10~30초 동안 조회의 최대 22%가 실패했고, 대부분은 2초 안에 답이 없는 시간 초과였습니다. 시점이 겹친다는 것까지만 확인했고 원인은 기록하지 못했습니다.</p>
+<p><strong>실패는 노드가 사라질 때가 아니라 돌아올 때 났습니다.</strong> 세 대가 모두 없는 69~95초 동안 온디맨드는 조회를 거의 실패 없이 받았습니다. 그런데 새 노드에 search replica가 붙는 무렵 10~30초 동안 조회의 최대 22%가 실패했고, 대부분은 2초 안에 답이 없는 시간 초과였습니다.</p>
+<p>원인은 확정하지 못했지만 범위는 좁혔습니다. 이미 돌던 search 노드에 복사본이 다시 생길 때는 실패가 거의 없었고, 새로 뜬 노드가 조회를 받기 시작할 때 몰렸습니다. 같은 때 색인은 실패 없이 평소 속도였으니 온디맨드 노드나 클라이언트의 문제로 보기도 어렵습니다. 막 뜬 노드가 아직 느린데 OpenSearch가 <a href="https://github.com/opensearch-project/OpenSearch/blob/3.10.1/server/src/main/java/org/opensearch/cluster/routing/IndexShardRoutingTable.java#L578">응답 기록이 없는 노드를 먼저 고르기</a> 때문일 수 있습니다. 하지만 노드별 조회 수를 기록하지 않아 실제로 조회가 몰렸는지는 확인하지 못했습니다.</p>
+<p><strong>1대 회수와 3대 회수의 차이를 대수의 차이로만 읽으면 안 됩니다.</strong> 새로 붙은 서버의 종류도 달랐기 때문입니다. 1대 회수에서는 r7g나 r8g 계열만 새로 붙었고, 3대를 회수한 위 두 시험의 6회에는 모두 그보다 오래된 세대인 r6g가 섞여 있었습니다. 그중 한 회차에서는 r8gd 2대가 붙을 무렵 39건, 이어서 r6g 1대가 붙을 무렵 1,008건이 실패했습니다. 다만 다른 회차에서는 r7g만 준비된 때에도 359건이 실패한 것으로 보여, 종류만으로 갈리지도 않습니다. 회차가 적어 어느 쪽이 원인이라고 말할 수 없습니다.</p>
 <p><strong><code>strict</code>를 기본값으로 둔 회차는 34.9%가 실패했지만, 이 숫자를 전부 회수의 영향으로 읽으면 안 됩니다.</strong> 기록에서 가를 수 있는 것은 여기까지입니다.</p>
 <ul>
 <li>503 오류는 모두 37,786건입니다. search replica가 하나도 없던 80초(통지 후 65~145초)에 보내려던 조회 38,400건과 비슷해 관련성이 의심됩니다. 하지만 오류 종류를 시각별로 저장하지 않아 503이 그때 났는지는 모릅니다.</li>
 <li>나머지 약 4만 3천 건은 거의 시간 초과입니다. 이것이 언제 났는지도 따로 알 수 없습니다. 종류를 가리지 않은 실패는 replica가 다 돌아온 뒤에도 1분가량 더 이어졌습니다.</li>
 <li>회수와 상관없는 실패도 있었습니다. 통지 60~40초 전, search 노드 3대가 모두 있는데도 조회의 98.75%와 69.875%가 실패했습니다. 부하를 켜면서 <code>strict</code>를 함께 바꾼 직후입니다. 이 실패는 위의 80,512건에 들어 있지 않습니다.</li>
 </ul>
-<p>시작 직후의 실패가 설정을 바꾼 탓인지, 막 조회를 떠안은 search 노드 3대가 버거웠던 탓인지는 모릅니다. 그 뒤 통지 1분 후까지 약 100초 동안은 3대가 초당 480건을 거의 실패 없이 받았으므로(실패율 0~0.021%), 처리량이 계속 모자랐던 것은 아닙니다. 조건을 바꿔 다시 재지는 않았습니다.</p>
+<p>시작 직후의 실패가 설정을 바꾼 탓인지, 막 조회를 떠안은 search 노드 3대가 버거웠던 탓인지는 확정하지 못했습니다. 다만 이 3대는 약 15분 전에 새로 떠서 그동안 부하를 받은 적이 없었습니다. 새 노드가 조회를 받기 시작할 때 실패가 몰렸다는 위의 관찰과 맞습니다. 그 뒤 통지 1분 후까지 약 100초 동안은 3대가 초당 480건을 거의 실패 없이 받았으므로(실패율 0~0.021%), 처리량이 계속 모자랐던 것은 아닙니다. 조건을 바꿔 다시 재지는 않았습니다.</p>
 <p><strong>용량 규칙을 어기면 회수 전에는 멀쩡해 보입니다.</strong> 초당 960건은 search 노드가 있는 1분 동안 실패 없이 받았습니다. 그런데 세 대를 잃자 조회의 약 3분의 2가 실패했고, search replica가 다 돌아온 뒤에도 약 2분 30초가 지나서야 멈췄습니다. 온디맨드 노드의 CPU는 회수 전에 이미 2코어 중 1.7~1.8코어였습니다.</p>
 <p><strong>미리 정한 합격 조건 셋 중 하나를 넘지 못했습니다.</strong></p>
 <table>
@@ -880,8 +874,8 @@ spec:
 <li><strong>Spot 전부 회수는 3회 중 2회에서 실패를 늘렸습니다.</strong> 같은 계정의 다른 클러스터도 EC2 호출이 2건 제한됐습니다. 계획했던 "열리기 직전 전부 회수" 시험은 이 영향 때문에 미뤘습니다.</li>
 <li><strong>소문을 놓치면 미리 늘리지 않은 것과 비슷합니다.</strong> 특가 15분의 실패율이 4.5~4.7%입니다.</li>
 <li><strong>통지 없이 노드가 사라지면 예매 621건이 2초 안에 답을 받지 못했습니다.</strong></li>
-<li><strong>OpenSearch는 합격 조건 하나를 넘지 못했습니다.</strong> search 노드를 모두 회수하면 새 노드가 돌아올 무렵 조회의 최대 22%가 10~30초 동안 실패했고, 두 회차는 성공한 조회의 p99 구간도 1초를 넘었습니다.</li>
-<li><strong>OpenSearch의 <code>strict</code>를 기본값으로 둔 1회는 회수 전부터 불안정했습니다.</strong> 전부 회수 뒤 3분 가까이 조회가 거의 모두 실패했지만, 부하를 켠 직후에도 이유를 모르는 실패가 있어 34.9% 전체를 회수 탓으로 돌릴 수 없습니다.</li>
+<li><strong>OpenSearch는 합격 조건 하나를 넘지 못했습니다.</strong> search 노드를 모두 회수하면 새 노드가 돌아올 무렵 조회의 최대 22%가 10~30초 동안 실패했고, 두 회차는 성공한 조회의 p99 구간도 1초를 넘었습니다. 1대 회수보다 실패가 많았지만 새로 붙은 서버의 종류도 달라, 회수 대수 때문이라고 단정할 수 없습니다.</li>
+<li><strong>OpenSearch의 <code>strict</code>를 기본값으로 둔 1회는 회수 전부터 불안정했습니다.</strong> 전부 회수 뒤 3분 가까이 조회가 거의 모두 실패했지만, 부하를 켠 직후에도 이유를 확정하지 못한 실패가 있어 34.9% 전체를 회수 탓으로 돌릴 수 없습니다.</li>
 <li><strong>장애를 넣은 특가 시험 중 네 가지는 1회뿐입니다.</strong> 통지 없는 종료, 새 노드를 살 수 없음, 제어기 정지, AZ 단절은 우연히 좋거나 나쁜 회차였을 수 있습니다.</li>
 </ul>
 <p><strong>앱 Pod의 요청량은 실제 사용보다 훨씬 큽니다.</strong> 예매와 조회 앱은 Pod마다 CPU 400m, 메모리 128Mi를 요청합니다. 소문을 미리 알고 연 특가 3회에서 1분 평균 CPU의 최댓값은 조회 앱이 요청량의 7%, 예매 앱이 14%였고, 메모리는 12%를 넘지 않았습니다. 요청량을 줄이면 필요한 노드 수와 비용이 달라질 수 있지만, 시험 조건을 바꾸지 않으려고 그대로 두었습니다. 이 앱은 처리 시간을 대기로 흉내 내므로 CPU를 거의 쓰지 않습니다. 따라서 이 숫자로 실제 서비스의 적정 요청량이나 CPU 사용률 목표를 정할 수는 없습니다.</p>
@@ -893,7 +887,7 @@ spec:
 <li><strong>실제 소문이 특가보다 얼마나 앞서는지.</strong> 8분은 가정입니다.</li>
 <li><strong>서울 리전 전체에서 온디맨드까지 부족한 상황의 지속.</strong> 5분 동안 새 인스턴스를 살 수 없는 경우만 쟀습니다.</li>
 <li><strong>OpenSearch 온디맨드 노드의 장애와 AZ 장애.</strong> primary를 잃었을 때 write replica가 승격되는지도 여기에 들어갑니다.</li>
-<li><strong>새 search 노드가 돌아올 때 조회가 실패한 원인.</strong></li>
+<li><strong>새 search 노드가 돌아올 때 조회가 실패한 원인.</strong> 새로 뜬 노드 쪽으로 좁혔지만, 노드의 준비 부족과 조회 쏠림 가운데 무엇이 얼마나 컸는지는 모릅니다.</li>
 <li><strong>OpenSearch의 증설.</strong> search 노드 수는 고정이고 부하에 따라 늘지 않습니다. 특가 10배 부하도 걸지 않았습니다.</li>
 <li><strong>열리기 직전 Spot 전부 회수, 임시 Pod를 Spot에 두는 경우와의 비교.</strong></li>
 </ul>
