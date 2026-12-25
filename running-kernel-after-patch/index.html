@@ -80,6 +80,7 @@ $ uname -r
 </figure>
 
 <p>웹 서버 같은 프로그램은 패키지를 올린 뒤 그 프로그램만 다시 시작하면 됩니다. 커널은 모든 프로그램의 바닥이라 혼자 다시 시작할 수 없습니다. 그래서 재부팅이 필요합니다.</p>
+<p>부팅과 업데이트, 라이브 패치가 각각 무엇을 바꾸는지는 <a href="https://www.atomai.click/kubernetes-docs/ko/kernel/06-installed-vs-running-kernel">설치된 커널과 실행 중인 커널의 원리</a>에서 더 자세히 설명합니다. 내 컴퓨터의 컨테이너와 Pod로 직접 확인하려면 <a href="https://www.atomai.click/kubernetes-docs/ko/labs/kernel/06-installed-vs-running-kernel-lab">구분 실습</a>을 따라 해 보세요.</p>
 <h2 id="case">2. 사례: Dirty Wrap과 위험의 조건</h2>
 
 <p>이 글은 2026년 12월 16일에 공개된 <strong>Dirty Wrap(CVE-2026-145930)</strong>을 예로 씁니다. 리눅스 커널이 TLS 암호화를 직접 처리하는 기능(kTLS)의 결함입니다. <a href="https://explore.alas.aws.amazon.com/CVE-2026-145930.html">Amazon Linux의 설명</a>에 따르면 권한 없는 사용자가 읽기만 할 수 있는 파일의 메모리 사본을 바꿔 관리자 권한을 얻을 수 있습니다.</p>
@@ -321,10 +322,14 @@ aws eks update-nodegroup-version --cluster-name &lt;클러스터&gt; --nodegroup
 </figure>
 
 <p>손으로 하면 명령 네 개입니다. <code>kernel</code> 자리에는 내 계열에 맞게 <code>kernel6.12</code>나 <code>kernel6.18</code>을 넣습니다.</p>
-<pre><code class="language-bash">sudo dnf -q --releasever=latest updateinfo list all --cve CVE-2026-145930   # 1. 공지의 수정 빌드
-uname -r                                                                    # 2. 실행 중인 커널
-sudo kpatch list                                                            # 3. 걸려 있는 라이브 패치
-rpm -q kernel                                                               # 4. 설치된 커널
+<pre><code class="language-bash"># 1. 공지의 수정 빌드
+sudo dnf -q --releasever=latest updateinfo list all --cve CVE-2026-145930
+# 2. 실행 중인 커널
+uname -r
+# 3. 걸려 있는 라이브 패치
+sudo kpatch list
+# 4. 설치된 커널
+rpm -q kernel
 </code></pre>
 <p>1번 출력에서 줄 앞의 <code>i</code>는 <strong>설치됨</strong>이라는 뜻이지 실행 중이라는 뜻이 아닙니다. 재부팅하지 않은 서버에도 <code>i</code>가 붙어 있었습니다. 3번은 이름만 보여 주므로, 라이브 패치로 수정됐다고 판단하려면 아래 스크립트를 쓰세요.</p>
 <p>방금 나온 공지는 1번에 바로 보이지 않을 수 있습니다. <code>dnf</code>는 한 번 받은 저장소 정보를 캐시에 두고 다시 쓰는데, AL2023의 기본 설정에서는 최대 <a href="https://dnf.readthedocs.io/en/latest/conf_ref.html">48시간</a> 동안 새 정보가 있는지 확인하지 않을 수 있습니다. 아래 스크립트도 같은 캐시를 봅니다. 공지가 막 나왔다면 먼저 새로 받으세요.</p>
@@ -465,7 +470,7 @@ $ sudo python3 -I kernel-check.py CVE-2026-145930
 <li>Amazon Linux 2023: <a href="https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades.html">저장소 버전 고정</a> · <a href="https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades-usage.html">고정된 저장소에서 업데이트하기</a> · <a href="https://docs.aws.amazon.com/linux/al2023/ug/live-patching.html">커널 라이브 패치</a> · <a href="https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261218.html">20261218 릴리스 회수</a></li>
 <li>점검: <a href="https://repost.aws/knowledge-center/linux-security-vulnerabilities-packages">AWS re:Post의 보안 취약점과 패키지 점검</a></li>
 <li>EKS: <a href="https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html">관리형 노드 그룹의 업데이트 단계</a> · <a href="https://github.com/awslabs/amazon-eks-ami/releases">EKS AMI 릴리스</a> · <a href="https://github.com/bottlerocket-os/bottlerocket/releases/tag/v1.72.0">Bottlerocket 1.72.0</a></li>
-<li>원리 문서: <a href="https://www.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel">컨테이너의 커널 공유</a></li>
+<li>원리와 실습 문서: <a href="https://www.atomai.click/kubernetes-docs/ko/kernel/06-installed-vs-running-kernel">설치된 커널과 실행 중인 커널의 원리</a> · <a href="https://www.atomai.click/kubernetes-docs/ko/labs/kernel/06-installed-vs-running-kernel-lab">설치된 커널과 실행 중인 커널 구분 실습</a> · <a href="https://www.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel">컨테이너의 커널 공유</a></li>
 <li>이 글의 <a href="../assets/data/running-kernel-after-patch/README.md">스크립트와 원자료</a></li>
 </ul></div>
 <nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-all-spot-stability/index.html"><span>← 이전 글</span>앱 전체를 Spot으로 운영하는 EKS의 안정성</a><span></span></nav>

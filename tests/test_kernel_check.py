@@ -82,6 +82,14 @@ class KernelCheckTests(unittest.TestCase):
         r = self.check(running=NEW, installed=(NEW,), offline=True); self.assertVerdict(r, "판단 불가", 30)
         self.assertIn("영향이 없다는 뜻이 아님", r["reason"]); self.assertIn("네트워크", r["reason"])
 
+    def test_missing_advisory_suggests_refreshing_the_dnf_cache(self):
+        for name, case in {"no advisory": dict(advisories=[]), "offline": dict(offline=True)}.items():
+            with self.subTest(name):
+                r = self.check(**case); self.assertVerdict(r, "판단 불가", 30); self.assertEqual(len(r["notes"]), 1)
+                self.assertIn("48시간", r["notes"][0]); self.assertIn("dnf --refresh --releasever=latest makecache", r["notes"][0])
+        for name, case in {"dnf fails": dict(dnf_fails=True), "not AL2023": dict(os_release='ID="alpine"\n')}.items():
+            with self.subTest(name): self.assertEqual(self.check(**case)["notes"], [])
+
     def test_618_builds_that_share_the_last_number(self):
         row = ["ALAS2023-2026-3661 Important/Sec. kernel6.18-1:6.18.65-135.195.amzn2023.aarch64"]
         for build, verdict, code in (("133.195", "업데이트 필요", 20), ("135.195", "수정됨", 0), ("135.196", "수정됨", 0)):

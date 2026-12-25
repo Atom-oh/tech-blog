@@ -58,6 +58,8 @@ $ uname -r
 
 웹 서버 같은 프로그램은 패키지를 올린 뒤 그 프로그램만 다시 시작하면 됩니다. 커널은 모든 프로그램의 바닥이라 혼자 다시 시작할 수 없습니다. 그래서 재부팅이 필요합니다.
 
+부팅과 업데이트, 라이브 패치가 각각 무엇을 바꾸는지는 [설치된 커널과 실행 중인 커널의 원리](https://www.atomai.click/kubernetes-docs/ko/kernel/06-installed-vs-running-kernel)에서 더 자세히 설명합니다. 내 컴퓨터의 컨테이너와 Pod로 직접 확인하려면 [구분 실습](https://www.atomai.click/kubernetes-docs/ko/labs/kernel/06-installed-vs-running-kernel-lab)을 따라 해 보세요.
+
 <h2 id="case">2. 사례: Dirty Wrap과 위험의 조건</h2>
 
 이 글은 2026년 12월 16일에 공개된 **Dirty Wrap(CVE-2026-145930)**을 예로 씁니다. 리눅스 커널이 TLS 암호화를 직접 처리하는 기능(kTLS)의 결함입니다. [Amazon Linux의 설명](https://explore.alas.aws.amazon.com/CVE-2026-145930.html)에 따르면 권한 없는 사용자가 읽기만 할 수 있는 파일의 메모리 사본을 바꿔 관리자 권한을 얻을 수 있습니다.
@@ -292,10 +294,14 @@ PDB는 "한꺼번에 이만큼은 내리지 말라"는 약속입니다. 이번�
 손으로 하면 명령 네 개입니다. `kernel` 자리에는 내 계열에 맞게 `kernel6.12`나 `kernel6.18`을 넣습니다.
 
 ```bash
-sudo dnf -q --releasever=latest updateinfo list all --cve CVE-2026-145930   # 1. 공지의 수정 빌드
-uname -r                                                                    # 2. 실행 중인 커널
-sudo kpatch list                                                            # 3. 걸려 있는 라이브 패치
-rpm -q kernel                                                               # 4. 설치된 커널
+# 1. 공지의 수정 빌드
+sudo dnf -q --releasever=latest updateinfo list all --cve CVE-2026-145930
+# 2. 실행 중인 커널
+uname -r
+# 3. 걸려 있는 라이브 패치
+sudo kpatch list
+# 4. 설치된 커널
+rpm -q kernel
 ```
 
 1번 출력에서 줄 앞의 `i`는 **설치됨**이라는 뜻이지 실행 중이라는 뜻이 아닙니다. 재부팅하지 않은 서버에도 `i`가 붙어 있었습니다. 3번은 이름만 보여 주므로, 라이브 패치로 수정됐다고 판단하려면 아래 스크립트를 쓰세요.
@@ -391,5 +397,5 @@ EC2는 t4g.small, EKS는 1.35의 t4g.small 노드(arm64, 가용 영역 1개)입�
 - Amazon Linux 2023: [저장소 버전 고정](https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades.html) · [고정된 저장소에서 업데이트하기](https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades-usage.html) · [커널 라이브 패치](https://docs.aws.amazon.com/linux/al2023/ug/live-patching.html) · [20261218 릴리스 회수](https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023.12.20261218.html)
 - 점검: [AWS re:Post의 보안 취약점과 패키지 점검](https://repost.aws/knowledge-center/linux-security-vulnerabilities-packages)
 - EKS: [관리형 노드 그룹의 업데이트 단계](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html) · [EKS AMI 릴리스](https://github.com/awslabs/amazon-eks-ami/releases) · [Bottlerocket 1.72.0](https://github.com/bottlerocket-os/bottlerocket/releases/tag/v1.72.0)
-- 원리 문서: [컨테이너의 커널 공유](https://www.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel)
+- 원리와 실습 문서: [설치된 커널과 실행 중인 커널의 원리](https://www.atomai.click/kubernetes-docs/ko/kernel/06-installed-vs-running-kernel) · [설치된 커널과 실행 중인 커널 구분 실습](https://www.atomai.click/kubernetes-docs/ko/labs/kernel/06-installed-vs-running-kernel-lab) · [컨테이너의 커널 공유](https://www.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel)
 - 이 글의 [스크립트와 원자료](/assets/data/running-kernel-after-patch/README.md)

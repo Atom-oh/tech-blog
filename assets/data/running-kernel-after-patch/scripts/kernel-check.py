@@ -151,8 +151,10 @@ def check(cve, releasever):
         r["installed"] = [show(e) for e in installed]
         rows = advisories(cve, releasever)
         fix = [(a, evr) for a, n, evr in rows if n == stream]
-        if not fix: raise Unknown(f"{stream} 패키지에 대한 {cve} 공지를 찾지 못함. 영향이 없다는 뜻이 아님 "
-                                   "(네트워크 문제로 공지를 받지 못했거나, CVE 번호가 틀렸거나, 아직 공지 전이거나, 영향이 없음)")   # dnf는 저장소에 닿지 못해도 rc 0과 빈 목록을 냄
+        if not fix:
+            r["notes"].append(f"방금 나온 공지라면 dnf 캐시가 오래됐을 수 있음 (AL2023 기본 설정은 최대 48시간 동안 다시 씀). sudo dnf --refresh --releasever={releasever} makecache 뒤 다시 실행하세요")
+            raise Unknown(f"{stream} 패키지에 대한 {cve} 공지를 찾지 못함. 영향이 없다는 뜻이 아님 "
+                          "(네트워크 문제로 공지를 받지 못했거나, CVE 번호가 틀렸거나, 아직 공지 전이거나, 영향이 없음)")   # dnf는 저장소에 닿지 못해도 rc 0과 빈 목록을 냄
         need = max_evr([e for _, e in fix])
         r["advisory"], r["fixed_build"] = next(a for a, e in fix if e == need), show(need)
         patched, r["livepatch"] = livepatch(r["running"], rows)
