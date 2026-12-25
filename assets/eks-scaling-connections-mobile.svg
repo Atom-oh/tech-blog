@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
+<title>Pod를 늘릴 때의 DB 연결 실패</title>
+<desc>연결 예산이 없는 구성(Pod마다 15개)은 Pod가 4개일 때 실패가 없다가 8개, 12개로 늘면서 약 절반이 실패합니다. 예산을 나눈 구성(7개)은 처음에 대부분 실패하지만 12개가 뜬 뒤 실패가 없습니다.</desc>
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6690"/></marker></defs>
+<rect width="360" height="520" rx="16" fill="#faf9f6"/>
+<text x="20" y="34" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">Pod를 늘린 뒤의 요청 실패</text>
+<text x="20" y="56" font-size="13" fill="#55574f" text-anchor="start">선: Pod 수, 막대: 실패 비율(%), 1회차</text>
+<rect x="20" y="74" width="320" height="206" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="34" y="98" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">Pod마다 연결 15개</text>
+<text x="326" y="98" font-size="14" fill="#b44824" font-weight="bold" text-anchor="end">마지막 1분 실패 49%</text>
+<rect x="110.5" y="227.729" width="7" height="24.2706" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="118.5" y="224.891" width="7" height="27.109" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="126.5" y="224.636" width="7" height="27.3642" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="134.5" y="200.996" width="7" height="51.0044" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="142.5" y="191.496" width="7" height="60.5035" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="150.5" y="189.761" width="7" height="62.239" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="158.5" y="192.786" width="7" height="59.2144" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="166.5" y="191.979" width="7" height="60.0214" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="174.5" y="193.36" width="7" height="58.6403" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="182.5" y="190.242" width="7" height="61.7577" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="190.5" y="191.961" width="7" height="60.039" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="198.5" y="192.294" width="7" height="59.7065" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="206.5" y="191.623" width="7" height="60.3771" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="214.5" y="193.519" width="7" height="58.4814" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="222.5" y="192.294" width="7" height="59.7059" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="230.5" y="191.746" width="7" height="60.2543" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="238.5" y="190.152" width="7" height="61.8483" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="246.5" y="185.696" width="7" height="66.304" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="254.5" y="183.058" width="7" height="68.9418" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="262.5" y="185.801" width="7" height="66.1994" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="270.5" y="185.109" width="7" height="66.8913" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="278.5" y="183.136" width="7" height="68.8637" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="286.5" y="183.808" width="7" height="68.1916" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="294.5" y="184.893" width="7" height="67.1072" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="302.5" y="185.013" width="7" height="66.9869" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="310.5" y="185.976" width="7" height="66.0244" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="318.5" y="185.578" width="7" height="66.4218" rx="1" fill="#efc9b8" stroke="none" />
+<text x="50" y="256" font-size="11" fill="#55574f" text-anchor="end">0</text>
+<text x="50" y="189" font-size="11" fill="#55574f" text-anchor="end">50</text>
+<text x="50" y="122" font-size="11" fill="#55574f" text-anchor="end">100</text>
+<line x1="54" y1="252" x2="326" y2="252" stroke="#a9aba3" stroke-width="1"/>
+<polyline points="54.0,213.7 108.1,213.7 108.1,175.4 132.2,175.4 132.2,137.1 326.0,137.1 326.0,137.1" fill="none" stroke="#b44824" stroke-width="2.5"/>
+<text x="57" y="207.714" font-size="12" fill="#b44824" font-weight="bold" text-anchor="start">4개</text>
+<text x="111.08" y="169.429" font-size="12" fill="#b44824" font-weight="bold" text-anchor="start">8개</text>
+<text x="135.24" y="131.143" font-size="12" fill="#b44824" font-weight="bold" text-anchor="start">12개</text>
+<line x1="86" y1="252" x2="86" y2="118" stroke="#55574f" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="86" y="270" font-size="12" fill="#55574f" text-anchor="middle">0초</text>
+<text x="182" y="270" font-size="12" fill="#55574f" text-anchor="middle">60초</text>
+<text x="278" y="270" font-size="12" fill="#55574f" text-anchor="middle">120초</text>
+<rect x="20" y="294" width="320" height="206" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="34" y="318" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">Pod마다 연결 7개</text>
+<text x="326" y="318" font-size="14" fill="#2f6690" font-weight="bold" text-anchor="end">마지막 1분 실패 0%</text>
+<rect x="86.5" y="367.534" width="7" height="104.466" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="94.5" y="338" width="7" height="134" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="102.5" y="338" width="7" height="134" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="110.5" y="399.882" width="7" height="72.1178" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="118.5" y="403.875" width="7" height="68.1251" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="126.5" y="405.146" width="7" height="66.8541" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="134.5" y="450.152" width="7" height="21.8481" rx="1" fill="#efc9b8" stroke="none" />
+<text x="50" y="476" font-size="11" fill="#55574f" text-anchor="end">0</text>
+<text x="50" y="409" font-size="11" fill="#55574f" text-anchor="end">50</text>
+<text x="50" y="342" font-size="11" fill="#55574f" text-anchor="end">100</text>
+<line x1="54" y1="472" x2="326" y2="472" stroke="#a9aba3" stroke-width="1"/>
+<polyline points="54.0,433.7 109.4,433.7 109.4,395.4 133.0,395.4 133.0,357.1 326.0,357.1 326.0,357.1" fill="none" stroke="#2f6690" stroke-width="2.5"/>
+<text x="57" y="427.714" font-size="12" fill="#2f6690" font-weight="bold" text-anchor="start">4개</text>
+<text x="112.36" y="389.429" font-size="12" fill="#2f6690" font-weight="bold" text-anchor="start">8개</text>
+<text x="136.04" y="351.143" font-size="12" fill="#2f6690" font-weight="bold" text-anchor="start">12개</text>
+<line x1="86" y1="472" x2="86" y2="338" stroke="#55574f" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="86" y="490" font-size="12" fill="#55574f" text-anchor="middle">0초</text>
+<text x="182" y="490" font-size="12" fill="#55574f" text-anchor="middle">60초</text>
+<text x="278" y="490" font-size="12" fill="#55574f" text-anchor="middle">120초</text>
+</svg>

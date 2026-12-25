@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
+<title>부하를 올린 뒤 새 노드가 첫 조회를 처리하기까지</title>
+<desc>OpenSearch search 노드, 기본: 신호 44초까지, 노드 76초까지, OpenSearch 기동 136초까지, 복사본 145초까지. OpenSearch search 노드, 예열: 신호 59초까지, 노드 90초까지, OpenSearch 기동 150초까지, 예열, 복사본 194초까지. Aurora reader, 연결을 새로 맺는 앱: 신호 310초까지, reader 생성 575초까지.</desc>
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6690"/></marker></defs>
+<rect width="960" height="330" rx="16" fill="#faf9f6"/>
+<text x="24" y="34" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">부하를 올린 뒤 첫 조회까지</text>
+<text x="24" y="56" font-size="15" fill="#55574f" text-anchor="start">3회의 중앙값. OpenSearch는 새 노드 3대가 모두 조회를 처리한 때까지</text>
+<text x="24" y="92" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">OpenSearch search 노드, 기본</text>
+<rect x="24" y="102" width="61.0575" height="30" rx="2" fill="#b44824" stroke="none" />
+<text x="55.2787" y="122" font-size="14" fill="#fff" text-anchor="middle">신호</text>
+<rect x="86.5575" y="102" width="44.2425" height="30" rx="2" fill="#7b7d74" stroke="none" />
+<text x="109.429" y="122" font-size="14" fill="#fff" text-anchor="middle">노드</text>
+<rect x="132.3" y="102" width="83.2875" height="30" rx="2" fill="#2f6690" stroke="none" />
+<rect x="217.088" y="102" width="11.7525" height="30" rx="2" fill="#8fb0c8" stroke="none" />
+<text x="236.34" y="122" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">145초</text>
+<text x="24" y="164" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">OpenSearch search 노드, 예열</text>
+<rect x="24" y="174" width="83.145" height="30" rx="2" fill="#b44824" stroke="none" />
+<text x="66.3225" y="194" font-size="14" fill="#fff" text-anchor="middle">신호</text>
+<rect x="108.645" y="174" width="41.9625" height="30" rx="2" fill="#7b7d74" stroke="none" />
+<text x="130.376" y="194" font-size="14" fill="#fff" text-anchor="middle">노드</text>
+<rect x="152.108" y="174" width="83.8575" height="30" rx="2" fill="#2f6690" stroke="none" />
+<rect x="237.465" y="174" width="61.9125" height="30" rx="2" fill="#8fb0c8" stroke="none" />
+<text x="306.877" y="194" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">194초</text>
+<text x="24" y="236" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">Aurora reader, 연결을 새로 맺는 앱</text>
+<rect x="24" y="246" width="440.678" height="30" rx="2" fill="#b44824" stroke="none" />
+<text x="245.089" y="266" font-size="14" fill="#fff" text-anchor="middle">신호</text>
+<rect x="466.178" y="246" width="375.697" height="30" rx="2" fill="#2f6690" stroke="none" />
+<text x="654.776" y="266" font-size="14" fill="#fff" text-anchor="middle">reader 생성</text>
+<text x="835.375" y="266" font-size="15" fill="#fff" font-weight="bold" text-anchor="end">575초</text>
+<line x1="879" y1="74" x2="879" y2="290" stroke="#55574f" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="875" y="304" font-size="14" fill="#55574f" text-anchor="end">목표 600초</text>
+<rect x="24" y="296" width="12" height="12" rx="2" fill="#b44824" stroke="none" />
+<text x="41" y="307" font-size="14" fill="#262724" text-anchor="start">신호</text>
+<rect x="82" y="296" width="12" height="12" rx="2" fill="#7b7d74" stroke="none" />
+<text x="99" y="307" font-size="14" fill="#262724" text-anchor="start">노드</text>
+<rect x="140" y="296" width="12" height="12" rx="2" fill="#2f6690" stroke="none" />
+<text x="157" y="307" font-size="14" fill="#262724" text-anchor="start">기동·생성</text>
+<rect x="234" y="296" width="12" height="12" rx="2" fill="#8fb0c8" stroke="none" />
+<text x="251" y="307" font-size="14" fill="#262724" text-anchor="start">복사본(예열 포함)</text>
+</svg>
