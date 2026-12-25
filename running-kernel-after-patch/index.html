@@ -7,7 +7,7 @@
   <title>보안 패치 뒤에도 그대로인 실행 중 커널</title>
   <meta name="description" content="dnf 업데이트는 성공했는데 uname -r은 어제와 같습니다. 이 서버는 안전할까요? 서울 리전의 EC2와 EKS에서 업데이트, 재부팅, 라이브 패치, 노드 교체를 재고, 내 서버가 수정된 커널로 돌고 있는지 판정하는 순서와 스크립트로 정리했습니다.">
   <link rel="canonical" href="https://blog.atomai.click/running-kernel-after-patch/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/running-kernel-after-patch/#article","mainEntityOfPage":"https://blog.atomai.click/running-kernel-after-patch/","url":"https://blog.atomai.click/running-kernel-after-patch/","headline":"보안 패치 뒤에도 그대로인 실행 중 커널","description":"dnf 업데이트는 성공했는데 uname -r은 어제와 같습니다. 이 서버는 안전할까요? 서울 리전의 EC2와 EKS에서 업데이트, 재부팅, 라이브 패치, 노드 교체를 재고, 내 서버가 수정된 커널로 돌고 있는지 판정하는 순서와 스크립트로 정리했습니다.","datePublished":"2026-12-24","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/running-kernel-after-patch.svg"],"keywords":["security","linux","ec2","eks"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/running-kernel-after-patch/#article","mainEntityOfPage":"https://blog.atomai.click/running-kernel-after-patch/","url":"https://blog.atomai.click/running-kernel-after-patch/","headline":"보안 패치 뒤에도 그대로인 실행 중 커널","description":"dnf 업데이트는 성공했는데 uname -r은 어제와 같습니다. 이 서버는 안전할까요? 서울 리전의 EC2와 EKS에서 업데이트, 재부팅, 라이브 패치, 노드 교체를 재고, 내 서버가 수정된 커널로 돌고 있는지 판정하는 순서와 스크립트로 정리했습니다.","datePublished":"2026-12-25","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/running-kernel-after-patch.svg"],"keywords":["security","linux","ec2","eks"]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="보안 패치 뒤에도 그대로인 실행 중 커널">
   <meta property="og:description" content="dnf 업데이트는 성공했는데 uname -r은 어제와 같습니다. 이 서버는 안전할까요? 서울 리전의 EC2와 EKS에서 업데이트, 재부팅, 라이브 패치, 노드 교체를 재고, 내 서버가 수정된 커널로 돌고 있는지 판정하는 순서와 스크립트로 정리했습니다.">
@@ -35,7 +35,7 @@
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>보안 패치 뒤에도 그대로인 실행 중 커널</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-24">2026.12.24</time></span></div><ul class="tags"><li><a href="../tags/index.html#security">#security</a></li><li><a href="../tags/index.html#linux">#linux</a></li><li><a href="../tags/index.html#ec2">#ec2</a></li><li><a href="../tags/index.html#eks">#eks</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>보안 패치 뒤에도 그대로인 실행 중 커널</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-25">2026.12.25</time></span></div><ul class="tags"><li><a href="../tags/index.html#security">#security</a></li><li><a href="../tags/index.html#linux">#linux</a></li><li><a href="../tags/index.html#ec2">#ec2</a></li><li><a href="../tags/index.html#eks">#eks</a></li></ul></header>
 <div class="prose"><p class="lead">커널 보안 공지를 보고 <code>dnf</code>로 업데이트했습니다. 명령은 성공했고 새 커널도 설치됐습니다. 그런데 <code>uname -r</code>은 어제와 같습니다. <strong>이 서버는 안전할까요?</strong> 답은 "아직 아니다"입니다. 어떤 서버와 EKS 노드가 정말 수정된 커널로 돌고 있는지, 명령 몇 개로 스스로 판정하는 방법을 정리했습니다. 숫자는 2026년 12월 24일 서울 리전에서 쟀습니다.</p>
 
 <div class="callout warn"><strong>먼저 결론: 설치된 커널이 아니라 실행 중인 커널을 공지의 수정 빌드와 비교하세요</strong>업데이트는 디스크에 새 커널을 놓을 뿐이고, 메모리에서 도는 커널은 <strong>재부팅해야</strong> 바뀝니다. Amazon Linux 2023은 그 앞에 함정이 하나 더 있습니다. 저장소 버전이 고정돼 있어 <code>dnf update</code>가 <strong>"할 일 없음"</strong>이라고 답하는데도 취약한 커널일 수 있습니다. EKS 노드는 컨테이너 이미지를 새로 배포해도 그대로이고, <strong>수정된 AMI로 노드를 교체</strong>해야 합니다. 바로 확인하려면 <a href="#decision">판정 순서</a>로 가세요.</div>
@@ -327,6 +327,9 @@ sudo kpatch list                                                            # 3.
 rpm -q kernel                                                               # 4. 설치된 커널
 </code></pre>
 <p>1번 출력에서 줄 앞의 <code>i</code>는 <strong>설치됨</strong>이라는 뜻이지 실행 중이라는 뜻이 아닙니다. 재부팅하지 않은 서버에도 <code>i</code>가 붙어 있었습니다. 3번은 이름만 보여 주므로, 라이브 패치로 수정됐다고 판단하려면 아래 스크립트를 쓰세요.</p>
+<p>방금 나온 공지는 1번에 바로 보이지 않을 수 있습니다. <code>dnf</code>는 한 번 받은 저장소 정보를 캐시에 두고 다시 쓰는데, AL2023의 기본 설정에서는 최대 <a href="https://dnf.readthedocs.io/en/latest/conf_ref.html">48시간</a> 동안 새 정보가 있는지 확인하지 않을 수 있습니다. 아래 스크립트도 같은 캐시를 봅니다. 공지가 막 나왔다면 먼저 새로 받으세요.</p>
+<pre><code class="language-bash">sudo dnf --refresh --releasever=latest makecache
+</code></pre>
 <h3>판정 스크립트</h3>
 <p>같은 순서를 <a href="../assets/data/running-kernel-after-patch/scripts/kernel-check.py">kernel-check.py</a>로 만들었습니다. AL2023 서버에서 실행하면 네 가지 중 하나로 답합니다. 패키지나 설정은 바꾸지 않고, <code>dnf</code>와 <code>rpm</code>이 스스로 남기는 캐시와 로그만 생깁니다. 관리자 권한으로 실행하는 스크립트이니 먼저 내용을 읽어 보세요. <code>-I</code>는 같은 폴더에 누군가 놓아둔 파이썬 파일을 관리자 권한으로 불러오지 않게 하는 옵션이니 빼지 마세요.</p>
 <pre><code class="language-text">$ curl -fsSO https://blog.atomai.click/assets/data/running-kernel-after-patch/scripts/kernel-check.py
@@ -465,7 +468,7 @@ $ sudo python3 -I kernel-check.py CVE-2026-145930
 <li>원리 문서: <a href="https://www.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel">컨테이너의 커널 공유</a></li>
 <li>이 글의 <a href="../assets/data/running-kernel-after-patch/README.md">스크립트와 원자료</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../ec2-post-quantum-ssh-login-key/index.html"><span>← 이전 글</span>EC2 양자내성 SSH 로그인 키: 키 페어 등록부터 접속까지 막히는 지점</a><span></span></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-all-spot-stability/index.html"><span>← 이전 글</span>앱 전체를 Spot으로 운영하는 EKS의 안정성</a><span></span></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
