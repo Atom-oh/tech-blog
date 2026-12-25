@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>내 서버는 수정됐나</title><desc>1. 공지에서 내 커널 패키지의 수정 빌드를 찾았나? 아니오이면 판단 불가, 공지와 패키지부터 확인. 2. 실행 중인 커널(uname -r)이 수정 빌드 이상인가? 예이면 수정됨. 3. 이 CVE의 라이브 패치가 지금 커널에 걸려 있나? 예이면 수정됨, 라이브 패치로. 4. 수정 빌드가 디스크에 설치돼 있나? 예이면 재부팅 필요. 모두 아니면 업데이트 필요.</desc><rect width="960" height="610" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="40.0" font-size="21" fill="#262724" font-weight="bold" text-anchor="start">내 서버는 수정됐나</text>
+<text x="28.0" y="66.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">위에서부터 차례로 답합니다</text>
+<rect x="28.0" y="86.0" width="440.0" height="74.0" rx="10" fill="#fff" stroke="#262724" stroke-width="2"/>
+<text x="48.0" y="131.0" font-size="22" fill="#5f615a" font-weight="bold" text-anchor="start">1</text>
+<text x="268.0" y="117.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="middle">공지에서 내 커널 패키지의</text>
+<text x="268.0" y="141.6" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="middle">수정 빌드를 찾았나?</text>
+<path d="M470 123L590 123" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M598 123l-10 -6v12z" fill="#5f615a"/>
+<text x="530.0" y="114.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="middle">아니오</text>
+<rect x="600.0" y="90.0" width="332.0" height="66.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="766.0" y="117.0" font-size="17.5" fill="#5f615a" font-weight="bold" text-anchor="middle">판단 불가</text>
+<text x="766.0" y="141.6" font-size="17.5" fill="#262724" font-weight="normal" text-anchor="middle">공지와 패키지부터 확인</text>
+<path d="M248 162L248 184" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M248 192l-6 -10h12z" fill="#5f615a"/>
+<text x="262.0" y="183.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">예</text>
+<rect x="28.0" y="194.0" width="440.0" height="74.0" rx="10" fill="#fff" stroke="#262724" stroke-width="2"/>
+<text x="48.0" y="239.0" font-size="22" fill="#5f615a" font-weight="bold" text-anchor="start">2</text>
+<text x="268.0" y="225.1" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="middle">실행 중인 커널(uname -r)이</text>
+<text x="268.0" y="249.6" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="middle">수정 빌드 이상인가?</text>
+<path d="M470 231L590 231" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M598 231l-10 -6v12z" fill="#5f615a"/>
+<text x="530.0" y="222.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="middle">예</text>
+<rect x="600.0" y="198.0" width="332.0" height="66.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="766.0" y="237.3" font-size="17.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">수정됨</text>
+<path d="M248 270L248 292" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M248 300l-6 -10h12z" fill="#5f615a"/>
+<text x="262.0" y="291.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">아니오</text>
+<rect x="28.0" y="302.0" width="440.0" height="74.0" rx="10" fill="#fff" stroke="#262724" stroke-width="2"/>
+<text x="48.0" y="347.0" font-size="22" fill="#5f615a" font-weight="bold" text-anchor="start">3</text>
+<text x="268.0" y="333.1" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="middle">이 CVE의 라이브 패치가</text>
+<text x="268.0" y="357.6" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="middle">지금 커널에 걸려 있나?</text>
+<path d="M470 339L590 339" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M598 339l-10 -6v12z" fill="#5f615a"/>
+<text x="530.0" y="330.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="middle">예</text>
+<rect x="600.0" y="306.0" width="332.0" height="66.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="766.0" y="333.1" font-size="17.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">수정됨</text>
+<text x="766.0" y="357.6" font-size="17.5" fill="#262724" font-weight="normal" text-anchor="middle">라이브 패치로</text>
+<path d="M248 378L248 400" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M248 408l-6 -10h12z" fill="#5f615a"/>
+<text x="262.0" y="399.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">아니오</text>
+<rect x="28.0" y="410.0" width="440.0" height="74.0" rx="10" fill="#fff" stroke="#262724" stroke-width="2"/>
+<text x="48.0" y="455.0" font-size="22" fill="#5f615a" font-weight="bold" text-anchor="start">4</text>
+<text x="268.0" y="441.1" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="middle">수정 빌드가</text>
+<text x="268.0" y="465.6" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="middle">디스크에 설치돼 있나?</text>
+<path d="M470 447L590 447" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M598 447l-10 -6v12z" fill="#5f615a"/>
+<text x="530.0" y="438.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="middle">예</text>
+<rect x="600.0" y="414.0" width="332.0" height="66.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="766.0" y="453.3" font-size="17.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">재부팅 필요</text>
+<path d="M248 486L248 508" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M248 516l-6 -10h12z" fill="#5f615a"/>
+<text x="262.0" y="507.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">아니오</text>
+<rect x="28.0" y="518.0" width="440.0" height="74.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="248.0" y="549.0" font-size="17.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">업데이트 필요</text>
+<text x="248.0" y="573.5" font-size="17.5" fill="#262724" font-weight="normal" text-anchor="middle">EC2는 저장소 버전 지정, EKS는 AMI 교체</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>디스크의 커널과 메모리의 커널</title><desc>업데이트 전에는 디스크와 메모리에 모두 옛 빌드 244.421이 있음. 업데이트 뒤에는 디스크에 새 빌드 244.422가 추가되지만 메모리에서는 244.421이 계속 실행됨. 재부팅하면 메모리의 커널이 244.422로 바뀜.</desc><rect width="960" height="432" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="40.0" font-size="21" fill="#262724" font-weight="bold" text-anchor="start">디스크의 커널과 메모리의 커널</text>
+<text x="28.0" y="66.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">Amazon Linux 2023, 6.1 계열의 실제 빌드 번호</text>
+<rect x="20.0" y="84.0" width="280.0" height="330.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="36.0" y="114.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">1. 업데이트 전</text>
+<text x="36.0" y="144.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">디스크 (/boot)</text>
+<rect x="36.0" y="156.0" width="248.0" height="36.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="160.0" y="179.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">6.1.193-244.421</text>
+<rect x="36.0" y="200.0" width="248.0" height="36.0" rx="10" fill="none" stroke="#deded6" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="160.0" y="223.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="middle">새 빌드 없음</text>
+<text x="36.0" y="276.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">메모리 (실행 중)</text>
+<rect x="36.0" y="288.0" width="248.0" height="50.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="160.0" y="319.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">6.1.193-244.421</text>
+<rect x="36.0" y="362.0" width="248.0" height="38.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="160.0" y="387.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">업데이트 필요</text>
+<rect x="340.0" y="84.0" width="280.0" height="330.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="356.0" y="114.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">2. 업데이트 후</text>
+<text x="356.0" y="144.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">디스크 (/boot)</text>
+<rect x="356.0" y="156.0" width="248.0" height="36.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="480.0" y="179.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">6.1.193-244.421</text>
+<rect x="356.0" y="200.0" width="248.0" height="36.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="480.0" y="223.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">6.1.193-244.422</text>
+<text x="356.0" y="276.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">메모리 (실행 중)</text>
+<rect x="356.0" y="288.0" width="248.0" height="50.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="480.0" y="319.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">6.1.193-244.421</text>
+<rect x="356.0" y="362.0" width="248.0" height="38.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="480.0" y="387.1" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">재부팅 필요</text>
+<rect x="660.0" y="84.0" width="280.0" height="330.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="676.0" y="114.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">3. 재부팅 후</text>
+<text x="676.0" y="144.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">디스크 (/boot)</text>
+<rect x="676.0" y="156.0" width="248.0" height="36.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="800.0" y="179.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">6.1.193-244.421</text>
+<rect x="676.0" y="200.0" width="248.0" height="36.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="800.0" y="223.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">6.1.193-244.422</text>
+<text x="676.0" y="276.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">메모리 (실행 중)</text>
+<rect x="676.0" y="288.0" width="248.0" height="50.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="800.0" y="319.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">6.1.193-244.422</text>
+<rect x="676.0" y="362.0" width="248.0" height="38.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="800.0" y="387.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">수정됨</text>
+<path d="M304 313L328 313" stroke="#262724" stroke-width="2.4" fill="none"/><path d="M336 313l-10 -6v12z" fill="#262724"/>
+<path d="M624 313L648 313" stroke="#262724" stroke-width="2.4" fill="none"/><path d="M656 313l-10 -6v12z" fill="#262724"/>
+</svg>

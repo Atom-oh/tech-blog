@@ -1,0 +1,12 @@
+2026-12-24T13:03:59Z
+NAME                                            KERNEL                              OS                              AMI
+<NODE-1>   6.12.120-145.219.amzn2023.aarch64   Amazon Linux 2023.12.20261215   ami-03b2433e0be280605
+<NODE-2>   6.12.120-145.219.amzn2023.aarch64   Amazon Linux 2023.12.20261215   ami-03b2433e0be280605
+
+POD                       NODE                                            IMAGE                                              READY
+single-7776644779-vlvdw   <NODE-1>   public.ecr.aws/docker/library/python:3.13-alpine   true
+web-5d584874b8-9chf5      <NODE-1>   public.ecr.aws/docker/library/python:3.13-alpine   true
+web-5d584874b8-jbj6d      <NODE-2>   public.ecr.aws/docker/library/python:3.13-alpine   true
+pod/single-7776644779-vlvdw: 6.12.120-145.219.amzn2023.aarch64 00761c90-4b56-43b5-8a8c-078077d455be Python 3.13.18 
+pod/web-5d584874b8-9chf5: 6.12.120-145.219.amzn2023.aarch64 00761c90-4b56-43b5-8a8c-078077d455be Python 3.13.18 
+pod/web-5d584874b8-jbj6d: 6.12.120-145.219.amzn2023.aarch64 d2bb02e2-cfe0-4cdb-b2f1-114ac62202e0 Python 3.13.18 

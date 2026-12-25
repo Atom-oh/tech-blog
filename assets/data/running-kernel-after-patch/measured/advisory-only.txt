@@ -1,0 +1,30 @@
+$ uname -r
+6.1.193-244.421.amzn2023.aarch64
+$ dnf -y update --advisory ALAS2023-2026-3658 --releasever=2023.12.20261219
+  kernel-1:6.1.193-244.422.amzn2023.aarch64                                     
+
+Complete!
+$ rpm -q kernel system-release
+kernel-6.1.193-244.421.amzn2023.aarch64
+kernel-6.1.193-244.422.amzn2023.aarch64
+system-release-2023.12.20261217-0.amzn2023.noarch
+$ uname -r
+6.1.193-244.421.amzn2023.aarch64
+$ dnf -y update
+Dependencies resolved.
+Nothing to do.
+Complete!
+$ dnf -q updateinfo list --security
+(end of list)
+$ needs-restarting -r
+Core libraries or services have been updated since boot-up:
+  * kernel
+
+Reboot is required to fully utilize these updates.
+More information: https://access.redhat.com/solutions/27943
+$ grubby --default-kernel
+/boot/vmlinuz-6.1.193-244.422.amzn2023.aarch64
+$ dnf -q --releasever=latest updateinfo list all --cve CVE-2026-145930
+i ALAS2023-2026-3658 Important/Sec. kernel-1:6.1.193-244.422.amzn2023.aarch64
+i ALAS2023-2026-3658 Important/Sec. kernel-tools-1:6.1.193-244.422.amzn2023.aarch64
+	

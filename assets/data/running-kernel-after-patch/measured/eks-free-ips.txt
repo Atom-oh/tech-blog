@@ -1,0 +1,7 @@
+free IPs before: 125	85
+free IPs during: 102
+free IPs after: 108
+free IPs during: 107
+free IPs after: 109
+free IPs during: 107
+free IPs after: 109

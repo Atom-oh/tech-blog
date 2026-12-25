@@ -1,0 +1,10 @@
+# kernel-check.py inside the official Amazon Linux 2023 container image, on an EKS node
+실행 중인 커널: 6.12.120-145.220.amzn2023.aarch64
+설치된 커널: -
+공지의 수정 빌드: -
+라이브 패치: -
+
+판정: 판단 불가
+이유: 실행 중인 커널이 이 시스템의 rpm 패키지가 아님 (컨테이너 안이거나, 직접 만든 커널이거나, 패키지가 지워짐)
+pod default/al2023 terminated (Error)
+exit=30

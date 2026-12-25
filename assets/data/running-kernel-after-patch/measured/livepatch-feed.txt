@@ -1,0 +1,6 @@
+checked at 2026-12-24T13:19:10Z ap-northeast-2
+aarch64: 405 live patch advisories, newest issued 2026-11-09 09:00:00; CVE-2026-145930: none
+x86_64: 405 live patch advisories, newest issued 2026-11-09 09:00:00; CVE-2026-145930: none
+checked at 2026-12-24T14:07:16Z ap-northeast-2
+aarch64: 405 live patch advisories, newest issued 2026-11-09 09:00:00; CVE-2026-145930: none
+x86_64: 405 live patch advisories, newest issued 2026-11-09 09:00:00; CVE-2026-145930: none

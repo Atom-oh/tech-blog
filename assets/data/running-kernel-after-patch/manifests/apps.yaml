@@ -1,0 +1,64 @@
+# web: 2 replicas + PodDisruptionBudget. Spreading is only a preference (ScheduleAnyway): after the image update both Pods sat on one node. single: 1 replica, no PDB. Everything else is identical.
+apiVersion: v1
+kind: Service
+metadata: {name: web}
+spec: {selector: {app: web}, ports: [{port: 8080}]}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: single}
+spec: {selector: {app: single}, ports: [{port: 8080}]}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: web}
+spec: {minAvailable: 1, selector: {matchLabels: {app: web}}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: web}}
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+  template:
+    metadata: {labels: {app: web}}
+    spec:
+      nodeSelector: {role: app}
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      topologySpreadConstraints:
+      - {maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: {matchLabels: {app: web}}}
+      volumes: [{name: scripts, configMap: {name: scripts}}]
+      containers:
+      - name: app
+        image: public.ecr.aws/docker/library/python:3.13-alpine
+        command: [python3, -u, /scripts/web.py]
+        env: [{name: POD, valueFrom: {fieldRef: {fieldPath: metadata.name}}}]
+        readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 1, failureThreshold: 1}
+        lifecycle: {preStop: {sleep: {seconds: 5}}}      # keep serving while the endpoint is removed from every node
+        resources: {requests: {cpu: 50m, memory: 32Mi}}
+        volumeMounts: [{name: scripts, mountPath: /scripts}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: single}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: single}}
+  template:
+    metadata: {labels: {app: single}}
+    spec:
+      nodeSelector: {role: app}
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      volumes: [{name: scripts, configMap: {name: scripts}}]
+      containers:
+      - name: app
+        image: public.ecr.aws/docker/library/python:3.13-alpine
+        command: [python3, -u, /scripts/web.py]
+        env: [{name: POD, valueFrom: {fieldRef: {fieldPath: metadata.name}}}]
+        readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 1, failureThreshold: 1}
+        lifecycle: {preStop: {sleep: {seconds: 5}}}
+        resources: {requests: {cpu: 50m, memory: 32Mi}}
+        volumeMounts: [{name: scripts, mountPath: /scripts}]

@@ -1,0 +1,47 @@
+# public Amazon Linux 2023 repository, queried from the amazonlinux:2023 container image (aarch64); nothing installed
+checked at 2026-12-24T14:46:39Z
+$ dnf repoquery --info kernel-livepatch-6.1.193-244.421
+Name         : kernel-livepatch-6.1.193-244.421
+Epoch        : 1
+Version      : 1.0
+Release      : 0.amzn2023
+Architecture : aarch64
+Size         : 46 k
+Source       : kernel-6.1.193-244.421.amzn2023.src.rpm
+Repository   : amazonlinux
+Summary      : Livepatches for the Linux Kernel
+URL          : http://www.kernel.org/
+License      : GPLv2 and Redistributable, no modification permitted
+Description  : This package contains the live patch modules for bug fixes
+             : against the version of the kernel. This package contains
+             : version 0 (no real livepatches) and helps subscribe to
+             : the kernel livepatch updates for the kernel.
+$ dnf repoquery -l kernel-livepatch-6.1.193-244.421
+Package kernel-livepatch-6.1.193-244.421-1:1.0-0.amzn2023.aarch64 contains no files
+# how often 'set the copy cursor before cloning plaintext' appears in the package changelog
+kernel6.18-6.18.65-133.195.amzn2023: 0
+kernel6.18-6.18.65-135.195.amzn2023: 1
+kernel6.18-6.18.65-135.196.amzn2023: 1
+
+# amazonlinux:2023 container image (aarch64); nothing installed
+checked at 2026-12-24T15:01:39Z
+# how often '145930' appears in the changelog of the fixed packages
+kernel-6.1.193-244.422.amzn2023: 0 (changelog lines: 427)
+kernel6.12-6.12.120-145.220.amzn2023: 0 (changelog lines: 226)
+kernel6.18-6.18.65-135.195.amzn2023: 0 (changelog lines: 200)
+# repositories unreachable (a proxy that refuses connections), empty cache: no output and exit code 0
+$ dnf -q --releasever=latest updateinfo list all --cve CVE-2026-145930
+exit=0
+
+# install script of the live patch package kernel-livepatch-6.1.189-236.399-1.0-2.amzn2023 (rpm -qp --scripts)
+postinstall scriptlet (using /bin/sh):
+systemctl restart kpatch.service >/dev/null 2>&1
+# WARNING WARNING WARNING
+# This might reload patches otherwise disabled by the admin
+# We don't support that use case, TBD in the future
+#postun does not work for kpatch.service, since we want
+#to restart the service on first/every install, not only
+#only on upgrades, kpatch.service is a oneshot service
+#and is applicable to multiple versions of the kernel
+#kpatch will only load new modules, not loaded.
+#try-restart does not work for kpatch.service

@@ -1,0 +1,31 @@
+# kernel-check.py in an amazonlinux:2023 container, 2026-12-24 UTC. Real: rpm packages, dnf advisories, live patch files and their build IDs.
+# Simulated: 'uname -r' and /sys (modules shown as loaded). before.py = the version of server-check.txt, after.py = the published script.
+kernel-livepatch-6.1.189-236.399-1.0-2.amzn2023.aarch64
+kernel-livepatch-6.12.88-119.157-1.0-8.amzn2023.aarch64
+== before.py | running 6.12.88-119.157.amzn2023.aarch64 | CVE-2026-31456
+라이브 패치: ALAS2023-2026-1753 적용 중 (livepatch_CVE_2026_46316, livepatch_CVE_2026_46317, livepatch_CVE_2026_64600, livepatch_OVSwrap, livepatch_cifs_spnego_6_12, livepatch_fraggap, livepatch_gro_frag)
+판정: 수정됨
+이유: 커널 빌드는 옛것이지만 이 CVE의 라이브 패치가 적용 중
+== after.py | running 6.12.88-119.157.amzn2023.aarch64 | CVE-2026-31456
+라이브 패치: kernel-livepatch-6.12.88-119.157 설치됨, 그러나 이 CVE를 고친다는 공지는 없음
+판정: 업데이트 필요
+이유: 수정 빌드가 디스크에도 없음
+i ALAS2023-2026-1753 Important/Sec. kernel-livepatch-6.12.88-119.157-1:1.0-0.amzn2023.aarch64
+i ALAS2023-2026-1753 Important/Sec. kernel6.12-1:6.12.88-119.157.amzn2023.aarch64
+  ALAS2023-2026-1816 Important/Sec. kernel6.12-1:6.12.90-120.164.amzn2023.aarch64
+== after.py | running 6.1.189-236.399.amzn2023.aarch64 | CVE-2026-98432
+라이브 패치: ALAS2023LIVEPATCH-2026-443 적용 중 (livepatch_CVE_2026_98432, livepatch_inet_reject)
+판정: 수정됨
+이유: 커널 빌드는 옛것이지만 이 CVE의 라이브 패치가 적용 중
+== after.py | running 6.1.189-236.399.amzn2023.aarch64 | CVE-2026-145930
+라이브 패치: kernel-livepatch-6.1.189-236.399 설치됨, 그러나 이 CVE를 고친다는 공지는 없음
+판정: 업데이트 필요
+이유: 수정 빌드가 디스크에도 없음
+== after.py | running 6.1.189-236.399.amzn2023.aarch64 | CVE-2026-145930
+라이브 패치: kernel-livepatch-6.1.189-236.399 설치됨, 그러나 이 CVE를 고친다는 공지는 없음
+판정: 재부팅 필요
+이유: 수정 빌드는 디스크에 있지만 메모리에서는 옛 커널이 실행 중
+== after.py | running 6.1.193-244.422.amzn2023.aarch64 | CVE-2026-145930
+라이브 패치: 이 커널용 라이브 패치가 설치돼 있지 않음
+판정: 수정됨
+이유: 실행 중인 커널이 공지의 수정 빌드와 같거나 더 새 빌드

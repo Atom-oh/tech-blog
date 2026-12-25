@@ -1,0 +1,891 @@
+{
+ "ab": {
+  "runs": [
+   {
+    "run": "ab-1",
+    "failed_requests": 106,
+    "before": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "06947f0e-99e9-4d3f-bc94-606a5912b708"
+    },
+    "after_upgrade": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64",
+      "kernel-6.1.193-244.422.amzn2023.aarch64"
+     ],
+     "verdict": "재부팅 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": true,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": true,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "06947f0e-99e9-4d3f-bc94-606a5912b708"
+    },
+    "after_reboot": {
+     "running": "6.1.193-244.422.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64",
+      "kernel-6.1.193-244.422.amzn2023.aarch64"
+     ],
+     "verdict": "수정됨",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": false,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "e634bc17-adb5-4bf8-8229-178fdb48dc75"
+    },
+    "upgrade_s": 29.9,
+    "reboot_to_fixed_response_s": 18.2,
+    "outage_s": 16.1,
+    "total_s": 48.1,
+    "first_new_kernel": "6.1.193-244.422.amzn2023.aarch64"
+   },
+   {
+    "run": "ab-2",
+    "failed_requests": 102,
+    "before": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "2ef4ce54-02a6-47e9-8fc7-a73dac706f17"
+    },
+    "after_upgrade": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64",
+      "kernel-6.1.193-244.422.amzn2023.aarch64"
+     ],
+     "verdict": "재부팅 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": true,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": true,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "2ef4ce54-02a6-47e9-8fc7-a73dac706f17"
+    },
+    "after_reboot": {
+     "running": "6.1.193-244.422.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64",
+      "kernel-6.1.193-244.422.amzn2023.aarch64"
+     ],
+     "verdict": "수정됨",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": false,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "a862aaf5-4d98-4daa-9d57-a53ae60d8c8e"
+    },
+    "upgrade_s": 28.23,
+    "reboot_to_fixed_response_s": 17.9,
+    "outage_s": 15.7,
+    "total_s": 46.1,
+    "first_new_kernel": "6.1.193-244.422.amzn2023.aarch64"
+   },
+   {
+    "run": "ab-3",
+    "failed_requests": 107,
+    "before": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "2ce40394-bae0-4a4f-82a7-03e94122a68e"
+    },
+    "after_upgrade": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64",
+      "kernel-6.1.193-244.422.amzn2023.aarch64"
+     ],
+     "verdict": "재부팅 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": true,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": true,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "2ce40394-bae0-4a4f-82a7-03e94122a68e"
+    },
+    "after_reboot": {
+     "running": "6.1.193-244.422.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64",
+      "kernel-6.1.193-244.422.amzn2023.aarch64"
+     ],
+     "verdict": "수정됨",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": false,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "2060386a-cbe4-4b26-bdac-a6a6692d777b"
+    },
+    "upgrade_s": 27.66,
+    "reboot_to_fixed_response_s": 18.3,
+    "outage_s": 16.2,
+    "total_s": 46.0,
+    "first_new_kernel": "6.1.193-244.422.amzn2023.aarch64"
+   },
+   {
+    "run": "ab-4",
+    "failed_requests": 140,
+    "before": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "c92e685d-0e6c-4e0d-86fa-38e1cbe79560"
+    },
+    "after_upgrade": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64",
+      "kernel-6.1.193-244.422.amzn2023.aarch64"
+     ],
+     "verdict": "재부팅 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": false,
+     "dnf_default_lists_kernel_advisory": true,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": true,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "c92e685d-0e6c-4e0d-86fa-38e1cbe79560"
+    },
+    "after_reboot": {
+     "running": "6.1.193-244.422.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64",
+      "kernel-6.1.193-244.422.amzn2023.aarch64"
+     ],
+     "verdict": "수정됨",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": false,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": false,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "3a2b1d07-c69e-4d60-a779-44a5d5413fde"
+    },
+    "upgrade_s": 28.11,
+    "reboot_to_fixed_response_s": 21.6,
+    "outage_s": 19.5,
+    "total_s": 49.7,
+    "first_new_kernel": "6.1.193-244.422.amzn2023.aarch64"
+   },
+   {
+    "run": "ab-5",
+    "failed_requests": 107,
+    "before": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "b904931b-9fbb-4d42-b7df-b78257b96e1e"
+    },
+    "after_upgrade": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64",
+      "kernel-6.1.193-244.422.amzn2023.aarch64"
+     ],
+     "verdict": "재부팅 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": true,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": true,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "b904931b-9fbb-4d42-b7df-b78257b96e1e"
+    },
+    "after_reboot": {
+     "running": "6.1.193-244.422.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64",
+      "kernel-6.1.193-244.422.amzn2023.aarch64"
+     ],
+     "verdict": "수정됨",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": false,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "40d82105-42c7-4074-96ff-560250def62a"
+    },
+    "upgrade_s": 28.85,
+    "reboot_to_fixed_response_s": 18.3,
+    "outage_s": 16.2,
+    "total_s": 47.2,
+    "first_new_kernel": "6.1.193-244.422.amzn2023.aarch64"
+   }
+  ],
+  "upgrade_s": {
+   "n": 5,
+   "median": 28.23,
+   "min": 27.66,
+   "max": 29.9
+  },
+  "reboot_to_fixed_response_s": {
+   "n": 5,
+   "median": 18.3,
+   "min": 17.9,
+   "max": 21.6
+  },
+  "total_s": {
+   "n": 5,
+   "median": 47.2,
+   "min": 46.0,
+   "max": 49.7
+  },
+  "outage_s": {
+   "n": 5,
+   "median": 16.2,
+   "min": 15.7,
+   "max": 19.5
+  }
+ },
+ "c1": {
+  "runs": [
+   {
+    "run": "c1-1",
+    "failed_requests": 0,
+    "before": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "eb879c2a-6592-4b5b-ac29-0ec19afb8d72"
+    },
+    "after_livepatch": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "eb879c2a-6592-4b5b-ac29-0ec19afb8d72"
+    },
+    "enable_and_apply_s": 30.73,
+    "boot_ids_seen": 1
+   },
+   {
+    "run": "c1-2",
+    "failed_requests": 0,
+    "before": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "8bf08935-fe42-4f48-98a6-1b6f1731705a"
+    },
+    "after_livepatch": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "8bf08935-fe42-4f48-98a6-1b6f1731705a"
+    },
+    "enable_and_apply_s": 30.64,
+    "boot_ids_seen": 1
+   },
+   {
+    "run": "c1-3",
+    "failed_requests": 0,
+    "before": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "03954569-3290-41cf-a1a8-2c0c3b8c6702"
+    },
+    "after_livepatch": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "03954569-3290-41cf-a1a8-2c0c3b8c6702"
+    },
+    "enable_and_apply_s": 30.61,
+    "boot_ids_seen": 1
+   },
+   {
+    "run": "c1-4",
+    "failed_requests": 0,
+    "before": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "d002c933-8ff0-4c2f-977b-8c491928951c"
+    },
+    "after_livepatch": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "d002c933-8ff0-4c2f-977b-8c491928951c"
+    },
+    "enable_and_apply_s": 30.25,
+    "boot_ids_seen": 1
+   },
+   {
+    "run": "c1-5",
+    "failed_requests": 0,
+    "before": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "b4759c2c-323e-4c86-8007-5c536053539c"
+    },
+    "after_livepatch": {
+     "running": "6.1.193-244.421.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.193-244.421.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": false,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": true,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "b4759c2c-323e-4c86-8007-5c536053539c"
+    },
+    "enable_and_apply_s": 30.63,
+    "boot_ids_seen": 1
+   }
+  ],
+  "enable_and_apply_s": {
+   "n": 5,
+   "median": 30.63,
+   "min": 30.25,
+   "max": 30.73
+  }
+ },
+ "c2": {
+  "runs": [
+   {
+    "run": "c2-1",
+    "failed_requests": 0,
+    "before": {
+     "running": "6.1.189-236.399.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.189-236.399.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "업데이트 필요",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "8f7398d6-8cf4-4524-8c0e-3ff059b7db55"
+    },
+    "after_livepatch": {
+     "running": "6.1.189-236.399.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.189-236.399.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [
+      "livepatch_CVE_2026_98432 [enabled]",
+      "livepatch_inet_reject [enabled]"
+     ],
+     "tls_module_loaded": false,
+     "boot_id": "8f7398d6-8cf4-4524-8c0e-3ff059b7db55"
+    },
+    "enable_and_apply_s": 29.85,
+    "boot_ids_seen": 1
+   },
+   {
+    "run": "c2-2",
+    "failed_requests": 0,
+    "before": {
+     "running": "6.1.189-236.399.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.189-236.399.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "업데이트 필요",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "eb561a72-fa76-4657-b8eb-26fbdca61dc2"
+    },
+    "after_livepatch": {
+     "running": "6.1.189-236.399.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.189-236.399.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [
+      "livepatch_CVE_2026_98432 [enabled]",
+      "livepatch_inet_reject [enabled]"
+     ],
+     "tls_module_loaded": false,
+     "boot_id": "eb561a72-fa76-4657-b8eb-26fbdca61dc2"
+    },
+    "enable_and_apply_s": 32.51,
+    "boot_ids_seen": 1
+   },
+   {
+    "run": "c2-3",
+    "failed_requests": 0,
+    "before": {
+     "running": "6.1.189-236.399.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.189-236.399.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "업데이트 필요",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "87bf6ef8-b379-4181-af5e-e4d3f577730e"
+    },
+    "after_livepatch": {
+     "running": "6.1.189-236.399.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.189-236.399.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [
+      "livepatch_CVE_2026_98432 [enabled]",
+      "livepatch_inet_reject [enabled]"
+     ],
+     "tls_module_loaded": false,
+     "boot_id": "87bf6ef8-b379-4181-af5e-e4d3f577730e"
+    },
+    "enable_and_apply_s": 32.05,
+    "boot_ids_seen": 1
+   },
+   {
+    "run": "c2-4",
+    "failed_requests": 0,
+    "before": {
+     "running": "6.1.189-236.399.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.189-236.399.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "업데이트 필요",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "94a0baac-22eb-49d5-a109-aa96a12ba25d"
+    },
+    "after_livepatch": {
+     "running": "6.1.189-236.399.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.189-236.399.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [
+      "livepatch_CVE_2026_98432 [enabled]",
+      "livepatch_inet_reject [enabled]"
+     ],
+     "tls_module_loaded": false,
+     "boot_id": "94a0baac-22eb-49d5-a109-aa96a12ba25d"
+    },
+    "enable_and_apply_s": 30.98,
+    "boot_ids_seen": 1
+   },
+   {
+    "run": "c2-5",
+    "failed_requests": 0,
+    "before": {
+     "running": "6.1.189-236.399.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.189-236.399.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "업데이트 필요",
+     "dnf_update_nothing_to_do": true,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [],
+     "tls_module_loaded": false,
+     "boot_id": "b49664f9-1fe8-4565-bf04-c0969bf18ded"
+    },
+    "after_livepatch": {
+     "running": "6.1.189-236.399.amzn2023.aarch64",
+     "installed": [
+      "kernel-6.1.189-236.399.amzn2023.aarch64"
+     ],
+     "verdict": "업데이트 필요",
+     "verdict_other_cve": "수정됨",
+     "dnf_update_nothing_to_do": false,
+     "dnf_default_lists_kernel_advisory": false,
+     "dnf_latest_lists_kernel_advisory": null,
+     "needs_restarting_says_reboot": false,
+     "livepatch_loaded": [
+      "livepatch_CVE_2026_98432 [enabled]",
+      "livepatch_inet_reject [enabled]"
+     ],
+     "tls_module_loaded": false,
+     "boot_id": "b49664f9-1fe8-4565-bf04-c0969bf18ded"
+    },
+    "enable_and_apply_s": 30.04,
+    "boot_ids_seen": 1
+   }
+  ],
+  "enable_and_apply_s": {
+   "n": 5,
+   "median": 30.98,
+   "min": 29.85,
+   "max": 32.51
+  }
+ },
+ "eks": {
+  "rounds": [
+   {
+    "round": "eks-1",
+    "image_update_s": 11.2,
+    "seconds_from_update_request": {
+     "first_fixed_node_ready": 57.8,
+     "last_seen_old_node": 594.9,
+     "update_finished": 627.3,
+     "api_shows_new_release": 624.9
+    },
+    "max_nodes_at_once": 4,
+    "old_nodes_while_api_shows_new_release": 0,
+    "web": {
+     "requests": 13073,
+     "failed": 0,
+     "failed_before_update": 0,
+     "outages_s": [],
+     "outage_total_s": 0,
+     "errors": [],
+     "last_answer_from_old_kernel_s": 443.0,
+     "pods_that_answered": 4
+    },
+    "single": {
+     "requests": 13073,
+     "failed": 28,
+     "failed_before_update": 0,
+     "outages_s": [
+      1.4
+     ],
+     "outage_total_s": 1.4,
+     "errors": [
+      "ConnectionRefusedError",
+      "ConnectionResetError",
+      "TimeoutError"
+     ],
+     "last_answer_from_old_kernel_s": 212.9,
+     "pods_that_answered": 2
+    }
+   },
+   {
+    "round": "eks-2",
+    "image_update_s": 9.5,
+    "seconds_from_update_request": {
+     "first_fixed_node_ready": 63.8,
+     "last_seen_old_node": 579.9,
+     "update_finished": 618.2,
+     "api_shows_new_release": 615.9
+    },
+    "max_nodes_at_once": 4,
+    "old_nodes_while_api_shows_new_release": 0,
+    "web": {
+     "requests": 12892,
+     "failed": 0,
+     "failed_before_update": 0,
+     "outages_s": [],
+     "outage_total_s": 0,
+     "errors": [],
+     "last_answer_from_old_kernel_s": 431.2,
+     "pods_that_answered": 4
+    },
+    "single": {
+     "requests": 12892,
+     "failed": 30,
+     "failed_before_update": 0,
+     "outages_s": [
+      1.45,
+      0.05
+     ],
+     "outage_total_s": 1.5,
+     "errors": [
+      "ConnectionRefusedError",
+      "ConnectionResetError",
+      "TimeoutError"
+     ],
+     "last_answer_from_old_kernel_s": 209.6,
+     "pods_that_answered": 2
+    }
+   },
+   {
+    "round": "eks-3",
+    "image_update_s": 8.9,
+    "seconds_from_update_request": {
+     "first_fixed_node_ready": 42.9,
+     "last_seen_old_node": 523.0,
+     "update_finished": 558.4,
+     "api_shows_new_release": 556.0
+    },
+    "max_nodes_at_once": 4,
+    "old_nodes_while_api_shows_new_release": 0,
+    "web": {
+     "requests": 11707,
+     "failed": 0,
+     "failed_before_update": 0,
+     "outages_s": [],
+     "outage_total_s": 0,
+     "errors": [],
+     "last_answer_from_old_kernel_s": 372.4,
+     "pods_that_answered": 4
+    },
+    "single": {
+     "requests": 11707,
+     "failed": 30,
+     "failed_before_update": 0,
+     "outages_s": [
+      1.45,
+      0.05
+     ],
+     "outage_total_s": 1.5,
+     "errors": [
+      "ConnectionRefusedError",
+      "ConnectionResetError",
+      "TimeoutError"
+     ],
+     "last_answer_from_old_kernel_s": 135.3,
+     "pods_that_answered": 2
+    }
+   }
+  ],
+  "first_fixed_node_ready": {
+   "n": 3,
+   "median": 57.8,
+   "min": 42.9,
+   "max": 63.8
+  },
+  "last_seen_old_node": {
+   "n": 3,
+   "median": 579.9,
+   "min": 523.0,
+   "max": 594.9
+  },
+  "update_finished": {
+   "n": 3,
+   "median": 618.2,
+   "min": 558.4,
+   "max": 627.3
+  },
+  "api_shows_new_release": {
+   "n": 3,
+   "median": 615.9,
+   "min": 556.0,
+   "max": 624.9
+  },
+  "image_update_s": {
+   "n": 3,
+   "median": 9.5,
+   "min": 8.9,
+   "max": 11.2
+  },
+  "web_failed": {
+   "n": 3,
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "web_outage_total_s": {
+   "n": 3,
+   "median": 0,
+   "min": 0,
+   "max": 0
+  },
+  "web_last_answer_from_old_kernel_s": {
+   "n": 3,
+   "median": 431.2,
+   "min": 372.4,
+   "max": 443.0
+  },
+  "single_failed": {
+   "n": 3,
+   "median": 30,
+   "min": 28,
+   "max": 30
+  },
+  "single_outage_total_s": {
+   "n": 3,
+   "median": 1.5,
+   "min": 1.4,
+   "max": 1.5
+  },
+  "single_last_answer_from_old_kernel_s": {
+   "n": 3,
+   "median": 209.6,
+   "min": 135.3,
+   "max": 212.9
+  }
+ }
+}
