@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>다이얼 하나로 세 구역을 차례로 바꾸는 장치</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#4a2c28" opacity=".15"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke="#4a2c28" stroke-width="2" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#f9e3dc"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#4a2c28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M160 118v36M64 190v-26q0-10 10-10h172q10 0 10 10v26m-96-36v36" stroke-width="6"/>
+    <path d="M36 270h250" stroke-width="10" stroke="url(#hatch)"/>
+    <circle cx="160" cy="76" r="44" fill="#fffdf4"/>
+    <circle cx="160" cy="76" r="25" fill="#e8785a"/>
+    <path d="M160 76l16-15" stroke-width="6"/>
+    <path d="M160 24v8M212 76h-8M108 76h8M197 39l-6 6M123 39l6 6"/>
+    <rect x="28" y="190" width="72" height="72" rx="9" fill="#71c7b3"/>
+    <rect x="124" y="190" width="72" height="72" rx="9" fill="#ffca57"/>
+    <rect x="220" y="190" width="72" height="72" rx="9" fill="#fffdf4"/>
+    <path d="M49 227l11 11 20-23" stroke-width="7"/>
+    <path d="M144 226a16 16 0 1 1 6 13m-6-13l-6-7m6 7l8-5"/>
+    <path d="M242 226h2m11 0h2m11 0h2" stroke-width="8"/>
+    <path d="M28 246h72M124 246h72M220 246h72" stroke-width="2" opacity=".4"/>
+  </g>
+</svg>
