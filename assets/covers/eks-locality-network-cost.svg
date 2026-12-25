@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>울타리 안에서 도는 통신과 울타리를 넘을 때 내는 동전</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#1f3b4d" opacity=".15"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke="#1f3b4d" stroke-width="2" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#dcebf0"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#1f3b4d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="160" cy="258" rx="140" ry="14" fill="url(#hatch)" stroke="none"/>
+    <rect x="22" y="62" width="122" height="190" rx="16" fill="#fffdf4"/>
+    <rect x="176" y="62" width="122" height="190" rx="16" fill="#fffdf4" stroke-dasharray="9 8"/>
+    <rect x="44" y="84" width="78" height="44" rx="8" fill="#ffca57"/>
+    <path d="M58 106h28"/><circle cx="104" cy="106" r="5" fill="#fffdf4" stroke-width="3"/>
+    <rect x="44" y="186" width="78" height="44" rx="8" fill="#5aa7c4"/>
+    <path d="M58 208h28"/><circle cx="104" cy="208" r="5" fill="#fffdf4" stroke-width="3"/>
+    <rect x="198" y="186" width="78" height="44" rx="8" fill="#bfdbe5"/>
+    <path d="M212 208h28"/><circle cx="258" cy="208" r="5" fill="#fffdf4" stroke-width="3"/>
+    <path d="M83 134v42m-11-12 11 12 11-12" stroke="#2f7d5b" stroke-width="7"/>
+    <path d="M128 112c50-4 92 18 104 62m-15-7 15 8 7-15" stroke="#b44824" stroke-width="5" stroke-dasharray="10 9"/>
+    <circle cx="190" cy="118" r="25" fill="#f3a63b"/>
+    <path d="M198 109c-4-5-15-4-15 2 0 8 16 5 16 13 0 7-13 7-17 1m8-21v28" stroke-width="3.5"/>
+  </g>
+</svg>

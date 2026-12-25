@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
+<title>같은 AZ 라우팅을 끈 경우와 켠 경우의 AZ 간 통신</title>
+<desc>끔: 요청이 세 AZ의 Pod로 고르게 흩어져 4분 동안 AZ 간 통신이 sidecar 경로 2.1GB, kube-proxy 경로 2.2GB. 켬: 요청이 같은 AZ 안에서 끝나 두 경로 모두 0.</desc>
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6690"/></marker></defs>
+<rect width="960" height="400" rx="16" fill="#faf9f6"/>
+<text x="24" y="34" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">같은 AZ 라우팅과 AZ 간 통신</text>
+<text x="24" y="56" font-size="15" fill="#55574f" text-anchor="start">경로마다 초당 600건, 응답 20KiB, 4분. 유효한 회차 평균(sidecar 3쌍, kube-proxy 2쌍)</text>
+<text x="24" y="94" font-size="16" fill="#b44824" font-weight="bold" text-anchor="start">끔</text>
+<text x="50" y="94" font-size="15" fill="#55574f" text-anchor="start">요청 3건 중 약 2건이 AZ를 넘음</text>
+<rect x="24" y="106" width="134.667" height="196" rx="10" fill="#f1f1eb" stroke="none" />
+<text x="91.3333" y="126" font-size="15" fill="#55574f" text-anchor="middle">AZ a</text>
+<rect x="32" y="136" width="118.667" height="34" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="91.3333" y="158" font-size="15" fill="#262724" text-anchor="middle">클라이언트</text>
+<rect x="32" y="256" width="118.667" height="34" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="91.3333" y="278" font-size="15" fill="#262724" text-anchor="middle">앱 Pod 3개</text>
+<rect x="178.667" y="106" width="134.667" height="196" rx="10" fill="#f1f1eb" stroke="none" />
+<text x="246" y="126" font-size="15" fill="#55574f" text-anchor="middle">AZ b</text>
+<rect x="186.667" y="136" width="118.667" height="34" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="246" y="158" font-size="15" fill="#262724" text-anchor="middle">클라이언트</text>
+<rect x="186.667" y="256" width="118.667" height="34" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="246" y="278" font-size="15" fill="#262724" text-anchor="middle">앱 Pod 3개</text>
+<rect x="333.333" y="106" width="134.667" height="196" rx="10" fill="#f1f1eb" stroke="none" />
+<text x="400.667" y="126" font-size="15" fill="#55574f" text-anchor="middle">AZ c</text>
+<rect x="341.333" y="136" width="118.667" height="34" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="400.667" y="158" font-size="15" fill="#262724" text-anchor="middle">클라이언트</text>
+<rect x="341.333" y="256" width="118.667" height="34" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="400.667" y="278" font-size="15" fill="#262724" text-anchor="middle">앱 Pod 3개</text>
+<line x1="98.3333" y1="171" x2="237" y2="254" stroke="#b44824" stroke-width="1.8" marker-end="url(#o)"/>
+<line x1="105.333" y1="171" x2="382.667" y2="254" stroke="#b44824" stroke-width="1.8" marker-end="url(#o)"/>
+<line x1="239" y1="171" x2="100.333" y2="254" stroke="#b44824" stroke-width="1.8" marker-end="url(#o)"/>
+<line x1="253" y1="171" x2="391.667" y2="254" stroke="#b44824" stroke-width="1.8" marker-end="url(#o)"/>
+<line x1="386.667" y1="171" x2="109.333" y2="254" stroke="#b44824" stroke-width="1.8" marker-end="url(#o)"/>
+<line x1="393.667" y1="171" x2="255" y2="254" stroke="#b44824" stroke-width="1.8" marker-end="url(#o)"/>
+<line x1="91.3333" y1="171" x2="91.3333" y2="254" stroke="#2f6690" stroke-width="2" marker-end="url(#b)"/>
+<line x1="246" y1="171" x2="246" y2="254" stroke="#2f6690" stroke-width="2" marker-end="url(#b)"/>
+<line x1="400.667" y1="171" x2="400.667" y2="254" stroke="#2f6690" stroke-width="2" marker-end="url(#b)"/>
+<rect x="24" y="314" width="216" height="56" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="36" y="334" font-size="14" fill="#55574f" text-anchor="start">Istio sidecar</text>
+<text x="36" y="358" font-size="20" fill="#b44824" font-weight="bold" text-anchor="start">2.1GB</text>
+<text x="228" y="358" font-size="14" fill="#55574f" text-anchor="end">AZ 간</text>
+<rect x="252" y="314" width="216" height="56" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="264" y="334" font-size="14" fill="#55574f" text-anchor="start">kube-proxy</text>
+<text x="264" y="358" font-size="20" fill="#b44824" font-weight="bold" text-anchor="start">2.2GB</text>
+<text x="456" y="358" font-size="14" fill="#55574f" text-anchor="end">AZ 간</text>
+<text x="492" y="94" font-size="16" fill="#2f6690" font-weight="bold" text-anchor="start">켬</text>
+<text x="518" y="94" font-size="15" fill="#55574f" text-anchor="start">요청이 같은 AZ 안에서 끝남</text>
+<rect x="492" y="106" width="134.667" height="196" rx="10" fill="#f1f1eb" stroke="none" />
+<text x="559.333" y="126" font-size="15" fill="#55574f" text-anchor="middle">AZ a</text>
+<rect x="500" y="136" width="118.667" height="34" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="559.333" y="158" font-size="15" fill="#262724" text-anchor="middle">클라이언트</text>
+<rect x="500" y="256" width="118.667" height="34" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="559.333" y="278" font-size="15" fill="#262724" text-anchor="middle">앱 Pod 3개</text>
+<rect x="646.667" y="106" width="134.667" height="196" rx="10" fill="#f1f1eb" stroke="none" />
+<text x="714" y="126" font-size="15" fill="#55574f" text-anchor="middle">AZ b</text>
+<rect x="654.667" y="136" width="118.667" height="34" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="714" y="158" font-size="15" fill="#262724" text-anchor="middle">클라이언트</text>
+<rect x="654.667" y="256" width="118.667" height="34" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="714" y="278" font-size="15" fill="#262724" text-anchor="middle">앱 Pod 3개</text>
+<rect x="801.333" y="106" width="134.667" height="196" rx="10" fill="#f1f1eb" stroke="none" />
+<text x="868.667" y="126" font-size="15" fill="#55574f" text-anchor="middle">AZ c</text>
+<rect x="809.333" y="136" width="118.667" height="34" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="868.667" y="158" font-size="15" fill="#262724" text-anchor="middle">클라이언트</text>
+<rect x="809.333" y="256" width="118.667" height="34" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="868.667" y="278" font-size="15" fill="#262724" text-anchor="middle">앱 Pod 3개</text>
+<line x1="559.333" y1="171" x2="559.333" y2="254" stroke="#2f6690" stroke-width="3" marker-end="url(#b)"/>
+<line x1="714" y1="171" x2="714" y2="254" stroke="#2f6690" stroke-width="3" marker-end="url(#b)"/>
+<line x1="868.667" y1="171" x2="868.667" y2="254" stroke="#2f6690" stroke-width="3" marker-end="url(#b)"/>
+<rect x="492" y="314" width="216" height="56" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="504" y="334" font-size="14" fill="#55574f" text-anchor="start">Istio sidecar</text>
+<text x="504" y="358" font-size="20" fill="#2f6690" font-weight="bold" text-anchor="start">0GB</text>
+<text x="696" y="358" font-size="14" fill="#55574f" text-anchor="end">AZ 간</text>
+<rect x="720" y="314" width="216" height="56" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="732" y="334" font-size="14" fill="#55574f" text-anchor="start">kube-proxy</text>
+<text x="732" y="358" font-size="20" fill="#2f6690" font-weight="bold" text-anchor="start">0GB</text>
+<text x="924" y="358" font-size="14" fill="#55574f" text-anchor="end">AZ 간</text>
+</svg>
