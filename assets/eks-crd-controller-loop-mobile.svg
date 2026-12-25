@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1010" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
+<title>사람은 spec을 적고 제어기는 status를 적는다</title>
+<desc>사람은 ReclaimPolicy의 spec에 회수 정책을 적는다. 제어기는 정책과 클러스터의 지금 모습을 보고, 잃을 Pod의 목록을 status에 먼저 적은 다음, 임시 Pod와 PDB를 고치고 Pod를 옮긴다. 노드, Pod, PDB가 바뀌면 처음부터 다시 본다. 제어기가 재시작해도 status와 클러스터에서 같은 답을 다시 계산한다.</desc>
+<defs><marker id="m-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f6b5f"/></marker><marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f5d8a"/></marker><marker id="m-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker><marker id="m-ochre" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a6d2f"/></marker><marker id="m-white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686a63"/></marker></defs>
+<rect width="360" height="1010" rx="16" fill="#faf9f6"/>
+<rect x="16" y="16" width="328" height="170" rx="10" fill="#e7f2ec" stroke="#3f6b5f" stroke-width="1.4"/>
+<text x="30" y="40" font-size="15" fill="#3f6b5f" font-weight="bold" text-anchor="start">spec · 사람이 적는 것</text>
+<text x="30" y="62" font-size="14" fill="#55574f" text-anchor="start">어느 NodePool의 어느 Deployment인지</text>
+<text x="30" y="82" font-size="14" fill="#55574f" text-anchor="start">가장 긴 요청은 몇 초인지</text>
+<text x="30" y="102" font-size="14" fill="#55574f" text-anchor="start">평소에 몇 개까지 빠져도 되는지</text>
+<text x="30" y="122" font-size="14" fill="#55574f" text-anchor="start">임시 Pod가 선호할 용량</text>
+<text x="30" y="172" font-size="12.5" fill="#3f6b5f" text-anchor="start">CRD의 규칙에 어긋나면 저장되지 않음</text>
+<path d="M180 186V212" fill="none" stroke="#3f6b5f" stroke-width="1.8" marker-end="url(#m-green)"/>
+<rect x="16" y="214" width="328" height="400" rx="10" fill="#e6eef6" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="30" y="238" font-size="15" fill="#2f5d8a" font-weight="bold" text-anchor="start">제어기 · 메모리에 진행 상태 없음</text>
+<rect x="30" y="254" width="300" height="64" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="44" y="278" font-size="15" fill="#2f5d8a" font-weight="bold" text-anchor="start">1  본다</text>
+<text x="44" y="300" font-size="13" fill="#55574f" text-anchor="start">정책, 통지 받은 노드, 지금 있는 Pod</text>
+<path d="M180 318V334" fill="none" stroke="#2f5d8a" stroke-width="1.8" marker-end="url(#m-blue)"/>
+<rect x="30" y="336" width="300" height="64" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="44" y="360" font-size="15" fill="#2f5d8a" font-weight="bold" text-anchor="start">2  적는다</text>
+<text x="44" y="382" font-size="13" fill="#55574f" text-anchor="start">잃을 Pod의 UID를 status에. 행동보다 먼저</text>
+<path d="M180 400V416" fill="none" stroke="#2f5d8a" stroke-width="1.8" marker-end="url(#m-blue)"/>
+<rect x="30" y="418" width="300" height="64" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="44" y="442" font-size="15" fill="#2f5d8a" font-weight="bold" text-anchor="start">3  고친다</text>
+<text x="44" y="464" font-size="13" fill="#55574f" text-anchor="start">임시 Pod, PDB, 옮길 수 있는 만큼만 축출</text>
+<path d="M180 482V498" fill="none" stroke="#2f5d8a" stroke-width="1.8" marker-end="url(#m-blue)"/>
+<rect x="30" y="500" width="300" height="64" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="44" y="524" font-size="15" fill="#2f5d8a" font-weight="bold" text-anchor="start">4  알린다</text>
+<text x="44" y="546" font-size="13" fill="#55574f" text-anchor="start">conditions에 진행 상태</text>
+<text x="180" y="596" font-size="13" fill="#2f5d8a" font-weight="bold" text-anchor="middle">무엇이 바뀌든 1번부터 다시</text>
+<path d="M100 614V642" fill="none" stroke="#8a6d2f" stroke-width="1.8" marker-end="url(#m-ochre)" marker-start="url(#m-ochre)"/>
+<text x="112" y="634" font-size="12.5" fill="#8a6d2f" text-anchor="start">적고 다시 읽음</text>
+<rect x="16" y="644" width="262" height="122" rx="10" fill="#f4eee0" stroke="#8a6d2f" stroke-width="1.4"/>
+<text x="30" y="668" font-size="15" fill="#8a6d2f" font-weight="bold" text-anchor="start">status · 제어기가 적는 것</text>
+<text x="30" y="690" font-size="14" fill="#55574f" text-anchor="start">통지를 받은 노드, 잃을 Pod의 UID 목록</text>
+<text x="30" y="710" font-size="14" fill="#55574f" text-anchor="start">몇 개를 잃고 몇 개를 옮겼는지</text>
+<text x="30" y="750" font-size="12.5" fill="#8a6d2f" text-anchor="start">재시작하면 여기서 다시 읽음</text>
+<path d="M311 614V792" fill="none" stroke="#2f5d8a" stroke-width="1.8" marker-end="url(#m-blue)" marker-start="url(#m-blue)"/>
+<text x="302" y="784" font-size="12.5" fill="#2f5d8a" text-anchor="end">조치하고 변화를 봄</text>
+<rect x="16" y="794" width="328" height="200" rx="10" fill="#f6e7de" stroke="#b44824" stroke-width="1.4"/>
+<text x="30" y="818" font-size="15" fill="#b44824" font-weight="bold" text-anchor="start">클러스터의 지금 모습</text>
+<text x="30" y="846" font-size="14" fill="#55574f" text-anchor="start">노드: 통지 시각 annotation</text>
+<text x="30" y="872" font-size="14" fill="#55574f" text-anchor="start">Pod: 원래 Pod와 임시 Pod</text>
+<text x="30" y="898" font-size="14" fill="#55574f" text-anchor="start">임시 Deployment: 정책이 소유</text>
+<text x="30" y="924" font-size="14" fill="#55574f" text-anchor="start">PDB: 정책이 소유</text>
+<text x="30" y="950" font-size="14" fill="#55574f" text-anchor="start">NodePool: 회수 동안 교체를 멈춤</text>
+</svg>

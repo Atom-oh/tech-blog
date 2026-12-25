@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>절반까지 체크된 목록을 보고 일을 이어받는 로봇</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#4a2c28" opacity=".15"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V6" stroke="#4a2c28" stroke-width="2" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#dfeae4"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#4a2c28" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="162" cy="256" rx="138" ry="15" fill="url(#hatch)" stroke="none"/>
+    <g transform="rotate(-4 90 150)">
+      <rect x="28" y="58" width="124" height="186" rx="10" fill="#c98a52"/>
+      <rect x="39" y="76" width="102" height="156" rx="4" fill="#fffdf4"/>
+      <rect x="66" y="46" width="48" height="24" rx="7" fill="#ffca57"/>
+      <g fill="#8fc3a6">
+        <rect x="50" y="90" width="15" height="15" rx="3"/>
+        <rect x="50" y="113" width="15" height="15" rx="3"/>
+        <rect x="50" y="136" width="15" height="15" rx="3"/>
+      </g>
+      <path d="m53 97 4 5 9-13M53 120l4 5 9-13M53 143l4 5 9-13"/>
+      <g fill="#fffdf4">
+        <rect x="50" y="159" width="15" height="15" rx="3"/>
+        <rect x="50" y="182" width="15" height="15" rx="3"/>
+        <rect x="50" y="205" width="15" height="15" rx="3"/>
+      </g>
+      <path d="M77 98h50M77 121h42M77 144h50M77 167h46M77 190h50M77 213h36"/>
+    </g>
+    <path d="M196 178 158 168" stroke-width="9"/>
+    <path d="m160 162-22 2 20 10Z" fill="#f17f4e"/>
+    <path d="M216 226v22M256 226v22" stroke-width="9"/>
+    <rect x="194" y="158" width="84" height="70" rx="14" fill="#f17f4e"/>
+    <rect x="216" y="176" width="40" height="26" rx="5" fill="#fffdf4"/>
+    <path d="M224 189h7l5-7 6 13 4-6h4" stroke-width="3"/>
+    <path d="M278 182q20 6 16 32" stroke-width="9"/>
+    <path d="M236 158v-10"/>
+    <rect x="198" y="92" width="76" height="56" rx="16" fill="#fbc899"/>
+    <circle cx="221" cy="119" r="6" fill="#4a2c28" stroke="none"/>
+    <circle cx="249" cy="119" r="6" fill="#4a2c28" stroke="none"/>
+    <path d="M227 134q8 6 16 0" stroke-width="3"/>
+    <path d="M236 92V74"/>
+    <circle cx="236" cy="67" r="7" fill="#ffca57"/>
+    <path d="M262 62a22 22 0 1 1-7-12M257 40l-1 11 11 0" transform="translate(48 -20) scale(.85)" stroke-width="4"/>
+  </g>
+</svg>
