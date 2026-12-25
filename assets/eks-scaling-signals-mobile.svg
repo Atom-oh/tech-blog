@@ -8,27 +8,28 @@
 <rect x="20" y="74" width="320" height="206" rx="8" fill="#fff" stroke="#a9aba3" />
 <text x="34" y="98" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">CPU 70%</text>
 <text x="326" y="98" font-size="14" fill="#b44824" font-weight="bold" text-anchor="end">나쁜 요청 6,056건</text>
-<rect x="81.7" y="160.572" width="5.8" height="91.4281" rx="1" fill="#efc9b8" stroke="none" />
-<rect x="88.5" y="118.946" width="5.8" height="133.054" rx="1" fill="#efc9b8" stroke="none" />
-<rect x="95.3" y="118" width="5.8" height="134" rx="1" fill="#efc9b8" stroke="none" />
-<rect x="102.1" y="118.199" width="5.8" height="133.801" rx="1" fill="#efc9b8" stroke="none" />
-<rect x="108.9" y="118" width="5.8" height="134" rx="1" fill="#efc9b8" stroke="none" />
-<rect x="115.7" y="118" width="5.8" height="134" rx="1" fill="#efc9b8" stroke="none" />
-<rect x="122.5" y="118" width="5.8" height="134" rx="1" fill="#efc9b8" stroke="none" />
-<rect x="129.3" y="173.384" width="5.8" height="78.6161" rx="1" fill="#efc9b8" stroke="none" />
-<rect x="136.1" y="163.071" width="5.8" height="88.9291" rx="1" fill="#efc9b8" stroke="none" />
-<rect x="142.9" y="179.236" width="5.8" height="72.7645" rx="1" fill="#efc9b8" stroke="none" />
-<rect x="149.7" y="211.967" width="5.8" height="40.0332" rx="1" fill="#efc9b8" stroke="none" />
-<rect x="156.5" y="240.475" width="5.8" height="11.5248" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="81.7" y="160.572" width="5.8" height="91.4281" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="88.5" y="118.946" width="5.8" height="133.054" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="95.3" y="118" width="5.8" height="134" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="102.1" y="118.199" width="5.8" height="133.801" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="108.9" y="118" width="5.8" height="134" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="115.7" y="118" width="5.8" height="134" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="122.5" y="118" width="5.8" height="134" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="129.3" y="173.384" width="5.8" height="78.6161" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="136.1" y="163.071" width="5.8" height="88.9291" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="142.9" y="179.236" width="5.8" height="72.7645" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="149.7" y="211.967" width="5.8" height="40.0332" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="156.5" y="240.475" width="5.8" height="11.5248" rx="1" fill="#cf7a58" stroke="none" />
 <text x="50" y="256" font-size="11" fill="#55574f" text-anchor="end">0</text>
 <text x="50" y="189" font-size="11" fill="#55574f" text-anchor="end">50</text>
 <text x="50" y="122" font-size="11" fill="#55574f" text-anchor="end">100</text>
 <line x1="54" y1="252" x2="326" y2="252" stroke="#a9aba3" stroke-width="1"/>
+<polyline points="54.0,218.5 128.0,218.5 128.0,196.2 169.7,196.2 169.7,173.8 270.8,173.8 270.8,185.0 326.0,185.0 326.0,185.0" fill="none" stroke="#fff" stroke-width="6"/>
 <polyline points="54.0,218.5 128.0,218.5 128.0,196.2 169.7,196.2 169.7,173.8 270.8,173.8 270.8,185.0 326.0,185.0 326.0,185.0" fill="none" stroke="#b44824" stroke-width="2.5"/>
-<text x="57" y="212.5" font-size="12" fill="#b44824" font-weight="bold" text-anchor="start">3개</text>
-<text x="130.984" y="190.167" font-size="12" fill="#b44824" font-weight="bold" text-anchor="start">5개</text>
-<text x="172.736" y="167.833" font-size="12" fill="#b44824" font-weight="bold" text-anchor="start">7개</text>
-<text x="273.784" y="179" font-size="12" fill="#b44824" font-weight="bold" text-anchor="start">6개</text>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="57" y="212.5" font-size="12" fill="#b44824" font-weight="bold" text-anchor="start">3개</text>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="130.984" y="190.167" font-size="12" fill="#b44824" font-weight="bold" text-anchor="start">5개</text>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="172.736" y="167.833" font-size="12" fill="#b44824" font-weight="bold" text-anchor="start">7개</text>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="273.784" y="179" font-size="12" fill="#b44824" font-weight="bold" text-anchor="start">6개</text>
 <line x1="81.2" y1="252" x2="81.2" y2="118" stroke="#55574f" stroke-width="1" stroke-dasharray="4 4"/>
 <text x="81.2" y="270" font-size="12" fill="#55574f" text-anchor="middle">0초</text>
 <text x="162.8" y="270" font-size="12" fill="#55574f" text-anchor="middle">60초</text>
@@ -37,17 +38,18 @@
 <rect x="20" y="294" width="320" height="206" rx="8" fill="#fff" stroke="#a9aba3" />
 <text x="34" y="318" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">처리 중 요청</text>
 <text x="326" y="318" font-size="14" fill="#2f6690" font-weight="bold" text-anchor="end">나쁜 요청 709건</text>
-<rect x="81.7" y="406.237" width="5.8" height="65.7631" rx="1" fill="#efc9b8" stroke="none" />
-<rect x="88.5" y="399.542" width="5.8" height="72.4579" rx="1" fill="#efc9b8" stroke="none" />
-<rect x="217.7" y="470.989" width="5.8" height="1.01056" rx="1" fill="#efc9b8" stroke="none" />
+<rect x="81.7" y="406.237" width="5.8" height="65.7631" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="88.5" y="399.542" width="5.8" height="72.4579" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="217.7" y="470.989" width="5.8" height="1.01056" rx="1" fill="#cf7a58" stroke="none" />
 <text x="50" y="476" font-size="11" fill="#55574f" text-anchor="end">0</text>
 <text x="50" y="409" font-size="11" fill="#55574f" text-anchor="end">50</text>
 <text x="50" y="342" font-size="11" fill="#55574f" text-anchor="end">100</text>
 <line x1="54" y1="472" x2="326" y2="472" stroke="#a9aba3" stroke-width="1"/>
+<polyline points="54.0,438.5 87.5,438.5 87.5,405.0 108.4,405.0 108.4,360.3 190.7,360.3 190.7,393.8 209.7,393.8 209.7,416.2 230.5,416.2 230.5,405.0 312.9,405.0 312.9,416.2 326.0,416.2 326.0,382.7 326.0,382.7 326.0,382.7" fill="none" stroke="#fff" stroke-width="6"/>
 <polyline points="54.0,438.5 87.5,438.5 87.5,405.0 108.4,405.0 108.4,360.3 190.7,360.3 190.7,393.8 209.7,393.8 209.7,416.2 230.5,416.2 230.5,405.0 312.9,405.0 312.9,416.2 326.0,416.2 326.0,382.7 326.0,382.7 326.0,382.7" fill="none" stroke="#2f6690" stroke-width="2.5"/>
-<text x="57" y="432.5" font-size="12" fill="#2f6690" font-weight="bold" text-anchor="start">3개</text>
-<text x="111.4" y="354.333" font-size="12" fill="#2f6690" font-weight="bold" text-anchor="start">10개</text>
-<text x="233.528" y="399" font-size="12" fill="#2f6690" font-weight="bold" text-anchor="start">6개</text>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="57" y="432.5" font-size="12" fill="#2f6690" font-weight="bold" text-anchor="start">3개</text>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="111.4" y="354.333" font-size="12" fill="#2f6690" font-weight="bold" text-anchor="start">10개</text>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="233.528" y="399" font-size="12" fill="#2f6690" font-weight="bold" text-anchor="start">6개</text>
 <line x1="81.2" y1="472" x2="81.2" y2="338" stroke="#55574f" stroke-width="1" stroke-dasharray="4 4"/>
 <text x="81.2" y="490" font-size="12" fill="#55574f" text-anchor="middle">0초</text>
 <text x="162.8" y="490" font-size="12" fill="#55574f" text-anchor="middle">60초</text>

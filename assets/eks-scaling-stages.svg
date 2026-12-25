@@ -8,7 +8,7 @@
 <text x="24" y="92" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">OpenSearch search 노드, 기본</text>
 <rect x="24" y="102" width="61.0575" height="30" rx="2" fill="#b44824" stroke="none" />
 <text x="55.2787" y="122" font-size="14" fill="#fff" text-anchor="middle">신호</text>
-<rect x="86.5575" y="102" width="44.2425" height="30" rx="2" fill="#7b7d74" stroke="none" />
+<rect x="86.5575" y="102" width="44.2425" height="30" rx="2" fill="#63655d" stroke="none" />
 <text x="109.429" y="122" font-size="14" fill="#fff" text-anchor="middle">노드</text>
 <rect x="132.3" y="102" width="83.2875" height="30" rx="2" fill="#2f6690" stroke="none" />
 <rect x="217.088" y="102" width="11.7525" height="30" rx="2" fill="#8fb0c8" stroke="none" />
@@ -16,7 +16,7 @@
 <text x="24" y="164" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">OpenSearch search 노드, 예열</text>
 <rect x="24" y="174" width="83.145" height="30" rx="2" fill="#b44824" stroke="none" />
 <text x="66.3225" y="194" font-size="14" fill="#fff" text-anchor="middle">신호</text>
-<rect x="108.645" y="174" width="41.9625" height="30" rx="2" fill="#7b7d74" stroke="none" />
+<rect x="108.645" y="174" width="41.9625" height="30" rx="2" fill="#63655d" stroke="none" />
 <text x="130.376" y="194" font-size="14" fill="#fff" text-anchor="middle">노드</text>
 <rect x="152.108" y="174" width="83.8575" height="30" rx="2" fill="#2f6690" stroke="none" />
 <rect x="237.465" y="174" width="61.9125" height="30" rx="2" fill="#8fb0c8" stroke="none" />
@@ -31,7 +31,7 @@
 <text x="875" y="304" font-size="14" fill="#55574f" text-anchor="end">목표 600초</text>
 <rect x="24" y="296" width="12" height="12" rx="2" fill="#b44824" stroke="none" />
 <text x="41" y="307" font-size="14" fill="#262724" text-anchor="start">신호</text>
-<rect x="82" y="296" width="12" height="12" rx="2" fill="#7b7d74" stroke="none" />
+<rect x="82" y="296" width="12" height="12" rx="2" fill="#63655d" stroke="none" />
 <text x="99" y="307" font-size="14" fill="#262724" text-anchor="start">노드</text>
 <rect x="140" y="296" width="12" height="12" rx="2" fill="#2f6690" stroke="none" />
 <text x="157" y="307" font-size="14" fill="#262724" text-anchor="start">기동·생성</text>
