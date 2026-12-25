@@ -153,7 +153,7 @@ Spot 회수가 진행 중이면(`ReclaimPolicy`의 상태로 압니다) 다음 A
 - **"AZ 하나씩"의 뜻:** 앞 AZ의 옛 Pod가 모두 종료를 시작하기 전에는 다음 AZ에 새 버전 Pod가 없어야 합니다.
 - **"되돌려졌다"의 뜻:** 돌고 있는 Pod가 canary까지 모두 옛 버전입니다.
 - 정상 버전과 회수 시험은 실패한 요청이 0.1% 이하여야 합격입니다.
-- **EKS의 예매는 클라이언트가 다시 보냅니다.** 같은 멱등 키로 최대 3번 시도하고 2초 안에 확정되면 성공으로 셉니다. 그래서 EKS의 실패 건수는 서버가 낸 오류보다 적습니다. 조회는 연결이 되지 않거나 응답 없이 끊겼을 때만 메시가 한 번 다시 보내고, 앱이 낸 오류는 그대로 실패로 셉니다.
+- **EKS의 예매는 클라이언트가 다시 보냅니다.** 같은 멱등 키로 최대 3번 시도하고 2초 안에 확정되면 성공으로 셉니다. 그래서 EKS의 실패 건수는 서버가 낸 오류보다 적습니다. 조회는 연결이 되지 않거나, 응답 없이 끊기거나, 1초 안에 응답이 없을 때만 메시가 한 번 다시 보내고, 앱이 낸 오류는 그대로 실패로 셉니다.
 
 <h2 id="kind">6. 결과 1: 도중에 죽이고, 다시 넣고, 지우기</h2>
 
@@ -181,7 +181,7 @@ Spot 회수가 진행 중이면(`ReclaimPolicy`의 상태로 압니다) 다음 A
     <source media="(max-width: 600px)" srcset="../assets/eks-kro-zonal-rollout-timeline-mobile.svg" width="360" height="540">
     <img src="../assets/eks-kro-zonal-rollout-timeline.svg" width="960" height="300" loading="lazy" alt="매니페스트를 통째로 바꿔 넣은 뒤 100초 동안의 AZ별 버전입니다. 원안은 AZ a, b, c가 모두 0~1초에 바뀌기 시작해 약 6초에 새 버전이 되고 canary만 끝까지 바뀌는 중입니다. 수정안은 canary가 37초에 끝난 뒤 a 38초, b 55초, c 74초에 차례로 바뀝니다.">
   </picture></a>
-  <figcaption>같은 매니페스트를 <code>kubectl replace</code>로 넣은 1회차입니다. canary 막대의 길이는 판정 조건이 달라 비교 대상이 아닙니다. <a href="../assets/eks-kro-zonal-rollout-timeline.svg">데스크톱 그림 확대</a> · <a href="../assets/eks-kro-zonal-rollout-timeline-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>같은 매니페스트를 <code>kubectl replace</code>로 넣은 1회차입니다. canary 막대의 길이는 비교 대상이 아닙니다. 원안의 canary는 마지막 단계의 Job이 세 AZ를 모두 확인해야 끝납니다. <a href="../assets/eks-kro-zonal-rollout-timeline.svg">데스크톱 그림 확대</a> · <a href="../assets/eks-kro-zonal-rollout-timeline-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 원안에 유리한 점도 적어 둡니다. `kubectl apply`는 전에 apply로 적었다가 뺀 필드만 지웁니다([Kubernetes 문서](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/)). 도구가 따로 적은 값은 남습니다. 문제는 통째로 바꿔 넣는 방식일 때 생깁니다. 그 시험에 쓴 v2는 정상 버전이라 실패한 요청도 없었습니다. 나쁜 버전이었다면 세 AZ가 함께 받았을 것입니다.
@@ -247,7 +247,7 @@ v4-late refused: zone a: 25.0% errors
 - **AZ마다 나눴지만 앱이 하나뿐이라면** Helm 차트와 배포 파이프라인으로도 됩니다. 순서와 되돌리기를 파이프라인이 맡으면 되지만, 파이프라인이 도중에 멈췄을 때 누가 이어받는지 정해 두어야 합니다.
 - **AZ마다 나눈 앱이 여럿이고, 배포하는 팀이 구조를 몰라도 되게 하고 싶다면** 묶는 값어치가 있습니다. 순서, 판정 기준, 회수 처리가 정의 한 곳에 모입니다.
 
-대신 운영할 것이 늘어납니다. kro, `ZoneRollout` 제어기, Argo Rollouts, 오류를 물어보는 Prometheus 가운데 하나라도 멈추면 배포도 멈추거나 되돌려집니다. `ReclaimPolicy` 제어기가 멈추면 배포는 이어지지만 새 회수를 알아채지 못합니다. 이미 떠 있는 Pod는 그대로 돕니다. RGD를 고치면 그 정의를 쓰는 모든 앱에 영향이 가므로 RGD 변경은 앱 배포보다 조심해야 합니다. 이 글의 순차 배포는 RGD 변경에는 적용되지 않습니다(재지 않았습니다).
+대신 운영할 것이 늘어납니다. kro, `ZoneRollout` 제어기, Argo Rollouts, 오류를 물어보는 Prometheus 가운데 하나라도 멈추면 배포도 멈추거나 되돌려집니다. `ReclaimPolicy` 제어기가 회수가 없을 때 멈추면 배포는 이어지지만 새 회수를 알아채지 못하고, 회수 중에 멈추면 다음 AZ를 시작하지 않고 기다립니다. 이미 떠 있는 Pod는 그대로 돕니다. RGD를 고치면 그 정의를 쓰는 모든 앱에 영향이 가므로 RGD 변경은 앱 배포보다 조심해야 합니다. 이 글의 순차 배포는 RGD 변경에는 적용되지 않습니다(재지 않았습니다).
 
 <h2 id="limits">10. 불리한 결과와 재지 않은 것</h2>
 
