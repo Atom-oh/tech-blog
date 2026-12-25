@@ -9,13 +9,13 @@
 <rect x="20" y="102" width="20.45" height="30" rx="2" fill="#b44824" stroke="none" />
 <rect x="41.95" y="102" width="14.55" height="30" rx="2" fill="#63655d" stroke="none" />
 <rect x="58" y="102" width="28.25" height="30" rx="2" fill="#2f6690" stroke="none" />
-<rect x="87.75" y="102" width="3.15" height="30" rx="2" fill="#8fb0c8" stroke="none" />
+<rect x="87.75" y="102" width="3.15" height="30" rx="2" fill="#5d8fb0" stroke="none" />
 <text x="98.4" y="122" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">145초</text>
 <text x="20" y="178" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">OpenSearch search 노드, 예열</text>
 <rect x="20" y="188" width="28.2" height="30" rx="2" fill="#b44824" stroke="none" />
 <rect x="49.7" y="188" width="13.75" height="30" rx="2" fill="#63655d" stroke="none" />
 <rect x="64.95" y="188" width="28.45" height="30" rx="2" fill="#2f6690" stroke="none" />
-<rect x="94.9" y="188" width="20.75" height="30" rx="2" fill="#8fb0c8" stroke="none" />
+<rect x="94.9" y="188" width="20.75" height="30" rx="2" fill="#5d8fb0" stroke="none" />
 <text x="123.15" y="208" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">194초</text>
 <text x="20" y="264" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">Aurora reader, 연결을 새로 맺는 앱</text>
 <rect x="20" y="274" width="153.65" height="30" rx="2" fill="#b44824" stroke="none" />
@@ -31,6 +31,6 @@
 <text x="95" y="371" font-size="12" fill="#262724" text-anchor="start">노드</text>
 <rect x="136" y="360" width="12" height="12" rx="2" fill="#2f6690" stroke="none" />
 <text x="153" y="371" font-size="12" fill="#262724" text-anchor="start">기동·생성</text>
-<rect x="230" y="360" width="12" height="12" rx="2" fill="#8fb0c8" stroke="none" />
+<rect x="230" y="360" width="12" height="12" rx="2" fill="#5d8fb0" stroke="none" />
 <text x="247" y="371" font-size="12" fill="#262724" text-anchor="start">복사본(예열 포함)</text>
 </svg>
