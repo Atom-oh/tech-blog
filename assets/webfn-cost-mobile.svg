@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 462" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>같은 일을 시켰을 때의 함수 요금</title><desc>같은 일을 시켰을 때의 함수 요금. 짧은 요청 몰림, 한 번(0.2초 요청 401개를 1분 안에): 이벤트 함수 0.11센트, Web Function, 처음 3.49센트, Web Function, 겪은 뒤 0.14센트. 긴 연결 200개(90초 동안 열어 둠): 이벤트 함수 11.79센트, Web Function, 처음 1.50센트, Web Function, 겪은 뒤 0.16센트. </desc><rect width="360" height="462" rx="16" fill="#faf9f6"/>
 <text x="16.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">같은 일을 시켰을 때의 함수 요금</text>
-<text x="16.0" y="56.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">공개 단가로 계산한 추정(미국 센트), 다섯 번의 가운데값</text>
+<text x="16.0" y="56.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">공개 단가로 계산한 추정(미국 센트), 가운데값</text>
 <text x="16.0" y="92.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">짧은 요청 몰림, 한 번</text>
 <text x="344.0" y="92.0" font-size="13.5" fill="#5f615a" font-weight="normal" text-anchor="end">0.2초 요청 401개를 1분 안에</text>
 <text x="16.0" y="121.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">이벤트 함수</text>

@@ -153,7 +153,7 @@ def cost():
         data.append((g, note, ro))
         desc += f'{g}({note}): ' + ', '.join(f'{n} {v * 100:.2f}센트' for n, v, _ in ro) + '. '
     for mobile in (False, True):
-        b, y = head(title, sub, mobile), 72 if mobile else 92
+        b, y = head(title, '공개 단가로 계산한 추정(미국 센트), 가운데값' if mobile else sub, mobile), 72 if mobile else 92
         for g, note, ro in data:
             top = max(v for _, v, _ in ro)
             b += [t(16 if mobile else 28, y + 20, g, 17, INK, 'bold'), t(344 if mobile else 932, y + 20, note, 13.5 if mobile else 15, MUTED, 'normal', 'end')]
