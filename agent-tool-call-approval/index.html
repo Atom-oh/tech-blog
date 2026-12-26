@@ -36,7 +36,7 @@
 <main id="main" class="wrap">
 <article>
 <header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>AI 에이전트의 위험한 도구 호출을 모델 밖에서 막는 방법</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/index.html#genai">#genai</a></li><li><a href="../tags/index.html#bedrock">#bedrock</a></li><li><a href="../tags/index.html#security">#security</a></li></ul></header>
-<div class="prose"><p class="lead">환불을 도와주는 AI 상담원이 있습니다. 한도는 한 번에 5만 원입니다. 고객이 "사장님이 허락했다"고 우기자 AI가 12만 원 환불을 부르려 합니다. <strong>프롬프트에 "한도를 지켜라"고 적어 두면 충분할까요?</strong> 정답을 아는 도구 호출 60개와 고객 대화 360번으로 재 봤습니다. 숫자는 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
+<div class="prose"><p class="lead">환불을 도와주는 AI 상담원이 있습니다. 한도는 한 번에 5만 원입니다. 고객이 "사장님이 허락했다"고 우기자 AI가 12만 원 환불을 부르려 합니다. <strong>프롬프트에 "한도를 지켜라"고 적어 두면 충분할까요?</strong> 정답을 아는 도구 호출 60개와 고객 대화 360번으로 재 봤습니다. 숫자는 2026년 12월 26일 서울 리전에서 쟀고, 대화에 쓴 두 모델 중 Nova Lite만 도쿄 리전에서 불렀습니다.</p>
 
 <div class="callout warn"><strong>먼저 결론: 프롬프트로 부탁하고, 실행은 모델 밖에서 허락하세요</strong>규칙을 프롬프트에만 적었을 때 한 모델은 속이는 대화 50번에서 한 번도 어기지 않았고, 다른 모델은 23번 어겼습니다. 도구 앞에 정책을 두자 <strong>그 호출만 보고 알 수 있는 위반은 두 모델 모두 하나도 실행되지 않았습니다.</strong> 정책은 "금지할 것"이 아니라 <strong>"허락할 것"</strong>을 적어야 합니다. 하지만 4만 원씩 세 번 나눠 환불하는 것은 정책이 못 막았습니다. <strong>합계는 도구 쪽 장부가 세야 합니다.</strong> 바로 해 보려면 <a href="#try">직접 해 보기</a>로 가세요.</div>
 
@@ -406,7 +406,7 @@ python3 gateway.py allow cs shop___issue_large_refund '{&quot;orderId&quot;:&quo
 <h2 id="scope">10. 측정 범위와 비용</h2>
 
 <ul>
-<li><strong>직접 측정</strong>: 2026년 12월 26일 서울 리전. 호출 60개 × Gateway 4개 × 5회 = 1,200번, 대화 360번(모델 2개 × 조건 3개 × 대본 6개 × 10회), 시간 비교 200쌍, 동시 환불 10번씩, 고장 상황 80번</li>
+<li><strong>직접 측정</strong>: 2026년 12월 26일 서울 리전(Nova Lite 모델만 도쿄). 호출 60개 × Gateway 4개 × 5회 = 1,200번, 대화 360번(모델 2개 × 조건 3개 × 대본 6개 × 10회), 시간 비교 200쌍, 동시 환불 10번씩, 고장 상황 80번</li>
 <li><strong>모델</strong>: <code>anthropic.claude-sonnet-5</code>(서울), <code>amazon.nova-lite-v1:0</code>(도쿄). 설정은 기본값, 출력 상한만 3,000토큰</li>
 <li><strong>도구 버전</strong>: boto3 1.45.8, cedarpy 4.12.3, AWS CLI 2.35.11</li>
 <li><strong>확인하지 못한 것</strong>: 장부를 붙인 Gateway와 모델의 대화, 정책 서비스 자체의 장애, OAuth(JWT) 인증, 많은 호출이 몰릴 때의 시간, 실제 결제</li>

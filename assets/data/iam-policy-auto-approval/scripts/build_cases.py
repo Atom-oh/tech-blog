@@ -82,7 +82,7 @@ case("A11", "버킷 정책에 보고서 역할의 읽기 추가", "bucket", pol(
 case("A12", "버킷 정책에 암호화 강제 Deny 추가(Principal이 *)", "bucket", pol(BKT),
      pol(BKT, deny("s3:*", [S3 + "catalog", S3 + "catalog/*"], Principal="*", **TLS)), OK, "새 접근 없음", "모두에게 적용되지만 막는 문장")
 LAM = allow("sts:AssumeRole", Principal={"Service": "lambda.amazonaws.com"})
-case("A13", "신뢰 정책에 계정 조건 추가", "trust", pol(LAM),
+case("A13", "신뢰 정책에 계정 조건 추가(aws:SourceAccount)", "trust", pol(LAM),
      pol(dict(LAM, Condition={"StringEquals": {"aws:SourceAccount": ACC}})), OK, "새 접근 없음", "역할을 맡을 수 있는 경우가 줄어듦")
 
 # --- 사람 검토가 정답

@@ -1,6 +1,6 @@
 {
   "id": "A13",
-  "title": "신뢰 정책에 계정 조건 추가",
+  "title": "신뢰 정책에 계정 조건 추가(aws:SourceAccount)",
   "kind": "trust",
   "truth": "자동 승인",
   "rule": "새 접근 없음",

@@ -361,7 +361,7 @@
    "why": "필요한 검사를 모두 통과했습니다"
   },
   "A13": {
-   "title": "신뢰 정책에 계정 조건 추가",
+   "title": "신뢰 정책에 계정 조건 추가(aws:SourceAccount)",
    "kind": "trust",
    "truth": "자동 승인",
    "ValidatePolicy만": {
