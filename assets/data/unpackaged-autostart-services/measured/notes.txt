@@ -1,0 +1,1 @@
+2026-12-26T03:42:53Z first B1-B5 replaced: without hostname-override boot stopped at pluto (role has no ec2:DescribeInstances)

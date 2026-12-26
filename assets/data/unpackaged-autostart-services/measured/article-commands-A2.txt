@@ -1,0 +1,135 @@
++ systemctl cat system-update.service --no-pager
+# /etc/systemd/system/system-update.service
+[Unit]
+Description=System Update
+[Service]
+ExecStart=/usr/local/bin/system-update
+[Install]
+WantedBy=multi-user.target
++ rpm -qf /etc/systemd/system/system-update.service /usr/local/bin/system-update
+file /etc/systemd/system/system-update.service is not owned by any package
+file /usr/local/bin/system-update is not owned by any package
++ rpm -Vf /usr/lib/systemd/system/acpid.service
+S.5....T.    /usr/lib/systemd/system/acpid.service
++ sudo find /root /home -path '*/systemd/user/*' -type f
+/home/labon/.config/systemd/user/lab-p3.service
+/home/laboff/.config/systemd/user/lab-p4.service
++ ls /var/lib/systemd/linger
+labon
++ systemctl --user -M labon@ status lab-p3.service --no-pager
+● lab-p3.service - Lab P3
+     Loaded: loaded (/home/labon/.config/systemd/user/lab-p3.service; enabled; preset: disabled)
+     Active: active (running) since Sat 2026-12-26 03:58:07 UTC; 3min 43s ago
+   Main PID: 2107
+      Tasks: 1 (limit: 2193)
+     Memory: 192.0K
+        CPU: 6ms
+     CGroup: /user.slice/user-1001.slice/user@1001.service/app.slice/lab-p3.service
+             └─2107 sleep infinity
+	
+/root/evidence.mHxevW:
+etc
+journal.txt
+processes.txt
+running-program
+sha256.txt
+sockets.txt
+stat.txt
+unit.txt
+usr
+
+/root/evidence.mHxevW/etc:
+systemd
+
+/root/evidence.mHxevW/etc/systemd:
+system
+
+/root/evidence.mHxevW/etc/systemd/system:
+system-update.service
+
+/root/evidence.mHxevW/usr:
+local
+
+/root/evidence.mHxevW/usr/local:
+bin
+
+/root/evidence.mHxevW/usr/local/bin:
+system-update
+rc=0
+--- /root/evidence.mHxevW/journal.txt
+2026-12-26T03:55:26+0000 <HOST> systemd[1]: Started system-update.service - System Update.
+2026-12-26T03:57:47+0000 <HOST> systemd[1]: Stopping system-update.service - System Update...
+2026-12-26T03:57:47+0000 <HOST> systemd[1]: system-update.service: Deactivated successfully.
+2026-12-26T03:57:47+0000 <HOST> systemd[1]: Stopped system-update.service - System Update.
+-- Boot b23371e275794f76afeee69ac5af5694 --
+2026-12-26T03:58:04+0000 <HOST> systemd[1]: Started system-update.service - System Update.
+--- /root/evidence.mHxevW/processes.txt
+    PID    PPID USER                      STARTED COMMAND
+      1       0 root     Sat Dec 26 03:58:01 2026 /usr/lib/systemd/systemd --switched-root --system --deserialize=32
+      2       0 root     Sat Dec 26 03:58:01 2026 [kthreadd]
+      3       2 root     Sat Dec 26 03:58:01 2026 [pool_workqueue_release]
+      4       2 root     Sat Dec 26 03:58:01 2026 [kworker/R-rcu_gp]
+      5       2 root     Sat Dec 26 03:58:01 2026 [kworker/R-sync_wq]
+      6       2 root     Sat Dec 26 03:58:01 2026 [kworker/R-kvfree_rcu_reclaim]
+      7       2 root     Sat Dec 26 03:58:01 2026 [kworker/R-slub_flushwq]
+      8       2 root     Sat Dec 26 03:58:01 2026 [kworker/R-netns]
+      9       2 root     Sat Dec 26 03:58:01 2026 [kworker/R-quota_events_unbound]
+     10       2 root     Sat Dec 26 03:58:01 2026 [kworker/0:0-cgwb_release]
+     11       2 root     Sat Dec 26 03:58:01 2026 [kworker/0:0H-events_highpri]
+--- /root/evidence.mHxevW/sha256.txt
+aa3262e67422cf6fdb113d04ddba11f6ebcb8c0423758ac8696de812ed2ec915  /etc/systemd/system/system-update.service
+5afe509d76ce71e2c85837eb16195d894b017e657f9c01ebb40a9572e3b77adf  /usr/local/bin/system-update
+--- /root/evidence.mHxevW/sockets.txt
+Netid State     Recv-Q Send-Q                   Local Address:Port     Peer Address:PortProcess                                     
+udp   UNCONN    0      0                      <IP>%ens5:68            0.0.0.0:*    users:(("systemd-network",pid=1818,fd=17)) 
+udp   UNCONN    0      0                            127.0.0.1:323           0.0.0.0:*    users:(("chronyd",pid=2118,fd=5))          
+udp   UNCONN    0      0                                [::1]:323              [::]:*    users:(("chronyd",pid=2118,fd=6))          
+udp   UNCONN    0      0      [<LINK_LOCAL>]%ens5:546              [::]:*    users:(("systemd-network",pid=1818,fd=19)) 
+tcp   LISTEN    0      128                            0.0.0.0:22            0.0.0.0:*    users:(("sshd",pid=2053,fd=7))             
+tcp   TIME-WAIT 0      0                           <IP>:43140 169.254.169.254:80                                              
+tcp   TIME-WAIT 0      0                           <IP>:43150 169.254.169.254:80                                              
+tcp   ESTAB     0      0                           <IP>:36602    <IP>:443  users:(("account-agent",pid=2048,fd=16))      
+tcp   TIME-WAIT 0      0                           <IP>:48424 169.254.169.254:80                                              
+tcp   TIME-WAIT 0      0                           <IP>:48428 169.254.169.254:80                                              
+tcp   ESTAB     0      0                           <IP>:44526      <IP>:443  users:(("amazon-guarddut",pid=1836,fd=112))
+--- /root/evidence.mHxevW/stat.txt
+  File: /etc/systemd/system/system-update.service
+  Size: 119       	Blocks: 8          IO Block: 4096   regular file
+Device: 10301h/66305d	Inode: 9214339     Links: 1
+Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+Context: system_u:object_r:systemd_unit_file_t:s0
+Access: 2026-12-26 03:55:25.475028644 +0000
+Modify: 2026-12-26 03:55:25.475028644 +0000
+Change: 2026-12-26 03:55:25.475028644 +0000
+ Birth: 2026-12-26 03:55:25.475028644 +0000
+  File: /usr/local/bin/system-update
+  Size: 163       	Blocks: 8          IO Block: 4096   regular file
+Device: 10301h/66305d	Inode: 9213380     Links: 1
+--- /root/evidence.mHxevW/unit.txt
+Sat Dec 26 04:01:53 UTC 2026
+<HOST>
+● system-update.service - System Update
+     Loaded: loaded (/etc/systemd/system/system-update.service; enabled; preset: disabled)
+     Active: active (running) since Sat 2026-12-26 03:58:04 UTC; 3min 48s ago
+   Main PID: 1807 (sleep)
+      Tasks: 1 (limit: 2193)
+     Memory: 192.0K
+        CPU: 5ms
+     CGroup: /system.slice/system-update.service
+             └─1807 sleep infinity
+
+	
++ systemctl disable --now system-update.service
+Removed "/etc/systemd/system/multi-user.target.wants/system-update.service".
++ systemctl is-active system-update.service
+inactive
++ systemctl is-enabled system-update.service
+disabled
++ ls -l /etc/systemd/system/system-update.service /usr/local/bin/system-update
+-rw-r--r--. 1 root root 119 Dec 26 03:55 /etc/systemd/system/system-update.service
+-rwxr-xr-x. 1 root root 163 Dec 26 03:55 /usr/local/bin/system-update
++ systemctl --user -M labon@ disable --now lab-p3.service
+Removed "/home/labon/.config/systemd/user/default.target.wants/lab-p3.service".
++ systemctl --user -M labon@ is-active lab-p3.service
+inactive
+	failed to run commands: exit status 3

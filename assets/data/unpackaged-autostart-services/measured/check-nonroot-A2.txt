@@ -1,0 +1,45 @@
+주의: root가 아니라서 읽지 못하는 곳이 있습니다. 그런 곳은 '확인 불가'입니다.
+
+/var/spool/at  [at, 모름]
+  설정  확인 불가   /var/spool/at  (읽지 못함(Permission denied))
+/var/spool/cron  [cron, 모름]
+  설정  확인 불가   /var/spool/cron  (읽지 못함(Permission denied))
+/var/spool/cron/crontabs  [cron, 모름]
+  설정  확인 불가   /var/spool/cron/crontabs  (읽지 못함(Permission denied))
+/var/lib/chrony/.config/systemd/user  [사용자 chrony, 모름]
+  설정  확인 불가   /var/lib/chrony/.config/systemd/user  (읽지 못함(Permission denied))
+/var/lib/chrony/.config/systemd/user.control  [사용자 chrony, 모름]
+  설정  확인 불가   /var/lib/chrony/.config/systemd/user.control  (읽지 못함(Permission denied))
+/var/lib/chrony/.local/share/systemd/user  [사용자 chrony, 모름]
+  설정  확인 불가   /var/lib/chrony/.local/share/systemd/user  (읽지 못함(Permission denied))
+/home/ec2-user/.config/systemd/user  [사용자 ec2-user, 모름]
+  설정  확인 불가   /home/ec2-user/.config/systemd/user  (읽지 못함(Permission denied))
+/home/ec2-user/.config/systemd/user.control  [사용자 ec2-user, 모름]
+  설정  확인 불가   /home/ec2-user/.config/systemd/user.control  (읽지 못함(Permission denied))
+/home/ec2-user/.local/share/systemd/user  [사용자 ec2-user, 모름]
+  설정  확인 불가   /home/ec2-user/.local/share/systemd/user  (읽지 못함(Permission denied))
+/home/laboff/.config/systemd/user  [사용자 laboff, 모름]
+  설정  확인 불가   /home/laboff/.config/systemd/user  (읽지 못함(Permission denied))
+/home/laboff/.config/systemd/user.control  [사용자 laboff, 모름]
+  설정  확인 불가   /home/laboff/.config/systemd/user.control  (읽지 못함(Permission denied))
+/home/laboff/.local/share/systemd/user  [사용자 laboff, 모름]
+  설정  확인 불가   /home/laboff/.local/share/systemd/user  (읽지 못함(Permission denied))
+/root/.config/systemd/user  [사용자 root, 모름]
+  설정  확인 불가   /root/.config/systemd/user  (읽지 못함(Permission denied))
+/root/.config/systemd/user.control  [사용자 root, 모름]
+  설정  확인 불가   /root/.config/systemd/user.control  (읽지 못함(Permission denied))
+/root/.local/share/systemd/user  [사용자 root, 모름]
+  설정  확인 불가   /root/.local/share/systemd/user  (읽지 못함(Permission denied))
+amazon-guardduty-agent.service  [시스템, 부팅 때]
+  설정  내용이 바뀜  /usr/lib/systemd/system/amazon-guardduty-agent.service  2026-12-26T03:33Z  (amazon-guardduty-agent, 설정 파일로 표시된 파일)
+  실행  확인 불가   /opt/aws/amazon-guardduty-agent/bin/amazon-guardduty-agent  2026-11-05T23:38Z  (amazon-guardduty-agent 소속이지만 내용을 읽지 못함(Permission denied))
+account-agent.service  [시스템, 부팅 때]
+  설정  패키지 밖   /usr/lib/systemd/system/account-agent.service  2026-12-26T03:33Z
+  실행  확인 불가   /usr/local/account-agent/sbin/account-agent  (읽지 못함(Permission denied))
+acpid.service  [시스템, 직접 연결 없음]
+  설정  내용이 바뀜  /usr/lib/systemd/system/acpid.service  2026-12-26T03:55Z  (acpid)
+--
+
+자동 실행 항목 383개 · 모두 패키지 소속 343 · 패키지 밖 22 · 내용이 바뀜 4 · 확인 불가 17
+한 항목이 여러 칸에 들어갈 수 있습니다. '패키지 밖'은 악성이라는 뜻이 아니라 누가 넣었는지 물어볼 목록입니다.
+rc=10

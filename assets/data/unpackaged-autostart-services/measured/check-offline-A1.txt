@@ -1,0 +1,87 @@
+NAME          SIZE FSTYPE LABEL MOUNTPOINT
+nvme0n1         8G              
+├─nvme0n1p1     8G xfs    /     /
+└─nvme0n1p128  10M vfat         /boot/efi
+nvme1n1         8G              
+├─nvme1n1p1     8G xfs    /     
+└─nvme1n1p128  10M vfat         
+found nvme1n1p1
+mount=0
+자동 실행 항목 365개 · 모두 패키지 소속 343 · 패키지 밖 19 · 내용이 바뀜 4 · 확인 불가 0
+한 항목이 여러 칸에 들어갈 수 있습니다. '패키지 밖'은 악성이라는 뜻이 아니라 누가 넣었는지 물어볼 목록입니다.
+
+acpid.service  [시스템, 직접 연결 없음]
+  설정  내용이 바뀜  /usr/lib/systemd/system/acpid.service  2026-12-26T03:55Z  (acpid)
+  설정  패키지 소속  /usr/lib/systemd/system/acpid.service.d/acpid-override.conf  (ec2-hibinit-agent)
+  실행  패키지 소속  /usr/sbin/acpid  (acpid)
+  실행  패키지 밖   /usr/local/bin/lab-p7  2026-12-26T03:55Z
+  실행  패키지 소속  /usr/bin/systemd-inhibit  (systemd)
+amazon-guardduty-agent.service  [시스템, 부팅 때]
+  설정  내용이 바뀜  /usr/lib/systemd/system/amazon-guardduty-agent.service  2026-12-26T03:33Z  (amazon-guardduty-agent, 설정 파일로 표시된 파일)
+  실행  패키지 소속  /opt/aws/amazon-guardduty-agent/bin/amazon-guardduty-agent  (amazon-guardduty-agent)
+sysstat-collect.service  [시스템, sysstat-collect.timer가 부름]
+  설정  패키지 소속  /usr/lib/systemd/system/sysstat-collect.service  (sysstat)
+  실행  내용이 바뀜  /usr/lib64/sa/sa1  2026-12-26T03:55Z  (sysstat)
+sysstat.service  [시스템, 부팅 때]
+  설정  패키지 소속  /usr/lib/systemd/system/sysstat.service  (sysstat)
+  실행  내용이 바뀜  /usr/lib64/sa/sa1  2026-12-26T03:55Z  (sysstat)
+/var/lib/cloud/scripts/per-boot/lab-p12.sh  [cloud-init, 부팅 때]
+  실행  패키지 밖   /var/lib/cloud/scripts/per-boot/lab-p12.sh  2026-12-26T03:55Z
+/etc/cron.d/lab-p5  [cron, 정해진 때]
+  설정  패키지 밖   /etc/cron.d/lab-p5  2026-12-26T03:55Z
+  실행  패키지 밖   /usr/local/bin/lab-p5  2026-12-26T03:55Z
+/etc/rc.d/rc.local  [rc.local, 부팅 때(실행 권한이 있으면)]
+  실행  패키지 밖   /etc/rc.d/rc.local  2026-12-26T03:55Z
+lab-p4.service  [사용자 laboff, 로그인할 때]
+  설정  패키지 밖   /home/laboff/.config/systemd/user/lab-p4.service  2026-12-26T03:55Z
+  실행  패키지 밖   /home/laboff/.local/bin/lab-p4  2026-12-26T03:55Z
+lab-p3.service  [사용자 labon, 부팅 때(linger)]
+  설정  패키지 밖   /home/labon/.config/systemd/user/lab-p3.service  2026-12-26T03:55Z
+  실행  패키지 밖   /home/labon/.local/bin/lab-p3  2026-12-26T03:55Z
+atd.service  [시스템, 부팅 때]
+  설정  패키지 소속  /usr/lib/systemd/system/atd.service  (at)
+  설정  패키지 밖   /etc/systemd/system/atd.service.d/lab-p6.conf  2026-12-26T03:55Z
+  실행  패키지 소속  /usr/sbin/atd  (at)
+  실행  패키지 밖   /usr/local/bin/lab-p6  2026-12-26T03:55Z
+backup-agent.service  [시스템, 부팅 때]
+  설정  패키지 밖   /etc/systemd/system/backup-agent.service  2026-12-26T03:54Z
+  실행  패키지 밖   /opt/backup/agent.sh  2026-12-26T03:54Z
+account-agent.service  [시스템, 부팅 때]
+  설정  패키지 밖   /usr/lib/systemd/system/account-agent.service  2026-12-26T03:33Z
+  실행  패키지 소속  /usr/local/account-agent/sbin/account-agent  (account-agent)
+account-agent.timer  [시스템, 부팅 때]
+  설정  패키지 밖   /usr/lib/systemd/system/account-agent.timer  2026-12-26T03:33Z
+cloud-init-local.service  [시스템, 부팅 때]
+  설정  패키지 소속  /usr/lib/systemd/system/cloud-init-local.service  (cloud-init)
+  설정  패키지 밖   /usr/lib/systemd/system/cloud-init-local.service.d/skip-ec2.conf  2026-12-19T04:58Z
+  실행  패키지 소속  /usr/bin/cloud-init  (cloud-init)
+  실행  패키지 소속  /bin/rm  (coreutils)
+gssproxy.service  [시스템, 직접 연결 없음]
+  설정  패키지 밖   /etc/systemd/system/gssproxy.service  2026-12-26T03:55Z  (/usr/lib/systemd/system/gssproxy.service 대신 쓰임)
+  실행  패키지 소속  /usr/sbin/gssproxy  (gssproxy)
+  실행  패키지 밖   /usr/local/bin/lab-p8  2026-12-26T03:55Z
+  실행  패키지 소속  /bin/kill  (util-linux-core)
+lab-p2.service  [시스템, lab-p2.timer가 부름]
+  설정  패키지 밖   /etc/systemd/system/lab-p2.service  2026-12-26T03:55Z
+  실행  패키지 밖   /usr/local/bin/lab-p2  2026-12-26T03:55Z
+lab-p2.timer  [시스템, 부팅 때]
+  설정  패키지 밖   /etc/systemd/system/lab-p2.timer  2026-12-26T03:55Z
+lab-p9.service  [시스템, 부팅 때]
+  설정  패키지 밖   /etc/systemd/system/lab-p9.service  2026-12-26T03:55Z
+  실행  패키지 소속  /usr/bin/bash  (bash)
+  실행  패키지 밖   /opt/lab/lab-p9.sh  2026-12-26T03:55Z
+rc-local.service  [시스템, 직접 연결 없음]
+  설정  패키지 소속  /usr/lib/systemd/system/rc-local.service  (systemd)
+  실행  패키지 밖   /etc/rc.d/rc.local  2026-12-26T03:55Z
+sshd.service  [시스템, 부팅 때]
+  설정  패키지 소속  /usr/lib/systemd/system/sshd.service  (openssh-server)
+  설정  패키지 밖   /etc/systemd/system/sshd.service.d/limits.conf  2026-12-26T03:54Z
+  실행  패키지 소속  /usr/sbin/sshd  (openssh-server)
+  실행  패키지 소속  /bin/kill  (util-linux-core)
+system-update.service  [시스템, 부팅 때]
+  설정  패키지 밖   /etc/systemd/system/system-update.service  2026-12-26T03:55Z
+  실행  패키지 밖   /usr/local/bin/system-update  2026-12-26T03:55Z
+team-exporter.service  [시스템, 부팅 때]
+  설정  패키지 밖   /etc/systemd/system/team-exporter.service  2026-12-26T03:32Z
+  실행  패키지 밖   /opt/team/exporter.sh  2026-12-26T03:32Z
+rc=10

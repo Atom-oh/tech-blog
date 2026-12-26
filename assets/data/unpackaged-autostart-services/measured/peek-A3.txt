@@ -1,0 +1,15 @@
+before      lab-p4 process=none runs-this-boot=2
+after cat   lab-p4 process=none runs-this-boot=2
+after -M    lab-p4 process=running runs-this-boot=3
+15s later   lab-p4 process=none
+Created symlink /etc/systemd/system/user@1001.service → /dev/null.
+Created symlink /etc/systemd/system/user@1002.service → /dev/null.
+Warning: The unit file, source configuration file or drop-ins of user@1002.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+masked      lab-p3 process=none lab-p4 process=none
+login ok as labon
+login ok as laboff
+after login lab-p3 process=none lab-p4 process=none runs 1/3 -> 1/3
+-rw-r--r--. laboff laboff 101 Dec 26 03:55 /home/laboff/.config/systemd/user/lab-p4.service
+-rw-r--r--. labon  labon  101 Dec 26 03:55 /home/labon/.config/systemd/user/lab-p3.service
+Removed "/etc/systemd/system/user@1001.service".
+Removed "/etc/systemd/system/user@1002.service".

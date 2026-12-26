@@ -1,0 +1,6 @@
+2026-12-26T04:00:59Z	로그인 중	lab-p3	process=running manager=active linger=yes sessions=1
+2026-12-26T04:00:59Z	세션	lab-p3	active su-l unspecified active
+2026-12-26T04:00:59Z	로그인 중	lab-p4	process=running manager=active linger=no sessions=1
+2026-12-26T04:00:59Z	세션	lab-p4	active su-l unspecified active
+2026-12-26T04:01:23Z	로그아웃 20초 뒤	lab-p3	process=running manager=active linger=yes sessions=0
+2026-12-26T04:01:23Z	로그아웃 20초 뒤	lab-p4	process=none manager=inactive linger=no-user sessions=0

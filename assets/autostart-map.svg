@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 632" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>부팅과 로그인 때 자동으로 실행되는 길</title><desc>전원이 켜지면 systemd가 시스템 유닛(/etc/systemd/system, /usr/lib/systemd/system: 서비스, 타이머, drop-in), cron(/etc/cron.d, /etc/crontab, /var/spool/cron: crond가 정해진 때 실행), rc.local(/etc/rc.d/rc.local: 실행 권한이 있을 때만), cloud-init(/var/lib/cloud/scripts/per-boot: 부팅할 때마다 실행), 사용자 유닛 (linger 켬)(~/.config/systemd/user: 로그인하지 않아도 부팅 때 실행)을 실행한다. 사용자가 로그인하면 사용자 유닛 (linger 끔)(~/.config/systemd/user: 로그인해야 실행, 나가면 멈춤)이 실행된다. 어느 길이든 설정 파일과 그 설정이 가리키는 실행 파일의 출처를 모두 확인한다.</desc><rect width="960" height="632" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">부팅과 로그인 때 자동으로 실행되는 길</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">설정 파일이 어디 있고, 누가 언제 실행하는지</text>
+<rect x="28.0" y="210.0" width="150.0" height="84.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="103.0" y="246.2" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">전원 켜짐</text>
+<text x="103.0" y="270.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">systemd 시작</text>
+<rect x="28.0" y="524.0" width="150.0" height="84.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="103.0" y="560.2" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">로그인</text>
+<text x="103.0" y="584.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">사용자 systemd</text>
+<rect x="250.0" y="92.0" width="452.0" height="76.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="268.0" y="122.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">시스템 유닛</text>
+<text x="268.0" y="148.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">/etc/systemd/system, /usr/lib/systemd/system</text>
+<text x="684.0" y="122.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">서비스, 타이머, drop-in</text>
+<rect x="250.0" y="177.0" width="452.0" height="76.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="268.0" y="207.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">cron</text>
+<text x="268.0" y="233.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">/etc/cron.d, /etc/crontab, /var/spool/cron</text>
+<text x="684.0" y="207.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">crond가 정해진 때 실행</text>
+<rect x="250.0" y="262.0" width="452.0" height="76.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="268.0" y="292.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">rc.local</text>
+<text x="268.0" y="318.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">/etc/rc.d/rc.local</text>
+<text x="684.0" y="292.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">실행 권한이 있을 때만</text>
+<rect x="250.0" y="347.0" width="452.0" height="76.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="268.0" y="377.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">cloud-init</text>
+<text x="268.0" y="403.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">/var/lib/cloud/scripts/per-boot</text>
+<text x="684.0" y="377.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">부팅할 때마다 실행</text>
+<rect x="250.0" y="432.0" width="452.0" height="76.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="268.0" y="462.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">사용자 유닛 (linger 켬)</text>
+<text x="268.0" y="488.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">~/.config/systemd/user</text>
+<text x="684.0" y="462.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">로그인하지 않아도 부팅 때 실행</text>
+<path d="M178 252H214M214 130.0V470.0" stroke="#2f5f51" stroke-width="2.4" fill="none"/>
+<path d="M214 130.0L238 130.0" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M246 130.0l-10 -6v12z" fill="#2f5f51"/>
+<path d="M214 215.0L238 215.0" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M246 215.0l-10 -6v12z" fill="#2f5f51"/>
+<path d="M214 300.0L238 300.0" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M246 300.0l-10 -6v12z" fill="#2f5f51"/>
+<path d="M214 385.0L238 385.0" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M246 385.0l-10 -6v12z" fill="#2f5f51"/>
+<path d="M214 470.0L238 470.0" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M246 470.0l-10 -6v12z" fill="#2f5f51"/>
+<rect x="250.0" y="528.0" width="452.0" height="76.0" rx="10" fill="#f7edcf" stroke="none" stroke-width="2"/>
+<text x="268.0" y="558.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">사용자 유닛 (linger 끔)</text>
+<text x="268.0" y="584.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">~/.config/systemd/user</text>
+<text x="684.0" y="558.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">로그인해야 실행</text>
+<text x="684.0" y="584.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">나가면 멈춤</text>
+<path d="M178 566L238 566" stroke="#7a5a00" stroke-width="2.4" fill="none"/><path d="M246 566l-10 -6v12z" fill="#7a5a00"/>
+<rect x="752.0" y="92.0" width="180.0" height="512.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="842.0" y="166.3" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">확인할 것 1</text>
+<text x="842.0" y="191.5" font-size="18" fill="#262724" font-weight="normal" text-anchor="middle">설정 파일은</text>
+<text x="842.0" y="216.7" font-size="18" fill="#262724" font-weight="normal" text-anchor="middle">누가 넣었나</text>
+<path d="M772 270H912" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="842.0" y="348.7" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">확인할 것 2</text>
+<text x="842.0" y="373.9" font-size="18" fill="#262724" font-weight="normal" text-anchor="middle">설정이 가리키는</text>
+<text x="842.0" y="399.1" font-size="18" fill="#262724" font-weight="normal" text-anchor="middle">실행 파일은</text>
+<text x="842.0" y="424.3" font-size="18" fill="#262724" font-weight="normal" text-anchor="middle">누가 넣었나</text>
+<text x="842.0" y="509.6" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">둘 다 봐야</text>
+<text x="842.0" y="532.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">빠지지 않음</text>
+<path d="M702 300.0L740 300.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M748 300.0l-10 -6v12z" fill="#5f615a"/>
+<path d="M702 566L740 566" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M748 566l-10 -6v12z" fill="#5f615a"/>
+</svg>

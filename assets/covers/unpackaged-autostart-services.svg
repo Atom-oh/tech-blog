@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>전원 단추에서 나온 선이 상자 세 개를 켜는데, 이름표가 없는 붉은 상자 하나도 함께 켜지는 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#efe6d3"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#433425" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- power button -->
+    <circle cx="160" cy="84" r="46" fill="#fffdf4"/>
+    <path d="M160 58v26M142 68a25 25 0 1 0 36 0" stroke-width="7"/>
+    <!-- wires -->
+    <path d="M160 130v26M66 184v-28h188v28M160 156v28" stroke-width="5"/>
+    <!-- known boxes with a name tag -->
+    <path d="M34 184h64v66H34zM34 204h64" fill="#8fb8a6"/>
+    <path d="M46 226h40" stroke="#fffdf4" stroke-width="8"/>
+    <path d="M222 184h64v66h-64zM222 204h64" fill="#8fb8a6"/>
+    <path d="M234 226h40" stroke="#fffdf4" stroke-width="8"/>
+    <!-- the box nobody labelled -->
+    <path d="M122 184h76v80h-76zM122 206h76" fill="#f3dccb" stroke="#b44824" stroke-width="5"/>
+    <path d="M149 226a11 11 0 1 1 15 10q-4 2-4 7M160 253v.5" stroke="#b44824" stroke-width="6"/>
+  </g>
+</svg>

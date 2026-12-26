@@ -1,0 +1,8 @@
+boot=913314e8-f894-486e-b81a-3d3cf90ca17e now=2026-12-26T03:58:48Z
+etc/systemd/system/lab-a.service: gone
+etc/systemd/system/multi-user.target.wants/lab-a.service: gone
+local/lab-ran-a: present 2026-12-26 03:56:26.485928858 +0000
+local/lab-c: present 2026-12-26 03:56:26.535928312 +0000
+lab-a.service: not-found inactive 
+host-containers@lab-d.service: loaded active Sat 2026-12-26 03:57:59 UTC
+settings: "admin" "amazon-guardduty-agent" "control" "lab-d"
