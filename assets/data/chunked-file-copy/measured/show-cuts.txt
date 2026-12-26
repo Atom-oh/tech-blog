@@ -1,0 +1,6 @@
+고정 크기(4KiB)
+  전: 2b31 404e f5b3 7d80 c9f3 e75c c408 f409 751e 2b97
+  후: 2c0a* a1f8* 84e5* 5ade* 2f82* 6e92* 052e* be71* c02f* 3515*
+내용 기준(평균 4KiB 안팎)
+  전: 13b4 3cfe bf67 9b9a cafa 4653 4781 58f4 33ad
+  후: e6f2* 3cfe bf67 9b9a cafa 4653 4781 58f4 33ad

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>복사가 끝날 때까지 걸린 시간</title><desc>S3 객체 복사와 이름만 적는 복사의 중앙값. 1MiB: S3 63밀리초, 이름만 24밀리초. 1GiB: S3 1.2초, 이름만 23밀리초. 10GiB: S3 2.0초, 이름만 22밀리초. 100GiB: S3 7.2초, 이름만 20밀리초. 1TiB: S3 1분 2초, 이름만 20밀리초.</desc><rect width="960" height="460" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">복사가 끝날 때까지 걸린 시간</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">가로 한 칸마다 10배. S3 복사는 요청 256개를 동시에 보낸 빠른 설정</text>
+<path d="M205.7 112V402" stroke="#cfcdc4" stroke-width="1.5"/>
+<text x="205.7" y="104.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">0.01초</text>
+<path d="M345.7 112V402" stroke="#cfcdc4" stroke-width="1.5"/>
+<text x="345.7" y="104.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">0.1초</text>
+<path d="M485.7 112V402" stroke="#cfcdc4" stroke-width="1.5"/>
+<text x="485.7" y="104.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">1초</text>
+<path d="M625.7 112V402" stroke="#cfcdc4" stroke-width="1.5"/>
+<text x="625.7" y="104.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">10초</text>
+<path d="M765.7 112V402" stroke="#cfcdc4" stroke-width="1.5"/>
+<text x="765.7" y="104.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">100초</text>
+<text x="28.0" y="150.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">1MiB</text>
+<path d="M258.9 144H317.6" stroke="#cfcdc4" stroke-width="5"/>
+<circle cx="258.9" cy="144" r="10" fill="#2f5f51"/>
+<circle cx="317.6" cy="144" r="10" fill="#a03c1c"/>
+<text x="334.6" y="150.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">63밀리초</text>
+<text x="28.0" y="208.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">1GiB</text>
+<path d="M256.4 202H495.8" stroke="#cfcdc4" stroke-width="5"/>
+<circle cx="256.4" cy="202" r="10" fill="#2f5f51"/>
+<circle cx="495.8" cy="202" r="10" fill="#a03c1c"/>
+<text x="512.8" y="208.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">1.2초</text>
+<text x="28.0" y="266.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">10GiB</text>
+<path d="M253.7 260H527.6" stroke="#cfcdc4" stroke-width="5"/>
+<circle cx="253.7" cy="260" r="10" fill="#2f5f51"/>
+<circle cx="527.6" cy="260" r="10" fill="#a03c1c"/>
+<text x="544.6" y="266.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">2.0초</text>
+<text x="28.0" y="324.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">100GiB</text>
+<path d="M247.9 318H605.7" stroke="#cfcdc4" stroke-width="5"/>
+<circle cx="247.9" cy="318" r="10" fill="#2f5f51"/>
+<circle cx="605.7" cy="318" r="10" fill="#a03c1c"/>
+<text x="622.7" y="324.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">7.2초</text>
+<text x="28.0" y="382.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">1TiB</text>
+<path d="M247.9 376H737.1" stroke="#cfcdc4" stroke-width="5"/>
+<circle cx="247.9" cy="376" r="10" fill="#2f5f51"/>
+<circle cx="737.1" cy="376" r="10" fill="#a03c1c"/>
+<text x="754.1" y="382.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">1분 2초</text>
+<circle cx="38" cy="430" r="9" fill="#2f5f51"/>
+<text x="54.0" y="436.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">이름만 적는 복사: 크기와 상관없이 20~26밀리초</text>
+<circle cx="558" cy="430" r="9" fill="#a03c1c"/>
+<text x="574.0" y="436.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">S3 객체 복사: 클수록 오래 걸림</text>
+</svg>
