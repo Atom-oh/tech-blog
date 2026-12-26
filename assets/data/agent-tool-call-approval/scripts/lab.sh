@@ -7,12 +7,13 @@ export AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-ap-northeast-2} AWS_PAGER=
 STACK=re-12
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
 BUCKET=re-12-code-$ACCOUNT-$AWS_DEFAULT_REGION
-tag() { aws s3api get-bucket-tagging --bucket "$BUCKET" --query "TagSet[?Key=='Project'].Value | [0]" --output text 2>/dev/null || true; }
+tag() { aws s3api get-bucket-tagging --bucket "$BUCKET" --expected-bucket-owner "$ACCOUNT" --query "TagSet[?Key=='Project'].Value | [0]" --output text 2>/dev/null || true; }
 
 up() {
-  if ! aws s3api head-bucket --bucket "$BUCKET" 2>/dev/null; then
+  # 같은 이름의 버킷을 남이 먼저 만들었으면 여기서 멈춘다(create-bucket이 실패한다)
+  if ! aws s3api head-bucket --bucket "$BUCKET" --expected-bucket-owner "$ACCOUNT" >/dev/null 2>&1; then
     aws s3api create-bucket --bucket "$BUCKET" --create-bucket-configuration "LocationConstraint=$AWS_DEFAULT_REGION" >/dev/null
-    aws s3api put-bucket-tagging --bucket "$BUCKET" --tagging 'TagSet=[{Key=Project,Value=re-12}]'
+    aws s3api put-bucket-tagging --bucket "$BUCKET" --expected-bucket-owner "$ACCOUNT" --tagging 'TagSet=[{Key=Project,Value=re-12}]'
   fi
   local work; work=$(mktemp -d); trap 'rm -rf "$work"' RETURN
   python3 - "$work/code.zip" <<'PY'
@@ -24,9 +25,8 @@ with zipfile.ZipFile(sys.argv[1], "w") as z:
         z.writestr(info, open(name, encoding="utf-8").read())
 PY
   local key; key=code-$(sha256sum "$work/code.zip" | cut -c1-12).zip
-  aws s3 cp --quiet "$work/code.zip" "s3://$BUCKET/$key"
+  aws s3api put-object --bucket "$BUCKET" --expected-bucket-owner "$ACCOUNT" --key "$key" --body "$work/code.zip" >/dev/null
   python3 build_template.py "$ACCOUNT" "$AWS_DEFAULT_REGION" > "$work/template.json"
-  aws s3 cp --quiet "$work/template.json" "s3://$BUCKET/template.json"
   # 처음에는 도구 네 개와 정책을 만들고, 그다음 정책은 그대로 둔 채 새 도구를 더한다
   for new in no yes; do
     aws cloudformation deploy --stack-name $STACK --template-file "$work/template.json" --s3-bucket "$BUCKET" --s3-prefix cfn \
@@ -36,8 +36,15 @@ PY
 }
 
 down() {
-  aws cloudformation delete-stack --stack-name $STACK
-  aws cloudformation wait stack-delete-complete --stack-name $STACK
+  # 이름이 같아도 이 실험의 태그가 없으면 지우지 않는다
+  local owner
+  if owner=$(aws cloudformation describe-stacks --stack-name $STACK --query "Stacks[0].Tags[?Key=='Project'].Value | [0]" --output text 2>&1); then
+    [ "$owner" = re-12 ] || { echo "멈춤: 스택 $STACK 에 Project=re-12 태그가 없음"; return 1; }
+    aws cloudformation delete-stack --stack-name $STACK
+    aws cloudformation wait stack-delete-complete --stack-name $STACK
+  elif ! grep -q 'does not exist' <<< "$owner"; then
+    echo "멈춤: 스택을 확인하지 못함: $owner"; return 1
+  fi
   if [ "$(tag)" = re-12 ]; then aws s3 rb --force "s3://$BUCKET" >/dev/null; fi
   # 없어졌는지 하나씩 물어본다. 스택이 지워졌다는 말만 믿지 않는다
   local left=0

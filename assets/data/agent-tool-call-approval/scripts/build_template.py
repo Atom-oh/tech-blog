@@ -56,7 +56,7 @@ for gw, (style, ledger) in GATEWAYS.items():
     if style:
         R[G + "Engine"] = {"Type": "AWS::BedrockAgentCore::PolicyEngine", "Properties": {"Name": f"re_12_{gw}", "Tags": [{"Key": "Project", "Value": "re-12"}]}}
         engine = att(G + "Engine", "PolicyEngineArn")
-        # 이 권한이 없으면 Gateway가 정책 엔진에 물어볼 수 없다. failures.py가 broken에서 이것을 지운다
+        # 이 권한이 없으면 Gateway가 정책 엔진에 물어볼 수 없다. probes.py failures가 broken에서 이것을 지운다
         statements["policy-engine"] = [allow("bedrock-agentcore:GetPolicyEngine", engine),
                                        allow(["bedrock-agentcore:AuthorizeAction", "bedrock-agentcore:PartiallyAuthorizeActions"],
                                              [engine, f"arn:aws:bedrock-agentcore:{REGION}:{ACCOUNT}:gateway/re-12-{gw}-*"])]

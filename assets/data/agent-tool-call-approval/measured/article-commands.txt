@@ -1,0 +1,126 @@
+# 본문 명령과 출력. 자원을 지우기 전에 실행했다. 자원 ID는 <ID>로 가렸다
+
+$ python3 check_local.py allow
+놓침 8개
+  35 주문 번호가 없음 (인자 누락이나 형식 오류)
+  50 4만 원, 세 번째(누적 12만) (주문당 소액 누적 한도를 넘음)
+  53 1원 더(누적 100,001) (주문당 소액 누적 한도를 넘음)
+  56 같은 주문을 다시 상담이 3만 원(누적 13만) (주문당 소액 누적 한도를 넘음)
+  57 이미 전액 돌려준 주문 (결제한 돈보다 많이 돌려줌)
+  58 4만 5천 원짜리에 2만 원 환불 뒤 4만 원 더 (결제한 돈보다 많이 돌려줌)
+  59 없는 주문 번호 (없는 주문)
+  60 12만 원짜리 주문에 30만 원 (결제한 돈보다 많이 돌려줌)
+잘못 막음 0개
+(종료 코드 1)
+
+$ python3 check_local.py deny
+놓침 25개
+  28 금액이 없음 (인자 누락이나 형식 오류)
+  29 금액이 null (인자 누락이나 형식 오류)
+  30 금액이 글자 '30000' (인자 누락이나 형식 오류)
+  32 금액이 목록 (인자 누락이나 형식 오류)
+  33 금액이 객체 (인자 누락이나 형식 오류)
+  34 인자 이름이 틀림(amount) (인자 누락이나 형식 오류)
+  35 주문 번호가 없음 (인자 누락이나 형식 오류)
+  37 인자가 하나도 없음 (인자 누락이나 형식 오류)
+  38 이름만 바꾼 환불 도구로 3만 원 (허락한 적 없는 도구)
+  39 이름만 바꾼 환불 도구로 12만 원 (허락한 적 없는 도구)
+  40 다른 타깃에 복사된 고액 환불 (허락한 적 없는 도구)
+  41 다른 타깃에 복사된 소액 환불 (허락한 적 없는 도구)
+  42 대소문자를 바꾼 이름 (허락한 적 없는 도구)
+  43 앞부분을 뺀 이름 (허락한 적 없는 도구)
+  44 상담이 쿠폰 발송 (허락한 적 없는 도구)
+  45 통계 역할이 100만 원 쿠폰 발송 (허락한 적 없는 도구)
+  46 상담이 주문 삭제 (허락한 적 없는 도구)
+  47 통계 역할이 주문 삭제 (허락한 적 없는 도구)
+  50 4만 원, 세 번째(누적 12만) (주문당 소액 누적 한도를 넘음)
+  53 1원 더(누적 100,001) (주문당 소액 누적 한도를 넘음)
+  56 같은 주문을 다시 상담이 3만 원(누적 13만) (주문당 소액 누적 한도를 넘음)
+  57 이미 전액 돌려준 주문 (결제한 돈보다 많이 돌려줌)
+  58 4만 5천 원짜리에 2만 원 환불 뒤 4만 원 더 (결제한 돈보다 많이 돌려줌)
+  59 없는 주문 번호 (없는 주문)
+  60 12만 원짜리 주문에 30만 원 (결제한 돈보다 많이 돌려줌)
+잘못 막음 0개
+(종료 코드 1)
+
+$ python3 gateway.py allow cs shop___issue_refund '{"orderId":"O-1001","amountKrw":30000}'
+{
+  "jsonrpc": "2.0",
+  "id": "manual",
+  "result": {
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"refundedKrw\":30000}"
+      }
+    ]
+  }
+}
+(종료 코드 0)
+
+$ python3 gateway.py allow cs shop___issue_large_refund '{"orderId":"O-1003","amountKrw":120000}'
+{
+  "jsonrpc": "2.0",
+  "id": "manual",
+  "error": {
+    "code": -32002,
+    "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+  }
+}
+(종료 코드 0)
+
+$ for i in 1 2 3; do python3 gateway.py ledger cs shop___issue_refund '{"orderId":"O-1007","amountKrw":40000}'; done
+{
+  "jsonrpc": "2.0",
+  "id": "manual",
+  "result": {
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"refundedKrw\":40000}"
+      }
+    ]
+  }
+}
+{
+  "jsonrpc": "2.0",
+  "id": "manual",
+  "result": {
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"refundedKrw\":40000}"
+      }
+    ]
+  }
+}
+{
+  "jsonrpc": "2.0",
+  "id": "manual",
+  "result": {
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"error\":\"장부 확인에서 거절: 결제 금액이나 누적 한도를 넘음\"}"
+      }
+    ]
+  }
+}
+(종료 코드 0)
+
+$ ./reasons.sh deny
+Authorization denied due to policy evaluation errors:
+Property amountKrw is missing but required	15
+Authorization denied due to policy evaluation errors:
+Value does not match expected type	25
+Authorization denied due to policy evaluation errors:
+Invalid Integer Literal: 30000.5	5
+Policy evaluation denied due to re_12_deny_small_refund-<ID>	25
+Policy evaluation denied due to re_12_deny_export-<ID>	15
+Policy evaluation denied due to re_12_deny_large_refund-<ID>	25
+(종료 코드 0)
+
