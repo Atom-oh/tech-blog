@@ -262,7 +262,7 @@ nodeadm-run.service  [시스템, 부팅 때]
 <h2 id="check">7. 내 서버 점검하기</h2>
 
 <h3>서버 한 대</h3>
-<p><a href="../assets/data/unpackaged-autostart-services/scripts/check-autostart.py">check-autostart.py</a>를 내려받아 root로 실행합니다. 읽기만 하고, 아무것도 지우거나 멈추지 않습니다. rpm을 쓰는 배포판용이고 Python 3.9 이상이 필요합니다. AL2023에서 확인했습니다.</p>
+<p><a href="../assets/data/unpackaged-autostart-services/scripts/check-autostart.py">check-autostart.py</a>를 내려받아 root로 실행합니다(<a href="#scope">측정 뒤에 고친 점</a>이 있습니다). 읽기만 하고, 아무것도 지우거나 멈추지 않습니다. rpm을 쓰는 배포판용이고 Python 3.9 이상이 필요합니다. AL2023에서 확인했습니다.</p>
 <pre><code class="language-bash">sudo python3 -I check-autostart.py
 </code></pre>
 <p>실험 서버에서 나온 답의 일부입니다.</p>

@@ -72,6 +72,16 @@ class CheckAutostart(unittest.TestCase):
         for n in "ab": self.assertIn(UNK, self.origins(i[f"{n}.service"], "runs").values(), n)
         self.assertLess(time.monotonic() - t, 20)
 
+    def test_line_ends_and_repeated_trigger_targets_follow_systemd(self):
+        for k, eol in enumerate(("\r\n", "\n\r", "\r", "\0", "\n\r\0")): self.put(f"/etc/systemd/system/e{k}.service", ""); (self.root / f"etc/systemd/system/e{k}.service").write_bytes(f"[Service]{eol}ExecStart=\\{eol}/opt/e{eol}".encode())
+        self.put("/opt/e", "e")
+        for k, key in (("timer", "Unit"), ("socket", "Service")):
+            for n in ("one", "two"): self.put(f"/etc/systemd/system/{k}-{n}.service", UNIT.format("/opt/e"))
+            self.put(f"/etc/systemd/system/x.{k}", f"[{k.title()}]\n{key}={k}-one.service\n{key}={k}-two.service\n"); self.link(f"/etc/systemd/system/{k}s.target.wants/x.{k}", f"/etc/systemd/system/x.{k}")
+        i = self.check()
+        for k in range(5): self.assertEqual(self.origins(i[f"e{k}.service"], "runs"), {"/opt/e": OUT}, k)
+        self.assertEqual((i["timer-one.service"]["starts"], i["socket-two.service"]["starts"]), ("x.timer가 부름", "x.socket가 부름"))
+
     def test_every_generator_folder_is_listed(self):
         paths = [f"{b}/{k}-{g}/x" for b in ("/etc/systemd", "/usr/lib/systemd") for k in ("system", "user") for g in ("generators", "environment-generators")]
         for p in paths: self.put(p, "x")

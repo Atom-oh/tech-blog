@@ -168,7 +168,7 @@ class Check:
     def lines(self, path):
         """Logical lines of a unit file, joined the way systemd does: a comment never continues, and one inside a continued line is dropped."""
         out, held = [], []      # pieces are joined once per line, so many short continuations stay cheap
-        for l in re.split(r"\r\n|[\n\r\0]", self.disk.read(path).decode("utf-8", "replace")):
+        for l in re.split(r"\n\r?\0?|\r\n?\0?|\0", self.disk.read(path).decode("utf-8", "replace")):
             if l.lstrip(" \t")[:1] in ("#", ";"): continue
             if (len(l) - len(l.rstrip("\\"))) % 2: held.append(l[:-1] + " "); continue
             out.append("".join(held + [l]).strip()); held = []
@@ -200,7 +200,7 @@ class Check:
             if n.endswith((".timer", ".path", ".socket")) and n in wanted:
                 try: m = self.values(real[n], "Unit|Service")
                 except OSError: m = None
-                timers[m[-1] if m else n.rsplit(".", 1)[0] + ".service"] = n
+                timers[m[-1 if n.endswith(".socket") else 0] if m else n.rsplit(".", 1)[0] + ".service"] = n
         when = "부팅 때" if home is None and kind == "시스템" else "부팅 때(linger)" if linger else "로그인할 때"
         for n in sorted(set(real) | set(drop)):
             if real.get(n) == "/dev/null": continue

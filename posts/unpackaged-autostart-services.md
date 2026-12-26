@@ -180,7 +180,7 @@ AMI를 만드는 쪽에서 rpm이 아니라 파일을 직접 넣었기 때문입
 
 ### 서버 한 대
 
-[check-autostart.py](/assets/data/unpackaged-autostart-services/scripts/check-autostart.py)를 내려받아 root로 실행합니다. 읽기만 하고, 아무것도 지우거나 멈추지 않습니다. rpm을 쓰는 배포판용이고 Python 3.9 이상이 필요합니다. AL2023에서 확인했습니다.
+[check-autostart.py](/assets/data/unpackaged-autostart-services/scripts/check-autostart.py)를 내려받아 root로 실행합니다([측정 뒤에 고친 점](#scope)이 있습니다). 읽기만 하고, 아무것도 지우거나 멈추지 않습니다. rpm을 쓰는 배포판용이고 Python 3.9 이상이 필요합니다. AL2023에서 확인했습니다.
 
 ```bash
 sudo python3 -I check-autostart.py
