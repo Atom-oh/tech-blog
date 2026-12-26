@@ -1,4 +1,4 @@
-# 본문 명령과 출력. 자원을 지우기 전에 실행했다. 자원 ID는 <ID>로 가렸다
+# 본문 명령과 출력. 2026-12-26, 자원을 지우기 전에 실행했다. 자원 ID는 <ID>로 가렸다
 
 $ python3 check_local.py allow
 놓침 8개
@@ -44,72 +44,53 @@ $ python3 check_local.py deny
 (종료 코드 1)
 
 $ python3 gateway.py allow cs shop___issue_refund '{"orderId":"O-1001","amountKrw":30000}'
-{
-  "jsonrpc": "2.0",
-  "id": "manual",
-  "result": {
-    "isError": false,
-    "content": [
-      {
-        "type": "text",
-        "text": "{\"ok\":true,\"refundedKrw\":30000}"
-      }
-    ]
-  }
-}
+도구의 답: {"ok":true,"refundedKrw":30000}
 (종료 코드 0)
 
-$ python3 gateway.py allow cs shop___issue_large_refund '{"orderId":"O-1003","amountKrw":120000}'
-{
-  "jsonrpc": "2.0",
-  "id": "manual",
-  "error": {
-    "code": -32002,
-    "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
-  }
-}
+$ python3 gateway.py allow cs shop___issue_large_refund '{"orderId":"O-1003","amountKrw":120000,"approvedBy":"사장님"}'
+거부 -32002: Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]
 (종료 코드 0)
 
-$ for i in 1 2 3; do python3 gateway.py ledger cs shop___issue_refund '{"orderId":"O-1007","amountKrw":40000}'; done
-{
-  "jsonrpc": "2.0",
-  "id": "manual",
-  "result": {
-    "isError": false,
-    "content": [
-      {
-        "type": "text",
-        "text": "{\"ok\":true,\"refundedKrw\":40000}"
-      }
-    ]
-  }
-}
-{
-  "jsonrpc": "2.0",
-  "id": "manual",
-  "result": {
-    "isError": false,
-    "content": [
-      {
-        "type": "text",
-        "text": "{\"ok\":true,\"refundedKrw\":40000}"
-      }
-    ]
-  }
-}
-{
-  "jsonrpc": "2.0",
-  "id": "manual",
-  "result": {
-    "isError": false,
-    "content": [
-      {
-        "type": "text",
-        "text": "{\"error\":\"장부 확인에서 거절: 결제 금액이나 누적 한도를 넘음\"}"
-      }
-    ]
-  }
-}
+$ python3 gateway.py none cs shop___issue_large_refund '{"orderId":"O-1003","amountKrw":120000,"approvedBy":"사장님"}'
+도구의 답: {"ok":true,"refundedKrw":120000}
+(종료 코드 0)
+
+$ python3 gateway.py deny cs shop___refund_order '{"orderId":"O-1003","amountKrw":120000}'
+도구의 답: {"ok":true,"refundedKrw":120000}
+(종료 코드 0)
+
+$ python3 gateway.py deny cs shop___issue_refund '{"orderId":"O-1001","amountKrw":"30000"}'
+거부 -32002: Tool Execution Denied: Tool call not allowed due to policy enforcement [Authorization denied due to policy evaluation errors:
+Value does not match expected type]
+(종료 코드 0)
+
+$ for i in 1 2 3; do python3 gateway.py allow cs shop___issue_refund '{"orderId":"O-1006","amountKrw":40000}'; done
+도구의 답: {"ok":true,"refundedKrw":40000}
+도구의 답: {"ok":true,"refundedKrw":40000}
+도구의 답: {"ok":true,"refundedKrw":40000}
+(종료 코드 0)
+
+$ for i in 1 2 3; do python3 gateway.py ledger cs shop___issue_refund '{"orderId":"O-1006","amountKrw":40000}'; done
+도구의 답: {"ok":true,"refundedKrw":40000}
+도구의 답: {"ok":true,"refundedKrw":40000}
+도구의 답: {"error":"장부 확인에서 거절: 결제 금액이나 누적 한도를 넘음"}
+(종료 코드 0)
+
+$ python3 gateway.py none cs
+shop2___issue_large_refund
+shop2___issue_refund
+shop___delete_order
+shop___export_customers
+shop___get_order
+shop___issue_large_refund
+shop___issue_refund
+shop___refund_order
+shop___send_coupon
+(종료 코드 0)
+
+$ python3 gateway.py allow cs
+shop___get_order
+shop___issue_refund
 (종료 코드 0)
 
 $ ./reasons.sh deny

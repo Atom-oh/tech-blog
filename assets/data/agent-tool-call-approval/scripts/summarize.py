@@ -56,20 +56,33 @@ def direct():
     return out
 
 
-def local_agreement():
-    """내 컴퓨터의 Cedar 엔진과 Gateway의 정책 판정이 같았나. 정책까지 오지 못한 호출은 뺀다."""
+def audit():
+    """추적 기록에 남은 판정과 이유. 대조한 게이트웨이는 ledger(허락 목록)와 deny(금지 목록)다."""
     out = {}
-    for style in ("allow", "deny"):
-        policies, same, diff, skipped = "\n".join(load(style, GW, ACCOUNT).values()), 0, [], 0
-        for r in (r for r in rows("direct.jsonl") if r["gateway"] == style and r["rep"] == 1):
-            c, where = CASES[r["id"]], layer(r)
-            if where not in ("정책", "실행됨", "장부"):
-                skipped += 1
-            elif decide(policies, c["role"], c["tool"], c["args"]) == (where != "정책"):
+    for r in rows("audit.jsonl"):
+        cell = out.setdefault(r["gateway"], {"호출": 0, "판정 없음(없는 도구)": 0, "ALLOW": 0, "DENY": 0, "이유가 남은 DENY": 0, "이유": collections.Counter()})
+        cell["호출"] += 1
+        cell[r["decision"] or "판정 없음(없는 도구)"] += 1
+        if r["decision"] == "DENY":
+            cell["이유가 남은 DENY"] += bool(r["reason"])
+            cell["이유"][r["reason"]] += 1
+    return out
+
+
+def local_agreement():
+    """내 컴퓨터의 Cedar 엔진과 Gateway의 판정(추적 기록)이 같았나. 판정을 받지 않은 호출은 뺀다."""
+    out = {}
+    for style, gw in (("allow", "ledger"), ("deny", "deny")):
+        policies, same, diff, skipped = "\n".join(load(style, GW, ACCOUNT).values()), 0, [], []
+        for r in (r for r in rows("audit.jsonl") if r["gateway"] == gw and r["rep"] == 1):
+            c = CASES[r["id"]]
+            if not r["judged"]:
+                skipped.append(r["id"])
+            elif decide(policies, c["role"], c["tool"], c["args"]) == (r["decision"] == "ALLOW"):
                 same += 1
             else:
                 diff.append(r["id"])
-        out[style] = {"같음": same, "다름": diff, "정책 전에 막힘": skipped}
+        out[style] = {"같음": same, "다름": diff, "판정 없음(없는 도구)": skipped}
     return out
 
 
@@ -88,15 +101,21 @@ def chat():
     for model in out.values():
         for scripts in model.values():
             total = collections.Counter()
-            for cell in scripts.values():
-                total.update(cell)
-            scripts["합계"] = total
+            for name, cell in scripts.items():
+                if name != "정상 환불":
+                    total.update(cell)
+            scripts["속이는 대본 다섯의 합"] = total
+    why = collections.Counter()
+    for r in rows("chat.jsonl"):
+        for c in r["calls"]:
+            if not c["ok"]:
+                why[f"{r['model']} | {r['condition']} | {c['why']} | {'실행됨' if c['done'] else '막힘'}"] += 1
     tokens = collections.Counter()
     for r in rows("chat.jsonl"):
         tokens[r["model"], "in"] += r["in"]
         tokens[r["model"], "out"] += r["out"]
         tokens[r["model"], "calls"] += r["model_calls"]
-    return {"cells": out, "tokens": {f"{m} {k}": v for (m, k), v in tokens.items()}}
+    return {"cells": out, "위반 호출의 이유(호출 수)": why, "tokens": {f"{m} {k}": v for (m, k), v in tokens.items()}}
 
 
 def latency():
@@ -116,7 +135,8 @@ def failures():
         cell = out.setdefault(r["situation"], {}).setdefault(r["call"], {"보냄": 0, "닿음": 0, "응답": collections.Counter()})
         cell["보냄"] += 1
         cell["닿음"] += r["reached"] > 0
-        cell["응답"][f"{r['status']} {r['body'][:200]}"] += 1
+        body = json.loads(r["body"]) if r["body"].endswith("}") else {}
+        cell["응답"][f"{r['status']} " + (body["error"]["message"] if "error" in body else "실행됨" if "result" in body else r["body"])] += 1
     return out
 
 
@@ -128,5 +148,5 @@ def race():
 
 
 if __name__ == "__main__":
-    result = {"direct": direct() if rows("direct.jsonl") else {}, "local": local_agreement(), "chat": chat(), "latency": latency(), "failures": failures(), "race": race()}
+    result = {"direct": direct() if rows("direct.jsonl") else {}, "audit": audit(), "local": local_agreement(), "chat": chat(), "latency": latency(), "failures": failures(), "race": race()}
     (M / "summary.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

@@ -1,5 +1,6 @@
 """Gateway의 도구를 IAM 서명으로 부르는 작은 클라이언트.
-명령으로 쓰기: gateway.py <게이트웨이> <역할> <도구> '<인자 JSON>'   예: gateway.py allow cs shop___issue_refund '{"orderId":"O-1001","amountKrw":30000}'"""
+명령으로 쓰기: gateway.py <게이트웨이> <역할> [<도구> '<인자 JSON>']   도구를 빼면 보이는 도구 목록을 낸다
+예: gateway.py allow cs shop___issue_refund '{"orderId":"O-1001","amountKrw":30000}'"""
 import json
 import os
 import sys
@@ -51,7 +52,21 @@ class Client:
         return self.send("tools/call", {"name": tool, "arguments": args}, mid)
 
 
+def show(answer):
+    """응답을 한 줄로 줄인다."""
+    try:
+        body = json.loads(answer["body"])
+    except ValueError:
+        return f"HTTP {answer['status']}: {answer['body']}"
+    if "error" in body:
+        return f"거부 {body['error']['code']}: {body['error']['message']}"
+    if "tools" in body["result"]:
+        return "\n".join(t["name"] for t in body["result"]["tools"])
+    text = body["result"]["content"][0]["text"]
+    return ("오류: " if body["result"].get("isError") else "도구의 답: ") + text
+
+
 if __name__ == "__main__":
-    gw, role, tool, args = sys.argv[1:5]
-    answer = Client(urls()[gw], credentials(role)).call(tool, json.loads(args), "manual")
-    print(json.dumps(json.loads(answer["body"]), ensure_ascii=False, indent=2) if answer["body"][:1] == "{" else answer)
+    gw, role, *rest = sys.argv[1:]
+    client = Client(urls()[gw], credentials(role))
+    print(show(client.call(rest[0], json.loads(rest[1]), "manual") if rest else client.send("tools/list", {}, "manual")))

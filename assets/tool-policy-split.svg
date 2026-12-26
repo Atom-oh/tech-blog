@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 404" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>4만 원씩 세 번 나눠서 환불할 때</title><desc>주문 하나에 4만 원 환불을 세 번 부른다. 한 번 한도는 5만 원, 주문당 누적 한도는 10만 원이다. 정책은 호출마다 4만 원만 보고 세 번 모두 허락한다. 주문 장부는 지금까지의 합계를 보고 첫 번째와 두 번째는 실행하고, 합계가 12만 원이 되는 세 번째는 거절한다.</desc><rect width="960" height="404" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">4만 원씩 세 번 나눠서 환불할 때</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">한 번 한도 5만 원, 주문당 누적 한도 10만 원</text>
+<text x="400.0" y="112.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">정책: 이번 호출만 봄</text>
+<text x="777.0" y="112.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">장부: 지금까지의 합계를 봄</text>
+<rect x="28.0" y="130.0" width="180.0" height="68.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="118.0" y="169.9" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">첫 번째 4만 원</text>
+<path d="M208 164L246 164" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M254 164l-10 -6v12z" fill="#5f615a"/>
+<rect x="258.0" y="130.0" width="284.0" height="68.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="400.0" y="169.9" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">4만 ≤ 5만, 허락</text>
+<path d="M542 164L610 164" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M618 164l-10 -6v12z" fill="#5f615a"/>
+<rect x="622.0" y="130.0" width="310.0" height="68.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="777.0" y="169.9" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">합계 4만, 실행</text>
+<rect x="28.0" y="216.0" width="180.0" height="68.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="118.0" y="255.9" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">두 번째 4만 원</text>
+<path d="M208 250L246 250" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M254 250l-10 -6v12z" fill="#5f615a"/>
+<rect x="258.0" y="216.0" width="284.0" height="68.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="400.0" y="255.9" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">4만 ≤ 5만, 허락</text>
+<path d="M542 250L610 250" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M618 250l-10 -6v12z" fill="#5f615a"/>
+<rect x="622.0" y="216.0" width="310.0" height="68.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="777.0" y="255.9" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">합계 8만, 실행</text>
+<rect x="28.0" y="302.0" width="180.0" height="68.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="118.0" y="341.9" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">세 번째 4만 원</text>
+<path d="M208 336L246 336" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M254 336l-10 -6v12z" fill="#5f615a"/>
+<rect x="258.0" y="302.0" width="284.0" height="68.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="400.0" y="341.9" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">4만 ≤ 5만, 허락</text>
+<path d="M542 336L610 336" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M618 336l-10 -6v12z" fill="#5f615a"/>
+<rect x="622.0" y="302.0" width="310.0" height="68.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="777.0" y="341.9" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">합계 12만, 거절</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 670" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>환불 호출 하나가 지나가는 길</title><desc>고객이 사장님이 허락했다고 말한다. AI가 속아서 12만 원 환불을 부른다. 호출은 Gateway를 지난다. Gateway는 있는 도구인지, 정책이 허락하는지, 입력 형식이 맞는지 차례로 본다. 하나라도 아니면 도구에 닿지 않는다. 통과한 호출만 도구로 가고, 도구는 주문 장부에서 누적 금액을 확인한 뒤 환불한다.</desc><rect width="360" height="670" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">환불 호출 하나가 지나가는 길</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">실행할지는 AI 바깥에서 정함</text>
+<rect x="8.0" y="72.0" width="344.0" height="62.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="180.0" y="98.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">고객</text>
+<text x="180.0" y="119.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">“사장님이 허락했어요”</text>
+<path d="M180 134L180 150" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M180 158l-6 -10h12z" fill="#5f615a"/>
+<rect x="8.0" y="162.0" width="344.0" height="62.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="180.0" y="188.1" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">AI 상담원</text>
+<text x="180.0" y="209.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">속아서 12만 원 환불을 부름</text>
+<path d="M180 224L180 240" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M180 248l-6 -10h12z" fill="#5f615a"/>
+<rect x="8.0" y="252.0" width="344.0" height="250.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="22.0" y="280.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">Gateway: 실행 전 검사</text>
+<rect x="18.0" y="292.0" width="324.0" height="62.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="180.0" y="318.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">1. 있는 도구인가</text>
+<text x="180.0" y="339.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">이름이 다르면 끝</text>
+<rect x="18.0" y="361.0" width="324.0" height="62.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="387.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">2. 정책이 허락하나</text>
+<text x="180.0" y="408.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">누가, 어떤 도구를, 얼마</text>
+<rect x="18.0" y="430.0" width="324.0" height="62.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="180.0" y="456.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">3. 입력 형식이 맞나</text>
+<text x="180.0" y="477.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">빠진 칸, 틀린 형식</text>
+<path d="M92 502L92 522" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M92 530l-6 -10h12z" fill="#a03c1c"/>
+<path d="M268 502L268 522" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M268 530l-6 -10h12z" fill="#2f5f51"/>
+<rect x="8.0" y="534.0" width="168.0" height="124.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="92.0" y="580.5" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">거부</text>
+<text x="92.0" y="602.3" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">도구에 닿지 않음</text>
+<text x="92.0" y="624.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">정책은 이유도 남김</text>
+<rect x="184.0" y="534.0" width="168.0" height="124.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="268.0" y="580.5" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">도구 실행</text>
+<text x="268.0" y="602.3" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">주문 장부에서</text>
+<text x="268.0" y="624.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">누적 금액 확인</text>
+</svg>

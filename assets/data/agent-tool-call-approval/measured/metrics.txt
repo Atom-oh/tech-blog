@@ -22,3 +22,17 @@ DeterminingPolicies re-12-deny - AuthorizeAction [(246.0, 291.0)]
 DeterminingPolicies re-12-broken - AuthorizeAction [(25.0, 48.0)]
 DeterminingPolicies re-12-ledger - AuthorizeAction [(194.0, 344.0)]
 {'UserErrors', 'DenyDecisions', 'SystemErrors', 'TotalMismatchedPolicies', 'MismatchErrors', 'AllowDecisions', 'Latency', 'TargetExecutionTime', 'PolicyMismatch', 'Throttles', 'Invocations', 'Duration', 'DeterminingPolicies', 'TargetType.LAMBDA'}
+
+# 분마다의 LOG_ONLY 판정 수(broken). LOG_ONLY 구간은 두 번이고 둘째 구간에서는 정책 엔진 권한을 뺐다
+AllowDecisions ENFORCE {'07:48': 1, '07:49': 5, '07:52': 9}
+AllowDecisions LOG_ONLY {'07:49': 9, '07:51': 1}
+DenyDecisions ENFORCE {'07:49': 5, '07:52': 5, '07:53': 8}
+DenyDecisions LOG_ONLY {'07:49': 5}
+# 평가 오류로 거부된 호출은 어느 지표에 잡히나
+MismatchErrors {'Policy': 're_12_deny_small_refund', 'TargetResource': 're-12-deny', 'OperationName': 'AuthorizeAction', 'PolicyEnforcementMode': 'ACTIVE'} [45]
+MismatchErrors {'Policy': 're_12_deny_small_refund', 'TargetResource': 're-12-deny', 'OperationName': 'AuthorizeAction', 'PolicyEngine': 're_12_deny', 'PolicyEnforcementMode': 'ACTIVE'} [45]
+MismatchErrors {'TargetResource': 're-12-deny', 'OperationName': 'AuthorizeAction', 'PolicyEnforcementMode': 'ACTIVE'} [45]
+MismatchErrors {'TargetResource': 're-12-deny', 'OperationName': 'AuthorizeAction', 'PolicyEngine': 're_12_deny', 'PolicyEnforcementMode': 'ACTIVE'} [45]
+MismatchErrors {'OperationName': 'AuthorizeAction', 'PolicyEngine': 're_12_deny', 'PolicyEnforcementMode': 'ACTIVE'} [45]
+PolicyMismatch {'Policy': 're_12_deny_small_refund', 'TargetResource': 're-12-deny', 'OperationName': 'AuthorizeAction', 'PolicyEngine': 're_12_deny'} [45]
+PolicyMismatch {'Policy': 're_12_deny_small_refund', 'TargetResource': 're-12-deny', 'OperationName': 'AuthorizeAction'} [45]

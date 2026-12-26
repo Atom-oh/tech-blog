@@ -41,7 +41,7 @@ down() {
   if owner=$(aws cloudformation describe-stacks --stack-name $STACK --query "Stacks[0].Tags[?Key=='Project'].Value | [0]" --output text 2>&1); then
     [ "$owner" = re-12 ] || { echo "멈춤: 스택 $STACK 에 Project=re-12 태그가 없음"; return 1; }
     aws cloudformation delete-stack --stack-name $STACK
-    aws cloudformation wait stack-delete-complete --stack-name $STACK
+    aws cloudformation wait stack-delete-complete --stack-name $STACK || echo "스택 삭제가 끝나지 않음. 아래 확인을 보고 down을 다시 실행하세요"
   elif ! grep -q 'does not exist' <<< "$owner"; then
     echo "멈춤: 스택을 확인하지 못함: $owner"; return 1
   fi
@@ -55,7 +55,9 @@ down() {
   check DynamoDB aws dynamodb list-tables --query "TableNames[?starts_with(@,'re-12-')]" --output text
   check "IAM 역할" aws iam list-roles --query "Roles[?starts_with(RoleName,'re-12-')].RoleName" --output text
   check "로그 그룹" aws logs describe-log-groups --log-group-name-prefix /aws/lambda/re-12- --query 'logGroups[].logGroupName' --output text
-  check "추적 전달" aws logs describe-delivery-sources --query "deliverySources[?starts_with(name,'re-12-')].name" --output text
+  check 스택 aws cloudformation list-stacks --stack-status-filter CREATE_COMPLETE UPDATE_COMPLETE ROLLBACK_COMPLETE UPDATE_ROLLBACK_COMPLETE DELETE_IN_PROGRESS DELETE_FAILED --query "StackSummaries[?StackName=='$STACK'].StackStatus" --output text
+  check "추적 연결" aws logs describe-deliveries --query "deliveries[?starts_with(deliverySourceName,'re-12-')].id" --output text
+  check "추적 원본" aws logs describe-delivery-sources --query "deliverySources[?starts_with(name,'re-12-')].name" --output text
   check "추적 목적지" aws logs describe-delivery-destinations --query "deliveryDestinations[?starts_with(name,'re-12-')].name" --output text
   check S3 aws s3api list-buckets --query "Buckets[?starts_with(Name,'re-12-')].Name" --output text
   return $left
