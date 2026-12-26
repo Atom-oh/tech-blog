@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 392" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>자동으로 만들어진 등록 카드</title><desc>어디에 있나: Runtime ARN, 계정, 리전. 말하는 방식: HTTP 또는 MCP. 언제 실렸나: 레코드를 만든 시각. 책임자: 비어 있음. 무슨 일을 하나: 비어 있음. 자원의 Owner 태그와 설명에 적은 책임자는 카드로 옮겨지지 않았다. 사람이 채우도록 필수 항목으로 정한다.</desc><rect width="960" height="392" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">자동으로 만들어진 등록 카드</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">있다는 사실은 채워 주지만, 누구 것인지는 비워 둔다</text>
+<rect x="28.0" y="88.0" width="470.0" height="282.0" rx="10" fill="#ffffff" stroke="#5f615a" stroke-width="2"/>
+<text x="44.0" y="120.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">등록 카드 (DRAFT)</text>
+<rect x="38.0" y="136.0" width="450.0" height="40.0" rx="7" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="50.0" y="162.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">어디에 있나</text>
+<text x="476.0" y="162.0" font-size="16" fill="#2f5f51" font-weight="normal" text-anchor="end">Runtime ARN, 계정, 리전</text>
+<rect x="38.0" y="182.0" width="450.0" height="40.0" rx="7" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="50.0" y="208.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">말하는 방식</text>
+<text x="476.0" y="208.0" font-size="16" fill="#2f5f51" font-weight="normal" text-anchor="end">HTTP 또는 MCP</text>
+<rect x="38.0" y="228.0" width="450.0" height="40.0" rx="7" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="50.0" y="254.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">언제 실렸나</text>
+<text x="476.0" y="254.0" font-size="16" fill="#2f5f51" font-weight="normal" text-anchor="end">레코드를 만든 시각</text>
+<rect x="38.0" y="274.0" width="450.0" height="40.0" rx="7" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="50.0" y="300.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">책임자</text>
+<text x="476.0" y="300.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="end">비어 있음</text>
+<rect x="38.0" y="320.0" width="450.0" height="40.0" rx="7" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="50.0" y="346.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">무슨 일을 하나</text>
+<text x="476.0" y="346.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="end">비어 있음</text>
+<rect x="560.0" y="88.0" width="372.0" height="142.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="580.0" y="120.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">자원에 이미 적어 둔 것</text>
+<text x="580.0" y="150.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">태그: Owner=tool-team</text>
+<text x="580.0" y="176.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">설명: 담당 audit-team</text>
+<text x="580.0" y="212.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">카드로 옮겨지지 않음</text>
+<rect x="560.0" y="246.0" width="372.0" height="124.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="580.0" y="278.0" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="start">사람이 채울 것</text>
+<text x="580.0" y="308.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">책임자, 하는 일</text>
+<text x="580.0" y="352.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="start">→ 필수 항목으로 정하기</text>
+<path d="M556 160H530M530 284" stroke="#a03c1c" stroke-width="2.4"/>
+<path d="M522 152l16 16M538 152l-16 16" stroke="#a03c1c" stroke-width="3"/>
+<path d="M556 308H510" stroke="#7a5a00" stroke-width="2.4"/><path d="M500 308l10 -6v12z" fill="#7a5a00"/>
+</svg>

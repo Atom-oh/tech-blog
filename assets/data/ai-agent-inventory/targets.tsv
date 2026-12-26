@@ -1,0 +1,14 @@
+id	name	kind	is_agent	role	owner_planted	creator	invoked	model_path	when
+A1	re_09_order	AgentCore Runtime	yes	re-09-rt-order	tag:order-team	dev-kim	yes	bedrock-runtime	before
+A2	re_09_report	AgentCore Runtime	yes	re-09-rt-report	none	dev-choi	yes	bedrock-runtime	before
+A3	re_09_idle	AgentCore Runtime	yes	re-09-rt-idle	description:audit-team	dev-kim	no	none	after
+M1	re_09_mcp	AgentCore Runtime (MCP server)	no	re-09-rt-mcp	tag:tool-team	dev-kim	yes	none	after
+G1	re-09-tools	AgentCore Gateway	no	re-09-gw	tag:tool-team	dev-kim	no	none	before
+L1	re-09-ticket	Lambda	yes	re-09-fn-ticket	tag:support-team	dev-kim	yes	bedrock-runtime	before
+L2	re-09-minutes	Lambda	yes	re-09-fn-shared	none	dev-choi	yes	bedrock-runtime	before
+L3	re-09-refund	Lambda	yes	re-09-fn-shared	tag:refund-team	dev-kim	yes	bedrock-runtime	before
+L4	re-09-quarterly	Lambda	yes	re-09-fn-quarterly	tag:finance-team	dev-kim	no	bedrock-runtime	before
+L5	re-09-mantle	Lambda	yes	re-09-fn-mantle	tag:search-team	dev-kim	yes	bedrock-mantle	before
+L6	re-09-translate	Lambda	no	re-09-fn-translate	tag:web-team	dev-kim	yes	bedrock-runtime	before
+X1	re-09-outside	Lambda	yes	re-09-fn-outside	none	dev-choi	yes	stand-in for a model outside AWS	before
+S1	re-09-cron	server cron job	yes	re-09-cron	none	dev-choi	yes	bedrock-runtime	before

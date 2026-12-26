@@ -1,0 +1,34 @@
+$ python3 find-agents.py --region ap-northeast-1 --hours 24 --role-prefix re-09- \
+  --registry-id $REGISTRY_ID --leavers leavers.txt
+2026-12-25 10:06 ~ 2026-12-26 10:06 UTC, ap-northeast-1, 모델을 부른 곳 7개
+
+[미등록] re-09-minutes  (Lambda)
+    책임자: 태그 없음, 만든 사람: dev-choi (퇴사)
+    역할: re-09-fn-shared  호출 8회  마지막 2026-12-26T08:51:32Z
+[미등록] re-09-refund  (Lambda)
+    책임자: refund-team, 만든 사람: dev-kim
+    역할: re-09-fn-shared  호출 8회  마지막 2026-12-26T08:51:33Z
+[미등록] re-09-ticket  (Lambda)
+    책임자: support-team, 만든 사람: dev-kim
+    역할: re-09-fn-ticket  호출 8회  마지막 2026-12-26T08:51:31Z
+[미등록] re-09-translate  (Lambda)
+    책임자: web-team, 만든 사람: dev-kim
+    역할: re-09-fn-translate  호출 4회  마지막 2026-12-26T08:51:35Z
+[미등록] nightly-report  (모름)
+    책임자: 태그 없음, 만든 사람: 기록 없음 (퇴사 여부 확인 못 함)
+    역할: re-09-cron  호출 8회  마지막 2026-12-26T08:51:36Z
+[등록됨] re_09_order  (AgentCore Runtime)
+    책임자: order-team, 만든 사람: dev-kim
+    역할: re-09-rt-order  호출 8회  마지막 2026-12-26T08:51:27Z
+[등록됨] re_09_report  (AgentCore Runtime)
+    책임자: 태그 없음, 만든 사람: dev-choi (퇴사)
+    역할: re-09-rt-report  호출 8회  마지막 2026-12-26T08:51:30Z
+[등록됨, 호출 기록 없음] aws-autodetected-<ACCOUNT_ID>-ap-northeast-1-re-09-tools-<ID>  (Registry 레코드)
+    책임자: tool-team, 만든 사람: dev-kim
+    역할: -  호출 0회  마지막 -
+[등록됨, 호출 기록 없음] aws-autodetected-<ACCOUNT_ID>-ap-northeast-1-re_09_idle-<ID>  (Registry 레코드)
+    책임자: 태그 없음, 만든 사람: dev-kim
+    역할: -  호출 0회  마지막 -
+[등록됨, 호출 기록 없음] aws-autodetected-<ACCOUNT_ID>-ap-northeast-1-re_09_mcp-<ID>  (Registry 레코드)
+    책임자: tool-team, 만든 사람: dev-kim
+    역할: -  호출 0회  마지막 -

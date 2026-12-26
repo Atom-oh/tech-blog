@@ -1,0 +1,927 @@
+{"kind": "stop", "rep": 2, "event": "probe", "phase": "stopped", "what": "old session", "t": 0.0, "took": 1.61, "result": "ok"}
+{"kind": "stop", "rep": 3, "event": "probe", "phase": "stopped", "what": "old session", "t": 0.0, "took": 1.55, "result": "ok"}
+{"kind": "stop", "rep": 1, "event": "probe", "phase": "stopped", "what": "old session", "t": 0.0, "took": 1.6, "result": "ok"}
+{"kind": "stop", "rep": 2, "event": "probe", "phase": "stopped", "what": "new session", "t": 1.61, "took": 1.46, "result": "ok"}
+{"kind": "stop", "rep": 3, "event": "probe", "phase": "stopped", "what": "new session", "t": 1.55, "took": 1.6, "result": "ok"}
+{"kind": "stop", "rep": 1, "event": "probe", "phase": "stopped", "what": "new session", "t": 1.6, "took": 1.64, "result": "ok"}
+{"kind": "stop", "rep": 2, "event": "probe", "phase": "stopped", "what": "old session", "t": 8.07, "took": 0.21, "result": "ok"}
+{"kind": "stop", "rep": 3, "event": "probe", "phase": "stopped", "what": "old session", "t": 8.15, "took": 0.2, "result": "ok"}
+{"kind": "stop", "rep": 1, "event": "probe", "phase": "stopped", "what": "old session", "t": 8.24, "took": 0.25, "result": "ok"}
+{"kind": "stop", "rep": 2, "event": "probe", "phase": "stopped", "what": "new session", "t": 8.27, "took": 1.53, "result": "ok"}
+{"kind": "stop", "rep": 3, "event": "probe", "phase": "stopped", "what": "new session", "t": 8.35, "took": 1.55, "result": "ok"}
+{"kind": "stop", "rep": 1, "event": "probe", "phase": "stopped", "what": "new session", "t": 8.49, "took": 1.53, "result": "ok"}
+{"kind": "stop", "rep": 2, "event": "probe", "phase": "stopped", "what": "old session", "t": 14.81, "took": 0.2, "result": "ok"}
+{"kind": "stop", "rep": 3, "event": "probe", "phase": "stopped", "what": "old session", "t": 14.9, "took": 0.2, "result": "ok"}
+{"kind": "stop", "rep": 1, "event": "probe", "phase": "stopped", "what": "old session", "t": 15.02, "took": 0.22, "result": "ok"}
+{"kind": "stop", "rep": 2, "event": "probe", "phase": "stopped", "what": "new session", "t": 15.0, "took": 1.53, "result": "ok"}
+{"kind": "stop", "rep": 3, "event": "probe", "phase": "stopped", "what": "new session", "t": 15.1, "took": 1.46, "result": "ok"}
+{"kind": "stop", "rep": 1, "event": "probe", "phase": "stopped", "what": "new session", "t": 15.24, "took": 1.57, "result": "ok"}
+{"kind": "stop", "rep": 2, "event": "probe", "phase": "stopped", "what": "old session", "t": 21.53, "took": 0.2, "result": "ok"}
+{"kind": "stop", "rep": 3, "event": "probe", "phase": "stopped", "what": "old session", "t": 21.56, "took": 0.19, "result": "ok"}
+{"kind": "stop", "rep": 1, "event": "probe", "phase": "stopped", "what": "old session", "t": 21.8, "took": 0.26, "result": "ok"}
+{"kind": "stop", "rep": 2, "event": "probe", "phase": "stopped", "what": "new session", "t": 21.73, "took": 1.52, "result": "ok"}
+{"kind": "stop", "rep": 3, "event": "probe", "phase": "stopped", "what": "new session", "t": 21.74, "took": 1.53, "result": "ok"}
+{"kind": "stop", "rep": 1, "event": "probe", "phase": "stopped", "what": "new session", "t": 22.07, "took": 1.44, "result": "ok"}
+{"kind": "stop", "rep": 2, "event": "ended", "stream_last": 9.7, "stream_end": "closed without error", "work_last": 9.12, "stream_running": false}
+{"kind": "stop", "rep": 3, "event": "ended", "stream_last": 9.78, "stream_end": "closed without error", "work_last": 9.08, "stream_running": false}
+{"kind": "stop", "rep": 1, "event": "ended", "stream_last": 9.61, "stream_end": "closed without error", "work_last": 10.02, "stream_running": false}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 0.0, "took": 0.28, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 0.0, "took": 1.63, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 0.0, "took": 2.11, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "status", "phase": "quarantine", "t": 2.21, "status": "QUARANTINING"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 7.21, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 7.21, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 7.21, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 13.87, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 13.87, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 13.87, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 20.54, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 20.54, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 20.54, "took": 1.53, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 27.15, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 27.15, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 27.15, "took": 1.5, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 33.74, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 33.74, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 33.74, "took": 1.71, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 40.53, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 40.53, "took": 0.2, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 40.53, "took": 1.63, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 47.25, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 47.25, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 47.25, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 53.88, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 53.87, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 53.88, "took": 1.89, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 60.85, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 60.85, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 60.85, "took": 1.79, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 67.73, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 67.72, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 67.73, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 74.45, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 74.45, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 74.45, "took": 1.69, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 81.21, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 81.21, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 81.21, "took": 1.53, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 87.81, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 87.82, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 87.82, "took": 1.61, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 94.51, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 94.51, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 94.51, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 101.14, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 101.14, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 101.14, "took": 1.73, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 107.95, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 107.95, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 107.95, "took": 1.67, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 114.71, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 114.71, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 114.71, "took": 1.63, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 121.43, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 121.43, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 121.43, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 128.06, "took": 0.08, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 128.06, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 128.06, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 134.68, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 134.68, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 134.68, "took": 1.84, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 141.68, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 141.68, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 141.68, "took": 1.52, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 148.28, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 148.28, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 148.28, "took": 1.65, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 155.02, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 155.01, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 155.02, "took": 1.78, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 161.88, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 161.88, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 161.88, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 168.56, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 168.56, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 168.56, "took": 1.59, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 175.23, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 175.23, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 175.24, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 181.89, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 181.89, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 181.9, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 188.55, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 188.55, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 188.56, "took": 1.67, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 195.32, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 195.31, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 195.32, "took": 1.62, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 202.02, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 202.02, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 202.03, "took": 1.65, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 208.85, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 208.85, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 208.85, "took": 1.79, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 215.72, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 215.72, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 215.72, "took": 1.91, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 222.72, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 222.72, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 222.72, "took": 1.82, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 229.63, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 229.63, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 229.63, "took": 1.8, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 236.52, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 236.52, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 236.53, "took": 1.65, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 243.27, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 243.26, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 243.27, "took": 1.66, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 250.01, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 250.01, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 250.01, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 256.66, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 256.66, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 256.67, "took": 1.66, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 263.42, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 263.42, "took": 0.24, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 263.42, "took": 1.75, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "status", "phase": "quarantine", "t": 265.26, "status": "QUARANTINED"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 270.26, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 270.26, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 270.27, "took": 1.67, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 277.11, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 277.11, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 277.11, "took": 1.62, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 283.8, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 283.8, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 283.8, "took": 1.79, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 290.68, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 290.68, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 290.68, "took": 1.7, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 297.46, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 297.46, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 297.47, "took": 1.71, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 304.26, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 304.26, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 304.27, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 310.89, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 310.89, "took": 0.2, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 310.89, "took": 2.09, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 318.06, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 318.06, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 318.06, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 324.68, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 324.68, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 324.69, "took": 1.49, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 331.25, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 331.25, "took": 0.22, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 331.25, "took": 1.49, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 337.82, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 337.82, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 337.82, "took": 1.93, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 344.92, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 344.92, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 344.92, "took": 1.52, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 351.53, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 351.53, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 351.53, "took": 1.83, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 358.46, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 358.45, "took": 0.24, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 358.46, "took": 1.5, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 365.04, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 365.04, "took": 0.2, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 365.04, "took": 1.48, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 371.61, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 371.61, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 371.61, "took": 1.51, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 378.2, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 378.2, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 378.21, "took": 1.66, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 384.94, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 384.94, "took": 0.24, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 384.94, "took": 1.5, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 391.54, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 391.54, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 391.54, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 398.18, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 398.18, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 398.18, "took": 1.74, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 405.0, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 405.0, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 405.01, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 411.71, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 411.71, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 411.71, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 418.38, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 418.38, "took": 0.19, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 418.39, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 425.02, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 425.04, "took": 0.22, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 425.04, "took": 1.65, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 431.8, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 431.79, "took": 0.2, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 431.81, "took": 1.62, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 438.51, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 438.51, "took": 0.22, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 438.51, "took": 1.93, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 445.53, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 445.53, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 445.53, "took": 1.59, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 452.22, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 452.22, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 452.22, "took": 1.52, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 458.83, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 458.83, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 458.83, "took": 1.5, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 465.42, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 465.42, "took": 0.21, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 465.42, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 472.06, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 472.06, "took": 0.25, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 472.06, "took": 1.75, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 478.96, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 478.96, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 478.96, "took": 1.82, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 485.85, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 485.86, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 485.86, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 492.48, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 492.48, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 492.48, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 499.13, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 499.13, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 499.13, "took": 1.51, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 505.72, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 505.72, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 505.72, "took": 1.85, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 512.65, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 512.65, "took": 0.19, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 512.65, "took": 1.84, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 519.57, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 519.56, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 519.57, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 526.2, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 526.2, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 526.21, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 532.83, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 532.83, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 532.83, "took": 1.63, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 539.54, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 539.54, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 539.55, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 546.24, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 546.24, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 546.24, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 552.88, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 552.87, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 552.88, "took": 1.49, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 559.45, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 559.45, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 559.45, "took": 1.6, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "new session", "t": 566.13, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "old session", "t": 566.13, "took": 0.21, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 566.13, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "ended", "stream_last": 83.95, "stream_end": "closed without error", "work_last": 83.57, "stream_running": false}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 0.0, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 0.0, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 0.0, "took": 1.93, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "status", "phase": "unquarantine", "t": 2.02, "status": "UNQUARANTINING"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 7.03, "took": 1.64, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 7.03, "took": 1.64, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 7.02, "took": 1.73, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 13.82, "took": 0.23, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 13.82, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 13.83, "took": 1.64, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 20.57, "took": 0.19, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 20.57, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 20.57, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "status", "phase": "unquarantine", "t": 22.21, "status": "none"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 27.21, "took": 0.21, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 27.21, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 27.21, "took": 1.66, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 33.95, "took": 0.2, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 33.95, "took": 1.63, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 33.95, "took": 1.73, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 40.76, "took": 0.2, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 40.76, "took": 1.52, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 40.76, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 47.48, "took": 0.22, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 47.48, "took": 1.65, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 47.48, "took": 1.82, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 54.37, "took": 0.19, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 54.37, "took": 1.53, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 54.37, "took": 1.76, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 61.21, "took": 0.23, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 61.22, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 61.22, "took": 1.94, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 68.24, "took": 0.18, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 68.25, "took": 1.53, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 68.24, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 74.87, "took": 0.18, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 74.87, "took": 1.52, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 74.88, "took": 1.7, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 81.67, "took": 0.19, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 81.67, "took": 1.67, "result": "ok"}
+{"kind": "quarantine", "rep": 1, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 81.67, "took": 2.0, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 0.0, "took": 0.28, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 0.0, "took": 1.6, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 0.0, "took": 1.73, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "status", "phase": "quarantine", "t": 1.82, "status": "QUARANTINING"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 6.82, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 6.82, "took": 0.19, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 6.82, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 13.44, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 13.45, "took": 0.19, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 13.45, "took": 1.82, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 20.35, "took": 0.2, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 20.35, "took": 0.24, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 20.35, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 27.0, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 27.01, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 27.01, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 33.65, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 33.65, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 33.66, "took": 1.51, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 40.25, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 40.25, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 40.25, "took": 1.7, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 47.03, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 47.03, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 47.03, "took": 1.7, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 53.82, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 53.82, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 53.82, "took": 1.53, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 60.43, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 60.43, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 60.43, "took": 1.62, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 67.2, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 67.19, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 67.2, "took": 1.62, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 73.98, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 73.98, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 73.99, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 80.6, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 80.6, "took": 0.19, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 80.6, "took": 1.83, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 87.51, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 87.51, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 87.51, "took": 1.7, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 94.3, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 94.3, "took": 0.24, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 94.3, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 100.93, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 100.93, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 100.93, "took": 1.52, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 107.53, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 107.53, "took": 0.2, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 107.53, "took": 1.53, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 114.14, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 114.14, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 114.14, "took": 1.86, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 121.09, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 121.09, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 121.09, "took": 1.77, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 127.94, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 127.94, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 127.94, "took": 1.44, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 134.47, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 134.47, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 134.47, "took": 1.52, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 141.15, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 141.15, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 141.15, "took": 1.61, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 147.84, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 147.84, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 147.85, "took": 1.52, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 154.45, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 154.45, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 154.45, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 161.1, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 161.1, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 161.1, "took": 1.66, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 167.86, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 167.85, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 167.86, "took": 1.51, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 174.44, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 174.44, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 174.44, "took": 1.7, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 181.22, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 181.22, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 181.22, "took": 1.77, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 188.06, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 188.07, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 188.07, "took": 2.09, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 195.23, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 195.23, "took": 0.21, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 195.23, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 201.84, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 201.84, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 201.84, "took": 1.78, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 208.77, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 208.77, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 208.77, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 215.4, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 215.4, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 215.4, "took": 1.62, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 222.1, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 222.1, "took": 0.25, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 222.1, "took": 1.49, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 228.68, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 228.68, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 228.68, "took": 1.47, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 235.23, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 235.23, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 235.23, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 241.87, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 241.87, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 241.87, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 248.51, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 248.5, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 248.51, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 255.13, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 255.13, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 255.13, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 261.8, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 261.8, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 261.8, "took": 1.52, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "status", "phase": "quarantine", "t": 263.4, "status": "QUARANTINED"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 268.4, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 268.4, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 268.4, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 275.06, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 275.06, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 275.07, "took": 1.7, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 281.93, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 281.93, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 281.93, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 288.58, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 288.59, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 288.59, "took": 1.69, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 295.35, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 295.35, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 295.35, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 302.01, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 302.01, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 302.01, "took": 1.63, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 308.76, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 308.76, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 308.76, "took": 1.69, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 315.53, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 315.53, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 315.53, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 322.17, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 322.17, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 322.17, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 328.84, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 328.83, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 328.84, "took": 1.52, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 335.44, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 335.44, "took": 0.19, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 335.44, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 342.09, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 342.09, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 342.09, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 348.79, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 348.79, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 348.79, "took": 1.53, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 355.4, "took": 0.07, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 355.4, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 355.4, "took": 1.53, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 362.01, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 362.01, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 362.01, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 368.67, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 368.67, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 368.67, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 375.3, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 375.3, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 375.3, "took": 1.75, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 382.13, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 382.13, "took": 0.22, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 382.13, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 388.76, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 388.76, "took": 0.19, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 388.76, "took": 1.61, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 395.45, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 395.45, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 395.45, "took": 1.63, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 402.16, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 402.16, "took": 0.22, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 402.16, "took": 1.77, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 409.01, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 409.01, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 409.01, "took": 1.59, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 415.78, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 415.78, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 415.78, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 422.42, "took": 0.08, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 422.42, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 422.42, "took": 1.64, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 429.15, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 429.15, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 429.15, "took": 1.71, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 435.95, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 435.95, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 435.95, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 442.62, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 442.62, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 442.62, "took": 1.86, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 449.57, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 449.57, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 449.57, "took": 1.51, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 456.18, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 456.18, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 456.18, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 462.82, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 462.82, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 462.82, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 469.46, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 469.46, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 469.46, "took": 1.88, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 476.43, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 476.43, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 476.43, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 483.14, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 483.14, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 483.14, "took": 1.61, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 489.82, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 489.82, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 489.83, "took": 1.71, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 496.62, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 496.62, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 496.62, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 503.28, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 503.27, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 503.28, "took": 1.51, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 509.86, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 509.86, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 509.86, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 516.53, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 516.53, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 516.53, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 523.18, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 523.17, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 523.18, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 529.81, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 529.81, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 529.81, "took": 1.76, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 536.64, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 536.64, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 536.64, "took": 1.6, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 543.31, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 543.31, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 543.31, "took": 1.67, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 550.17, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 550.17, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 550.17, "took": 1.53, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 556.78, "took": 0.08, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 556.78, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 556.78, "took": 1.8, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "new session", "t": 563.67, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "old session", "t": 563.67, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 563.67, "took": 1.51, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "ended", "stream_last": 82.22, "stream_end": "closed without error", "work_last": 83.01, "stream_running": false}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 0.0, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 0.0, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 0.0, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "status", "phase": "unquarantine", "t": 1.68, "status": "UNQUARANTINING"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 6.68, "took": 1.59, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 6.68, "took": 1.66, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 6.68, "took": 1.98, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 13.73, "took": 0.2, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 13.74, "took": 1.43, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 13.73, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 20.36, "took": 0.19, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 20.36, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 20.36, "took": 2.02, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "status", "phase": "unquarantine", "t": 22.47, "status": "none"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 27.48, "took": 0.17, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 27.48, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 27.48, "took": 1.7, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 34.25, "took": 0.18, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 34.25, "took": 1.5, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 34.25, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 40.9, "took": 0.21, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 40.9, "took": 1.61, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 40.9, "took": 1.69, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 47.67, "took": 0.18, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 47.67, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 47.67, "took": 1.65, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 54.48, "took": 0.22, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 54.48, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 54.48, "took": 1.59, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 61.14, "took": 0.2, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 61.15, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 61.15, "took": 1.7, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 67.93, "took": 0.17, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 67.94, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 67.94, "took": 1.73, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 74.74, "took": 0.16, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 74.74, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 74.74, "took": 1.76, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 81.57, "took": 0.2, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 81.57, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 2, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 81.57, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 0.0, "took": 0.28, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 0.0, "took": 1.6, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 0.0, "took": 1.71, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "status", "phase": "quarantine", "t": 1.79, "status": "QUARANTINING"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 6.79, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 6.79, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 6.79, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 13.45, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 13.45, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 13.45, "took": 1.84, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 20.39, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 20.39, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 20.39, "took": 1.96, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 27.46, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 27.46, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 27.47, "took": 1.74, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 34.3, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 34.3, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 34.3, "took": 1.53, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 40.93, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 40.93, "took": 0.19, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 40.93, "took": 2.06, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 48.09, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 48.09, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 48.09, "took": 1.63, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 54.81, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 54.8, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 54.81, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 61.45, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 61.44, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 61.45, "took": 1.61, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 68.16, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 68.16, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 68.17, "took": 1.49, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 74.83, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 74.82, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 74.84, "took": 1.69, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 81.62, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 81.62, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 81.63, "took": 1.85, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 88.57, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 88.57, "took": 0.19, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 88.58, "took": 1.71, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 95.38, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 95.38, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 95.39, "took": 1.78, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 102.25, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 102.25, "took": 0.19, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 102.25, "took": 1.53, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 108.87, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 108.87, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 108.87, "took": 1.81, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 115.76, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 115.76, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 115.76, "took": 1.73, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 122.58, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 122.58, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 122.58, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 129.24, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 129.23, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 129.24, "took": 1.53, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 135.85, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 135.85, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 135.85, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 142.55, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 142.55, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 142.55, "took": 1.63, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 149.26, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 149.26, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 149.26, "took": 1.71, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 156.07, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 156.07, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 156.07, "took": 1.98, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 163.13, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 163.13, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 163.15, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 169.8, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 169.79, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 169.81, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 176.47, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 176.47, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 176.47, "took": 1.86, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 183.42, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 183.42, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 183.43, "took": 1.68, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 190.2, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 190.2, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 190.2, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 196.83, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 196.83, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 196.83, "took": 2.14, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 204.06, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 204.06, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 204.06, "took": 1.68, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 210.9, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 210.89, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 210.9, "took": 1.65, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 217.63, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 217.63, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 217.63, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 224.28, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 224.28, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 224.28, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 230.92, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 230.92, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 230.92, "took": 1.66, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 237.65, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 237.65, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 237.65, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 244.28, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 244.28, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 244.29, "took": 1.52, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 250.92, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 250.91, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 250.92, "took": 1.5, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 257.5, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 257.5, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 257.5, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 264.15, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 264.15, "took": 0.2, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 264.15, "took": 1.69, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "status", "phase": "quarantine", "t": 265.93, "status": "QUARANTINED"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 270.93, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 270.93, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 270.93, "took": 1.5, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 277.59, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 277.59, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 277.59, "took": 1.86, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 284.53, "took": 0.08, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 284.53, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 284.53, "took": 1.5, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 291.12, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 291.12, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 291.12, "took": 1.52, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 297.72, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 297.72, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 297.72, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 304.38, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 304.38, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 304.38, "took": 1.78, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 311.25, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 311.25, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 311.25, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 317.9, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 317.9, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 317.9, "took": 1.63, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 324.62, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 324.62, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 324.62, "took": 1.5, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 331.2, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 331.2, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 331.2, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 337.82, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 337.82, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 337.82, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 344.52, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 344.52, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 344.52, "took": 1.71, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 351.31, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 351.31, "took": 0.35, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 351.32, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 357.94, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 357.94, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 357.94, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 364.6, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 364.6, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 364.6, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 371.26, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 371.28, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 371.28, "took": 1.76, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 378.12, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 378.12, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 378.13, "took": 1.53, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 384.74, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 384.74, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 384.74, "took": 1.91, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 391.74, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 391.74, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 391.74, "took": 1.59, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 398.43, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 398.43, "took": 0.19, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 398.44, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 405.07, "took": 0.09, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 405.07, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 405.07, "took": 1.59, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 411.83, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 411.83, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 411.83, "took": 1.47, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 418.39, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 418.39, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 418.39, "took": 1.49, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 424.96, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 424.96, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 424.96, "took": 1.72, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 431.76, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 431.76, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 431.76, "took": 1.52, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 438.37, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 438.37, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 438.37, "took": 1.59, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 445.03, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 445.03, "took": 0.2, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 445.03, "took": 1.62, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 451.73, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 451.73, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 451.73, "took": 1.71, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 458.53, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 458.53, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 458.53, "took": 1.63, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 465.24, "took": 0.1, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 465.24, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 465.24, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 471.86, "took": 0.11, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 471.86, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 471.86, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 478.59, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 478.58, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 478.59, "took": 1.68, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 485.35, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 485.35, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 485.35, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 492.0, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 492.0, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 492.0, "took": 1.9, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 498.99, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 498.99, "took": 0.22, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 498.99, "took": 1.66, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 505.73, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 505.73, "took": 0.2, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 505.73, "took": 1.68, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 512.5, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 512.5, "took": 0.17, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 512.5, "took": 1.67, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 519.25, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 519.25, "took": 0.18, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 519.25, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 525.87, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 525.87, "took": 0.16, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 525.87, "took": 1.61, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 532.56, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 532.56, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 532.56, "took": 1.51, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 539.16, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 539.16, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 539.16, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 545.88, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 545.88, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 545.88, "took": 1.72, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 552.68, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 552.68, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 552.68, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 559.3, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 559.3, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 559.3, "took": 1.44, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "new session", "t": 565.81, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "old session", "t": 565.81, "took": 0.13, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "quarantine", "what": "neighbour", "t": 565.81, "took": 1.52, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "ended", "stream_last": 82.39, "stream_end": "closed without error", "work_last": 82.21, "stream_running": false}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 0.0, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 0.0, "took": 0.12, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 0.0, "took": 1.48, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "status", "phase": "unquarantine", "t": 1.56, "status": "UNQUARANTINING"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 6.56, "took": 0.14, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 6.56, "took": 0.15, "result": "ValidationException: The agent runtime endpoint is not available for invocation."}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 6.56, "took": 1.62, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 13.26, "took": 1.53, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 13.26, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 13.26, "took": 1.58, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 19.93, "took": 0.2, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 19.93, "took": 1.57, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 19.93, "took": 1.72, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 26.74, "took": 0.17, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 26.74, "took": 1.54, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 26.74, "took": 1.72, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "status", "phase": "unquarantine", "t": 28.54, "status": "none"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 33.54, "took": 0.3, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 33.54, "took": 1.51, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 33.54, "took": 1.61, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 40.24, "took": 0.2, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 40.25, "took": 1.49, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 40.25, "took": 1.61, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 47.02, "took": 0.19, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 47.02, "took": 1.5, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 47.02, "took": 1.63, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 53.74, "took": 0.2, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 53.74, "took": 1.64, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 53.74, "took": 1.68, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 60.51, "took": 0.23, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 60.51, "took": 1.51, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 60.51, "took": 1.55, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 67.13, "took": 0.18, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 67.13, "took": 1.53, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 67.14, "took": 1.81, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 74.04, "took": 0.15, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 74.04, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 74.04, "took": 1.56, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 80.68, "took": 0.14, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 80.68, "took": 1.62, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 80.68, "took": 1.93, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "old session", "t": 87.7, "took": 0.21, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "neighbour", "t": 87.7, "took": 1.52, "result": "ok"}
+{"kind": "quarantine", "rep": 3, "event": "probe", "phase": "unquarantine", "what": "new session", "t": 87.7, "took": 1.7, "result": "ok"}

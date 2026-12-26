@@ -1,0 +1,53 @@
+{"at": "2026-12-26T08:38:28.133+00:00", "event": "created", "id": "A1", "by": "dev-kim"}
+{"at": "2026-12-26T08:38:29.250+00:00", "event": "created", "id": "A2", "by": "dev-choi"}
+{"at": "2026-12-26T08:38:29.681+00:00", "event": "created", "id": "G1", "by": "dev-kim"}
+{"at": "2026-12-26T08:38:30.634+00:00", "event": "created", "id": "L1", "by": "dev-kim"}
+{"at": "2026-12-26T08:38:31.352+00:00", "event": "created", "id": "L2", "by": "dev-choi"}
+{"at": "2026-12-26T08:38:32.208+00:00", "event": "created", "id": "L3", "by": "dev-kim"}
+{"at": "2026-12-26T08:38:32.895+00:00", "event": "created", "id": "L4", "by": "dev-kim"}
+{"at": "2026-12-26T08:38:33.580+00:00", "event": "created", "id": "L5", "by": "dev-kim"}
+{"at": "2026-12-26T08:38:34.355+00:00", "event": "created", "id": "L6", "by": "dev-kim"}
+{"at": "2026-12-26T08:38:35.129+00:00", "event": "created", "id": "X1", "by": "dev-choi"}
+{"at": "2026-12-26T08:42:15.126+00:00", "event": "runtimes", "status": {"re_09_report": "READY", "re_09_order": "READY"}}
+{"at": "2026-12-26T08:42:28.711+00:00", "event": "called", "id": "A1", "started": "2026-12-26T08:42:20.558+00:00", "ended": "2026-12-26T08:42:28.711+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"at": "2026-12-26T08:42:36.153+00:00", "event": "called", "id": "A2", "started": "2026-12-26T08:42:28.711+00:00", "ended": "2026-12-26T08:42:36.153+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"at": "2026-12-26T08:42:39.621+00:00", "event": "called", "id": "L1", "started": "2026-12-26T08:42:36.154+00:00", "ended": "2026-12-26T08:42:39.621+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"at": "2026-12-26T08:42:42.591+00:00", "event": "called", "id": "L2", "started": "2026-12-26T08:42:39.622+00:00", "ended": "2026-12-26T08:42:42.591+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"at": "2026-12-26T08:42:45.569+00:00", "event": "called", "id": "L3", "started": "2026-12-26T08:42:42.591+00:00", "ended": "2026-12-26T08:42:45.569+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"at": "2026-12-26T08:42:48.104+00:00", "event": "called", "id": "L5", "started": "2026-12-26T08:42:45.569+00:00", "ended": "2026-12-26T08:42:48.104+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"at": "2026-12-26T08:42:51.557+00:00", "event": "called", "id": "L6", "started": "2026-12-26T08:42:48.104+00:00", "ended": "2026-12-26T08:42:51.557+00:00", "out": {"model_calls": 1, "tool_calls": 0}}
+{"at": "2026-12-26T08:42:51.825+00:00", "event": "called", "id": "X1", "started": "2026-12-26T08:42:51.557+00:00", "ended": "2026-12-26T08:42:51.825+00:00", "out": {"model_calls": 2, "tool_calls": 1, "stand_in": true}}
+{"at": "2026-12-26T08:42:52.884+00:00", "event": "called", "id": "S1", "started": "2026-12-26T08:42:51.825+00:00", "ended": "2026-12-26T08:42:52.884+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"at": "2026-12-26T08:42:52.884+00:00", "event": "round", "start": "2026-12-26T08:42:20.558+00:00", "end": "2026-12-26T08:42:52.884+00:00"}
+{"at": "2026-12-26T09:07:10.205+00:00", "event": "created", "id": "A3", "by": "dev-kim"}
+{"at": "2026-12-26T09:07:11.124+00:00", "event": "created", "id": "M1", "by": "dev-kim"}
+{"at": "2026-12-26T09:11:01.214+00:00", "event": "runtimes", "status": {"re_09_t5": "READY", "re_09_t4": "READY", "re_09_t3": "READY", "re_09_t2": "READY", "re_09_t1": "READY", "re_09_report": "READY", "re_09_order": "READY", "re_09_mcp": "READY", "re_09_idle": "READY"}}
+{"at": "2026-12-26T10:03:25.826+00:00", "event": "deleted", "what": "re_09_q1"}
+{"at": "2026-12-26T10:06:46.088+00:00", "event": "gone", "what": "runtime re_09_q1", "code": "ResourceNotFoundException"}
+{"at": "2026-12-26T10:18:21.689+00:00", "event": "gone", "what": "runtime re_09_report", "code": "ResourceNotFoundException"}
+{"at": "2026-12-26T10:18:21.782+00:00", "event": "gone", "what": "runtime re_09_order", "code": "ResourceNotFoundException"}
+{"at": "2026-12-26T10:18:21.881+00:00", "event": "gone", "what": "runtime re_09_mcp", "code": "ResourceNotFoundException"}
+{"at": "2026-12-26T10:18:27.112+00:00", "event": "gone", "what": "runtime re_09_idle", "code": "ResourceNotFoundException"}
+{"at": "2026-12-26T10:18:27.202+00:00", "event": "gone", "what": "gateway re-09-tools", "code": "ResourceNotFoundException"}
+{"at": "2026-12-26T10:18:27.740+00:00", "event": "gone", "what": "function re-09-ticket", "code": "ResourceNotFoundException"}
+{"at": "2026-12-26T10:18:28.187+00:00", "event": "gone", "what": "function re-09-minutes", "code": "ResourceNotFoundException"}
+{"at": "2026-12-26T10:18:28.620+00:00", "event": "gone", "what": "function re-09-refund", "code": "ResourceNotFoundException"}
+{"at": "2026-12-26T10:18:29.031+00:00", "event": "gone", "what": "function re-09-quarterly", "code": "ResourceNotFoundException"}
+{"at": "2026-12-26T10:18:29.465+00:00", "event": "gone", "what": "function re-09-mantle", "code": "ResourceNotFoundException"}
+{"at": "2026-12-26T10:18:29.876+00:00", "event": "gone", "what": "function re-09-translate", "code": "ResourceNotFoundException"}
+{"at": "2026-12-26T10:18:30.282+00:00", "event": "gone", "what": "function re-09-outside", "code": "ResourceNotFoundException"}
+{"at": "2026-12-26T10:18:34.137+00:00", "event": "gone", "what": "role re-09-deploy", "code": "NoSuchEntity"}
+{"at": "2026-12-26T10:18:35.415+00:00", "event": "gone", "what": "role re-09-cron", "code": "NoSuchEntity"}
+{"at": "2026-12-26T10:18:36.896+00:00", "event": "gone", "what": "role re-09-fn-mantle", "code": "NoSuchEntity"}
+{"at": "2026-12-26T10:18:38.167+00:00", "event": "gone", "what": "role re-09-fn-outside", "code": "NoSuchEntity"}
+{"at": "2026-12-26T10:18:39.439+00:00", "event": "gone", "what": "role re-09-fn-quarterly", "code": "NoSuchEntity"}
+{"at": "2026-12-26T10:18:40.723+00:00", "event": "gone", "what": "role re-09-fn-shared", "code": "NoSuchEntity"}
+{"at": "2026-12-26T10:18:41.978+00:00", "event": "gone", "what": "role re-09-fn-ticket", "code": "NoSuchEntity"}
+{"at": "2026-12-26T10:18:43.233+00:00", "event": "gone", "what": "role re-09-fn-translate", "code": "NoSuchEntity"}
+{"at": "2026-12-26T10:18:44.499+00:00", "event": "gone", "what": "role re-09-gw", "code": "NoSuchEntity"}
+{"at": "2026-12-26T10:18:45.770+00:00", "event": "gone", "what": "role re-09-rt-idle", "code": "NoSuchEntity"}
+{"at": "2026-12-26T10:18:47.075+00:00", "event": "gone", "what": "role re-09-rt-mcp", "code": "NoSuchEntity"}
+{"at": "2026-12-26T10:18:48.346+00:00", "event": "gone", "what": "role re-09-rt-order", "code": "NoSuchEntity"}
+{"at": "2026-12-26T10:18:49.615+00:00", "event": "gone", "what": "role re-09-rt-report", "code": "NoSuchEntity"}
+{"at": "2026-12-26T10:18:55.040+00:00", "event": "gone", "what": "table", "code": "ResourceNotFoundException"}
+{"at": "2026-12-26T10:18:55.752+00:00", "event": "gone", "what": "bucket", "code": "404"}

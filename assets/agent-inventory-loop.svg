@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 352" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>모델을 부른다고 모두 에이전트는 아니다</title><desc>번역 함수: 문장을 받음, 모델에 한 번 물음, 답을 돌려주고 끝. 다음 할 일을 사람이 정한 코드라 에이전트가 아니다. 주문 도우미: 일을 받음, 모델이 도구를 고름, 코드가 도구를 실행, 결과를 모델에 돌려줌. 모델이 끝났다고 할 때까지 도구 고르기부터 되풀이하므로 에이전트다.</desc><rect width="960" height="352" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">모델을 부른다고 모두 에이전트는 아니다</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">다음에 할 일을 모델이 고르고, 그 결과를 다시 보고 되풀이하면 에이전트</text>
+<text x="28.0" y="122.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="start">번역 함수</text>
+<text x="28.0" y="146.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">에이전트 아님</text>
+<text x="28.0" y="236.0" font-size="18" fill="#7a5a00" font-weight="bold" text-anchor="start">주문 도우미</text>
+<text x="28.0" y="260.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">에이전트</text>
+<rect x="160.0" y="94.0" width="176.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="248.0" y="129.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">문장을 받음</text>
+<path d="M336 124L346 124" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M354 124l-10 -6v12z" fill="#5f615a"/>
+<rect x="356.0" y="94.0" width="176.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="444.0" y="129.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">모델에 한 번 물음</text>
+<path d="M532 124L542 124" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M550 124l-10 -6v12z" fill="#5f615a"/>
+<rect x="552.0" y="94.0" width="176.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="640.0" y="129.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">답을 돌려주고 끝</text>
+<rect x="160.0" y="208.0" width="176.0" height="60.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="248.0" y="243.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">일을 받음</text>
+<path d="M336 238L346 238" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M354 238l-10 -6v12z" fill="#5f615a"/>
+<rect x="356.0" y="208.0" width="176.0" height="60.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="444.0" y="243.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">모델이 도구를 고름</text>
+<path d="M532 238L542 238" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M550 238l-10 -6v12z" fill="#5f615a"/>
+<rect x="552.0" y="208.0" width="176.0" height="60.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="640.0" y="243.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">코드가 도구를 실행</text>
+<path d="M728 238L738 238" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M746 238l-10 -6v12z" fill="#5f615a"/>
+<rect x="748.0" y="208.0" width="176.0" height="60.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="836.0" y="243.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">결과를 모델에 돌려줌</text>
+<path d="M836 268V306H444V280" stroke="#7a5a00" stroke-width="2.4" fill="none"/><path d="M444 270l-6 10h12z" fill="#7a5a00"/>
+<text x="640.0" y="330.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">끝났다고 할 때까지 되풀이</text>
+</svg>

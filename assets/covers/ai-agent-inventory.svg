@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>출석부를 든 손 옆에 로봇 셋이 서 있는데, 이름표가 없는 붉은 로봇 하나가 명단에 없는 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e3e8d8"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#433425" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- the list: two ticks and one empty line -->
+    <path d="M96 30h128v112H96z" fill="#fffdf4"/>
+    <path d="M136 22h48v18h-48z" fill="#d8b35e"/>
+    <path d="M112 62l7 7 12-14M112 90l7 7 12-14" stroke="#2f5f51" stroke-width="6"/>
+    <path d="M146 63h60M146 91h60" stroke-width="6"/>
+    <path d="M112 119h94" stroke="#b44824" stroke-width="5" stroke-dasharray="3 11"/>
+    <!-- registered robots with a name tag -->
+    <path d="M62 184v-14M34 184h56v42H34zM42 226h40v36H42z" fill="#8fb8a6"/>
+    <circle cx="62" cy="166" r="5" fill="#d8b35e"/>
+    <path d="M51 204v2M73 204v2" stroke-width="8"/>
+    <path d="M52 242h20" stroke="#fffdf4" stroke-width="9"/>
+    <path d="M160 184v-14M132 184h56v42h-56zM140 226h40v36h-40z" fill="#8fb8a6"/>
+    <circle cx="160" cy="166" r="5" fill="#d8b35e"/>
+    <path d="M149 204v2M171 204v2" stroke-width="8"/>
+    <path d="M150 242h20" stroke="#fffdf4" stroke-width="9"/>
+    <!-- the robot nobody listed -->
+    <g stroke="#b44824" stroke-width="5">
+      <path d="M258 184v-14M230 184h56v42h-56zM238 226h40v36h-40z" fill="#f3dccb"/>
+      <circle cx="258" cy="166" r="5" fill="#f3dccb"/>
+      <path d="M247 204v2M269 204v2" stroke-width="8"/>
+      <path d="M252 239a6 6 0 1 1 8 5q-2 1-2 4M258 255v.5" stroke-width="4"/>
+    </g>
+  </g>
+</svg>

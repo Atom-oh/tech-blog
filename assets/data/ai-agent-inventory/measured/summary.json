@@ -1,0 +1,324 @@
+{
+ "cloudtrail": {
+  "rounds": 3,
+  "verdicts": {
+   "A1": "찾음",
+   "A2": "찾음",
+   "A3": "안 보임",
+   "M1": "안 보임",
+   "G1": "안 보임",
+   "L1": "찾음",
+   "L2": "찾음",
+   "L3": "찾음",
+   "L4": "안 보임",
+   "L5": "안 보임",
+   "L6": "잘못 의심",
+   "X1": "안 보임",
+   "S1": "찾음"
+  },
+  "changed_between_rounds": {}
+ },
+ "cloudtrail_role_only": {
+  "rounds": 3,
+  "verdicts": {
+   "A1": "찾음",
+   "A2": "찾음",
+   "A3": "안 보임",
+   "M1": "안 보임",
+   "G1": "안 보임",
+   "L1": "찾음",
+   "L2": "합쳐짐",
+   "L3": "합쳐짐",
+   "L4": "안 보임",
+   "L5": "안 보임",
+   "L6": "잘못 의심",
+   "X1": "안 보임",
+   "S1": "찾음"
+  },
+  "changed_between_rounds": {}
+ },
+ "creator": {
+  "A1": {
+   "planted": "dev-kim",
+   "tag_owner": "order-team",
+   "from_cloudtrail": "dev-kim",
+   "match": true
+  },
+  "A2": {
+   "planted": "dev-choi",
+   "tag_owner": "",
+   "from_cloudtrail": "dev-choi",
+   "match": true
+  },
+  "L1": {
+   "planted": "dev-kim",
+   "tag_owner": "support-team",
+   "from_cloudtrail": "dev-kim",
+   "match": true
+  },
+  "L2": {
+   "planted": "dev-choi",
+   "tag_owner": "",
+   "from_cloudtrail": "dev-choi",
+   "match": true
+  },
+  "L3": {
+   "planted": "dev-kim",
+   "tag_owner": "refund-team",
+   "from_cloudtrail": "dev-kim",
+   "match": true
+  },
+  "L6": {
+   "planted": "dev-kim",
+   "tag_owner": "web-team",
+   "from_cloudtrail": "dev-kim",
+   "match": true
+  }
+ },
+ "event_history_delay_seconds": {
+  "n": 21,
+  "median": 84.7,
+  "min": 30.4,
+  "max": 110.2
+ },
+ "not_seen_after_seconds": {
+  "X1": [
+   2189,
+   2006,
+   1809
+  ],
+  "L5": [
+   2189,
+   2006,
+   1809
+  ]
+ },
+ "registry": {
+  "active_seconds": 67.0,
+  "found": {
+   "A1": true,
+   "A2": true,
+   "A3": true,
+   "M1": true,
+   "G1": true,
+   "L1": false,
+   "L2": false,
+   "L3": false,
+   "L4": false,
+   "L5": false,
+   "L6": false,
+   "X1": false,
+   "S1": false
+  },
+  "type": {
+   "A1": "AGENT",
+   "A2": "AGENT",
+   "A3": "AGENT",
+   "M1": "AGENT",
+   "G1": "GATEWAY"
+  },
+  "owner_in_record": {
+   "A1": false,
+   "A2": false,
+   "A3": false,
+   "M1": false,
+   "G1": false
+  },
+  "appear_seconds": {
+   "n": 5,
+   "median": 77.4,
+   "min": 34.8,
+   "max": 144.6
+  },
+  "disappear_seconds": {
+   "n": 5,
+   "median": 92.9,
+   "min": 22.7,
+   "max": 133.6
+  },
+  "after_on_seconds": {
+   "A1": 1344.6,
+   "A2": 1344.6,
+   "A3": 82.1,
+   "M1": 81.2,
+   "G1": 1344.6
+  }
+ },
+ "stop": {
+  "stream_last": {
+   "n": 3,
+   "median": 9.7,
+   "min": 9.6,
+   "max": 9.8
+  },
+  "work_last": {
+   "n": 3,
+   "median": 9.1,
+   "min": 9.1,
+   "max": 10.0
+  },
+  "stream_end": [
+   "closed without error"
+  ],
+  "stopped/old session": {
+   "first_change": {
+    "n": 0
+   },
+   "flips_back_after": [],
+   "not_ok": 0,
+   "errors": []
+  },
+  "stopped/new session": {
+   "first_change": {
+    "n": 0
+   },
+   "flips_back_after": [],
+   "not_ok": 0,
+   "errors": []
+  },
+  "stopped/neighbour": {
+   "first_change": {
+    "n": 0
+   },
+   "flips_back_after": [],
+   "not_ok": 0,
+   "errors": []
+  }
+ },
+ "quarantine": {
+  "stream_last": {
+   "n": 3,
+   "median": 82.4,
+   "min": 82.2,
+   "max": 84.0
+  },
+  "work_last": {
+   "n": 3,
+   "median": 83.0,
+   "min": 82.2,
+   "max": 83.6
+  },
+  "stream_end": [
+   "closed without error"
+  ],
+  "quarantine/old session": {
+   "first_change": {
+    "n": 3,
+    "median": 6.8,
+    "min": 6.8,
+    "max": 7.2
+   },
+   "flips_back_after": [
+    0,
+    0,
+    0
+   ],
+   "not_ok": 252,
+   "errors": [
+    "ValidationException: The agent runtime endpoint is not available for invocation."
+   ]
+  },
+  "quarantine/new session": {
+   "first_change": {
+    "n": 3,
+    "median": 6.8,
+    "min": 6.8,
+    "max": 7.2
+   },
+   "flips_back_after": [
+    0,
+    0,
+    0
+   ],
+   "not_ok": 252,
+   "errors": [
+    "ValidationException: The agent runtime endpoint is not available for invocation."
+   ]
+  },
+  "quarantine/neighbour": {
+   "first_change": {
+    "n": 0
+   },
+   "flips_back_after": [],
+   "not_ok": 0,
+   "errors": []
+  },
+  "quarantine/status": {
+   "QUARANTINING": {
+    "n": 3,
+    "median": 1.8,
+    "min": 1.8,
+    "max": 2.2
+   },
+   "QUARANTINED": {
+    "n": 3,
+    "median": 265.3,
+    "min": 263.4,
+    "max": 265.9
+   }
+  },
+  "unquarantine/old session": {
+   "first_change": {
+    "n": 3,
+    "median": 7.0,
+    "min": 6.7,
+    "max": 13.3
+   },
+   "flips_back_after": [
+    0,
+    0,
+    0
+   ],
+   "not_ok": 4,
+   "errors": [
+    "ValidationException: The agent runtime endpoint is not available for invocation."
+   ]
+  },
+  "unquarantine/new session": {
+   "first_change": {
+    "n": 3,
+    "median": 7.0,
+    "min": 6.7,
+    "max": 13.3
+   },
+   "flips_back_after": [
+    0,
+    0,
+    0
+   ],
+   "not_ok": 4,
+   "errors": [
+    "ValidationException: The agent runtime endpoint is not available for invocation."
+   ]
+  },
+  "unquarantine/neighbour": {
+   "first_change": {
+    "n": 3,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "flips_back_after": [
+    0,
+    0,
+    0
+   ],
+   "not_ok": 0,
+   "errors": []
+  },
+  "unquarantine/status": {
+   "UNQUARANTINING": {
+    "n": 3,
+    "median": 1.7,
+    "min": 1.6,
+    "max": 2.0
+   },
+   "none": {
+    "n": 3,
+    "median": 22.5,
+    "min": 22.2,
+    "max": 28.5
+   }
+  }
+ }
+}

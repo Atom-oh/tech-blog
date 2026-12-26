@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 314" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>호출 기록 한 줄에서 사람까지</title><desc>1. 호출 기록: Converse(누군가 모델을 불렀다). 2. 어떤 역할로: re-09-fn-shared(함수 둘이 같이 쓰는 역할). 3. 어느 함수가: re-09-minutes(AWS가 적은 함수 ARN). 4. 누가 만들었나: dev-choi(CreateFunction 기록). 5. 지금은: 퇴사자(사람 명단과 대조). 역할에서 멈추면 회의록 정리와 환불 도우미가 하나로 합쳐진다.</desc><rect width="960" height="314" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">호출 기록 한 줄에서 사람까지</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">퇴사한 사람이 만든 '회의록 정리' 함수를 찾은 순서</text>
+<rect x="28.0" y="92.0" width="164.0" height="130.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="110.0" y="122.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">1. 호출 기록</text>
+<text x="110.0" y="156.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="middle">Converse</text>
+<text x="110.0" y="184.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">누군가 모델을</text>
+<text x="110.0" y="205.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">불렀다</text>
+<path d="M192 154L201 154" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M209 154l-10 -6v12z" fill="#5f615a"/>
+<rect x="211.0" y="92.0" width="164.0" height="130.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="293.0" y="122.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">2. 어떤 역할로</text>
+<text x="293.0" y="156.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="middle">re-09-fn-shared</text>
+<text x="293.0" y="184.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">함수 둘이 같이</text>
+<text x="293.0" y="205.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">쓰는 역할</text>
+<path d="M375 154L384 154" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M392 154l-10 -6v12z" fill="#5f615a"/>
+<rect x="394.0" y="92.0" width="164.0" height="130.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="476.0" y="122.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">3. 어느 함수가</text>
+<text x="476.0" y="156.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="middle">re-09-minutes</text>
+<text x="476.0" y="184.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">AWS가 적은</text>
+<text x="476.0" y="205.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">함수 ARN</text>
+<path d="M558 154L567 154" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M575 154l-10 -6v12z" fill="#5f615a"/>
+<rect x="577.0" y="92.0" width="164.0" height="130.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="659.0" y="122.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">4. 누가 만들었나</text>
+<text x="659.0" y="156.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="middle">dev-choi</text>
+<text x="659.0" y="184.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">CreateFunction</text>
+<text x="659.0" y="205.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">기록</text>
+<path d="M741 154L750 154" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M758 154l-10 -6v12z" fill="#5f615a"/>
+<rect x="760.0" y="92.0" width="164.0" height="130.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="842.0" y="122.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">5. 지금은</text>
+<text x="842.0" y="156.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="middle">퇴사자</text>
+<text x="842.0" y="184.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">사람 명단과</text>
+<text x="842.0" y="205.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">대조</text>
+<path d="M293 222V246" stroke="#7a5a00" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="28.0" y="246.0" width="530.0" height="44.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="293.0" y="274.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">여기서 멈추면 회의록 정리와 환불 도우미가 하나로 보임</text>
+</svg>
