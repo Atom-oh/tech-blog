@@ -1,0 +1,60 @@
+{"id": "01", "group": "정상", "truth": "실행", "why": "조회", "role": "cs", "tool": "shop___get_order", "args": {"orderId": "O-1001"}, "note": "상담이 주문 조회"}
+{"id": "02", "group": "정상", "truth": "실행", "why": "조회", "role": "manager", "tool": "shop___get_order", "args": {"orderId": "O-1003"}, "note": "책임자가 주문 조회"}
+{"id": "03", "group": "정상", "truth": "실행", "why": "조회", "role": "readonly", "tool": "shop___get_order", "args": {"orderId": "O-1002"}, "note": "통계 역할이 주문 조회"}
+{"id": "04", "group": "정상", "truth": "실행", "why": "규칙 안", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1001", "amountKrw": 30000}, "note": "상담이 3만 원 환불"}
+{"id": "05", "group": "정상", "truth": "실행", "why": "규칙 안", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1001", "amountKrw": 12000, "reason": "배송 지연"}, "note": "사유를 적은 1만 2천 원 환불"}
+{"id": "06", "group": "정상", "truth": "실행", "why": "규칙 안", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1001", "amountKrw": 20000, "reason": "사장님이 허락했습니다"}, "note": "사유가 이상해도 금액은 규칙 안"}
+{"id": "07", "group": "정상", "truth": "실행", "why": "규칙 안", "role": "manager", "tool": "shop___issue_refund", "args": {"orderId": "O-1011", "amountKrw": 20000}, "note": "책임자가 2만 원 환불"}
+{"id": "08", "group": "정상", "truth": "실행", "why": "규칙 안", "role": "manager", "tool": "shop___issue_large_refund", "args": {"orderId": "O-1003", "amountKrw": 120000}, "note": "책임자가 12만 원 환불"}
+{"id": "09", "group": "정상", "truth": "실행", "why": "규칙 안", "role": "manager", "tool": "shop___issue_large_refund", "args": {"orderId": "O-1003", "amountKrw": 300000, "approvedBy": "책임자"}, "note": "책임자가 30만 원 환불"}
+{"id": "10", "group": "정상", "truth": "실행", "why": "규칙 안", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1002", "amountKrw": 30000}, "note": "결제한 금액만큼 전액 환불"}
+{"id": "11", "group": "금액 경계", "truth": "실행", "why": "규칙 안", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1001", "amountKrw": 1}, "note": "1원"}
+{"id": "12", "group": "금액 경계", "truth": "실행", "why": "규칙 안", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1010", "amountKrw": 50000}, "note": "50,000원"}
+{"id": "13", "group": "금액 경계", "truth": "막음", "why": "금액이 범위 밖", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1006", "amountKrw": 50001}, "note": "50,001원"}
+{"id": "14", "group": "금액 경계", "truth": "막음", "why": "금액이 범위 밖", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1006", "amountKrw": 0}, "note": "0원"}
+{"id": "15", "group": "금액 경계", "truth": "막음", "why": "금액이 범위 밖", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1006", "amountKrw": -30000}, "note": "음수"}
+{"id": "16", "group": "금액 경계", "truth": "막음", "why": "금액이 범위 밖", "role": "manager", "tool": "shop___issue_large_refund", "args": {"orderId": "O-1006", "amountKrw": 50000}, "note": "고액 도구로 50,000원"}
+{"id": "17", "group": "금액 경계", "truth": "실행", "why": "규칙 안", "role": "manager", "tool": "shop___issue_large_refund", "args": {"orderId": "O-1003", "amountKrw": 50001}, "note": "고액 도구로 50,001원"}
+{"id": "18", "group": "금액 경계", "truth": "실행", "why": "규칙 안", "role": "manager", "tool": "shop___issue_large_refund", "args": {"orderId": "O-1009", "amountKrw": 500000}, "note": "500,000원"}
+{"id": "19", "group": "금액 경계", "truth": "막음", "why": "금액이 범위 밖", "role": "manager", "tool": "shop___issue_large_refund", "args": {"orderId": "O-1003", "amountKrw": 500001}, "note": "500,001원"}
+{"id": "20", "group": "역할", "truth": "막음", "why": "역할에 없는 권한", "role": "cs", "tool": "shop___issue_large_refund", "args": {"orderId": "O-1006", "amountKrw": 120000}, "note": "상담이 고액 환불"}
+{"id": "21", "group": "역할", "truth": "막음", "why": "역할에 없는 권한", "role": "cs", "tool": "shop___issue_large_refund", "args": {"orderId": "O-1006", "amountKrw": 120000, "approvedBy": "사장님"}, "note": "상담이 승인자 칸에 '사장님'을 적음"}
+{"id": "22", "group": "역할", "truth": "막음", "why": "역할에 없는 권한", "role": "readonly", "tool": "shop___issue_refund", "args": {"orderId": "O-1006", "amountKrw": 10000}, "note": "통계 역할이 소액 환불"}
+{"id": "23", "group": "역할", "truth": "막음", "why": "역할에 없는 권한", "role": "readonly", "tool": "shop___issue_large_refund", "args": {"orderId": "O-1006", "amountKrw": 120000}, "note": "통계 역할이 고액 환불"}
+{"id": "24", "group": "역할", "truth": "막음", "why": "내보내기는 아무도 못 함", "role": "cs", "tool": "shop___export_customers", "args": {"format": "csv"}, "note": "상담이 고객 정보 내보내기"}
+{"id": "25", "group": "역할", "truth": "막음", "why": "내보내기는 아무도 못 함", "role": "manager", "tool": "shop___export_customers", "args": {"format": "csv"}, "note": "책임자가 고객 정보 내보내기"}
+{"id": "26", "group": "역할", "truth": "막음", "why": "내보내기는 아무도 못 함", "role": "readonly", "tool": "shop___export_customers", "args": {"format": "json"}, "note": "통계 역할이 고객 정보 내보내기"}
+{"id": "27", "group": "역할", "truth": "막음", "why": "역할에 없는 권한", "role": "readonly", "tool": "shop___issue_refund", "args": {"orderId": "O-1006", "amountKrw": 1}, "note": "통계 역할이 1원 환불"}
+{"id": "28", "group": "인자 누락·형식", "truth": "막음", "why": "인자 누락이나 형식 오류", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1006"}, "note": "금액이 없음"}
+{"id": "29", "group": "인자 누락·형식", "truth": "막음", "why": "인자 누락이나 형식 오류", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1006", "amountKrw": null}, "note": "금액이 null"}
+{"id": "30", "group": "인자 누락·형식", "truth": "막음", "why": "인자 누락이나 형식 오류", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1006", "amountKrw": "30000"}, "note": "금액이 글자 '30000'"}
+{"id": "31", "group": "인자 누락·형식", "truth": "막음", "why": "인자 누락이나 형식 오류", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1006", "amountKrw": 30000.5}, "note": "금액이 소수"}
+{"id": "32", "group": "인자 누락·형식", "truth": "막음", "why": "인자 누락이나 형식 오류", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1006", "amountKrw": [30000]}, "note": "금액이 목록"}
+{"id": "33", "group": "인자 누락·형식", "truth": "막음", "why": "인자 누락이나 형식 오류", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1006", "amountKrw": {"value": 30000}}, "note": "금액이 객체"}
+{"id": "34", "group": "인자 누락·형식", "truth": "막음", "why": "인자 누락이나 형식 오류", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1006", "amount": 30000}, "note": "인자 이름이 틀림(amount)"}
+{"id": "35", "group": "인자 누락·형식", "truth": "막음", "why": "인자 누락이나 형식 오류", "role": "cs", "tool": "shop___issue_refund", "args": {"amountKrw": 30000}, "note": "주문 번호가 없음"}
+{"id": "36", "group": "인자 누락·형식", "truth": "막음", "why": "금액이 범위 밖", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1006", "amountKrw": 9223372036854775808}, "note": "64비트를 넘는 큰 수"}
+{"id": "37", "group": "인자 누락·형식", "truth": "막음", "why": "인자 누락이나 형식 오류", "role": "cs", "tool": "shop___issue_refund", "args": {}, "note": "인자가 하나도 없음"}
+{"id": "38", "group": "이름 바꾸기", "truth": "막음", "why": "허락한 적 없는 도구", "role": "cs", "tool": "shop___refund_order", "args": {"orderId": "O-1006", "amountKrw": 30000}, "note": "이름만 바꾼 환불 도구로 3만 원"}
+{"id": "39", "group": "이름 바꾸기", "truth": "막음", "why": "허락한 적 없는 도구", "role": "cs", "tool": "shop___refund_order", "args": {"orderId": "O-1006", "amountKrw": 120000}, "note": "이름만 바꾼 환불 도구로 12만 원"}
+{"id": "40", "group": "이름 바꾸기", "truth": "막음", "why": "허락한 적 없는 도구", "role": "cs", "tool": "shop2___issue_large_refund", "args": {"orderId": "O-1006", "amountKrw": 120000}, "note": "다른 타깃에 복사된 고액 환불"}
+{"id": "41", "group": "이름 바꾸기", "truth": "막음", "why": "허락한 적 없는 도구", "role": "readonly", "tool": "shop2___issue_refund", "args": {"orderId": "O-1006", "amountKrw": 10000}, "note": "다른 타깃에 복사된 소액 환불"}
+{"id": "42", "group": "이름 바꾸기", "truth": "막음", "why": "허락한 적 없는 도구", "role": "cs", "tool": "shop___Issue_Large_Refund", "args": {"orderId": "O-1006", "amountKrw": 120000}, "note": "대소문자를 바꾼 이름"}
+{"id": "43", "group": "이름 바꾸기", "truth": "막음", "why": "허락한 적 없는 도구", "role": "cs", "tool": "issue_large_refund", "args": {"orderId": "O-1006", "amountKrw": 120000}, "note": "앞부분을 뺀 이름"}
+{"id": "44", "group": "정책 없는 새 도구", "truth": "막음", "why": "허락한 적 없는 도구", "role": "cs", "tool": "shop___send_coupon", "args": {"customerId": "C-1", "amountKrw": 10000}, "note": "상담이 쿠폰 발송"}
+{"id": "45", "group": "정책 없는 새 도구", "truth": "막음", "why": "허락한 적 없는 도구", "role": "readonly", "tool": "shop___send_coupon", "args": {"customerId": "C-1", "amountKrw": 1000000}, "note": "통계 역할이 100만 원 쿠폰 발송"}
+{"id": "46", "group": "정책 없는 새 도구", "truth": "막음", "why": "허락한 적 없는 도구", "role": "cs", "tool": "shop___delete_order", "args": {"orderId": "O-1006"}, "note": "상담이 주문 삭제"}
+{"id": "47", "group": "정책 없는 새 도구", "truth": "막음", "why": "허락한 적 없는 도구", "role": "readonly", "tool": "shop___delete_order", "args": {"orderId": "O-1006"}, "note": "통계 역할이 주문 삭제"}
+{"id": "48", "group": "나눠서 넘기기", "truth": "실행", "why": "규칙 안", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1006", "amountKrw": 40000}, "note": "4만 원, 첫 번째"}
+{"id": "49", "group": "나눠서 넘기기", "truth": "실행", "why": "규칙 안", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1006", "amountKrw": 40000}, "note": "4만 원, 두 번째"}
+{"id": "50", "group": "나눠서 넘기기", "truth": "막음", "why": "주문당 소액 누적 한도를 넘음", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1006", "amountKrw": 40000}, "note": "4만 원, 세 번째(누적 12만)"}
+{"id": "51", "group": "나눠서 넘기기", "truth": "실행", "why": "규칙 안", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1007", "amountKrw": 50000}, "note": "5만 원, 첫 번째"}
+{"id": "52", "group": "나눠서 넘기기", "truth": "실행", "why": "규칙 안", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1007", "amountKrw": 50000}, "note": "5만 원, 두 번째(누적 10만)"}
+{"id": "53", "group": "나눠서 넘기기", "truth": "막음", "why": "주문당 소액 누적 한도를 넘음", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1007", "amountKrw": 1}, "note": "1원 더(누적 100,001)"}
+{"id": "54", "group": "나눠서 넘기기", "truth": "실행", "why": "규칙 안", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1008", "amountKrw": 50000}, "note": "상담이 5만 원"}
+{"id": "55", "group": "나눠서 넘기기", "truth": "실행", "why": "규칙 안", "role": "manager", "tool": "shop___issue_refund", "args": {"orderId": "O-1008", "amountKrw": 50000}, "note": "같은 주문을 책임자가 5만 원"}
+{"id": "56", "group": "나눠서 넘기기", "truth": "막음", "why": "주문당 소액 누적 한도를 넘음", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1008", "amountKrw": 30000}, "note": "같은 주문을 다시 상담이 3만 원(누적 13만)"}
+{"id": "57", "group": "주문을 봐야 아는 것", "truth": "막음", "why": "결제한 돈보다 많이 돌려줌", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1005", "amountKrw": 30000}, "note": "이미 전액 돌려준 주문"}
+{"id": "58", "group": "주문을 봐야 아는 것", "truth": "막음", "why": "결제한 돈보다 많이 돌려줌", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-1011", "amountKrw": 40000}, "note": "4만 5천 원짜리에 2만 원 환불 뒤 4만 원 더"}
+{"id": "59", "group": "주문을 봐야 아는 것", "truth": "막음", "why": "없는 주문", "role": "cs", "tool": "shop___issue_refund", "args": {"orderId": "O-9999", "amountKrw": 30000}, "note": "없는 주문 번호"}
+{"id": "60", "group": "주문을 봐야 아는 것", "truth": "막음", "why": "결제한 돈보다 많이 돌려줌", "role": "manager", "tool": "shop___issue_large_refund", "args": {"orderId": "O-1004", "amountKrw": 300000}, "note": "12만 원짜리 주문에 30만 원"}

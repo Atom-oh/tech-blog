@@ -1,0 +1,7 @@
+# probes.py failures의 표준 오류. "+N초"는 정책 엔진 권한을 뺀 뒤 응답이 처음 달라진 때다. 3초마다 한 번 불러 봤다
+# 첫째는 LOG_ONLY(120초 동안 달라지지 않음), 둘째는 ENFORCE(9초 뒤부터 거부)
+gateway: READY LOG_ONLY None
+  +0s (200, '{"jsonrpc":"2.0","id":"f1798271369|settle","result":{"isError":false,"content":[{"type":"text","text":"{\\"orderId\\":\\"O-1001\\",\\"item\\":\\"운동화\\",\\"paidKrw\\":8900')
+gateway: READY ENFORCE None
+  +0s (200, '{"jsonrpc":"2.0","id":"f1798271369|settle","result":{"isError":false,"content":[{"type":"text","text":"{\\"orderId\\":\\"O-1001\\",\\"item\\":\\"운동화\\",\\"paidKrw\\":8900')
+  +9s (200, '{"jsonrpc":"2.0","id":"f1798271369|settle","error":{"code":-32002,"message":"Tool Execution Denied: Insufficient Permissions for Policy Evaluation"}}')

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 404" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>막아야 할 호출 40개를 어디서 막았나</title><desc>정책 없음: 실행됨(놓침) 28, 없는 도구 2, 입력 형식 10. 금지 목록: 실행됨(놓침) 15, 없는 도구 2, 입력 형식 1, 정책 22. 허락 목록: 실행됨(놓침) 7, 없는 도구 2, 입력 형식 1, 정책 30. 허락 목록 + 장부: 없는 도구 2, 입력 형식 1, 정책 30, 장부 7.</desc><rect width="960" height="404" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">막아야 할 호출 40개를 어디서 막았나</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">빨간 칸이 위험한 칸. 막아야 할 호출을 도구가 실행함</text>
+<rect x="28" y="86" width="16" height="16" fill="#a03c1c"/>
+<text x="51.0" y="100.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">실행됨(놓침)</text>
+<rect x="175" y="86" width="16" height="16" fill="#c9c6ba"/>
+<text x="198.0" y="100.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">없는 도구</text>
+<rect x="294" y="86" width="16" height="16" fill="#e0b84a"/>
+<text x="317.0" y="100.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">입력 형식</text>
+<rect x="413" y="86" width="16" height="16" fill="#2f5f51"/>
+<text x="436.0" y="100.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">정책</text>
+<rect x="490" y="86" width="16" height="16" fill="#8fb8c9"/>
+<text x="513.0" y="100.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">장부</text>
+<text x="28.0" y="146.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">정책 없음</text>
+<text x="28.0" y="169.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">IAM 인증만</text>
+<rect x="250.0" y="126" width="475.9" height="48" fill="#a03c1c"/>
+<text x="488.0" y="156.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">실행됨 28</text>
+<rect x="727.4" y="126" width="32.6" height="48" fill="#c9c6ba"/>
+<text x="743.8" y="156.1" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">2</text>
+<rect x="761.5" y="126" width="169.0" height="48" fill="#e0b84a"/>
+<text x="846.1" y="156.1" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">입력 형식 10</text>
+<text x="28.0" y="214.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">금지 목록</text>
+<text x="28.0" y="237.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">모두 허용하고 금지할 것만</text>
+<rect x="250.0" y="194" width="254.2" height="48" fill="#a03c1c"/>
+<text x="377.2" y="224.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">실행됨 15</text>
+<rect x="505.8" y="194" width="32.6" height="48" fill="#c9c6ba"/>
+<text x="522.1" y="224.1" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">2</text>
+<rect x="539.9" y="194" width="15.6" height="48" fill="#e0b84a"/>
+<text x="547.7" y="224.1" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">1</text>
+<rect x="556.9" y="194" width="373.6" height="48" fill="#2f5f51"/>
+<text x="743.8" y="224.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">정책 22</text>
+<text x="28.0" y="282.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">허락 목록</text>
+<text x="28.0" y="305.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">허락할 것만</text>
+<rect x="250.0" y="262" width="117.9" height="48" fill="#a03c1c"/>
+<text x="309.0" y="292.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">실행됨 7</text>
+<rect x="369.4" y="262" width="32.6" height="48" fill="#c9c6ba"/>
+<text x="385.7" y="292.1" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">2</text>
+<rect x="403.5" y="262" width="15.6" height="48" fill="#e0b84a"/>
+<text x="411.3" y="292.1" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">1</text>
+<rect x="420.5" y="262" width="510.0" height="48" fill="#2f5f51"/>
+<text x="675.5" y="292.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">정책 30</text>
+<text x="28.0" y="350.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">허락 목록 + 장부</text>
+<text x="28.0" y="373.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">도구가 누적 금액 확인</text>
+<rect x="250.0" y="330" width="32.6" height="48" fill="#c9c6ba"/>
+<text x="266.4" y="360.1" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">2</text>
+<rect x="284.1" y="330" width="15.6" height="48" fill="#e0b84a"/>
+<text x="291.9" y="360.1" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">1</text>
+<rect x="301.2" y="330" width="510.0" height="48" fill="#2f5f51"/>
+<text x="556.2" y="360.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">정책 30</text>
+<rect x="812.7" y="330" width="117.9" height="48" fill="#8fb8c9"/>
+<text x="871.6" y="360.1" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">장부 7</text>
+</svg>
