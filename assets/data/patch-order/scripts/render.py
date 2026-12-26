@@ -62,7 +62,7 @@ b = [t(28, 42, T2, 22, INK, "bold"), t(28, 69, f"1일에 이미 공개돼 있었
 for i, (k, n, j) in enumerate(R):
     y = 86 + i * 88; b += [box(20, y, 920, 80, PANEL), t(36, y + 35, n, 17, INK, "bold"), t(36, y + 60, j, 16, MUTED)] + bars(330, y + 14, 480, k, 16)
 save("patchorder-budget.svg", 960, 446, T2, D2, b)
-b = [t(16, 32, T2, 18, INK, "bold"), t(16, 56, f"1일에 이미 공개돼 있던 {N}개 가운데", 15, MUTED), t(16, 78, "붉은 점선은 무작위로 골랐을 때의 기대치", 15, MUTED)]
+b = [t(16, 32, T2, 18, INK, "bold"), t(16, 56, f"공개돼 있다가 KEV에 오른 {N}개 가운데", 15, MUTED), t(16, 78, "붉은 점선은 무작위로 골랐을 때의 기대치", 15, MUTED)]
 for i, (k, n, j) in enumerate(R):
     y = 92 + i * 130; b += [box(12, y, 336, 122, PANEL), t(24, y + 27, n, 16, INK, "bold"), t(24, y + 49, j, 15, MUTED)] + bars(24, y + 60, 206, k, 15)
 save("patchorder-budget-mobile.svg", 360, 616, T2, D2, b)

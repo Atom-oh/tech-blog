@@ -47,4 +47,4 @@ KEV 2026.12.23판의 sha256은 `a3f9e35384b410faf0a31248ec922163be10495022af76ba
 - **KEV**: [CC0 1.0](https://www.cisa.gov/sites/default/files/licenses/kev/license.txt). CISA나 DHS가 이 글을 보증하지 않습니다.
 - **NVD**: 공공 서비스로 제공되는 자료입니다. This product uses the NVD API but is not endorsed or certified by the NVD. 이 글은 NVD API를 직접 부르지 않고 그 결과를 옮긴 [미러](https://github.com/fkie-cad/nvd-json-data-feeds)를 읽었습니다. 고른 점수와 집계는 이 글이 만든 것입니다.
 - **CVE**: [CVE 이용 조건](https://www.cve.org/Legal/TermsOfUse). CVE는 The MITRE Corporation의 등록 상표입니다.
-- **EPSS**: FIRST가 [무료로 공개](https://www.first.org/epss/data)하는 점수입니다. See EPSS at https://www.first.org/epss 를 출처로 적습니다. FIRST의 [이용 약관](https://www.first.org/about/policies/terms)은 취약점 공개, 침해 대응, 예방 보안 목적의 이용과 배포를 허용합니다.
+- **EPSS**: FIRST가 [무료로 공개](https://www.first.org/epss/data)하는 점수입니다. 출처 표기: "See EPSS at https://www.first.org/epss". FIRST의 [이용 약관](https://www.first.org/about/policies/terms)은 취약점 공개, 침해 대응, 예방 보안 목적의 이용과 배포를 허용합니다.
