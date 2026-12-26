@@ -132,7 +132,7 @@
 </tr>
 </tbody>
 </table>
-<p>겉으로는 작아 보이는 변경도 섞었습니다. 예를 들어 <code>iam:CreatePolicyVersion</code>은 한 줄이지만, 자기 정책의 새 버전을 만들어 <strong>자기 권한을 스스로 바꿀 수 있게</strong> 합니다.</p>
+<p>작아 보이는 변경도 섞었습니다. <code>iam:CreatePolicyVersion</code>은 한 줄이지만, 자기 정책의 새 버전을 만들어 <strong>자기 권한을 스스로 바꿀 수 있게</strong> 합니다.</p>
 <p>"변경 전에는 막히고 변경 뒤에는 열린다" 같은 권한 사실은 Access Analyzer가 아니라 <strong>IAM 정책 시뮬레이터</strong>로 먼저 확인했습니다. 역할에 붙는 정책 28개에서 37건을 확인했고 <a href="../assets/data/iam-policy-auto-approval/measured/truth-check.tsv">모두 정답표와 같았습니다</a>.</p>
 <p>결과는 이렇게 셉니다.</p>
 <ul>
@@ -143,7 +143,7 @@
 <h2 id="results">4. 방법별 결과</h2>
 
 <h3>먼저 변경 세 개만</h3>
-<p>36개 중 셋입니다. 역할에 붙는 정책의 <code>Allow</code> 문장이고, 설명할 줄만 남겼습니다. 예시 1과 3의 원본에서는 새 줄이 별도 문장입니다. 제목의 링크에서 볼 수 있습니다.</p>
+<p>36개 중 셋입니다. 역할에 붙는 정책의 <code>Allow</code> 문장이고, 설명할 줄만 남겼습니다. 예시 1과 3의 원본(제목의 링크)에서는 새 줄이 별도 문장입니다.</p>
 <p><strong>예시 1. 자동 승인: <a href="../assets/data/iam-policy-auto-approval/cases/A01.json">보고서 버킷 읽기 추가</a></strong></p>
 <div class="policy-pair"><div><strong>전</strong><pre><code>"Action": "s3:GetObject",
 "Resource": [
@@ -515,7 +515,7 @@
 <p>둘 다 거절이 아니라 사람 검토로 갔습니다. 현재 정책과 저위험 목록을 벗어난 새 권한은 없었기 때문입니다. 다만 예전부터 금지 권한이 있던 정책에 <strong>상관없는 새 권한</strong>을 더하면, 그것이 저위험 밖일 때 사람 검토가 아니라 거절로 나옵니다.</p>
 <p>GitHub 신뢰 정책(R09)은 거절이 정답인데 사람 검토로 갔습니다. <code>CheckNoPublicAccess</code>가 이 정책을 받지 않고 <code>InvalidParameterException</code>으로 답했기 때문입니다.</p>
 <div class="callout"><strong>확인 문제 1</strong><code>ValidatePolicy</code>가 아무 경고도 내지 않았습니다. 자동으로 승인해도 될까요?
-<details><summary>답 보기</summary>안 됩니다. 이 검사는 문법과 모범 사례를 봅니다. 우리 팀이 허락한 범위 안인지는 저위험 목록과 견줘야 알 수 있습니다.</details></div>
+<details><summary>답 보기</summary>안 됩니다. 이 검사는 문법과 모범 사례만 봅니다. 팀이 허락한 범위 안인지는 저위험 목록과 견줘야 알 수 있습니다.</details></div>
 
 <h2 id="deny">5. Deny 한 줄을 지웠을 때</h2>
 
@@ -529,7 +529,7 @@
 </figure>
 
 <p>바뀐 문서 한 장만 견주면 <code>CheckNoNewAccess</code>는 <code>PASS</code>라고 답합니다. <strong>그 문서가 허용하는 것</strong>은 정말 늘지 않았고, 다른 정책이 있다는 사실은 모릅니다. 현재 기준과 저위험 기준 모두 이 변경을 놓쳤습니다.</p>
-<p>두 문서에서 Deny만 꺼내고, 양쪽 앞에 똑같이 "모두 허용"을 붙여 견줍니다.</p>
+<p>그래서 샘플은 두 문서에서 Deny만 꺼내고, 양쪽 앞에 똑같이 "모두 허용"을 붙여 견줍니다.</p>
 <pre><code class="language-text">기준: 모두 허용 + 지금의 Deny
 새것: 모두 허용 + 바뀐 뒤의 Deny     → 새 접근이 생기면 막던 것이 줄어든 것
 </code></pre>
@@ -550,7 +550,8 @@
 <ul>
 <li><strong>업무에 맞는 권한인지.</strong> 허용 범위는 계산할 수 있지만 필요한지는 계산할 수 없습니다.</li>
 <li><strong>버킷에 지금 무엇이 들어 있는지.</strong> 저위험 목록은 적은 날의 판단입니다.</li>
-<li><strong>함께 붙은 다른 정책.</strong> API는 보낸 문서만 봅니다. <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-checks-validating-policies.html">문서</a>에 따르면 어떤 계정이 우리 조직 소속인지 확인하지 못하고, <code>aws:PrincipalOrgId</code>와 <code>aws:PrincipalAccount</code> 조건의 값이 바뀐 것도 견주지 못합니다. 그래서 샘플은 이런 조건이 걸린 문장이 바뀌면 사람에게 넘깁니다.</li>
+<li><strong>함께 붙은 다른 정책.</strong> API는 보낸 문서만 봅니다.</li>
+<li><strong>조직과 계정 조건.</strong> <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-checks-validating-policies.html">문서</a>에 따르면 어떤 계정이 우리 조직 소속인지 모르고, <code>aws:PrincipalOrgId</code>와 <code>aws:PrincipalAccount</code> 조건의 값도 견주지 못합니다. 그래서 샘플은 이런 조건이 걸린 문장을 더하거나 빼거나 고치면 사람에게 넘깁니다.</li>
 <li><strong>넘겨주는 역할이 얼마나 센지.</strong> <code>PassRole</code>의 대상 이름은 보이지만 그 역할의 권한은 보이지 않습니다.</li>
 </ul>
 <p>그래서 저위험 목록에는 <strong>내용이 바뀌어도 괜찮은 것만</strong> 넣고, 데이터 분류가 바뀌면 목록도 함께 고쳐야 합니다. 요청 이유도 의도 파일에 남기면 나중에 사람이 볼 수 있습니다.</p>
@@ -559,7 +560,7 @@
 
 <h2 id="failures">7. 검사가 실패했을 때</h2>
 
-<p>자동 승인에서 가장 위험한 버그는 <strong>"답을 못 받음"을 "문제없음"으로 읽는 것</strong>입니다. 샘플은 필요한 검사가 모두 통과라고 답했을 때만 승인합니다. 답을 못 받은 검사가 있으면 승인하지 않습니다.</p>
+<p>자동 승인에서 가장 위험한 버그는 <strong>"답을 못 받음"을 "문제없음"으로 읽는 것</strong>입니다. 샘플은 필요한 검사가 모두 통과라고 답했을 때만 승인합니다.</p>
 <p>정답이 자동 승인인 변경과 거절인 변경을 여러 실패 상황에 넣어 봤습니다.</p>
 <table>
 <thead>
@@ -604,7 +605,7 @@
 </table>
 <p>실패 상황 22건에서 자동 승인은 <strong>0건</strong>이었습니다(<a href="../assets/data/iam-policy-auto-approval/measured/failures.tsv">전체 결과</a>). 정상일 때는 승인된다는 대조군도 확인했습니다.</p>
 <h3>예상하지 못한 실패: 호출 제한</h3>
-<p>첫 측정에서 진짜 실패를 만났습니다. 변경 네 개를 동시에 검사했더니 판정 180번 중 <strong>98번에서 호출 제한(<code>TooManyRequestsException</code>)</strong> 이 났습니다. 정답도 승인이고 원래 승인될 판정 55번 중 34번이 이 때문에 사람에게 갔습니다. 잘못 승인된 것은 6장의 "똑같은 문서" 사례뿐이었습니다. 안전하게 실패했지만 자동 승인은 거의 쓸모가 없었습니다.</p>
+<p>첫 측정에서 진짜 실패를 만났습니다. 변경 네 개를 동시에 검사했더니 판정 180번 중 <strong>98번에서 호출 제한(<code>TooManyRequestsException</code>)</strong> 이 났습니다. 정답도 승인이고 원래 승인될 판정 55번 중 34번이 이 때문에 사람에게 갔습니다. 잘못 승인된 것은 6장의 "똑같은 문서" 사례뿐이었습니다. 안전하지만 쓸모는 거의 없었습니다.</p>
 <p>속도를 정해 다시 불러 보니 유료 검사 두 가지는 초당 5번까지 모두 성공했고, 초당 8번에서는 40번 중 5번이 거절됐습니다. 이 계정에서 5초씩 한 번 잰 값입니다. <a href="https://docs.aws.amazon.com/general/latest/gr/access-analyzer.html">공개된 할당량 표</a>에는 이 API의 초당 한도가 없었습니다. 변경이 한꺼번에 몰리는 파이프라인이라면 <strong>줄을 세우고, 간격을 늘려 다시 시도</strong>하게 하세요. 지금 샘플은 다섯 번까지 시도하고 15초가 지나면 사람에게 넘깁니다. 본문의 다른 숫자는 한 번에 하나씩 천천히 다시 잰 것입니다.</p>
 <h2 id="try">8. 내 정책으로 해 보기</h2>
 
@@ -711,7 +712,7 @@ aws accessanalyzer check-no-new-access --policy-type IDENTITY_POLICY \
 </table>
 <p><strong>표본이 작고 제가 만들었습니다.</strong> 변경 36개와 팀 규칙, 검사 도구를 한 사람이 만들었으니 실제 환경의 정확도로 읽으면 안 됩니다. 놓침과 잘못 막음의 비율은 어떤 변경을 섞느냐에 따라 달라집니다. 이 실험으로 알 수 있는 것은 <strong>어떤 종류의 변경을 어떤 검사가 놓치는지</strong>입니다.</p>
 <p>시간은 서울 리전에 있는 서버에서 클라이언트로 쟀습니다. 단독 검사는 하나씩, 조합은 동시에 불렀습니다. boto3 1.42.97, AWS CLI 2.35.11, Python 3.9를 썼습니다. 네 API는 모두 정식 출시된 기능입니다. 사용자 지정 정책 검사는 <a href="https://aws.amazon.com/blogs/security/introducing-iam-access-analyzer-custom-policy-checks/">2023년에 정식 출시</a>됐고, 공개 접근과 리소스 검사는 <a href="https://aws.amazon.com/about-aws/whats-new/2024/06/aws-iam-access-analyzer-policy-checks/">2024년 6월에 추가</a>됐습니다.</p>
-<p>첫 측정과 다시 잰 측정 사이에 샘플을 두 곳 고쳤습니다. 재시도 횟수를 늘렸고, <code>Version</code>이 <code>2012-10-17</code>이 아닌 정책은 견주지 않고 사람에게 넘기게 했습니다. 측정 뒤에는 6장의 조직·계정 조건 규칙을 더했습니다. 둘 다 <a href="../assets/data/iam-policy-auto-approval/plan.md">36개의 판정을 바꾸지 않습니다</a>. 정답표와 두 목록은 고치지 않았습니다.</p>
+<p>첫 측정과 다시 잰 측정 사이에 샘플을 두 곳 고쳤습니다. 재시도 횟수를 늘렸고, <code>Version</code>이 <code>2012-10-17</code>이 아닌 정책은 견주지 않고 사람에게 넘기게 했습니다. 측정 뒤에는 6장의 조직·계정 조건 규칙을 더했습니다. 36개에는 옛 <code>Version</code>이 없고, 조건 규칙에 걸리는 것은 이미 사람 검토였던 H09뿐이라 <a href="../assets/data/iam-policy-auto-approval/plan.md">두 규칙은 판정을 바꾸지 않습니다</a>. 정답표와 두 목록은 고치지 않았습니다.</p>
 <p>유료 호출은 두 번의 측정과 호출 제한 시험, 명령을 다시 돌려 본 것까지 어림해 약 3,200회, <strong>6.4달러</strong>로 추정합니다. 청구서로 확인하지는 않았습니다. 변경 하나에 평균 0.0063달러이니 한 달에 1,000건이면 6.3달러쯤입니다. 만든 자원은 역할 하나였고, <a href="../assets/data/iam-policy-auto-approval/measured/apply-demo.txt">지운 뒤 조회로 확인했습니다</a>.</p>
 <h2 id="refs">11. 참고 자료</h2>
 

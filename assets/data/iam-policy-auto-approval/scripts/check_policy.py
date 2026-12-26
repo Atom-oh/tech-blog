@@ -113,9 +113,12 @@ def not_public(c, kind, proposed):
 
 def principal_scope(doc):
     """조직이나 계정 조건(aws:PrincipalOrg*, aws:PrincipalAccount)이 걸린 문장들."""
-    return sorted(json.dumps(s, sort_keys=True) for s in listed(doc) if any(
-        key.lower().startswith(("aws:principalorg", "aws:principalaccount"))
-        for keys in (s.get("Condition") or {}).values() for key in keys))
+    def scoped(s):      # 모양이 깨진 문장은 건너뛴다. 문법 검사가 거절한다.
+        condition = s.get("Condition") if isinstance(s, dict) else None
+        return isinstance(condition, dict) and any(
+            key.lower().startswith(("aws:principalorg", "aws:principalaccount"))
+            for keys in condition.values() if isinstance(keys, dict) for key in keys)
+    return sorted(json.dumps(s, sort_keys=True) for s in listed(doc) if scoped(s))
 
 
 # ---- 묶어서 판정
