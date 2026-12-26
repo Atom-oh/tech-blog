@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>가게 문은 열렸지만 새 점원이 장부를 뒤지느라 손님 줄이 줄지 않는 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#dfe7ec"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#433425" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shelf: mostly empty -->
+    <rect x="34" y="34" width="252" height="74" rx="6" fill="#fffdf4"/>
+    <path d="M34 72h252M97 34v74M160 34v74M223 34v74"/>
+    <rect x="46" y="46" width="22" height="22" rx="3" fill="#d9674a"/>
+    <rect x="172" y="84" width="22" height="20" rx="3" fill="#d9674a"/>
+    <!-- clerk -->
+    <circle cx="92" cy="146" r="21" fill="#f6d9b8"/>
+    <path d="M71 141c4-16 38-16 42 0" fill="#7da58f"/>
+    <path d="M58 206c0-24 14-36 34-36s34 12 34 36z" fill="#7da58f"/>
+    <!-- ledger -->
+    <path d="M70 206l6-24 30 7 30-7 6 24-36 6z" fill="#fffdf4"/>
+    <path d="M106 189v23M84 193l14 3M114 196l14-3"/>
+    <!-- counter -->
+    <rect x="26" y="206" width="132" height="58" rx="5" fill="#d8a869"/>
+    <path d="M26 224h132"/>
+    <!-- queue -->
+    <g fill="#f6d9b8"><circle cx="190" cy="176" r="15"/><circle cx="232" cy="180" r="15"/><circle cx="274" cy="184" r="15"/></g>
+    <path d="M170 264v-46c0-14 8-22 20-22s20 8 20 22v46z" fill="#e8b84f"/>
+    <path d="M212 264v-42c0-14 8-22 20-22s20 8 20 22v42z" fill="#d9674a"/>
+    <path d="M254 264v-38c0-14 8-22 20-22s20 8 20 22v38z" fill="#89a9bd"/>
+    <path d="M14 264h292"/>
+  </g>
+</svg>
