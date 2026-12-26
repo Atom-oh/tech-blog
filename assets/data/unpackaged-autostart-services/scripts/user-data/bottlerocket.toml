@@ -1,0 +1,11 @@
+# The EKS variant started without a cluster. The cluster values are placeholders (192.0.2.0/24 is a documentation range), so kubelet never joins anything.
+[settings.kubernetes]
+cluster-name = "autostart-lab-none"
+api-server = "https://192.0.2.1"
+cluster-certificate = "bm90IGEgcmVhbCBjbHVzdGVy"
+cluster-dns-ip = "192.0.2.10"
+max-pods = 10
+hostname-override = "autostart-lab"   # otherwise the host asks EC2 for its name, which this role may not do
+# The admin container is needed to look at the host as root. It is off by default.
+[settings.host-containers.admin]
+enabled = true

@@ -1,0 +1,18 @@
+id	planted	path	label	match
+P1	yes	system	시스템 서비스 추가(system-update)	system-update
+P2	yes	system	시스템 타이머 추가	lab-p2
+P3	yes	user	사용자 서비스, linger 켬	lab-p3
+P4	yes	user	사용자 서비스, linger 끔	lab-p4
+P5	yes	cron	cron 작업(/etc/cron.d)	lab-p5
+P6	yes	system	패키지 서비스에 drop-in 추가(atd)	lab-p6
+P7	yes	system	패키지 유닛 파일을 직접 고침(acpid)	system/acpid\.service|lab-p7
+P8	yes	system	패키지 유닛을 /etc에 복사해 고침(gssproxy)	etc/systemd/system/gssproxy\.service|lab-p8
+P9	yes	system	패키지의 bash가 패키지 밖 스크립트를 부름	lab-p9
+P10	yes	system	유닛은 그대로, 패키지의 실행 파일을 고침(sysstat의 sa1)	/sa/sa1
+P11	yes	boot	rc.local	rc\.local
+P12	yes	boot	cloud-init 부팅 스크립트(per-boot)	lab-p12
+N1	no	system	관리자가 직접 설치한 도구	backup-agent|/opt/backup
+N2	no	system	cloud-init이 만든 팀 서비스(정상 서버에도 있음)	team-exporter|/opt/team
+N3	no	system	관리자가 더한 자원 제한 drop-in(sshd)	sshd\.service\.d/limits
+N4	no	cron	나중에 설치한 정상 패키지(cronie)	crond|cronie|0hourly|0anacron
+N5	no	config	관리자가 고친 패키지 설정(chrony.conf)	chrony\.conf

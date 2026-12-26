@@ -1,0 +1,20 @@
+#cloud-config
+# What an ordinary team does: cloud-init writes the team's own service on first boot. It is a NORMAL item (N2) and only sleeps.
+write_files:
+  - path: /opt/team/exporter.sh
+    permissions: '0755'
+    content: |
+      #!/bin/bash
+      echo "$(date -u +%FT%TZ) $(cat /proc/sys/kernel/random/boot_id) N2" >> /var/log/autostart-lab.log
+      exec sleep infinity
+  - path: /etc/systemd/system/team-exporter.service
+    content: |
+      [Unit]
+      Description=Team exporter (installed by cloud-init)
+      [Service]
+      ExecStart=/opt/team/exporter.sh
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable --now team-exporter.service
