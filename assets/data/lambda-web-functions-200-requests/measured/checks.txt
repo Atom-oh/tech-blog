@@ -1,0 +1,7 @@
+# 2026-12-26 서울, 도메인은 가림. HTTP 상태만 기록
+토큰 없이 CloudFront → Web Function: 401
+토큰 없이 CloudFront → 이벤트 함수: 401
+서명 없이 Web Function 엔드포인트 직접: 403
+서명 없이 함수 URL 직접: 403
+서울 가용성: AWS MCP의 get_regional_availability에서 AWS::Lambda::WebFunction, WebFunctionEndpoint, WebFunctionRevision이 ap-northeast-2에서 isAvailableIn(2026-12-26 조회)
+burst(스택 c)에서 받은 500 두 건의 본문: 500 Internal Server Error / An internal service error occurred, please retry later.

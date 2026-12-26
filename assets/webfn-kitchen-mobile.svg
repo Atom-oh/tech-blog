@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 490" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>손님 6명, 요리사는 몇 명?</title><desc>왼쪽은 이벤트 함수다. 손님마다 요리사 한 명이 붙어 냄비 6개에 요리사 6명이 있고, 물이 끓기를 기다리는 동안에도 다른 냄비를 보지 않는다. 오른쪽은 Web Function이다. 요리사 한 명이 냄비 6개를 함께 보며, 한 냄비가 끓기를 기다리는 동안 다른 냄비를 살핀다.</desc><rect width="360" height="490" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">손님 6명, 요리사는 몇 명?</text>
+<text x="16.0" y="56.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">손님 = 요청, 요리사 = 실행 환경</text>
+<rect x="8.0" y="72.0" width="344.0" height="196.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="180.0" y="102.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">이벤트 함수</text>
+<path d="M44.142857142857146 194h26v10q0 6 -6 6h-14q-6 0 -6 -6z" fill="#a03c1c"/><path d="M40.142857142857146 198h4M70.14285714285714 198h4M43.142857142857146 190h28" stroke="#a03c1c" stroke-width="3"/>
+<circle cx="57.142857142857146" cy="146" r="11" fill="#ffffff" stroke="#a03c1c" stroke-width="2.4"/>
+<path d="M46.142857142857146 137q-3 -15 11 -14q14 -1 11 14z" fill="#ffffff" stroke="#a03c1c" stroke-width="2.4"/>
+<path d="M42.142857142857146 180q0 -21 15 -21t15 21z" fill="#a03c1c"/>
+<path d="M93.28571428571429 194h26v10q0 6 -6 6h-14q-6 0 -6 -6z" fill="#a03c1c"/><path d="M89.28571428571429 198h4M119.28571428571429 198h4M92.28571428571429 190h28" stroke="#a03c1c" stroke-width="3"/>
+<circle cx="106.28571428571429" cy="146" r="11" fill="#ffffff" stroke="#a03c1c" stroke-width="2.4"/>
+<path d="M95.28571428571429 137q-3 -15 11 -14q14 -1 11 14z" fill="#ffffff" stroke="#a03c1c" stroke-width="2.4"/>
+<path d="M91.28571428571429 180q0 -21 15 -21t15 21z" fill="#a03c1c"/>
+<path d="M142.42857142857144 194h26v10q0 6 -6 6h-14q-6 0 -6 -6z" fill="#a03c1c"/><path d="M138.42857142857144 198h4M168.42857142857144 198h4M141.42857142857144 190h28" stroke="#a03c1c" stroke-width="3"/>
+<circle cx="155.42857142857144" cy="146" r="11" fill="#ffffff" stroke="#a03c1c" stroke-width="2.4"/>
+<path d="M144.42857142857144 137q-3 -15 11 -14q14 -1 11 14z" fill="#ffffff" stroke="#a03c1c" stroke-width="2.4"/>
+<path d="M140.42857142857144 180q0 -21 15 -21t15 21z" fill="#a03c1c"/>
+<path d="M191.57142857142858 194h26v10q0 6 -6 6h-14q-6 0 -6 -6z" fill="#a03c1c"/><path d="M187.57142857142858 198h4M217.57142857142858 198h4M190.57142857142858 190h28" stroke="#a03c1c" stroke-width="3"/>
+<circle cx="204.57142857142858" cy="146" r="11" fill="#ffffff" stroke="#a03c1c" stroke-width="2.4"/>
+<path d="M193.57142857142858 137q-3 -15 11 -14q14 -1 11 14z" fill="#ffffff" stroke="#a03c1c" stroke-width="2.4"/>
+<path d="M189.57142857142858 180q0 -21 15 -21t15 21z" fill="#a03c1c"/>
+<path d="M240.71428571428572 194h26v10q0 6 -6 6h-14q-6 0 -6 -6z" fill="#a03c1c"/><path d="M236.71428571428572 198h4M266.7142857142857 198h4M239.71428571428572 190h28" stroke="#a03c1c" stroke-width="3"/>
+<circle cx="253.71428571428572" cy="146" r="11" fill="#ffffff" stroke="#a03c1c" stroke-width="2.4"/>
+<path d="M242.71428571428572 137q-3 -15 11 -14q14 -1 11 14z" fill="#ffffff" stroke="#a03c1c" stroke-width="2.4"/>
+<path d="M238.71428571428572 180q0 -21 15 -21t15 21z" fill="#a03c1c"/>
+<path d="M289.8571428571429 194h26v10q0 6 -6 6h-14q-6 0 -6 -6z" fill="#a03c1c"/><path d="M285.8571428571429 198h4M315.8571428571429 198h4M288.8571428571429 190h28" stroke="#a03c1c" stroke-width="3"/>
+<circle cx="302.8571428571429" cy="146" r="11" fill="#ffffff" stroke="#a03c1c" stroke-width="2.4"/>
+<path d="M291.8571428571429 137q-3 -15 11 -14q14 -1 11 14z" fill="#ffffff" stroke="#a03c1c" stroke-width="2.4"/>
+<path d="M287.8571428571429 180q0 -21 15 -21t15 21z" fill="#a03c1c"/>
+<text x="180.0" y="236.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="middle">냄비 6개에 요리사 6명</text>
+<text x="180.0" y="257.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">끓는 동안 서서 기다린다</text>
+<rect x="8.0" y="280.0" width="344.0" height="196.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="310.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">Web Function</text>
+<path d="M44.142857142857146 402h26v10q0 6 -6 6h-14q-6 0 -6 -6z" fill="#2f5f51"/><path d="M40.142857142857146 406h4M70.14285714285714 406h4M43.142857142857146 398h28" stroke="#2f5f51" stroke-width="3"/>
+<path d="M93.28571428571429 402h26v10q0 6 -6 6h-14q-6 0 -6 -6z" fill="#2f5f51"/><path d="M89.28571428571429 406h4M119.28571428571429 406h4M92.28571428571429 398h28" stroke="#2f5f51" stroke-width="3"/>
+<path d="M142.42857142857144 402h26v10q0 6 -6 6h-14q-6 0 -6 -6z" fill="#2f5f51"/><path d="M138.42857142857144 406h4M168.42857142857144 406h4M141.42857142857144 398h28" stroke="#2f5f51" stroke-width="3"/>
+<path d="M191.57142857142858 402h26v10q0 6 -6 6h-14q-6 0 -6 -6z" fill="#2f5f51"/><path d="M187.57142857142858 406h4M217.57142857142858 406h4M190.57142857142858 398h28" stroke="#2f5f51" stroke-width="3"/>
+<path d="M240.71428571428572 402h26v10q0 6 -6 6h-14q-6 0 -6 -6z" fill="#2f5f51"/><path d="M236.71428571428572 406h4M266.7142857142857 406h4M239.71428571428572 398h28" stroke="#2f5f51" stroke-width="3"/>
+<path d="M289.8571428571429 402h26v10q0 6 -6 6h-14q-6 0 -6 -6z" fill="#2f5f51"/><path d="M285.8571428571429 406h4M315.8571428571429 406h4M288.8571428571429 398h28" stroke="#2f5f51" stroke-width="3"/>
+<circle cx="180.0" cy="346" r="11" fill="#ffffff" stroke="#2f5f51" stroke-width="2.4"/>
+<path d="M169.0 337q-3 -15 11 -14q14 -1 11 14z" fill="#ffffff" stroke="#2f5f51" stroke-width="2.4"/>
+<path d="M165.0 380q0 -21 15 -21t15 21z" fill="#2f5f51"/>
+<path d="M57.142857142857146 392H302.8571428571429" stroke="#2f5f51" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="180.0" y="444.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="middle">냄비 6개에 요리사 1명</text>
+<text x="180.0" y="465.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">끓는 동안 다른 냄비를 본다</text>
+</svg>

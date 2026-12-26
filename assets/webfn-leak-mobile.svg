@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 544" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>전역 변수 하나를 두 요청이 함께 쓰면</title><desc>1. 제인의 요청이 전역 변수 currentUser에 제인을 적는다. 2. 제인의 요청이 DB를 기다리는 동안 같은 환경이 다음 요청을 받는다. 3. 카를로스의 요청이 같은 변수에 카를로스를 덮어쓴다. 4. 기다림이 끝난 제인의 요청이 변수를 읽어 카를로스의 정보를 제인에게 보낸다. 고치려면 값을 요청 안의 변수에 둔다.</desc><rect width="360" height="544" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">전역 변수 하나를 두 요청이 함께 쓰면</text>
+<text x="16.0" y="56.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">같은 실행 환경에서 0.2초 사이에 일어나는 일</text>
+<rect x="8.0" y="72.0" width="344.0" height="78.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="20.0" y="103.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="start">1. 제인의 요청</text>
+<text x="20.0" y="128.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">currentUser = 제인</text>
+<rect x="236.0" y="82.0" width="106.0" height="58.0" rx="10" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="289.0" y="105.0" font-size="13.5" fill="#5f615a" font-weight="normal" text-anchor="middle">전역 변수</text>
+<text x="289.0" y="127.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">제인</text>
+<path d="M60 150V162" stroke="#5f615a" stroke-width="2.4"/><path d="M60 170l-6 -10h12z" fill="#5f615a"/>
+<rect x="8.0" y="172.0" width="344.0" height="78.0" rx="10" fill="#f1efe9" stroke="#5f615a" stroke-width="2"/>
+<text x="20.0" y="203.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">2. 제인은 DB를 기다림</text>
+<text x="20.0" y="228.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">(그동안 다음 요청을 받음)</text>
+<rect x="236.0" y="182.0" width="106.0" height="58.0" rx="10" fill="#ffffff" stroke="#5f615a" stroke-width="1.6"/>
+<text x="289.0" y="205.0" font-size="13.5" fill="#5f615a" font-weight="normal" text-anchor="middle">전역 변수</text>
+<text x="289.0" y="227.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">제인</text>
+<path d="M60 250V262" stroke="#5f615a" stroke-width="2.4"/><path d="M60 270l-6 -10h12z" fill="#5f615a"/>
+<rect x="8.0" y="272.0" width="344.0" height="78.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="20.0" y="303.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="start">3. 카를로스의 요청</text>
+<text x="20.0" y="328.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">currentUser = 카를로스</text>
+<rect x="236.0" y="282.0" width="106.0" height="58.0" rx="10" fill="#ffffff" stroke="#7a5a00" stroke-width="1.6"/>
+<text x="289.0" y="305.0" font-size="13.5" fill="#5f615a" font-weight="normal" text-anchor="middle">전역 변수</text>
+<text x="289.0" y="327.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">카를로스</text>
+<path d="M60 350V362" stroke="#5f615a" stroke-width="2.4"/><path d="M60 370l-6 -10h12z" fill="#5f615a"/>
+<rect x="8.0" y="372.0" width="344.0" height="78.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="20.0" y="403.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">4. 제인에게 답함</text>
+<text x="20.0" y="428.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">currentUser를 읽어 보냄</text>
+<rect x="236.0" y="382.0" width="106.0" height="58.0" rx="10" fill="#ffffff" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="289.0" y="405.0" font-size="13.5" fill="#5f615a" font-weight="normal" text-anchor="middle">전역 변수</text>
+<text x="289.0" y="427.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">카를로스</text>
+<rect x="8.0" y="464.0" width="344.0" height="66.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="492.0" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">고치기: 요청 안의 변수(const user)에</text>
+<text x="180.0" y="515.0" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">두면 요청마다 따로 생긴다</text>
+</svg>

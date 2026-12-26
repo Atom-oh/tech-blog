@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>요리사 한 명이 김이 나는 냄비 네 개를 함께 보고 있는 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e4eadb"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#433425" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- cook -->
+    <path d="M112 176q0 -52 48 -52t48 52z" fill="#fffdf4"/>
+    <circle cx="160" cy="96" r="28" fill="#f3dccb"/>
+    <path d="M132 82q-14 -40 14 -40q14 -18 28 0q28 0 14 40z" fill="#fffdf4"/>
+    <path d="M150 96v4M170 96v4M152 110q8 6 16 0"/>
+    <path d="M160 132v30" stroke="#2f5f51"/>
+    <!-- stove -->
+    <path d="M22 236h276v40H22z" fill="#9fb5a6"/>
+    <path d="M56 256h8M122 256h8M190 256h8M256 256h8" stroke-width="8"/>
+    <!-- pots -->
+    <g fill="#c65f3b">
+      <path d="M34 196h52v32q0 8 -8 8H42q-8 0 -8 -8z"/>
+      <path d="M100 196h52v32q0 8 -8 8h-36q-8 0 -8 -8z"/>
+      <path d="M168 196h52v32q0 8 -8 8h-36q-8 0 -8 -8z"/>
+      <path d="M234 196h52v32q0 8 -8 8h-36q-8 0 -8 -8z"/>
+    </g>
+    <path d="M28 196h64M94 196h64M162 196h64M228 196h64" stroke-width="6"/>
+    <!-- steam -->
+    <path d="M60 180q-8 -9 0 -18t0 -18M260 180q-8 -9 0 -18t0 -18" stroke="#7f8d83"/>
+  </g>
+</svg>

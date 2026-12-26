@@ -1,0 +1,156 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'The same Express app on a Lambda Web Function and on an event function, both reachable only through one CloudFront distribution (IAM auth, OAC, distribution-scoped policies, app tokens).'
+Parameters:
+  Name: { Type: String, AllowedPattern: 're-23-[a-z0-9]{1,8}' }
+  CodeBucket: { Type: String }
+  CodeKey: { Type: String }
+  CodeVersion: { Type: String }
+  AppPublicKey: { Type: String, Description: 'Ed25519 public key (SPKI DER, base64). Not a secret.' }
+  ColdMarker: { Type: String, Default: '0', Description: 'Change it to give the event function fresh environments.' }
+Resources:
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${Name}-run'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement: [{ Effect: Allow, Principal: { Service: lambda.amazonaws.com }, Action: 'sts:AssumeRole' }]
+      Policies:
+        - PolicyName: own-logs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ['logs:CreateLogStream', 'logs:PutLogEvents']
+                Resource:
+                  - !GetAtt WebLogs.Arn
+                  - !GetAtt WebLocalLogs.Arn
+                  - !GetAtt EventLogs.Arn
+  WebLogs: { Type: AWS::Logs::LogGroup, Properties: { LogGroupName: !Sub '/aws/lambda/web/${Name}-web', RetentionInDays: 3 } }
+  WebLocalLogs: { Type: AWS::Logs::LogGroup, Properties: { LogGroupName: !Sub '/aws/lambda/web/${Name}-web.local', RetentionInDays: 3 } }
+  EventLogs: { Type: AWS::Logs::LogGroup, Properties: { LogGroupName: !Sub '/aws/lambda/${Name}-event', RetentionInDays: 3 } }
+
+  # ---- Web Function: function, immutable revision, endpoint
+  WebFunction: { Type: AWS::Lambda::WebFunction, Properties: { FunctionName: !Sub '${Name}-web' } }
+  Revision:
+    Type: AWS::Lambda::WebFunctionRevision
+    DependsOn: [WebFunction, WebLogs, WebLocalLogs]
+    Properties:
+      FunctionName: !Sub '${Name}-web'
+      BuildConfig:
+        CodeConfig: { S3Object: { Bucket: !Ref CodeBucket, Key: !Ref CodeKey, VersionId: !Ref CodeVersion } }
+        RuntimeConfig: { Runtime: nodejs24.x }
+      ServiceConfig:
+        ExecutionRoleArn: !GetAtt Role.Arn
+        TimeoutSeconds: 120                 # default 30 would cut the 90-second streams
+        MaxConcurrencyPerEnvironment: 64    # the default, written out
+        EnvironmentVariables: { APP_PUBLIC_KEY: !Ref AppPublicKey, APP_VERSION: v1 }
+        TelemetryConfig: { LoggingConfig: { SystemLogLevel: DEBUG } }   # DEBUG adds one record per request; use INFO in production
+  Endpoint:
+    Type: AWS::Lambda::WebFunctionEndpoint
+    Properties:
+      FunctionName: !Sub '${Name}-web'
+      EndpointName: prod
+      EndpointType: HomeRegion
+      AuthType: IamAuth                     # never ApplicationManaged: that endpoint would be public
+      RevisionWeights: [{ RevisionId: !GetAtt Revision.RevisionId, Weight: 100 }]
+  WebPolicy:
+    Type: AWS::Lambda::ResourcePolicy
+    Properties:
+      ResourceArn: !GetAtt WebFunction.FunctionArn
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: OnlyThisDistribution
+            Effect: Allow
+            Principal: { Service: cloudfront.amazonaws.com }
+            Action: lambda:InvokeWebFunctionEndpoint
+            Resource: !GetAtt Endpoint.EndpointArn
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+                aws:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+
+  # ---- Event function: same zip, one request per environment
+  EventFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: EventLogs
+    Properties:
+      FunctionName: !Sub '${Name}-event'
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      Handler: run.sh
+      MemorySize: 512
+      Timeout: 120
+      Role: !GetAtt Role.Arn
+      Code: { S3Bucket: !Ref CodeBucket, S3Key: !Ref CodeKey, S3ObjectVersion: !Ref CodeVersion }
+      Layers: [!Sub 'arn:${AWS::Partition}:lambda:${AWS::Region}:753240598075:layer:LambdaAdapterLayerArm64:30']
+      LoggingConfig: { LogFormat: JSON, SystemLogLevel: INFO }
+      Environment:
+        Variables:
+          AWS_LAMBDA_EXEC_WRAPPER: /opt/bootstrap
+          AWS_LWA_INVOKE_MODE: response_stream
+          AWS_LWA_REMOVE_BASE_PATH: /event
+          APP_PUBLIC_KEY: !Ref AppPublicKey
+          APP_VERSION: event
+          COLD_MARKER: !Ref ColdMarker
+  EventUrl:
+    Type: AWS::Lambda::Url
+    Properties: { TargetFunctionArn: !Ref EventFunction, AuthType: AWS_IAM, InvokeMode: RESPONSE_STREAM }
+  EventUrlPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref EventFunction
+      Action: lambda:InvokeFunctionUrl
+      Principal: cloudfront.amazonaws.com
+      SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+  EventInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref EventFunction
+      Action: lambda:InvokeFunction
+      Principal: cloudfront.amazonaws.com
+      SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+
+  # ---- The only public entry point
+  WebOac:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties: { OriginAccessControlConfig: { Name: !Sub '${Name}-web', OriginAccessControlOriginType: lambda, SigningBehavior: always-amz-auth, SigningProtocol: sigv4 } }
+  EventOac:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties: { OriginAccessControlConfig: { Name: !Sub '${Name}-event', OriginAccessControlOriginType: lambda, SigningBehavior: always, SigningProtocol: sigv4 } }
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      Tags: [{ Key: Project, Value: re-23 }]
+      DistributionConfig:
+        Enabled: true
+        Comment: !Ref Name
+        HttpVersion: http2
+        Origins:
+          - Id: web
+            DomainName: !GetAtt Endpoint.DomainName
+            OriginAccessControlId: !GetAtt WebOac.Id
+            CustomOriginConfig: { OriginProtocolPolicy: https-only, OriginSSLProtocols: [TLSv1.2], OriginReadTimeout: 60 }
+          - Id: event
+            DomainName: !Select [2, !Split ['/', !GetAtt EventUrl.FunctionUrl]]
+            OriginAccessControlId: !GetAtt EventOac.Id
+            CustomOriginConfig: { OriginProtocolPolicy: https-only, OriginSSLProtocols: [TLSv1.2], OriginReadTimeout: 60 }
+        DefaultCacheBehavior:
+          TargetOriginId: web
+          ViewerProtocolPolicy: https-only
+          AllowedMethods: [GET, HEAD]
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad          # Managed-CachingDisabled
+          OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac  # Managed-AllViewerExceptHostHeader
+        CacheBehaviors:
+          - TargetOriginId: event
+            PathPattern: /event/*
+            ViewerProtocolPolicy: https-only
+            AllowedMethods: [GET, HEAD]
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+Outputs:
+  Site: { Value: !Sub 'https://${Distribution.DomainName}' }
+  WebDomain: { Value: !GetAtt Endpoint.DomainName }
+  EventUrl: { Value: !GetAtt EventUrl.FunctionUrl }
+  RevisionId: { Value: !GetAtt Revision.RevisionId }
