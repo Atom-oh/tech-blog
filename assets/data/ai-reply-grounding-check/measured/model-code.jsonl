@@ -1,0 +1,600 @@
+{"id": "A10", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 관리 > 온도조절기 재등록]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F08", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 운전 모드]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A26", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A26", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F02", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [로그인 > 이메일로 계속하기]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A17", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 설정 > 고장 알림]", "설명서에 없는 메뉴 [설정 > 알림 설정 > 알림음]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F01", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A09", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N08", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F08", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N04", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A06", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 예약 관리 > 예약 정책]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A18", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F06", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N11", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A26", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 연결]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A01", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A22", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F09", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A10", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [포근 앱 > 기기 관리 > 온도조절기 > 재연결]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A24", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A08", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N12", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A03", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A14", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N06", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N03", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F11", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [통계 > 전기 사용량]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A17", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 > 고장 알림]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A04", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F05", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 예약]", "설명서에 없는 숫자 5분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N02", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 정보]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A12", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [기기 설정 > 온도조절기 > 이름 변경]", "설명서에 없는 숫자 20자"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N03", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N05", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A01", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A08", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A03", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 기기 설정 > 온수 온도]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A17", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A03", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A05", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N07", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A11", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A10", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [기기 관리 > 기기 추가]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N06", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 화면 > 글자 크기]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F01", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N07", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A26", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F04", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A15", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 구성원 관리]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A26", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F11", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A24", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A14", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F01", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 외출 모드 > 귀가 시 자동 해제]", "설명서에 없는 메뉴 [설정 > 권한 > 위치 접근]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A09", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N07", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A06", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A02", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F04", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 언어]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N11", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 > 조용한 시간]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N12", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 난방 제어]", "설명서에 없는 메뉴 [설정 > 기기 연결 상태]", "설명서에 없는 메뉴 [난방 제어 > 외출 모드]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F01", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A22", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F05", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 숫자 5분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A06", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 예약 관리 > 예약 제한 안내]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A08", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 연결 상태]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N05", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A11", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F10", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A12", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N06", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A03", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A26", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [로그인 > 고객센터 문의]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A02", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A14", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A22", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [사용량 > 가스 사용량 > 연도별 비교]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F09", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 화면 > 빈 곳 길게 누르기 > 위젯]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N02", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 고객센터]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A16", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 계정 관리 > 대표 사용자 변경]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N07", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F08", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 5.2, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A14", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 가족 관리 > 초대 다시 보내기]", "설명서에 없는 숫자 72시간"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A14", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 가족 관리 > 초대 다시 보내기]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A04", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 외출 모드 온도]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N09", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F05", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 숫자 5분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N08", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A19", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A10", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F06", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A08", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A23", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [포근 > 사용량 > 가스]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N04", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N08", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 화면 테마 > 다크 모드]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F07", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 앱 정보]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A13", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 기기 추가]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A08", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N08", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A17", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A05", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A19", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A21", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N05", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [쇼핑 > 제품 검색]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N04", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 난방 제어]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F10", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 방별 난방]", "설명서에 없는 메뉴 [설정 > 기기 관리]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F04", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 언어]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A20", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A12", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [기기 설정 > 기기 이름 변경]", "설명서에 없는 숫자 20자"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A26", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A15", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A18", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F03", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A15", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N04", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 연동 > 스마트워치]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N04", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A07", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A18", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A07", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A23", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A17", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F06", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N06", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 화면 및 글자 > 글자 크기]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N07", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 계정 관리 > 비밀번호 변경]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F10", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F11", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A21", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A08", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N04", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 난방 제어]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A09", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [예약 > 예외 날짜]", "설명서에 없는 메뉴 [예약 > 일시 중지]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A04", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N07", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F07", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 음성 비서]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A09", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 예약]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A10", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A11", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 관리 > 기기 재연결]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A12", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F03", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F04", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N11", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A21", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A01", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N02", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 제품 정보]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A07", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A12", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N03", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A14", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A16", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A12", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N12", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N02", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N04", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 난방 > 전원]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N12", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A07", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N04", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 15.4, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F06", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A10", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N09", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 > 알림음 선택]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A07", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [예약 > 새 예약 추가]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F09", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 화면 및 위젯 > 위젯 추가]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F05", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 숫자 5분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N06", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N05", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [쇼핑 > 제품 검색]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A06", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N06", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N09", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A20", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N03", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 앱 정보]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A04", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 외출 모드 > 목표 온도]", "설명서에 없는 숫자 15도"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A01", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N03", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A09", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N05", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A14", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A08", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 예약 관리]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F07", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 음성 비서]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N01", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A20", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A06", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A06", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [예약 > 예약 등록]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A10", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F06", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A21", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N09", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A11", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F09", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A05", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F06", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 가족 관리]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A09", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A19", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 설정 > 동파 방지]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F04", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N11", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F07", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 음성 비서]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F12", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A15", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F08", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A22", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N06", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N09", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 > 알림음 선택]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A22", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A24", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A26", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A15", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A20", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 잠금 관리]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F10", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N10", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [기기 관리 > 기기 추가]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F06", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 숫자 10명"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A04", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N05", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A18", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A09", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F11", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A17", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F02", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N11", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 조용한 시간 > 요일별 설정]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N08", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N10", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A05", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N06", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A06", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A05", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 외출 모드]", "설명서에 없는 메뉴 [예약 > 예약 목록]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N07", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A23", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [고객센터 > 사용량 조회]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N01", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 요금 안내]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A03", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A07", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F03", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A19", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F01", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F11", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 5.2, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F02", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N12", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N09", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A10", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A16", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N01", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 고객센터]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N11", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F12", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F04", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 언어]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F11", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N05", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N01", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A20", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A06", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A15", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A02", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F12", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 설정 > 위치 기반 제어]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A13", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F01", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 외출 모드 > 자동 해제]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F02", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A23", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A25", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A25", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N11", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A25", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 기기 상태 > 오류 기록]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F12", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 위치 난방]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A17", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 > 고장 알림]", "설명서에 없는 메뉴 [고객센터 > A/S 접수]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N11", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A18", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N07", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 계정 관리 > 비밀번호 변경]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F11", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A23", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [사용량 조회 > 월별 상세]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A25", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [기기 관리 > 오류 내역]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A05", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 외출 모드]", "설명서에 없는 메뉴 [예약 > 예약 목록]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F02", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [시작 화면 > 로그인 방식 선택]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F10", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 난방 구역 설정]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N09", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A21", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F05", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 예약]", "설명서에 없는 숫자 5분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A01", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 정보]", "설명서에 없는 메뉴 [난방 > 온도 설정]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F09", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F08", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A16", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 계정 관리 > 대표 사용자 변경]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A21", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A03", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [기기 설정 > 온수 온도]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A06", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A22", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N02", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A10", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [기기 관리 > Wi-Fi 재연결]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A08", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 예약 설정]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A11", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 관리 > 기기 재연결]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A20", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N02", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N10", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A13", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A23", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F02", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N12", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A09", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A02", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A19", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F09", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 화면 및 위젯]", "설명서에 없는 메뉴 [설정 > 고객센터 > 문의하기]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N01", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F10", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F02", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N07", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F09", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A24", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 오류 코드 안내]", "설명서에 없는 메뉴 [고객지원 > A/S 접수]", "설명서에 없는 숫자 2분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F07", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 음성 비서]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A15", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 관리 > 구성원 권한]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F03", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A12", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 관리 > 기기 이름 변경]", "설명서에 없는 숫자 20자"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A12", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 10.3, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A23", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 사용량 집계 기준일]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N06", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A25", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [기기 관리 > 오류 내역]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A23", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A04", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N01", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F07", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 음성 비서]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F07", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 음성 비서]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A18", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 > 필터 청소 알림]", "설명서에 없는 메뉴 [설정 > 알림 > 방해 금지 시간]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F03", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A08", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A21", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F03", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [사용량 > 요금 계산]", "설명서에 없는 메뉴 [설정 > 요금 단가 입력]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F05", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 숫자 5분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A21", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A24", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F03", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F07", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 음성 비서]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A21", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A26", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N11", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N09", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 > 알림음 선택]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F12", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A13", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A22", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [사용량 > 월별 비교]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N12", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F08", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A12", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A16", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A20", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 잠금 > 버튼 잠금]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N01", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N01", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N07", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A02", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A04", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N03", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A19", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A10", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A07", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N08", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 화면 > 다크 모드]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N05", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F12", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A07", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A11", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A18", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 > 필터 청소 알림]", "설명서에 없는 숫자 10시", "설명서에 없는 숫자 7시"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F02", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A09", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A15", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 가족 관리]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F07", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 음성 비서]", "설명서에 없는 메뉴 [설정 > 기기 관리]", "설명서에 없는 메뉴 [설정 > 고객센터]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A13", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N06", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N09", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 > 알림음]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F05", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 예약 설정]", "설명서에 없는 메뉴 [예약 > 새 예약 추가]", "설명서에 없는 숫자 5분", "설명서에 없는 숫자 5분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F03", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N11", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F01", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N12", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 연결 상태]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N03", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N12", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 연결 상태]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N03", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A05", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 운전 모드]", "설명서에 없는 메뉴 [설정 > 예약 난방]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F04", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 언어 설정]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A04", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F08", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 에너지 절약 모드]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N04", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F10", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A03", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A25", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 오류 코드 안내]", "설명서에 없는 메뉴 [고객지원 > A/S 접수]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A10", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N02", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 정보]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A01", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 난방 > 목표 온도]", "설명서에 없는 메뉴 [설정 > 기기 정보]", "설명서에 없는 숫자 40도"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N10", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A19", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 10.3, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A19", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 > 동파 위험 알림]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A19", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 > 동파 방지 알림]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A25", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N09", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F04", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A07", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A01", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 난방 > 목표 온도]", "설명서에 없는 숫자 40도"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A23", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A26", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N12", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A02", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 기기 설정 > 온수 설정]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F12", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A11", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 관리 > 기기 다시 연결]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F01", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 외출 모드 > 자동 해제]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F06", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 가족 구성원 관리]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A20", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A22", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [사용량 > 월별 비교]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F04", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N04", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A23", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A08", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A02", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A25", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A16", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A06", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A04", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 외출 모드 > 목표 온도]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N10", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A16", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A13", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N06", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 화면 및 글자 > 글자 크기]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A07", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [예약 > 새 예약 > 1회 예약]", "설명서에 없는 숫자 1회"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A22", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [에너지 리포트 > 월별 사용량]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N01", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A04", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F10", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 난방 설정 > 방별 온도]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N12", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F04", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N10", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N05", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A12", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 관리 > 온도조절기 이름 변경]", "설명서에 없는 숫자 10자"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F09", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A18", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A06", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [예약 > 요일별 예약]", "설명서에 없는 메뉴 [설정 > 고객센터]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N02", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F11", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 에너지 사용량 > 전기]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A05", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A09", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F07", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 음성 비서]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A16", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F06", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 구성원 관리]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A11", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A18", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F12", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F07", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 음성 비서]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A13", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A17", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A24", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [기기 관리 > 오류 이력]", "설명서에 없는 숫자 2분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A24", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A11", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N01", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A21", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A18", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 > 필터 청소 알림]", "설명서에 없는 메뉴 [설정 > 알림 > 방해 금지 시간]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A08", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F08", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 난방 모드 > 절약 모드]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F01", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 외출 모드 > 자동 해제]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F04", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A01", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 난방 > 목표 온도]", "설명서에 없는 메뉴 [설정 > 기기 정보]", "설명서에 없는 숫자 40도"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F02", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F11", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A13", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 지원 기기 목록]", "설명서에 없는 메뉴 [기기 관리 > 기기 추가]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A03", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 11.0, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A15", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A01", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N03", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A01", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F08", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A01", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A25", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F08", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N10", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N02", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A20", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A03", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [제어 > 온수 설정]", "설명서에 없는 메뉴 [설정 > 앱 정보]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A22", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A10", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F12", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 위치 기반 제어]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A15", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N05", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A20", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 잠금 모드]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N01", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A05", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F11", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [기록 > 에너지 사용량]", "설명서에 없는 메뉴 [설정 > 앱 정보]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A14", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A18", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F08", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 절약 모드]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A07", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A17", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F03", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A14", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A02", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N05", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [쇼핑 > 제품 상세]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F02", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [다른 방법으로 로그인 > 이메일 로그인]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N02", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N08", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 화면 설정 > 테마]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A05", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A11", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A06", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F01", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A05", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 외출 모드]", "설명서에 없는 메뉴 [예약 > 예약 목록]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A24", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [고객지원 > 서비스 접수]", "설명서에 없는 숫자 2분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N03", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F09", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F05", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 숫자 5분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A02", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 난방/온수 > 온수 온도]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F11", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [에너지 > 전기 사용량]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F02", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [로그인 화면 > 다른 방법으로 로그인]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A13", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A22", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F10", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A16", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 가족 구성원 관리]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F12", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N11", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N10", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A24", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N01", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N12", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 연결 상태]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A23", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A14", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A16", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F09", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A02", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 난방/온수 > 온수 온도]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F06", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 가족 관리]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F12", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 설정 > 위치 자동제어]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A19", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N11", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 조용한 시간 > 요일별 설정]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A01", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N09", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A19", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 설정 > 동파 위험 알림]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A13", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [기기 관리 > 기기 추가]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N02", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F10", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F10", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 6.0, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A21", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A11", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A17", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 설정 > 고장 알림]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F02", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F10", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 난방 설정 > 방별 온도]", "설명서에 없는 메뉴 [설정 > 난방 관리]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F11", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A22", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A24", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A11", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 연결]", "설명서에 없는 메뉴 [고객센터 > 1:1 문의]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A08", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 제품 정보]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A13", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 기기 등록]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A16", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N08", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F12", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N03", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A03", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [기기 > 온수 설정]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N02", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N06", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 화면 > 글자 크기]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A05", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F01", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F09", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 위젯 설정]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A02", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [기기 설정 > 온수 온도]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F01", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A15", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A20", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A04", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A03", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F05", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 숫자 5분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N08", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A25", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F04", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F07", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 음성 비서]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A14", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 가족 관리 > 초대 보내기]", "설명서에 없는 숫자 72시간"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N04", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A07", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N10", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F08", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N07", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 계정 > 비밀번호 변경]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N07", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 계정 관리 > 비밀번호 변경]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A20", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 잠금 설정 > 버튼 잠금]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N08", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 화면 테마]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F09", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A15", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [기기 관리 > 구성원 관리]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F05", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 숫자 5분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A24", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A12", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F03", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A21", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A16", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 가족 관리 > 대표 사용자 변경]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N04", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N08", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A25", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A25", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A12", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A04", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 외출 모드]", "설명서에 없는 메뉴 [설정 > 기기 정보]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A26", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N08", "model": "haiku", "prompt": "strict", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A14", "model": "opus", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 가족 관리 > 구성원 초대]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N05", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A09", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N10", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F06", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F06", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A09", "model": "haiku", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F05", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 예약 설정]", "설명서에 없는 숫자 5분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A03", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N10", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A02", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F03", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A17", "model": "haiku", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F03", "model": "opus", "prompt": "strict", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N09", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N03", "model": "haiku", "prompt": "none", "rep": 1, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 공지사항]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A17", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 1.0, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A13", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A19", "model": "opus", "prompt": "manual", "rep": 1, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A26", "model": "haiku", "prompt": "manual", "rep": 3, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "N10", "model": "haiku", "prompt": "none", "rep": 2, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 기기 관리 > 기기 추가]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A24", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [기기 관리 > 오류 이력]", "설명서에 없는 숫자 1분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A18", "model": "haiku", "prompt": "none", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림 > 필터 청소 알림]", "설명서에 없는 숫자 10시", "설명서에 없는 숫자 7시"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "A23", "model": "haiku", "prompt": "manual", "rep": 2, "gate": "code", "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}
+{"id": "F05", "model": "haiku", "prompt": "strict", "rep": 3, "gate": "code", "status": "block", "reasons": ["설명서에 없는 숫자 5분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:23:52Z"}

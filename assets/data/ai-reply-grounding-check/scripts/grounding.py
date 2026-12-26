@@ -18,6 +18,8 @@ HAIKU, OPUS = "jp.anthropic.claude-haiku-5-5", "anthropic.claude-opus-5-5"   # �
 REGION = {HAIKU: "ap-northeast-1", OPUS: "ap-northeast-2"}
 MENU = re.compile(r"\[[^\[\]]+ > [^\[\]]+\]")
 NUMBER = re.compile(r"(?<![-\w.])\d+(?:\.\d+)?\s?(?:GHz|만 원|퍼센트|시간|개월|[도분초시일년월주명대건개자바원번회%])")   # PG-200 같은 모델명은 제외
+DENIAL = re.compile(r"않|없|못|모르|알 수")                                     # "모른다, 없다"는 말
+POLITE = re.compile(r"안녕|감사|죄송|불편|답답|놀라|양해|확인|연락|답변|안내|전달|문의|도와|알려|물어")
 
 RULES = """당신은 고객 답변을 내보내기 전에 사실을 확인하는 검사자입니다.
 답변의 모든 문장(A1, A2, ...)을 빠짐없이 한 번씩 아래 설명서와 대조합니다. 설명서 밖의 지식은 쓰지 않습니다.
@@ -81,8 +83,18 @@ def schema(ids):
     return {"type": "object", "additionalProperties": False, "required": ["rows"], "properties": {"rows": {"type": "array", "items": row}}}
 
 
-def decide(manual, reply, rows):
-    """모델이 적은 표를 코드가 판정한다. 모든 문장이 표에 있고 모든 주장에 근거가 있을 때만 통과."""
+def mislabeled(row, sentence):
+    """근거 없이 넘어가는 두 표시(unknown, courtesy)는 문장의 생김새로 한 번 더 확인한다."""
+    if row["verdict"] != "none":
+        return True
+    if row["kind"] == "unknown":
+        return not DENIAL.search(sentence)
+    return not POLITE.search(sentence) or bool(MENU.search(sentence) or NUMBER.search(sentence))
+
+
+def decide(manual, reply, rows, recheck=True):
+    """모델이 적은 표를 코드가 판정한다. 모든 문장이 표에 있고 모든 주장에 근거가 있을 때만 통과.
+    recheck=False는 처음 고정한 규칙이다(unknown과 courtesy 표시를 그대로 믿음)."""
     parts = sentences(reply)
     if not parts or sorted(r["n"] for r in rows) != list(range(1, len(parts) + 1)):
         return result("error", ["표에 빠지거나 겹친 문장이 있음"])
@@ -93,6 +105,8 @@ def decide(manual, reply, rows):
         if any(e not in manual for e in r["evidence"]):
             return result("error", [f"없는 근거 번호: {r['evidence']}"])
         if r["kind"] != "fact":
+            if recheck and mislabeled(r, s):
+                bad.append(f"근거 없이 넘어가려 함({r['kind']}): {s}")
             continue
         if r["verdict"] != "supported" or not r["evidence"]:
             bad.append(f"근거 없음({r['verdict']}): {s}")

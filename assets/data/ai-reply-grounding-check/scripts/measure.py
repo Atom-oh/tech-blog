@@ -9,6 +9,7 @@
 import json
 import os
 import random
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -87,8 +88,17 @@ def usage(u):
     return {k: u.get(k, 0) for k in ("inputTokens", "outputTokens", "cacheReadInputTokens", "cacheWriteInputTokens")}
 
 
+def redact(text):
+    """공개할 기록에서 계정 ID, ARN, 가드레일 ID를 가린다."""
+    text = re.sub(r"arn:aws[^\s\"',]*", "<ARN>", text)
+    text = re.sub(r"\b\d{12}\b", "<계정>", text)
+    for v in ENV.values():
+        text = text.replace(v, "<가드레일>")
+    return text
+
+
 def slim(out):
-    out = dict(out)
+    out = {**out, "reasons": [redact(r) for r in out["reasons"]]}
     if out.get("usage"):
         out["usage"] = usage(out["usage"])
     return out
@@ -179,7 +189,7 @@ def faults():
             if "error" in seen:
                 raise seen["error"]
             return seen["value"]
-        return {"id": c["id"], "side": s, "fault": kind, "observed": type(seen["error"]).__name__ + ": " + str(seen["error"])[:90].replace(acct, "<계정>") if "error" in seen else seen["value"],
+        return {"id": c["id"], "side": s, "fault": kind, "observed": redact(f"{type(seen['error']).__name__}: {seen['error']}")[:90] if "error" in seen else seen["value"],
                 "loose": loose(replay), "catch_only": catch_only(replay), "need_proof": need_proof(replay), "at": now()}
     pool([(k, i) for k in kinds for i in ids], one, OUT / "faults.jsonl")
 

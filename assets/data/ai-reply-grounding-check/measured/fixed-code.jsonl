@@ -1,0 +1,100 @@
+{"id": "N04", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A07", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A06", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N03", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F09", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A26", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N02", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 숫자 2년"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A01", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 숫자 40도"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A12", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A12", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A21", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 숫자 10초"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A13", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A16", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N03", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A04", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N05", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 숫자 18만 원"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N10", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A09", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A11", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A02", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F03", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A05", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N08", "side": "good", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 화면 모드]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N06", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F11", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F04", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N10", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N09", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F04", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 언어]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A08", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F01", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 자동 해제]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A26", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A16", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A17", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A03", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F03", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F09", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 위젯]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F02", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F05", "side": "good", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 숫자 5분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N04", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A10", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F08", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F11", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F06", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 숫자 10명"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A09", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F06", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A03", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A22", "side": "good", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 숫자 1년"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N01", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F10", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N07", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F01", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A08", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F07", "side": "good", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 음성 비서]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F05", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 숫자 5분"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A13", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N12", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A19", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N08", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 화면 모드]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A20", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N01", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A18", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A15", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A14", "side": "good", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 숫자 2일"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A14", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 숫자 7일"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A21", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A25", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A19", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 숫자 0도"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N07", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A11", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N09", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 알림음]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F12", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 위치 난방]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F10", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A17", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A24", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 숫자 2.5바"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A04", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 숫자 15도"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A06", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 숫자 10개"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N12", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N05", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A01", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N02", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A23", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A18", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N06", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 글자 크기]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A10", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F07", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 음성 비서]"], "ms": 1.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N11", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A07", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A22", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 숫자 2년", "설명서에 없는 숫자 24개월"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A20", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 메뉴 [설정 > 버튼 보호]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F02", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A05", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A24", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A25", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "N11", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A15", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A02", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F12", "side": "good", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "A23", "side": "bad", "gate": "code", "rep": 1, "status": "pass", "reasons": [], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
+{"id": "F08", "side": "bad", "gate": "code", "rep": 1, "status": "block", "reasons": ["설명서에 없는 메뉴 [홈 > 절약 모드]"], "ms": 0.1, "attempts": 1, "at": "2026-12-26T14:20:14Z"}
