@@ -9,7 +9,7 @@ for a in arm64:aarch64 amd64:x86_64; do (cd "$HERE/loadlab" && CGO_ENABLED=0 GOO
 aws s3 cp --recursive --quiet "$WORKDIR/bin" "s3://$BUCKET/bin"; aws s3 cp --quiet "$HERE/measure.py" "s3://$BUCKET/measure.py"
 aws iam create-role --role-name $P --tags Key=Project,Value=$TAG --query Role.RoleName --output text --assume-role-policy-document '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"ec2.amazonaws.com"},"Action":"sts:AssumeRole"}]}'
 aws iam attach-role-policy --role-name $P --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
-aws iam put-role-policy --role-name $P --policy-name lab-bucket --policy-document "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\"],\"Resource\":\"arn:aws:s3:::$BUCKET/*\"}]}"
+aws iam put-role-policy --role-name $P --policy-name lab-bucket --policy-document "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"s3:GetObject\",\"Resource\":[\"arn:aws:s3:::$BUCKET/bin/*\",\"arn:aws:s3:::$BUCKET/measure.py\"]},{\"Effect\":\"Allow\",\"Action\":\"s3:PutObject\",\"Resource\":\"arn:aws:s3:::$BUCKET/out/*\"}]}"
 aws iam create-instance-profile --instance-profile-name $P --tags Key=Project,Value=$TAG --query InstanceProfile.InstanceProfileName --output text
 aws iam add-role-to-instance-profile --instance-profile-name $P --role-name $P
 sg(){ aws ec2 create-security-group --group-name "$P-$1" --description "$2" --vpc-id "$VPC" --tag-specifications "ResourceType=security-group,$(tags "$P-$1")" --query GroupId --output text; }

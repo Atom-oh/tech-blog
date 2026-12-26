@@ -35,7 +35,7 @@ class Lab:
         self.o, self.out, self.rng = o, open(o.out, "a", buffering=1), random.Random(o.seed)
         self.stat_url = o.stat or f"http://{o.server}:8080/stat"
         self.web = ["-url", o.url, "-raw"] if o.url else ["-url", f"http://{o.server}:8080"]
-        self.local = str(HERE / "loadlab")
+        b = HERE / "loadlab"; self.local = str(b / "loadlab" if b.is_dir() else b)      # the lab copies the binary next to this file; in the repository it is built inside loadlab/
         self.me = subprocess.Popen([self.local, "stat", "-addr", "127.0.0.1:9101"], stdout=subprocess.DEVNULL)
         time.sleep(1)
 

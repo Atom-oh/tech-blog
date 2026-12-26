@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Turn the per-server step logs into one summary. Usage: summarize.py <out dir with *.r.jsonl> <launch.txt> [cloudwatch.jsonl] > summary.json
+"""Turn the per-server step logs into one summary. Usage: summarize.py <out dir with *.r.jsonl> <launch.txt> <ssm-events.jsonl> [cloudwatch.jsonl] > summary.json
 Rules (what is excluded, what counts as different, "held CPU") are the ones fixed in plan.md."""
 import json, re, statistics as st, sys
+from datetime import datetime
 from pathlib import Path
 
 PRICE = {"m7g.xlarge": .2006, "m8g.xlarge": .22068, "m9g.xlarge": .24056, "m7i.xlarge": .2478}      # Seoul, Linux on-demand, USD per hour, 2026-12-26
 med = st.median
 rng = lambda v: {"median": round(med(v), 4), "min": round(min(v), 4), "max": round(max(v), 4), "n": len(v)}
+
+
+def r_warm(r): return 3 if r["kind"] == "calibrate" else 5 if r["kind"] in ("max", "max-fewer-clients", "overload-open") else 10
 
 
 def interp(pts, x):
@@ -15,7 +19,19 @@ def interp(pts, x):
         if x0 <= x <= x1 and x1 > x0: return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
 
 
-def main(out, launch, cw=None):
+def scale_out(folder):
+    ts = lambda x: datetime.fromisoformat(x.replace("Z", "+00:00")).timestamp(); rows = []
+    for f in sorted(Path(folder).glob("scale-out-*.txt")):
+        t = f.read_text(); g = lambda p: ts(re.search(p, t)[1])
+        if "FIRST_ANSWER" not in t: continue
+        t0 = g(r"(\S+) LOAD"); rows.append({"round": f.stem[10:], "metric": re.search(r"metric=(\S+)", t)[1] if "metric=" in t else "ASGAverageCPUUtilization",
+            "alarm_s": round(g(r"At (\S+) a monitor alarm") - t0, 1), "launch_s": round(g(r"SECOND_LAUNCH (\S+)") - t0, 1), "answer_s": round(g(r"FIRST_ANSWER\s+(\S+)") - t0, 1)})
+    return rows
+
+
+def main(out, launch, events, cw=None):
+    busy = {}      # when management commands ran on either machine of a pair
+    for v in map(json.loads, Path(events).read_text().splitlines()): busy.setdefault(v["server"], []).append((datetime.fromisoformat(v["start"]).timestamp(), datetime.fromisoformat(v["end"]).timestamp(), v["on"]))
     servers = {}
     for l in Path(launch).read_text().splitlines():
         m = re.match(r"\S+ (\S+) (\S+) (ap-\S+) .*?seed=(\d+)(.*)", l)
@@ -30,8 +46,10 @@ def main(out, launch, cw=None):
             if r["kind"] == "max" and (r["server"]["cpu"] < 95 or r["server"]["iowait"] > 2): why = "server CPU is not the bottleneck"
             if g > 90: why = "generator too busy"
             if r["mode"] == "open" and r["work"] == "web" and r["server"]["cpu"] <= 90 and r["lag_p99_ms"] > 1: why = "requests left late"
+            hit = [w for a, b, w in busy.get(name, []) if b - a >= 1 and a < r["start"] + r["seconds"] and b > r["start"] - r_warm(r)]
+            if hit: why = "management command on the " + " and ".join(sorted(set(hit), reverse=True))
             if r["errors"] or r["ena"]: flags.append({"server": name, "kind": r["kind"], "work": r["work"], "target": r["target_cpu"], "errors": r["errors"], "ena": r["ena"]})
-            if why: excluded.append({"server": name, "kind": r["kind"], "work": r["work"], "target": r["target_cpu"], "why": why}); continue
+            if why: excluded.append({"server": name, "kind": r["kind"], "work": r["work"], "target": r["target_cpu"], "why": why, "p99": round(r["p99_ms"], 2)}); continue
             data.setdefault(s["type"], {}).setdefault(r["work"], {}).setdefault(name, []).append(r)
     res = {"throughput": {}, "curve": {}, "held_cpu": {}, "share_at_cpu": {}, "ramp": [], "overload": [], "smt": {}, "excluded": excluded, "flags": flags, "connect_ms": {t: rng(v) for t, v in connect.items()}}
     for t, works in data.items():
@@ -80,6 +98,7 @@ def main(out, launch, cw=None):
                     for x in rows:
                         if x["kind"] == "level" and x["start"] - 1 <= r["minute"] and r["minute"] + 60 <= x["start"] + x["seconds"] + 1: d.append({"type": t, "server": r["server"], "target": x["target_cpu"], "guest": x["server"]["cpu"], "cloudwatch": round(r["cpu"], 2)})
         res["cloudwatch"] = d
+    res["scale_out"] = scale_out(Path(launch).parent)
     print(json.dumps(res, ensure_ascii=False, indent=1))
 
 

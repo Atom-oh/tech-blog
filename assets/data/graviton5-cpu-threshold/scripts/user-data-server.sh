@@ -16,7 +16,10 @@ max_parallel_workers_per_gather = 0
 C
 echo 'host bench bench samenet scram-sha-256' >> $D/pg_hba.conf
 systemctl start postgresql
-sudo -u postgres psql -c "CREATE ROLE bench LOGIN PASSWORD '__PASSWORD__'" -c 'CREATE DATABASE bench OWNER bench'
+sudo -u postgres psql <<'C'
+CREATE ROLE bench LOGIN PASSWORD '__PASSWORD__';
+CREATE DATABASE bench OWNER bench;
+C
 sudo -u postgres pgbench -i -q -s 50 bench
 sudo -u postgres psql bench -c 'CREATE EXTENSION pg_prewarm' -c "SELECT pg_prewarm('pgbench_accounts'), pg_prewarm('pgbench_accounts_pkey')" -c 'GRANT SELECT ON ALL TABLES IN SCHEMA public TO bench' -c CHECKPOINT
 # Two vCPUs of one core against two cores, with the web work of this experiment

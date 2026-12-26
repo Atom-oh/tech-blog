@@ -5,8 +5,9 @@ say(){ echo "$(date -u +%FT%TZ) $*" | tee -a "$L"; }
 gone(){ local l=$1 c=$2 o i; shift 2; for i in $(seq 60); do o=$("$@" 2>&1) || { grep -q "$c" <<<"$o" && { say "$l NOT_FOUND ($c)"; return; }; }; sleep 5; done; say "$l STILL PRESENT: ${o:0:200}"; fail=1; }
 none(){ local l=$1 o i; shift; for i in $(seq 60); do o=$("$@" --output text 2>&1) && [ -z "$o" ] && { say "$l none"; return; }; sleep 5; done; say "$l REMAINING: ${o:0:200}"; fail=1; }
 tagged(){ [ "$("$@" --output text 2>/dev/null)" = "$TAG" ]; }      # is this same-named thing really ours?
-afor i in $(aws ec2 describe-placement-groups --filters "$F" --query 'PlacementGroups[].GroupName' --output text); do aws ec2 delete-placement-group --group-name "$i"; done
-sgs(){ aws autoscaling describe-auto-scaling-groups --filters "$F" --query 'AutoScalingGroups[].AutoScalingGroupName' "$@"; }
+for i in $(aws ec2 describe-metric-categories --output json 2>/dev/null | grep -o 'mc-[0-9a-f]*' | sort -u); do      # no tag filter here, so ask for each one's tag; an older AWS CLI does not know this command, and then none was created either
+  tagged aws ec2 describe-tags --filters "Name=resource-id,Values=$i" --query "Tags[?Key=='Project'].Value | [0]" && aws ec2 delete-metric-category --metric-category-id "$i" >/dev/null; done
+asgs(){ aws autoscaling describe-auto-scaling-groups --filters "$F" --query 'AutoScalingGroups[].AutoScalingGroupName' "$@"; }
 for g in $(asgs --output text); do aws autoscaling delete-auto-scaling-group --auto-scaling-group-name "$g" --force-delete; done
 live(){ aws ec2 describe-instances --filters "$F" Name=instance-state-name,Values=pending,running,shutting-down,stopping,stopped --query 'Reservations[].Instances[].InstanceId' "$@"; }
 ids=$(live --output text); [ -z "$ids" ] || { say "terminate $(wc -w <<<"$ids") servers"; aws ec2 terminate-instances --instance-ids $ids >/dev/null; }
