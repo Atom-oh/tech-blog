@@ -26,7 +26,7 @@
    "R22": "right",
    "R23": "right",
    "R24": "right",
-   "R25": "missing",
+   "R25": "right",
    "R26": "missing",
    "R27": "right",
    "R28": "right"
@@ -455,13 +455,6 @@
   }
  },
  "changed_by_hand": [
-  {
-   "run": "low/spec-01",
-   "rule": "R25",
-   "model": "right",
-   "final": "missing",
-   "why": "보고서 칸이 일곱 자리라는 형식만 있음. 같은 내용을 없음으로 판정한 다른 아홉 벌과 같은 기준"
-  },
   {
    "run": "low/spec-01",
    "rule": "R26",

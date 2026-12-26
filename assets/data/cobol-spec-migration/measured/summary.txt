@@ -24,3 +24,8 @@ spec - direct: +0.00 cases, p=1.0000
 spec - review: -0.20 cases, p=1.0000
 review - direct: +0.20 cases, p=1.0000
 docs-only - spec: +0.00 cases, p=1.0000
+
+causes, low, direct+spec+review: 113 {'sign lost': 34, 'report field': 31, 'untouched bytes': 30, 'tax field': 16, 'empty master': 2}
+spec/direct: seconds x1.53 output tokens x1.60
+review, first turn only: mean 23.8
+API price: runs 17.89 + judge about 4.36 (guess: each call like a medium docs-only run) = 22.25 USD; one direct 0.16, one spec 0.24

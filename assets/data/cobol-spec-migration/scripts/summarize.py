@@ -3,6 +3,7 @@
 
 usage: summarize.py collect OUT.jsonl RUNS_DIR [RUNS_DIR...]
        summarize.py report RUNS.jsonl
+       summarize.py extra MEASURED_DIR      causes, time and token ratios, API-price conversion
 """
 import json
 import random
@@ -70,8 +71,49 @@ def report(path):
                 print(f"{x} - {y}: {sum(a) / len(a) - sum(b) / len(b):+.2f} cases, p={permutation(a, b):.4f}")
 
 
+# USD per million tokens (input, output, cached input), public price pages read on 2026-12-26.
+PRICE = {"claude": (2, 10, .1), "gemini": (1.5, 7.5, .075)}
+JUDGE_CALLS = 17  # 15 documents, 1 pilot, 1 that timed out; their tokens were not recorded
+CAUSE = {"b04": "sign lost", "b06": "sign lost", "b07": "sign lost", "b09": "report field", "b11": "report field",
+         "b20": "empty master", "b24": "report field", "b26": "untouched bytes"}
+
+
+def cause(case, files):
+    """Grouped by input case and by which files differ; one example of each pair was read field by field."""
+    if case == "b12":
+        return "sign lost" if "ACCTOUT" in files else "report field"
+    if case == "b28":
+        return "tax field" if "ACCTOUT" in files else "report field"
+    return CAUSE[case]
+
+
+def cost(r):
+    i, o, c = PRICE[r["model"].split("-")[0]]
+    u = r["turns"][-1]["usage"]
+    return (u["input_tokens"] * i + u["output_tokens"] * o + u["cache_read_tokens"] * c) / 1e6
+
+
+def extra(folder):
+    load = lambda n: [json.loads(line) for line in (Path(folder) / n).read_text().splitlines()]
+    runs = load("runs.jsonl")
+    pick = lambda level, m: [r for r in runs if r["model"].endswith(level) and r["method"] == m]
+    mean = lambda f, rs: sum(map(f, rs)) / len(rs)
+    n = Counter(cause(k.split("/")[1][:3], v) for m in ORDER[:3] for r in pick("low", m) for k, v in r["different"].items())
+    print("causes, low, direct+spec+review:", sum(n.values()), dict(n.most_common()))
+    spec, direct = pick("low", "spec"), pick("low", "direct")
+    out = lambda r: r["turns"][-1]["usage"]["output_tokens"]
+    print(f"spec/direct: seconds x{mean(lambda r: r['seconds'], spec) / mean(lambda r: r['seconds'], direct):.2f}"
+          f" output tokens x{mean(out, spec) / mean(out, direct):.2f}")
+    first = [int(r["first_turn"]["boundary"].split("/")[0]) if "first_turn" in r else int(r["same"]["boundary"].split("/")[0]) for r in pick("low", "review")]
+    print(f"review, first turn only: mean {sum(first) / len(first):.1f}")
+    judge = JUDGE_CALLS * mean(cost, pick("medium", "docs-only"))
+    total = sum(map(cost, runs + load("change.jsonl") + load("pilot.jsonl")))
+    print(f"API price: runs {total:.2f} + judge about {judge:.2f} (guess: each call like a medium docs-only run) = {total + judge:.2f} USD;"
+          f" one direct {mean(cost, direct):.2f}, one spec {mean(cost, spec):.2f}")
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "collect":
         collect(sys.argv[2], sys.argv[3:])
     else:
-        report(sys.argv[2])
+        {"report": report, "extra": extra}[sys.argv[1]](sys.argv[2])

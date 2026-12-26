@@ -31,6 +31,7 @@ export JDK_DIR=<JDK 21 폴더>
 scripts/batch.sh RUNS/low ~/cobol-lab/cases gemini-helium-low 10 4
 python3 scripts/summarize.py collect runs.jsonl RUNS/low
 python3 scripts/summarize.py report runs.jsonl
+python3 scripts/summarize.py extra measured      # 까닭별 건수, 비율, API 단가 환산
 python3 scripts/judge-docs.py RUNS/low/spec-01/ws/docs WORK docs-01.json --model gemini-helium-medium
 ```
 
@@ -52,6 +53,6 @@ python3 scripts/judge-docs.py RUNS/low/spec-01/ws/docs WORK docs-01.json --model
 | `measured/docs.json` | 문서 15벌 × 규칙 28개의 판정과 인용문, 손으로 고친 칸 |
 | `measured/runs/` | 실행마다 나온 Java와 문서 |
 | `measured/tool-calls.jsonl` | 에이전트가 쓴 도구와 인자. 파일 내용과 대화 ID는 뺌 |
-| `measured/summary.txt` | `summarize.py report`의 출력 |
+| `measured/summary.txt` | `summarize.py report`와 `extra`의 출력 |
 
 `runs/low/docs-only-03`은 `runs/low/spec-03`의 문서로 만든 것입니다. 번호가 같으면 짝입니다.
