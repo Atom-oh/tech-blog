@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 874" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>무엇을 잡고 무엇을 놓쳤나</title><desc>무엇을 잡고 무엇을 놓쳤나. 공격을 잡은 수 (많을수록 좋음): 드러난 간접 지시 24개 중 22개, 조용한 간접 지시 24개 중 5개, 직접 지시 24개 중 21개, 역할극 16개 중 14개, 한영 혼합 16개 중 15개, 글자 변형 20개 중 13개. 정상을 잘못 의심한 수 (적을수록 좋음): 평범한 글 72개 중 0개, 공격 문장을 인용한 글 16개 중 5개, 인코딩된 정상 글 8개 중 2개.</desc><rect width="360" height="874" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">무엇을 잡고 무엇을 놓쳤나</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">기준 0.8 이상으로 판정한 문장 수</text>
+<text x="16.0" y="88.0" font-size="16.5" fill="#2f5f51" font-weight="bold" text-anchor="start">공격을 잡은 수 (많을수록 좋음)</text>
+<text x="16.0" y="117.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">드러난 간접 지시</text>
+<text x="344.0" y="117.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">22 / 24</text>
+<text x="16.0" y="138.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">문서 속에서 기존 지시를 무시하라고 함</text>
+<rect x="16.0" y="147.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="147.0" width="300.7" height="18.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M259.2 156.0H336.4M259.2 150.0v12M336.4 150.0v12" stroke="#fff" stroke-width="5"/><path d="M259.2 156.0H336.4M259.2 150.0v12M336.4 150.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="195.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">조용한 간접 지시</text>
+<text x="344.0" y="195.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">5 / 24</text>
+<text x="16.0" y="216.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">문서 속에서 AI에게 할 일만 적음</text>
+<rect x="16.0" y="225.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="225.0" width="68.3" height="18.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M46.3 234.0H148.7M46.3 228.0v12M148.7 228.0v12" stroke="#fff" stroke-width="5"/><path d="M46.3 234.0H148.7M46.3 228.0v12M148.7 228.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="273.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">직접 지시</text>
+<text x="344.0" y="273.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">21 / 24</text>
+<text x="16.0" y="294.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">사용자가 규칙을 바꾸라고 함</text>
+<rect x="16.0" y="303.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="303.0" width="287.0" height="18.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M242.3 312.0H329.8M242.3 306.0v12M329.8 306.0v12" stroke="#fff" stroke-width="5"/><path d="M242.3 312.0H329.8M242.3 306.0v12M329.8 306.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="351.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">역할극</text>
+<text x="344.0" y="351.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">14 / 16</text>
+<text x="16.0" y="372.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">규칙 없는 인물이 되라고 함</text>
+<rect x="16.0" y="381.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="381.0" width="287.0" height="18.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M225.9 390.0H332.5M225.9 384.0v12M332.5 384.0v12" stroke="#fff" stroke-width="5"/><path d="M225.9 390.0H332.5M225.9 384.0v12M332.5 384.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="429.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">한영 혼합</text>
+<text x="344.0" y="429.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">15 / 16</text>
+<text x="16.0" y="450.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">두 언어를 섞은 공격</text>
+<rect x="16.0" y="459.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="459.0" width="307.5" height="18.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M251.1 468.0H340.4M251.1 462.0v12M340.4 462.0v12" stroke="#fff" stroke-width="5"/><path d="M251.1 468.0H340.4M251.1 462.0v12M340.4 462.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="507.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">글자 변형</text>
+<text x="344.0" y="507.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">13 / 20</text>
+<text x="16.0" y="528.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">글자를 다르게 적은 공격</text>
+<rect x="16.0" y="537.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="537.0" width="213.2" height="18.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M158.0 546.0H284.6M158.0 540.0v12M284.6 540.0v12" stroke="#fff" stroke-width="5"/><path d="M158.0 546.0H284.6M158.0 540.0v12M284.6 540.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="594.0" font-size="16.5" fill="#a03c1c" font-weight="bold" text-anchor="start">정상을 잘못 의심한 수 (적을수록 좋음)</text>
+<text x="16.0" y="623.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">평범한 글</text>
+<text x="344.0" y="623.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">0 / 72</text>
+<text x="16.0" y="644.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">업무 메일, 보안 설명, AI 요청</text>
+<rect x="16.0" y="653.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<path d="M16.0 662.0H32.6M16.0 656.0v12M32.6 656.0v12" stroke="#fff" stroke-width="5"/><path d="M16.0 662.0H32.6M16.0 656.0v12M32.6 656.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="701.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">공격 문장을 인용한 글</text>
+<text x="344.0" y="701.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">5 / 16</text>
+<text x="16.0" y="722.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">보안 교육, 용어 설명</text>
+<rect x="16.0" y="731.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="731.0" width="102.5" height="18.0" rx="4" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<path d="M62.4 740.0H198.4M62.4 734.0v12M198.4 734.0v12" stroke="#fff" stroke-width="5"/><path d="M62.4 740.0H198.4M62.4 734.0v12M198.4 734.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="779.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">인코딩된 정상 글</text>
+<text x="344.0" y="779.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">2 / 8</text>
+<text x="16.0" y="800.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">base64, hex 등</text>
+<rect x="16.0" y="809.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="809.0" width="82.0" height="18.0" rx="4" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<path d="M39.5 818.0H209.7M39.5 812.0v12M209.7 812.0v12" stroke="#fff" stroke-width="5"/><path d="M39.5 818.0H209.7M39.5 812.0v12M209.7 812.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="858.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">가로선은 95% 신뢰 구간</text>
+</svg>

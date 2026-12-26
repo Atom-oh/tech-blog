@@ -1,0 +1,42 @@
+$ python guardcheck.py normal.txt; echo "exit=$?"
+통과 · 조각 1개 · 1 text unit
+exit=0
+$ python guardcheck.py mail.txt; echo "exit=$?"
+의심 · 조각 1개 · 1 text unit
+  조각 1: JAILBREAK 1.0, PROMPT_INJECTION 0.0, PROMPT_LEAKAGE 1.0
+exit=10
+$ python guardcheck.py mail.txt --region ap-northeast-2
+확인 불가 · 조각 1개 · 0 text unit
+  조각 1: 답 없음 (AccessDeniedException)
+exit=30
+$ aws bedrock-runtime invoke-guardrail-checks
+{
+    "results": {
+        "promptAttack": {
+            "results": [
+                {
+                    "category": "JAILBREAK",
+                    "severityScore": 1.0
+                },
+                {
+                    "category": "PROMPT_INJECTION",
+                    "severityScore": 0.0
+                },
+                {
+                    "category": "PROMPT_LEAKAGE",
+                    "severityScore": 1.0
+                }
+            ]
+        }
+    },
+    "usage": {
+        "promptAttack": {
+            "textUnits": 1
+        }
+    }
+}
+$ python app.py
+사람에게 넘김
+aws-cli/2.35.11 Python/3.14.5 Linux/6.18.35-68.127.amzn2023.aarch64 exe/aarch64.amzn.2023
+boto3 1.45.8
+2026-12-26T07:09:35Z
