@@ -106,7 +106,7 @@ testing과 그 저장소를 쓰는 파생 배포판도 한때 영향받는 버�
 
 <details><summary>그림의 결과를 표로 보기</summary><table><thead><tr><th scope="col">대상</th><th scope="col">Run Command</th><th scope="col">Inventory</th><th scope="col">Inspector SBOM</th></tr></thead><tbody><tr><th scope="row">S1 Ubuntu 26.10, 영향 버전</th><td>찾음</td><td>찾음</td><td>볼 수 없음</td></tr><tr><th scope="row">S2 Ubuntu 26.10, 수정판</th><td>없음 맞음</td><td>없음 맞음</td><td>볼 수 없음</td></tr><tr><th scope="row">S3 Ubuntu 24.04에 첫 영향 버전</th><td>찾음</td><td>찾음</td><td>찾음</td></tr><tr><th scope="row">S4 Debian 13에 끝 영향 버전</th><td>찾음</td><td>찾음</td><td>찾음</td></tr><tr><th scope="row">S5 Ubuntu 26.04, 안전한 버전</th><td>없음 맞음</td><td>없음 맞음</td><td>없음 맞음</td></tr><tr><th scope="row">S6 cronie-anacron, 이름만 비슷</th><td>없음 맞음</td><td>없음 맞음</td><td>없음 맞음</td></tr><tr><th scope="row">S7 목록 수집 뒤 꺼진 서버</th><td>볼 수 없음</td><td>찾음</td><td>볼 수 없음</td></tr><tr><th scope="row">S8 설치 직후 꺼진 서버</th><td>볼 수 없음</td><td>놓침</td><td>볼 수 없음</td></tr><tr><th scope="row">S9 SSM Agent가 없는 서버</th><td>볼 수 없음</td><td>볼 수 없음</td><td>4회째부터 찾음</td></tr></tbody></table><table><thead><tr><th scope="col">대상</th><th scope="col">Inspector SBOM</th><th scope="col">Syft</th><th scope="col">Pod imageID</th></tr></thead><tbody><tr><th scope="row">I1 Debian sid, 영향 버전</th><td>볼 수 없음</td><td>찾음</td><td>찾음</td></tr><tr><th scope="row">I2 Ubuntu 26.10, 영향 버전</th><td>볼 수 없음</td><td>찾음</td><td>찾음</td></tr><tr><th scope="row">I3 Ubuntu 26.10, 수정판</th><td>볼 수 없음</td><td>없음 맞음</td><td>없음 맞음</td></tr><tr><th scope="row">I4 Debian 13, 안전한 버전</th><td>없음 맞음</td><td>없음 맞음</td><td>없음 맞음</td></tr><tr><th scope="row">I5 cronie-anacron, 이름만 비슷</th><td>없음 맞음</td><td>없음 맞음</td><td>없음 맞음</td></tr><tr><th scope="row">I6 실행 중, 태그가 옮겨 감</th><td>찾음</td><td>찾음</td><td>찾음</td></tr><tr><th scope="row">I7 I6의 태그를 물려받음</th><td>없음 맞음</td><td>없음 맞음</td><td>실행 안 함</td></tr><tr><th scope="row">I8 같은 태그, 영향 버전</th><td>찾음</td><td>찾음</td><td>찾음</td></tr><tr><th scope="row">I9 같은 태그, 패키지 없음</th><td>없음 맞음</td><td>없음 맞음</td><td>없음 맞음</td></tr><tr><th scope="row">I10 파일만 복사, DB 있음</th><td>놓침</td><td>놓침</td><td>놓침</td></tr><tr><th scope="row">I11 파일만 복사, DB 없음</th><td>놓침</td><td>볼 수 없음</td><td>볼 수 없음</td></tr><tr><th scope="row">I12 ECR에만 있고 실행 안 함</th><td>찾음</td><td>찾음</td><td>실행 안 함</td></tr><tr><th scope="row">I13 멀티 아키텍처, 영향 버전</th><td>볼 수 없음</td><td>찾음</td><td>찾음</td></tr></tbody></table></details>
 
-표를 읽는 법은 간단합니다. **노란 칸은 다른 방법으로 채우고, 빨간 칸은 조심해야 합니다.** 빨간 칸은 도구가 정상으로 답했는데 틀린 곳입니다.
+그림을 읽는 법은 간단합니다. **노란 칸은 다른 방법으로 채우고, 빨간 칸은 조심해야 합니다.** 빨간 칸은 도구가 정상으로 답했는데 틀린 곳입니다.
 
 | 방법 | 볼 수 있는 대상 | 찾음 / 놓침 / 볼 수 없음 | 찾는 시간 | 설치 뒤 보일 때까지 |
 |---|---|---|---|---|
@@ -233,7 +233,7 @@ S1  Ubuntu 26.10   INACTIVE  UNSUPPORTED_OS
 I1, I2, S1에 이 CVE로 나온 finding: 0건
 ```
 
-다른 대상도 0건이었지만, 탐지 대상 플랫폼이 아니거나 아직 새로 스캔되지 않은 때라 놓쳤다는 증거는 아닙니다. [지원 OS 목록](https://docs.aws.amazon.com/inspector/latest/user/supported.html)에도 두 OS가 없습니다. 지원하지 않는 OS는 SBOM 보고서에서도 **빠졌다는 표시 없이** 빠집니다. 파일 수를 세어 보기 전에는 알 수 없습니다. 멀티 아키텍처의 묶음 자체는 `UNSUPPORTED_MEDIA_TYPE`, 그 안의 Debian sid 이미지는 `UNSUPPORTED_OS`였습니다.
+I13도 I1과 같은 Debian sid라 지원되지 않아 0건이었습니다. 나머지 대상도 0건이었지만, 탐지 대상 플랫폼이 아니거나 아직 새로 스캔되지 않은 때라 놓쳤다는 증거는 아닙니다. [지원 OS 목록](https://docs.aws.amazon.com/inspector/latest/user/supported.html)에도 두 OS가 없습니다. 지원하지 않는 OS는 SBOM 보고서에서도 **빠졌다는 표시 없이** 빠집니다. 파일 수를 세어 보기 전에는 알 수 없습니다. 멀티 아키텍처의 묶음 자체는 `UNSUPPORTED_MEDIA_TYPE`, 그 안의 Debian sid 이미지는 `UNSUPPORTED_OS`였습니다.
 
 반면 지원하는 OS의 서버와 이미지에서는 이름과 버전으로 잘 찾았습니다. CVE 번호는 필요 없었습니다. Inspector의 SBOM을 쓸 때는 **지원하지 않아 빠진 대상부터** 확인하세요.
 
@@ -272,7 +272,7 @@ python3 -I find-package.py --name anacron --range '>=2.3-46,<2.3-53.1' \
 
 합계에는 멀티 아키텍처의 자식 이미지, Pod, EKS의 시스템 Pod까지 들어 있습니다. 5번 모두 답이 같았고 25초~28초 걸렸습니다. 다섯 방법 중 하나만 썼다면 놓치거나 빠뜨렸을 S8, S9, I10, I11이 모두 "확인 불가"로 남았습니다.
 
-규칙은 하나입니다. **최근에 모은 목록이 있고 거기에 없을 때만 "없음"이라고 답합니다.** 꺼진 서버, 권한 부족, 조회 실패, 패키지 기록이 없는 이미지는 모두 이유와 함께 "확인 불가"입니다. 이 규칙은 가짜 명령으로 [시험](https://github.com/Atom-oh/tech-blog/blob/main/tests/test_find_package.py)했고, 버전 비교는 실제 dpkg와 rpm의 답 761쌍과 맞춰 봤습니다. 필요한 권한은 [README](/assets/data/backdoored-package-locator/README.md)에 있습니다.
+규칙은 하나입니다. **최근에 모은 목록이 있고 거기에 없을 때만 "없음"이라고 답합니다.** 꺼진 서버, 권한 부족, 조회 실패, 패키지 기록이 없는 이미지는 모두 이유와 함께 "확인 불가"입니다. 측정한 뒤에 `--file`이 살피는 폴더를 넓혔고, 실험 이미지의 판정은 그대로입니다. 이 규칙은 가짜 명령으로 [시험](https://github.com/Atom-oh/tech-blog/blob/main/tests/test_find_package.py)했고, 버전 비교는 실제 dpkg와 rpm의 답 761쌍과 맞춰 봤습니다. 필요한 권한은 [README](/assets/data/backdoored-package-locator/README.md)에 있습니다.
 
 남는 틈도 있습니다. 스크립트는 **지금 자격 증명의 계정과 리전 하나만** 봅니다. 계정과 리전이 여럿이면 그만큼 반복해야 합니다. 서버의 "없음"은 **적힌 수집 시각까지만** 맞습니다. 방금 설치된 것까지 보려면 Run Command로 직접 물어야 합니다. 이미지에서 다른 레지스트리의 것은 내려받을 권한이 있어야 읽습니다.
 
@@ -284,7 +284,7 @@ python3 -I find-package.py --name anacron --range '>=2.3-46,<2.3-53.1' \
 <figure class="diagram" id="fig-order">
   <a href="/assets/pkgfind-order.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/pkgfind-order-mobile.svg" width="360" height="1078">
-    <img class="pkgfind-figure" src="/assets/pkgfind-order.svg" width="960" height="510" loading="lazy" alt="찾는 시간 중앙값. Pod imageID 대조(Pod 11개, SBOM이 이미 있음) 0.9초, 범위 0.9초~0.9초. Run Command(켜진 서버 6대) 2.3초, 범위 2.3초~2.3초. Inventory 조회(서버 9대, 이미 모인 목록) 4.8초, 범위 2.7초~8.4초. Syft(이미지 13개) 6.6초, 범위 6.5초~6.8초. Inspector SBOM(서버와 이미지, 보고서 3개) 4분 59초, 범위 4분 45초~5분 10초. 조회 순서. 1. 실행 중인 Pod: imageID로 Syft 실행, 태그로 찾지 않음. 2. 켜진 서버: Run Command로 직접 조회, 방금 설치한 것도 보임. 3. 답이 없는 서버: Inventory의 마지막 목록, 꺼진 서버는 '없음'이 아님. 4. ECR의 나머지 이미지: 모든 digest에 Syft 실행, 태그 없는 이미지 포함. 5. 남은 '확인 불가': 담당자를 정해 직접 확인, 0이 될 때까지.">
+    <img class="pkgfind-figure" src="/assets/pkgfind-order.svg" width="960" height="510" loading="lazy" alt="찾는 시간 중앙값. Pod imageID 대조(Pod 11개, SBOM이 이미 있음) 0.9초, 범위 0.9초~0.9초. Run Command(켜진 서버 6대와 노드 2대) 2.3초, 범위 2.3초~2.3초. Inventory 조회(서버 9대, 이미 모인 목록) 4.8초, 범위 2.7초~8.4초. Syft(이미지 13개) 6.6초, 범위 6.5초~6.8초. Inspector SBOM(서버와 이미지, 보고서 3개) 4분 59초, 범위 4분 45초~5분 10초. 조회 순서. 1. 실행 중인 Pod: imageID로 Syft 실행, 태그로 찾지 않음. 2. 켜진 서버: Run Command로 직접 조회, 방금 설치한 것도 보임. 3. 답이 없는 서버: Inventory의 마지막 목록, 꺼진 서버는 '없음'이 아님. 4. ECR의 나머지 이미지: 모든 digest에 Syft 실행, 태그 없는 이미지 포함. 5. 남은 '확인 불가': 담당자를 정해 직접 확인, 0이 될 때까지.">
   </picture></a>
   <figcaption>왼쪽은 찾는 시간만 잰 값입니다. 목록이 모이기까지의 지연은 들어 있지 않습니다. <a href="/assets/pkgfind-order.svg">데스크톱 그림 확대</a> · <a href="/assets/pkgfind-order-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -297,7 +297,7 @@ python3 -I find-package.py --name anacron --range '>=2.3-46,<2.3-53.1' \
 4. **ECR의 나머지 이미지.** 지금은 돌지 않아도 다음 배포에 쓰일 수 있습니다. 태그 없는 이미지까지 봅니다.
 5. **남은 "확인 불가".** 대상마다 담당자를 정합니다. 이 목록이 0이 돼야 조사가 끝납니다.
 
-이 순서를 **계정과 리전마다** 반복합니다. 2번과 3번 사이, 대답하지 않은 서버를 골라내는 명령은 이렇습니다. [check-package.sh](/assets/data/backdoored-package-locator/scripts/host/check-package.sh)는 패키지 DB를 읽기만 합니다.
+이 순서를 **계정과 리전마다** 반복합니다. 2번과 3번 사이, 대답하지 않은 서버를 골라내는 명령은 이렇습니다. [check-package.sh](/assets/data/backdoored-package-locator/scripts/host/check-package.sh)는 패키지 DB를 읽기만 합니다. 3번은 리전의 모든 EC2와 견주므로, 태그가 없어서 묻지 않은 서버도 함께 나옵니다. EKS 노드에 이 태그가 없다면 노드의 태그로 한 번 더 물으세요.
 
 ```bash
 # 2번: 태그로 고른 서버에 묻기
@@ -306,7 +306,8 @@ CID=$(aws ssm send-command --document-name AWS-RunShellScript \
   --targets Key=tag:Env,Values=prod --parameters file://params.json \
   --query Command.CommandId --output text)
 
-# 잠시 뒤: 답 읽기. version이 비어 있으면 설치되지 않은 것
+# 잠시 뒤: 답 읽기. status가 not-installed일 때만 "없음".
+# DB를 읽지 못하면 unknown이고 명령도 실패로 끝나 3번에 남는다
 aws ssm list-command-invocations --command-id "$CID" --details --output json |
   jq -r '.CommandInvocations[] | [.InstanceId, .Status, .CommandPlugins[0].Output] | @tsv'
 
@@ -334,7 +335,7 @@ comm -23 \
 | 문서와 기록으로만 확인한 것 | 사건의 경위, 영향 범위, 공격 조건, 배포판의 수정 시각 |
 | 추정한 것 | Inspector 서버 목록의 최대 지연 3시간(서버의 타이머 설정에서), 비용 |
 | 제 판단 | 조회 순서 |
-| 확인하지 못한 것 | 진짜 백도어 패키지로 시험했을 때의 차이, CVE 번호가 없던 시간의 Inspector 동작, 서버 수백 대와 이미지 수천 개에서의 시간, 다른 스캐너, Fargate, Windows, 다른 리전 |
+| 확인하지 못한 것 | 진짜 백도어 패키지로 시험했을 때의 차이, CVE 번호가 없던 시간의 Inspector 동작, 8장의 명령을 실제 서버에 보낸 결과(측정에는 같은 방식의 `measure.py`를 썼고, 자원을 지운 뒤 정리한 이 명령은 컨테이너와 가짜 응답으로만 확인), 서버 수백 대와 이미지 수천 개에서의 시간, 다른 스캐너, Fargate, Windows, 다른 리전 |
 
 **이름과 버전만 같은 빈 패키지로 실험했습니다.** 패키지 DB를 읽는 방법에는 같은 조건이지만, 파일 내용을 보고 백도어를 찾는 도구를 시험한 것은 아닙니다.
 

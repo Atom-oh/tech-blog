@@ -19,6 +19,7 @@ python3 -I scripts/find-package.py --name anacron --range '>=2.3-46,<2.3-53.1' \
 - `--file 이름`을 주면 이미지에서 패키지 기록 없이 들어간 실행 파일도 확인 불가로 알립니다. 이름을 바꾸거나 실행 권한이 없는 파일은 찾지 못합니다.
 - **지금 자격 증명의 계정과 리전 하나만** 봅니다. 계정과 리전마다 다시 실행하세요. EKS 노드에 설치된 패키지는 `--servers`로 봅니다. `--kube-context`는 Pod의 이미지만 봅니다.
 - 필요한 권한: `ec2:DescribeInstances`, `ssm:DescribeInstanceInformation`, `ssm:ListInventoryEntries`, `ecr:DescribeRepositories`, `ecr:DescribeImages`, `ecr:BatchGetImage`, `ecr:GetDownloadUrlForLayer`, `ecr:GetAuthorizationToken`, Kubernetes의 Pod와 Node 읽기.
+- 본문 8장처럼 Run Command로 직접 물으려면 `ssm:SendCommand`와 `ssm:ListCommandInvocations`도 필요합니다. `SendCommand`는 **서버에서 명령을 실행하는 권한**이라 읽기 권한이 아닙니다. 대상 태그와 문서(`AWS-RunShellScript`)로 좁혀서 주세요.
 
 ## 실험을 다시 하려면
 
@@ -64,5 +65,7 @@ python3 summarize.py "$OUT" > summary.json
 | `dpkg-not-installed.txt`, `string-vs-dpkg.txt`, `version-order.tsv`, `anacron-versions.txt` | 본문의 명령 출력과 버전 비교 |
 | `servers-after.txt` | 측정이 끝난 뒤 서버마다 확인한 패키지와 만든 이 |
 | `teardown.txt` | 자원 삭제와 확인 기록 |
+
+비용은 약 2달러로 추정합니다(청구서로 확인하지 않음). Inspector 이미지 첫 스캔 $0.11 × 9개가 약 $1.0, EKS 1.2시간 $0.12, 노드 2대와 서버 9대가 약 $0.2, NAT 전송(약 5GB로 가정) $0.3, 볼륨과 나머지가 $0.1 미만입니다. 지원되지 않는 이미지 6개에도 스캔 비용이 붙는다면 약 $0.7이 더해집니다.
 
 `WORKDIR`에는 계정 정보가 들어 있으니 공개하기 전에 가리세요: `ACCOUNT_ID=$EXPECTED_ACCOUNT python3 sanitize.py "$WORKDIR/out" <대상 폴더>`. 그림은 `python3 render.py ../measured/summary.json <출력 폴더>`로 다시 만듭니다.
