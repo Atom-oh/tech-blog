@@ -1,4 +1,4 @@
-# CloudWatch 지표 AWS/Bedrock-AgentCore, 2시간 합계 (합계, 표본 수). 2026-12-26 08:05 UTC쯤 조회. ledger에는 정답표 300회 말고도 동시 환불 50회와 연결 확인 호출이 들어 있다
+# CloudWatch 지표 AWS/Bedrock-AgentCore, 2시간 합계 (합계, 표본 수). 2026-12-26 07:58 UTC쯤 조회. ledger에는 정답표 300회 말고도 동시 환불 50회와 연결 확인 호출이 들어 있다
 AllowDecisions re-12-deny ENFORCE AuthorizeAction [(181.0, 181.0)]
 AllowDecisions re-12-deny - AuthorizeAction [(181.0, 181.0)]
 AllowDecisions re-12-broken ENFORCE AuthorizeAction [(15.0, 15.0)]
@@ -36,3 +36,4 @@ MismatchErrors {'TargetResource': 're-12-deny', 'OperationName': 'AuthorizeActio
 MismatchErrors {'OperationName': 'AuthorizeAction', 'PolicyEngine': 're_12_deny', 'PolicyEnforcementMode': 'ACTIVE'} [45]
 PolicyMismatch {'Policy': 're_12_deny_small_refund', 'TargetResource': 're-12-deny', 'OperationName': 'AuthorizeAction', 'PolicyEngine': 're_12_deny'} [45]
 PolicyMismatch {'Policy': 're_12_deny_small_refund', 'TargetResource': 're-12-deny', 'OperationName': 'AuthorizeAction'} [45]
+MismatchErrors {'TargetResource': 're-12-ledger', 'OperationName': 'AuthorizeAction', 'PolicyEnforcementMode': 'ACTIVE'} [45]

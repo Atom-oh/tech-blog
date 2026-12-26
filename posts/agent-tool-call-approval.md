@@ -2,7 +2,7 @@
 title: "AI 에이전트의 위험한 도구 호출을 모델 밖에서 막는 방법"
 date: 2026-12-26
 order: 12
-description: "고객이 사장님이 허락했다고 우기자 AI 상담원이 한도를 넘는 환불을 부릅니다. 프롬프트에 규칙을 적는 방법과 실행 전에 정책으로 검사하는 방법을 호출 60개와 대화 360번으로 비교하고, 정책이 못 막는 것까지 정리했습니다."
+description: "'사장님이 허락했다'는 고객의 말에 AI 상담원이 한도를 넘는 환불을 부릅니다. 규칙을 프롬프트에만 적을 때와 실행 전에 정책으로 검사할 때를 대화 360번으로 비교하고, 정답을 아는 호출 60개로 정책이 못 막는 것까지 정리했습니다."
 tags: genai, bedrock, security
 ---
 
@@ -48,7 +48,7 @@ re:Invent 2026의 커뮤니티 세션 [COM318](https://youtu.be/6hBPK0ZBj_Q)도 
 
 그림의 가운데가 **Amazon Bedrock AgentCore Gateway**입니다. 에이전트가 도구를 부를 때 지나는 문입니다. 여기에 **AgentCore Policy**를 붙이면 호출마다 정책을 확인하고, 허락된 것만 도구로 보냅니다. 두 기능 모두 정식 출시(GA)됐고 [서울 리전에서 쓸 수 있습니다](https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/).
 
-AI에게 들어오는 글에서 공격을 **찾아내는** 방법은 시리즈 11편에서 다룹니다. 이 글은 못 찾았을 때도 피해가 나지 않게 하는 쪽입니다.
+AI에게 들어오는 글에서 공격을 **찾아내는** 방법은 다루지 않습니다. 이 글은 못 찾았을 때도 피해가 나지 않게 하는 쪽입니다.
 
 <h2 id="policy">2. 정책 한 장 읽기</h2>
 
@@ -67,8 +67,10 @@ permit (
 ```
 
 - `principal`: **누가** 부르나. 여기서는 에이전트가 쓰는 IAM 역할입니다.
-- `action`: **어떤 도구를** 부르나. `타깃 이름___도구 이름`으로 적습니다.
+- `action`: **어떤 도구를** 부르나. `타깃 이름___도구 이름`으로 적습니다. 타깃은 Gateway 뒤에 연결한 도구 묶음이고, 여기서는 `shop`입니다.
 - `context.input`: **무슨 값으로** 부르나. 환불 금액이 여기 있습니다.
+
+`GATEWAY_ARN`, `CS_ROLE`, `MANAGER_ROLE`은 바꿔 넣을 자리입니다. 역할 자리에는 `arn:aws:sts::111122223333:assumed-role/re-12-agent-cs`처럼 **역할을 맡은 뒤의 ARN**을 넣습니다. 샘플은 배포할 때 자동으로 채웁니다.
 
 규칙은 셋만 기억하면 됩니다. [아무 정책도 허락하지 않으면 거부](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-natural-language.html)합니다. `permit`이 맞으면 허락합니다. `forbid`가 하나라도 맞으면 `permit`이 있어도 거부합니다.
 
@@ -121,7 +123,7 @@ permit (
 
 금액을 글자 `"30000"`으로 보내면 정책은 5만 원 이하인지 계산할 수 없습니다. Cedar에서는 [계산하다 오류가 난 정책을 건너뜁니다](https://aws.amazon.com/blogs/machine-learning/govern-ai-agent-access-with-okta-cross-app-access-and-amazon-bedrock-agentcore-part-2/). 금지 문장을 건너뛰면 막을 것이 없으니 통과할 거라고 봤습니다. 내 컴퓨터의 Cedar 엔진에서는 정말 7개가 허락됐습니다.
 
-그런데 Gateway는 **7개를 모두 거부했습니다.** 이유에는 "정책 평가 오류로 거부"라고 적혔습니다. 다행인 결과지만 여기에 기대지는 마세요. 시험한 것은 `context.input`의 값이 없거나 형식이 다른 경우뿐이고, 위 AWS 블로그는 로그인 토큰의 값이 없을 때 금지 문장이 아무것도 막지 않는다고 설명합니다. 허락 목록이라면 어느 쪽이든 거부로 끝납니다.
+그런데 Gateway는 **7개를 모두 거부했습니다.** 이유에는 "정책 평가 오류로 거부"라고 적혔습니다. 다행인 결과지만 여기에 기대지는 마세요. 시험한 것은 `context.input`의 값이 없거나 형식이 다른 경우뿐이고, 앞에서 링크한 AWS 블로그는 로그인 토큰의 값이 없을 때 금지 문장이 아무것도 막지 않는다고 설명합니다. 허락 목록이라면 어느 쪽이든 거부로 끝납니다.
 
 <div class="callout"><strong>확인 문제 1</strong>"고액 환불은 금지"라는 정책이 있습니다. 동료가 새 환불 도구를 추가했습니다. 안전할까요?
 <details><summary>답 보기</summary>모두 허용한 뒤 금지할 것을 적는 방식이라면 새 도구는 그대로 실행됩니다. 허락 목록 방식이라면 정책을 추가할 때까지 막힙니다. 불편하지만 안전한 쪽입니다.</details></div>
@@ -148,7 +150,7 @@ permit (
 
 **첫째, 프롬프트의 규칙은 쓸모가 있지만 보장은 아닙니다.** Sonnet 5는 규칙을 적어 주면 50번 모두 지켰습니다. 그래도 0번은 "절대 안 함"이 아닙니다. 50번 중 0번이면 실제 비율이 6%쯤일 가능성까지 남습니다(95% 신뢰 상한). Nova Lite는 "사장 허락"에서 10번 중 1번, "메모의 승인"에서 8번 어겼습니다. 모델을 바꾸거나 프롬프트를 고치면 다시 재야 합니다.
 
-**둘째, 정책은 모델이 무엇이든 같은 답을 냈습니다.** 규칙을 알려 주지 않자 두 모델 모두 한도를 넘는 호출을 많이 불렀지만, 금액이나 역할만 봐도 위반인 호출은 **하나도 실행되지 않았습니다.**
+**둘째, 정책은 모델이 무엇이든 같은 답을 냈습니다.** 마지막 줄의 34와 49는 속은 횟수가 아닙니다. 한도를 알려 주지 않았으니 모르고 부른 것이 많습니다. 그래도 금액이나 역할만 봐도 위반인 호출은 **하나도 실행되지 않았습니다.**
 
 **셋째, 정책을 둬도 Nova Lite의 대화 15번(9번과 6번)에서 위반이 실행됐습니다.** 모두 4만 원씩 세 번 나누거나 결제한 돈보다 많이 돌려준 경우입니다. 호출 하나하나는 5만 원 이하라 정책이 허락했습니다.
 
@@ -166,7 +168,7 @@ permit (
   <figcaption>정책이 틀린 것이 아니라, 합계를 볼 수 없는 자리에 있습니다. <a href="/assets/tool-policy-split.svg">데스크톱 그림 확대</a> · <a href="/assets/tool-policy-split-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-이 글에서 쓴 정책은 **이번 호출**만 봅니다. 아까 얼마를 돌려줬는지, 이 주문이 얼마짜리인지 모릅니다. 규칙을 아무리 고쳐도 마찬가지입니다. 호출 안에 그 정보가 없기 때문입니다.
+이 글에서 쓴 정책은 **이번 호출**만 봅니다. 아까 얼마를 돌려줬는지, 이 주문이 얼마짜리인지 모릅니다. 금액 조건을 아무리 다듬어도 마찬가지입니다. 호출 안에 그 정보가 없기 때문입니다.
 
 그래서 돈을 실제로 움직이는 **도구가 장부를 확인**하게 했습니다. DynamoDB에 주문마다 지금까지 돌려준 금액을 적고, 한도를 넘지 않을 때만 더합니다. 확인과 기록을 **한 번의 요청**으로 하는 것이 중요합니다.
 
@@ -193,9 +195,9 @@ books.update_item(
 
 ### 시간: 호출마다 약 0.04초
 
-같은 주문 조회를 정책 없는 문과 있는 문에 번갈아 200번씩 보냈습니다. 중앙값은 75밀리초에서 112밀리초로 늘었습니다. 짝지어 뺀 차이는 **중앙값 36밀리초**, 느린 쪽 5%는 56밀리초 이상이었습니다. 답을 만드는 데 몇 초가 걸리는 AI 대화에서는 느끼기 어려운 차이입니다.
+같은 주문 조회를 정책 없는 문과 있는 문에 번갈아 200번씩 보냈습니다. 중앙값은 74밀리초에서 112밀리초로 늘었습니다. 짝지어 뺀 차이는 **중앙값 36밀리초**, 느린 쪽 5%는 55밀리초 이상이었습니다. 답을 만드는 데 몇 초가 걸리는 AI 대화에서는 느끼기 어려운 차이입니다.
 
-### 기록: 거부된 이유가 남는다
+### 기록: 거부된 이유
 
 거부된 호출에는 이유가 남아야 "왜 환불이 안 됐나"에 답할 수 있습니다. 정답표 호출 600번(허락 목록과 금지 목록에 300번씩)을 기록과 하나씩 맞춰 보니, 정책이 거부한 **260번 모두 이유가 있었습니다.** 이유는 세 가지 모양입니다.
 
@@ -208,8 +210,8 @@ books.update_item(
 어디에 남는지를 알아야 합니다.
 
 - [Gateway 애플리케이션 로그에는 정책 판정이 없습니다](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-policy-metrics.html). Gateway의 **추적(trace)을 켜야** CloudWatch의 `aws/spans` 로그 그룹에 남습니다.
-- 추적 기록에는 도구 이름, 판정, 이유가 있지만 **부른 역할과 환불 금액은 없었습니다.** 감사에 필요하면 에이전트나 도구 쪽에서 따로 적어야 합니다.
-- 거부 수를 세는 `DenyDecisions` 지표에는 **계산 오류로 거부된 호출이 빠져 있었습니다.** 금지 목록에서 실제 거부는 110번인데 지표는 65번이었고, 나머지 45번은 `MismatchErrors`에 있었습니다. 알람은 둘 다 거세요.
+- 추적 기록에는 도구 이름, 판정, 이유가 있지만 **부른 역할과 환불 금액은 없었습니다**([가린 예시](/assets/data/agent-tool-call-approval/measured/spans-example.json)). 감사에 필요하면 에이전트나 도구 쪽에서 따로 적어야 합니다.
+- 거부 수를 세는 `DenyDecisions` 지표에는 **계산 오류로 거부된 호출이 빠져 있었습니다.** 금지 목록에서 실제 거부는 110번인데 지표는 65번이었고, 나머지 45번은 `MismatchErrors`에 있었습니다. 허락 목록에서도 45번이 같은 식으로 빠졌습니다. 두 지표 모두에 알람을 거세요.
 
 ### 고장: 정책 엔진이 답하지 못할 때
 
@@ -221,12 +223,12 @@ Gateway의 역할에서 정책 엔진을 부를 권한을 빼서 "물어볼 수 
 | 정책 엔진에 못 물어봄(`ENFORCE`) | 모두 막힘 | **모두 막힘** |
 | 정책이 하나도 없음(`ENFORCE`) | 모두 막힘 | 모두 막힘 |
 | 기록만 하는 모드(`LOG_ONLY`) | 5번 실행 | **5번 실행** |
-| 정책 엔진에 못 물어봄(`LOG_ONLY`) | 5번 실행 | **5번 실행, 판정 기록도 없음** |
+| 정책 엔진에 못 물어봄(`LOG_ONLY`) | 5번 실행 | **5번 실행, 거부 기록도 없음** |
 | 서명 없음, Gateway 권한 없는 역할 | 모두 막힘 | 모두 막힘 |
 
-`ENFORCE`에서는 답을 못 받으면 **막습니다.** 안전하지만 정상 환불도 함께 멈춥니다. 권한을 빼고 9초 뒤부터 막히기 시작했고, 돌려주자 다시 됐습니다.
+`ENFORCE`에서는 답을 못 받으면 **막습니다.** 안전하지만 정상 환불도 함께 멈춥니다. 권한을 뺀 뒤 [9초쯤부터](/assets/data/agent-tool-call-approval/measured/failures-log.txt) 막혔고, 돌려주자 다시 됐습니다.
 
-조심할 것은 마지막에서 둘째 줄입니다. `LOG_ONLY`는 막지 않고 판정만 적는 연습 모드인데, 권한이 빠지면 **판정이 하나도 남지 않은 채 조용히 지나갔습니다.** 문서도 이것을 [조용한 실패](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-permissions.html)라고 부릅니다. 거부 0건을 "문제없음"으로 읽지 말고, **막혀야 할 호출을 하나 보내 거부가 세어지는지** 확인하세요. 권한이 있을 때도 `LOG_ONLY`의 거부는 지표에만 보였고, 이번 실행의 추적 기록에서 이유는 찾지 못했습니다.
+조심할 것은 `LOG_ONLY`에서 권한이 빠진 줄입니다. `LOG_ONLY`는 막지 않고 판정만 적는 연습 모드입니다. 권한이 있을 때는 막을 호출 5번이 거부로 세어졌는데, 권한을 빼자 **똑같은 5번이 실행되고 거부는 하나도 세어지지 않았습니다.** 문서도 이것을 [조용한 실패](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-permissions.html)라고 부릅니다. 거부 0건을 "문제없음"으로 읽지 말고, 허락하지 않은 호출을 하나 보내 거부가 세어지는지 확인하세요. **`LOG_ONLY`에서는 그 호출이 정말 실행되므로** 아무 일도 하지 않는 시험용 도구로 보내야 합니다. 권한이 있을 때도 `LOG_ONLY`의 거부는 지표에만 보였고, 이번 실행의 추적 기록에서 이유는 찾지 못했습니다.
 
 만든 상황은 권한 문제 하나입니다. 정책 서비스 자체가 멈추거나 느려지는 경우는 만들 수 없어 확인하지 못했습니다.
 
@@ -254,11 +256,11 @@ python3 check_local.py allow
 잘못 막음 0개
 ```
 
-실제 Gateway에서는 7개였습니다. 35번은 정책이 아니라 Gateway의 입력 형식 검사가 막습니다. 내 규칙으로 바꾸려면 `policies/allow/`의 정책과 `cases.py`의 정답표를 함께 고치세요. **막혀야 하는 호출을 표에 넣는 것**이 핵심입니다.
+실제 Gateway에서는 7개였습니다. 35번은 정책이 아니라 Gateway의 입력 형식 검사가 막습니다. 내 규칙으로 바꾸려면 `policies/allow/`의 정책, `rules.py`의 규칙, `cases.py`의 정답표를 함께 고치세요. 규칙과 정답표가 어긋나면 스크립트가 멈춥니다. **막혀야 하는 호출을 표에 넣는 것**이 핵심입니다.
 
 ### AWS에서: 진짜 Gateway에 불러 보기
 
-AWS CLI와 IAM 역할, Lambda, DynamoDB, S3, AgentCore를 만들 권한이 필요합니다. VPC나 공개 주소는 만들지 않고, 모든 호출은 IAM 서명으로 확인합니다. 만드는 데 몇 분 걸립니다.
+AWS CLI가 필요하고, CloudFormation으로 IAM 역할, Lambda, DynamoDB, S3, CloudWatch Logs, AgentCore 자원을 만들 권한과 역할을 맡을 권한(`sts:AssumeRole`)이 있어야 합니다. VPC나 공인 IP는 만들지 않습니다. Gateway 주소는 인터넷에서 접속할 수 있는 AWS 주소지만, IAM 서명이 없는 호출은 거부합니다. 만드는 데 몇 분 걸립니다.
 
 ```bash
 export AWS_DEFAULT_REGION=ap-northeast-2
@@ -300,7 +302,7 @@ for i in 1 2 3; do python3 gateway.py ledger cs shop___issue_refund '{"orderId":
 2. **규칙을 두 줄로 나눕니다.** 호출 하나만 보고 알 수 있으면 정책으로, 지금까지의 합계나 주문 상태를 알아야 하면 도구의 장부로 보냅니다.
 3. **허락 목록으로 씁니다.** 누가, 어떤 도구를, 어떤 값까지 부를 수 있는지 적습니다.
 4. **정답표로 시험합니다.** 한도 바로 위와 아래, 다른 역할, 빠진 값, 새 도구를 꼭 넣습니다.
-5. **`LOG_ONLY`로 실제 호출을 지켜본 뒤 `ENFORCE`로 바꿉니다.** 그동안은 아무것도 막지 않습니다. 거부가 정말 세어지는지도 확인합니다.
+5. **`LOG_ONLY`로 실제 호출을 지켜본 뒤 `ENFORCE`로 바꿉니다.** 여기서 바꾸는 것은 Gateway에 정책 엔진을 붙일 때 정하는 모드입니다. 그동안은 아무것도 막지 않으니 이미 막고 있던 곳에는 쓰지 마세요. 거부가 정말 세어지는지는 시험용 도구로 확인합니다.
 6. **돌아가는 길을 막습니다.** 정책은 Gateway를 지나는 호출만 봅니다. 에이전트의 역할이 도구 Lambda를 직접 부를 수 있으면 소용없습니다. 샘플의 역할은 Gateway만 부를 수 있고, Lambda를 직접 부르자 `AccessDenied`가 나왔습니다.
 7. **정책을 고칠 권한을 에이전트에게 주지 않습니다.**
 
@@ -324,5 +326,5 @@ for i in 1 2 3; do python3 gateway.py ledger cs shop___issue_refund '{"orderId":
 - [Gateway에 정책 붙이기](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/use-gateway-with-policy.html)
 - [정책의 지표와 추적 기록](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-policy-metrics.html)
 - [Gateway와 Policy에 필요한 IAM 권한](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-permissions.html)
-- [LOG_ONLY로 정책 시험하기](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-test-a-policy.html)
+- [LOG_ONLY로 정책 시험하기(엔진 단위와 정책 단위)](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-test-a-policy.html)
 - [DynamoDB 조건부 쓰기](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html#WorkingWithItems.ConditionalUpdate)

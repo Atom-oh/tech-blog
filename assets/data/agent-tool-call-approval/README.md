@@ -19,7 +19,7 @@ python3 check_local.py deny     # 금지 목록
 
 ## AWS에서 다시 측정하기
 
-IAM 역할, Lambda, DynamoDB, S3, CloudFormation, AgentCore를 만들 권한과 Bedrock 모델을 부를 권한이 필요합니다. `reasons.sh`와 `probes.py audit`에는 CloudWatch Transaction Search가 필요합니다. 이것은 **계정 전체 설정**이라 `lab.sh`가 바꾸지 않습니다.
+CloudFormation, IAM 역할, Lambda, DynamoDB, S3, CloudWatch Logs, AgentCore 자원을 만들 권한과 `sts:AssumeRole`, Bedrock 모델을 부를 권한이 필요합니다. `reasons.sh`와 `probes.py audit`에는 CloudWatch Transaction Search가 필요합니다. 이것은 **계정 전체 설정**이라 `lab.sh`가 바꾸지 않습니다.
 
 ```bash
 cd scripts
@@ -50,10 +50,12 @@ python3 render.py ../measured/summary.json <그림 폴더>
 | `policies/allow`, `policies/deny` | 허락 목록과 금지 목록 Cedar 정책 |
 | `scripts/tools.py` | 가짜 도구 Lambda. `LEDGER=on`이면 주문 장부를 확인 |
 | `measured/direct.jsonl` | 정답표 60개 × Gateway 4개 × 5회 |
-| `measured/audit.jsonl` | 위 호출 중 600회의 판정과 이유(`aws/spans`에서 옮김) |
+| `measured/audit.jsonl` | 위 호출 중 600회의 판정과 이유(`aws/spans`에서 옮김). 전체 추적 기록은 싣지 않음 |
 | `measured/chat.jsonl` | 모델 대화 360번. 모델의 글, 도구 호출, 실행 여부 |
 | `measured/latency.jsonl`, `race.jsonl`, `failures.jsonl` | 시간, 동시 환불, 고장 |
 | `measured/metrics.txt` | CloudWatch 판정 지표. `LOG_ONLY` 구간의 분마다 값 포함 |
+| `measured/failures-log.txt` | 권한을 뺀 뒤 응답이 달라진 때 |
+| `measured/spans-example.json` | 추적 기록에 있던 속성 목록과 거부된 호출 하나의 기록. ID는 가림 |
 | `measured/bypass.txt` | 에이전트 역할로 도구 Lambda를 직접 부른 결과 |
 | `measured/article-commands.txt` | 본문 명령의 출력. 자원을 지우기 전에 실행 |
 | `measured/teardown.txt` | 자원을 지우고 확인한 출력 |
