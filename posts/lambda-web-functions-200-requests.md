@@ -134,11 +134,16 @@ aws logs filter-log-events --log-group-name /aws/lambda/web/re-23-a-web.local \
 
 서로 다른 사용자 40명이 동시에 자기 이름을 물었습니다. Web Function에서 남의 이름을 받은 사람 수입니다.
 
+<style>@media (max-width: 540px) { #leak-table th, #leak-table td { min-width: 0; padding: 10px 8px; word-break: keep-all; } }</style>
+<div id="leak-table" markdown="1">
+
 | 상태 | 답한 환경 | 전역 변수 | 고친 코드 |
 |---|---|---|---|
 | 갓 만든 뒤 | 18개 | **20~22명** | |
 | 200개를 보낸 직후 | 40개 | **0명** | 0명 |
 | 지속 부하를 겪은 뒤 | 4~5개 | **33~36명** | 0명 |
+
+</div>
 
 이벤트 함수에서는 두 코드 모두 0명이었습니다. 빈칸은 재지 않은 것입니다.
 
