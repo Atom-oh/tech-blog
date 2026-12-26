@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 704" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>같은 요청도 무엇과 견주느냐에 따라 답이 다르다</title><desc>지금은 카탈로그 버킷만 읽는 앱이 두 가지를 요청한다. 현재 정책과 견주면: 보고서 버킷 읽기는 걸림, 이름에 별표를 쓴 읽기는 걸림. 저위험 목록과 견주면: 보고서 버킷 읽기는 통과, 이름에 별표를 쓴 읽기는 걸림. 저위험 목록의 울타리에는 보고서 버킷이 들어 있고 급여 버킷은 없다.</desc><rect width="360" height="704" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">같은 요청, 다른 울타리</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">점선 안이면 통과, 밖이면 걸림</text>
+<rect x="8.0" y="70.0" width="344.0" height="304.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="24.0" y="98.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">현재 정책과 견주면</text>
+<text x="24.0" y="120.0" font-size="14.5" fill="#2f5f51" font-weight="bold" text-anchor="start">울타리: 지금 있는 권한</text>
+<rect x="18" y="136" width="324" height="76" rx="12" fill="#dcebe4" stroke="#2f5f51" stroke-width="3" stroke-dasharray="9 6"/>
+<rect x="28.0" y="146.0" width="304.0" height="56.0" rx="10" fill="#ffffff" stroke="#5f615a" stroke-width="1.5"/>
+<text x="42.0" y="170.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">카탈로그 버킷 읽기</text>
+<text x="42.0" y="192.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">이미 쓰는 권한</text>
+<text x="318.0" y="180.0" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="end">그대로</text>
+<rect x="28.0" y="226.0" width="304.0" height="56.0" rx="10" fill="#ffffff" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="42.0" y="250.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">보고서 버킷 읽기</text>
+<text x="42.0" y="272.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">버킷 하나를 더함</text>
+<text x="318.0" y="260.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="end">걸림</text>
+<rect x="28.0" y="298.0" width="304.0" height="56.0" rx="10" fill="#ffffff" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="42.0" y="322.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">이름에 별표를 쓴 읽기</text>
+<text x="42.0" y="344.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">급여 버킷까지 들어감</text>
+<text x="318.0" y="332.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="end">걸림</text>
+<rect x="8.0" y="388.0" width="344.0" height="304.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="24.0" y="416.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">저위험 목록과 견주면</text>
+<text x="24.0" y="438.0" font-size="14.5" fill="#2f5f51" font-weight="bold" text-anchor="start">울타리: 미리 허락한 권한</text>
+<rect x="18" y="454" width="324" height="148" rx="12" fill="#dcebe4" stroke="#2f5f51" stroke-width="3" stroke-dasharray="9 6"/>
+<rect x="28.0" y="464.0" width="304.0" height="56.0" rx="10" fill="#ffffff" stroke="#5f615a" stroke-width="1.5"/>
+<text x="42.0" y="488.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">카탈로그 버킷 읽기</text>
+<text x="42.0" y="510.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">이미 쓰는 권한</text>
+<text x="318.0" y="498.0" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="end">그대로</text>
+<rect x="28.0" y="536.0" width="304.0" height="56.0" rx="10" fill="#ffffff" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="42.0" y="560.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">보고서 버킷 읽기</text>
+<text x="42.0" y="582.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">버킷 하나를 더함</text>
+<text x="318.0" y="570.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="end">통과</text>
+<rect x="28.0" y="616.0" width="304.0" height="56.0" rx="10" fill="#ffffff" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="42.0" y="640.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">이름에 별표를 쓴 읽기</text>
+<text x="42.0" y="662.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">급여 버킷까지 들어감</text>
+<text x="318.0" y="650.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="end">걸림</text>
+</svg>
