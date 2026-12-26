@@ -144,7 +144,7 @@ M9g는 AWS의 격리 엔진인 Nitro Isolation Engine을 처음 쓰는 인스턴
     <source media="(max-width: 820px)" srcset="../assets/graviton-latency-mobile.svg" width="360" height="732">
     <img class="graviton-figure" src="/assets/graviton-latency.svg" width="960" height="444" loading="lazy" alt="웹, m7i (Intel): CPU 49%에서 4.6ms, CPU 59%에서 6.2ms, CPU 69%에서 8.4ms, CPU 80%에서 14.0ms, CPU 85%에서 16.7ms, CPU 91%에서 24.2ms, CPU 95%에서 45.8ms. 웹, m9g (Graviton5): CPU 50%에서 2.6ms, CPU 60%에서 3.8ms, CPU 70%에서 5.9ms, CPU 80%에서 9.3ms, CPU 85%에서 11.0ms, CPU 90%에서 13.4ms, CPU 96%에서 20.5ms. PostgreSQL 읽기, m7i (Intel): CPU 48%에서 1.3ms, CPU 57%에서 1.5ms, CPU 67%에서 2.0ms, CPU 77%에서 2.7ms, CPU 82%에서 3.5ms, CPU 88%에서 4.5ms, CPU 94%에서 13.4ms. PostgreSQL 읽기, m9g (Graviton5): CPU 49%에서 0.9ms, CPU 59%에서 1.0ms, CPU 68%에서 1.2ms, CPU 78%에서 1.6ms, CPU 83%에서 2.0ms, CPU 88%에서 2.4ms, CPU 94%에서 5.4ms.">
   </picture></a>
-  <figcaption>가로축은 서버 안에서 잰 실제 CPU 사용률입니다. 띠가 그림 위로 넘친 곳은 한 대가 튄 단계입니다. <a href="/assets/graviton-latency.svg">데스크톱 그림 확대</a> · <a href="/assets/graviton-latency-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>가로축은 서버 안에서 잰 실제 CPU 사용률입니다. 띠가 그림 위로 넘친 곳은 한 대가 튀었거나, 95%처럼 모두 느려진 단계입니다. <a href="/assets/graviton-latency.svg">데스크톱 그림 확대</a> · <a href="/assets/graviton-latency-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 | 웹의 p99(3대의 중앙값) | CPU 50% | 70% | 85% | 90% |
@@ -165,9 +165,9 @@ M9g는 AWS의 격리 엔진인 Nitro Isolation Engine을 처음 쓰는 인스턴
 |---|---|---|
 | 5ms | 48~49%, 1대는 51%에서 이미 넘김 | **60~61%** |
 | 10ms | 61~69% | **80%** |
-| 20ms | 78~86% | **85~90%** |
+| 20ms | 78~86% | 85~90% |
 
-한도가 같으면 m9g를 더 바쁘게 쓸 수 있었습니다. "Graviton은 더 뜨겁게 돌려도 된다"는 말의 방향은 맞았습니다. 그러나 **85%가 통하는 것은 한도가 넉넉할 때뿐**이었습니다. m9g 3대의 p99가 85%에서 10.8~12.3ms였으니 한도가 13ms는 되어야 합니다. 한도가 20ms라면 m7i도 80% 안팎까지 갔습니다.
+한도가 5ms나 10ms면 m9g를 더 바쁘게 쓸 수 있었습니다. 20ms에서는 두 종류의 값이 겹쳐 차이를 말할 수 없습니다. "Graviton은 더 뜨겁게 돌려도 된다"는 말의 방향은 맞았습니다. 그러나 **85%가 통하는 것은 한도가 넉넉할 때뿐**이었습니다. m9g 3대의 p99가 85%에서 10.8~12.3ms였으니 한도가 13ms는 되어야 합니다.
 
 미리 정해 둔 다른 잣대도 적어 둡니다. "자기 50% 때 p99의 2배까지"로 보면 웹에서 m9g는 60%, m7i는 60~70%로 순서가 뒤집힙니다. m9g는 출발점이 워낙 낮아 2배에도 빨리 닿기 때문입니다. 사용자가 느끼는 것은 배수가 아니라 밀리초이므로, 기준은 절대 한도로 정하세요.
 
@@ -284,7 +284,7 @@ m9g 1대에서 실제로 실행한 결과입니다. 4~6장보다 가벼운 요�
 - **코어 하나만 바쁠 때.** 스레드 하나로 도는 프로그램은 vCPU 4개 중 하나를 다 써도 평균이 25%입니다
 - **vCPU가 스레드인 서버와 섞어 쓸 때.** m7i와 m9g를 한 그룹에 두면 같은 CPU%가 다른 여유를 뜻합니다. 종류마다 재고 낮은 쪽에 맞추세요
 
-앞의 세 가지는 실험 결과와 계산에서, 뒤의 세 가지는 원리에서 나온 제 판단입니다. 새 서버의 물량도 확인하세요. 이번 실험에서 M9g는 모두 떴지만, 부하 생성기로 쓴 c7g.xlarge가 한 가용 영역에서 물량이 모자라(`InsufficientInstanceCapacity`) 세 번 거절됐습니다. 기준을 높이 잡을수록 새 서버가 뜨지 않을 때의 여유도 줄어듭니다. 인스턴스 종류와 가용 영역을 여럿 허용해 두는 편이 안전합니다.
+앞의 세 가지는 실험 결과와 계산에서, 뒤의 세 가지는 원리에서 나온 제 판단입니다. 새 서버의 물량도 확인하세요. 이번 실험에서 M9g는 모두 떴지만, 부하 생성기로 쓴 c7g.xlarge가 한 가용 영역에서 물량이 모자라 세 번 거절됐습니다(기록에 `InsufficientInstanceCapacity`가 남은 것은 두 번). 기준을 높이 잡을수록 새 서버가 뜨지 않을 때의 여유도 줄어듭니다. 인스턴스 종류와 가용 영역을 여럿 허용해 두는 편이 안전합니다.
 
 <h2 id="scope">9. 측정 범위와 비용</h2>
 
