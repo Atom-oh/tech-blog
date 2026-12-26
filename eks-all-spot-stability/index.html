@@ -746,7 +746,7 @@ spec:
 <ul>
 <li><strong>확인함:</strong> 회차마다 시작 전에 primary, write replica, search replica 9개가 모두 정상이고 search replica가 서로 다른 노드 3대에 있었습니다. 끝난 뒤 복사본 9개의 문서 수도 샤드마다 같았습니다(마지막 4회는 회차마다, 앞의 7회는 모두 마친 뒤 한 번 확인).</li>
 <li><strong>기록하지 않음:</strong> 처음 7회는 회수 중 primary와 write replica의 개수 변화를 저장하지 않았습니다. 다만 7회 뒤에 본 기록에 승격이나 재할당의 흔적은 없었습니다. 나머지 회차에서는 6개가 끝까지 정상이었습니다.</li>
-<li><strong>시험하지 않음:</strong> OpenSearch의 증설입니다. search 노드는 AZ마다 1대로 고정이고 ScaledObject가 없습니다. 노드가 사라지면 다시 채우지만 부하에 따라 늘지는 않습니다. 10배 특가는 예매 앱에만 걸었고 OpenSearch에는 초당 480건을 일정하게 걸었습니다. 증설은 이 시리즈의 3편에서 다룹니다.</li>
+<li><strong>시험하지 않음:</strong> OpenSearch의 증설입니다. search 노드는 AZ마다 1대로 고정이고 ScaledObject가 없습니다. 노드가 사라지면 다시 채우지만 부하에 따라 늘지는 않습니다. 10배 특가는 예매 앱에만 걸었고 OpenSearch에는 초당 480건을 일정하게 걸었습니다. 증설은 이 시리즈의 <a href="../eks-scaling-signals/">3편</a>에서 다룹니다.</li>
 <li><strong>시험하지 않음:</strong> primary가 있는 온디맨드 노드의 장애와 write replica의 승격입니다. 이 글의 결과로 <strong>OpenSearch 전체를 Spot에 올려도 된다고 말할 수 없습니다.</strong></li>
 </ul>
 <h2 id="zones">8. AZ마다 따로 버티게 하기</h2>

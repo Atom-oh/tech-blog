@@ -1,6 +1,7 @@
 ---
 title: "EKS 증설 신호와 병목: CPU, DB 연결, 검색 노드"
 date: 2026-12-26
+order: 3
 description: "평균 CPU 70%에서도 throttling은 26~28% 생겼습니다. 증설 신호를 처리 중 요청으로 바꾸자 첫 증설이 35초에서 5~7초로 빨라졌지만, DB 연결 한도를 넘겨 늘린 앱은 마지막 1분에 요청의 43~50%가 실패했습니다. Aurora reader와 OpenSearch search 노드가 10분 안에 준비되는지도 쟀습니다."
 tags: eks, autoscaling, keda, aurora, opensearch
 ---

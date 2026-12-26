@@ -145,6 +145,10 @@ def parse(path: Path) -> dict:
     date = dates["date"]
     if dates.get("updated") and dates["updated"] < date:
         sys.exit(f"{path.name}: updated ({meta['updated']}) is earlier than date ({meta['date']})")
+    # Posts published on the same day are sorted by this number; the larger one counts as newer.
+    order = meta.get("order", "0")
+    if not re.fullmatch(r"-?[0-9]+", order):
+        sys.exit(f"{path.name}: order must be an integer, got {order!r}")
     body_md = text[m.end():]
     # The page header renders the title, so drop a leading "# title" line from the body.
     body_md = re.sub(r"^\s*# [^\n]*\n", "", body_md, count=1)
@@ -165,9 +169,13 @@ def parse(path: Path) -> dict:
         body = m.group(1)
         if STRUCTURED.search(body):
             sys.exit(f"{path.stem}/index.html: remove schema.org markup from <body>; build.py adds it to <head>")
-    return {"slug": path.stem, "src": f"posts/{path.name}", "title": meta["title"], "date": date,
+    return {"slug": path.stem, "src": f"posts/{path.name}", "title": meta["title"], "date": date, "order": int(order),
             "description": meta["description"], "updated": dates.get("updated"), "tags": tags, "body": body, "standalone": standalone,
             "url": f"{SITE_URL}/{path.stem}/", "videos": "<video" in body}
+
+
+def newest_first(posts) -> list:
+    return sorted(posts, key=lambda p: (p["date"], p["order"], p["slug"]), reverse=True)
 
 
 def esc(s: str) -> str:
@@ -420,7 +428,7 @@ def clean_stale(slugs: set) -> None:
 
 
 def main() -> None:
-    posts = sorted((parse(p) for p in POSTS.glob("*.md")), key=lambda p: (p["date"], p["slug"]), reverse=True)
+    posts = newest_first(parse(p) for p in POSTS.glob("*.md"))
     if not posts:
         sys.exit("no posts in posts/")
     clean_stale({p["slug"] for p in posts})

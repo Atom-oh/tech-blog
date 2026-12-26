@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
+<title>앱 하나의 정의와 필드의 주인</title>
+<desc>사람은 SpotApp의 spec.version만 바꾼다. kro가 ZoneRollout, ReclaimPolicy, Deployment, ScaledObject, canary용 Rollout, Service와 Istio 규칙을 만든다. AZ별 버전은 ZoneRollout의 status에 전용 제어기가 적고, kro가 읽어 Deployment에 넣는다. Pod 수는 KEDA, PDB와 임시 Pod는 4편의 제어기, canary 판정은 Argo Rollouts가 맡는다.</desc>
+<defs><marker id="m-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f6b5f"/></marker><marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f5d8a"/></marker><marker id="m-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a03d1c"/></marker><marker id="m-ochre" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#735a25"/></marker><marker id="m-white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686a63"/></marker></defs>
+<rect width="960" height="560" rx="16" fill="#faf9f6"/>
+<rect x="24" y="24" width="212" height="512" rx="10" fill="#e7f2ec" stroke="#3f6b5f" stroke-width="1.4"/>
+<text x="38" y="48" font-size="15" fill="#3f6b5f" font-weight="bold" text-anchor="start">SpotApp 1개</text>
+<text x="38" y="70" font-size="14" fill="#55574f" text-anchor="start">사람이 적는 것</text>
+<rect x="38" y="86" width="184" height="64" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.4"/>
+<text x="52" y="110" font-size="15" fill="#3f6b5f" font-weight="bold" text-anchor="start">spec.version: v2</text>
+<text x="52" y="132" font-size="13" fill="#55574f" text-anchor="start">배포 때 바꾸는 한 줄</text>
+<rect x="38" y="166" width="184" height="64" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.4"/>
+<text x="52" y="190" font-size="15" fill="#3f6b5f" font-weight="bold" text-anchor="start">AZ와 순서</text>
+<text x="52" y="212" font-size="13" fill="#55574f" text-anchor="start">a → b → c</text>
+<rect x="38" y="244" width="184" height="64" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.4"/>
+<text x="52" y="268" font-size="15" fill="#3f6b5f" font-weight="bold" text-anchor="start">서비스</text>
+<text x="52" y="290" font-size="13" fill="#55574f" text-anchor="start">조회, 예매와 개수</text>
+<rect x="38" y="322" width="184" height="64" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.4"/>
+<text x="52" y="346" font-size="15" fill="#3f6b5f" font-weight="bold" text-anchor="start">관찰 시간과 기준</text>
+<text x="52" y="368" font-size="13" fill="#55574f" text-anchor="start">30초, 오류 2%</text>
+<rect x="38" y="400" width="184" height="64" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.4"/>
+<text x="52" y="424" font-size="15" fill="#3f6b5f" font-weight="bold" text-anchor="start">이미지, 테이블</text>
+<text x="52" y="446" font-size="13" fill="#55574f" text-anchor="start">처음에 한 번</text>
+<text x="130" y="512" font-size="13" fill="#3f6b5f" font-weight="bold" text-anchor="middle">상태도 여기서 봄</text>
+<rect x="296" y="24" width="286" height="512" rx="10" fill="#e6eef6" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="310" y="48" font-size="15" fill="#2f5d8a" font-weight="bold" text-anchor="start">kro가 만드는 리소스 23개</text>
+<rect x="642" y="24" width="294" height="512" rx="10" fill="#fff" stroke="#686a63" stroke-width="1.4"/>
+<text x="656" y="48" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">값을 정하는 주체</text>
+<path d="M236 280H294" fill="none" stroke="#2f5d8a" stroke-width="1.8" marker-end="url(#m-blue)"/>
+<rect x="310" y="62" width="258" height="64" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="324" y="86" font-size="15" fill="#2f5d8a" font-weight="bold" text-anchor="start">ZoneRollout 1개</text>
+<text x="324" y="108" font-size="13" fill="#55574f" text-anchor="start">AZ별 버전을 정하는 자리</text>
+<rect x="656" y="62" width="266" height="64" rx="10" fill="#f4eee0" stroke="#735a25" stroke-width="1.4"/>
+<text x="670" y="86" font-size="15" fill="#735a25" font-weight="bold" text-anchor="start">ZoneRollout 제어기</text>
+<text x="670" y="108" font-size="13" fill="#55574f" text-anchor="start">AZ별 버전을 status에 한 단계씩</text>
+<path d="M654 94H570" fill="none" stroke="#735a25" stroke-width="1.8" marker-end="url(#m-ochre)"/>
+<rect x="310" y="140" width="258" height="64" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="324" y="164" font-size="15" fill="#2f5d8a" font-weight="bold" text-anchor="start">Deployment 6개</text>
+<text x="324" y="186" font-size="13" fill="#55574f" text-anchor="start">서비스 2개 × AZ 3개</text>
+<rect x="656" y="140" width="266" height="64" rx="10" fill="#e6eef6" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="670" y="164" font-size="15" fill="#2f5d8a" font-weight="bold" text-anchor="start">kro</text>
+<text x="670" y="186" font-size="13" fill="#55574f" text-anchor="start">AZ별 버전을 읽어 Pod 틀에 넣음</text>
+<path d="M654 172H570" fill="none" stroke="#2f5d8a" stroke-width="1.8" marker-end="url(#m-blue)"/>
+<rect x="310" y="218" width="258" height="64" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="324" y="242" font-size="15" fill="#2f5d8a" font-weight="bold" text-anchor="start">ScaledObject 6개</text>
+<text x="324" y="264" font-size="13" fill="#55574f" text-anchor="start">AZ마다 따로 늘고 줄게</text>
+<rect x="656" y="218" width="266" height="64" rx="10" fill="#f6e7de" stroke="#a03d1c" stroke-width="1.4"/>
+<text x="670" y="242" font-size="15" fill="#a03d1c" font-weight="bold" text-anchor="start">KEDA의 HPA</text>
+<text x="670" y="264" font-size="13" fill="#55574f" text-anchor="start">Deployment의 replicas</text>
+<path d="M654 250H570" fill="none" stroke="#a03d1c" stroke-width="1.8" marker-end="url(#m-orange)"/>
+<rect x="310" y="296" width="258" height="64" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="324" y="320" font-size="15" fill="#2f5d8a" font-weight="bold" text-anchor="start">canary Rollout 2개</text>
+<text x="324" y="342" font-size="13" fill="#55574f" text-anchor="start">판정 기준 1개와 함께</text>
+<rect x="656" y="296" width="266" height="64" rx="10" fill="#f6e7de" stroke="#a03d1c" stroke-width="1.4"/>
+<text x="670" y="320" font-size="15" fill="#a03d1c" font-weight="bold" text-anchor="start">Argo Rollouts</text>
+<text x="670" y="342" font-size="13" fill="#55574f" text-anchor="start">canary의 통과와 거절</text>
+<path d="M654 328H570" fill="none" stroke="#a03d1c" stroke-width="1.8" marker-end="url(#m-orange)"/>
+<rect x="310" y="374" width="258" height="64" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="324" y="398" font-size="15" fill="#2f5d8a" font-weight="bold" text-anchor="start">ReclaimPolicy 1개</text>
+<text x="324" y="420" font-size="13" fill="#55574f" text-anchor="start">4편의 회수 정책</text>
+<rect x="656" y="374" width="266" height="64" rx="10" fill="#f6e7de" stroke="#a03d1c" stroke-width="1.4"/>
+<text x="670" y="398" font-size="15" fill="#a03d1c" font-weight="bold" text-anchor="start">ReclaimPolicy 제어기</text>
+<text x="670" y="420" font-size="13" fill="#55574f" text-anchor="start">PDB 6개와 임시 Pod</text>
+<path d="M654 406H570" fill="none" stroke="#a03d1c" stroke-width="1.8" marker-end="url(#m-orange)"/>
+<rect x="310" y="452" width="258" height="64" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="324" y="476" font-size="15" fill="#2f5d8a" font-weight="bold" text-anchor="start">Service 2개, Istio 규칙 4개</text>
+<text x="324" y="498" font-size="13" fill="#55574f" text-anchor="start">요청이 가는 길</text>
+<rect x="656" y="452" width="266" height="64" rx="10" fill="#e6eef6" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="670" y="476" font-size="15" fill="#2f5d8a" font-weight="bold" text-anchor="start">kro</text>
+<text x="670" y="498" font-size="13" fill="#55574f" text-anchor="start">정의한 그대로</text>
+<path d="M654 484H570" fill="none" stroke="#2f5d8a" stroke-width="1.8" marker-end="url(#m-blue)"/>
+<path d="M568 108C602 108 602 158 570 158" fill="none" stroke="#2f5d8a" stroke-width="1.8" marker-end="url(#m-blue)"/>
+<text x="601" y="138" font-size="12.5" fill="#2f5d8a" text-anchor="start">읽음</text>
+</svg>

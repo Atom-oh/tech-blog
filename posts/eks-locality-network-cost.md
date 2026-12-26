@@ -140,7 +140,7 @@ kube-proxy 경로의 켬 한 회차는 p99가 137.6ms로 튀었습니다. 실패
 
 AZ마다 Deployment를 나누고 KEDA로 각각 늘렸습니다. 신호는 그 AZ의 처리 중인 요청 수이고, 목표는 Pod당 7건입니다. Deployment 하나에 HPA(Pod 수를 자동으로 조절하는 Kubernetes 기능) 하나를 두면 이 문제가 풀리지 않습니다. 평균 사용률이 낮게 보이고, 늘어난 Pod가 다른 AZ에 뜰 수도 있기 때문입니다. EKS 모범 사례도 AZ마다 Deployment와 HPA를 두는 방법을 소개합니다. [EKS 네트워크 비용 모범 사례](https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-networking.html)
 
-sidecar 경로는 부하가 몰린 뒤 10~20초만 실패했고, 그 뒤로는 3회 모두 0%였습니다. 마지막 2분의 같은 AZ 비율은 100%였습니다. 회차 전체로는 응답의 0.3~0.5%(약 430~710건)가 다른 AZ에서 왔고, 모두 처음 2분에 나왔습니다. 이유는 확인하지 않았습니다. 앱 노드에 빈자리가 있어 Pod만 늘리면 됐던 경우입니다. 새 노드가 필요하면 더 걸립니다. 1편에서는 Karpenter가 노드를 만들기 시작한 뒤 첫 Pod가 준비되기까지 34초(중앙값)였습니다.
+sidecar 경로는 부하가 몰린 뒤 10~20초만 실패했고, 그 뒤로는 3회 모두 0%였습니다. 마지막 2분의 같은 AZ 비율은 100%였습니다. 회차 전체로는 응답의 0.3~0.5%(약 430~710건)가 다른 AZ에서 왔고, 모두 처음 2분에 나왔습니다. 이유는 확인하지 않았습니다. 앱 노드에 빈자리가 있어 Pod만 늘리면 됐던 경우입니다. 새 노드가 필요하면 더 걸립니다. [1편](../eks-all-spot-stability/)에서는 Karpenter가 노드를 만들기 시작한 뒤 첫 Pod가 준비되기까지 34초(중앙값)였습니다.
 
 ### kube-proxy에서는 늘려도 소용없던 이유
 
@@ -164,7 +164,7 @@ kube-proxy 경로도 Pod가 3개에서 5개로 늘었습니다. 그런데 실패
 
 <h2 id="istiod">5. istiod와 모니터링</h2>
 
-앱의 통신만 AZ에 가두면 될까요? sidecar는 istiod와 연결을 유지하며 설정을 받고, Pod는 CoreDNS에 이름을 묻습니다. 1편처럼 istiod와 CoreDNS를 AZ마다 하나씩 두고 그 Service에도 같은 설정을 넣었습니다.
+앱의 통신만 AZ에 가두면 될까요? sidecar는 istiod와 연결을 유지하며 설정을 받고, Pod는 CoreDNS에 이름을 묻습니다. [1편](../eks-all-spot-stability/)처럼 istiod와 CoreDNS를 AZ마다 하나씩 두고 그 Service에도 같은 설정을 넣었습니다.
 
 | AZ 간 통신, 4분 | 끔 | 켬 |
 |---|---:|---:|
@@ -238,12 +238,12 @@ IPv6는 재지 않았습니다. 이 장은 문서와 단가의 비교입니다.
 - **kube-proxy 경로는 AZ별 증설 기준에 못 미쳤습니다.** 연결 수명을 줄이면 나아지는지는 재지 않았습니다.
 - **처음 10~20초의 실패는 증설로 없애지 못했습니다.** 급증을 견디려면 AZ마다 여유 Pod가 있어야 합니다.
 - **금액은 모두 계산입니다.** 측정한 바이트에 공개 단가를 곱했고 청구서와 대조하지 않았습니다.
-- AZ별 NAT와 단일 NAT, interface endpoint, IPv6, ambient mesh, `PreferSameNode`는 재지 않았습니다. AZ 하나를 끊는 시험은 1편에서 했으므로 다시 하지 않았습니다.
+- AZ별 NAT와 단일 NAT, interface endpoint, IPv6, ambient mesh, `PreferSameNode`는 재지 않았습니다. AZ 하나를 끊는 시험은 [1편](../eks-all-spot-stability/)에서 했으므로 다시 하지 않았습니다.
 - istiod를 지운 관찰은 1회이고 표본 간격이 약 20초입니다. 그 사이에 다른 AZ에 잠깐 붙었다 돌아왔는지는 알 수 없습니다.
 
 <h2 id="lab">10. 직접 해 보기와 정리</h2>
 
-코드와 회차별 결과는 [eks-all-spot-demo 저장소의 02-locality 폴더](https://github.com/Atom-oh/eks-all-spot-demo/tree/main/02-locality)에 있습니다. 1편의 클러스터 위에 앱과 flow log만 더합니다. 새 VPC, 공인 IP를 가진 노드, 인터넷에 열린 로드밸런서는 만들지 않습니다.
+코드와 회차별 결과는 [eks-all-spot-demo 저장소의 02-locality 폴더](https://github.com/Atom-oh/eks-all-spot-demo/tree/main/02-locality)에 있습니다. [1편](../eks-all-spot-stability/)의 클러스터 위에 앱과 flow log만 더합니다. 새 VPC, 공인 IP를 가진 노드, 인터넷에 열린 로드밸런서는 만들지 않습니다.
 
 ```bash
 # 1편과 같은 클러스터

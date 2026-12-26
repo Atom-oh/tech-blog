@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
+<title>버전 한 줄을 바꾼 뒤 AZ마다 도는 버전</title>
+<desc>kubectl replace로 새 버전을 넣은 첫 회차다. 원안: canary 0.1~247.8초, a 0.1~6.3초, b 0.2~5.6초, c 0.5~6.2초. 수정안: canary 0.4~36.6초, a 37.6~39.9초, b 54.8~57.8초, c 74.0~76.4초.</desc>
+<defs><marker id="m-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f6b5f"/></marker><marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f5d8a"/></marker><marker id="m-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker><marker id="m-ochre" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a6d2f"/></marker><marker id="m-white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686a63"/></marker></defs>
+<rect width="960" height="300" rx="16" fill="#faf9f6"/>
+<rect x="24" y="21" width="16" height="12" rx="2" fill="#d9d5ca"/>
+<text x="46" y="32" font-size="13" fill="#262724" text-anchor="start">옛 버전</text>
+<rect x="134" y="21" width="16" height="12" rx="2" fill="#8fb0cf"/>
+<text x="156" y="32" font-size="13" fill="#262724" text-anchor="start">바꾸는 중</text>
+<rect x="244" y="21" width="16" height="12" rx="2" fill="#2f5d8a"/>
+<text x="266" y="32" font-size="13" fill="#262724" text-anchor="start">새 버전</text>
+<text x="24" y="72" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">원안: AZ별 버전을 spec에</text>
+<text x="24" y="92" font-size="13" fill="#55574f" text-anchor="start">세 AZ가 동시에. canary는 그 뒤 248초에 끝남</text>
+<text x="24" y="126.0" font-size="14" fill="#262724" text-anchor="start">canary</text>
+<rect x="88.0" y="108" width="376.0" height="26" rx="4" fill="#d9d5ca"/>
+<rect x="88.4" y="108" width="375.6" height="26" fill="#8fb0cf"/><rect x="464.0" y="108" width="0.0" height="26" fill="#2f5d8a"/>
+<text x="24" y="164.0" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">AZ a</text>
+<rect x="88.0" y="146" width="376.0" height="26" rx="4" fill="#d9d5ca"/>
+<rect x="88.4" y="146" width="23.3" height="26" fill="#8fb0cf"/><rect x="111.7" y="146" width="352.3" height="26" fill="#2f5d8a"/>
+<text x="24" y="202.0" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">AZ b</text>
+<rect x="88.0" y="184" width="376.0" height="26" rx="4" fill="#d9d5ca"/>
+<rect x="88.8" y="184" width="20.3" height="26" fill="#8fb0cf"/><rect x="109.1" y="184" width="354.9" height="26" fill="#2f5d8a"/>
+<text x="24" y="240.0" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">AZ c</text>
+<rect x="88.0" y="222" width="376.0" height="26" rx="4" fill="#d9d5ca"/>
+<rect x="89.9" y="222" width="21.4" height="26" fill="#8fb0cf"/><rect x="111.3" y="222" width="352.7" height="26" fill="#2f5d8a"/>
+<line x1="88.0" x2="88.0" y1="104" y2="254" stroke="#262724" stroke-opacity=".18"/>
+<text x="88.0" y="270" font-size="12.5" fill="#55574f" text-anchor="middle">0초</text>
+<line x1="163.2" x2="163.2" y1="104" y2="254" stroke="#262724" stroke-opacity=".18"/>
+<text x="163.2" y="270" font-size="12.5" fill="#55574f" text-anchor="middle">20</text>
+<line x1="238.4" x2="238.4" y1="104" y2="254" stroke="#262724" stroke-opacity=".18"/>
+<text x="238.4" y="270" font-size="12.5" fill="#55574f" text-anchor="middle">40</text>
+<line x1="313.6" x2="313.6" y1="104" y2="254" stroke="#262724" stroke-opacity=".18"/>
+<text x="313.6" y="270" font-size="12.5" fill="#55574f" text-anchor="middle">60</text>
+<line x1="388.8" x2="388.8" y1="104" y2="254" stroke="#262724" stroke-opacity=".18"/>
+<text x="388.8" y="270" font-size="12.5" fill="#55574f" text-anchor="middle">80</text>
+<line x1="464.0" x2="464.0" y1="104" y2="254" stroke="#262724" stroke-opacity=".18"/>
+<text x="464.0" y="270" font-size="12.5" fill="#55574f" text-anchor="middle">100</text>
+<text x="496" y="72" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">수정안: AZ별 버전을 status에</text>
+<text x="496" y="92" font-size="13" fill="#55574f" text-anchor="start">canary 다음에 a, b, c 차례로</text>
+<text x="496" y="126.0" font-size="14" fill="#262724" text-anchor="start">canary</text>
+<rect x="560.0" y="108" width="376.0" height="26" rx="4" fill="#d9d5ca"/>
+<rect x="561.5" y="108" width="136.1" height="26" fill="#8fb0cf"/><rect x="697.6" y="108" width="238.4" height="26" fill="#2f5d8a"/>
+<text x="496" y="164.0" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">AZ a</text>
+<rect x="560.0" y="146" width="376.0" height="26" rx="4" fill="#d9d5ca"/>
+<rect x="701.4" y="146" width="8.6" height="26" fill="#8fb0cf"/><rect x="710.0" y="146" width="226.0" height="26" fill="#2f5d8a"/>
+<text x="496" y="202.0" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">AZ b</text>
+<rect x="560.0" y="184" width="376.0" height="26" rx="4" fill="#d9d5ca"/>
+<rect x="766.0" y="184" width="11.3" height="26" fill="#8fb0cf"/><rect x="777.3" y="184" width="158.7" height="26" fill="#2f5d8a"/>
+<text x="496" y="240.0" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">AZ c</text>
+<rect x="560.0" y="222" width="376.0" height="26" rx="4" fill="#d9d5ca"/>
+<rect x="838.2" y="222" width="9.0" height="26" fill="#8fb0cf"/><rect x="847.3" y="222" width="88.7" height="26" fill="#2f5d8a"/>
+<line x1="560.0" x2="560.0" y1="104" y2="254" stroke="#262724" stroke-opacity=".18"/>
+<text x="560.0" y="270" font-size="12.5" fill="#55574f" text-anchor="middle">0초</text>
+<line x1="635.2" x2="635.2" y1="104" y2="254" stroke="#262724" stroke-opacity=".18"/>
+<text x="635.2" y="270" font-size="12.5" fill="#55574f" text-anchor="middle">20</text>
+<line x1="710.4" x2="710.4" y1="104" y2="254" stroke="#262724" stroke-opacity=".18"/>
+<text x="710.4" y="270" font-size="12.5" fill="#55574f" text-anchor="middle">40</text>
+<line x1="785.6" x2="785.6" y1="104" y2="254" stroke="#262724" stroke-opacity=".18"/>
+<text x="785.6" y="270" font-size="12.5" fill="#55574f" text-anchor="middle">60</text>
+<line x1="860.8" x2="860.8" y1="104" y2="254" stroke="#262724" stroke-opacity=".18"/>
+<text x="860.8" y="270" font-size="12.5" fill="#55574f" text-anchor="middle">80</text>
+<line x1="936.0" x2="936.0" y1="104" y2="254" stroke="#262724" stroke-opacity=".18"/>
+<text x="936.0" y="270" font-size="12.5" fill="#55574f" text-anchor="middle">100</text>
+</svg>

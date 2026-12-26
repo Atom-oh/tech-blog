@@ -17,6 +17,8 @@ AWS와 Kubernetes 기술 글을 모은 정적 블로그. GitHub Pages(main 브�
    본문 (Markdown, 인라인 HTML 허용)
    ```
 
+   같은 날짜에 올린 글의 순서를 정하려면 front matter에 `order: 정수`를 적습니다(선택, 없으면 0). 큰 값이 더 최신 글로 앞에 나옵니다.
+
 2. 글의 주제를 그린 표지를 `assets/covers/<slug>.svg`에 넣습니다. 홈과 태그 목록에서 같은 이름의 파일을 자동으로 사용합니다. 작은 화면에서도 구분되도록 중심에 큰 그림을 두고, 기존 표지의 `viewBox="0 0 320 300"`과 넓은 배경을 참고하세요. 파일이 없으면 글 목록에는 텍스트만 표시됩니다.
 3. `python3 build.py`로 HTML을 다시 만듭니다(`pip install markdown` 필요).
 4. 표지와 생성된 파일(`<slug>/index.html`, `index.html`, `tags/`, `feed.xml`, `sitemap.xml`)을 함께 커밋합니다.
