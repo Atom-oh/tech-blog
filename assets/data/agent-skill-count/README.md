@@ -23,11 +23,11 @@ python3 scripts/skillcheck.py --skills <SKILL.md가 든 폴더> --questions <내
 ## 실험을 다시 하려면
 
 ```bash
-python3 scripts/catalog.py check                 # 스킬과 질문 점검
+python3 scripts/catalog.py check                 # 스킬과 질문 점검(파일은 바꾸지 않음)
 python3 scripts/measure.py plan                  # 호출 수와 예상 비용
 python3 scripts/measure.py run haiku --limit 5   # measured/haiku.jsonl이 있으면 없는 호출만 한다
 python3 scripts/measure.py run sonnet --limit 5
-python3 scripts/measure.py latency --limit 1
+python3 scripts/measure.py latency --limit 1     # measured/latency.jsonl을 다른 이름으로 옮긴 뒤에
 python3 scripts/analyze.py                       # 공개한 원자료만으로도 집계를 다시 계산한다
 python3 scripts/render.py measured/summary.json <그림을 둘 폴더>
 ```

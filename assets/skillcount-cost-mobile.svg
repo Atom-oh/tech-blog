@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 546" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>목록을 읽히는 값: 질문 1,000개</title><desc>전부 캐시 없음 161.26달러. 전부 캐시에서 읽음 8.06달러. 역할 200개 캐시 없음 32.62달러. 역할 200개 캐시에서 읽음 1.63달러. 검색 20개 질문마다 달라 캐시 못 씀 3.68달러. 검색 5개 질문마다 달라 캐시 못 씀 1.26달러.</desc><rect width="360" height="546" rx="16" fill="#faf9f6"/>
-<text x="16.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">목록 값: 질문 1,000개</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 546" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>목록을 읽히는 비용: 질문 1,000개</title><desc>Sonnet 5.5로 질문 1,000개를 물을 때 목록의 입력 비용. 전부 캐시 없음 161.26달러. 전부 캐시에서 읽음 8.06달러. 역할 200개 캐시 없음 32.62달러. 역할 200개 캐시에서 읽음 1.63달러. 검색 20개 질문마다 달라 캐시 못 씀 3.68달러. 검색 5개 질문마다 달라 캐시 못 씀 1.26달러.</desc><rect width="360" height="546" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">목록 비용: 질문 1,000개</text>
 <text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">Sonnet 5.5, 도쿄 요금, 입력만</text>
 <text x="16.0" y="91.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">전부</text>
 <text x="344.0" y="91.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">$161.26</text>

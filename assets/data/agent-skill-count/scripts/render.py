@@ -102,7 +102,7 @@ def neighbors():
 
 # 막대: 비율과 95% 범위
 def bars(name, title, sub, groups, foot):
-    desc = " ".join(f"{g}: " + ", ".join(f"{a} {r['n']}개 중 {r['ok']}개" for a, _, r in rows) + "." for g, _, rows in groups)
+    desc = sub + ". " + " ".join(f"{g}: " + ", ".join(f"{a} {r['n']}개 중 {r['ok']}개" for a, _, r in rows) + "." for g, _, rows in groups)
 
     def mark(x0, w, y, h, r, tone):
         lo, hi = r["ci"]
@@ -138,7 +138,7 @@ def narrow():
     for k, a, d in [("all", "전부", "1,000개"), ("dept", "역할이 맞을 때", "200개"), ("wrong", "다른 부서 일일 때", "200개"), ("search-5", "검색 5개", "가까운 5개"), ("search-20", "검색 20개", "가까운 20개")]:
         ok, gone = c[k]["answer"]["ok"], c[k]["not_shown"]
         rows.append((a, d, ok, gone, 150 - ok - gone))
-    desc = " ".join(f"{a}: 맞음 {o}개, 목록에 없었음 {g}개, 있었는데 틀림 {w}개." for a, _, o, g, w in rows)
+    desc = "Sonnet 5.5, 정답이 있는 질문 150개. " + " ".join(f"{a}: 맞음 {o}개, 목록에 없었음 {g}개, 있었는데 틀림 {w}개." for a, _, o, g, w in rows)
     seg = [(OK, "맞음"), (NO, "목록에 정답이 없었음"), (MID, "있었는데 틀림")]
 
     def stack(x0, w, y, h, vals):
@@ -176,17 +176,17 @@ def narrow():
 
 # 5. 질문 1,000개의 목록 비용
 def cost():
-    title, sub = "목록을 읽히는 값: 질문 1,000개", "Sonnet 5.5, 도쿄 요금. 입력 토큰만 계산"
+    title, sub = "목록을 읽히는 비용: 질문 1,000개", "Sonnet 5.5, 도쿄 요금. 입력만 계산하고 캐시를 처음 쓰는 비용은 뺌"
     rows = [(a, d, S["cost"]["sonnet"][k]) for a, d, k in [("전부", "캐시 없음", "all"), ("전부", "캐시에서 읽음", "all-cache"), ("역할 200개", "캐시 없음", "dept"),
                                                           ("역할 200개", "캐시에서 읽음", "dept-cache"), ("검색 20개", "질문마다 달라 캐시 못 씀", "search-20"), ("검색 5개", "질문마다 달라 캐시 못 씀", "search-5")]]
     top = max(v for *_, v in rows)
-    desc = " ".join(f"{a} {d} {v:.2f}달러." for a, d, v in rows)
+    desc = "Sonnet 5.5로 질문 1,000개를 물을 때 목록의 입력 비용. " + " ".join(f"{a} {d} {v:.2f}달러." for a, d, v in rows)
     b, y = head(960, title, sub), 92
     for a, d, v in rows:
         b += [t(28, y + 19, a, 16.5, INK, "bold"), t(28, y + 40, d, 15, MUTED), box(250, y + 9, max(3, 560 * v / top), 24, OK if "읽음" in d else MID if "질문마다" in d else NO, rx=4), t(932, y + 28, f"${v:.2f}", 18, INK, "bold", "end")]
         y += 52
     save("skillcount-cost.svg", 960, y + 10, title, desc, b)
-    b, y = head(360, "목록 값: 질문 1,000개", "Sonnet 5.5, 도쿄 요금, 입력만"), 74
+    b, y = head(360, "목록 비용: 질문 1,000개", "Sonnet 5.5, 도쿄 요금, 입력만"), 74
     for a, d, v in rows:
         b += [t(16, y + 17, a, 16, INK, "bold"), t(344, y + 17, f"${v:.2f}", 17, INK, "bold", "end"), t(16, y + 38, d, 15, MUTED), box(16, y + 47, max(3, 328 * v / top), 18, OK if "읽음" in d else MID if "질문마다" in d else NO, rx=4)]
         y += 78
@@ -196,10 +196,10 @@ def cost():
 # 6. 고르는 순서
 def order():
     title, sub = "목록을 정하는 순서", "위에서부터 하나씩 확인합니다"
-    steps = [("1. 전부 보여 주고 잰다", "캐시를 켜고 정답률과 비용을 확인", "비용이 괜찮으면 그대로 쓴다"),
-             ("2. 역할로 좁힌다", "역할마다 같은 목록이라 캐시를 쓸 수 있다", "다른 부서 일이 드물 때 맞다"),
-             ("3. 없음이면 넓혀 다시 찾는다", "전체에서 검색하거나 전부 보여 준다", "빠진 답을 되찾는다"),
-             ("4. 이름을 코드로 확인한다", "목록에 있는 이름인지 검사", "지어낸 이름을 막는다")]
+    steps = [("1. 이름을 코드로 확인한다", "고른 이름이 목록에 있는지 검사", "어떤 방법을 쓰든 항상"),
+             ("2. 전부 보여 주고 잰다", "캐시를 켜고 정답률과 비용을 확인", "둘 다 괜찮으면 그대로 쓴다"),
+             ("3. 역할로 좁힌다", "역할마다 같은 목록이라 캐시를 쓸 수 있다", "다른 부서 일이 드물 때 맞다"),
+             ("4. 없음이면 넓혀 다시 찾는다", "전체에서 검색하거나 전부 보여 준다", "빠진 답을 되찾는다")]
     desc = " ".join(f"{a}: {b_}. {c}." for a, b_, c in steps)
     b, y = head(960, title, sub), 92
     for i, (a, d, r) in enumerate(steps):
@@ -224,7 +224,7 @@ if __name__ == "__main__":
     SIZE = [("near-10", "10개", "이웃 5개 포함"), ("near-50", "50개", "이웃 5개 포함"), ("dept", "200개", "부서 전체"), ("all", "1,000개", "전부")]
     bars("skillcount-size", "목록이 길어지면 못 고를까", "Haiku 5.5, 반복해서 물어 다수결",
          [("정답이 있는 질문에서 맞힌 수", GREEN, [(a, d, H[k]["answer"]) for k, a, d in SIZE]),
-          ("맞는 스킬이 없을 때 “없음”이라고 답한 수", YEL, [(a, d, H[k]["none"]) for k, a, d in SIZE])], "가로선은 95% 범위")
+          ("맞는 스킬이 없을 때 “없음”이라고 답한 수", YEL, [(a, d, H[k]["none"]) for k, a, d in SIZE])], "가로선은 95% 신뢰 구간")
     narrow()
     cost()
     order()

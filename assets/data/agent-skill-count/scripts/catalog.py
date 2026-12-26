@@ -120,6 +120,10 @@ def small(skills, q, size, near, seed):
 def main():
     skills, questions = build()
     check(skills, questions)
+    if sys.argv[1:] == ["check"]:  # 파일을 쓰지 않는다
+        same = load("skills.jsonl") == skills and load("questions.jsonl") == questions
+        print("점검 통과." if same else "공개한 jsonl이 원본 tsv와 다릅니다.")
+        sys.exit(0 if same else 1)
     if sys.argv[1:] == ["review"]:
         by_name = {s["name"]: s for s in skills}
 

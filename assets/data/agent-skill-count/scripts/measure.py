@@ -123,6 +123,8 @@ def latency(limit, n=20):
     c, budget = b.client(), b.Budget(limit)
     asked = [q for q in questions if q["answer"] != b.NONE][::7][:n]
     path = OUT / "latency.jsonl"
+    if path.exists():
+        raise SystemExit(f"{path.name}이 이미 있습니다. 다시 재려면 다른 이름으로 옮기세요.")
     with path.open("w", encoding="utf-8") as f:
         for i, q in enumerate(asked):
             for model in MODELS:

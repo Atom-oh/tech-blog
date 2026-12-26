@@ -36,9 +36,9 @@
 <main id="main" class="wrap">
 <article>
 <header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>에이전트에게 보여 줄 스킬의 수</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/index.html#genai">#genai</a></li><li><a href="../tags/index.html#bedrock">#bedrock</a></li></ul></header>
-<div class="prose"><p class="lead">새로 온 직원에게 일을 부탁합니다. 한 사람에게는 매뉴얼 <strong>4,000권의 목차</strong>를 다 주고, 다른 사람에게는 <strong>자기 부서 책장 하나</strong>만 보여 줍니다. 누가 맞는 책을 더 잘 고를까요? 짧은 쪽 같습니다. 그런데 필요한 책이 옆 부서 책장에 있다면요? 이 질문을 AI 에이전트의 <strong>스킬 목록</strong>으로 바꿔 재 봤습니다. 숫자는 2026년 12월 26일 도쿄 리전의 Amazon Bedrock을 불러 쟀습니다.</p>
+<div class="prose"><p class="lead">새로 온 직원에게 일을 부탁합니다. 한 사람에게는 매뉴얼 <strong>4,000권의 목차</strong>를 다 주고, 다른 사람에게는 <strong>자기 부서 책장 하나</strong>만 보여 줍니다. 누가 맞는 책을 더 잘 고를까요? 짧은 쪽 같습니다. 그런데 필요한 책이 옆 부서 책장에 있다면요? 이 질문을 AI 에이전트의 <strong>스킬 목록</strong>으로 바꿔 재 봤습니다. 숫자는 2026년 12월 26일 도쿄 리전의 Amazon Bedrock(AWS에서 AI 모델을 불러 쓰는 서비스)으로 쟀습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 정답률 때문이 아니라 비용 때문에 좁히세요</strong>이번에 만든 스킬 1,000개에서는 <strong>목록을 줄여도 정답률이 오르지 않았습니다.</strong> 전부 보여 줘도 150문제 중 Sonnet 5.5는 150개, Haiku 5.5는 148개를 맞혔습니다. 줄어든 것은 토큰입니다. 대신 새 위험이 생깁니다. <strong>필요한 스킬이 목록에서 빠지는 것</strong>입니다. 좁혀야 한다면 역할로 먼저 좁히고, "없음"이라는 답이 나오면 전체에서 다시 찾게 하세요. 역할 목록은 캐시로 할인받아 검색 20개보다 쌌습니다. 내 목록으로 재 보려면 <a href="#try">직접 해 보기</a>로 가세요.</div>
+<div class="callout warn"><strong>먼저 결론: 전부 보여 주고 잰 뒤, 비용이 문제면 역할로 좁히세요</strong>이번에 만든 스킬 1,000개에서는 <strong>목록이 길어도 잘 골랐습니다.</strong> 정답이 있는 150문제에서 Sonnet 5.5(더 크고 비싼 모델)는 전부 보여 줘도 모두 맞혔습니다. Haiku 5.5(작고 싼 모델)는 한 번씩 물었을 때 전부에서 100번 중 3번쯤, 맞는 부서 목록에서는 한 번도 틀리지 않았습니다. 하지만 좁히면 <strong>필요한 스킬이 목록에서 빠지는</strong> 더 큰 위험이 생깁니다. 역할로 좁힌다면 "없음"이라는 답이 나올 때 전체에서 다시 찾게 하세요. 또 하나, Haiku는 <strong>맞는 스킬이 없을 때 비슷한 것을 고르거나 이름을 지어냈습니다.</strong> 좁혀도 낫지 않았으니 이름은 코드로 확인해야 합니다. 내 목록으로 재 보려면 <a href="#try">직접 해 보기</a>로 가세요.</div>
 
 <nav class="toc">
 <p><strong>목차</strong></p>
@@ -90,7 +90,7 @@
   <figcaption>실제로 쓴 이웃과 질문입니다. 붉은 상자의 부탁에는 맞는 스킬이 없습니다. <a href="../assets/skillcount-neighbors.svg">데스크톱 그림 확대</a> · <a href="../assets/skillcount-neighbors-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-<p>질문 200개 중 <strong>150개는 정답이 하나</strong>이고 <strong>50개는 "없음"이 정답</strong>입니다. 모델에게는 스킬 이름 하나만, 맞는 것이 없으면 <code>NONE</code>만 답하라고 했습니다. 스킬, 질문, 정답, 판정 기준은 모델을 부르기 전에 <a href="../assets/data/agent-skill-count/plan.md">파일로 고정</a>하고 커밋했습니다.</p>
+<p>질문 200개 중 <strong>150개는 정답이 하나</strong>이고 <strong>50개는 "없음"이 정답</strong>입니다. "없음"의 절반은 <strong>아깝게 없는 것</strong>(주문 스킬은 있지만 취소는 없음), 절반은 <strong>아예 다른 일</strong>(샐러드 조리법)입니다. 모델에게는 스킬 이름 하나만, 맞는 것이 없으면 <code>NONE</code>만 답하라고 했습니다. 스킬, 질문, 정답, 판정 기준은 본 측정 전에 <a href="../assets/data/agent-skill-count/plan.md">파일로 고정</a>하고 커밋했습니다. 그보다 먼저 집계에 넣지 않는 질문으로 시험해 지시문과 판정 규칙을 다듬었습니다.</p>
 <table>
 <thead>
 <tr>
@@ -101,11 +101,11 @@
 <tbody>
 <tr>
 <td>모델</td>
-<td>Claude Haiku 5.5, Claude Sonnet 5.5 (일본 안에서만 처리되는 <code>jp</code> 프로필, effort <code>low</code>)</td>
+<td>Claude Haiku 5.5, Claude Sonnet 5.5 . 일본 안에서만 처리되는 <code>jp</code> 호출 이름을 썼고, 답하기 전에 생각하는 정도(effort)는 <code>low</code></td>
 </tr>
 <tr>
 <td>검색</td>
-<td>Cohere Embed v4</td>
+<td>임베딩 모델 Cohere Embed v4</td>
 </tr>
 <tr>
 <td>반복</td>
@@ -123,17 +123,44 @@
 <figure class="diagram" id="fig-size">
   <a href="../assets/skillcount-size.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/skillcount-size-mobile.svg" width="360" height="798">
-    <img class="skillcount-figure" src="../assets/skillcount-size.svg" width="960" height="624" loading="lazy" alt="정답이 있는 질문에서 맞힌 수: 10개 150개 중 150개, 50개 150개 중 150개, 200개 150개 중 150개, 1,000개 150개 중 148개. 맞는 스킬이 없을 때 “없음”이라고 답한 수: 10개 50개 중 42개, 50개 50개 중 43개, 200개 50개 중 41개, 1,000개 50개 중 38개.">
+    <img class="skillcount-figure" src="../assets/skillcount-size.svg" width="960" height="624" loading="lazy" alt="Haiku 5.5, 반복해서 물어 다수결. 정답이 있는 질문에서 맞힌 수: 10개 150개 중 150개, 50개 150개 중 150개, 200개 150개 중 150개, 1,000개 150개 중 148개. 맞는 스킬이 없을 때 “없음”이라고 답한 수: 10개 50개 중 42개, 50개 50개 중 43개, 200개 50개 중 41개, 1,000개 50개 중 38개.">
   </picture></a>
   <figcaption>가로선은 95% 신뢰 구간입니다. 같은 종류의 질문을 아주 많이 물었을 때의 실제 비율이 있을 것으로 보는 범위입니다. <a href="../assets/skillcount-size.svg">데스크톱 그림 확대</a> · <a href="../assets/skillcount-size-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-<p><strong>목록이 100배 길어져도 정답률은 거의 그대로였습니다.</strong> Haiku는 10개에서 150개를 모두 맞혔고(95% 신뢰 구간 97.5~100%) 1,000개에서 148개를 맞혔습니다(95.3~99.6%). 2개 차이는 우연으로도 생깁니다(p=0.5. p는 실제로 차이가 없을 때 이만큼 이상 벌어질 확률이고, 보통 0.05보다 작아야 우연으로 보기 어렵다고 합니다). Sonnet은 10개에서 149개(96.3~99.9%), 1,000개에서 150개(97.5~100%)였습니다.</p>
-<p>긴 목록에서는 훨씬 많이 틀릴 것 같지만, 이 데이터에서는 아니었습니다. 다만 호출 하나하나를 보면 Haiku의 실수가 조금 늘기는 했습니다. 틀린 답이 10개 목록에서는 450번 중 3번, 1,000개에서는 750번 중 22번입니다. 그 22번 중 <strong>10번은 답이 있는데 "없음"</strong>이라고 한 것입니다.</p>
-<p><strong>답의 위치</strong>도 봤습니다. 같은 1,000개를 다섯 가지 순서로 돌려, 정답이 목록의 다섯 구간에 한 번씩 오게 했습니다. Haiku가 맞힌 수는 앞에서부터 149, 145, 147, 146, 141개였습니다. 맨 끝이 조금 낮지만 우연과의 경계에 있습니다(p=0.05).</p>
+<p><strong>목록이 100배 길어져도 다수결로 센 정답률은 거의 그대로였습니다.</strong> Haiku는 10개에서 150개를 모두 맞혔고(95% 신뢰 구간 97.5~100%) 1,000개에서 148개를 맞혔습니다(95.3~99.6%). 2개 차이는 우연으로도 생깁니다(p=0.5. p는 실제로 차이가 없을 때 이만큼 이상 벌어질 확률이고, 보통 0.05보다 작아야 우연으로 보기 어렵다고 합니다). Sonnet은 10개에서 149개(96.3~99.9%), 1,000개에서 150개(97.5~100%)였습니다.</p>
+<p>그런데 다수결은 가끔 틀리는 답을 가립니다. 실제 에이전트는 한 번만 물으니, 호출 하나하나도 세어 봤습니다.</p>
+<table>
+<thead>
+<tr>
+<th>Haiku, 정답이 있는 질문</th>
+<th>틀린 호출</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10개</td>
+<td>450번 중 3번 (0.7%)</td>
+</tr>
+<tr>
+<td>50개</td>
+<td>450번 중 3번 (0.7%)</td>
+</tr>
+<tr>
+<td>200개(맞는 부서)</td>
+<td>450번 중 0번</td>
+</tr>
+<tr>
+<td>1,000개</td>
+<td>750번 중 22번 (2.9%)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Haiku는 1,000개에서 실수가 조금 늘었습니다.</strong> 같은 3번씩만 견주면 전부에서 더 틀린 질문이 9개, 부서 목록에서 더 틀린 질문은 없었습니다(p=0.004, 결과를 본 뒤에 더한 계산). 틀린 22번 중 10번은 답이 있는데 "없음"이라고 한 것입니다. Sonnet은 1,000개에서 150번 모두 맞혔습니다.</p>
+<p><strong>답의 위치</strong>도 봤습니다. 같은 1,000개를 다섯 가지 순서로 돌려, 정답이 목록의 다섯 구간에 한 번씩 오게 했습니다. Haiku가 맞힌 수는 앞에서부터 149, 145, 147, 146, 141개였습니다. 맨 끝이 조금 낮지만 우연과의 경계에 있습니다(p=0.048, 결과를 본 뒤에 더한 계산).</p>
 <h2 id="none">5. 맞는 스킬이 없을 때의 답</h2>
 
-<p>두 모델이 갈린 곳은 여기입니다. "없음"이 정답인 50개에서 Sonnet은 전부 보여 줘도 50개(92.9~100%)를 맞혔지만, <strong>Haiku는 38개</strong>(62.6~85.7%)였습니다. 어느 목록에서든 틀린 답은 대부분 두 가지 모양입니다.</p>
+<p>두 모델이 갈린 곳은 여기입니다. "없음"이 정답인 50개에서 Sonnet은 전부 보여 줘도 50개(92.9~100%)를 맞혔지만, <strong>Haiku는 38개</strong>(62.6~85.7%)였습니다. 샐러드 조리법처럼 아예 다른 일은 25개를 모두 맞혔고, <strong>아깝게 없는 것은 25개 중 13개</strong>만 맞혔습니다. 이웃이 있는 목록에서 틀린 답은 주로 두 가지 모양입니다.</p>
 <table>
 <thead>
 <tr>
@@ -191,7 +218,7 @@
 </tr>
 </tbody>
 </table>
-<p>네 길이 모두 이웃을 뺀 쪽이 나았습니다. 이웃을 뺀 200개와 1,000개는 한 번씩만 물은 결과입니다. 하나씩 보면 1,000개만 차이가 뚜렷하고(p=0.008), 나머지는 우연일 수도 있습니다. 목록을 10개로 줄여도 이웃이 남아 있으면 Haiku는 여전히 8개를 틀렸습니다.</p>
+<p>네 길이 모두 이웃을 뺀 쪽이 나았습니다. 다만 하나씩 보면 우연일 수도 있는 차이입니다. 가장 큰 1,000개(p=0.008)도 물은 횟수가 5번과 1번으로 다르니 참고만 하세요. 이 글의 p는 여러 번 비교한 것을 보정하지 않은 값입니다. 목록을 10개로 줄여도 이웃이 남아 있으면 Haiku는 여전히 8개를 틀렸습니다.</p>
 <p>잘못 고른 스킬이 실제로 돈이나 주문을 움직이면 피해가 생깁니다. 그 피해는 목록이 아니라 실행 단계에서 막습니다. 방법은 <a href="https://blog.atomai.click/agent-tool-call-approval/">AI 에이전트의 위험한 도구 호출을 모델 밖에서 막는 방법</a>에 있습니다.</p>
 <div class="callout"><strong>확인 문제 1</strong>에이전트가 없는 일을 자꾸 비슷한 스킬로 처리합니다. 목록을 1,000개에서 50개로 줄이면 나아질까요?
 <details><summary>답 보기</summary>이 실험에서는 뚜렷하게 나아지지 않았습니다(Haiku 38개에서 43개, p=0.23). 짧은 목록에도 헷갈리는 이웃이 남기 때문입니다. 이름을 코드로 확인하고, 이웃의 설명에 "취소는 하지 않는다"처럼 하지 않는 일을 적거나 모델을 바꿔 다시 재 보세요. 설명을 고치는 효과는 이 글에서 재지 않았습니다.</details></div>
@@ -202,7 +229,7 @@
 <figure class="diagram" id="fig-narrow">
   <a href="../assets/skillcount-narrow.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/skillcount-narrow-mobile.svg" width="360" height="598">
-    <img class="skillcount-figure" src="../assets/skillcount-narrow.svg" width="960" height="406" loading="lazy" alt="전부: 맞음 150개, 목록에 없었음 0개, 있었는데 틀림 0개. 역할이 맞을 때: 맞음 150개, 목록에 없었음 0개, 있었는데 틀림 0개. 다른 부서 일일 때: 맞음 0개, 목록에 없었음 150개, 있었는데 틀림 0개. 검색 5개: 맞음 132개, 목록에 없었음 18개, 있었는데 틀림 0개. 검색 20개: 맞음 140개, 목록에 없었음 9개, 있었는데 틀림 1개.">
+    <img class="skillcount-figure" src="../assets/skillcount-narrow.svg" width="960" height="406" loading="lazy" alt="Sonnet 5.5, 정답이 있는 질문 150개. 전부: 맞음 150개, 목록에 없었음 0개, 있었는데 틀림 0개. 역할이 맞을 때: 맞음 150개, 목록에 없었음 0개, 있었는데 틀림 0개. 다른 부서 일일 때: 맞음 0개, 목록에 없었음 150개, 있었는데 틀림 0개. 검색 5개: 맞음 132개, 목록에 없었음 18개, 있었는데 틀림 0개. 검색 20개: 맞음 140개, 목록에 없었음 9개, 있었는데 틀림 1개.">
   </picture></a>
   <figcaption>Sonnet 5.5의 결과입니다. Haiku 5.5는 전부 148, 역할이 맞을 때 150, 다른 부서 일일 때 0, 검색 5개 129, 검색 20개 140개를 맞혔습니다. <a href="../assets/skillcount-narrow.svg">데스크톱 그림 확대</a> · <a href="../assets/skillcount-narrow-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -236,10 +263,10 @@
 </tr>
 </tbody>
 </table>
-<p>검색은 "무엇에 대한 일인가"는 잘 찾았지만 "새로 내는가, 거두는가"는 자주 헷갈린 셈입니다. 그러면 <strong>걸린 스킬의 이웃을 묶음째 넣으면</strong> 어떨까요? 스킬이 대상별로 묶여 있다면 쓸 수 있는 방법입니다. 가까운 5개의 이웃을 모두 넣으면 목록은 평균 8개가 되고, 정답이 드는 질문은 132개에서 141개로 늘어납니다. 가까운 20개의 이웃을 넣으면 평균 44개에 149개입니다. 결과를 본 뒤 목록에 드는지만 계산한 것이고, 모델에게 보여 주지는 않았습니다.</p>
-<p>많이 뽑을수록 덜 놓칩니다. 정답이 들어 있던 질문은 5개를 뽑으면 150개 중 132개, 20개면 141개, 50개면 149개였습니다. 이 질문들은 스킬 이름을 그대로 쓰지 않도록 일부러 풀어 썼으니, 실제 부탁이 매뉴얼의 말과 비슷하다면 덜 놓칠 수 있습니다.</p>
+<p>검색은 "무엇에 대한 일인가"는 잘 찾았지만 "새로 내는가, 거두는가"는 자주 헷갈린 셈입니다. 그러면 <strong>걸린 스킬의 이웃을 묶음째 넣으면</strong> 어떨까요? 스킬이 대상별로 묶여 있다면 쓸 수 있는 방법입니다. 가까운 5개의 이웃을 모두 넣으면 목록은 평균 8개가 되고, 정답이 드는 질문은 132개에서 141개로 늘어납니다. 가까운 20개의 이웃을 넣으면 평균 44개에 149개로, 그냥 50개를 뽑은 것과 같습니다. 결과를 본 뒤 목록에 드는지만 계산한 것이고, 모델에게 보여 주지는 않았습니다.</p>
+<p>많이 뽑을수록 덜 놓칩니다. 정답이 들어 있던 질문은 5개를 뽑으면 150개 중 132개, 20개면 141개, 50개면 149개였습니다. 이 질문들은 150개 중 125개에서 스킬 이름의 낱말을 쓰지 않고 풀어 썼으니, 실제 부탁이 매뉴얼의 말과 비슷하다면 덜 놓칠 수 있습니다.</p>
 <h3>역할이 놓친 부탁, 되찾는 방법</h3>
-<p>역할로 좁힌 목록은 자기 부서 일이면 하나도 놓치지 않았고, 다른 부서 일이면 <strong>전부</strong> 놓쳤습니다. 다행히 Sonnet은 그 150개 중 143개에서 <strong>"없음"이라고 솔직하게</strong> 답했습니다. 이 "없음"을 신호로 쓰면 됩니다. 이미 받은 답을 이어 붙여 계산해 봤습니다.</p>
+<p>역할로 좁힌 목록은 자기 부서 일이면 하나도 놓치지 않았고, 다른 부서 일이면 <strong>전부</strong> 놓쳤습니다. 다행히 Sonnet은 그 150개 중 143개에서 <strong>"없음"이라고 솔직하게</strong> 답했습니다. 이 "없음"을 신호로 쓰면 됩니다. 이미 받은 답을 이어 붙여 계산해 봤습니다. 검색으로 다시 찾는 줄은 처음 계획에 있었고, 전부 보여 주는 줄은 결과를 본 뒤에 더했습니다.</p>
 <table>
 <thead>
 <tr>
@@ -267,7 +294,7 @@
 </tbody>
 </table>
 <p>다른 부서 일이 전체 부탁의 10%라면 Sonnet의 정답률은 역할만 쓸 때 90%, "없음이면 전부"를 더하면 약 99.5%입니다. 30%라면 70%와 98.6%입니다. <strong>먼저 셀 숫자는 우리 회사에서 다른 부서 일을 부탁하는 비율</strong>입니다.</p>
-<p>대가도 있습니다. 한 번 더 물으면 엉뚱한 것을 고를 기회도 한 번 늘어납니다. 정말로 맞는 스킬이 없는 50개에서 Haiku가 맞힌 수는 41개에서 34~35개로 줄었습니다. Sonnet은 50개 그대로였습니다.</p>
+<p>대가도 있습니다. 한 번 더 물으면 엉뚱한 것을 고를 기회도 한 번 늘어납니다. 정말로 맞는 스킬이 없는 50개에서 Haiku가 맞힌 수는 41개에서 34~35개로 줄었습니다. 두 번 다 이름을 코드로 확인하면 41개로 돌아옵니다("없음이면 전부"로 계산). Sonnet은 어느 쪽이든 50개 그대로였습니다.</p>
 <div class="callout"><strong>확인 문제 2</strong>검색 5개로 좁혔더니 정답률이 88%입니다. 더 똑똑한 모델로 바꾸면 오를까요?
 <details><summary>답 보기</summary>먼저 틀린 질문의 정답이 목록에 있었는지 세어 보세요. 이 실험에서 Sonnet이 틀린 18개는 모두 목록에 답이 없던 질문이었습니다. 모델을 바꿔도 없는 책을 고를 수는 없습니다. 뽑는 개수를 늘리거나, 걸린 스킬의 이웃을 함께 넣는 쪽이 먼저입니다.</details></div>
 
@@ -277,54 +304,57 @@
 <figure class="diagram" id="fig-cost">
   <a href="../assets/skillcount-cost.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/skillcount-cost-mobile.svg" width="360" height="546">
-    <img class="skillcount-figure" src="../assets/skillcount-cost.svg" width="960" height="414" loading="lazy" alt="전부 캐시 없음 161.26달러. 전부 캐시에서 읽음 8.06달러. 역할 200개 캐시 없음 32.62달러. 역할 200개 캐시에서 읽음 1.63달러. 검색 20개 질문마다 달라 캐시 못 씀 3.68달러. 검색 5개 질문마다 달라 캐시 못 씀 1.26달러.">
+    <img class="skillcount-figure" src="../assets/skillcount-cost.svg" width="960" height="414" loading="lazy" alt="Sonnet 5.5로 질문 1,000개를 물을 때 목록의 입력 비용. 전부 캐시 없음 161.26달러. 전부 캐시에서 읽음 8.06달러. 역할 200개 캐시 없음 32.62달러. 역할 200개 캐시에서 읽음 1.63달러. 검색 20개 질문마다 달라 캐시 못 씀 3.68달러. 검색 5개 질문마다 달라 캐시 못 씀 1.26달러.">
   </picture></a>
   <figcaption>잰 토큰 수에 2026년 12월 26일의 공식 요금을 곱했습니다. 캐시를 처음 쓰는 비용, 답(출력)의 비용, 검색 비용은 뺐습니다. <a href="../assets/skillcount-cost.svg">데스크톱 그림 확대</a> · <a href="../assets/skillcount-cost-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-<p><strong>캐시를 켜면 순서가 바뀝니다.</strong> 토큰은 역할 200개(14,828개)가 검색 20개(1,673개)의 9배지만, 비용은 역할이 1.63달러로 검색의 3.68달러보다 쌉니다. 역할 목록은 같은 부서 사람들에게 늘 똑같아 캐시를 쓰고, 검색 목록은 질문마다 달라 쓰지 못하기 때문입니다.</p>
-<p>Claude를 Bedrock의 Converse API로 부른다면 목록 바로 뒤에 표시 하나를 넣어 켭니다. 여기까지를 저장하라는 뜻입니다.</p>
+<p><strong>캐시를 켜면 순서가 바뀔 수 있습니다.</strong> 토큰은 역할 200개(14,828개)가 검색 20개(1,673개)의 9배지만, 비용은 역할이 1.63달러로 검색의 3.68달러보다 쌉니다. 역할 목록은 같은 부서 사람들에게 늘 똑같아 캐시를 쓰고, 검색 목록은 질문마다 달라 쓰지 못하기 때문입니다. 검색 5개는 1.26달러로 더 싸지만 답을 가장 많이 놓쳤습니다.</p>
+<p>이 비교는 캐시가 <strong>계속 살아 있을 때</strong>의 이야기입니다. 캐시를 처음 쓰는 비용까지 넣으면, 한 번 쓴 역할 목록을 Sonnet은 약 20번, Haiku는 약 90번 이상 불러야 검색 20개보다 싸집니다. 역할마다 부탁이 드문드문 온다면 검색이 쌉니다.</p>
+<p>"없음이면 전부 보여 주기"를 붙이면 그만큼 더 듭니다. Sonnet에서 두 목록의 캐시가 모두 살아 있다고 보고 계산하면, 질문 1,000개에 다른 부서 일이 10%일 때 약 2.44달러, 30%일 때 약 4.05달러입니다. <strong>30%쯤 되면 검색 20개(3.68달러)보다 비싸집니다.</strong></p>
+<p>Claude를 Bedrock의 대화용 API인 Converse로 부른다면 목록 바로 뒤에 표시 하나를 넣어 켭니다. 여기까지를 저장하라는 뜻입니다.</p>
 <pre><code class="language-python">system = [{&quot;text&quot;: skill_list}, {&quot;cachePoint&quot;: {&quot;type&quot;: &quot;default&quot;}}]
 </code></pre>
 <p>응답의 <code>usage</code>에 <code>cacheReadInputTokens</code>가 0보다 크면 할인을 받은 것입니다. 캐시에는 조건이 있습니다.</p>
 <ul>
-<li><strong>자주 불러야 합니다.</strong> 기본 유지 시간은 5분입니다. 처음 쓸 때는 보통 입력보다 25% 비쌉니다. 1,000개 목록을 Sonnet에 한 번 쓰는 데 약 0.20달러입니다. 5분 안에 같은 목록을 두 번 이상 쓰면 이득이고, 띄엄띄엄 부르면 손해입니다.</li>
+<li><strong>자주 불러야 합니다.</strong> 기본 유지 시간은 5분이고, 이 두 모델은 512토큰보다 짧은 글은 저장하지 않습니다. 처음 쓸 때는 보통 입력보다 25% 비쌉니다. 1,000개 목록을 Sonnet에 한 번 쓰는 데 약 0.20달러입니다. 같은 목록을 캐시 없이 보내는 것과 견주면 5분 안에 두 번만 써도 이득이고, 띄엄띄엄 부르면 손해입니다.</li>
 <li><strong>목록이 글자까지 같아야 합니다.</strong> 부를 때마다 순서를 섞거나 앞에 현재 시각을 넣으면 할인이 사라집니다.</li>
 <li><strong>대화 도중에 목록을 바꾸면 뒤도 다시 계산합니다.</strong> 캐시는 앞에서부터 똑같은 만큼만 씁니다. 목록이 대화보다 앞에 있으면, 말할 때마다 새로 검색하는 에이전트는 이전 대화의 할인까지 잃습니다. 이 부분은 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">문서</a>의 원리로 설명한 것이고 재지는 않았습니다.</li>
 </ul>
-<p>Haiku 5.5는 훨씬 쌉니다. 질문 1,000개에 전부 보여 줘도 캐시 없이 8.06달러, 캐시에서 읽으면 0.81달러입니다. 역할은 1.63달러와 0.16달러, 검색 20개는 0.18달러입니다. 다만 <strong>한 번에 10만 토큰을 넘으면 요금이 5배</strong>가 됩니다. 이 실험의 설명 길이라면 약 1,360개에서 넘습니다. 4,000개를 전부 보여 주면 질문 1,000개에 캐시 없이 약 161달러, 캐시에서 읽어도 약 16달러로 추정합니다. 이 크기에서는 역할로 좁힐 이유가 분명해집니다.</p>
+<p>Haiku 5.5는 훨씬 쌉니다. 질문 1,000개에 전부 보여 줘도 캐시 없이 8.06달러, 캐시에서 읽으면 0.81달러입니다. 역할은 1.63달러와 0.16달러, 검색 20개는 0.18달러입니다. 다만 <strong>한 번에 10만 토큰을 넘으면 요금이 5배</strong>가 됩니다. 이 실험의 설명 길이라면 약 1,360개에서 넘습니다. 4,000개를 전부 보여 주면 질문 1,000개에 캐시 없이 약 161달러, 캐시에서 읽어도 약 16달러로 추정합니다. 두 모델 모두 한 번에 100만 토큰까지 읽으니 약 29만 토큰인 이 목록도 들어가기는 합니다. 그래도 이 크기에서는 역할로 좁힐 이유가 분명해집니다.</p>
 <p><strong>첫 응답까지 걸린 시간</strong>도 한 번에 하나씩 불러 쟀습니다. 서울의 서버에서 도쿄로 부른 시간이고, 모델이 생각하는 시간이 들어 있습니다.</p>
 <table>
 <thead>
 <tr>
 <th>목록</th>
-<th>Haiku 캐시 없음</th>
-<th>Haiku 캐시</th>
-<th>Sonnet 캐시</th>
+<th>Haiku</th>
+<th>Sonnet</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>10개</td>
+<td>10개, 캐시 없음</td>
 <td>0.42초</td>
-<td>-</td>
-<td>0.34초(캐시 없음)</td>
+<td>0.34초</td>
 </tr>
 <tr>
-<td>200개</td>
+<td>200개, 캐시 없음</td>
 <td>0.66초</td>
-<td>0.73초</td>
-<td>0.43초</td>
+<td>재지 않음</td>
 </tr>
 <tr>
-<td>1,000개</td>
+<td>1,000개, 캐시 없음</td>
 <td>0.91초</td>
+<td>재지 않음</td>
+</tr>
+<tr>
+<td>1,000개, 캐시</td>
 <td>0.67초</td>
 <td>0.62초</td>
 </tr>
 </tbody>
 </table>
-<p>조건마다 10~12번 잰 중앙값입니다. 1,000개를 보여 줘도 10개보다 0.3~0.5초쯤 늦었습니다. 횟수가 적으니 크기만 참고하세요. Sonnet에 캐시 없이 200개와 1,000개를 보내는 시간은 비용 때문에 재지 않았습니다.</p>
+<p>조건마다 10~12번 잰 중앙값입니다. 1,000개를 보여 줘도 10개보다 0.2~0.5초쯤 늦었습니다. 횟수가 적으니 크기만 참고하세요. "재지 않음"은 비용 때문입니다.</p>
 <h2 id="try">8. 직접 해 보기</h2>
 
 <p>내 스킬 목록으로 같은 표를 만드는 스크립트입니다. 먼저 이 글의 데이터로 돌려 봅니다.</p>
@@ -342,7 +372,7 @@ python3 scripts/skillcheck.py --skills skills.jsonl --questions example-question
 검색 5개: 494토큰, $0.05, 질문마다 달라 캐시 못 씀
 검색 20개: 1,617토큰, $0.18, 질문마다 달라 캐시 못 씀
 </code></pre>
-<p>이제 실제로 잽니다. 질문 20개에 0.03~0.05달러입니다. 만드는 자원은 없어서 지울 것도 없습니다.</p>
+<p>이제 실제로 잽니다. 질문 20개에 처음이면 약 0.05달러, 바로 다시 돌리면 캐시 덕분에 약 0.03달러입니다. 아래는 다시 돌린 출력입니다. 만드는 자원은 없어서 지울 것도 없습니다.</p>
 <pre><code class="language-bash">python3 scripts/skillcheck.py --skills skills.jsonl --questions example-questions.tsv --max-usd 0.5 --details wrong.tsv
 </code></pre>
 <pre><code class="language-text">결과
@@ -365,7 +395,7 @@ python3 scripts/skillcheck.py --skills skills.jsonl --questions example-question
 <p>내 목록으로 바꾸려면 둘을 준비합니다.</p>
 <ol>
 <li><strong>스킬</strong>: <code>스킬 폴더/역할/스킬 이름/SKILL.md</code> 모양의 폴더. 역할 폴더가 없으면 역할 비교만 빠집니다.</li>
-<li><strong>질문</strong>: <code>text</code>, <code>answer</code>, <code>role</code> 열이 있는 TSV 파일. 실제로 받은 부탁을 사람이 쓴 말 그대로 넣고, 맞는 스킬이 없는 질문에는 <code>NONE</code>을 적습니다.</li>
+<li><strong>질문</strong>: <code>text</code>, <code>answer</code>, <code>role</code> 열이 있는 TSV 파일(탭으로 칸을 나눈 표). 실제로 받은 부탁을 사람이 쓴 말 그대로 넣고, 맞는 스킬이 없는 질문에는 <code>NONE</code>을 적습니다.</li>
 </ol>
 <pre><code class="language-bash">python3 scripts/skillcheck.py --skills &lt;스킬 폴더&gt; --questions &lt;내 질문.tsv&gt; --dry-run
 </code></pre>
@@ -375,7 +405,7 @@ python3 scripts/skillcheck.py --skills skills.jsonl --questions example-question
 <figure class="diagram" id="fig-order">
   <a href="../assets/skillcount-order.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/skillcount-order-mobile.svg" width="360" height="542">
-    <img class="skillcount-figure" src="../assets/skillcount-order.svg" width="960" height="476" loading="lazy" alt="1. 전부 보여 주고 잰다: 캐시를 켜고 정답률과 비용을 확인. 비용이 괜찮으면 그대로 쓴다. 2. 역할로 좁힌다: 역할마다 같은 목록이라 캐시를 쓸 수 있다. 다른 부서 일이 드물 때 맞다. 3. 없음이면 넓혀 다시 찾는다: 전체에서 검색하거나 전부 보여 준다. 빠진 답을 되찾는다. 4. 이름을 코드로 확인한다: 목록에 있는 이름인지 검사. 지어낸 이름을 막는다.">
+    <img class="skillcount-figure" src="../assets/skillcount-order.svg" width="960" height="476" loading="lazy" alt="1. 이름을 코드로 확인한다: 고른 이름이 목록에 있는지 검사. 어떤 방법을 쓰든 항상. 2. 전부 보여 주고 잰다: 캐시를 켜고 정답률과 비용을 확인. 둘 다 괜찮으면 그대로 쓴다. 3. 역할로 좁힌다: 역할마다 같은 목록이라 캐시를 쓸 수 있다. 다른 부서 일이 드물 때 맞다. 4. 없음이면 넓혀 다시 찾는다: 전체에서 검색하거나 전부 보여 준다. 빠진 답을 되찾는다.">
   </picture></a>
   <figcaption>이 실험의 결과로 정한 제 판단입니다. <a href="../assets/skillcount-order.svg">데스크톱 그림 확대</a> · <a href="../assets/skillcount-order-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -385,9 +415,9 @@ python3 scripts/skillcheck.py --skills skills.jsonl --questions example-question
 <h2 id="scope">10. 측정 범위와 한계</h2>
 
 <ul>
-<li><strong>직접 잰 것</strong>: 정답률, 토큰, 첫 응답 시간. 2026년 12월 26일, 본 측정 호출 7,200번(Haiku 6,050번, Sonnet 1,150번)과 시간 측정 116번입니다. 실패한 호출은 없었습니다. 모델과 검색을 부른 비용은 시험을 포함해 약 9.3달러입니다.</li>
-<li><strong>계산한 것</strong>: "없음이면 다시 묻기"와 이름 확인, 이웃을 묶음째 넣기의 효과는 이미 받은 답을 이어 붙인 것입니다. 질문 1,000개의 비용은 잰 토큰에 요금을 곱했습니다. 4,000개의 비용은 스킬 하나의 토큰으로 늘린 추정입니다.</li>
-<li><strong>문서로만 확인한 것</strong>: 캐시의 유지 시간과 앞부분 규칙, Haiku의 10만 토큰 요금.</li>
+<li><strong>직접 잰 것</strong>: 정답률, 토큰, 첫 응답 시간. 2026년 12월 26일, 본 측정 호출 7,200번(Haiku 6,050번, Sonnet 1,150번)과 시간 측정 116번입니다. 본 측정의 실행 기록에 실패로 남은 호출은 없었습니다. 비용은 공개한 기록이 8.54달러이고, 집계에 넣지 않은 시험과 예제 실행을 더하면 약 9.3달러입니다.</li>
+<li><strong>계산한 것</strong>: "없음이면 다시 묻기"와 이름 확인의 효과는 이미 받은 답으로, 이웃을 묶음째 넣기는 검색 결과로 계산했습니다. 질문 1,000개의 비용은 잰 토큰에 요금을 곱했습니다. 4,000개의 비용은 스킬 하나의 토큰으로 늘린 추정입니다.</li>
+<li><strong>문서로만 확인한 것</strong>: 요금과 캐시를 처음 쓰는 할증, 캐시의 유지 시간과 최소 길이와 앞부분 규칙, Haiku의 10만 토큰 요금, 한 번에 읽는 최대 토큰.</li>
 <li><strong>제 판단</strong>: 9장의 순서.</li>
 <li><strong>확인하지 못한 것</strong>: 스킬을 고른 다음 일을 끝까지 잘하는지, 여러 번 주고받는 대화, 스킬 여러 개가 필요한 부탁, 설명을 고쳤을 때의 효과, 다른 모델과 effort.</li>
 </ul>
