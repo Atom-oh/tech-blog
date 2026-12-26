@@ -44,6 +44,8 @@ touch "$WORKDIR/stop-sbom"     # 내보내기는 계정에서 한 번에 하나�
 ./5-measure.sh 5               # 방법마다 5번. SBOM 내보내기는 한 번에 약 5분
 python3 image-coverage.py "$OUT/images.tsv" > "$OUT/image-coverage.jsonl"
 python3 summarize.py "$OUT" > summary.json
+./7-article-commands.sh up     # 본문 8장의 명령을 확인할 서버 5대
+./7-article-commands.sh run bash; ./7-article-commands.sh run zsh     # 본문에 적힌 그대로, 대상 태그만 바꿔 실행
 ./teardown.sh                  # Project=tech-blog-pkgfind 태그가 붙은 것만 지우고 없어질 때까지 조회
 ```
 
@@ -63,8 +65,9 @@ python3 summarize.py "$OUT" > summary.json
 | `inspector-cve.txt`, `inspector-scan.txt`, `inspector-s9.txt` | CVE 항목과 finding 수, 서버의 스캐너 타이머, 에이전트 없는 서버의 스캔 시각 |
 | `finder-text.txt` | `find-package.py`의 출력 전체 |
 | `dpkg-not-installed.txt`, `string-vs-dpkg.txt`, `version-order.tsv`, `anacron-versions.txt` | 본문의 명령 출력과 버전 비교 |
+| `article-commands.txt` | 본문 8장의 명령을 서버 5대에 실행한 출력. bash와 zsh, 스크립트와 대화형 |
 | `servers-after.txt` | 측정이 끝난 뒤 서버마다 확인한 패키지와 만든 이 |
-| `teardown.txt` | 자원 삭제와 확인 기록 |
+| `teardown.txt`, `teardown-article-commands.txt` | 자원 삭제와 확인 기록 |
 
 비용은 약 2달러로 추정합니다(청구서로 확인하지 않음). Inspector 이미지 첫 스캔 $0.11 × 9개가 약 $1.0, EKS 1.2시간 $0.12, 노드 2대와 서버 9대가 약 $0.2, NAT 전송(약 5GB로 가정) $0.3, 볼륨과 나머지가 $0.1 미만입니다. 지원되지 않는 이미지 6개에도 스캔 비용이 붙는다면 약 $0.7이 더해집니다.
 

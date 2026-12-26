@@ -297,28 +297,47 @@ python3 -I find-package.py --name anacron --range '>=2.3-46,<2.3-53.1' \
 4. **ECR의 나머지 이미지.** 지금은 돌지 않아도 다음 배포에 쓰일 수 있습니다. 태그 없는 이미지까지 봅니다.
 5. **남은 "확인 불가".** 대상마다 담당자를 정합니다. 이 목록이 0이 돼야 조사가 끝납니다.
 
-이 순서를 **계정과 리전마다** 반복합니다. 2번과 3번 사이, 대답하지 않은 서버를 골라내는 명령은 이렇습니다. [check-package.sh](/assets/data/backdoored-package-locator/scripts/host/check-package.sh)는 패키지 DB를 읽기만 합니다. 3번은 리전의 모든 EC2와 견주므로, 태그가 없어서 묻지 않은 서버도 함께 나옵니다. EKS 노드에 이 태그가 없다면 노드의 태그로 한 번 더 묻고, 3번에서는 두 명령의 ID를 함께 넣으세요.
+이 순서를 **계정과 리전마다** 반복합니다. 2번과 3번에 쓸 명령은 아래와 같습니다. 같은 터미널에서 차례로 실행하세요. bash와 zsh에서 모두 됩니다. [check-package.sh](/assets/data/backdoored-package-locator/scripts/host/check-package.sh)를 먼저 내려받으세요. 패키지 DB를 읽기만 하는 스크립트입니다.
+
+**2번: 태그로 고른 서버에 묻기.** `--max-errors 100%`는 일부 서버가 실패해도 끝까지 묻는 옵션입니다. `CIDS`에는 명령 ID를 모읍니다.
 
 ```bash
-# 2번: 태그로 고른 서버에 묻기. --max-errors 100%는 일부가 실패해도 끝까지 묻는 옵션
+CIDS=()
 jq -Rs '{commands: ["bash -s -- anacron <<'"'EOF'"'\n" + . + "\nEOF"]}' check-package.sh > params.json
 CID=$(aws ssm send-command --document-name AWS-RunShellScript \
   --targets Key=tag:Env,Values=prod --parameters file://params.json \
   --max-errors 100% \
-  --query Command.CommandId --output text)
+  --query Command.CommandId --output text); CIDS+=("$CID")
+```
 
-# 잠시 뒤: 답 읽기. status가 not-installed일 때만 "없음".
-# DB를 읽지 못하면 unknown이고 명령도 실패로 끝나 3번에 남는다
+**잠시 뒤 답 읽기.** `status`가 `not-installed`일 때만 "없음"입니다. DB를 읽지 못한 서버는 `unknown`이고, 명령도 실패로 끝나 3번 목록에 남습니다. `Pending`이나 `InProgress`가 보이면 잠시 뒤 다시 실행하세요.
+
+```bash
 aws ssm list-command-invocations --command-id "$CID" --details --output json |
   jq -r '.CommandInvocations[] | [.InstanceId, .Status, .CommandPlugins[0].Output] | @tsv'
+```
 
-# 3번: EC2 목록에는 있는데 대답하지 않은 서버. 두 번 물었다면 CID="첫째ID 둘째ID"
+**3번: 대답하지 않은 서버 골라내기.** 리전의 모든 EC2에서 대답한 서버를 뺍니다.
+
+```bash
 comm -23 \
   <(aws ec2 describe-instances --filters Name=instance-state-name,Values=pending,running,stopping,stopped \
       --query 'Reservations[].Instances[].InstanceId' --output text | tr '\t' '\n' | sort) \
-  <(for c in $CID; do aws ssm list-command-invocations --command-id "$c" --output json; done |
+  <(for c in "${CIDS[@]}"; do aws ssm list-command-invocations --command-id "$c" --output json; done |
       jq -r '.CommandInvocations[] | select(.Status=="Success") | .InstanceId' | sort)
 ```
+
+태그가 없어서 묻지 않은 서버도 여기에 나옵니다. EKS 노드처럼 태그가 다른 서버는 `CID=`로 시작하는 명령을 태그만 바꿔 한 번 더 실행하세요. 명령 ID가 `CIDS`에 더해져 3번에서 함께 빠집니다.
+
+시험용 서버 5대에 대상 태그만 바꿔 그대로 실행한 결과입니다. bash와 zsh의 결과가 같았습니다([출력 전체](/assets/data/backdoored-package-locator/measured/article-commands.txt)).
+
+| 서버 | 2번의 답 | 3번 목록 |
+|---|---|---|
+| 빈 패키지를 설치함 | `installed`, `2.3-50` | 나오지 않음 |
+| 설치하지 않음 | `not-installed` | 나오지 않음 |
+| 패키지 DB를 읽을 수 없음 | `unknown`, 명령 실패 | **나옴** |
+| 꺼져 있음 | 답 없음 | **나옴** |
+| 태그가 달라 묻지 않음 | 답 없음 | **나옴**. 그 태그로 한 번 더 물으면 빠짐 |
 
 찾았다면 수정판으로 올리거나 패키지를 지웁니다. 이미지는 다시 빌드해 배포해야 합니다. 백도어가 실제로 쓰였는지는 패키지 목록으로 알 수 없으니 따로 조사해야 합니다.
 
@@ -332,15 +351,15 @@ comm -23 \
 | 구분 | 항목 |
 |---|---|
 | 직접 잰 것 | 다섯 방법의 판정과 찾는 시간(방법마다 5번), 설치 뒤 Inventory에 나타날 때까지(서버 5대, 한 번씩), 이미지를 올린 뒤 Inspector의 첫 스캔까지(지원 OS 이미지 9개), Inspector의 지원 표시와 finding 수, anacron 버전 97개의 비교, 조회 스크립트의 답(5번) |
-| 한 번만 본 것 | Inspector가 에이전트 없는 서버(S9)를 스캔한 시각 |
+| 한 번만 본 것 | Inspector가 에이전트 없는 서버(S9)를 스캔한 시각, 8장의 명령(다른 측정을 마친 뒤 서버 5대를 따로 띄워 셸 방식 네 가지로 한 번씩) |
 | 문서와 기록으로만 확인한 것 | 사건의 경위, 영향 범위, 공격 조건, 배포판의 수정 시각 |
 | 추정한 것 | Inspector 서버 목록의 최대 지연 3시간(서버의 타이머 설정에서), 비용 |
 | 제 판단 | 조회 순서 |
-| 확인하지 못한 것 | 진짜 백도어 패키지로 시험했을 때의 차이, CVE 번호가 없던 시간의 Inspector 동작, 8장의 명령을 실제 서버에 보낸 결과(측정에는 같은 방식의 `measure.py`를 썼고, 자원을 지운 뒤 정리한 이 명령은 컨테이너와 가짜 응답으로만 확인), 서버 수백 대와 이미지 수천 개에서의 시간, 다른 스캐너, Fargate, Windows, 다른 리전 |
+| 확인하지 못한 것 | 진짜 백도어 패키지로 시험했을 때의 차이, CVE 번호가 없던 시간의 Inspector 동작, 서버 수백 대와 이미지 수천 개에서의 시간, 다른 스캐너, Fargate, Windows, 다른 리전 |
 
 **이름과 버전만 같은 빈 패키지로 실험했습니다.** 패키지 DB를 읽는 방법에는 같은 조건이지만, 파일 내용을 보고 백도어를 찾는 도구를 시험한 것은 아닙니다.
 
-EC2는 t4g.micro 8대와 t4g.small 1대, EKS는 1.37에 t4g.medium 노드 2대(arm64), Syft는 1.58.0입니다([버전과 기본 이미지 확인](/assets/data/backdoored-package-locator/measured/versions-and-base-image.txt)). Inspector와 Inventory 수집은 계정에 이미 켜져 있던 설정을 그대로 썼습니다. 찾는 시간은 서울 리전 안의 작업 서버에서 쟀고, Syft는 이미지 4개씩 동시에 읽었습니다. 이미지가 크거나 멀리 있으면 더 걸립니다.
+EC2는 t4g.micro 8대와 t4g.small 1대(8장 확인용 t4g.micro 5대는 별도), EKS는 1.37에 t4g.medium 노드 2대(arm64), Syft는 1.58.0입니다([버전과 기본 이미지 확인](/assets/data/backdoored-package-locator/measured/versions-and-base-image.txt)). Inspector와 Inventory 수집은 계정에 이미 켜져 있던 설정을 그대로 썼습니다. 찾는 시간은 서울 리전 안의 작업 서버에서 쟀고, Syft는 이미지 4개씩 동시에 읽었습니다. 이미지가 크거나 멀리 있으면 더 걸립니다.
 
 모든 서버와 노드는 사설 서브넷에 두고 Session Manager로만 관리했습니다. 끝난 뒤 자원을 지우고 조회로 확인했습니다([teardown.txt](/assets/data/backdoored-package-locator/measured/teardown.txt)). KMS 키는 7일 뒤 삭제되도록 예약했습니다. 비용은 **약 2달러**로 추정합니다. 가장 큰 몫은 [Inspector](https://aws.amazon.com/inspector/pricing/)의 이미지 첫 스캔(서울 리전, 이미지당 $0.11)입니다.
 
