@@ -77,6 +77,10 @@ def trial(meta_path):
         for i in range(len(wins) - HOLD + 1):
             if all(w and ok(w) for _, w in wins[i:i + HOLD]): return round(wins[i][0] - start)
         return None
+    # Added after the main runs (see plan.md): the rule for p99 turned out to be noisy, so two plain counts stand next to it.
+    after = [x for x in ser if x["t"] >= start]; lim = max(FACTOR * base["p50"], base["p50"] + SLACK)
+    p50_slow = next((i for i in range(len(after) - 10) if all(x["p50"] is not None and x["p50"] <= lim for x in after[i:i + 10])), None)   # seconds, second by second
+    over = [round(a - start) + WIN for a, w in wins if w and (w["p99"] or 0) > 10]
     R = lambda a, b: round(a - b, 1) if a is not None and b is not None else None
     pg = m["before"]["reader"]["orders_pages"]
     return {"name": name, "cluster": m["cluster"], "condition": m["condition"], "new_writer": m["reader"], "start_ok": m["start_ok"],
@@ -85,7 +89,7 @@ def trial(meta_path):
             "base": base, "first10": wins[0][1], "worst_p99": max((w["p99"] for _, w in wins if w), default=None),
             "failed_after_up": sum(w["fail"] for _, w in wins if w), "slow_requests": sum(1 for s in ser if s["t"] >= start and (s["p99"] or 0) > FACTOR * base["p99"]),
             "back_p50": back(lambda w: w["p50"] <= max(FACTOR * base["p50"], base["p50"] + SLACK)), "back_p99": back(lambda w: w["p99"] <= FACTOR * base["p99"] and w["fail"] == 0),
-            "back_hit": back(lambda w: w["hit_table"] is not None and w["hit_table"] >= base["hit_table"] - HITGAP),
+            "p50_slow_s": p50_slow, "p99_over_10ms_until": max(over, default=0), "p99_over_10ms_windows": len(over), "back_hit": back(lambda w: w["hit_table"] is not None and w["hit_table"] >= base["hit_table"] - HITGAP),
             "gen_lag_ms": round(max(s["lag_ms"] for s in ser[5:]), 1), "gen_cpu": max((s["cpu"] or 0) for s in ser[5:]), "up_at": round(start, 1), "down_at": R(down, t0),
             "fill": m["fill"], "windows": [{"after": round(a - start), **{x: (round(w[x], 4) if w[x] is not None else None) for x in ("p50", "p99", "hit_table", "hit_db", "fail")}} for a, w in wins if w]}, ser
 
@@ -96,7 +100,7 @@ if __name__ == "__main__":
     for p in sorted(src.glob(f"{pre}*.meta.json")):
         r, ser = trial(p); all_.append(r)
         cols = list(ser[0]); (dst / "series" / f"{r['name']}.csv").write_text("\n".join([",".join(cols)] + [",".join("" if s[c] is None else f"{s[c]:.4g}" if isinstance(s[c], float) and c != "t" else str(s[c]) for c in cols) for s in ser]) + "\n")
-    keys = ("reader_held", "call_to_down", "outage", "endpoint_extra", "dns_after_up", "pool_after_up", "back_p50", "back_p99", "back_hit", "worst_p99", "failed_after_up")
+    keys = ("reader_held", "call_to_down", "outage", "endpoint_extra", "dns_after_up", "pool_after_up", "back_p50", "back_p99", "back_hit", "p50_slow_s", "p99_over_10ms_until", "p99_over_10ms_windows", "worst_p99", "failed_after_up")
     summ = {}
     for c in dict.fromkeys(r["condition"] for r in all_):
         x = [r for r in all_ if r["condition"] == c and r["start_ok"]]; summ[c] = {"n": len(x)}

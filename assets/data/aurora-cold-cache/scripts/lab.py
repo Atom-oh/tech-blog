@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Drives the lab from your workstation. (after `. ./env.sh`)
-  lab.py setup               install psql and the load generator on the load servers, load the data
+  lab.py setup               upload $WORKDIR/loadgen, install psql and the load generator on the load servers, load the data
   lab.py null <cluster>      how much can the load generator do on its own? (SELECT 1 at three times the rate)
   lab.py trial <cluster> <condition> <name> [warm seconds] [seconds after]
   lab.py plan <cluster> <plan.tsv>   run every line of the plan that belongs to this cluster and has no result yet
+  lab.py mismatch <cluster>  CCM on with a different and with the same shared_buffers on the reader: what does check-ccm.sql say?
 Conditions: off, on (cluster cache management), off+same, on+other (the same two, with read load on the reader).
 Each trial starts from the same state: the reader is emptied, the writer holds all of it."""
 import json, os, re, sys, time
@@ -180,6 +181,23 @@ def trial(c, cond, name, warm=WARM, after=AFTER):
     (OUT / f"{name}.meta.json").write_text(json.dumps(m, indent=1)); say(c, name, "saved")
 
 
+def mismatch(c):
+    """The status function and the reader's real cache, with shared_buffers different and then equal."""
+    q1, q2 = (Path(__file__).parent / "check-ccm.sql").read_text().split("-- 2.")
+    pretty = lambda n, q: on(c, f"cd /opt/lab; sed 's/-XAtq/-Xq/' sql > sql-table; chmod 755 sql-table; ./sql-table {n} <<'SQL'\n{q}\nSQL")
+    w, r = roles(c); size = int(sql(c, w, "SELECT setting FROM pg_settings WHERE name = 'shared_buffers'")); res, text = {}, []
+    set_ccm(c, 0); restart(c, r, size - 2000)
+    sql(c, w, "SELECT pg_prewarm('orders'), pg_prewarm('orders_pkey'); SET enable_seqscan = off; SET enable_bitmapscan = off; SET max_parallel_workers_per_gather = 0;" + "SELECT count(amount) FROM orders WHERE id > 0;" * 5)
+    set_ccm(c, 1)
+    for case in ("different", "same"):
+        if case == "same": restart(c, r, size)
+        time.sleep(150)   # more than one full pass over the writer's cache
+        x = [pretty(w, q1), pretty(w, "-- 2." + q2), pretty(r, "-- 2." + q2)]; b = cached(c, r); s = ccm_status(c, w)
+        res[case] = {"warm_percent": round(100 * (1 - s["buffers_sent_last_scan"] / s["buffers_found_last_scan"]), 2), "held_percent": round(100 * b["orders"] / b["orders_pages"], 1), "status": s, "reader": b}
+        text += [f"===== shared_buffers: {case} ({utc()[:19]}Z)", "--- query 1 on the writer", x[0], "--- query 2 on the writer", x[1], "--- query 2 on the reader", x[2], ""]; say(c, case, res[case])
+    (OUT / "mismatch.json").write_text(json.dumps(res, indent=1)); (OUT / "check-ccm.txt").write_text("\n".join(text))
+
+
 def plan(c, path):
     for line in Path(path).read_text().splitlines():
         if not line or line[0] == "#": continue
@@ -190,8 +208,10 @@ def plan(c, path):
 if __name__ == "__main__":
     a = sys.argv[1:] or [""]
     if a[0] == "setup":
+        s3.upload_file(str(Path(E["WORKDIR"]) / "loadgen"), STATE["BUCKET"], "loadgen")   # built from loadgen/ (README)
         with ThreadPoolExecutor() as p: list(p.map(setup, CLUSTERS))
     elif a[0] == "null": null(a[1])
     elif a[0] == "trial": trial(a[1], a[2], a[3], *map(int, a[4:]))
+    elif a[0] == "mismatch": mismatch(a[1])
     elif a[0] == "plan": plan(a[1], a[2])
     else: sys.exit(__doc__)
