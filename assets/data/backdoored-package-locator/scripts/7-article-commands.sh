@@ -29,20 +29,20 @@ run)
   for n in 1 2 3; do awk -v n=$n '/^이 순서를 \*\*계정과/{on=1} /^찾았다면 수정판으로/{on=0} on&&/^```bash/{k++; next} /^```/{if(on)c=k; next} on&&k==n&&c!=k' "$POST" > "$J/block$n"; [ -s "$J/block$n" ]; done
   tag(){ sed "s/Key=tag:Env,Values=prod/Key=tag:PkgfindAsk,Values=$1/"; }
   { echo 'echo "## 2번"'; tag $ASK < "$J/block1"; echo "$W"; echo 'echo "## 답"'; cat "$J/block2"; echo 'echo "## 3번"'; cat "$J/block3"
-    echo 'echo "## 다른 태그로 한 번 더 묻기"'; awk '/^CID=/{f=1} f' "$J/block1" | tag $ASK-2; echo "$W"; echo 'echo "## 3번"'; cat "$J/block3"; } > "$J/run"
+    echo 'echo "## 다른 태그로 한 번 더 묻기"'; awk '/^CID=/{f=1} f' "$J/block1" | tag $ASK-2; echo "$W"; echo 'echo "## 답"'; cat "$J/block2"; echo 'echo "## 3번"'; cat "$J/block3"; } > "$J/run"
   names=$(mine --query 'Reservations[].Instances[].[InstanceId,Tags[?Key==`Name`]|[0].Value]' --output text)
   # "bash -i" or "zsh -f -i": type the commands into an interactive shell with default settings, as when pasting. Prompts go to stderr.
   if [[ $sh == *-i ]]; then (cd "$J"; ${RUNNER:-} $sh < ./run) > "$J/raw" 2> "$J/err" || true; else (cd "$J"; ${RUNNER:-} $sh ./run) > "$J/raw" 2> "$J/err"; fi; echo "exit=$?"
-  # Name this lab's servers and only count the rest: the third step reads the ids of every server in the region.
+  # Name this lab's servers and leave the rest out: the third step reads the ids of every server in the region.
   python3 - "$J/raw" "$names" <<'PY'
 import re, sys
 n = dict(l.split() for l in sys.argv[2].splitlines()); other = 0
 for l in open(sys.argv[1]):
     l = l.rstrip("\n"); m = re.match(r"(i|mi)-[0-9a-f]+", l)
     if m and m[0] not in n: other += 1; continue
-    if other and not m: print(f"(실험과 무관한 서버 {other}대)"); other = 0
+    if other and not m: print("(실험과 무관한 서버들)"); other = 0
     print(l.replace(m[0], "<" + n[m[0]].split("-S-")[1] + ">") if m else l)
-if other: print(f"(실험과 무관한 서버 {other}대)")
+if other: print("(실험과 무관한 서버들)")
 PY
   echo "stderr: $(wc -c < "$J/err") bytes"; cat "$J/err";;
 esac

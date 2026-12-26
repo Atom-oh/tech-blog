@@ -1,70 +1,90 @@
 # 본문 8장의 명령을 실제 서버 5대에 실행한 출력 (7-article-commands.sh, 2026-12-26, 서울 리전). 대상 태그만 시험용 값으로 바꿨습니다.
-# 서버: installed(빈 패키지 2.3-50), absent(없음), unreadable(dpkg 기록을 비움), stopped(꺼짐), other-tag(다른 태그라 처음에는 묻지 않음)
+# 서버: installed(빈 패키지 2.3-50), absent(없음), unreadable(dpkg 기록을 비움), stopped(꺼짐), other-tag(빈 패키지 2.3-50, 다른 태그라 처음에는 묻지 않음)
 
 === bash 5.2 스크립트
 ## 2번
 ## 답
-<installed>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
-<absent>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"not-installed","version":"","file":"","owner":""}\n
 <unreadable>	Failed	{"os":"ubuntu:24.04","db":"dpkg","status":"unknown","version":"","file":"","owner":""}\n\n----------ERROR-------\nfailed to run commands: exit status 3
+<absent>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"not-installed","version":"","file":"","owner":""}\n
+<installed>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
 ## 3번
+<unreadable>
 <other-tag>
 <stopped>
-<unreadable>
-(실험과 무관한 서버 73대)
+(실험과 무관한 서버들)
 ## 다른 태그로 한 번 더 묻기
+## 답
+<unreadable>	Failed	{"os":"ubuntu:24.04","db":"dpkg","status":"unknown","version":"","file":"","owner":""}\n\n----------ERROR-------\nfailed to run commands: exit status 3
+<absent>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"not-installed","version":"","file":"","owner":""}\n
+<installed>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
+<other-tag>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
 ## 3번
-<stopped>
 <unreadable>
-(실험과 무관한 서버 72대)
+<stopped>
+(실험과 무관한 서버들)
 
 === bash 5.2 대화형
 ## 2번
 ## 답
-<installed>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
-<absent>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"not-installed","version":"","file":"","owner":""}\n
 <unreadable>	Failed	{"os":"ubuntu:24.04","db":"dpkg","status":"unknown","version":"","file":"","owner":""}\n\n----------ERROR-------\nfailed to run commands: exit status 3
+<absent>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"not-installed","version":"","file":"","owner":""}\n
+<installed>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
 ## 3번
+<unreadable>
 <other-tag>
 <stopped>
-<unreadable>
-(실험과 무관한 서버 73대)
+(실험과 무관한 서버들)
 ## 다른 태그로 한 번 더 묻기
+## 답
+<unreadable>	Failed	{"os":"ubuntu:24.04","db":"dpkg","status":"unknown","version":"","file":"","owner":""}\n\n----------ERROR-------\nfailed to run commands: exit status 3
+<absent>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"not-installed","version":"","file":"","owner":""}\n
+<installed>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
+<other-tag>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
 ## 3번
-<stopped>
 <unreadable>
-(실험과 무관한 서버 73대)
+<stopped>
+(실험과 무관한 서버들)
 
 === zsh 5.9 스크립트
 ## 2번
 ## 답
-<installed>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
-<absent>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"not-installed","version":"","file":"","owner":""}\n
 <unreadable>	Failed	{"os":"ubuntu:24.04","db":"dpkg","status":"unknown","version":"","file":"","owner":""}\n\n----------ERROR-------\nfailed to run commands: exit status 3
+<absent>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"not-installed","version":"","file":"","owner":""}\n
+<installed>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
 ## 3번
+<unreadable>
 <other-tag>
 <stopped>
-<unreadable>
-(실험과 무관한 서버 73대)
+(실험과 무관한 서버들)
 ## 다른 태그로 한 번 더 묻기
+## 답
+<unreadable>	Failed	{"os":"ubuntu:24.04","db":"dpkg","status":"unknown","version":"","file":"","owner":""}\n\n----------ERROR-------\nfailed to run commands: exit status 3
+<absent>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"not-installed","version":"","file":"","owner":""}\n
+<installed>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
+<other-tag>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
 ## 3번
-<stopped>
 <unreadable>
-(실험과 무관한 서버 72대)
+<stopped>
+(실험과 무관한 서버들)
 
 === zsh 5.9 대화형(기본 설정)
 ## 2번
 ## 답
-<installed>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
-<absent>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"not-installed","version":"","file":"","owner":""}\n
 <unreadable>	Failed	{"os":"ubuntu:24.04","db":"dpkg","status":"unknown","version":"","file":"","owner":""}\n\n----------ERROR-------\nfailed to run commands: exit status 3
+<absent>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"not-installed","version":"","file":"","owner":""}\n
+<installed>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
 ## 3번
+<unreadable>
 <other-tag>
 <stopped>
-<unreadable>
-(실험과 무관한 서버 73대)
+(실험과 무관한 서버들)
 ## 다른 태그로 한 번 더 묻기
+## 답
+<unreadable>	Failed	{"os":"ubuntu:24.04","db":"dpkg","status":"unknown","version":"","file":"","owner":""}\n\n----------ERROR-------\nfailed to run commands: exit status 3
+<absent>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"not-installed","version":"","file":"","owner":""}\n
+<installed>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
+<other-tag>	Success	{"os":"ubuntu:24.04","db":"dpkg","status":"installed","version":"2.3-50","file":"","owner":""}\n
 ## 3번
-<stopped>
 <unreadable>
-(실험과 무관한 서버 72대)
+<stopped>
+(실험과 무관한 서버들)

@@ -69,6 +69,6 @@ python3 summarize.py "$OUT" > summary.json
 | `servers-after.txt` | 측정이 끝난 뒤 서버마다 확인한 패키지와 만든 이 |
 | `teardown.txt`, `teardown-article-commands.txt` | 자원 삭제와 확인 기록 |
 
-비용은 약 2달러로 추정합니다(청구서로 확인하지 않음). Inspector 이미지 첫 스캔 $0.11 × 9개가 약 $1.0, EKS 1.2시간 $0.12, 노드 2대와 서버 9대가 약 $0.2, NAT 전송(약 5GB로 가정) $0.3, 볼륨과 나머지가 $0.1 미만입니다. 지원되지 않는 이미지 6개에도 스캔 비용이 붙는다면 약 $0.7이 더해집니다.
+비용은 약 2달러로 추정합니다(청구서로 확인하지 않음). Inspector 이미지 첫 스캔 $0.11 × 9개가 약 $1.0, EKS 1.2시간 $0.12, 노드 2대와 서버 9대가 약 $0.2, NAT 전송(약 5GB로 가정) $0.3, 볼륨과 나머지가 $0.1 미만입니다. 지원되지 않는 이미지 6개에도 스캔 비용이 붙는다면 약 $0.7이 더해집니다. 8장 확인용 서버 5대는 두 번 띄워 각각 10분이 안 됐고 $0.03 미만입니다.
 
 `WORKDIR`에는 계정 정보가 들어 있으니 공개하기 전에 가리세요: `ACCOUNT_ID=$EXPECTED_ACCOUNT python3 sanitize.py "$WORKDIR/out" <대상 폴더>`. 그림은 `python3 render.py ../measured/summary.json <출력 폴더>`로 다시 만듭니다.

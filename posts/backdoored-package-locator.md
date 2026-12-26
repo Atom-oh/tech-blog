@@ -313,7 +313,7 @@ CID=$(aws ssm send-command --document-name AWS-RunShellScript \
 **잠시 뒤 답 읽기.** `status`가 `not-installed`일 때만 "없음"입니다. DB를 읽지 못한 서버는 `unknown`이고, 명령도 실패로 끝나 3번 목록에 남습니다. `Pending`이나 `InProgress`가 보이면 잠시 뒤 다시 실행하세요.
 
 ```bash
-aws ssm list-command-invocations --command-id "$CID" --details --output json |
+for c in "${CIDS[@]}"; do aws ssm list-command-invocations --command-id "$c" --details --output json; done |
   jq -r '.CommandInvocations[] | [.InstanceId, .Status, .CommandPlugins[0].Output] | @tsv'
 ```
 
@@ -327,7 +327,7 @@ comm -23 \
       jq -r '.CommandInvocations[] | select(.Status=="Success") | .InstanceId' | sort)
 ```
 
-태그가 없어서 묻지 않은 서버도 여기에 나옵니다. EKS 노드처럼 태그가 다른 서버는 `CID=`로 시작하는 명령을 태그만 바꿔 한 번 더 실행하세요. 명령 ID가 `CIDS`에 더해져 3번에서 함께 빠집니다.
+태그가 없어서 묻지 않은 서버도 여기에 나옵니다. EKS 노드처럼 태그가 다른 서버는 `CID=`로 시작하는 명령을 태그만 바꿔 한 번 더 실행한 뒤, **답 읽기와 3번을 모두 다시 실행하세요.** 명령 ID가 `CIDS`에 더해져 두 물음의 답이 함께 나옵니다. 3번 목록에서 빠진 것은 대답했다는 뜻일 뿐, 패키지가 없다는 뜻이 아닙니다.
 
 시험용 서버 5대에 대상 태그만 바꿔 그대로 실행한 결과입니다. bash와 zsh의 결과가 같았습니다([출력 전체](/assets/data/backdoored-package-locator/measured/article-commands.txt)).
 
@@ -337,7 +337,7 @@ comm -23 \
 | 설치하지 않음 | `not-installed` | 나오지 않음 |
 | 패키지 DB를 읽을 수 없음 | `unknown`, 명령 실패 | **나옴** |
 | 꺼져 있음 | 답 없음 | **나옴** |
-| 태그가 달라 묻지 않음 | 답 없음 | **나옴**. 그 태그로 한 번 더 물으면 빠짐 |
+| 빈 패키지를 설치했지만 태그가 달라 묻지 않음 | 답 없음. 그 태그로 한 번 더 물으면 `installed`, `2.3-50` | **나옴**. 한 번 더 물으면 나오지 않음 |
 
 찾았다면 수정판으로 올리거나 패키지를 지웁니다. 이미지는 다시 빌드해 배포해야 합니다. 백도어가 실제로 쓰였는지는 패키지 목록으로 알 수 없으니 따로 조사해야 합니다.
 
@@ -361,7 +361,7 @@ comm -23 \
 
 EC2는 t4g.micro 8대와 t4g.small 1대(8장 확인용 t4g.micro 5대는 별도), EKS는 1.37에 t4g.medium 노드 2대(arm64), Syft는 1.58.0입니다([버전과 기본 이미지 확인](/assets/data/backdoored-package-locator/measured/versions-and-base-image.txt)). Inspector와 Inventory 수집은 계정에 이미 켜져 있던 설정을 그대로 썼습니다. 찾는 시간은 서울 리전 안의 작업 서버에서 쟀고, Syft는 이미지 4개씩 동시에 읽었습니다. 이미지가 크거나 멀리 있으면 더 걸립니다.
 
-모든 서버와 노드는 사설 서브넷에 두고 Session Manager로만 관리했습니다. 끝난 뒤 자원을 지우고 조회로 확인했습니다([teardown.txt](/assets/data/backdoored-package-locator/measured/teardown.txt)). KMS 키는 7일 뒤 삭제되도록 예약했습니다. 비용은 **약 2달러**로 추정합니다. 가장 큰 몫은 [Inspector](https://aws.amazon.com/inspector/pricing/)의 이미지 첫 스캔(서울 리전, 이미지당 $0.11)입니다.
+모든 서버와 노드는 사설 서브넷에 두고 Session Manager로만 관리했습니다. 끝난 뒤 자원을 지우고 조회로 확인했습니다([teardown.txt](/assets/data/backdoored-package-locator/measured/teardown.txt), [8장 확인용 서버](/assets/data/backdoored-package-locator/measured/teardown-article-commands.txt)). KMS 키는 7일 뒤 삭제되도록 예약했습니다. 비용은 **약 2달러**로 추정합니다. 가장 큰 몫은 [Inspector](https://aws.amazon.com/inspector/pricing/)의 이미지 첫 스캔(서울 리전, 이미지당 $0.11)입니다.
 
 <h2 id="refs">10. 참고 자료</h2>
 
