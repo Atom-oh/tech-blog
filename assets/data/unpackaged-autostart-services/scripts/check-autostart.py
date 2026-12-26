@@ -50,8 +50,21 @@ class Disk:
         """Names in a directory. A missing directory is empty; an unreadable one raises."""
         try: return sorted(os.listdir(self.host(self.real(p))))
         except (FileNotFoundError, NotADirectoryError): return []
-    def read(self, p):
-        with open(self.host(self.real(p)), "rb") as f: return f.read()
+    def open(self, p):
+        """Only regular files are opened, and never through a link swapped in meanwhile: a named pipe must not hang the check."""
+        fd = os.open(self.host(self.real(p)), os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW | os.O_CLOEXEC)
+        if not stat.S_ISREG(os.fstat(fd).st_mode): os.close(fd); raise OSError(22, "일반 파일이 아님", p)
+        return os.fdopen(fd, "rb")
+    def read(self, p, limit=1 << 20):
+        """Text of a settings file. Anything larger than 1 MiB is refused, which callers report as 확인 불가."""
+        with self.open(p) as f: data = f.read(limit + 1)
+        if len(data) > limit: raise OSError(27, "설정 파일이 너무 큼", p)
+        return data
+    def digest(self, p, kind):
+        h = hashlib.new(kind)
+        with self.open(p) as f:
+            for block in iter(lambda: f.read(1 << 20), b""): h.update(block)
+        return h.hexdigest()
     def exists(self, p):
         """True or False only when that is certain; raises when the answer is hidden by permissions."""
         try: os.lstat(self.host(self.real(p))); return True
@@ -87,11 +100,11 @@ class Packages:
         if not stat.S_ISREG(st.st_mode): return UNK, "일반 파일이 아님"
         records = self.files.get(real)
         if not records: return OUT, ""
-        try: data = self.disk.read(real)
+        kinds = {32: "md5", 40: "sha1", 64: "sha256", 96: "sha384", 128: "sha512"}; known = [r for r in records if len(r[1]) in kinds]
+        try:
+            for name, digest, _, _ in known:
+                if self.disk.digest(real, kinds[len(digest)]) == digest: return PKG, name
         except OSError as e: return UNK, f"{records[0][0]} 소속이지만 내용을 읽지 못함({e.strerror})"
-        known = [r for r in records if len(r[1]) in (32, 40, 64, 96, 128)]
-        for name, digest, _, _ in known:
-            if hashlib.new({32: "md5", 40: "sha1", 64: "sha256", 96: "sha384", 128: "sha512"}[len(digest)], data).hexdigest() == digest: return PKG, name
         if known: return MOD, known[0][0] + (", 설정 파일로 표시된 파일" if known[0][3] & 1 else "")
         return (MOD, records[0][0] + ", 원래는 링크") if records[0][2] else (UNK, f"{records[0][0]} 소속이지만 내용 기록이 없음")
 
@@ -180,7 +193,7 @@ class Check:
             for p in ([real[n]] if n in real else []) + drop.get(n, []):
                 o = self.origin(p); settings.append(o); ok = o["origin"] == PKG; trusted_all &= ok
                 try: lines = self.execs(p, home)
-                except OSError: continue      # its origin is already 확인 불가
+                except OSError as e: settings.append({"path": p, "origin": UNK, "note": f"내용을 읽지 못함({e.strerror})", "modified": ""}); continue
                 for c in lines: runs += self.command(c, home, ok)
             if not settings: continue
             if n in real and settings[0]["origin"] != PKG and len(main[n]) > 1 and self.origin(main[n][1])["origin"] in (PKG, MOD): settings[0]["note"] = f"{main[n][1]} 대신 쓰임"
@@ -193,7 +206,7 @@ class Check:
     def cron(self, path, user_column, skip=5):
         o = self.origin(path); runs = []
         try: text = self.disk.read(path).decode("utf-8", "replace")
-        except OSError: text = ""
+        except OSError as e: text = ""; runs.append({"path": path, "origin": UNK, "note": f"내용을 읽지 못함({e.strerror})", "modified": ""})
         for line in text.splitlines():
             line = line.strip()
             if not line or line[0] == "#" or re.match(r"^[A-Za-z_]\w*\s*=", line): continue
@@ -242,17 +255,22 @@ def summary(items): return {"전체": len(items), PKG: sum(classes(i) <= {PKG} f
 def status(items): s = summary(items); return 10 if s[OUT] or s[MOD] else 30 if s[UNK] or not items else 0
 
 
+def show(s):
+    """Names come from the inspected server: control characters, line breaks and text-direction marks are printed as escapes, not obeyed."""
+    return "".join(c if c.isprintable() else c.encode("unicode_escape", "surrogatepass").decode() for c in s)
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--root", default="/", help="mounted copy of another server's disk"); a.add_argument("--all", action="store_true", help="also list items that are fully package-owned"); a.add_argument("--json", action="store_true")
     o = a.parse_args(); c = Check(o.root); items = c.run(); s = summary(items)
-    if o.json: print(json.dumps({"summary": s, "items": [i for i in items if o.all or not classes(i) <= {PKG}]}, ensure_ascii=False)); return status(items)
+    if o.json: print(json.dumps({"summary": s, "items": [i for i in items if o.all or not classes(i) <= {PKG}]})); return status(items)
     if os.geteuid(): print("주의: root가 아니라서 읽지 못하는 곳이 있습니다. 그런 곳은 '확인 불가'입니다.\n")
     for i in sorted(items, key=lambda i: (min([UNK, MOD, OUT, PKG].index(x) for x in classes(i) or {PKG}), i["kind"], i["name"])):
         if classes(i) <= {PKG} and not o.all: continue
-        print(f"{i['name']}  [{i['kind']}, {i['starts']}]")
+        print(show(f"{i['name']}  [{i['kind']}, {i['starts']}]"))
         for label, fs in (("설정", i["settings"]), ("실행", i["runs"])):
-            for f in fs: print(f"  {label}  {f['origin']:<6}  {f['path']}" + (f"  {f['modified']}" if f["modified"] and f["origin"] != PKG else "") + (f"  ({f['note']})" if f["note"] else ""))
+            for f in fs: print(show(f"  {label}  {f['origin']:<6}  {f['path']}" + (f"  {f['modified']}" if f["modified"] and f["origin"] != PKG else "") + (f"  ({f['note']})" if f["note"] else "")))
     print(f"\n자동 실행 항목 {s['전체']}개 · 모두 패키지 소속 {s[PKG]} · 패키지 밖 {s[OUT]} · 내용이 바뀜 {s[MOD]} · 확인 불가 {s[UNK]}\n한 항목이 여러 칸에 들어갈 수 있습니다. '패키지 밖'은 악성이라는 뜻이 아니라 누가 넣었는지 물어볼 목록입니다.")
     return status(items)
 
