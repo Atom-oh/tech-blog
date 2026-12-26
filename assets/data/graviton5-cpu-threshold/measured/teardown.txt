@@ -1,0 +1,25 @@
+2026-12-26T13:37:40Z terminate 10 servers
+2026-12-26T13:37:42Z auto-scaling-groups none
+2026-12-26T13:38:11Z instances (not terminated) none
+2026-12-26T13:38:50Z volumes none
+2026-12-26T13:38:51Z launch-templates none
+2026-12-26T13:38:51Z placement-groups none
+2026-12-26T13:38:52Z security-groups none
+2026-12-26T13:38:52Z alarms none
+2026-12-26T13:38:53Z bucket NOT_FOUND (404\|NoSuchBucket\|Not Found)
+2026-12-26T13:38:54Z role NOT_FOUND (NoSuchEntity)
+2026-12-26T13:38:55Z instance-profile NOT_FOUND (NoSuchEntity)
+2026-12-26T13:39:04Z recheck instances-live: 0 
+2026-12-26T13:39:05Z recheck asg-by-name: 0 
+2026-12-26T13:39:06Z recheck launch-templates-by-name: 0 
+2026-12-26T13:39:06Z recheck placement-groups-by-name: 0 
+2026-12-26T13:39:07Z recheck security-groups-by-name: 0 
+2026-12-26T13:39:08Z recheck network-interfaces-by-group: 0 
+2026-12-26T13:39:09Z recheck volumes: 0 
+2026-12-26T13:39:10Z recheck buckets-by-name: 0 
+2026-12-26T13:39:14Z recheck instance-profiles-by-name: 0 
+2026-12-26T13:39:15Z recheck alarms-by-name: 0 
+2026-12-26T13:39:16Z recheck metric-categories-tagged: 0 
+2026-12-26T13:39:16Z recheck metric-categories-all: 
+2026-12-26T13:43:11Z recheck roles-by-name: 0
+2026-12-26T13:43:14Z recheck tagging-api (records of already deleted things):      68 instance      58 volume  volumes that still exist: 0

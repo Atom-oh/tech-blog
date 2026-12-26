@@ -1,0 +1,7 @@
+GreaterThanThreshold	50.0	10	3	None
+LessThanThreshold	45.0	10	45	None
+2026-12-26T12:23:12.157Z LOAD metric=ASGAverageCPUUtilizationHighResolution target=50 rate=7200 type=m9g.xlarge
+2026-12-26T12:24:18.338Z SECOND_LAUNCH 2026-12-26T12:24:14+00:00
+2026-12-26T12:24:27.070Z FIRST_ANSWER 	2026-12-26T12:24:24.475Z
+2026-12-26T12:24:14.881000+00:00	None	WaitingForInstanceWarmup	At 2026-12-26T12:24:12Z a monitor alarm TargetTracking-re-25-lab-asg-h2-1222-AlarmHigh in state ALARM triggered policy cpu changing the desired capacity from 1 to 2.  At 2026-12-26T12:24:13Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 1 to 2.
+2026-12-26T12:22:09.834000+00:00	2026-12-26T12:23:14+00:00	Successful	At 2026-12-26T12:22:06Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 1.  At 2026-12-26T12:22:08Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 1.

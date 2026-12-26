@@ -1,0 +1,71 @@
+# m9g.xlarge 1대(서버)와 c7g.xlarge 1대(부하 생성기), 2026-12-26 13:26~13:36 UTC
+# 부하 생성기에서
+$ python3 measure.py --url "http://<IP>:8080/orders?start=1&n=300" --stat http://<IP>:9101/stat --out mine.jsonl --no-align
+max web None rate=0 done=16382 cpu=99.7 gen=29.0 p50=2.96 p99=14.56
+max web None rate=0 done=16348 cpu=99.68 gen=30.1 p50=2.95 p99=14.80
+max web None rate=0 done=16380 cpu=99.69 gen=29.8 p50=2.96 p99=14.60
+max-fewer-clients web None rate=0 done=16360 cpu=99.73 gen=29.4 p50=0.82 p99=3.52
+calibrate web None rate=5733 done=5696 cpu=36.79 gen=16.4 p50=0.40 p99=1.24
+calibrate web None rate=10647 done=10595 cpu=66.88 gen=26.2 p50=0.46 p99=4.34
+calibrate web None rate=14415 done=14431 cpu=88.95 gen=32.7 p50=0.94 p99=10.26
+level web 80 rate=12887 done=12888 cpu=80.22 gen=29.7 p50=0.60 p99=8.90
+level web 95 rate=15491 done=15492 cpu=94.88 gen=35.2 p50=1.64 p99=12.67
+level web 90 rate=14602 done=14590 cpu=89.85 gen=33.1 p50=1.01 p99=10.86
+level web 70 rate=11180 done=11180 cpu=70.56 gen=27.0 p50=0.47 p99=5.40
+level web 50 rate=7891 done=7879 cpu=51.7 gen=19.5 p50=0.41 p99=2.06
+level web 85 rate=13740 done=13754 cpu=85.17 gen=32.3 p50=0.73 p99=9.57
+level web 60 rate=9524 done=9521 cpu=61.39 gen=23.5 p50=0.43 p99=3.15
+overload-open web None rate=18018 done=16282 cpu=98.97 gen=39.6 p50=2130.67 p99=3734.77
+exit 0
+
+$ python3 pick-target.py mine.jsonl --p99-ms 10 --ready-min 5 --growth 5
+지연 한도를 지킨 가장 높은 단계: 초당 13,754개, CPU 85%, p99 9.6ms
+그 전에 시작해야 하는 지점(새 서버를 기다리는 5분 동안 분당 5%씩 늘어남): 초당 11,003개
+확장 기준: CPU 69%
+
+$ python3 pick-target.py mine.jsonl --p99-ms 10 --ready-min 1.3 --growth 5
+지연 한도를 지킨 가장 높은 단계: 초당 13,754개, CPU 85%, p99 9.6ms
+그 전에 시작해야 하는 지점(새 서버를 기다리는 1.3분 동안 분당 5%씩 늘어남): 초당 12,915개
+확장 기준: CPU 80%
+
+$ python3 pick-target.py mine.jsonl --p99-ms 10 --ready-min 1.3 --growth 5 --servers 4
+지연 한도를 지킨 가장 높은 단계: 초당 13,754개, CPU 85%, p99 9.6ms
+그 전에 시작해야 하는 지점(4대 중 1대가 멈춤): 초당 10,316개
+확장 기준: CPU 65%
+
+$ python3 pick-target.py mine.jsonl --p99-ms 5 --ready-min 5 --growth 5
+지연 한도를 지킨 가장 높은 단계: 초당 9,521개, CPU 61%, p99 3.2ms
+그 전에 시작해야 하는 지점(새 서버를 기다리는 5분 동안 분당 5%씩 늘어남): 초당 7,617개
+확장 기준: CPU 49%
+
+# 본문의 65%와 75%: 4~6장의 웹 부하(m9g.xlarge 3대, measured/w-r*-m9g.r.jsonl)에 같은 계산을 한 것
+
+$ python3 pick-target.py w-r1-m9g.r.jsonl --p99-ms 10 --ready-min 5 --growth 5
+지연 한도를 지킨 가장 높은 단계: 초당 6,851개, CPU 80%, p99 9.4ms
+그 전에 시작해야 하는 지점(새 서버를 기다리는 5분 동안 분당 5%씩 늘어남): 초당 5,481개
+확장 기준: CPU 65%
+
+$ python3 pick-target.py w-r1-m9g.r.jsonl --p99-ms 10 --ready-min 1.3 --growth 5
+지연 한도를 지킨 가장 높은 단계: 초당 6,851개, CPU 80%, p99 9.4ms
+그 전에 시작해야 하는 지점(새 서버를 기다리는 1.3분 동안 분당 5%씩 늘어남): 초당 6,433개
+확장 기준: CPU 75%
+
+$ python3 pick-target.py w-r2-m9g.r.jsonl --p99-ms 10 --ready-min 5 --growth 5
+지연 한도를 지킨 가장 높은 단계: 초당 6,774개, CPU 80%, p99 9.3ms
+그 전에 시작해야 하는 지점(새 서버를 기다리는 5분 동안 분당 5%씩 늘어남): 초당 5,419개
+확장 기준: CPU 65%
+
+$ python3 pick-target.py w-r2-m9g.r.jsonl --p99-ms 10 --ready-min 1.3 --growth 5
+지연 한도를 지킨 가장 높은 단계: 초당 6,774개, CPU 80%, p99 9.3ms
+그 전에 시작해야 하는 지점(새 서버를 기다리는 1.3분 동안 분당 5%씩 늘어남): 초당 6,360개
+확장 기준: CPU 75%
+
+$ python3 pick-target.py w-r3-m9g.r.jsonl --p99-ms 10 --ready-min 5 --growth 5
+지연 한도를 지킨 가장 높은 단계: 초당 7,006개, CPU 80%, p99 9.0ms
+그 전에 시작해야 하는 지점(새 서버를 기다리는 5분 동안 분당 5%씩 늘어남): 초당 5,604개
+확장 기준: CPU 65%
+
+$ python3 pick-target.py w-r3-m9g.r.jsonl --p99-ms 10 --ready-min 1.3 --growth 5
+지연 한도를 지킨 가장 높은 단계: 초당 7,006개, CPU 80%, p99 9.0ms
+그 전에 시작해야 하는 지점(새 서버를 기다리는 1.3분 동안 분당 5%씩 늘어남): 초당 6,578개
+확장 기준: CPU 75%

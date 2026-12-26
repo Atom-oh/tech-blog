@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>CPU 사용률과 p99 지연</title><desc>웹, m7i (Intel): CPU 49%에서 4.6ms, CPU 59%에서 6.2ms, CPU 69%에서 8.4ms, CPU 80%에서 14.0ms, CPU 85%에서 16.7ms, CPU 91%에서 24.2ms, CPU 95%에서 45.8ms. 웹, m9g (Graviton5): CPU 50%에서 2.6ms, CPU 60%에서 3.8ms, CPU 70%에서 5.9ms, CPU 80%에서 9.3ms, CPU 85%에서 11.0ms, CPU 90%에서 13.4ms, CPU 96%에서 20.5ms. PostgreSQL 읽기, m7i (Intel): CPU 48%에서 1.3ms, CPU 57%에서 1.5ms, CPU 67%에서 2.0ms, CPU 77%에서 2.7ms, CPU 82%에서 3.5ms, CPU 88%에서 4.5ms, CPU 94%에서 13.4ms. PostgreSQL 읽기, m9g (Graviton5): CPU 49%에서 0.9ms, CPU 59%에서 1.0ms, CPU 68%에서 1.2ms, CPU 78%에서 1.6ms, CPU 83%에서 2.0ms, CPU 88%에서 2.4ms, CPU 94%에서 5.4ms.</desc><rect width="960" height="444" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">CPU 사용률과 p99 지연</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">선은 중앙값, 옅은 띠는 최소~최대. 서버는 웹 3대씩, PostgreSQL 2~5대씩</text>
+<rect x="28.0" y="86.0" width="440.0" height="340.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="44.0" y="116.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">웹</text>
+<text x="44.0" y="142.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">p99(ms)</text>
+<path d="M76.0 380.0L448.0 380.0" stroke="#deded6" stroke-width="1.5" fill="none"/><text x="68.0" y="385.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">0</text>
+<path d="M76.0 336.0L448.0 336.0" stroke="#deded6" stroke-width="1.5" fill="none"/><text x="68.0" y="341.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">8</text>
+<path d="M76.0 292.0L448.0 292.0" stroke="#deded6" stroke-width="1.5" fill="none"/><text x="68.0" y="297.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">16</text>
+<path d="M76.0 248.0L448.0 248.0" stroke="#deded6" stroke-width="1.5" fill="none"/><text x="68.0" y="253.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">24</text>
+<path d="M76.0 204.0L448.0 204.0" stroke="#deded6" stroke-width="1.5" fill="none"/><text x="68.0" y="209.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">32</text>
+<path d="M76.0 160.0L448.0 160.0" stroke="#deded6" stroke-width="1.5" fill="none"/><text x="68.0" y="165.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">40</text>
+<text x="109.8" y="402.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">50%</text>
+<text x="177.5" y="402.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">60%</text>
+<text x="245.1" y="402.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">70%</text>
+<text x="346.5" y="402.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">85%</text>
+<text x="414.2" y="402.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">95%</text>
+<path d="M346.5 380.0L346.5 156.0" stroke="#7a5a00" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+<path d="M101.8 351.2L167.6 339.5L237.7 322.9L314.3 291.3L347.9 160.0L385.3 241.1L417.0 160.0L417.0 160.0L385.3 254.1L347.9 315.9L314.3 308.1L237.7 342.0L167.6 348.0L101.8 356.5z" fill="#a03c1c" opacity=".16"/>
+<path d="M101.8 354.4L167.6 346.1L237.7 334.0L314.3 303.2L347.9 288.0L385.3 247.0L417.0 160.0" fill="none" stroke="#a03c1c" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="101.8" cy="354.4" r="4" fill="#a03c1c"/>
+<circle cx="167.6" cy="346.1" r="4" fill="#a03c1c"/>
+<circle cx="237.7" cy="334.0" r="4" fill="#a03c1c"/>
+<circle cx="314.3" cy="303.2" r="4" fill="#a03c1c"/>
+<circle cx="347.9" cy="288.0" r="4" fill="#a03c1c"/>
+<circle cx="385.3" cy="247.0" r="4" fill="#a03c1c"/>
+<text x="448.0" y="152.0" font-size="14.5" fill="#a03c1c" font-weight="bold" text-anchor="end">m7i 95%: 46ms ↑</text>
+<path d="M112.8 365.7L178.9 359.0L244.5 346.4L310.8 328.4L345.5 312.3L378.7 160.0L417.9 160.0L417.9 269.9L378.7 310.0L345.5 320.7L310.8 330.5L244.5 348.6L178.9 360.3L112.8 366.0z" fill="#2f5f51" opacity=".16"/>
+<path d="M112.8 365.7L178.9 359.1L244.5 347.8L310.8 328.6L345.5 319.3L378.7 306.5L417.9 267.2" fill="none" stroke="#2f5f51" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="112.8" cy="365.7" r="4" fill="#2f5f51"/>
+<circle cx="178.9" cy="359.1" r="4" fill="#2f5f51"/>
+<circle cx="244.5" cy="347.8" r="4" fill="#2f5f51"/>
+<circle cx="310.8" cy="328.6" r="4" fill="#2f5f51"/>
+<circle cx="345.5" cy="319.3" r="4" fill="#2f5f51"/>
+<circle cx="378.7" cy="306.5" r="4" fill="#2f5f51"/>
+<circle cx="417.9" cy="267.2" r="4" fill="#2f5f51"/>
+<rect x="260.0" y="100.0" width="14.0" height="14.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="279.0" y="113.0" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="start">m7i</text>
+<rect x="328.0" y="100.0" width="14.0" height="14.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="347.0" y="113.0" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="start">m9g</text>
+<rect x="492.0" y="86.0" width="440.0" height="340.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="508.0" y="116.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">PostgreSQL</text>
+<text x="508.0" y="142.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">p99(ms)</text>
+<path d="M540.0 380.0L912.0 380.0" stroke="#deded6" stroke-width="1.5" fill="none"/><text x="532.0" y="385.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">0</text>
+<path d="M540.0 306.7L912.0 306.7" stroke="#deded6" stroke-width="1.5" fill="none"/><text x="532.0" y="311.7" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">2</text>
+<path d="M540.0 233.3L912.0 233.3" stroke="#deded6" stroke-width="1.5" fill="none"/><text x="532.0" y="238.3" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">4</text>
+<path d="M540.0 160.0L912.0 160.0" stroke="#deded6" stroke-width="1.5" fill="none"/><text x="532.0" y="165.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">6</text>
+<text x="573.8" y="402.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">50%</text>
+<text x="641.5" y="402.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">60%</text>
+<text x="709.1" y="402.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">70%</text>
+<text x="810.5" y="402.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">85%</text>
+<text x="878.2" y="402.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">95%</text>
+<path d="M810.5 380.0L810.5 156.0" stroke="#7a5a00" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+<path d="M557.0 327.8L624.3 317.0L689.6 300.1L757.3 267.1L791.3 234.8L830.0 160.0L869.1 160.0L869.1 160.0L830.0 233.5L791.3 253.2L757.3 285.9L689.6 313.7L624.3 328.7L557.0 336.4z" fill="#a03c1c" opacity=".16"/>
+<path d="M557.0 333.2L624.3 324.4L689.6 305.8L757.3 282.0L791.3 250.6L830.0 214.2L869.1 160.0" fill="none" stroke="#a03c1c" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="557.0" cy="333.2" r="4" fill="#a03c1c"/>
+<circle cx="624.3" cy="324.4" r="4" fill="#a03c1c"/>
+<circle cx="689.6" cy="305.8" r="4" fill="#a03c1c"/>
+<circle cx="757.3" cy="282.0" r="4" fill="#a03c1c"/>
+<circle cx="791.3" cy="250.6" r="4" fill="#a03c1c"/>
+<circle cx="830.0" cy="214.2" r="4" fill="#a03c1c"/>
+<text x="912.0" y="152.0" font-size="14.5" fill="#a03c1c" font-weight="bold" text-anchor="end">m7i 95%: 13ms ↑</text>
+<path d="M566.4 345.9L632.4 341.7L697.7 334.1L764.9 318.9L797.7 306.6L831.6 258.7L872.3 160.0L872.3 225.9L831.6 292.1L797.7 309.0L764.9 320.1L697.7 335.8L632.4 342.3L566.4 346.6z" fill="#2f5f51" opacity=".16"/>
+<path d="M566.4 346.2L632.4 342.1L697.7 334.8L764.9 319.9L797.7 308.3L831.6 290.5L872.3 181.8" fill="none" stroke="#2f5f51" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="566.4" cy="346.2" r="4" fill="#2f5f51"/>
+<circle cx="632.4" cy="342.1" r="4" fill="#2f5f51"/>
+<circle cx="697.7" cy="334.8" r="4" fill="#2f5f51"/>
+<circle cx="764.9" cy="319.9" r="4" fill="#2f5f51"/>
+<circle cx="797.7" cy="308.3" r="4" fill="#2f5f51"/>
+<circle cx="831.6" cy="290.5" r="4" fill="#2f5f51"/>
+<circle cx="872.3" cy="181.8" r="4" fill="#2f5f51"/>
+<rect x="724.0" y="100.0" width="14.0" height="14.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="743.0" y="113.0" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="start">m7i</text>
+<rect x="792.0" y="100.0" width="14.0" height="14.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="811.0" y="113.0" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="start">m9g</text>
+</svg>

@@ -1,0 +1,28 @@
+2026-12-26T11:56:16.651Z p1 m9g.xlarge ap-northeast-2a server=<ID> generator=<ID> seed=1 
+2026-12-26T11:56:16.705Z p2 m7i.xlarge ap-northeast-2a server=<ID> generator=<ID> seed=2 
+2026-12-26T12:09:42.971Z r1-m7g m7g.xlarge ap-northeast-2a server=<ID> generator=<ID> seed=11 
+2026-12-26T12:09:43.950Z r1-m8g m8g.xlarge ap-northeast-2a server=<ID> generator=<ID> seed=12 
+2026-12-26T12:09:46.073Z r1-m7i m7i.xlarge ap-northeast-2a server=<ID> generator=<ID> seed=14 --ramp 50 70 85 --ramp-min 5
+2026-12-26T12:09:47.067Z r2-m7g m7g.xlarge ap-northeast-2b server=<ID> generator=<ID> seed=21 
+2026-12-26T12:09:47.084Z r1-m7i-htoff m7i.2xlarge ap-northeast-2a server=<ID> generator=<ID> seed=15 
+2026-12-26T12:09:48.117Z r2-m8g m8g.xlarge ap-northeast-2b server=<ID> generator=<ID> seed=22 
+2026-12-26T12:09:49.198Z r2-m9g m9g.xlarge ap-northeast-2b server=<ID> generator=<ID> seed=23 --ramp 50 70 85 --ramp-min 5
+2026-12-26T12:09:50.258Z r2-m7i m7i.xlarge ap-northeast-2b server=<ID> generator=<ID> seed=24 --ramp 50 70 85 --ramp-min 5
+2026-12-26T12:09:51.272Z r2-m7i-htoff m7i.2xlarge ap-northeast-2b server=<ID> generator=<ID> seed=25 
+2026-12-26T12:09:45Z r1-m9g c7g.xlarge(generator) subnet#0 FAILED 
+2026-12-26T12:11:35.096Z r1-m9g m9g.xlarge ap-northeast-2b server=<ID> generator=<ID> seed=13 --ramp 50 70 85 --ramp-min 5
+2026-12-26T12:13:30.684Z r3-m7g m7g.xlarge ap-northeast-2a server=<ID> generator=<ID> seed=31 
+2026-12-26T12:13:31.568Z r3-m8g m8g.xlarge ap-northeast-2a server=<ID> generator=<ID> seed=32 
+2026-12-26T12:13:33.832Z r3-m7i m7i.xlarge ap-northeast-2a server=<ID> generator=<ID> seed=34 --ramp 50 70 85 --ramp-min 5
+2026-12-26T12:13:34.715Z r4-m7g m7g.xlarge ap-northeast-2b server=<ID> generator=<ID> seed=41 
+2026-12-26T12:13:34.723Z r3-m7i-htoff m7i.2xlarge ap-northeast-2a server=<ID> generator=<ID> seed=35 
+2026-12-26T12:13:35.818Z r4-m8g m8g.xlarge ap-northeast-2b server=<ID> generator=<ID> seed=42 
+2026-12-26T12:13:36.882Z r4-m9g m9g.xlarge ap-northeast-2b server=<ID> generator=<ID> seed=43 
+2026-12-26T12:13:37.996Z r4-m7i m7i.xlarge ap-northeast-2b server=<ID> generator=<ID> seed=44 
+2026-12-26T12:13:38.805Z r5-m7g m7g.xlarge ap-northeast-2a server=<ID> generator=<ID> seed=51 
+2026-12-26T12:13:39.868Z r5-m8g m8g.xlarge ap-northeast-2a server=<ID> generator=<ID> seed=52 
+2026-12-26T12:13:41.747Z r5-m7i m7i.xlarge ap-northeast-2a server=<ID> generator=<ID> seed=54 
+2026-12-26T12:13:32.593Z r3-m9g c7g.xlarge(generator) subnet#0 FAILED  aws: [ERROR]: An error occurred (InsufficientInstanceCapacity) when calling the RunInstances operation (reached max retries: 7): We currently do not have sufficient c7g.xlarge capacity in the Availability Zone you requested (ap-northeast-2a). Our system will be working on provisioning additional capacity. You can currently get c7g.xlarge capacity by not specifying an Availability Zone in your request or choosing ap-northeast-2b, ap-northeast-2c, ap-northeast-2d. 
+2026-12-26T12:13:40.786Z r5-m9g c7g.xlarge(generator) subnet#0 FAILED  aws: [ERROR]: An error occurred (InsufficientInstanceCapacity) when calling the RunInstances operation (reached max retries: 7): We currently do not have sufficient c7g.xlarge capacity in the Availability Zone you requested (ap-northeast-2a). Our system will be working on provisioning additional capacity. You can currently get c7g.xlarge capacity by not specifying an Availability Zone in your request or choosing ap-northeast-2b, ap-northeast-2c, ap-northeast-2d. 
+2026-12-26T12:14:53.699Z r3-m9g m9g.xlarge ap-northeast-2b server=<ID> generator=<ID> seed=33 --ramp 50 70 85 --ramp-min 5
+2026-12-26T12:14:53.998Z r5-m9g m9g.xlarge ap-northeast-2b server=<ID> generator=<ID> seed=53

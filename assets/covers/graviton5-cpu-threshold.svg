@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>눈금이 거의 끝까지 찬 계기판과, 그 아래에서 막 불이 켜지는 새 서버 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#263d38" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#dbe7dd"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#263d38" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- gauge -->
+    <path d="M56 170a104 104 0 0 1 208 0z" fill="#fffdf4"/>
+    <path d="M78 166a82 82 0 0 1 130-66" stroke="#4f8a76" stroke-width="16" stroke-linecap="butt"/>
+    <path d="M214 104a82 82 0 0 1 28 62" stroke="#c4552d" stroke-width="16" stroke-linecap="butt"/>
+    <path d="M160 164l52-50" stroke-width="7"/>
+    <circle cx="160" cy="164" r="11" fill="#263d38"/>
+    <!-- running server, and the one still waking up -->
+    <path d="M62 202h88v56H62zM62 230h88" fill="#8fb8a6"/>
+    <path d="M76 216h26M76 244h26M134 216v.5M134 244v.5" stroke-width="6"/>
+    <path d="M172 202h88v56h-88zM172 230h88" fill="#fffdf4" stroke-dasharray="9 8"/>
+    <path d="M244 216v.5" stroke="#c4552d" stroke-width="8"/>
+  </g>
+</svg>

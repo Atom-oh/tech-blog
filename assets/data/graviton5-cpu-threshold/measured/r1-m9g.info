@@ -1,0 +1,40 @@
+id=<ID>
+arch=aarch64
+kernel=6.18.65-135.196.amzn2023.aarch64
+cpu=
+vcpus=4
+threads_per_core=1
+postgres=psql (PostgreSQL) 18.7
+siblings_of_cpu0=0
+one_vcpu=3377
+two_cores=6757
+one_vcpu=3387
+two_cores=6764
+one_vcpu=3390
+two_cores=6765
+processes:
+COMMAND         ELAPSED     TIME %CPU
+systemd              65 00:00:00  0.8
+kthreadd             65 00:00:00  0.0
+pool_workqueue_      65 00:00:00  0.0
+kworker/R-rcu_g      65 00:00:00  0.0
+kworker/R-sync_      65 00:00:00  0.0
+kworker/R-kvfre      65 00:00:00  0.0
+kworker/R-slub_      65 00:00:00  0.0
+kworker/R-netns      65 00:00:00  0.0
+kworker/R-quota      65 00:00:00  0.0
+kworker/0:0-eve      65 00:00:00  0.0
+kworker/0:0H-ev      65 00:00:00  0.0
+kworker/0:1-eve      65 00:00:00  0.0
+kworker/u16:0-e      65 00:00:00  0.1
+kworker/R-mm_pe      65 00:00:00  0.0
+ksoftirqd/0          65 00:00:00  0.0
+rcu_sched            65 00:00:00  0.0
+rcu_exp_par_gp_      65 00:00:00  0.0
+rcu_exp_gp_kthr      65 00:00:00  0.0
+migration/0          65 00:00:00  0.0
+cpuhp/0              65 00:00:00  0.0
+cpuhp/1              65 00:00:00  0.0
+migration/1          65 00:00:00  0.0
+ksoftirqd/1          65 00:00:00  0.0
+kworker/1:0-eve      65 00:00:00  0.0

@@ -1,0 +1,43 @@
+id=<ID>
+arch=x86_64
+kernel=6.18.65-135.196.amzn2023.x86_64
+cpu=Intel(R) Xeon(R) Platinum 8488C
+vcpus=4
+threads_per_core=2
+postgres=psql (PostgreSQL) 18.7
+siblings_of_cpu0=0 2
+one_vcpu=2290
+same_core=2876
+two_cores=4584
+one_vcpu=2330
+same_core=2937
+two_cores=4602
+one_vcpu=2342
+same_core=2946
+two_cores=4594
+processes:
+COMMAND         ELAPSED     TIME %CPU
+amazon-guarddut      54 00:00:04  7.5
+systemd              86 00:00:01  1.3
+yum                  58 00:00:01  2.8
+kthreadd             86 00:00:00  0.0
+pool_workqueue_      86 00:00:00  0.0
+kworker/R-rcu_g      86 00:00:00  0.0
+kworker/R-sync_      86 00:00:00  0.0
+kworker/R-kvfre      86 00:00:00  0.0
+kworker/R-slub_      86 00:00:00  0.0
+kworker/R-netns      86 00:00:00  0.0
+kworker/R-quota      86 00:00:00  0.0
+kworker/0:0-eve      86 00:00:00  0.0
+kworker/0:0H-ev      86 00:00:00  0.0
+kworker/0:1-cgr      86 00:00:00  0.0
+kworker/u16:0-e      86 00:00:00  0.0
+kworker/R-mm_pe      86 00:00:00  0.0
+ksoftirqd/0          86 00:00:00  0.0
+rcu_preempt          86 00:00:00  0.0
+rcu_exp_par_gp_      86 00:00:00  0.0
+rcu_exp_gp_kthr      86 00:00:00  0.0
+migration/0          86 00:00:00  0.0
+cpuhp/0              86 00:00:00  0.0
+cpuhp/1              86 00:00:00  0.0
+migration/1          86 00:00:00  0.0
