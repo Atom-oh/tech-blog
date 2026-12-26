@@ -1,0 +1,24 @@
+crit res vs ListQueues *           PASS 0.13 The policy document does not grant access to one or more of the listed resources. []
+crit res vs ListAllMyBuckets *     FAIL 0.09 The policy document grants access to one or more of the listed resources. ['One or more of the listed resources in the statement with index: 0.']
+crit res vs ec2:Describe* *        PASS 0.09 The policy document does not grant access to one or more of the listed resources. []
+2 access items                     ERR 0.01 An error occurred (BadRequestException, ValidationException) when calling the CheckAccessNotGranted operation: [format attribute "password" not supported, array is too long: must have at most 1 elements but instance has 2 elements]
+action wildcard                    PASS 0.08 The policy document does not grant access to perform one or more of the listed actions. []
+actions neg-cond                   FAIL 0.09 The policy document grants access to perform one or more of the listed actions. ['One or more of the listed actions in the statement with index: 0.']
+union dup sid                      PASS 0.09 The modified permissions grant less or equal access compared to your existing policy. []
+remove deny                        FAIL 0.12 The modified permissions grant new access compared to your existing policy. ['New access in the statement with index: 0.']
+empty existing                     ERR 0.03 An error occurred (ValidationException) when calling the CheckNoNewAccess operation: The policy in existingPolicyDocument is invalid.
+unsupported type                   ERR 0.02 An error occurred (BadRequestException, ValidationException) when calling the CheckNoPublicAccess operation: [format attribute "password" not supported, instance value ("AWS::ECR::Repository") not found in enum (possible values: ["AWS::DynamoDB::Table","AWS::DynamoDB::Stream","AWS::EFS::FileSystem",
+identity as public                 ERR 0.04 An error occurred (ValidationException) when calling the CheckNoPublicAccess operation: The policy in policyDocument is invalid. Principal is a required policy element.
+bad json                           ERR 0.04 An error occurred (ValidationException) when calling the CheckNoNewAccess operation: The policy in newPolicyDocument is invalid.
+bad json V                         [('ERROR', 'JSON_SYNTAX_ERROR')] 0.04  []
+typo NNA                           FAIL 0.12 The modified permissions grant new access compared to your existing policy. ['New access in the statement with index: 0.']
+typo V                             [('ERROR', 'INVALID_ACTION')] 0.04  []
+deny removed, doc only             PASS 0.08 The modified permissions grant less or equal access compared to your existing policy. []
+deny removed, allow-all            FAIL 0.1 The modified permissions grant new access compared to your existing policy. ['New access in the statement with index: 0.']
+deny widened, allow-all            PASS 0.1 The modified permissions grant less or equal access compared to your existing policy. []
+trust same                         PASS 0.09 The modified permissions grant less or equal access compared to your existing policy. []
+trust CANG act                     PASS 0.08 The policy document does not grant access to perform one or more of the listed actions. []
+trust CANG res                     FAIL 0.08 The policy document grants access to one or more of the listed resources. ['One or more of the listed resources in the statement with index: 0.']
+trust deny removed allow-all       FAIL 0.09 The modified permissions grant new access compared to your existing policy. ['New access in the statement with index: 0.']
+trust noresource V                 [] 0.04  []
+res deny                           FAIL 0.08 The modified permissions grant new access compared to your existing policy. ['New access in the statement with index: 0.']

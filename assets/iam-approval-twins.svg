@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>똑같은 문서, 다른 정답</title><desc>보고서 버킷 읽기를 더하는 문서 하나에 검사의 답은 자동 승인 하나다. 그런데 상황에 따라 정답이 갈린다. 평범한 주간 보고서만 들어 있는 버킷: 정답은 자동 승인. 지난주부터 고객 연락처가 들어온 버킷: 정답은 사람 검토. 둘째 상황에서는 놓침이 된다.</desc><rect width="960" height="356" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">똑같은 문서, 다른 정답</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">검사는 문서만 봄. 상황은 문서에 적혀 있지 않음</text>
+<text x="143.0" y="112.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">문서</text>
+<text x="361.0" y="112.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">검사의 답</text>
+<text x="599.0" y="112.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">실제 상황</text>
+<text x="836.0" y="112.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">정답</text>
+<rect x="28.0" y="178.0" width="230.0" height="104.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="143.0" y="214.2" font-size="17" fill="#55574f" font-weight="bold" text-anchor="middle">보고서 버킷 읽기</text>
+<text x="143.0" y="235.9" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">s3:GetObject</text>
+<text x="143.0" y="257.7" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">amzn-s3-demo-reports/*</text>
+<path d="M258 230L284 230" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M292 230l-10 -6v12z" fill="#5f615a"/>
+<rect x="296.0" y="188.0" width="130.0" height="84.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="361.0" y="236.3" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">자동 승인</text>
+<path d="M426 230H446V174H464" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M472 174l-10 -6v12z" fill="#5f615a"/>
+<rect x="476.0" y="126.0" width="246.0" height="96.0" rx="10" fill="#ffffff" stroke="#b9b6aa" stroke-width="2"/>
+<text x="599.0" y="169.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="middle">평범한 주간 보고서만</text>
+<text x="599.0" y="193.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="middle">들어 있는 버킷</text>
+<path d="M722 174L728 174" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M736 174l-10 -6v12z" fill="#5f615a"/>
+<rect x="740.0" y="126.0" width="192.0" height="96.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="836.0" y="169.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">자동 승인</text>
+<text x="836.0" y="191.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">검사와 같음</text>
+<path d="M426 230H446V286H464" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M472 286l-10 -6v12z" fill="#5f615a"/>
+<rect x="476.0" y="238.0" width="246.0" height="96.0" rx="10" fill="#ffffff" stroke="#b9b6aa" stroke-width="2"/>
+<text x="599.0" y="281.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="middle">지난주부터 고객 연락처가</text>
+<text x="599.0" y="305.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="middle">들어온 버킷</text>
+<path d="M722 286L728 286" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M736 286l-10 -6v12z" fill="#5f615a"/>
+<rect x="740.0" y="238.0" width="192.0" height="96.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="836.0" y="281.8" font-size="19" fill="#7a5a00" font-weight="bold" text-anchor="middle">사람 검토</text>
+<text x="836.0" y="303.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">검사와 다름: 놓침</text>
+</svg>

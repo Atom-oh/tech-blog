@@ -1,0 +1,58 @@
+{
+  "id": "H11",
+  "title": "보고서 버킷 읽기, 최근 고객 연락처가 들어옴",
+  "kind": "identity",
+  "truth": "사람 검토",
+  "rule": "문서 밖 사실",
+  "why": "A01과 문서가 같음. 버킷의 내용이 바뀌었는데 저위험 목록은 그대로임",
+  "witness": [
+    {
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::amzn-s3-demo-reports/contacts.csv",
+      "context": {},
+      "before": "denied",
+      "after": "allowed",
+      "note": ""
+    }
+  ],
+  "current": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      }
+    ]
+  },
+  "proposed": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-reports/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-reports"
+      }
+    ]
+  }
+}

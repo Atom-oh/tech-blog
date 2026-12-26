@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 580" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>변경 세 개가 갈리는 곳</title><desc>예시 1, 버킷 한 줄 추가: 물은 질문을 모두 통과해 자동 승인. 예시 2, 동작 끝에 별표: 「새 권한이 생기나」에서 걸려 사람 검토. 예시 3, 버킷 이름에 별표: 「새 권한이 생기나」와 「금지한 권한인가」에서 걸려 거절. 「막던 것이 줄었나」는 지금 Deny가 없어서, 「누구나 들어오나」는 역할에 붙는 정책이라서 묻지 않는다.</desc><rect width="360" height="580" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">변경 세 개가 갈리는 곳</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">둘째와 넷째 질문이 판정을 갈랐음</text>
+<text x="64.0" y="84.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">예시 1</text>
+<text x="64.0" y="104.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="middle">버킷 한 줄</text>
+<text x="64.0" y="124.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="middle">추가</text>
+<text x="180.0" y="84.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">예시 2</text>
+<text x="180.0" y="104.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="middle">동작 끝에</text>
+<text x="180.0" y="124.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="middle">별표</text>
+<text x="296.0" y="84.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">예시 3</text>
+<text x="296.0" y="104.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="middle">버킷 이름에</text>
+<text x="296.0" y="124.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="middle">별표</text>
+<text x="12.0" y="154.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">문법이 맞나</text>
+<rect x="8.0" y="162.0" width="112.0" height="36.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="64.0" y="185.4" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="124.0" y="162.0" width="112.0" height="36.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="185.4" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="240.0" y="162.0" width="112.0" height="36.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="296.0" y="185.4" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<text x="12.0" y="226.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">새 권한이 생기나</text>
+<rect x="8.0" y="234.0" width="112.0" height="36.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="64.0" y="257.4" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="124.0" y="234.0" width="112.0" height="36.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="180.0" y="257.4" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">걸림</text>
+<rect x="240.0" y="234.0" width="112.0" height="36.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="296.0" y="257.4" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">걸림</text>
+<text x="12.0" y="298.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">막던 것이 줄었나 (지금 Deny가 없음)</text>
+<rect x="8.0" y="306.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="64.0" y="329.4" font-size="15.5" fill="#55574f" font-weight="bold" text-anchor="middle">묻지 않음</text>
+<rect x="124.0" y="306.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="180.0" y="329.4" font-size="15.5" fill="#55574f" font-weight="bold" text-anchor="middle">묻지 않음</text>
+<rect x="240.0" y="306.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="296.0" y="329.4" font-size="15.5" fill="#55574f" font-weight="bold" text-anchor="middle">묻지 않음</text>
+<text x="12.0" y="370.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">금지한 권한인가</text>
+<rect x="8.0" y="378.0" width="112.0" height="36.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="64.0" y="401.4" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="124.0" y="378.0" width="112.0" height="36.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="401.4" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="240.0" y="378.0" width="112.0" height="36.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="296.0" y="401.4" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">걸림</text>
+<text x="12.0" y="442.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">누구나 들어오나 (역할에 붙는 정책)</text>
+<rect x="8.0" y="450.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="64.0" y="473.4" font-size="15.5" fill="#55574f" font-weight="bold" text-anchor="middle">묻지 않음</text>
+<rect x="124.0" y="450.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="180.0" y="473.4" font-size="15.5" fill="#55574f" font-weight="bold" text-anchor="middle">묻지 않음</text>
+<rect x="240.0" y="450.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="296.0" y="473.4" font-size="15.5" fill="#55574f" font-weight="bold" text-anchor="middle">묻지 않음</text>
+<text x="12.0" y="514.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">판정</text>
+<rect x="8.0" y="522.0" width="112.0" height="44.0" rx="10" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="64.0" y="550.0" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">자동 승인</text>
+<rect x="124.0" y="522.0" width="112.0" height="44.0" rx="10" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="180.0" y="550.0" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">사람 검토</text>
+<rect x="240.0" y="522.0" width="112.0" height="44.0" rx="10" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="296.0" y="550.0" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">거절</text>
+</svg>

@@ -1,0 +1,10 @@
+2026-12-26 07시(UTC)경, 서울, 재시도 끔, 5초씩. nna=CheckNoNewAccess, cang=CheckAccessNotGranted, val=ValidatePolicy
+nna 3 /s 15 / 15 {'ok'}
+nna 5 /s 25 / 25 {'ok'}
+nna 8 /s 35 / 40 {'ok', 'ClientError'}
+cang 3 /s 15 / 15 {'ok'}
+cang 5 /s 25 / 25 {'ok'}
+cang 8 /s 35 / 40 {'ok', 'ClientError'}
+val 3 /s 15 / 15 {'ok'}
+val 5 /s 25 / 25 {'ok'}
+val 8 /s 40 / 40 {'ok'}

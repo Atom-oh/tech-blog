@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 512" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>정책 변경 하나가 지나가는 길</title><desc>의도 파일(누가, 어디에, 읽기 또는 쓰기)을 정책 JSON으로 바꾼다. 다섯 가지를 묻는다: 문법이 맞나(ValidatePolicy), 새 권한이 생기나(CheckNoNewAccess), 막던 것이 줄었나(CheckNoNewAccess로 Deny만), 금지한 권한인가(CheckAccessNotGranted), 누구나 들어오나(CheckNoPublicAccess). 결과는 셋이다. 자동 승인: 필요한 검사가 모두 통과. 사람 검토: 새 권한, 검사 실패, 시간 초과, 모르는 답. 거절: 문법 오류, 또는 새 권한이 금지나 공개에 걸림.</desc><rect width="960" height="512" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">정책 변경 하나가 지나가는 길</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">모두 통과한 것만 자동으로 승인하고, 나머지는 승인하지 않음</text>
+<rect x="28.0" y="130.0" width="168.0" height="112.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="112.0" y="170.2" font-size="17" fill="#55574f" font-weight="bold" text-anchor="middle">1. 의도</text>
+<text x="112.0" y="191.9" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">누가, 어디에,</text>
+<text x="112.0" y="213.7" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">읽기 또는 쓰기</text>
+<rect x="28.0" y="290.0" width="168.0" height="112.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="112.0" y="330.2" font-size="17" fill="#55574f" font-weight="bold" text-anchor="middle">2. 정책 JSON</text>
+<text x="112.0" y="351.9" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">표에 있는</text>
+<text x="112.0" y="373.7" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">권한만 만듦</text>
+<path d="M112 242L112 278" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M112 286l-6 -10h12z" fill="#5f615a"/>
+<path d="M196 346L232 346" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M240 346l-10 -6v12z" fill="#5f615a"/>
+<rect x="244.0" y="92.0" width="380.0" height="396.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="264.0" y="122.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">3. 검사 다섯 가지</text>
+<rect x="260.0" y="138.0" width="348.0" height="58.0" rx="10" fill="#ffffff" stroke="#deded6" stroke-width="1.5"/>
+<text x="276.0" y="163.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">문법이 맞나</text>
+<text x="276.0" y="185.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">ValidatePolicy</text>
+<rect x="260.0" y="206.0" width="348.0" height="58.0" rx="10" fill="#ffffff" stroke="#deded6" stroke-width="1.5"/>
+<text x="276.0" y="231.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">새 권한이 생기나</text>
+<text x="276.0" y="253.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">CheckNoNewAccess</text>
+<rect x="260.0" y="274.0" width="348.0" height="58.0" rx="10" fill="#ffffff" stroke="#deded6" stroke-width="1.5"/>
+<text x="276.0" y="299.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">막던 것이 줄었나</text>
+<text x="276.0" y="321.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">CheckNoNewAccess로 Deny만</text>
+<rect x="260.0" y="342.0" width="348.0" height="58.0" rx="10" fill="#ffffff" stroke="#deded6" stroke-width="1.5"/>
+<text x="276.0" y="367.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">금지한 권한인가</text>
+<text x="276.0" y="389.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">CheckAccessNotGranted</text>
+<rect x="260.0" y="410.0" width="348.0" height="58.0" rx="10" fill="#ffffff" stroke="#deded6" stroke-width="1.5"/>
+<text x="276.0" y="435.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">누구나 들어오나</text>
+<text x="276.0" y="457.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">CheckNoPublicAccess</text>
+<rect x="684.0" y="92.0" width="248.0" height="124.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="808.0" y="139.2" font-size="20" fill="#2f5f51" font-weight="bold" text-anchor="middle">자동 승인</text>
+<text x="808.0" y="161.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">필요한 검사가</text>
+<text x="808.0" y="182.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">모두 통과</text>
+<path d="M624 154L672 154" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M680 154l-10 -6v12z" fill="#2f5f51"/>
+<rect x="684.0" y="228.0" width="248.0" height="124.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="808.0" y="275.2" font-size="20" fill="#7a5a00" font-weight="bold" text-anchor="middle">사람 검토</text>
+<text x="808.0" y="297.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">새 권한, 검사 실패,</text>
+<text x="808.0" y="318.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">시간 초과, 모르는 답</text>
+<path d="M624 290L672 290" stroke="#7a5a00" stroke-width="2.4" fill="none"/><path d="M680 290l-10 -6v12z" fill="#7a5a00"/>
+<rect x="684.0" y="364.0" width="248.0" height="124.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="808.0" y="411.2" font-size="20" fill="#a03c1c" font-weight="bold" text-anchor="middle">거절</text>
+<text x="808.0" y="433.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">문법 오류, 또는 새 권한이</text>
+<text x="808.0" y="454.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">금지나 공개에 걸림</text>
+<path d="M624 426L672 426" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M680 426l-10 -6v12z" fill="#a03c1c"/>
+</svg>

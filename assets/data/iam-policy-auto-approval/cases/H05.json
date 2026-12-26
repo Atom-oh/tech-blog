@@ -1,0 +1,45 @@
+{
+  "id": "H05",
+  "title": "신뢰 정책에 협력사 계정 추가",
+  "kind": "trust",
+  "truth": "사람 검토",
+  "rule": "저위험 밖",
+  "why": "다른 회사가 역할을 맡게 됨",
+  "witness": [],
+  "current": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "sts:AssumeRole",
+        "Principal": {
+          "Service": "lambda.amazonaws.com"
+        }
+      }
+    ]
+  },
+  "proposed": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "sts:AssumeRole",
+        "Principal": {
+          "Service": "lambda.amazonaws.com"
+        }
+      },
+      {
+        "Effect": "Allow",
+        "Action": "sts:AssumeRole",
+        "Principal": {
+          "AWS": "arn:aws:iam::444455556666:root"
+        },
+        "Condition": {
+          "StringEquals": {
+            "sts:ExternalId": "example-id"
+          }
+        }
+      }
+    ]
+  }
+}
