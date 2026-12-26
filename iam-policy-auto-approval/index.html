@@ -123,7 +123,7 @@
 </tr>
 </tbody>
 </table>
-<p>아래 네 줄의 검사는 글자 모양을 비교하지 않습니다. <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-checks-validating-policies.html">정책을 논리식으로 바꿔</a> "기준에는 없는데 새 정책에는 있는 요청이 하나라도 있나"를 풉니다. 그래서 문장의 순서만 바꾸면 같은 정책으로 보고, 별표 하나로 범위가 넓어지면 알아챕니다. 문서에 따르면 판단하기 어려운 드문 경우에는 통과가 아니라 <strong>실패</strong> 쪽으로 답합니다.</p>
+<p>아래 네 줄의 검사는 글자 모양을 비교하지 않습니다. <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-checks-validating-policies.html">정책을 논리식으로 바꿔</a> 질문에 해당하는 요청이 하나라도 있는지를 풉니다. <code>CheckNoNewAccess</code>라면 "기준에는 없는데 새 정책에는 있는 요청이 있나"입니다. 그래서 문장의 순서만 바꾸면 같은 정책으로 보고, 별표 하나로 범위가 넓어지면 알아챕니다. 문서에 따르면 판단하기 어려운 드문 경우에는 통과가 아니라 <strong>실패</strong> 쪽으로 답합니다.</p>
 <p>둘째 질문에서는 <strong>무엇과 견주느냐</strong>가 중요합니다.</p>
 <ul>
 <li><strong>현재 정책과 견주면</strong> "지금보다 늘어나나"를 묻습니다. 필요한 권한을 하나 더해도 걸립니다.</li>
@@ -189,8 +189,6 @@
 <th>잘못 막음</th>
 <th>맞음</th>
 <th>검토와 거절이 바뀜</th>
-<th>걸린 시간(중앙값, 최소~최대)</th>
-<th>변경 하나의 비용</th>
 </tr>
 </thead>
 <tbody>
@@ -200,8 +198,6 @@
 <td>0</td>
 <td>14</td>
 <td>3</td>
-<td>0.04초 (0.03~0.11)</td>
-<td>무료</td>
 </tr>
 <tr>
 <td><code>CheckAccessNotGranted</code>(동작, 리소스 두 번)</td>
@@ -209,8 +205,6 @@
 <td>3</td>
 <td>18</td>
 <td>1</td>
-<td>0.21초 (0.16~0.47)</td>
-<td>0.004달러</td>
 </tr>
 <tr>
 <td><code>CheckNoPublicAccess</code></td>
@@ -218,8 +212,6 @@
 <td>0</td>
 <td>5</td>
 <td>0</td>
-<td>0.08초 (0.07~0.17)</td>
-<td>0.002달러</td>
 </tr>
 <tr>
 <td><code>CheckNoNewAccess</code>, 저위험 기준</td>
@@ -227,8 +219,6 @@
 <td>1</td>
 <td>20</td>
 <td>11</td>
-<td>0.21초 (0.10~0.46)</td>
-<td>0.002달러</td>
 </tr>
 <tr>
 <td><code>CheckNoNewAccess</code>, 현재 기준</td>
@@ -236,8 +226,6 @@
 <td>6</td>
 <td>18</td>
 <td>11</td>
-<td>0.27초 (0.09~0.42)</td>
-<td>0.002달러</td>
 </tr>
 <tr>
 <td>다섯 검사 조합</td>
@@ -245,6 +233,46 @@
 <td>2</td>
 <td>31</td>
 <td>1</td>
+</tr>
+</tbody>
+</table>
+<p>시간과 비용은 이렇습니다. 모두 1초 안에 끝났습니다.</p>
+<table>
+<thead>
+<tr>
+<th>방법</th>
+<th>걸린 시간(중앙값, 최소~최대)</th>
+<th>변경 하나의 비용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ValidatePolicy</code>만</td>
+<td>0.04초 (0.03~0.11)</td>
+<td>무료</td>
+</tr>
+<tr>
+<td><code>CheckAccessNotGranted</code>(동작, 리소스 두 번)</td>
+<td>0.21초 (0.16~0.47)</td>
+<td>0.004달러</td>
+</tr>
+<tr>
+<td><code>CheckNoPublicAccess</code></td>
+<td>0.08초 (0.07~0.17)</td>
+<td>0.002달러</td>
+</tr>
+<tr>
+<td><code>CheckNoNewAccess</code>, 저위험 기준</td>
+<td>0.21초 (0.10~0.46)</td>
+<td>0.002달러</td>
+</tr>
+<tr>
+<td><code>CheckNoNewAccess</code>, 현재 기준</td>
+<td>0.27초 (0.09~0.42)</td>
+<td>0.002달러</td>
+</tr>
+<tr>
+<td>다섯 검사 조합</td>
 <td>0.24초 (0.10~0.55)</td>
 <td>평균 0.0063달러</td>
 </tr>
@@ -265,7 +293,7 @@
 <p>원자료로 한 가지를 더 계산해 봤습니다. 조합에서 <strong>금지 검사와 공개 검사를 빼면</strong> 어떻게 될까요? 놓침은 그대로 2개였고 잘못 막음은 2개에서 0개로 줄었습니다. 이 36개에서는 <strong>자동 승인을 정한 것이 "저위험 범위 안인가"와 "Deny가 그대로인가" 두 질문</strong>이었습니다. 금지와 공개 검사는 사람에게 갈 것을 거절로 바꾸고 이유를 붙여 줬습니다. 계획에 없던 계산이라 참고로만 보세요. 저위험 목록을 잘못 적었을 때 한 번 더 막아 주는 역할은 시험하지 않았습니다.</p>
 <h3>잘못 막은 두 개</h3>
 <ul>
-<li><strong>버킷 이름 목록 보기</strong>(<code>s3:ListAllMyBuckets</code>): 저위험 목록에 있는데도 "중요 리소스" 검사에 걸렸습니다. 이 동작은 <code>Resource</code>를 <code>*</code>로 적어야 하고, 검사는 그 별표에 급여 버킷이 들어간다고 봤습니다.</li>
+<li><strong>버킷 이름 목록 보기</strong>(<code>s3:ListAllMyBuckets</code>): 저위험 목록에 있는데도 "중요 리소스" 검사에 걸렸습니다. 이 동작은 <code>Resource</code>를 <code>*</code>로 적어야 하고, 검사는 그 별표에 급여 버킷도 들어간다고 본 것으로 보입니다.</li>
 <li><strong>예전부터 있던 금지 권한</strong>: 이번 변경은 다른 권한을 뺐을 뿐인데, 정책에 남아 있던 KMS 키 삭제 권한이 걸렸습니다. <code>CheckAccessNotGranted</code>는 <strong>바뀐 부분이 아니라 문서 전체</strong>를 봅니다.</li>
 </ul>
 <p>샘플은 이 두 개를 거절하지 않고 사람에게 보냈습니다. 문법 오류가 아니라면 새로 생긴 권한이 있을 때만 거절합니다. 한계도 있습니다. 예전부터 금지 권한이 있던 정책에 <strong>상관없는 새 권한</strong>을 더하면, 그것이 저위험 밖일 때 사람 검토가 아니라 거절로 나옵니다. 그런 정책은 옛 권한부터 정리하는 편이 낫습니다.</p>
@@ -384,7 +412,7 @@
 </table>
 <p>실패 상황 22건에서 자동 승인은 <strong>0건</strong>이었습니다(<a href="../assets/data/iam-policy-auto-approval/measured/failures.tsv">전체 결과</a>). 정상일 때는 승인된다는 대조군도 확인했습니다.</p>
 <h3>예상하지 못한 실패: 호출 제한</h3>
-<p>첫 측정에서 진짜 실패를 만났습니다. 변경 네 개를 동시에 검사했더니 판정 180번 중 <strong>98번에서 호출 제한(<code>TooManyRequestsException</code>)</strong> 이 났습니다. 원래 승인될 판정 55번 중 34번이 이 때문에 사람에게 갔습니다. 잘못 승인된 것은 6장의 "같은 문서" 사례뿐이었습니다. 안전하게 실패했지만 자동 승인은 거의 쓸모가 없었습니다.</p>
+<p>첫 측정에서 진짜 실패를 만났습니다. 변경 네 개를 동시에 검사했더니 판정 180번 중 <strong>98번에서 호출 제한(<code>TooManyRequestsException</code>)</strong> 이 났습니다. 정답도 승인이고 원래 승인될 판정 55번 중 34번이 이 때문에 사람에게 갔습니다. 잘못 승인된 것은 6장의 "같은 문서" 사례뿐이었습니다. 안전하게 실패했지만 자동 승인은 거의 쓸모가 없었습니다.</p>
 <p>속도를 정해 다시 불러 보니 유료 검사 두 가지는 초당 5번까지 모두 성공했고, 초당 8번에서는 40번 중 5번이 거절됐습니다. 이 계정에서 5초씩 한 번 잰 값입니다. <a href="https://docs.aws.amazon.com/general/latest/gr/access-analyzer.html">공개된 할당량 표</a>에는 이 API의 초당 한도가 없었습니다. 변경이 한꺼번에 몰리는 파이프라인이라면 <strong>줄을 세우고, 간격을 늘려 다시 시도</strong>하게 하세요. 지금 샘플은 다섯 번까지 시도하고 15초가 지나면 사람에게 넘깁니다. 본문의 다른 숫자는 한 번에 하나씩 천천히 다시 잰 것입니다.</p>
 <h2 id="try">8. 내 정책으로 해 보기</h2>
 
@@ -434,7 +462,7 @@ else
   echo &quot;자동으로 붙이지 않음 (종료 코드 $?)&quot;
 fi
 </code></pre>
-<p><code>$ROLE</code>은 역할 이름, <code>$W</code>는 임시 폴더입니다. 읽기 권한만 있는 시험용 역할로 실행했더니 붙이기 전에는 시뮬레이터가 읽기를 거부했고, 붙인 뒤에는 허용했습니다. 역할을 만들고 지우는 것까지 한 번에 해 보려면 <a href="../assets/data/iam-policy-auto-approval/scripts/apply_demo.sh">apply_demo.sh</a>를 쓰세요.</p>
+<p><code>$ROLE</code>은 역할 이름, <code>$W</code>는 임시 폴더입니다. 카탈로그 버킷만 읽는 시험용 역할로 실행했더니 붙이기 전에는 시뮬레이터가 보고서 버킷 읽기를 거부했고, 붙인 뒤에는 허용했습니다. 역할을 만들고 지우는 것까지 한 번에 해 보려면 <a href="../assets/data/iam-policy-auto-approval/scripts/apply_demo.sh">apply_demo.sh</a>를 쓰세요.</p>
 <p>스크립트 없이 핵심 검사 하나만 불러 볼 수도 있습니다.</p>
 <pre><code class="language-bash">jq .proposed cases/A01.json &gt; proposed.json
 aws accessanalyzer check-no-new-access --policy-type IDENTITY_POLICY \
@@ -497,7 +525,7 @@ aws accessanalyzer check-no-new-access --policy-type IDENTITY_POLICY \
 <p><strong>표본이 작고 제가 만들었습니다.</strong> 변경 36개와 팀 규칙, 검사 도구를 한 사람이 만들었으니 실제 환경의 정확도로 읽으면 안 됩니다. 놓침과 잘못 막음의 비율은 어떤 변경을 섞느냐에 따라 달라집니다. 이 실험으로 알 수 있는 것은 <strong>어떤 종류의 변경을 어떤 검사가 놓치는지</strong>입니다.</p>
 <p>시간은 서울 리전에 있는 서버에서 클라이언트로 쟀습니다. 단독 검사는 하나씩, 조합은 동시에 불렀습니다. boto3 1.42.97, AWS CLI 2.35.11, Python 3.9를 썼습니다. 네 API는 모두 정식 출시된 기능입니다. 사용자 지정 정책 검사는 <a href="https://aws.amazon.com/blogs/security/introducing-iam-access-analyzer-custom-policy-checks/">2023년에 정식 출시</a>됐고, 공개 접근과 리소스 검사는 <a href="https://aws.amazon.com/about-aws/whats-new/2024/06/aws-iam-access-analyzer-policy-checks/">2024년 6월에 추가</a>됐습니다.</p>
 <p>첫 측정과 다시 잰 측정 사이에 샘플을 두 곳 고쳤습니다. 재시도 횟수를 늘렸고, <code>Version</code>이 <code>2012-10-17</code>이 아닌 정책은 견주지 않고 사람에게 넘기게 했습니다. 36개에는 옛 <code>Version</code>이 없어 판정에 영향이 없고, 정답표와 저위험 목록, 금지 목록은 고치지 않았습니다.</p>
-<p>유료 호출은 모두 약 3,200회, <strong>6.4달러</strong>로 추정합니다. 청구서로 확인하지는 않았습니다. 변경 하나에 평균 0.0063달러이니 한 달에 1,000건이면 6.3달러쯤입니다. 만든 자원은 역할 하나였고, <a href="../assets/data/iam-policy-auto-approval/measured/apply-demo.txt">지운 뒤 조회로 확인했습니다</a>.</p>
+<p>유료 호출은 두 번의 측정과 호출 제한 시험, 명령을 다시 돌려 본 것까지 어림해 약 3,200회, <strong>6.4달러</strong>로 추정합니다. 청구서로 확인하지는 않았습니다. 변경 하나에 평균 0.0063달러이니 한 달에 1,000건이면 6.3달러쯤입니다. 만든 자원은 역할 하나였고, <a href="../assets/data/iam-policy-auto-approval/measured/apply-demo.txt">지운 뒤 조회로 확인했습니다</a>.</p>
 <h2 id="refs">11. 참고 자료</h2>
 
 <ul>
