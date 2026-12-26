@@ -1,0 +1,40 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: re-24 guard. Deletes the lab stack from the cloud side at a fixed time, even if the workstation is gone.
+Parameters:
+  StartAt: { Type: String, Description: "UTC, e.g. 2026-12-26T14:00:00.000Z" }
+  EndAt: { Type: String, Description: "UTC, the last retry" }
+Resources:
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: re-24-guard
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{ Effect: Allow, Principal: { Service: scheduler.amazonaws.com }, Action: "sts:AssumeRole", Condition: { StringEquals: { "aws:SourceAccount": !Ref AWS::AccountId } } }]
+      Policies:
+        - PolicyName: delete-lab
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - { Effect: Allow, Action: ["cloudformation:DeleteStack"], Resource: !Sub "arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/re-24-lab/*" }
+              - Effect: Allow
+                Action: ["lambda:DeleteFunction", "lambda:GetFunction", "lambda:GetFunctionConfiguration", "lambda:GetFunctionScalingConfig", "lambda:ListVersionsByFunction", "lambda:DeleteCapacityProvider", "lambda:GetCapacityProvider", "lambda:ListFunctionVersionsByCapacityProvider"]
+                Resource:
+                  - !Sub "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:re-24-*"
+                  - !Sub "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:capacity-provider:re-24*"
+              - { Effect: Allow, Action: ["iam:DeleteRole", "iam:DeleteRolePolicy", "iam:DetachRolePolicy", "iam:GetRole", "iam:GetRolePolicy", "iam:ListRolePolicies", "iam:ListAttachedRolePolicies"], Resource: [!Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/re-24-operator", !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/re-24-function"] }
+              - { Effect: Allow, Action: ["ec2:DescribeSecurityGroups", "ec2:DescribeNetworkInterfaces", "logs:DescribeLogGroups"], Resource: "*" }
+              - { Effect: Allow, Action: ["ec2:DeleteSecurityGroup"], Resource: "*", Condition: { StringEquals: { "aws:ResourceTag/Project": re-24 } } }
+              - { Effect: Allow, Action: ["logs:DeleteLogGroup"], Resource: !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/re-24/*" }
+  Schedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Name: re-24-guard
+      ScheduleExpression: rate(20 minutes)      # 한 번 실패해도 끝나는 시각까지 다시 시도한다
+      StartDate: !Ref StartAt
+      EndDate: !Ref EndAt
+      FlexibleTimeWindow: { Mode: "OFF" }
+      Target:
+        Arn: !Sub "arn:${AWS::Partition}:scheduler:::aws-sdk:cloudformation:deleteStack"
+        RoleArn: !GetAtt Role.Arn
+        Input: '{"StackName":"re-24-lab"}'

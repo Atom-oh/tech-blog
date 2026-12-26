@@ -1,0 +1,90 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: re-24 Lambda Managed Instances break-even lab. Instances bill while this stack exists.
+Parameters:
+  VpcId: { Type: AWS::EC2::VPC::Id }
+  VpcCidr: { Type: String }
+  SubnetIds: { Type: List<AWS::EC2::Subnet::Id>, Description: private or isolated subnets with a CloudWatch Logs endpoint or NAT }
+  InstanceType: { Type: String, Default: m8g.large }
+  MaxVCpu: { Type: Number, Default: 12, Description: hard ceiling on managed instances }
+  Slots: { Type: Number, Default: 16, Description: PerExecutionEnvironmentMaxConcurrency }
+Resources:
+  Sg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: re-24-managed-instances
+      GroupDescription: re-24 managed instances, no ingress
+      VpcId: !Ref VpcId
+      SecurityGroupEgress: [{ IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: !Ref VpcCidr, Description: VPC endpoints }]
+  FunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: /re-24/functions, RetentionInDays: 1 }
+  ProviderLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: /re-24/capacity-provider, RetentionInDays: 1 }
+  OperatorRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: re-24-operator
+      AssumeRolePolicyDocument: { Version: "2012-10-17", Statement: [{ Effect: Allow, Principal: { Service: lambda.amazonaws.com }, Action: "sts:AssumeRole" }] }
+      ManagedPolicyArns: [!Sub "arn:${AWS::Partition}:iam::aws:policy/AWSLambdaManagedEC2ResourceOperator"]
+  FunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: re-24-function
+      AssumeRolePolicyDocument: { Version: "2012-10-17", Statement: [{ Effect: Allow, Principal: { Service: lambda.amazonaws.com }, Action: "sts:AssumeRole" }] }
+      Policies:
+        - PolicyName: logs
+          PolicyDocument: { Version: "2012-10-17", Statement: [{ Effect: Allow, Action: ["logs:CreateLogStream", "logs:PutLogEvents"], Resource: !GetAtt FunctionLogs.Arn }] }
+  Provider:
+    Type: AWS::Lambda::CapacityProvider
+    Properties:
+      CapacityProviderName: re-24
+      PermissionsConfig: { CapacityProviderOperatorRoleArn: !GetAtt OperatorRole.Arn }
+      VpcConfig: { SubnetIds: !Ref SubnetIds, SecurityGroupIds: [!Ref Sg] }
+      InstanceRequirements: { Architectures: [arm64], AllowedInstanceTypes: [!Ref InstanceType] }
+      CapacityProviderScalingConfig: { ScalingMode: Auto, MaxVCpuCount: !Ref MaxVCpu }
+      TelemetryConfig: { LoggingConfig: { LogGroup: !Ref ProviderLogs } }
+      PropagateTags: { Mode: Explicit, ExplicitTags: [{ Key: Project, Value: re-24 }] }
+  Managed:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: re-24-managed
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      Handler: index.handler
+      MemorySize: 2048
+      Timeout: 30
+      Role: !GetAtt FunctionRole.Arn
+      Code: { ZipFile: __CODE__ }
+      LoggingConfig: { LogFormat: JSON, LogGroup: !Ref FunctionLogs }
+      CapacityProviderConfig:
+        LambdaManagedInstancesCapacityProviderConfig:
+          CapacityProviderArn: !GetAtt Provider.Arn
+          PerExecutionEnvironmentMaxConcurrency: !Ref Slots
+          ExecutionEnvironmentMemoryGiBPerVCpu: 2
+      # CloudFormation은 함수를 만들며 $LATEST.PUBLISHED 버전을 띄운다. AWS::Lambda::Version까지 두면 실행 환경이 한 벌 더 뜬다
+      FunctionScalingConfig: { MinExecutionEnvironments: 3, MaxExecutionEnvironments: 3 }
+  Standard:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: re-24-standard
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      Handler: index.handler
+      MemorySize: 2048
+      Timeout: 30
+      Role: !GetAtt FunctionRole.Arn
+      Code: { ZipFile: __CODE__ }
+      LoggingConfig: { LogFormat: Text, LogGroup: !Ref FunctionLogs }
+  StandardSmall:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: re-24-standard-512
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      Handler: index.handler
+      MemorySize: 512
+      Timeout: 30
+      Role: !GetAtt FunctionRole.Arn
+      Code: { ZipFile: __CODE__ }
+      LoggingConfig: { LogFormat: Text, LogGroup: !Ref FunctionLogs }
