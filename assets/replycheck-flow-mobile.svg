@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 802" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>답변은 근거 검사를 지나야 상담원에게 간다</title><desc>1. AI가 답변 초안을 쓴다. 2. 코드가 초안을 문장으로 나눈다. 3. 모델이 문장마다 설명서의 근거 번호를 찾는다. 4. 코드가 판정한다. 모든 문장에 근거가 있으면 통과, 근거 없는 문장이 있으면 막음, 검사가 고장 나면 확인 불가다. 통과한 초안은 사람이 읽고 보낸다. 막음과 확인 불가는 까닭을 붙여 사람이 고치거나 새로 쓴다.</desc><rect width="360" height="802" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">답변이 나가기 전의 네 단계</text>
+<text x="16.0" y="56.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">내보낼지는 코드와 사람이 정한다</text>
+<rect x="16.0" y="74.0" width="328.0" height="74.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="180.0" y="106.1" font-size="18" fill="#5f615a" font-weight="bold" text-anchor="middle">1. 초안</text>
+<text x="180.0" y="128.5" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">AI가 답을 씀</text>
+<path d="M180 148L180 160" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M180 168l-6 -10h12z" fill="#5f615a"/>
+<rect x="16.0" y="170.0" width="328.0" height="74.0" rx="10" fill="#dfeaf0" stroke="#2b5c78" stroke-width="2"/>
+<text x="180.0" y="202.1" font-size="18" fill="#2b5c78" font-weight="bold" text-anchor="middle">2. 나누기</text>
+<text x="180.0" y="224.5" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">코드가 문장으로</text>
+<path d="M180 244L180 256" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M180 264l-6 -10h12z" fill="#5f615a"/>
+<rect x="16.0" y="266.0" width="328.0" height="92.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="180.0" y="295.8" font-size="18" fill="#7a5a00" font-weight="bold" text-anchor="middle">3. 근거 찾기</text>
+<text x="180.0" y="318.3" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">모델이 문장마다</text>
+<text x="180.0" y="340.8" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">설명서 번호를 적음</text>
+<path d="M180 358L180 370" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M180 378l-6 -10h12z" fill="#5f615a"/>
+<rect x="16.0" y="380.0" width="328.0" height="92.0" rx="10" fill="#dfeaf0" stroke="#2b5c78" stroke-width="2"/>
+<text x="180.0" y="409.8" font-size="18" fill="#2b5c78" font-weight="bold" text-anchor="middle">4. 판정</text>
+<text x="180.0" y="432.3" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">코드가 표를 읽고</text>
+<text x="180.0" y="454.8" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">셋 중 하나로</text>
+<path d="M180 472L180 484" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M180 492l-6 -10h12z" fill="#5f615a"/>
+<rect x="16.0" y="494.0" width="328.0" height="92.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="523.8" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<text x="180.0" y="546.3" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">모든 문장에 근거가 있음</text>
+<text x="180.0" y="568.8" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">→ 사람이 읽고 보냄</text>
+<rect x="16.0" y="594.0" width="328.0" height="92.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="180.0" y="623.8" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">막음</text>
+<text x="180.0" y="646.3" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">근거 없는 문장이 있음</text>
+<text x="180.0" y="668.8" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">→ 그 문장을 표시해 사람에게</text>
+<rect x="16.0" y="694.0" width="328.0" height="92.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="180.0" y="723.8" font-size="18" fill="#5f615a" font-weight="bold" text-anchor="middle">확인 불가</text>
+<text x="180.0" y="746.3" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">시간 초과, 깨진 응답, 권한 오류</text>
+<text x="180.0" y="768.8" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">→ 통과가 아님. 사람에게</text>
+</svg>

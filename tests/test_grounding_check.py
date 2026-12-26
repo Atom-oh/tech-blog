@@ -1,4 +1,5 @@
 """근거 검사 도구가 고장을 통과로 바꾸지 않는지, 정답표가 온전한지 확인한다. AWS를 부르지 않는다."""
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -101,5 +102,14 @@ def test_ordinary_handoff_is_not_blocked(sentence):
 
 
 def test_records_hide_account_and_arn():
-    import measure
+    spec = importlib.util.spec_from_file_location("grounding_measure", ROOT / "scripts/measure.py")   # 다른 글에도 measure.py가 있다
+    measure = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(measure)
     assert measure.redact("User: arn:aws:sts::123456789012:assumed-role/x is not 123456789012") == "User: <ARN> is not <계정>"
+
+
+def test_summary_is_reproducible_from_public_records():
+    spec = importlib.util.spec_from_file_location("grounding_analyze", ROOT / "scripts/analyze.py")
+    analyze = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(analyze)
+    assert json.loads(json.dumps(analyze.S)) == json.loads((ROOT / "measured/summary.json").read_text())

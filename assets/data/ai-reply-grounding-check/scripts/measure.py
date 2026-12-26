@@ -5,6 +5,7 @@
     python measure.py fixed  code haiku opus classic [standard]   직접 쓴 답 100개를 검사
     python measure.py model  code haiku [classic standard]        모델이 쓴 답변을 검사
     python measure.py fresh                규칙을 고친 뒤의 확인. 새 문의 20개에 답을 받고(1단계), 검사한다(2단계)
+    python measure.py added haiku opus     설명서에 빠졌던 두 문장을 더한 뒤(manual-added.txt) 다시 검사
     python measure.py faults               검사가 고장 났을 때
 """
 import json
@@ -123,6 +124,17 @@ def model(gates):
         pool(todo, lambda r: {**{k: r[k] for k in ("id", "model", "prompt", "rep")}, "gate": gate, **slim(timed(gate, c, q[r["id"]], r["reply"]))}, OUT / f"model-{gate}.jsonl")
 
 
+def added(gates):
+    """막힌 까닭을 읽고 설명서에 두 문장을 더했을 때. 설명서를 준 답변 400개와 직접 쓴 답 100개를 한 번씩."""
+    manual = g.load_manual((ROOT / "manual-added.txt").read_text())
+    rows = [r for r in map(json.loads, (OUT / "drafts.jsonl").read_text().splitlines()) if r["prompt"] != "none"]
+    rows += [{"id": c["id"], "side": s, "reply": c[s]} for c in CASES for s in ("good", "bad")]
+    for gate in gates:
+        c = client(gate)
+        g.check_claims(c, MODELS[gate], manual, CASES[0]["good"])
+        pool(rows[:], lambda r: {**{k: r[k] for k in ("id", "side", "model", "prompt", "rep") if k in r}, "gate": gate, **slim(g.check_claims(c, MODELS[gate], manual, r["reply"])), "at": now()}, OUT / f"added-{gate}.jsonl")
+
+
 def fresh(step):
     """drafts: 새 문의에 Haiku가 답함. check: 그 답과 직접 쓴 틀린 답을 3번씩 검사."""
     qs = [json.loads(x) for x in (ROOT / "fresh.jsonl").read_text().splitlines()]
@@ -215,4 +227,4 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     os.umask(0o022)
     cmd, args = (sys.argv + [""])[1], sys.argv[2:]
-    {"drafts": drafts, "faults": faults, "fixed": lambda: fixed(args), "model": lambda: model(args), "fresh": lambda: fresh(args)}.get(cmd, lambda: sys.exit(__doc__))()
+    {"drafts": drafts, "faults": faults, "fixed": lambda: fixed(args), "model": lambda: model(args), "fresh": lambda: fresh(args), "added": lambda: added(args)}.get(cmd, lambda: sys.exit(__doc__))()

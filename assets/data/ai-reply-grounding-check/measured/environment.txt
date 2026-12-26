@@ -1,0 +1,6 @@
+확인 시각: 2026-12-26T14:32:35Z
+Python 3.12.13
+boto3 1.45.8 botocore 1.45.8
+실행 위치: 서울 리전의 서버 한 대, 동시에 4개씩 호출
+답변 검사: Claude Haiku 5.5(jp.anthropic.claude-haiku-5-5, 도쿄에서 호출해 일본 안에서 처리), Claude Opus 5.5(anthropic.claude-opus-5-5, 서울 리전 안에서 처리), effort low
+가드레일: 문맥 근거 검사 Classic 등급, 서울, 기준 0.7(근거와 관련성)

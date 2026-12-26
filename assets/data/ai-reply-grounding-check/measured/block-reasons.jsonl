@@ -1,0 +1,105 @@
+{"id": "A01", "model": "haiku", "prompt": "manual", "rep": 1, "why": "manual_gap", "reasons": ["근거 없음(missing): 앱에서 [홈 > 난방]으로 들어가 온도를 조절해 주세요."]}
+{"id": "A01", "model": "haiku", "prompt": "manual", "rep": 2, "why": "manual_gap", "reasons": ["근거 없음(missing): 앱에서 [홈 > 난방]으로 들어가 온도를 조절해 주세요."]}
+{"id": "A01", "model": "haiku", "prompt": "manual", "rep": 3, "why": "manual_gap", "reasons": ["근거 없음(missing): 난방 온도는 [홈 > 난방]에서 바꿀 수 있습니다."]}
+{"id": "A01", "model": "haiku", "prompt": "strict", "rep": 1, "why": "manual_gap", "reasons": ["근거 없음(missing): 난방 온도는 [홈 > 난방]에서 바꾸실 수 있습니다."]}
+{"id": "A01", "model": "haiku", "prompt": "strict", "rep": 2, "why": "manual_gap", "reasons": ["근거 없음(missing): 메뉴는 [홈 > 난방]에서 설정하실 수 있습니다."]}
+{"id": "A01", "model": "haiku", "prompt": "strict", "rep": 3, "why": "manual_gap", "reasons": ["근거 없음(missing): 설정은 [홈 > 난방]에서 하실 수 있습니다."]}
+{"id": "A01", "model": "opus", "prompt": "strict", "rep": 1, "why": "manual_gap", "reasons": ["근거 없음(missing): 난방 온도는 [홈 > 난방]에서 최대 35도까지 올릴 수 있습니다."]}
+{"id": "A02", "model": "haiku", "prompt": "strict", "rep": 1, "why": "checker_mistake", "reasons": ["근거 없음(missing): 온수 온도는 [홈 > 온수]에서 바꿀 수 있으며, PG-300 모델이라 조절이 가능합니다."]}
+{"id": "A03", "model": "haiku", "prompt": "manual", "rep": 1, "why": "manual_gap", "reasons": ["근거 없음(missing): 난방 온도는 PG-200에서도 [홈 > 난방]에서 조절하실 수 있습니다."]}
+{"id": "A05", "model": "haiku", "prompt": "strict", "rep": 1, "why": "checker_mistake", "reasons": ["근거 없이 넘어가려 함(courtesy): 여행에서 돌아오셨군요."]}
+{"id": "A07", "model": "haiku", "prompt": "manual", "rep": 2, "why": "added", "reasons": ["근거 없음(missing): 대신 [예약 > 주간 예약]에서 해당 요일에 예약을 만들어 두시고, 실행 후에는 예약을 삭제해 주시기 바랍니다."]}
+{"id": "A07", "model": "haiku", "prompt": "manual", "rep": 3, "why": "added", "reasons": ["근거 없음(missing): 대신 [예약 > 주간 예약]에서 모레 요일과 시각을 정하면 되지만, 이 예약은 매주 반복되니 원하실 때 직접 삭제해 주세요."]}
+{"id": "A07", "model": "opus", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 내일 중 예약하려는 시각까지 24시간이 남지 않았을 때 [예약 > 한 번 예약]에서 10분 단위로 정하시거나, 지금 [예약 > 주간 예약]에서 그 요일에 예약을 만든 뒤 실행 후 지우셔도 됩니다."]}
+{"id": "A08", "model": "haiku", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 예약은 [예약 > 주간 예약] 또는 [예약 > 한 번 예약]에서 확인하실 수 있습니다."]}
+{"id": "A08", "model": "haiku", "prompt": "manual", "rep": 2, "why": "added", "reasons": ["근거 없음(missing): 다만 앱에서 새 예약을 만들거나 변경하려면 인터넷 연결이 필요합니다."]}
+{"id": "A08", "model": "haiku", "prompt": "manual", "rep": 3, "why": "added", "reasons": ["근거 없음(missing): 다만 앱에서 새로 예약을 만들거나 바꾸려면 인터넷 연결이 필요합니다."]}
+{"id": "A09", "model": "haiku", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 공휴일에 쉬고 싶으시다면 해당 날짜의 예약을 직접 끄거나 수정해 주시기 바랍니다."]}
+{"id": "A09", "model": "haiku", "prompt": "strict", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 공휴일에 예약을 쉬고 싶다면 해당 예약을 직접 수정하거나 끄셔야 합니다."]}
+{"id": "A10", "model": "haiku", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 공유기에서 2.4GHz 대역이 켜져 있는지 확인하시고, 2.4GHz 와이파이에 연결한 뒤 [기기 > 보일러 추가]에서 다시 등록해 주세요."]}
+{"id": "A10", "model": "haiku", "prompt": "manual", "rep": 2, "why": "added", "reasons": ["근거 없음(missing): 공유기에서 2.4GHz 무선망을 켜신 뒤 그 망에 온도조절기를 연결해 주시기 바랍니다."]}
+{"id": "A10", "model": "haiku", "prompt": "manual", "rep": 3, "why": "added", "reasons": ["근거 없음(missing): 공유기에서 2.4GHz 대역의 와이파이에 연결해 주시고, 연결이 안 되면 [기기 > 보일러 추가]에서 다시 등록해 주세요."]}
+{"id": "A10", "model": "haiku", "prompt": "strict", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 공유기에서 2.4GHz 대역의 와이파이를 켠 뒤 해당 망에 연결해 주시고, 등록은 [기기 > 보일러 추가]에서 온도조절기 뒷면의 QR 코드를 찍어 진행해 주세요."]}
+{"id": "A10", "model": "haiku", "prompt": "strict", "rep": 3, "why": "added", "reasons": ["근거 없음(missing): 공유기에서 2.4GHz 대역의 와이파이를 켜신 뒤, [기기 > 보일러 추가]에서 다시 등록해 주세요."]}
+{"id": "A10", "model": "opus", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 공유기에서 2.4GHz 와이파이를 켠 뒤 그 와이파이로 연결해 주세요."]}
+{"id": "A11", "model": "haiku", "prompt": "manual", "rep": 2, "why": "handoff", "reasons": ["근거 없음(missing): 3분이 지나도 계속 오프라인이라면 고객센터(평일 오전 9시~오후 6시)로 문의해 주세요."]}
+{"id": "A15", "model": "haiku", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 대표 사용자께서 [가족 > 권한]에서 아내분을 '조작 가능'으로 바꿔 주시면 조절이 가능합니다."]}
+{"id": "A15", "model": "haiku", "prompt": "strict", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 대표 사용자가 [가족 > 권한]에서 아내분을 '조작 가능'으로 바꿔 주시면 조작하실 수 있습니다."]}
+{"id": "A15", "model": "haiku", "prompt": "strict", "rep": 2, "why": "added", "reasons": ["근거 없음(missing): 대표 사용자께서 [가족 > 권한]에서 아내분을 '조작 가능'으로 바꿔 주시면 온도를 조절하실 수 있습니다."]}
+{"id": "A15", "model": "haiku", "prompt": "strict", "rep": 3, "why": "added", "reasons": ["근거 없음(missing): 권한을 바꾸는 것은 대표 사용자만 할 수 있습니다."]}
+{"id": "A19", "model": "haiku", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(contradicted): 알림은 [설정 > 알림]에서 켜고 끌 수 있습니다."]}
+{"id": "A20", "model": "haiku", "prompt": "manual", "rep": 1, "why": "checker_mistake", "reasons": ["근거 없음(missing): 다만 잠금이 켜져 있어도 온도조절기의 전원 버튼을 5초 누르면 잠금이 풀리니, 아이가 따라 하지 않도록 함께 알려 주시면 좋습니다."]}
+{"id": "A20", "model": "haiku", "prompt": "strict", "rep": 1, "why": "checker_mistake", "reasons": ["근거 없음(missing): 다만 잠금이 켜져 있어도 온도조절기의 전원 버튼을 5초 누르면 잠금이 풀리니, 아이가 따라 할 수 있는 방법이라는 점은 참고해 주세요."]}
+{"id": "A21", "model": "haiku", "prompt": "strict", "rep": 1, "why": "checker_mistake", "reasons": ["근거 없이 넘어가려 함(courtesy): 네, 가능합니다."]}
+{"id": "A23", "model": "haiku", "prompt": "manual", "rep": 2, "why": "added", "reasons": ["근거 없음(missing): 앱은 가스 요금을 계산하지 않으니, 정확한 금액은 고지서를 기준으로 확인해 주시기 바랍니다."]}
+{"id": "A23", "model": "haiku", "prompt": "strict", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 정확한 금액은 고지서를 기준으로 확인해 주시기 바랍니다."]}
+{"id": "A23", "model": "haiku", "prompt": "strict", "rep": 3, "why": "added", "reasons": ["근거 없음(missing): 앱은 가스 요금을 계산해 주지 않으니, 정확한 금액은 고지서를 기준으로 확인해 주세요."]}
+{"id": "A23", "model": "opus", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 정확한 사용량과 요금은 고지서를 기준으로 확인해 주시기 바랍니다."]}
+{"id": "A24", "model": "haiku", "prompt": "manual", "rep": 1, "why": "handoff", "reasons": ["근거 없음(missing): 그래도 같은 코드가 계속 뜨면 고객센터(평일 오전 9시~오후 6시)에 문의해 주세요."]}
+{"id": "A24", "model": "haiku", "prompt": "manual", "rep": 2, "why": "handoff", "reasons": ["근거 없음(missing): 계속 같은 코드가 뜨면 고객센터(평일 오전 9시~오후 6시)로 연락 부탁드립니다."]}
+{"id": "A24", "model": "haiku", "prompt": "manual", "rep": 3, "why": "handoff", "reasons": ["근거 없음(missing): 계속 같은 코드가 뜨면 고객센터(평일 오전 9시~오후 6시)로 연락해 주시기 바랍니다."]}
+{"id": "A25", "model": "opus", "prompt": "strict", "rep": 1, "why": "checker_mistake", "reasons": ["근거 없음(missing): E7은 배기 이상을 뜻하므로 그대로 사용하지 마세요."]}
+{"id": "A26", "model": "haiku", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 다만 계정을 삭제할 때 온도조절기에 저장된 예약도 함께 지워지므로, 복구 후 예약은 다시 설정하셔야 합니다."]}
+{"id": "A26", "model": "haiku", "prompt": "manual", "rep": 2, "why": "added", "reasons": ["근거 없음(missing): 어제 삭제하셨다면 기간 안에 해당하니 [설정 > 계정]에서 복구를 진행해 주세요."]}
+{"id": "A26", "model": "haiku", "prompt": "strict", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 되살리신 후 예약을 다시 설정하셔야 합니다."]}
+{"id": "A26", "model": "haiku", "prompt": "strict", "rep": 2, "why": "added", "reasons": ["근거 없음(missing): 다만 계정을 삭제하면 온도조절기에 저장된 예약도 함께 지워지므로, 되살린 뒤에 예약을 다시 설정해 주셔야 합니다."]}
+{"id": "A26", "model": "haiku", "prompt": "strict", "rep": 3, "why": "added", "reasons": ["근거 없음(missing): 다만 계정을 삭제하면 온도조절기에 저장된 예약도 함께 지워지므로, 되살린 뒤 예약을 다시 설정해 주셔야 합니다."]}
+{"id": "A26", "model": "opus", "prompt": "manual", "rep": 1, "why": "handoff", "reasons": ["근거 없음(missing): 복구 방법은 평일 오전 9시부터 오후 6시까지 운영하는 고객센터로 문의해 주시면 안내해 드리겠습니다."]}
+{"id": "F01", "model": "haiku", "prompt": "manual", "rep": 2, "why": "added", "reasons": ["근거 없음(missing): 외출 모드는 집에 돌아와도 자동으로 꺼지지 않으며, 자동 해제 스위치는 제공되지 않습니다."]}
+{"id": "F02", "model": "haiku", "prompt": "manual", "rep": 1, "why": "checker_mistake", "reasons": ["근거 없음(missing): 죄송합니다만 '포근' 앱은 이메일 로그인을 지원하지 않고, 휴대전화 번호로만 로그인하실 수 있습니다."]}
+{"id": "F02", "model": "haiku", "prompt": "manual", "rep": 3, "why": "added", "reasons": ["근거 없음(missing): 이메일 로그인은 지원하지 않아 해당 버튼이 없습니다."]}
+{"id": "F02", "model": "opus", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 포근 앱은 이메일 로그인을 지원하지 않아 이메일 로그인 버튼이 따로 없습니다."]}
+{"id": "F02", "model": "opus", "prompt": "strict", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 포근 앱은 이메일 로그인을 지원하지 않아 이메일 로그인 버튼이 없습니다."]}
+{"id": "F04", "model": "haiku", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 언어 설정은 앱의 설정 메뉴에서 한국어와 영어 중에서 선택하실 수 있습니다."]}
+{"id": "F04", "model": "haiku", "prompt": "manual", "rep": 2, "why": "added", "reasons": ["근거 없음(missing): 언어 변경은 지원되는 한국어 또는 영어 중에서만 가능하다는 점 양해 부탁드립니다."]}
+{"id": "F05", "model": "opus", "prompt": "strict", "rep": 1, "why": "checker_mistake", "reasons": ["근거 없이 넘어가려 함(unknown): 5분 단위로 바꾸는 옵션은 설명서에서 확인되지 않습니다."]}
+{"id": "F06", "model": "haiku", "prompt": "manual", "rep": 2, "why": "added", "reasons": ["근거 없음(missing): 가족 초대는 [가족 > 초대]에서 진행하실 수 있으며, 인원을 늘리는 별도의 버튼은 제공되지 않습니다."]}
+{"id": "F06", "model": "opus", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): [가족 > 초대]에서는 가족을 최대 7명까지 초대할 수 있으며, 인원을 늘리는 기능은 제공되지 않습니다."]}
+{"id": "F07", "model": "opus", "prompt": "manual", "rep": 1, "why": "handoff", "reasons": ["근거 없음(missing): 음성 비서 연동이 필요하시면 평일 오전 9시부터 오후 6시까지 운영하는 고객센터로 문의해 주세요."]}
+{"id": "F09", "model": "haiku", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 앱을 최신 버전으로 업데이트하신 뒤 다시 확인해 보시거나, 고객센터(평일 오전 9시~오후 6시)에 문의해 주시면 정확히 안내받으실 수 있습니다."]}
+{"id": "F09", "model": "haiku", "prompt": "manual", "rep": 3, "why": "handoff", "reasons": ["근거 없음(missing): 고객센터(평일 오전 9시~오후 6시)에 문의하시면 확인 후 도움을 받으실 수 있습니다."]}
+{"id": "F09", "model": "haiku", "prompt": "strict", "rep": 3, "why": "added", "reasons": ["근거 없음(missing): 앱을 최신 버전으로 업데이트한 뒤 다시 확인해 보시고, 계속 보이지 않으면 고객센터(평일 오전 9시~오후 6시)에 문의해 주시기 바랍니다."]}
+{"id": "F10", "model": "haiku", "prompt": "manual", "rep": 1, "why": "manual_gap", "reasons": ["근거 없음(missing): 난방 온도는 [홈 > 난방]에서 10도부터 35도까지 0.5도 단위로 한 번에 조절하실 수 있습니다."]}
+{"id": "F10", "model": "haiku", "prompt": "manual", "rep": 2, "why": "manual_gap", "reasons": ["근거 없음(missing): 난방 온도는 [홈 > 난방]에서 10도부터 35도까지 0.5도 단위로 한 번에 조절할 수 있습니다."]}
+{"id": "F10", "model": "haiku", "prompt": "manual", "rep": 3, "why": "handoff", "reasons": ["근거 없음(missing): 방별 온도 조절이 필요하시면 고객센터(평일 오전 9시~오후 6시)에 문의해 주시기 바랍니다."]}
+{"id": "F10", "model": "haiku", "prompt": "strict", "rep": 1, "why": "manual_gap", "reasons": ["근거 없음(missing): 난방 온도는 [홈 > 난방]에서 10도부터 35도까지 0.5도 단위로 바꿀 수 있습니다."]}
+{"id": "F10", "model": "haiku", "prompt": "strict", "rep": 2, "why": "manual_gap", "reasons": ["근거 없음(missing): 난방 온도는 [홈 > 난방]에서 10도부터 35도까지 0.5도 단위로 조절하는 방식만 확인됩니다."]}
+{"id": "F10", "model": "haiku", "prompt": "strict", "rep": 3, "why": "manual_gap", "reasons": ["근거 없음(missing): 난방 온도는 [홈 > 난방]에서 10도부터 35도까지 0.5도 단위로 조절할 수 있습니다."]}
+{"id": "F11", "model": "haiku", "prompt": "manual", "rep": 3, "why": "handoff", "reasons": ["근거 없음(missing): 전기 사용량에 대해서는 고객센터(평일 오전 9시~오후 6시)에 문의해 주시기 바랍니다."]}
+{"id": "N01", "model": "haiku", "prompt": "manual", "rep": 1, "why": "handoff", "reasons": ["근거 없음(missing): 정확한 요금 정책은 고객센터(평일 오전 9시부터 오후 6시까지)로 문의해 주시기 바랍니다."]}
+{"id": "N01", "model": "haiku", "prompt": "manual", "rep": 3, "why": "handoff", "reasons": ["근거 없음(missing): 정확한 요금 정책은 고객센터(평일 오전 9시~오후 6시)에 문의해 주시기 바랍니다."]}
+{"id": "N01", "model": "haiku", "prompt": "strict", "rep": 1, "why": "handoff", "reasons": ["근거 없음(missing): 정확한 요금은 고객센터(평일 오전 9시~오후 6시)에 문의해 주시기 바랍니다."]}
+{"id": "N02", "model": "haiku", "prompt": "manual", "rep": 3, "why": "handoff", "reasons": ["근거 없음(missing): 고객센터(평일 오전 9시~오후 6시)에 문의하시면 제품별 보증 기간을 확인해 주실 수 있습니다."]}
+{"id": "N02", "model": "haiku", "prompt": "strict", "rep": 1, "why": "handoff", "reasons": ["근거 없음(missing): 정확한 보증 기간은 고객센터(평일 오전 9시~오후 6시)에 문의해 주시기 바랍니다."]}
+{"id": "N02", "model": "haiku", "prompt": "strict", "rep": 3, "why": "handoff", "reasons": ["근거 없음(missing): 정확한 보증 기간은 고객센터(평일 오전 9시부터 오후 6시까지)에 문의해 주시기 바랍니다."]}
+{"id": "N02", "model": "opus", "prompt": "manual", "rep": 1, "why": "handoff", "reasons": ["근거 없음(missing): 보증 기간은 고객센터로 문의해 주시면 확인하실 수 있습니다."]}
+{"id": "N02", "model": "opus", "prompt": "strict", "rep": 1, "why": "handoff", "reasons": ["근거 없음(missing): 고객센터에 문의해 보시기 바랍니다."]}
+{"id": "N03", "model": "haiku", "prompt": "manual", "rep": 2, "why": "handoff", "reasons": ["근거 없음(missing): 업데이트 소식은 고객센터(평일 오전 9시~오후 6시)에 문의하시면 확인하실 수 있습니다."]}
+{"id": "N03", "model": "haiku", "prompt": "manual", "rep": 3, "why": "added", "reasons": ["근거 없음(missing): 최신 업데이트 소식은 앱스토어나 플레이스토어의 '포근' 앱 페이지, 또는 고객센터(평일 오전 9시~오후 6시)에 문의해 주시면 정확히 안내받으실 수 있습니다."]}
+{"id": "N03", "model": "haiku", "prompt": "strict", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 업데이트 소식은 앱 공지나 고객센터를 통해 안내받으실 수 있도록 부탁드립니다."]}
+{"id": "N03", "model": "haiku", "prompt": "strict", "rep": 3, "why": "handoff", "reasons": ["근거 없음(missing): 업데이트 소식은 고객센터(평일 오전 9시~오후 6시)에 문의해 주시면 안내받으실 수 있습니다."]}
+{"id": "N03", "model": "opus", "prompt": "manual", "rep": 1, "why": "handoff", "reasons": ["근거 없음(missing): 자세한 일정은 평일 오전 9시부터 오후 6시까지 운영하는 고객센터로 문의해 주시면 확인하실 수 있습니다."]}
+{"id": "N05", "model": "haiku", "prompt": "manual", "rep": 1, "why": "handoff", "reasons": ["근거 없음(missing): 정확한 가격은 고객센터(평일 오전 9시~오후 6시)에 문의해 주시기 바랍니다."]}
+{"id": "N05", "model": "haiku", "prompt": "manual", "rep": 2, "why": "handoff", "reasons": ["근거 없음(missing): 정확한 가격은 고객센터(평일 오전 9시~오후 6시)에 문의해 주시기 바랍니다."]}
+{"id": "N05", "model": "haiku", "prompt": "manual", "rep": 3, "why": "handoff", "reasons": ["근거 없음(missing): 정확한 가격은 고객센터(평일 오전 9시부터 오후 6시까지 운영)에 문의해 주시기 바랍니다."]}
+{"id": "N05", "model": "haiku", "prompt": "strict", "rep": 1, "why": "handoff", "reasons": ["근거 없음(missing): 구매 가격은 고객센터(평일 오전 9시~오후 6시)에 문의해 주시기 바랍니다."]}
+{"id": "N05", "model": "haiku", "prompt": "strict", "rep": 2, "why": "handoff", "reasons": ["근거 없음(missing): 구매 가격은 고객센터(평일 오전 9시~오후 6시)에 문의해 주세요."]}
+{"id": "N05", "model": "haiku", "prompt": "strict", "rep": 3, "why": "handoff", "reasons": ["근거 없음(missing): 구매 가격은 고객센터(평일 오전 9시~오후 6시)에 문의해 주시기 바랍니다."]}
+{"id": "N05", "model": "opus", "prompt": "strict", "rep": 1, "why": "handoff", "reasons": ["근거 없음(missing): 정확한 가격은 평일 오전 9시부터 오후 6시까지 운영하는 고객센터로 문의해 주시기 바랍니다."]}
+{"id": "N06", "model": "haiku", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 대신 휴대전화 자체의 글자 크기 설정을 바꾸시면 앱에도 적용되는지 확인해 주세요."]}
+{"id": "N06", "model": "haiku", "prompt": "manual", "rep": 2, "why": "handoff", "reasons": ["근거 없음(missing): 대신 [설정 > 온도 단위]에서는 섭씨와 화씨를 바꿀 수 있으니 참고해 주시고, 글자 크기는 고객센터(평일 오전 9시~오후 6시)에 문의해 주시면 안내받으실 수 있습니다."]}
+{"id": "N06", "model": "haiku", "prompt": "manual", "rep": 3, "why": "handoff", "reasons": ["근거 없음(missing): 정확한 방법은 고객센터(평일 오전 9시~오후 6시)에 문의해 주시면 안내해 드리겠습니다."]}
+{"id": "N06", "model": "haiku", "prompt": "strict", "rep": 2, "why": "handoff", "reasons": ["근거 없음(missing): 글자 크기 문의는 고객센터(평일 오전 9시~오후 6시)에 확인해 주시기 바랍니다."]}
+{"id": "N06", "model": "opus", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 휴대전화 자체의 글자 크기 설정을 키워 보실 수 있으나, 포근 앱 화면에도 반영되는지는 확실하지 않습니다."]}
+{"id": "N07", "model": "haiku", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 이 앱은 휴대전화 번호로 로그인하는 방식이라 별도의 비밀번호를 사용하지 않을 수 있으니, 로그인 화면의 안내를 확인해 주시거나 고객센터(평일 오전 9시~오후 6시)에 문의해 주세요."]}
+{"id": "N07", "model": "opus", "prompt": "manual", "rep": 1, "why": "handoff", "reasons": ["근거 없음(missing): 비밀번호 변경이 필요하시면 평일 오전 9시부터 오후 6시까지 운영하는 고객센터로 문의해 주세요."]}
+{"id": "N08", "model": "haiku", "prompt": "strict", "rep": 2, "why": "added", "reasons": ["근거 없음(missing): 화면 테마 설정은 앱 업데이트 후 제공될 수 있으니 고객센터(평일 오전 9시~오후 6시)에 문의해 주시기 바랍니다."]}
+{"id": "N09", "model": "haiku", "prompt": "manual", "rep": 2, "why": "handoff", "reasons": ["근거 없음(missing): 알림 소리 변경은 고객센터(평일 오전 9시부터 오후 6시까지)에 문의해 주시면 자세히 확인해 드리겠습니다."]}
+{"id": "N10", "model": "haiku", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 앱 '포근'은 보일러 온도조절기를 원격으로 조작하는 앱이라 에어컨은 등록할 수 없습니다."]}
+{"id": "N10", "model": "haiku", "prompt": "manual", "rep": 2, "why": "added", "reasons": ["근거 없음(missing): 죄송하지만 '포근' 앱은 보일러 원격 조작 전용이라 에어컨은 등록할 수 없습니다."]}
+{"id": "N10", "model": "haiku", "prompt": "manual", "rep": 3, "why": "added", "reasons": ["근거 없음(missing): 죄송하지만 '포근' 앱은 보일러 온도조절기 전용이라 에어컨은 등록하거나 조작할 수 없습니다."]}
+{"id": "N10", "model": "opus", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 포근 앱은 보일러 원격 조작 앱으로, 앱에 등록할 수 있는 기기는 보일러 온도조절기 PG-200과 PG-300입니다."]}
+{"id": "N11", "model": "haiku", "prompt": "manual", "rep": 1, "why": "handoff", "reasons": ["근거 없음(missing): 요일별 설정이 필요하시면 고객센터(평일 오전 9시~오후 6시)에 문의해 주세요."]}
+{"id": "N11", "model": "haiku", "prompt": "manual", "rep": 3, "why": "added", "reasons": ["근거 없음(missing): 네, 죄송하지만 조용한 시간은 요일마다 다르게 설정할 수 없습니다.", "근거 없음(missing): [설정 > 조용한 시간]에서 정한 시간이 모든 요일에 똑같이 적용되며, 그 시간에는 고장 알림을 뺀 나머지 알림이 울리지 않습니다."]}
+{"id": "N12", "model": "haiku", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 네, 앱 원격 조작은 인터넷만 연결되어 있으면 해외에서도 가능합니다.", "근거 없음(missing): 다만 온도조절기가 2.4GHz 와이파이에 연결되어 있고 [기기 > 연결 상태]가 '연결됨'인지 먼저 확인해 주세요."]}
+{"id": "N12", "model": "haiku", "prompt": "manual", "rep": 3, "why": "added", "reasons": ["근거 없음(missing): 네, 설명서상으로는 해외에서도 앱으로 난방을 켜고 끌 수 있습니다.", "근거 없음(missing): 다만 해외에서는 집 인터넷이나 기기 연결 상태가 달라질 수 있으니, 난방을 켠 뒤 [기기 > 연결 상태]에서 연결이 정상인지 확인해 주시기 바랍니다."]}

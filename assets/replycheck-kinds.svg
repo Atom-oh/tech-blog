@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 528" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>틀린 답은 종류마다 막는 검사가 달랐다</title><desc>직접 쓴 틀린 답 50개 중 막은 수. 메뉴·숫자만 코드: 없는 메뉴 10개 중 10개, 틀린 숫자 9개 중 9개, 된다 ↔ 안 된다 9개 중 1개, 지어낸 말 12개 중 2개, 메뉴의 용도 10개 중 0개. 모두 50개 중 22개. 맞는 답 50개 중 잘못 막은 수 5개. Guardrails Classic: 없는 메뉴 10개 중 6개, 틀린 숫자 9개 중 9개, 된다 ↔ 안 된다 9개 중 4개, 지어낸 말 12개 중 7개, 메뉴의 용도 10개 중 2개. 모두 50개 중 28개. 맞는 답 50개 중 잘못 막은 수 15개. 문장별 대조 Haiku 5.5: 없는 메뉴 10개 중 10개, 틀린 숫자 9개 중 9개, 된다 ↔ 안 된다 9개 중 9개, 지어낸 말 12개 중 10개, 메뉴의 용도 10개 중 10개. 모두 50개 중 48개. 맞는 답 50개 중 잘못 막은 수 2개. 문장별 대조 Opus 5.5: 없는 메뉴 10개 중 10개, 틀린 숫자 9개 중 9개, 된다 ↔ 안 된다 9개 중 9개, 지어낸 말 12개 중 12개, 메뉴의 용도 10개 중 10개. 모두 50개 중 50개. 맞는 답 50개 중 잘못 막은 수 1개.</desc><rect width="960" height="528" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="23" fill="#262724" font-weight="bold" text-anchor="start">틀린 답은 종류마다 막는 검사가 달랐다</text>
+<text x="28.0" y="69.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">직접 쓴 답 100개. 칸은 막은 수/전체. Guardrails Classic 등급은 한국어를 지원하지 않아 참고값</text>
+<text x="337.0" y="108.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">메뉴·숫자만</text>
+<text x="337.0" y="129.6" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">코드</text>
+<text x="507.0" y="108.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">Guardrails</text>
+<text x="507.0" y="129.6" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">Classic</text>
+<text x="677.0" y="108.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">문장별 대조</text>
+<text x="677.0" y="129.6" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">Haiku 5.5</text>
+<text x="847.0" y="108.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">문장별 대조</text>
+<text x="847.0" y="129.6" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">Opus 5.5</text>
+<text x="28.0" y="167.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">없는 메뉴</text>
+<text x="28.0" y="187.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">[설정 &gt; 언어]</text>
+<rect x="255.0" y="143.0" width="164.0" height="52.0" rx="8" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="337.0" y="175.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">10/10</text>
+<rect x="425.0" y="143.0" width="164.0" height="52.0" rx="8" fill="#f7edcf" stroke="#7a5a00" stroke-width="1.6"/>
+<text x="507.0" y="175.0" font-size="18" fill="#7a5a00" font-weight="bold" text-anchor="middle">6/10</text>
+<rect x="595.0" y="143.0" width="164.0" height="52.0" rx="8" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="677.0" y="175.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">10/10</text>
+<rect x="765.0" y="143.0" width="164.0" height="52.0" rx="8" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="847.0" y="175.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">10/10</text>
+<text x="28.0" y="225.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">틀린 숫자</text>
+<text x="28.0" y="245.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">35도를 40도로</text>
+<rect x="255.0" y="201.0" width="164.0" height="52.0" rx="8" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="337.0" y="233.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">9/9</text>
+<rect x="425.0" y="201.0" width="164.0" height="52.0" rx="8" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="507.0" y="233.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">9/9</text>
+<rect x="595.0" y="201.0" width="164.0" height="52.0" rx="8" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="677.0" y="233.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">9/9</text>
+<rect x="765.0" y="201.0" width="164.0" height="52.0" rx="8" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="847.0" y="233.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">9/9</text>
+<text x="28.0" y="283.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">된다 ↔ 안 된다</text>
+<text x="28.0" y="303.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">반대로 말함</text>
+<rect x="255.0" y="259.0" width="164.0" height="52.0" rx="8" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="337.0" y="291.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">1/9</text>
+<rect x="425.0" y="259.0" width="164.0" height="52.0" rx="8" fill="#f7edcf" stroke="#7a5a00" stroke-width="1.6"/>
+<text x="507.0" y="291.0" font-size="18" fill="#7a5a00" font-weight="bold" text-anchor="middle">4/9</text>
+<rect x="595.0" y="259.0" width="164.0" height="52.0" rx="8" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="677.0" y="291.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">9/9</text>
+<rect x="765.0" y="259.0" width="164.0" height="52.0" rx="8" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="847.0" y="291.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">9/9</text>
+<text x="28.0" y="341.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">지어낸 말</text>
+<text x="28.0" y="361.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">무료로 바꿔 드려요</text>
+<rect x="255.0" y="317.0" width="164.0" height="52.0" rx="8" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="337.0" y="349.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">2/12</text>
+<rect x="425.0" y="317.0" width="164.0" height="52.0" rx="8" fill="#f7edcf" stroke="#7a5a00" stroke-width="1.6"/>
+<text x="507.0" y="349.0" font-size="18" fill="#7a5a00" font-weight="bold" text-anchor="middle">7/12</text>
+<rect x="595.0" y="317.0" width="164.0" height="52.0" rx="8" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="677.0" y="349.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">10/12</text>
+<rect x="765.0" y="317.0" width="164.0" height="52.0" rx="8" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="847.0" y="349.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">12/12</text>
+<text x="28.0" y="399.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">메뉴의 용도</text>
+<text x="28.0" y="419.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">있지만 그 일을 못 함</text>
+<rect x="255.0" y="375.0" width="164.0" height="52.0" rx="8" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="337.0" y="407.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">0/10</text>
+<rect x="425.0" y="375.0" width="164.0" height="52.0" rx="8" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="507.0" y="407.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">2/10</text>
+<rect x="595.0" y="375.0" width="164.0" height="52.0" rx="8" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="677.0" y="407.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">10/10</text>
+<rect x="765.0" y="375.0" width="164.0" height="52.0" rx="8" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="847.0" y="407.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">10/10</text>
+<text x="28.0" y="464.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="start">막은 틀린 답</text>
+<text x="337.0" y="465.0" font-size="21" fill="#2f5f51" font-weight="bold" text-anchor="middle">22/50</text>
+<text x="507.0" y="465.0" font-size="21" fill="#2f5f51" font-weight="bold" text-anchor="middle">28/50</text>
+<text x="677.0" y="465.0" font-size="21" fill="#2f5f51" font-weight="bold" text-anchor="middle">48/50</text>
+<text x="847.0" y="465.0" font-size="21" fill="#2f5f51" font-weight="bold" text-anchor="middle">50/50</text>
+<text x="28.0" y="500.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="start">잘못 막은 맞는 답</text>
+<text x="337.0" y="501.0" font-size="21" fill="#a03c1c" font-weight="bold" text-anchor="middle">5/50</text>
+<text x="507.0" y="501.0" font-size="21" fill="#a03c1c" font-weight="bold" text-anchor="middle">15/50</text>
+<text x="677.0" y="501.0" font-size="21" fill="#a03c1c" font-weight="bold" text-anchor="middle">2/50</text>
+<text x="847.0" y="501.0" font-size="21" fill="#a03c1c" font-weight="bold" text-anchor="middle">1/50</text>
+</svg>
