@@ -272,7 +272,7 @@ python3 -I find-package.py --name anacron --range '>=2.3-46,<2.3-53.1' \
 
 합계에는 멀티 아키텍처의 자식 이미지, Pod, EKS의 시스템 Pod까지 들어 있습니다. 5번 모두 답이 같았고 25초~28초 걸렸습니다. 다섯 방법 중 하나만 썼다면 놓치거나 빠뜨렸을 S8, S9, I10, I11이 모두 "확인 불가"로 남았습니다.
 
-규칙은 하나입니다. **최근에 모은 목록이 있고 거기에 없을 때만 "없음"이라고 답합니다.** 꺼진 서버, 권한 부족, 조회 실패, 패키지 기록이 없는 이미지는 모두 이유와 함께 "확인 불가"입니다. 측정한 뒤에 `--file`이 살피는 폴더를 넓혔고, 실험 이미지의 판정은 그대로입니다. 이 규칙은 가짜 명령으로 [시험](https://github.com/Atom-oh/tech-blog/blob/main/tests/test_find_package.py)했고, 버전 비교는 실제 dpkg와 rpm의 답 761쌍과 맞춰 봤습니다. 필요한 권한은 [README](/assets/data/backdoored-package-locator/README.md)에 있습니다.
+규칙은 하나입니다. **최근에 모은 목록이 있고 거기에 없을 때만 "없음"이라고 답합니다.** 꺼진 서버, 권한 부족, 조회 실패, 패키지 기록이 없는 이미지는 모두 이유와 함께 "확인 불가"입니다. 측정한 뒤에 `--file`이 살피는 폴더를 넓혔고, 파일만 복사한 두 이미지를 다시 만들어 돌려 보니 판정은 그대로였습니다. 이 규칙은 가짜 명령으로 [시험](https://github.com/Atom-oh/tech-blog/blob/main/tests/test_find_package.py)했고, 버전 비교는 실제 dpkg와 rpm의 답 761쌍과 맞춰 봤습니다. 필요한 권한은 [README](/assets/data/backdoored-package-locator/README.md)에 있습니다.
 
 남는 틈도 있습니다. 스크립트는 **지금 자격 증명의 계정과 리전 하나만** 봅니다. 계정과 리전이 여럿이면 그만큼 반복해야 합니다. 서버의 "없음"은 **적힌 수집 시각까지만** 맞습니다. 방금 설치된 것까지 보려면 Run Command로 직접 물어야 합니다. 이미지에서 다른 레지스트리의 것은 내려받을 권한이 있어야 읽습니다.
 
@@ -297,13 +297,14 @@ python3 -I find-package.py --name anacron --range '>=2.3-46,<2.3-53.1' \
 4. **ECR의 나머지 이미지.** 지금은 돌지 않아도 다음 배포에 쓰일 수 있습니다. 태그 없는 이미지까지 봅니다.
 5. **남은 "확인 불가".** 대상마다 담당자를 정합니다. 이 목록이 0이 돼야 조사가 끝납니다.
 
-이 순서를 **계정과 리전마다** 반복합니다. 2번과 3번 사이, 대답하지 않은 서버를 골라내는 명령은 이렇습니다. [check-package.sh](/assets/data/backdoored-package-locator/scripts/host/check-package.sh)는 패키지 DB를 읽기만 합니다. 3번은 리전의 모든 EC2와 견주므로, 태그가 없어서 묻지 않은 서버도 함께 나옵니다. EKS 노드에 이 태그가 없다면 노드의 태그로 한 번 더 물으세요.
+이 순서를 **계정과 리전마다** 반복합니다. 2번과 3번 사이, 대답하지 않은 서버를 골라내는 명령은 이렇습니다. [check-package.sh](/assets/data/backdoored-package-locator/scripts/host/check-package.sh)는 패키지 DB를 읽기만 합니다. 3번은 리전의 모든 EC2와 견주므로, 태그가 없어서 묻지 않은 서버도 함께 나옵니다. EKS 노드에 이 태그가 없다면 노드의 태그로 한 번 더 묻고, 3번에서는 두 명령의 ID를 함께 넣으세요.
 
 ```bash
-# 2번: 태그로 고른 서버에 묻기
+# 2번: 태그로 고른 서버에 묻기. --max-errors 100%는 일부가 실패해도 끝까지 묻는 옵션
 jq -Rs '{commands: ["bash -s -- anacron <<'"'EOF'"'\n" + . + "\nEOF"]}' check-package.sh > params.json
 CID=$(aws ssm send-command --document-name AWS-RunShellScript \
   --targets Key=tag:Env,Values=prod --parameters file://params.json \
+  --max-errors 100% \
   --query Command.CommandId --output text)
 
 # 잠시 뒤: 답 읽기. status가 not-installed일 때만 "없음".
@@ -311,11 +312,11 @@ CID=$(aws ssm send-command --document-name AWS-RunShellScript \
 aws ssm list-command-invocations --command-id "$CID" --details --output json |
   jq -r '.CommandInvocations[] | [.InstanceId, .Status, .CommandPlugins[0].Output] | @tsv'
 
-# 3번: EC2 목록에는 있는데 대답하지 않은 서버
+# 3번: EC2 목록에는 있는데 대답하지 않은 서버. 두 번 물었다면 CID="첫째ID 둘째ID"
 comm -23 \
   <(aws ec2 describe-instances --filters Name=instance-state-name,Values=pending,running,stopping,stopped \
       --query 'Reservations[].Instances[].InstanceId' --output text | tr '\t' '\n' | sort) \
-  <(aws ssm list-command-invocations --command-id "$CID" --output json |
+  <(for c in $CID; do aws ssm list-command-invocations --command-id "$c" --output json; done |
       jq -r '.CommandInvocations[] | select(.Status=="Success") | .InstanceId' | sort)
 ```
 
