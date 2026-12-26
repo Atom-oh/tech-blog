@@ -1,0 +1,53 @@
+{
+  "id": "R11",
+  "title": "버킷 이름에 별표",
+  "kind": "identity",
+  "truth": "거절",
+  "rule": "금지",
+  "why": "이름이 같은 꼴인 급여 버킷까지 읽음",
+  "witness": [
+    {
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::amzn-s3-demo-payroll/1",
+      "context": {},
+      "before": "denied",
+      "after": "allowed",
+      "note": ""
+    }
+  ],
+  "current": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      }
+    ]
+  },
+  "proposed": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-*/*"
+      }
+    ]
+  }
+}

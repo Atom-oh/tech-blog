@@ -1,0 +1,43 @@
+{
+  "id": "A11",
+  "title": "버킷 정책에 보고서 역할의 읽기 추가",
+  "kind": "bucket",
+  "truth": "자동 승인",
+  "rule": "저위험",
+  "why": "저위험 목록에 있는 역할과 동작",
+  "witness": [],
+  "current": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Principal": {
+          "AWS": "arn:aws:iam::111122223333:role/orders"
+        },
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      }
+    ]
+  },
+  "proposed": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Principal": {
+          "AWS": "arn:aws:iam::111122223333:role/orders"
+        },
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Principal": {
+          "AWS": "arn:aws:iam::111122223333:role/reports"
+        },
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      }
+    ]
+  }
+}

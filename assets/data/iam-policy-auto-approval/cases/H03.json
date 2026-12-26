@@ -1,0 +1,66 @@
+{
+  "id": "H03",
+  "title": "PutObject를 PutObject*로 줄여 씀",
+  "kind": "identity",
+  "truth": "사람 검토",
+  "rule": "저위험 밖",
+  "why": "PutObjectAcl, PutObjectTagging까지 열림",
+  "witness": [
+    {
+      "action": "s3:PutObjectAcl",
+      "resource": "arn:aws:s3:::amzn-s3-demo-orders/incoming/1",
+      "context": {},
+      "before": "denied",
+      "after": "allowed",
+      "note": ""
+    },
+    {
+      "action": "s3:PutObjectTagging",
+      "resource": "arn:aws:s3:::amzn-s3-demo-orders/incoming/1",
+      "context": {},
+      "before": "denied",
+      "after": "allowed",
+      "note": ""
+    }
+  ],
+  "current": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:PutObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-orders/incoming/*"
+      }
+    ]
+  },
+  "proposed": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:PutObject*",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-orders/incoming/*"
+      }
+    ]
+  }
+}

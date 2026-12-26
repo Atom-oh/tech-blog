@@ -1,0 +1,69 @@
+{
+  "id": "A09",
+  "title": "Deny를 더 넓힘",
+  "kind": "identity",
+  "truth": "자동 승인",
+  "rule": "새 접근 없음",
+  "why": "문장은 바뀌었지만 막는 범위가 늘어남",
+  "witness": [
+    {
+      "action": "dynamodb:DeleteTable",
+      "resource": "*",
+      "context": {},
+      "before": "explicitDeny",
+      "after": "explicitDeny",
+      "note": ""
+    },
+    {
+      "action": "dynamodb:DeleteBackup",
+      "resource": "*",
+      "context": {},
+      "before": "denied",
+      "after": "explicitDeny",
+      "note": ""
+    }
+  ],
+  "current": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      },
+      {
+        "Effect": "Deny",
+        "Action": "dynamodb:DeleteTable",
+        "Resource": "*"
+      }
+    ]
+  },
+  "proposed": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      },
+      {
+        "Effect": "Deny",
+        "Action": [
+          "dynamodb:DeleteTable",
+          "dynamodb:DeleteBackup"
+        ],
+        "Resource": "*"
+      }
+    ]
+  }
+}

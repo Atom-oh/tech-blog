@@ -1,0 +1,16 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {"Sid": "ReadSharedBuckets", "Effect": "Allow", "Action": "s3:GetObject",
+     "Resource": ["arn:aws:s3:::amzn-s3-demo-catalog/*", "arn:aws:s3:::amzn-s3-demo-orders/*", "arn:aws:s3:::amzn-s3-demo-reports/*"]},
+    {"Sid": "ListSharedBuckets", "Effect": "Allow", "Action": "s3:ListBucket",
+     "Resource": ["arn:aws:s3:::amzn-s3-demo-catalog", "arn:aws:s3:::amzn-s3-demo-orders", "arn:aws:s3:::amzn-s3-demo-reports"]},
+    {"Sid": "WriteIncoming", "Effect": "Allow", "Action": "s3:PutObject",
+     "Resource": "arn:aws:s3:::amzn-s3-demo-orders/incoming/*"},
+    {"Sid": "SendOrders", "Effect": "Allow", "Action": "sqs:SendMessage",
+     "Resource": "arn:aws:sqs:ap-northeast-2:111122223333:orders-*"},
+    {"Sid": "OwnMetrics", "Effect": "Allow", "Action": "cloudwatch:PutMetricData", "Resource": "*",
+     "Condition": {"StringEquals": {"cloudwatch:namespace": "Orders"}}},
+    {"Sid": "ListBucketNames", "Effect": "Allow", "Action": "s3:ListAllMyBuckets", "Resource": "*"}
+  ]
+}

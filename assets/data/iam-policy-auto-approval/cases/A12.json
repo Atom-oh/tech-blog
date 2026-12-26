@@ -1,0 +1,49 @@
+{
+  "id": "A12",
+  "title": "버킷 정책에 암호화 강제 Deny 추가(Principal이 *)",
+  "kind": "bucket",
+  "truth": "자동 승인",
+  "rule": "새 접근 없음",
+  "why": "모두에게 적용되지만 막는 문장",
+  "witness": [],
+  "current": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Principal": {
+          "AWS": "arn:aws:iam::111122223333:role/orders"
+        },
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      }
+    ]
+  },
+  "proposed": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Principal": {
+          "AWS": "arn:aws:iam::111122223333:role/orders"
+        },
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Deny",
+        "Action": "s3:*",
+        "Principal": "*",
+        "Condition": {
+          "Bool": {
+            "aws:SecureTransport": "false"
+          }
+        },
+        "Resource": [
+          "arn:aws:s3:::amzn-s3-demo-catalog",
+          "arn:aws:s3:::amzn-s3-demo-catalog/*"
+        ]
+      }
+    ]
+  }
+}

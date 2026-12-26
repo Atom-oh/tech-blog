@@ -1,0 +1,5 @@
+{
+  "app": "orders",
+  "reason": "주간 보고서를 주문 화면에 보여 줍니다",
+  "access": [{"bucket": "amzn-s3-demo-reports", "level": "read"}]
+}
