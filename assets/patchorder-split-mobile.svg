@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 552" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>새로 악용이 확인된 494개의 자리</title><desc>18개월 동안 매달 1일에 '심각'과 같은 수를 고른 결과. 159개: 둘 중 하나는 위로 올림(둘 다 54, CVSS만 58, EPSS만 47). 할 일: 두 순서를 함께 보기. 84개: 둘 다 아래에 둠(점수로는 급해 보이지 않던 것). 할 일: KEV에 오르면 바로 올리기. 251개: 순서표에 없었음(1일 뒤에 공개된 취약점). 할 일: 매달이 아니라 매일 보기.</desc><rect width="360" height="552" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">새로 악용이 확인된 494개의 자리</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">매달 1일에 '심각'과 같은 수만 골랐을 때</text>
+<rect x="16.0" y="72.0" width="62.0" height="145.3" rx="6" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="47.0" y="150.6" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">159</text>
+<text x="92.0" y="94.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">둘 중 하나는 위로 올림</text>
+<text x="92.0" y="118.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">둘 다 54, CVSS만 58, EPSS만 47</text>
+<text x="92.0" y="142.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">→ 두 순서를 함께 보기</text>
+<rect x="16.0" y="223.3" width="62.0" height="73.9" rx="6" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="47.0" y="266.2" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">84</text>
+<text x="92.0" y="245.3" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="start">둘 다 아래에 둠</text>
+<text x="92.0" y="269.3" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">점수로는 급해 보이지 않던 것</text>
+<text x="92.0" y="293.3" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">→ KEV에 오르면 바로 올리기</text>
+<rect x="16.0" y="303.2" width="62.0" height="232.8" rx="6" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="47.0" y="425.6" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">251</text>
+<text x="92.0" y="325.2" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">순서표에 없었음</text>
+<text x="92.0" y="349.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">1일 뒤에 공개된 취약점</text>
+<text x="92.0" y="373.2" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">→ 매달이 아니라 매일 보기</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>새로 악용이 확인된 494개의 자리</title><desc>18개월 동안 매달 1일에 '심각'과 같은 수를 고른 결과. 159개: 둘 중 하나는 위로 올림(둘 다 54, CVSS만 58, EPSS만 47). 할 일: 두 순서를 함께 보기. 84개: 둘 다 아래에 둠(점수로는 급해 보이지 않던 것). 할 일: KEV에 오르면 바로 올리기. 251개: 순서표에 없었음(1일 뒤에 공개된 취약점). 할 일: 매달이 아니라 매일 보기.</desc><rect width="960" height="356" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">새로 악용이 확인된 494개의 자리</text>
+<text x="28.0" y="69.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">18개월 동안 매달 1일에 '심각'과 같은 수만 골랐을 때</text>
+<rect x="24.0" y="88.0" width="289.5" height="58.0" rx="6" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="170.8" y="125.0" font-size="22" fill="#ffffff" font-weight="bold" text-anchor="middle">159개</text>
+<rect x="317.5" y="88.0" width="151.1" height="58.0" rx="6" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="395.1" y="125.0" font-size="22" fill="#ffffff" font-weight="bold" text-anchor="middle">84개</text>
+<rect x="472.6" y="88.0" width="459.4" height="58.0" rx="6" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="704.3" y="125.0" font-size="22" fill="#ffffff" font-weight="bold" text-anchor="middle">251개</text>
+<rect x="24.0" y="164.0" width="296.0" height="92.0" rx="12" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="172.0" y="202.5" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">159개: 둘 중 하나는 위로 올림</text>
+<text x="172.0" y="229.5" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">둘 다 54, CVSS만 58, EPSS만 47</text>
+<path d="M172 260L172 276" stroke="#2f5f51" stroke-width="2.6" fill="none"/><path d="M172 284l-6 -10h12z" fill="#2f5f51"/>
+<rect x="24.0" y="290.0" width="296.0" height="46.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="172.0" y="319.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">두 순서를 함께 보기</text>
+<rect x="332.0" y="164.0" width="296.0" height="92.0" rx="12" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="480.0" y="202.5" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">84개: 둘 다 아래에 둠</text>
+<text x="480.0" y="229.5" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">점수로는 급해 보이지 않던 것</text>
+<path d="M480 260L480 276" stroke="#7a5a00" stroke-width="2.6" fill="none"/><path d="M480 284l-6 -10h12z" fill="#7a5a00"/>
+<rect x="332.0" y="290.0" width="296.0" height="46.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="480.0" y="319.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">KEV에 오르면 바로 올리기</text>
+<rect x="640.0" y="164.0" width="296.0" height="92.0" rx="12" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="788.0" y="202.5" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">251개: 순서표에 없었음</text>
+<text x="788.0" y="229.5" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">1일 뒤에 공개된 취약점</text>
+<path d="M788 260L788 276" stroke="#a03c1c" stroke-width="2.6" fill="none"/><path d="M788 284l-6 -10h12z" fill="#a03c1c"/>
+<rect x="640.0" y="290.0" width="296.0" height="46.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="788.0" y="319.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">매달이 아니라 매일 보기</text>
+</svg>

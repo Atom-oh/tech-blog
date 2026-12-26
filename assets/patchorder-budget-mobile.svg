@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 616" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>같은 수를 고쳤을 때 미리 고친 개수</title><desc>1일에 이미 공개돼 있었고 그 뒤 KEV에 오른 243개 가운데. 전체의 1%만: CVSS 순서 11개, EPSS 순서 38개, 무작위 기대치 2개, EPSS가 많음. 전체의 5%: CVSS 순서 40개, EPSS 순서 76개, 무작위 기대치 12개, EPSS가 많음. '심각'과 같은 수(약 14%): CVSS 순서 112개, EPSS 순서 101개, 무작위 기대치 34개, 차이를 말할 수 없음. '높음' 이상과 같은 수(약 51%): CVSS 순서 211개, EPSS 순서 157개, 무작위 기대치 124개, CVSS가 많음.</desc><rect width="360" height="616" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">같은 수를 고쳤을 때 미리 고친 개수</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">공개돼 있다가 KEV에 오른 243개 가운데</text>
+<text x="16.0" y="78.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">붉은 점선은 무작위로 골랐을 때의 기대치</text>
+<rect x="12.0" y="92.0" width="336.0" height="122.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="24.0" y="119.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">전체의 1%만</text>
+<text x="24.0" y="141.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">EPSS가 많음</text>
+<text x="24.0" y="169.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="start">CVSS</text>
+<rect x="78.0" y="152.0" width="206.0" height="22.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="78.0" y="152.0" width="9.5" height="22.0" rx="4" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="292.0" y="169.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="start">11개</text>
+<text x="24.0" y="199.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">EPSS</text>
+<rect x="78.0" y="182.0" width="206.0" height="22.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="78.0" y="182.0" width="32.2" height="22.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="292.0" y="199.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">38개</text>
+<path d="M80.1 148V208" stroke="#a03c1c" stroke-width="2.4" stroke-dasharray="5 4"/>
+<rect x="12.0" y="222.0" width="336.0" height="122.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="24.0" y="249.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">전체의 5%</text>
+<text x="24.0" y="271.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">EPSS가 많음</text>
+<text x="24.0" y="299.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="start">CVSS</text>
+<rect x="78.0" y="282.0" width="206.0" height="22.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="78.0" y="282.0" width="33.7" height="22.0" rx="4" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="292.0" y="299.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="start">40개</text>
+<text x="24.0" y="329.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">EPSS</text>
+<rect x="78.0" y="312.0" width="206.0" height="22.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="78.0" y="312.0" width="64.4" height="22.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="292.0" y="329.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">76개</text>
+<path d="M88.3 278V338" stroke="#a03c1c" stroke-width="2.4" stroke-dasharray="5 4"/>
+<rect x="12.0" y="352.0" width="336.0" height="122.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="24.0" y="379.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">'심각'과 같은 수(약 14%)</text>
+<text x="24.0" y="401.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">차이를 말할 수 없음</text>
+<text x="24.0" y="429.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="start">CVSS</text>
+<rect x="78.0" y="412.0" width="206.0" height="22.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="78.0" y="412.0" width="94.9" height="22.0" rx="4" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="292.0" y="429.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="start">112개</text>
+<text x="24.0" y="459.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">EPSS</text>
+<rect x="78.0" y="442.0" width="206.0" height="22.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="78.0" y="442.0" width="85.6" height="22.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="292.0" y="459.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">101개</text>
+<path d="M107.2 408V468" stroke="#a03c1c" stroke-width="2.4" stroke-dasharray="5 4"/>
+<rect x="12.0" y="482.0" width="336.0" height="122.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="24.0" y="509.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">'높음' 이상과 같은 수(약 51%)</text>
+<text x="24.0" y="531.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">CVSS가 많음</text>
+<text x="24.0" y="559.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="start">CVSS</text>
+<rect x="78.0" y="542.0" width="206.0" height="22.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="78.0" y="542.0" width="178.9" height="22.0" rx="4" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="292.0" y="559.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="start">211개</text>
+<text x="24.0" y="589.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">EPSS</text>
+<rect x="78.0" y="572.0" width="206.0" height="22.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="78.0" y="572.0" width="133.1" height="22.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="292.0" y="589.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">157개</text>
+<path d="M182.8 538V598" stroke="#a03c1c" stroke-width="2.4" stroke-dasharray="5 4"/>
+</svg>
