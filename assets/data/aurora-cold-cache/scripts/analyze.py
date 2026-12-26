@@ -83,7 +83,7 @@ def trial(meta_path):
     over = [round(a - start) + WIN for a, w in wins if w and (w["p99"] or 0) > 10]
     R = lambda a, b: round(a - b, 1) if a is not None and b is not None else None
     pg = m["before"]["reader"]["orders_pages"]
-    return {"name": name, "cluster": m["cluster"], "condition": m["condition"], "new_writer": m["reader"], "start_ok": m["start_ok"],
+    return {"name": name, "cluster": m["cluster"], "condition": m["condition"], "new_writer": m["reader"], "start_ok": m["start_ok"], "stayed": m["roles_after"][0] == m["reader"],
             "reader_held": round(m["before"]["reader"]["orders"] / pg, 4), "writer_held": round(m["before"]["writer"]["orders"] / pg, 4),
             "call_to_down": R(down, t0), "outage": R(up, down), "endpoint_extra": R(eup, up), "dns_after_up": R(dns, up), "pool_after_up": R(pool, up),
             "base": base, "first10": wins[0][1], "worst_p99": max((w["p99"] for _, w in wins if w), default=None),
@@ -103,7 +103,7 @@ if __name__ == "__main__":
     keys = ("reader_held", "call_to_down", "outage", "endpoint_extra", "dns_after_up", "pool_after_up", "back_p50", "back_p99", "back_hit", "p50_slow_s", "p99_over_10ms_until", "p99_over_10ms_windows", "worst_p99", "failed_after_up")
     summ = {}
     for c in dict.fromkeys(r["condition"] for r in all_):
-        x = [r for r in all_ if r["condition"] == c and r["start_ok"]]; summ[c] = {"n": len(x)}
+        x = [r for r in all_ if r["condition"] == c and r["start_ok"] and r["stayed"]]; summ[c] = {"n": len(x)}
         for k in keys:
             v = [r[k] for r in x if r[k] is not None]; summ[c][k] = {"median": round(st.median(v), 4), "min": min(v), "max": max(v), "n": len(v)} if v else None
         for k in ("p50", "p99", "hit_table", "hit_db"):

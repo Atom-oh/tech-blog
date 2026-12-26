@@ -1,0 +1,171 @@
+{
+ "writer_shared_buffers": 1301015,
+ "reader_shared_buffers": 1299015,
+ "samples": [
+  {
+   "case": "different, CCM turned on afterwards",
+   "s": 2,
+   "reader_orders": 0,
+   "reader_used": 462,
+   "status": {
+    "buffers_sent_last_minute": 0,
+    "buffers_sent_last_scan": 0,
+    "buffers_found_last_scan": 1047917
+   }
+  },
+  {
+   "case": "different, CCM turned on afterwards",
+   "s": 16,
+   "reader_orders": 0,
+   "reader_used": 478,
+   "status": {
+    "buffers_sent_last_minute": 0,
+    "buffers_sent_last_scan": 0,
+    "buffers_found_last_scan": 1047917
+   }
+  },
+  {
+   "case": "different, CCM turned on afterwards",
+   "s": 30,
+   "reader_orders": 0,
+   "reader_used": 478,
+   "status": {
+    "buffers_sent_last_minute": 0,
+    "buffers_sent_last_scan": 0,
+    "buffers_found_last_scan": 1047917
+   }
+  },
+  {
+   "case": "different, CCM turned on afterwards",
+   "s": 44,
+   "reader_orders": 0,
+   "reader_used": 478,
+   "status": {
+    "buffers_sent_last_minute": 0,
+    "buffers_sent_last_scan": 0,
+    "buffers_found_last_scan": 1047917
+   }
+  },
+  {
+   "case": "different, CCM turned on afterwards",
+   "s": 59,
+   "reader_orders": 0,
+   "reader_used": 478,
+   "status": {
+    "buffers_sent_last_minute": 0,
+    "buffers_sent_last_scan": 0,
+    "buffers_found_last_scan": 1047917
+   }
+  },
+  {
+   "case": "different, CCM turned on afterwards",
+   "s": 73,
+   "reader_orders": 0,
+   "reader_used": 478,
+   "status": {
+    "buffers_sent_last_minute": 0,
+    "buffers_sent_last_scan": 0,
+    "buffers_found_last_scan": 1047917
+   }
+  },
+  {
+   "case": "different, CCM turned on afterwards",
+   "s": 87,
+   "reader_orders": 0,
+   "reader_used": 478,
+   "status": {
+    "buffers_sent_last_minute": 0,
+    "buffers_sent_last_scan": 0,
+    "buffers_found_last_scan": 1047917
+   }
+  },
+  {
+   "case": "different, CCM turned on afterwards",
+   "s": 101,
+   "reader_orders": 0,
+   "reader_used": 478,
+   "status": {
+    "buffers_sent_last_minute": 0,
+    "buffers_sent_last_scan": 0,
+    "buffers_found_last_scan": 1047917
+   }
+  },
+  {
+   "case": "different, CCM turned on afterwards",
+   "s": 115,
+   "reader_orders": 0,
+   "reader_used": 478,
+   "status": {
+    "buffers_sent_last_minute": 0,
+    "buffers_sent_last_scan": 0,
+    "buffers_found_last_scan": 1047917
+   }
+  },
+  {
+   "case": "different, CCM turned on afterwards",
+   "s": 129,
+   "reader_orders": 0,
+   "reader_used": 478,
+   "status": {
+    "buffers_sent_last_minute": 0,
+    "buffers_sent_last_scan": 0,
+    "buffers_found_last_scan": 1047917
+   }
+  },
+  {
+   "case": "different, CCM turned on afterwards",
+   "s": 143,
+   "reader_orders": 0,
+   "reader_used": 478,
+   "status": {
+    "buffers_sent_last_minute": 0,
+    "buffers_sent_last_scan": 0,
+    "buffers_found_last_scan": 1047917
+   }
+  },
+  {
+   "case": "different, CCM turned on afterwards",
+   "s": 157,
+   "reader_orders": 0,
+   "reader_used": 478,
+   "status": {
+    "buffers_sent_last_minute": 0,
+    "buffers_sent_last_scan": 0,
+    "buffers_found_last_scan": 1047917
+   }
+  },
+  {
+   "case": "different, CCM turned on afterwards",
+   "s": 171,
+   "reader_orders": 0,
+   "reader_used": 478,
+   "status": {
+    "buffers_sent_last_minute": 0,
+    "buffers_sent_last_scan": 0,
+    "buffers_found_last_scan": 1047917
+   }
+  },
+  {
+   "case": "different, CCM turned on afterwards",
+   "s": 185,
+   "reader_orders": 0,
+   "reader_used": 478,
+   "status": {
+    "buffers_sent_last_minute": 0,
+    "buffers_sent_last_scan": 0,
+    "buffers_found_last_scan": 1047917
+   }
+  },
+  {
+   "case": "different, CCM turned on afterwards",
+   "s": 200,
+   "reader_orders": 0,
+   "reader_used": 478,
+   "status": {
+    "buffers_sent_last_minute": 0,
+    "buffers_sent_last_scan": 0,
+    "buffers_found_last_scan": 1047917
+   }
+  }
+ ]
+}

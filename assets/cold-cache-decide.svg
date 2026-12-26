@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>CCM을 켤지 정하는 순서</title><desc>1. 자주 읽는 데이터가 캐시에 들어가나? 아니요이면 효과가 줄어듦. 먼저 재 보기. 2. 지금 리더가 같은 표를 읽나? 예이면 이미 데워져 있을 수 있음. 먼저 재 보기. 3. 몇 분 느린 것이 문제가 되나? 아니요이면 끔. 느린 시간을 알림에 적어 둠. 4. 같은 크기 리더를 비워 둘 수 있나? 아니요이면 끔. 장애 조치 뒤 트래픽을 천천히 올림. 모두 지나면 켬. 두 서버의 크기를 맞추고 리더의 캐시를 직접 확인한다.</desc><rect width="960" height="480" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">CCM을 켤지 정하는 순서</text>
+<rect x="28.0" y="64.0" width="390.0" height="60.0" rx="10" fill="#f1efe9" stroke="#262724" stroke-width="1.8"/>
+<text x="223.0" y="101.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">1. 자주 읽는 데이터가 캐시에 들어가나?</text>
+<path d="M420.0 94.0L511.0 94.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M520.0 94.0L510.3 88.7L510.3 99.3z" fill="#5f615a"/>
+<text x="470.0" y="85.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">아니요</text>
+<rect x="526.0" y="64.0" width="406.0" height="60.0" rx="10" fill="#eceae3" stroke="#cfcdc4" stroke-width="1.5"/>
+<text x="546.0" y="101.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">효과가 줄어듦. 먼저 재 보기</text>
+<path d="M223.0 126.0L223.0 137.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M223.0 146.0L228.3 136.3L217.7 136.3z" fill="#5f615a"/>
+<text x="236.0" y="142.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="start">예</text>
+<rect x="28.0" y="148.0" width="390.0" height="60.0" rx="10" fill="#f1efe9" stroke="#262724" stroke-width="1.8"/>
+<text x="223.0" y="185.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">2. 지금 리더가 같은 표를 읽나?</text>
+<path d="M420.0 178.0L511.0 178.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M520.0 178.0L510.3 172.7L510.3 183.3z" fill="#5f615a"/>
+<text x="470.0" y="169.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">예</text>
+<rect x="526.0" y="148.0" width="406.0" height="60.0" rx="10" fill="#eceae3" stroke="#cfcdc4" stroke-width="1.5"/>
+<text x="546.0" y="185.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">이미 데워져 있을 수 있음. 먼저 재 보기</text>
+<path d="M223.0 210.0L223.0 221.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M223.0 230.0L228.3 220.3L217.7 220.3z" fill="#5f615a"/>
+<text x="236.0" y="226.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="start">아니요</text>
+<rect x="28.0" y="232.0" width="390.0" height="60.0" rx="10" fill="#f1efe9" stroke="#262724" stroke-width="1.8"/>
+<text x="223.0" y="269.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">3. 몇 분 느린 것이 문제가 되나?</text>
+<path d="M420.0 262.0L511.0 262.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M520.0 262.0L510.3 256.7L510.3 267.3z" fill="#5f615a"/>
+<text x="470.0" y="253.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">아니요</text>
+<rect x="526.0" y="232.0" width="406.0" height="60.0" rx="10" fill="#eceae3" stroke="#cfcdc4" stroke-width="1.5"/>
+<text x="546.0" y="269.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">끔. 느린 시간을 알림에 적어 둠</text>
+<path d="M223.0 294.0L223.0 305.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M223.0 314.0L228.3 304.3L217.7 304.3z" fill="#5f615a"/>
+<text x="236.0" y="310.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="start">예</text>
+<rect x="28.0" y="316.0" width="390.0" height="60.0" rx="10" fill="#f1efe9" stroke="#262724" stroke-width="1.8"/>
+<text x="223.0" y="353.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">4. 같은 크기 리더를 비워 둘 수 있나?</text>
+<path d="M420.0 346.0L511.0 346.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M520.0 346.0L510.3 340.7L510.3 351.3z" fill="#5f615a"/>
+<text x="470.0" y="337.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">아니요</text>
+<rect x="526.0" y="316.0" width="406.0" height="60.0" rx="10" fill="#eceae3" stroke="#cfcdc4" stroke-width="1.5"/>
+<text x="546.0" y="353.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">끔. 장애 조치 뒤 트래픽을 천천히 올림</text>
+<path d="M223.0 378.0L223.0 389.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M223.0 398.0L228.3 388.3L217.7 388.3z" fill="#5f615a"/>
+<text x="236.0" y="394.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="start">예</text>
+<rect x="28.0" y="400.0" width="904.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="223.0" y="438.0" font-size="21" fill="#2f5f51" font-weight="bold" text-anchor="middle">CCM 켬</text>
+<text x="432.0" y="437.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">두 서버의 shared_buffers를 맞추고 리더의 캐시를 직접 확인</text>
+</svg>

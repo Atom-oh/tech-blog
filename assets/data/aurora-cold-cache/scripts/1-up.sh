@@ -24,7 +24,7 @@ reap(){ # reap <name> <minutes from now> <api action> <json input>
     --target "$(python3 -c 'import json,sys;print(json.dumps({"Arn":"arn:aws:scheduler:::aws-sdk:rds:"+sys.argv[1],"RoleArn":sys.argv[2],"Input":sys.argv[3],"RetryPolicy":{"MaximumRetryAttempts":60,"MaximumEventAgeInSeconds":7200}}))' "$3" $REAPER "$4")" --query ScheduleArn --output text; }
 for c in $CLUSTERS; do
   for i in 1 2; do reap $P-$c-$i $((HOURS*60)) deleteDBInstance "{\"DbInstanceIdentifier\":\"$P-$c-$i\",\"SkipFinalSnapshot\":true}"; done
-  reap $P-$c $((HOURS*60+2)) deleteDBCluster "{\"DbClusterIdentifier\":\"$P-$c\",\"SkipFinalSnapshot\":true}"; done
+  reap $P-$c $((HOURS*60+2)) deleteDBCluster "{\"DbClusterIdentifier\":\"$P-$c\",\"SkipFinalSnapshot\":true,\"DeleteAutomatedBackups\":true}"; done
 
 # 2. Two security groups that refer to each other. No CIDR ingress anywhere.
 sg(){ aws ec2 create-security-group --group-name "$1" --description "$2" --vpc-id "$VPC" --tag-specifications "ResourceType=security-group,Tags=[{$T},{Key=Name,Value=$1}]" --query GroupId --output text; }

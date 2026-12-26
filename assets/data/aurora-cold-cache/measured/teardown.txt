@@ -1,0 +1,32 @@
+2026-12-26T16:36:38Z delete instance re-22-b-1: deleting
+2026-12-26T16:36:39Z delete instance re-22-b-2: deleting
+2026-12-26T16:36:41Z delete cluster re-22-b: available
+2026-12-26T16:36:41Z terminate 2 load servers
+2026-12-26T16:37:11Z load servers (not terminated) none
+2026-12-26T16:37:11Z DB instance re-22-a-1 NOT_FOUND (DBInstanceNotFound)
+2026-12-26T16:37:12Z DB instance re-22-a-2 NOT_FOUND (DBInstanceNotFound)
+2026-12-26T16:37:12Z DB cluster re-22-a NOT_FOUND (DBClusterNotFoundFault)
+2026-12-26T16:40:49Z DB instance re-22-b-1 NOT_FOUND (DBInstanceNotFound)
+2026-12-26T16:45:49Z DB instance re-22-b-2 NOT_FOUND (DBInstanceNotFound)
+2026-12-26T16:46:57Z DB cluster re-22-b NOT_FOUND (DBClusterNotFoundFault)
+2026-12-26T16:47:28Z parameter group re-22-a NOT_FOUND (DBParameterGroupNotFound)
+2026-12-26T16:47:29Z parameter group re-22-a-1 NOT_FOUND (DBParameterGroupNotFound)
+2026-12-26T16:47:29Z parameter group re-22-a-2 NOT_FOUND (DBParameterGroupNotFound)
+2026-12-26T16:53:07Z cluster snapshots re-22-a REMAINING: rds:re-22-a-2026-12-26-15-41
+2026-12-26T16:53:07Z automated backups re-22-a none
+2026-12-26T16:53:08Z log groups re-22-a none
+2026-12-26T16:53:08Z parameter group re-22-b NOT_FOUND (DBParameterGroupNotFound)
+2026-12-26T16:53:09Z parameter group re-22-b-1 NOT_FOUND (DBParameterGroupNotFound)
+2026-12-26T16:53:09Z parameter group re-22-b-2 NOT_FOUND (DBParameterGroupNotFound)
+2026-12-26T16:53:10Z cluster snapshots re-22-b none
+2026-12-26T16:53:10Z automated backups re-22-b none
+2026-12-26T16:53:11Z log groups re-22-b none
+2026-12-26T16:53:11Z subnet group NOT_FOUND (DBSubnetGroupNotFoundFault)
+2026-12-26T16:53:12Z managed secrets none
+2026-12-26T16:53:13Z security groups none
+2026-12-26T16:53:14Z volumes none
+2026-12-26T16:53:14Z bucket NOT_FOUND (Not Found)
+2026-12-26T16:53:15Z schedule group NOT_FOUND (ResourceNotFoundException)
+2026-12-26T16:53:16Z role re-22-load NOT_FOUND (NoSuchEntity)
+2026-12-26T16:53:17Z role re-22-reaper NOT_FOUND (NoSuchEntity)
+2026-12-26T16:53:18Z instance profile NOT_FOUND (NoSuchEntity)

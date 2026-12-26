@@ -3,7 +3,8 @@
 . "$(dirname "$0")/env.sh"; set +e; L=$OUT/teardown.txt; fail=0; F="Name=tag:Project,Values=$TAG"
 say(){ echo "$(date -u +%FT%TZ) $*" | tee -a "$L"; }
 gone(){ local l=$1 c=$2 o i; shift 2; for i in $(seq 180); do o=$("$@" 2>&1) || { grep -q "$c" <<<"$o" && { say "$l NOT_FOUND ($c)"; return; }; }; sleep 5; done; say "$l STILL PRESENT: ${o:0:200}"; fail=1; }
-none(){ local l=$1 o i; shift; for i in $(seq 60); do o=$("$@" --output text 2>&1) && [ -z "$o" ] && { say "$l none"; return; }; sleep 5; done; say "$l REMAINING: ${o:0:200}"; fail=1; }
+# Up to 30 minutes: RDS removed an automated snapshot about 20 minutes after its cluster was gone.
+none(){ local l=$1 o i; shift; for i in $(seq 360); do o=$("$@" --output text 2>&1) && [ -z "$o" ] && { say "$l none"; return; }; sleep 5; done; say "$l REMAINING: ${o:0:200}"; fail=1; }
 tagged(){ [ "$("$@" --output text 2>/dev/null)" = "$TAG" ]; }          # is this same-named thing really ours?
 rdstag(){ tagged aws rds list-tags-for-resource --resource-name "arn:aws:rds:$AWS_REGION:$EXPECTED_ACCOUNT:$1" --query "TagList[?Key=='Project'].Value | [0]"; }
 for c in $CLUSTERS; do

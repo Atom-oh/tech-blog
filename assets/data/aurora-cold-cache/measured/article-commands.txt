@@ -1,0 +1,54 @@
+===== 2026-12-26T18:56:03Z 본문 5장: 켜기(이름만 바꿈)
+CLUSTER=re-22-a PARAMS=re-22-a WRITER=re-22-a-2 READER=re-22-a-1
+
+aws rds modify-db-cluster-parameter-group --db-cluster-parameter-group-name $PARAMS \
+  --parameters ParameterName=apg_ccm_enabled,ParameterValue=1,ApplyMethod=immediate
+for i in $WRITER $READER; do
+  aws rds modify-db-instance --db-instance-identifier $i --promotion-tier 0 --apply-immediately \
+    --query DBInstance.PromotionTier; done
+aws rds describe-db-clusters --db-cluster-identifier $CLUSTER --output table \
+  --query 'DBClusters[0].DBClusterMembers[].[DBInstanceIdentifier,IsClusterWriter,PromotionTier]'
+--- 출력
+{
+    "DBClusterParameterGroupName": "re-22-a"
+}
+0
+1
+-----------------------------
+|    DescribeDBClusters     |
++------------+---------+----+
+|  re-22-a-2 |  True   |  0 |
+|  re-22-a-1 |  False  |  1 |
++------------+---------+----+
+===== 2026-12-26T18:56:26Z 20초 뒤 같은 조회
+-----------------------------
+|    DescribeDBClusters     |
++------------+---------+----+
+|  re-22-a-2 |  True   |  0 |
+|  re-22-a-1 |  False  |  0 |
++------------+---------+----+
+===== 2026-12-26T18:56:40Z 본문 8장: 초당 읽는 페이지 수(초당 3,000건 부하 중, 라이터)
+SELECT heap_blks_hit, heap_blks_read
+FROM pg_statio_user_tables WHERE relname = 'orders' \watch i=10 c=2
+--- 출력
+Sat Dec 26 18:56:41 2026 (every 10s)
+
+ heap_blks_hit | heap_blks_read 
+---------------+----------------
+       1166225 |           4999
+(1 row)
+
+Sat Dec 26 18:56:51 2026 (every 10s)
+
+ heap_blks_hit | heap_blks_read 
+---------------+----------------
+       1394555 |           4999
+(1 row)
+===== 2026-12-26T18:57:12Z 본문 8장: 장애 조치
+CLUSTER=re-22-a READER=re-22-a-1
+aws rds failover-db-cluster --db-cluster-identifier $CLUSTER \
+  --target-db-instance-identifier $READER --query DBCluster.Status
+--- 출력
+"available"
+2026-12-26T18:57:14.391000+00:00	Started same AZ failover to DB instance: re-22-a-1
+2026-12-26T18:57:22.559000+00:00	Completed customer initiated failover to DB instance: re-22-a-1

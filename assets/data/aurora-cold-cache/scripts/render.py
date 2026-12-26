@@ -127,11 +127,11 @@ def series():
 def silent():
     M = json.loads((SRC / "mismatch.json").read_text())
     T = "켜져 있는데 비어 있는 리더"
-    rows = [("shared_buffers가 다를 때", M["different"], NO), ("shared_buffers가 같을 때", M["same"], OK)]
-    D = " ".join(f"{n}: 문서의 warm_percent 식은 {r['warm_percent']}%, 리더에 실제로 찬 표는 {r['held_percent']}%." for n, r, _ in rows)
+    rows = [("shared_buffers가 다를 때", M["changed_later"], NO), ("shared_buffers가 같을 때", M["same"], OK)]
+    D = " ".join(f"{n}: 문서의 warm_percent 식은 {r['warm_percent']:g}%, 리더에 실제로 찬 표는 {r['held_percent']:g}%." for n, r, _ in rows)
     def one(x, y, w, n, r, tone, hs, fs, big, cols, sh):
         b = [box(x, y, w, sh + 168, tone[1], tone[0]), t(x + w / 2, y + 32, n, hs, INK, "bold", "middle")] + shelf(x + 20, y + 50, w - 40, sh, 24, round(24 * r["held_percent"] / 100), tone, cols)
-        for i, (l, v, cc) in enumerate((("상태 함수의 답", f"{r['warm_percent']}%", INK), ("실제로 찬 표", f"{r['held_percent']}%", tone[0]))):
+        for i, (l, v, cc) in enumerate((("상태 함수의 답", f"{r['warm_percent']:g}%", INK), ("실제로 찬 표", f"{r['held_percent']:g}%", tone[0]))):
             b += [t(x + 20, y + sh + 90 + i * 44, l, fs, INK), t(x + w - 20, y + sh + 92 + i * 44, v, big, cc, "bold", "end")]
         return b
     both("cold-cache-silent", lambda: (one(28, 66, 440, *rows[0], 18, 17, 26, 12, 90) + one(492, 66, 440, *rows[1], 18, 17, 26, 12, 90), 344),
@@ -159,7 +159,7 @@ def reader():
 # ---- 6. 켤지 판단하기
 def decide():
     T = "CCM을 켤지 정하는 순서"
-    Q = [(("작업 집합이", "캐시에 들어가나?"), ("아니요", "효과가 줄어듦. 먼저 재 보기")), (("지금 리더가", "같은 표를 읽나?"), ("예", "이미 데워져 있을 수 있음. 먼저 재 보기")),
+    Q = [(("자주 읽는 데이터가", "캐시에 들어가나?"), ("아니요", "효과가 줄어듦. 먼저 재 보기")), (("지금 리더가", "같은 표를 읽나?"), ("예", "이미 데워져 있을 수 있음. 먼저 재 보기")),
          (("몇 분 느린 것이", "문제가 되나?"), ("아니요", "끔. 느린 시간을 알림에 적어 둠")), (("같은 크기 리더를", "비워 둘 수 있나?"), ("아니요", "끔. 장애 조치 뒤 트래픽을 천천히 올림"))]
     D = " ".join(f"{i + 1}. {' '.join(q)} {a}이면 {r}." for i, (q, (a, r)) in enumerate(Q)) + " 모두 지나면 켬. 두 서버의 크기를 맞추고 리더의 캐시를 직접 확인한다."
     last = ("CCM 켬", ("두 서버의 shared_buffers를 맞추고", "리더의 캐시를 직접 확인"))

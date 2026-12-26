@@ -1,0 +1,15 @@
+2026-12-26T16:22:27Z 예약 시각을 앞당김
+re-22-a-1 at(2026-12-26T17:50:59) -> 2026-12-26T16:24:27
+re-22-a-2 at(2026-12-26T17:51:00) -> 2026-12-26T16:24:27
+re-22-a at(2026-12-26T17:53:00) -> 2026-12-26T16:26:27
+2026-12-26T16:22:29Z 인스턴스: re-22-a-1 available;re-22-a-2 available; 클러스터: available
+2026-12-26T16:25:13Z 인스턴스: re-22-a-1 deleting;re-22-a-2 deleting; 클러스터: available
+2026-12-26T16:27:11Z 인스턴스: re-22-a-1 deleting;re-22-a-2 deleting; 클러스터: deleting
+2026-12-26T16:30:19Z 인스턴스: re-22-a-1 deleting; 클러스터: deleting
+2026-12-26T16:34:26Z 인스턴스: 없음 클러스터: deleting
+2026-12-26T16:35:24Z 인스턴스: 없음 클러스터: 없음
+
+# 그 뒤 남은 자동 스냅샷을 다시 조회
+2026-12-26T16:57:53Z
+
+aws: [ERROR]: An error occurred (DBClusterSnapshotNotFoundFault) when calling the DescribeDBClusterSnapshots operation: DBClusterSnapshot not found: rds:re-22-a-2026-12-26-15-41

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 364" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>DB가 돌아온 뒤에 남는 시간</title><desc>장애 조치 뒤의 시간을 둘로 나눈 막대. CCM 끔: 쓰기가 끊긴 시간 0.5초, 쓰기가 돌아온 뒤 p50이 평소 수준이 될 때까지 200초. CCM 켬: 쓰기가 끊긴 시간 0.7초, 쓰기가 돌아온 뒤 p50이 평소 수준이 될 때까지 50초. 조건마다 6회의 중앙값.</desc><rect width="960" height="364" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">DB가 돌아온 뒤에 남는 시간</text>
+<text x="28.0" y="84.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">CCM 끔</text>
+<rect x="28.0" y="96.0" width="904.0" height="44.0" rx="6" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<rect x="28.0" y="96.0" width="5.0" height="44.0" rx="2" fill="#262724" stroke="none" stroke-width="2"/>
+<rect x="35.0" y="96.0" width="896.2" height="44.0" rx="2" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="28.0" y="167.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">끊김 0.5초</text>
+<text x="158.0" y="167.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="start">느림 118초</text>
+<text x="28.0" y="212.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">CCM 켬</text>
+<rect x="28.0" y="224.0" width="904.0" height="44.0" rx="6" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<rect x="28.0" y="224.0" width="5.3" height="44.0" rx="2" fill="#262724" stroke="none" stroke-width="2"/>
+<rect x="35.3" y="224.0" width="19.0" height="44.0" rx="2" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="28.0" y="295.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">끊김 0.7초</text>
+<text x="158.0" y="295.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="start">느림 2.5초</text>
+<text x="28.0" y="344.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">조건마다 6회의 중앙값. 느림 = 응답 시간의 중앙값(p50)이 평소 수준으로 올 때까지</text>
+</svg>

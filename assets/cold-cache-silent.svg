@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 344" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>켜져 있는데 비어 있는 리더</title><desc>shared_buffers가 다를 때: 문서의 warm_percent 식은 100%, 리더에 실제로 찬 표는 0%. shared_buffers가 같을 때: 문서의 warm_percent 식은 100%, 리더에 실제로 찬 표는 99.9%.</desc><rect width="960" height="344" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">켜져 있는데 비어 있는 리더</text>
+<rect x="28.0" y="66.0" width="440.0" height="258.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="248.0" y="98.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">shared_buffers가 다를 때</text>
+<rect x="50.0" y="118.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="83.3" y="118.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="116.7" y="118.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="150.0" y="118.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="183.3" y="118.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="216.7" y="118.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="250.0" y="118.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="283.3" y="118.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="316.7" y="118.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="350.0" y="118.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="383.3" y="118.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="416.7" y="118.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="50.0" y="163.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="83.3" y="163.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="116.7" y="163.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="150.0" y="163.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="183.3" y="163.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="216.7" y="163.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="250.0" y="163.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="283.3" y="163.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="316.7" y="163.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="350.0" y="163.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="383.3" y="163.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="416.7" y="163.0" width="29.3" height="41.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<text x="48.0" y="246.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="start">상태 함수의 답</text>
+<text x="448.0" y="248.0" font-size="26" fill="#262724" font-weight="bold" text-anchor="end">100%</text>
+<text x="48.0" y="290.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="start">실제로 찬 표</text>
+<text x="448.0" y="292.0" font-size="26" fill="#a03c1c" font-weight="bold" text-anchor="end">0%</text>
+<rect x="492.0" y="66.0" width="440.0" height="258.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="712.0" y="98.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">shared_buffers가 같을 때</text>
+<rect x="514.0" y="118.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="547.3" y="118.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="580.7" y="118.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="614.0" y="118.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="647.3" y="118.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="680.7" y="118.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="714.0" y="118.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="747.3" y="118.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="780.7" y="118.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="814.0" y="118.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="847.3" y="118.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="880.7" y="118.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="514.0" y="163.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="547.3" y="163.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="580.7" y="163.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="614.0" y="163.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="647.3" y="163.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="680.7" y="163.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="714.0" y="163.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="747.3" y="163.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="780.7" y="163.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="814.0" y="163.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="847.3" y="163.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="880.7" y="163.0" width="29.3" height="41.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="512.0" y="246.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="start">상태 함수의 답</text>
+<text x="912.0" y="248.0" font-size="26" fill="#262724" font-weight="bold" text-anchor="end">100%</text>
+<text x="512.0" y="290.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="start">실제로 찬 표</text>
+<text x="912.0" y="292.0" font-size="26" fill="#2f5f51" font-weight="bold" text-anchor="end">99.9%</text>
+</svg>

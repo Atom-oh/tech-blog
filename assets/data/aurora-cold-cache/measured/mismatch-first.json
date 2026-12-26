@@ -1,0 +1,71 @@
+{
+ "different_from_start": {
+  "warm_percent": 100.0,
+  "held_percent": 0.0,
+  "status": {
+   "buffers_sent_last_minute": 30,
+   "buffers_found_last_minute": 30444864,
+   "buffers_sent_last_scan": 6,
+   "buffers_found_last_scan": 1048139,
+   "buffers_sent_current_scan": 0,
+   "buffers_found_current_scan": 999156,
+   "current_scan_progress": 1000573
+  },
+  "reader": {
+   "orders": 0,
+   "orders_pkey": 0,
+   "history": 0,
+   "orders_usage_over_3": 0,
+   "used": 503,
+   "buffers": 1298000,
+   "orders_pages": 1025433,
+   "orders_pkey_pages": 22486
+  }
+ },
+ "same": {
+  "warm_percent": 100.0,
+  "held_percent": 99.9,
+  "status": {
+   "buffers_sent_last_minute": 1,
+   "buffers_found_last_minute": 30396032,
+   "buffers_sent_last_scan": 0,
+   "buffers_found_last_scan": 1048143,
+   "buffers_sent_current_scan": 0,
+   "buffers_found_current_scan": 0,
+   "current_scan_progress": 1300000
+  },
+  "reader": {
+   "orders": 1024522,
+   "orders_pkey": 22486,
+   "history": 0,
+   "orders_usage_over_3": 0,
+   "used": 1047669,
+   "buffers": 1300000,
+   "orders_pages": 1025433,
+   "orders_pkey_pages": 22486
+  }
+ },
+ "changed_later": {
+  "warm_percent": 100.0,
+  "held_percent": 0.0,
+  "status": {
+   "buffers_sent_last_minute": 0,
+   "buffers_found_last_minute": 30396147,
+   "buffers_sent_last_scan": 0,
+   "buffers_found_last_scan": 1048143,
+   "buffers_sent_current_scan": 0,
+   "buffers_found_current_scan": 999156,
+   "current_scan_progress": 1000573
+  },
+  "reader": {
+   "orders": 0,
+   "orders_pkey": 0,
+   "history": 0,
+   "orders_usage_over_3": 0,
+   "used": 500,
+   "buffers": 1298000,
+   "orders_pages": 1025433,
+   "orders_pkey_pages": 22486
+  }
+ }
+}

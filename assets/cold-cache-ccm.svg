@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>CCM이 켜졌을 때 오가는 것</title><desc>라이터의 캐시는 자주 쓰는 페이지로 차 있고 리더의 캐시는 비어 있다. 1. 리더가 이미 가진 페이지의 요약을 라이터에 보낸다. 2. 라이터가 리더에 없는 페이지 가운데 자주 쓴 것의 주소만 보낸다. 3. 리더가 그 페이지를 저장소에서 직접 읽어 캐시에 올린다. 이 일을 되풀이한다.</desc><rect width="960" height="430" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">CCM이 켜졌을 때 오가는 것</text>
+<rect x="24.0" y="66.0" width="270.0" height="236.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<rect x="666.0" y="66.0" width="270.0" height="236.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="159.0" y="96.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="middle">라이터</text>
+<text x="159.0" y="120.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="middle">단골을 외우는 점원</text>
+<text x="801.0" y="96.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="middle">지정 리더</text>
+<text x="801.0" y="120.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="middle">교대할 점원</text>
+<rect x="50.0" y="140.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="87.0" y="140.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="124.0" y="140.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="161.0" y="140.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="198.0" y="140.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="235.0" y="140.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="50.0" y="176.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="87.0" y="176.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="124.0" y="176.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="161.0" y="176.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="198.0" y="176.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="235.0" y="176.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="50.0" y="212.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="87.0" y="212.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="124.0" y="212.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="161.0" y="212.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="198.0" y="212.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="235.0" y="212.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="50.0" y="248.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="87.0" y="248.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="124.0" y="248.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="161.0" y="248.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="198.0" y="248.0" width="33.0" height="32.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="235.0" y="248.0" width="33.0" height="32.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="692.0" y="140.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="729.0" y="140.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="766.0" y="140.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="803.0" y="140.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="840.0" y="140.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="877.0" y="140.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="692.0" y="176.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="729.0" y="176.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="766.0" y="176.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="803.0" y="176.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="840.0" y="176.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="877.0" y="176.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="692.0" y="212.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="729.0" y="212.0" width="33.0" height="32.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="766.0" y="212.0" width="33.0" height="32.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="803.0" y="212.0" width="33.0" height="32.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="840.0" y="212.0" width="33.0" height="32.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="877.0" y="212.0" width="33.0" height="32.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="692.0" y="248.0" width="33.0" height="32.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="729.0" y="248.0" width="33.0" height="32.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="766.0" y="248.0" width="33.0" height="32.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="803.0" y="248.0" width="33.0" height="32.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="840.0" y="248.0" width="33.0" height="32.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="877.0" y="248.0" width="33.0" height="32.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<text x="480.0" y="98.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">1. 내가 가진 페이지의 요약</text>
+<text x="480.0" y="121.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">블룸 필터</text>
+<path d="M656.0 136.0L313.0 136.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M304.0 136.0L313.7 141.3L313.7 130.7z" fill="#5f615a"/>
+<text x="480.0" y="206.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">2. 없는 것 중 자주 쓴 페이지의 주소</text>
+<text x="480.0" y="229.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">내용은 보내지 않음</text>
+<path d="M304.0 244.0L647.0 244.0" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M656.0 244.0L646.3 238.7L646.3 249.3z" fill="#2f5f51"/>
+<rect x="24.0" y="348.0" width="912.0" height="62.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="48.0" y="386.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">클러스터 저장소</text>
+<text x="636.0" y="386.0" font-size="18" fill="#7a5a00" font-weight="bold" text-anchor="end">3. 리더가 직접 읽어 채움</text>
+<path d="M801.0 346.0L801.0 317.0" stroke="#7a5a00" stroke-width="2.4" fill="none"/><path d="M801.0 308.0L795.7 317.7L806.3 317.7z" fill="#7a5a00"/>
+</svg>

@@ -1,0 +1,143 @@
+{
+ "name": "t-a05",
+ "cluster": "a",
+ "condition": "on",
+ "warm_s": 180,
+ "after_s": 420,
+ "rps": 3000,
+ "writer": 2,
+ "reader": 1,
+ "reader_before_reset": {
+  "orders": 1025243,
+  "orders_pkey": 22486,
+  "history": 0,
+  "orders_usage_over_3": 1022926,
+  "used": 1048849,
+  "buffers": 1301015,
+  "orders_pages": 1025293,
+  "orders_pkey_pages": 22486
+ },
+ "shared_buffers": [
+  1301015,
+  1301015
+ ],
+ "start": {
+  "writer": {
+   "orders": 1025328,
+   "orders_pkey": 22486,
+   "history": 0,
+   "orders_usage_over_3": 1025074,
+   "used": 1048943,
+   "buffers": 1301015,
+   "orders_pages": 1025293,
+   "orders_pkey_pages": 22486
+  },
+  "reader": {
+   "orders": 0,
+   "orders_pkey": 0,
+   "history": 0,
+   "orders_usage_over_3": 0,
+   "used": 460,
+   "buffers": 1301015,
+   "orders_pages": 1025293,
+   "orders_pkey_pages": 22486
+  }
+ },
+ "start_ok": true,
+ "fill": [
+  [
+   32,
+   1022303,
+   0
+  ],
+  [
+   62,
+   1022303,
+   0
+  ],
+  [
+   92,
+   1022303,
+   0
+  ],
+  [
+   122,
+   1022303,
+   0
+  ],
+  [
+   152,
+   1022303,
+   0
+  ]
+ ],
+ "before": {
+  "writer": {
+   "orders": 1025328,
+   "orders_pkey": 22486,
+   "history": 0,
+   "orders_usage_over_3": 1025074,
+   "used": 1048964,
+   "buffers": 1301015,
+   "orders_pages": 1025293,
+   "orders_pkey_pages": 22486
+  },
+  "reader": {
+   "orders": 1022303,
+   "orders_pkey": 22412,
+   "history": 0,
+   "orders_usage_over_3": 0,
+   "used": 1045389,
+   "buffers": 1301015,
+   "orders_pages": 1025293,
+   "orders_pkey_pages": 22486
+  },
+  "ccm_status": {
+   "buffers_sent_last_minute": 50914,
+   "buffers_found_last_minute": 30395747,
+   "buffers_sent_last_scan": 1756,
+   "buffers_found_last_scan": 1048139,
+   "buffers_sent_current_scan": 0,
+   "buffers_found_current_scan": 0,
+   "current_scan_progress": 1301015
+  }
+ },
+ "failover_at": "2026-12-26T14:52:53.799+00:00",
+ "failover_returned": "2026-12-26T14:52:53.994+00:00",
+ "roles_after": [
+  1,
+  2
+ ],
+ "end": {
+  "writer": {
+   "orders": 1025074,
+   "orders_pkey": 22486,
+   "history": 0,
+   "orders_usage_over_3": 1024023,
+   "used": 1048770,
+   "buffers": 1301015,
+   "orders_pages": 1025293,
+   "orders_pkey_pages": 22486
+  },
+  "demoted": {
+   "orders": 1025260,
+   "orders_pkey": 22486,
+   "history": 0,
+   "orders_usage_over_3": 1023094,
+   "used": 1048950,
+   "buffers": 1301015,
+   "orders_pages": 1025293,
+   "orders_pkey_pages": 22486
+  }
+ },
+ "events": [
+  [
+   "2026-12-26T14:52:56.671000+00:00",
+   "Started same AZ failover to DB instance: re-22-a-1"
+  ],
+  [
+   "2026-12-26T14:53:02.878000+00:00",
+   "Completed customer initiated failover to DB instance: re-22-a-1"
+  ]
+ ]
+}

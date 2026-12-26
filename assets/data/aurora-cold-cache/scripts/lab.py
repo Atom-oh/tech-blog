@@ -81,11 +81,17 @@ def restart(c, n, buffers):
     """Restart an instance with this shared_buffers (in 8 kB pages). A plain restart does NOT empty an Aurora cache: the pages survive it."""
     d = f"{P}-{c}-{n}"
     rds.modify_db_parameter_group(DBParameterGroupName=d, Parameters=[{"ParameterName": "shared_buffers", "ParameterValue": str(buffers), "ApplyMethod": "pending-reboot"}])
-    while True:
-        x = rds.describe_db_instances(DBInstanceIdentifier=d)["DBInstances"][0]
-        if x["DBInstanceStatus"] == "available" and x["DBParameterGroups"][0]["ParameterApplyStatus"] == "pending-reboot": break
-        time.sleep(3)
-    rds.reboot_db_instance(DBInstanceIdentifier=d); time.sleep(12); available(c, n)
+    for _ in range(4):
+        # Usually the status turns to "pending-reboot" within a minute. A brand-new parameter group can stay "in-sync", so do not wait
+        # for it forever: restart, look at the real value, and try again if the new one was not there yet.
+        end = time.time() + 75
+        while time.time() < end:
+            x = rds.describe_db_instances(DBInstanceIdentifier=d)["DBInstances"][0]
+            if x["DBInstanceStatus"] == "available" and x["DBParameterGroups"][0]["ParameterApplyStatus"] == "pending-reboot": break
+            time.sleep(3)
+        available(c, n); rds.reboot_db_instance(DBInstanceIdentifier=d); time.sleep(12); available(c, n)
+        if int(sql(c, n, "SELECT setting FROM pg_settings WHERE name = 'shared_buffers'")) == buffers: return
+    raise RuntimeError(f"{d}: shared_buffers did not become {buffers}")
 
 
 def setup(c):
@@ -153,7 +159,7 @@ def trial(c, cond, name, warm=WARM, after=AFTER):
     # 1. Same start: CCM off, reader empty, writer full with every page marked as often used.
     set_ccm(c, 0); m["reader_before_reset"] = cached(c, r)
     size = int(sql(c, w, "SELECT setting FROM pg_settings WHERE name = 'shared_buffers'"))
-    # Another size empties the cache. The second restart brings back the writer's size: with different sizes CCM looks enabled but sends nothing.
+    # Another size empties the cache. The second restart brings back the writer's size: with different sizes CCM looked enabled but sent nothing in 6 of 7 checks.
     restart(c, r, size - 2000); restart(c, r, size)
     # pg_prewarm loads pages but does not raise their usage count; five index scans do (CCM only sends pages used more than three times).
     sql(c, w, "SELECT pg_prewarm('orders'), pg_prewarm('orders_pkey'); SET enable_seqscan = off; SET enable_bitmapscan = off; SET max_parallel_workers_per_gather = 0;" + "SELECT count(amount) FROM orders WHERE id > 0;" * 5)
@@ -182,20 +188,22 @@ def trial(c, cond, name, warm=WARM, after=AFTER):
 
 
 def mismatch(c):
-    """The status function and the reader's real cache, with shared_buffers different and then equal."""
-    q1, q2 = (Path(__file__).parent / "check-ccm.sql").read_text().split("-- 2.")
-    pretty = lambda n, q: on(c, f"cd /opt/lab; sed 's/-XAtq/-Xq/' sql > sql-table; chmod 755 sql-table; ./sql-table {n} <<'SQL'\n{q}\nSQL")
+    """What do the status function and the reader's real cache say when shared_buffers of the two servers is
+    different from the start, then equal, then different again while CCM is running?"""
+    q1, q23 = (Path(__file__).parent / "check-ccm.sql").read_text().split("-- 2.")
+    q23 = "-- 2." + q23
+    pretty = lambda n, q: on(c, f"cd /opt/lab; sed 's/-XAtq/-X/' sql > sql-table; chmod 755 sql-table; ./sql-table {n} <<'SQL'\n{q}\nSQL")
     w, r = roles(c); size = int(sql(c, w, "SELECT setting FROM pg_settings WHERE name = 'shared_buffers'")); res, text = {}, []
     set_ccm(c, 0); restart(c, r, size - 2000)
     sql(c, w, "SELECT pg_prewarm('orders'), pg_prewarm('orders_pkey'); SET enable_seqscan = off; SET enable_bitmapscan = off; SET max_parallel_workers_per_gather = 0;" + "SELECT count(amount) FROM orders WHERE id > 0;" * 5)
     set_ccm(c, 1)
-    for case in ("different", "same"):
-        if case == "same": restart(c, r, size)
-        time.sleep(150)   # more than one full pass over the writer's cache
-        x = [pretty(w, q1), pretty(w, "-- 2." + q2), pretty(r, "-- 2." + q2)]; b = cached(c, r); s = ccm_status(c, w)
-        res[case] = {"warm_percent": round(100 * (1 - s["buffers_sent_last_scan"] / s["buffers_found_last_scan"]), 2), "held_percent": round(100 * b["orders"] / b["orders_pages"], 1), "status": s, "reader": b}
-        text += [f"===== shared_buffers: {case} ({utc()[:19]}Z)", "--- query 1 on the writer", x[0], "--- query 2 on the writer", x[1], "--- query 2 on the reader", x[2], ""]; say(c, case, res[case])
-    (OUT / "mismatch.json").write_text(json.dumps(res, indent=1)); (OUT / "check-ccm.txt").write_text("\n".join(text))
+    for case, buffers in (("different_from_start", None), ("same", size), ("changed_later", size - 2000)):
+        if buffers: restart(c, r, buffers)
+        time.sleep(90)    # more than one full pass over the writer's cache
+        x = [pretty(w, q1), pretty(w, q23), pretty(r, q23)]; b = cached(c, r); s = ccm_status(c, w); found = s["buffers_found_last_scan"]
+        res[case] = {"warm_percent": round(100 * (1 - s["buffers_sent_last_scan"] / found), 2) if found else None, "held_percent": round(100 * b["orders"] / b["orders_pages"], 1), "status": s, "reader": b}
+        text += [f"===== shared_buffers: {case} ({utc()[:19]}Z)", "--- query 1 on the writer", x[0], "--- queries 2 and 3 on the writer", x[1], "--- queries 2 and 3 on the reader", x[2], ""]; say(c, case, res[case])
+        (OUT / "mismatch.json").write_text(json.dumps(res, indent=1)); (OUT / "check-ccm.txt").write_text("\n".join(text))
 
 
 def plan(c, path):
