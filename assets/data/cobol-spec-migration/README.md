@@ -47,11 +47,11 @@ python3 scripts/judge-docs.py RUNS/low/spec-01/ws/docs WORK docs-01.json --model
 | `cases/rules.json` | 원본의 규칙 28개와 각 규칙을 건드리는 입력 |
 | `cases/sample/` | 에이전트에게 준 연습용 입력과 정답 |
 | `cases/boundary/` | 숨겨 둔 경계 입력 28건과 원본의 출력. 측정이 끝난 뒤 공개 |
-| `measured/runs.jsonl` | 실행 60회의 시간, 토큰, 같은 건수, 다른 파일, 도구 사용 검사. `first_turn`은 재검토의 첫 차례 결과(두 번째 차례에 코드가 바뀐 5회만) |
+| `measured/runs.jsonl` | 실행 60회의 시간, 토큰, 같은 건수, 다른 파일, 도구 사용 검사. `first_turn`은 재검토의 첫 차례 결과(두 번째 차례에 코드가 바뀐 5회만. 나머지 5회는 첫 차례와 마지막이 같음) |
 | `measured/change.jsonl` | 규칙 변경 10회 |
 | `measured/pilot.jsonl` | 결과에 넣지 않은 연습 실행 7회. 한도를 많이 써서 도중에 끈 1회는 기록이 없음 |
 | `measured/docs.json` | 문서 15벌 × 규칙 28개의 판정과 인용문, 손으로 고친 칸 |
-| `measured/runs/` | 실행마다 나온 Java와 문서 |
+| `measured/runs/` | 실행마다 나온 Java와 문서. `first-turn/`은 재검토의 첫 차례 Java |
 | `measured/tool-calls.jsonl` | 에이전트가 쓴 도구와 인자. 파일 내용과 대화 ID는 뺌 |
 | `measured/summary.txt` | `summarize.py report`와 `extra`의 출력 |
 

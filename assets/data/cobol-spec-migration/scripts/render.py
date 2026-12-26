@@ -184,7 +184,7 @@ for y, (head, sub, docs, same) in zip((96, 208, 320), GRID):
     b += [t(28, y + 34, head, 18, INK, "bold"), t(28, y + 60, sub, 16, MUTED), t(392, y + 26, "문서", 16, MUTED, "normal", "end"), t(392, y + 70, "결과", 16, MUTED, "normal", "end")]
     b += cells(408, y, 44, 38, 8, docs, 17) + cells(408, y + 44, 44, 38, 8, same, 17)
 save("cobol-spec-rules.svg", 960, 424, T, D, b)
-b = [t(16, 32, "문서에 적힌 것과 결과", 20, INK, "bold"), t(16, 56, "한 칸이 실행 한 번. O는 원본과 같음", 15, MUTED)]
+b = [t(16, 32, "문서에 적힌 것과 결과", 20, INK, "bold"), t(16, 56, "맞게, 틀리게, 없음 / O 원본과 같음, X 다름", 15, MUTED)]
 for y, (head, sub, docs, same) in zip((92, 212, 332), GRID):
     b += [t(16, y, head, 16, INK, "bold"), t(16, y + 38, "문서", 15, MUTED), t(16, y + 74, "결과", 15, MUTED)]
     b += cells(54, y + 16, 27, 32, 3, docs, 15) + cells(54, y + 52, 27, 32, 3, same, 15)

@@ -24,7 +24,7 @@ def collect(out, roots):
             for d in sorted(p.parent for p in root.glob("*/run.json")):
                 meta, sc = json.loads((d / "run.json").read_text()), json.loads((d / "score.json").read_text())
                 if meta["model"].endswith("low") and "review" in d.name and (root / "turn1" / f"{d.name}.json").exists():
-                    meta["first_turn"] = json.loads((root / "turn1" / f"{d.name}.json").read_text())["same"]
+                    meta["first_turn"] = json.loads((root / "turn1" / f"{d.name}.json").read_text())
                 row = {"run": d.name, **meta, "compiled": sc["compiled"], "same": sc["same"],
                        "different": sc["different"], "audit": audit(d)}
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -104,7 +104,7 @@ def extra(folder):
     out = lambda r: r["turns"][-1]["usage"]["output_tokens"]
     print(f"spec/direct: seconds x{mean(lambda r: r['seconds'], spec) / mean(lambda r: r['seconds'], direct):.2f}"
           f" output tokens x{mean(out, spec) / mean(out, direct):.2f}")
-    first = [int(r["first_turn"]["boundary"].split("/")[0]) if "first_turn" in r else int(r["same"]["boundary"].split("/")[0]) for r in pick("low", "review")]
+    first = [int(r["first_turn"]["same"]["boundary"].split("/")[0]) if "first_turn" in r else int(r["same"]["boundary"].split("/")[0]) for r in pick("low", "review")]
     print(f"review, first turn only: mean {sum(first) / len(first):.1f}")
     judge = JUDGE_CALLS * mean(cost, pick("medium", "docs-only"))
     total = sum(map(cost, runs + load("change.jsonl") + load("pilot.jsonl")))

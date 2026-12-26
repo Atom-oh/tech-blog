@@ -267,7 +267,7 @@
    "R23": "right",
    "R24": "right",
    "R25": "missing",
-   "R26": "right",
+   "R26": "missing",
    "R27": "right",
    "R28": "right"
   },
@@ -389,7 +389,7 @@
    "R23": "right",
    "R24": "right",
    "R25": "right",
-   "R26": "right",
+   "R26": "missing",
    "R27": "right",
    "R28": "right"
   },
@@ -419,7 +419,7 @@
    "R23": "right",
    "R24": "right",
    "R25": "right",
-   "R26": "right",
+   "R26": "missing",
    "R27": "right",
    "R28": "right"
   },
@@ -489,6 +489,27 @@
    "model": "missing",
    "final": "right",
    "why": "상위 자릿수를 버린다는 일반 규칙이 있음. 같은 내용을 맞음으로 판정한 다른 다섯 벌과 같은 기준"
+  },
+  {
+   "run": "low/spec-09",
+   "rule": "R26",
+   "model": "right",
+   "final": "missing",
+   "why": "갱신하는 세 칸을 뺀 나머지가 그대로라는 말만 있고, 그 세 칸을 갱신하지 않는 계좌에서 바이트를 그대로 둔다는 말이 없음"
+  },
+  {
+   "run": "medium/spec-3",
+   "rule": "R26",
+   "model": "right",
+   "final": "missing",
+   "why": "갱신하는 세 칸을 뺀 나머지가 그대로라는 말만 있고, 그 세 칸을 갱신하지 않는 계좌에서 바이트를 그대로 둔다는 말이 없음"
+  },
+  {
+   "run": "medium/spec-4",
+   "rule": "R26",
+   "model": "right",
+   "final": "missing",
+   "why": "갱신하는 세 칸을 뺀 나머지가 그대로라는 말만 있고, 그 세 칸을 갱신하지 않는 계좌에서 바이트를 그대로 둔다는 말이 없음"
   }
  ],
  "quotes": {
