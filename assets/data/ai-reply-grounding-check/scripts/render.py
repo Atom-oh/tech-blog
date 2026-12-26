@@ -104,7 +104,7 @@ def grid(x0, y0, first, cw, rh, s, mobile):
             b += [box(x0 + first + j * cw + 3, y + 3, cw - 6, rh - 6, TONE[tone][1], TONE[tone][0], 1.6, 8), t(x0 + first + j * cw + cw / 2, y + rh / 2 + 6, f"{v}/{tot}", s + 2, TONE[tone][0], "bold", "middle")]
         y += rh
     y += 10
-    for side, n, col in (("bad", "막은 틀린 답" if not mobile else "막음", GREEN), ("good", "잘못 막은 맞는 답" if not mobile else "오차단", RED)):
+    for side, n, col in (("bad", "막은 틀린 답" if not mobile else "막음", GREEN), ("good", "잘못 막은 맞는 답" if not mobile else "잘못", RED)):
         b.append(t(x0, y + 24, n, s + (0 if mobile else 2), col, "bold"))
         b += [t(x0 + first + j * cw + cw / 2, y + 25, f"{F[k][side]['block']}/50", s + (2 if mobile else 5), col, "bold", "middle") for j, (k, *_) in enumerate(GATES)]
         y += 36
@@ -160,7 +160,7 @@ def rules(mobile):
         v, fr = Q[r]
         if mobile:
             b += [box(16, y, 328, 128, WHITE, c), t(30, y + 27, n, 17, c, "bold"), t(30, y + 49, d, 14.5, MUTED), box(30, y + 60, 230 * v / 140, 22, bg, c, 1.6, 5), t(38 + 230 * v / 140, y + 77, f"{v}개", 17, c, "bold"),
-                  t(30, y + 108, f"새 문의: 틀린 답 {fr['bad']['block']}/20, 맞는 답 {fr['correct']['block']}/35", 14.5, INK)]
+                  t(30, y + 108, f"새 문의에서 막음: 틀린 답 {fr['bad']['block']}/20 · 맞는 답 {fr['correct']['block']}/35", 14, INK)]
             y += 138
         else:
             b += [box(28, y, 904, 74, WHITE, c), t(46, y + 32, n, 19, c, "bold"), t(46, y + 56, d, 16, MUTED), box(262, y + 20, 290 * v / 140, 34, bg, c, 1.6, 6), t(272 + 290 * v / 140, y + 44, f"{v}개", 20, c, "bold"),
