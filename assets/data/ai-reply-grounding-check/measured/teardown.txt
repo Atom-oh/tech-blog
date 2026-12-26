@@ -5,3 +5,10 @@ exit=0
 
 이름이 re-34- 로 시작하는 가드레일 수: 서울 0, 도쿄 0
 이름이 re-34- 로 시작하는 IAM 역할 수: 0
+
+$ python lab.py down   # 2026-12-26T14:58:46Z, Standard 등급을 잰 뒤
+없음 확인: re-34-standard
+없음 확인: re-34-denied
+exit=0
+이름이 re-34- 로 시작하는 가드레일 수(ap-northeast-2): 0
+이름이 re-34- 로 시작하는 가드레일 수(ap-northeast-1): 0

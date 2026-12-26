@@ -75,7 +75,7 @@ for tone, h, r in ends:
 save("replycheck-flow-mobile.svg", 360, y + 8, T1, D1, b)
 
 # ---- 2. 틀린 종류별로 막은 수
-GATES = [("code", "메뉴·숫자만", "코드"), ("classic", "Guardrails", "Classic"), ("haiku", "문장별 대조", "Haiku 5.5"), ("opus", "문장별 대조", "Opus 5.5")]
+GATES = [("code", "메뉴·숫자만", "코드"), ("classic", "Guardrails", "Classic"), ("standard", "Guardrails", "Standard"), ("haiku", "문장별 대조", "Haiku 5.5"), ("opus", "문장별 대조", "Opus 5.5")]
 KINDS = [("menu", "없는 메뉴", "[설정 > 언어]"), ("value", "틀린 숫자", "35도를 40도로"), ("flip", "된다 ↔ 안 된다", "반대로 말함"), ("extra", "지어낸 말", "무료로 바꿔 드려요"), ("misuse", "메뉴의 용도", "있지만 그 일을 못 함")]
 F = {k: S["fixed"][k]["planned"] for k, *_ in GATES}
 T2 = "틀린 답은 종류마다 막는 검사가 달랐다"
@@ -84,29 +84,37 @@ D2 = "직접 쓴 틀린 답 50개 중 막은 수. " + " ".join(f"{a} {c}: " + ",
 
 def grid(x0, y0, first, cw, rh, s, mobile):
     b = []
-    for j, (k, a, c) in enumerate(GATES):
-        x = x0 + first + j * cw + cw / 2
-        b += [t(x, y0 + 16, ("코드만" if k == "code" else "가드레일" if k == "classic" else "대조") if mobile else a, s, INK, "bold", "middle"), *([] if mobile and k == "code" else [t(x, y0 + 16 + s * 1.35, c.split()[0] if mobile else c, s - (0 if mobile else 1), MUTED, "normal", "middle")])]
+    if mobile:
+        for c0, c1, n in ((0, 0, "코드"), (1, 2, "가드레일"), (3, 4, "문장별 대조")):
+            b.append(t(x0 + first + (c0 + c1 + 1) * cw / 2, y0 + 14, n, s, INK, "bold", "middle"))
+        b += [t(x0 + first + (j + .5) * cw, y0 + 36, n, 13, MUTED, "normal", "middle") for j, n in ((1, "Classic"), (2, "Standard"), (3, "Haiku"), (4, "Opus"))]
+    else:
+        for j, (k, a, c) in enumerate(GATES):
+            b += [t(x0 + first + (j + .5) * cw, y0 + 16, a, s, INK, "bold", "middle"), t(x0 + first + (j + .5) * cw, y0 + 16 + s * 1.35, c, s - 1, MUTED, "normal", "middle")]
     y = y0 + 48
     for kk, n, ex in KINDS:
-        b += [t(x0, y + (rh / 2 + 5 if mobile else rh / 2 - 2), n, s + (0 if mobile else 2), INK, "bold")] + ([] if mobile else [t(x0, y + rh / 2 + 18, ex, s - 1, MUTED)])
+        if mobile:
+            two = {"menu": ("없는", "메뉴"), "value": ("틀린", "숫자"), "flip": ("된다↔", "안 된다"), "extra": ("지어낸", "말"), "misuse": ("메뉴의", "용도")}[kk]
+            b += [t(x0, y + rh / 2 - 3, two[0], s, INK, "bold"), t(x0, y + rh / 2 + 14, two[1], s, INK, "bold")]
+        else:
+            b += [t(x0, y + rh / 2 - 2, n, s + 2, INK, "bold"), t(x0, y + rh / 2 + 18, ex, s - 1, MUTED)]
         for j, (k, *_) in enumerate(GATES):
             v, tot = F[k]["bad"]["by"][kk]
             tone = "ok" if v / tot >= .8 else "mid" if v / tot >= .4 else "no"
             b += [box(x0 + first + j * cw + 3, y + 3, cw - 6, rh - 6, TONE[tone][1], TONE[tone][0], 1.6, 8), t(x0 + first + j * cw + cw / 2, y + rh / 2 + 6, f"{v}/{tot}", s + 2, TONE[tone][0], "bold", "middle")]
         y += rh
     y += 10
-    for side, n, col in (("bad", "막은 틀린 답" if not mobile else "막음", GREEN), ("good", "잘못 막은 맞는 답" if not mobile else "잘못 막음", RED)):
+    for side, n, col in (("bad", "막은 틀린 답" if not mobile else "막음", GREEN), ("good", "잘못 막은 맞는 답" if not mobile else "오차단", RED)):
         b.append(t(x0, y + 24, n, s + (0 if mobile else 2), col, "bold"))
         b += [t(x0 + first + j * cw + cw / 2, y + 25, f"{F[k][side]['block']}/50", s + (2 if mobile else 5), col, "bold", "middle") for j, (k, *_) in enumerate(GATES)]
         y += 36
     return b, y
 
 
-g_, y = grid(28, 92, 224, 170, 58, 16, False)
-save("replycheck-kinds.svg", 960, y + 16, T2, D2, heads(T2, "직접 쓴 답 100개. 칸은 막은 수/전체. Guardrails Classic 등급은 한국어를 지원하지 않아 참고값", False) + g_)
-g_, y = grid(12, 72, 100, 60, 46, 14, True)
-save("replycheck-kinds-mobile.svg", 360, y + 12, T2, D2, heads("종류마다 막는 검사가 달랐다", "칸은 막은 수/전체. Classic은 한국어 미지원", True) + g_)
+g_, y = grid(28, 92, 204, 140, 58, 16, False)
+save("replycheck-kinds.svg", 960, y + 16, T2, D2, heads(T2, "직접 쓴 답 100개. 칸은 막은 수/전체. Guardrails Classic은 한국어를 지원하지 않아 참고값", False) + g_)
+g_, y = grid(12, 72, 60, 55.4, 48, 14, True)
+save("replycheck-kinds-mobile.svg", 360, y + 12, T2, D2, heads("종류마다 막는 검사가 달랐다", "막은 수/전체. Classic은 한국어 미지원", True) + g_)
 
 # ---- 3. 맞는 답이 막힌 까닭
 W, A = S["block_reasons"], S["added"]["opus"]

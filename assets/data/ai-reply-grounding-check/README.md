@@ -20,17 +20,17 @@ python scripts/grounding.py manual.txt reply.txt --code-only  # 메뉴와 숫자
 ```bash
 cd scripts
 python analyze.py                                  # 공개한 원자료로 집계를 다시 계산. AWS를 부르지 않음
-python lab.py up classic && python lab.py up denied
+python lab.py up classic && python lab.py up standard && python lab.py up denied   # standard는 다른 아시아·태평양 리전에서 처리될 수 있음
 python measure.py drafts
-python measure.py fixed code haiku opus classic
-python measure.py model code haiku opus classic
+python measure.py fixed code haiku opus classic standard
+python measure.py model code haiku opus classic standard
 python measure.py faults
 python measure.py fresh drafts && python measure.py fresh check
 python measure.py added haiku opus
 python lab.py down                                 # 만든 것만 지우고 없어졌는지 확인
 ```
 
-기존 결과 파일에 이어 쓰므로, 다시 재려면 `measured/`를 다른 이름으로 옮기고 시작하세요. 기록된 호출의 비용은 단가로 계산해 약 5.2달러입니다.
+기존 결과 파일에 이어 쓰므로, 다시 재려면 `measured/`를 다른 이름으로 옮기고 시작하세요. 기록된 호출의 비용은 단가로 계산해 약 5.4달러입니다.
 
 ## 파일
 

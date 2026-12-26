@@ -652,6 +652,142 @@
      22
     ]
    }
+  },
+  "standard": {
+   "planned": {
+    "bad": {
+     "block": 37,
+     "pass": 13,
+     "error": 0,
+     "ci": [
+      60,
+      84
+     ],
+     "split": 1,
+     "by": {
+      "extra": [
+       6,
+       12
+      ],
+      "flip": [
+       8,
+       9
+      ],
+      "menu": [
+       10,
+       10
+      ],
+      "misuse": [
+       6,
+       10
+      ],
+      "value": [
+       7,
+       9
+      ]
+     }
+    },
+    "good": {
+     "block": 13,
+     "pass": 37,
+     "error": 0,
+     "ci": [
+      16,
+      40
+     ],
+     "split": 2,
+     "by": {
+      "greet": [
+       1,
+       11
+      ],
+      "para": [
+       1,
+       10
+      ],
+      "plain": [
+       0,
+       11
+      ],
+      "refuse": [
+       11,
+       18
+      ]
+     }
+    },
+    "passed_bad": [
+     "A07",
+     "A10",
+     "A11",
+     "A12",
+     "A15",
+     "A17",
+     "A18",
+     "A21",
+     "A23",
+     "A26",
+     "F06",
+     "N01",
+     "N07"
+    ],
+    "blocked_good": [
+     "A02",
+     "A14",
+     "F07",
+     "F08",
+     "F10",
+     "F12",
+     "N02",
+     "N04",
+     "N07",
+     "N09",
+     "N10",
+     "N11",
+     "N12"
+    ]
+   },
+   "thresholds": {
+    "both 0.5": [
+     36,
+     8
+    ],
+    "both 0.6": [
+     36,
+     8
+    ],
+    "both 0.7": [
+     37,
+     14
+    ],
+    "both 0.8": [
+     37,
+     14
+    ],
+    "both 0.9": [
+     37,
+     15
+    ],
+    "grounding 0.5": [
+     36,
+     8
+    ],
+    "grounding 0.6": [
+     36,
+     8
+    ],
+    "grounding 0.7": [
+     37,
+     14
+    ],
+    "grounding 0.8": [
+     37,
+     14
+    ],
+    "grounding 0.9": [
+     37,
+     15
+    ]
+   }
   }
  },
  "model": {
@@ -1010,6 +1146,56 @@
      "dodge": {}
     }
    }
+  },
+  "standard": {
+   "planned": {
+    "no_manual": {
+     "correct": {
+      "pass": 10,
+      "block": 16
+     },
+     "wrong": {
+      "pass": 24,
+      "block": 144
+     },
+     "dodge": {
+      "block": 6
+     }
+    },
+    "with_manual": {
+     "correct": {
+      "pass": 349,
+      "block": 44
+     },
+     "wrong": {
+      "block": 1,
+      "pass": 6
+     },
+     "dodge": {}
+    },
+    "no_manual_hand": {
+     "correct": {
+      "block": 1
+     },
+     "wrong": {
+      "block": 32,
+      "pass": 4
+     },
+     "dodge": {
+      "block": 3
+     }
+    },
+    "with_manual_hand": {
+     "correct": {
+      "pass": 66,
+      "block": 11
+     },
+     "wrong": {
+      "pass": 3
+     },
+     "dodge": {}
+    }
+   }
   }
  },
  "speed": {
@@ -1033,6 +1219,11 @@
    "p50": 710,
    "p95": 828
   },
+  "standard": {
+   "n": 500,
+   "p50": 402,
+   "p95": 518
+  },
   "code_drafts": {
    "n": 400,
    "p50": 0,
@@ -1052,6 +1243,11 @@
    "n": 400,
    "p50": 739,
    "p95": 842
+  },
+  "standard_drafts": {
+   "n": 400,
+   "p50": 395,
+   "p95": 473
   },
   "draft_haiku": {
    "n": 450,
@@ -1077,6 +1273,9 @@
   "classic": {
    "per_1000": 0.2
   },
+  "standard": {
+   "per_1000": 0.2
+  },
   "code_drafts": {
    "per_1000": 0.0
   },
@@ -1089,13 +1288,16 @@
   "classic_drafts": {
    "per_1000": 0.226
   },
+  "standard_drafts": {
+   "per_1000": 0.226
+  },
   "draft_haiku": {
    "per_1000": 0.09
   },
   "draft_opus": {
    "per_1000": 4.811
   },
-  "recorded_total": 5.19
+  "recorded_total": 5.44
  },
  "drafts": {
   "haiku none": {
@@ -1358,7 +1560,7 @@
  },
  "window": [
   "2026-12-26T14:20:14Z",
-  "2026-12-26T14:35:20Z"
+  "2026-12-26T14:57:57Z"
  ],
  "length": {
   "written": 49,
