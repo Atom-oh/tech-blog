@@ -86,6 +86,12 @@ class CheckAutostart(unittest.TestCase):
         self.put("/run/systemd/transient/docker-abc.scope", "[Scope]\n"); self.put("/run/systemd/transient/docker-abc.scope.d/50-x.conf", "[Scope]\nMemoryMax=1G\n"); self.put("/etc/systemd/system/init.scope.d/x.conf", "[Unit]\nWants=x.service\n"); i = self.check()
         self.assertNotIn("docker-abc.scope", i); self.assertEqual(i["init.scope"]["settings"][0]["origin"], OUT)
 
+    def test_a_long_home_folder_cannot_make_a_command_endless(self):
+        home = "/home/" + "/".join(["h" * 200] * 15); self.put("/etc/passwd", f"root:x:0:0::/root:/bin/bash\no:x:1001:1001::{home}:/bin/bash\n")
+        for n, c in (("a", "%h" * 8000), ("b", "$HOME" * 3000)): self.put(f"{home}/.config/systemd/user/{n}.service", UNIT.format("/bin/bash " + c))
+        t = time.monotonic(); i = self.check(); self.assertLess(time.monotonic() - t, 10)
+        for n in "ab": self.assertIn("너무 길어", i[f"{n}.service"]["runs"][0]["note"])
+
     def test_every_generator_folder_is_listed(self):
         paths = [f"{b}/{k}-{g}/x" for b in ("/etc/systemd", "/usr/lib/systemd") for k in ("system", "user") for g in ("generators", "environment-generators")]
         for p in paths: self.put(p, "x")

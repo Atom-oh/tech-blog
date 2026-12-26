@@ -130,14 +130,17 @@ class Check:
 
     def command(self, text, *args, **kw):
         """One entry the parser stumbles over becomes "unknown"; it must not end the report."""
-        if len(text) > 16384: return [{"path": text.strip()[:120], "origin": UNK, "note": "명령이 너무 길어 해석하지 않음", "modified": ""}]
         try: return self.parse(text, *args, **kw)
+        except OverflowError: return [{"path": text.strip()[:120], "origin": UNK, "note": "명령이 너무 길어 해석하지 않음", "modified": ""}]
         except Exception as e: return [{"path": text.strip()[:120], "origin": UNK, "note": f"명령을 해석하다 오류({type(e).__name__})", "modified": ""}]
 
     def parse(self, text, home, trusted, shell=False):
         """Files one command line runs. `trusted`: the text itself comes from an unchanged package file."""
-        text = text.strip().replace("%%", "\0"); text = text.replace("%h", home or "/root")
-        if home: text = re.sub(r"(?<![\w/])~(?=/)|\$\{?HOME\}?", lambda _: home, text)
+        def short(t):      # checked again after each expansion: a long home folder makes a short command long
+            if len(t) > 16384: raise OverflowError
+            return t
+        text = short(text).strip().replace("%%", "\0"); text = short(text.replace("%h", home or "/root"))
+        if home: text = re.sub(r"(?<![\w/])~(?=/)|\$\{?HOME\}?", lambda _: home, text); short(text)
         def unknown(note, path=""): return [{"path": path or text.replace("\0", "%")[:120], "origin": UNK, "note": note, "modified": ""}]
         at = False
         if not shell:
