@@ -1,6 +1,7 @@
 ---
 title: "버전 한 줄로 끝내는 AZ 순차 배포와 되돌리기: kro로 묶은 앱"
-date: 2026-12-25
+date: 2026-12-26
+order: 5
 description: "서비스 2개와 AZ 3개로 나눈 앱을 kro 리소스 하나로 묶고 버전 한 줄만 바꿔 배포했습니다. 서울의 EKS에서 canary 뒤 AZ가 하나씩 올라가고, 나쁜 버전이 되돌려지고, 배포 중에 Spot 노드 3대를 회수해도 이어지는지 쟀습니다. 원안과의 비교와 도중에 찾은 결함도 적습니다."
 tags: kubernetes, eks, kro, canary, argo-rollouts, karpenter, spot
 ---
@@ -9,7 +10,7 @@ tags: kubernetes, eks, kro, canary, argo-rollouts, karpenter, spot
 
 <p class="lead">서비스 2개를 가용 영역(AZ) 3개에 나눠 띄우면 Deployment가 6개입니다. 새 버전을 낼 때마다 여섯 곳을 고치고, 한 AZ를 올린 뒤 괜찮은지 보고, 다음 AZ로 넘어가야 할까요? 이 글에서는 앱 전체를 리소스 <strong>하나</strong>로 묶고, 버전 <strong>한 줄</strong>만 바꾸면 안에서 canary(새 버전을 조금만 띄워 먼저 시험하는 Pod)를 거쳐 AZ를 하나씩 올리게 만들었습니다. 나쁜 버전을 넣어 되돌아오는지도 확인했습니다.</p>
 
-<div class="callout"><strong>먼저 결론</strong>앱 전체가 리소스 하나로 배포됐습니다. 서울의 EKS에서 버전 한 줄을 바꾸자 <strong>3회 모두 canary → AZ a → b → c 순서로 올라갔고 실패한 요청은 0건</strong>이었습니다. 요청의 20%가 실패하는 버전은 6회 모두 되돌려졌습니다. canary에서 걸리면 약 30초, AZ a까지 올라간 뒤 걸리면 약 2분이고, 그사이 회차마다 73~228건이 실패했습니다. 배포 중에 Spot 노드 3대를 회수하고 직접 만든 제어기 두 개를 죽여도 4회 모두 이어서 끝났습니다. 실패는 결함이 있던 첫 회차의 139건(0.083%)뿐이고, 결함을 고친 뒤 3회는 0건입니다. 1편 저장소의 원안은 로컬 시험(kind)에서 <strong>매니페스트를 통째로 바꿔 넣으면 세 AZ가 한꺼번에 바뀌었고, 배포를 맡은 Job이 죽으면 절반에서 멈췄습니다.</strong></div>
+<div class="callout"><strong>먼저 결론</strong>앱 전체가 리소스 하나로 배포됐습니다. 서울의 EKS에서 버전 한 줄을 바꾸자 <strong>3회 모두 canary → AZ a → b → c 순서로 올라갔고 실패한 요청은 0건</strong>이었습니다. 요청의 20%가 실패하는 버전은 6회 모두 되돌려졌습니다. canary에서 걸리면 약 30초, AZ a까지 올라간 뒤 걸리면 약 2분이고, 그사이 회차마다 73~228건이 실패했습니다. 배포 중에 Spot 노드 3대를 회수하고 직접 만든 제어기 두 개를 죽여도 4회 모두 이어서 끝났습니다. 실패는 결함이 있던 첫 회차의 139건(0.083%)뿐이고, 결함을 고친 뒤 3회는 0건입니다. <a href="../eks-all-spot-stability/">1편</a> 저장소의 원안은 로컬 시험(kind)에서 <strong>매니페스트를 통째로 바꿔 넣으면 세 AZ가 한꺼번에 바뀌었고, 배포를 맡은 Job이 죽으면 절반에서 멈췄습니다.</strong></div>
 
 <nav class="toc" markdown="1">
 
@@ -30,13 +31,13 @@ tags: kubernetes, eks, kro, canary, argo-rollouts, karpenter, spot
 
 </nav>
 
-이 글은 [1편](../eks-all-spot-stability/)의 예매 앱을 이어받습니다. 조회와 예매 두 서비스를 AZ마다 따로 두고 전부 Spot에 올린 구성입니다. [2편](../eks-locality-network-cost/)에서 비용과 대가를 잰 같은 AZ 라우팅과 AZ별 증설, 4편에서 만든 회수 정책도 묶음에 들어갑니다. kro의 설치와 권한, 관리형 kro의 수명주기는 [관리형 kro를 다룬 글](../eks-capabilities-kro/)에서 다뤘으므로 여기서는 반복하지 않습니다. 이 글의 시험은 모두 클러스터에 **직접 설치한 kro 0.10.0**으로 했습니다.
+이 글은 [1편](../eks-all-spot-stability/)의 예매 앱을 이어받습니다. 조회와 예매 두 서비스를 AZ마다 따로 두고 전부 Spot에 올린 구성입니다. [2편](../eks-locality-network-cost/)에서 비용과 대가를 잰 같은 AZ 라우팅과 AZ별 증설, [4편](../eks-crd-controller/)에서 만든 회수 정책도 묶음에 들어갑니다. kro의 설치와 권한, 관리형 kro의 수명주기는 [관리형 kro를 다룬 글](../eks-capabilities-kro/)에서 다뤘으므로 여기서는 반복하지 않습니다. 이 글의 시험은 모두 클러스터에 **직접 설치한 kro 0.10.0**으로 했습니다.
 
 <h2 id="case">1. 예시: 버전 하나를 바꾸려고 고치는 여섯 곳</h2>
 
-1편은 AZ 하나가 끊겨도 나머지가 버티도록 Deployment를 AZ마다 나눴습니다. 나눈 덕분에 새 버전도 AZ 하나씩 올릴 수 있습니다. 나쁜 버전이 나가도 AZ 하나에서 멈출 수 있으니 좋은 구조입니다.
+[1편](../eks-all-spot-stability/)은 AZ 하나가 끊겨도 나머지가 버티도록 Deployment를 AZ마다 나눴습니다. 나눈 덕분에 새 버전도 AZ 하나씩 올릴 수 있습니다. 나쁜 버전이 나가도 AZ 하나에서 멈출 수 있으니 좋은 구조입니다.
 
-대신 손이 갑니다. 1편의 매니페스트에는 같은 버전이 서비스 2개 × AZ 3개, 여섯 번 적혀 있습니다. 배포하는 사람은 이렇게 움직여야 합니다.
+대신 손이 갑니다. [1편](../eks-all-spot-stability/)의 매니페스트에는 같은 버전이 서비스 2개 × AZ 3개, 여섯 번 적혀 있습니다. 배포하는 사람은 이렇게 움직여야 합니다.
 
 1. canary Pod를 새 버전으로 띄우고 오류를 봅니다.
 2. AZ a의 조회와 예매를 고치고, Pod가 다 바뀔 때까지 기다린 뒤 또 오류를 봅니다.
@@ -84,14 +85,14 @@ kro는 이것을 리소스 23개로 펼칩니다.
   <figcaption>리소스마다 값을 정하는 주체를 함께 적었습니다. 한 값을 둘이 고치는 곳은 없습니다. <a href="../assets/eks-kro-zonal-rollout-bundle.svg">데스크톱 그림 확대</a> · <a href="../assets/eks-kro-zonal-rollout-bundle-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-묶음에서 가장 신경 쓴 것은 **필드마다 고치는 주체를 하나로** 두는 일입니다. kro는 자기가 적은 필드가 바뀌면 되돌립니다. 그래서 다른 제어기가 고칠 값은 처음부터 적지 않았습니다. Deployment에는 `replicas`가 없습니다. KEDA(지표를 보고 Pod 수를 정하는 도구)가 만든 HPA(Pod 수를 자동으로 조절하는 Kubernetes 기능)의 몫이기 때문입니다. PDB(동시에 빠져도 되는 Pod 수를 정하는 규칙)도 묶음에 없습니다. 회수 중에 값이 바뀌므로, 4편에서 만든 `ReclaimPolicy`의 제어기가 만들고 고칩니다. 이 제어기는 Spot 회수 통지를 받으면 다른 노드에 임시 Pod를 먼저 띄우고, 준비되면 떠날 노드의 Pod를 내보냅니다.
+묶음에서 가장 신경 쓴 것은 **필드마다 고치는 주체를 하나로** 두는 일입니다. kro는 자기가 적은 필드가 바뀌면 되돌립니다. 그래서 다른 제어기가 고칠 값은 처음부터 적지 않았습니다. Deployment에는 `replicas`가 없습니다. KEDA(지표를 보고 Pod 수를 정하는 도구)가 만든 HPA(Pod 수를 자동으로 조절하는 Kubernetes 기능)의 몫이기 때문입니다. PDB(동시에 빠져도 되는 Pod 수를 정하는 규칙)도 묶음에 없습니다. 회수 중에 값이 바뀌므로, [4편](../eks-crd-controller/)에서 만든 `ReclaimPolicy`의 제어기가 만들고 고칩니다. 이 제어기는 Spot 회수 통지를 받으면 다른 노드에 임시 Pod를 먼저 띄우고, 준비되면 떠날 노드의 Pod를 내보냅니다.
 
-`ReclaimPolicy`가 꼭 있어야 하는 것은 아닙니다. 1편에서 이런 제어기와 Karpenter(노드를 자동으로 띄우고 지우는 도구)의 기본 처리는 미리 정한 기준으로 차이가 없었습니다. 여기서는 두 가지 때문에 넣었습니다. 회수가 진행 중인지를 리소스의 상태로 읽을 수 있고, 제어기 여럿을 한 묶음에 넣을 때 생기는 문제를 볼 수 있습니다. 4편의 제어기도 원리를 배우려고 만든 것이라 운영에 그대로 쓰지 마세요.
+`ReclaimPolicy`가 꼭 있어야 하는 것은 아닙니다. [1편](../eks-all-spot-stability/)에서 이런 제어기와 Karpenter(노드를 자동으로 띄우고 지우는 도구)의 기본 처리는 미리 정한 기준으로 차이가 없었습니다. 여기서는 두 가지 때문에 넣었습니다. 회수가 진행 중인지를 리소스의 상태로 읽을 수 있고, 제어기 여럿을 한 묶음에 넣을 때 생기는 문제를 볼 수 있습니다. [4편](../eks-crd-controller/)의 제어기도 원리를 배우려고 만든 것이라 운영에 그대로 쓰지 마세요.
 
 관리형 kro 글에서는 큐와 테이블도 함께 묶었지만, 여기서는 일부러 뺐습니다.
 
 - **DynamoDB 테이블:** 앱을 지워도 예매 기록은 남아야 합니다.
-- **회수 통지를 받는 큐와 IAM 역할:** 클러스터 밖의 AWS 리소스와 권한이라 1편처럼 Terraform에 둡니다.
+- **회수 통지를 받는 큐와 IAM 역할:** 클러스터 밖의 AWS 리소스와 권한이라 [1편](../eks-all-spot-stability/)처럼 Terraform에 둡니다.
 - **NodePool(Karpenter가 띄울 노드의 조건):** 여러 앱이 함께 쓰는 것이라 앱 하나의 수명을 따르면 안 됩니다.
 
 <h2 id="order">3. 순서: 묶기만 하면 세 AZ가 한꺼번에 바뀐다</h2>
@@ -122,12 +123,12 @@ Spot 회수가 진행 중이면(`ReclaimPolicy`의 상태로 압니다) 다음 A
 
 <h2 id="state">4. 상태: AZ별 버전을 적는 자리</h2>
 
-1편의 저장소에는 재지 않은 원안이 하나 있었습니다. canary의 마지막 단계로 도는 Job이 앱 리소스의 `spec.rollout.versions`를 AZ마다 고치는 방식입니다. 코드를 읽어 보니 두 가지가 걸렸습니다.
+[1편](../eks-all-spot-stability/)의 저장소에는 재지 않은 원안이 하나 있었습니다. canary의 마지막 단계로 도는 Job이 앱 리소스의 `spec.rollout.versions`를 AZ마다 고치는 방식입니다. 코드를 읽어 보니 두 가지가 걸렸습니다.
 
 - **Job이 도중에 죽으면** 남은 AZ를 올리거나 되돌릴 주체가 없습니다. 되돌리는 코드도 그 Job 안에 있습니다.
 - **AZ별 버전이 `spec`에 있습니다.** `spec`은 사람이 적는 곳이라, 매니페스트를 통째로 바꿔 넣으면 도구가 적어 둔 값이 지워집니다.
 
-수정안은 이 값을 `ZoneRollout`의 `status`로 옮긴 것입니다. 4편에서 확인한 "행동하기 전에 status에 적기"와 같은 원리입니다.
+수정안은 이 값을 `ZoneRollout`의 `status`로 옮긴 것입니다. [4편](../eks-crd-controller/#status)에서 확인한 "행동하기 전에 status에 적기"와 같은 원리입니다.
 
 | | 원안 O | 수정안 N |
 |---|---|---|
@@ -198,7 +199,7 @@ Spot 회수가 진행 중이면(`ReclaimPolicy`의 상태로 압니다) 다음 A
 | 정상 버전 | 3 | 228~288초 | **0** / 478,200 |
 | canary에서 드러나는 나쁜 버전 | 3 | 30~31초에 되돌림 | 164~228건(0.9~1.1%) |
 | AZ에서 드러나는 나쁜 버전 | 3 | 118~128초에 되돌림 | 73~227건(0.1~0.3%) |
-| 배포 중 Spot 노드 3대 회수, 제어기 강제 삭제(4편 제어기를 고치기 전) | 1 | 274초 | 139 / 166,800(0.083%) |
+| 배포 중 Spot 노드 3대 회수, 제어기 강제 삭제([4편](../eks-crd-controller/) 제어기를 고치기 전) | 1 | 274초 | 139 / 166,800(0.083%) |
 | 같은 시험(고친 뒤) | 3 | 255~340초 | **0** / 560,400 |
 
 **처음 배포**는 `SpotApp` 하나를 넣은 때부터 앱 Pod 17개가 모두 준비될 때까지입니다. 그 사이에 Karpenter가 Spot 노드를 새로 띄웁니다.
@@ -220,7 +221,7 @@ successCondition: len(result) > 0 && result[0] <= 0.02
 failureCondition: len(result) == 0 || result[0] > 0.02   # 요청을 받지 않은 canary는 통과시키지 않는다
 ```
 
-**kro가 회수용 임시 Pod를 계속 지웠습니다.** 4편의 제어기는 회수될 Pod의 자리를 먼저 만들려고 임시 Deployment를 띄웁니다. 이때 원래 Deployment의 라벨을 모두 복사했는데, 그 안에 kro가 "이 묶음의 일부"라고 붙인 라벨(`applyset.kubernetes.io/part-of`)이 있었습니다. kro는 자기 목록에 없는데 자기 라벨이 붙은 리소스를 지웁니다. 제어기는 만들고 kro는 지우는 일이 되풀이됐습니다. EKS의 첫 회수에서 찾았고, Pod를 고르는 데 쓰는 라벨만 복사하게 고친 뒤 kind에서 같은 상황을 만들어 전후를 비교했습니다.
+**kro가 회수용 임시 Pod를 계속 지웠습니다.** [4편](../eks-crd-controller/#traps)의 제어기는 회수될 Pod의 자리를 먼저 만들려고 임시 Deployment를 띄웁니다. 이때 원래 Deployment의 라벨을 모두 복사했는데, 그 안에 kro가 "이 묶음의 일부"라고 붙인 라벨(`applyset.kubernetes.io/part-of`)이 있었습니다. kro는 자기 목록에 없는데 자기 라벨이 붙은 리소스를 지웁니다. 제어기는 만들고 kro는 지우는 일이 되풀이됐습니다. EKS의 첫 회수에서 찾았고, Pod를 고르는 데 쓰는 라벨만 복사하게 고친 뒤 kind에서 같은 상황을 만들어 전후를 비교했습니다.
 
 | kind, 노드 1대 회수 | 임시 Deployment를 만든 횟수 | 회수가 걸린 시간 | 그 AZ의 최소 Ready(정상 5) |
 |---|---:|---:|---:|
@@ -260,7 +261,7 @@ v4-late refused: zone a: 25.0% errors
 - **kro, Argo Rollouts, KEDA가 죽는 경우는 재지 않았습니다.** 강제로 죽인 것은 직접 만든 제어기 두 개입니다.
 - **걸린 시간은 이 구성의 값입니다.** canary와 AZ별 관찰 시간, 노드를 새로 띄우는지에 따라 달라집니다. 정상 버전 3회도 228초에서 288초까지 벌어졌습니다.
 - **Spot 노드를 전부 회수하지는 않았습니다.** 한 번에 3대(AZ마다 1대)입니다. AZ 장애와 배포가 겹치는 경우도 재지 않았습니다.
-- **3편의 내용은 들어 있지 않습니다.** 부하가 늘 때 무엇을 늘릴지는 3편에서 다룰 주제이고, 이 묶음은 1편의 신호(Pod당 처리 중인 요청)를 그대로 씁니다. 배포 중에 부하가 급증하는 경우는 재지 않았습니다.
+- **[3편](../eks-scaling-signals/)의 내용은 들어 있지 않습니다.** 부하가 늘 때 무엇을 늘릴지는 3편에서 다룬 주제이고, 이 묶음은 [1편](../eks-all-spot-stability/)의 신호(Pod당 처리 중인 요청)를 그대로 씁니다. 배포 중에 부하가 급증하는 경우는 재지 않았습니다.
 
 <h2 id="lab">11. 직접 해 보기</h2>
 
@@ -287,6 +288,8 @@ python3 run.py N late-bad 1      # AZ에 올라간 뒤 드러나는 나쁜 버�
 - [Kubernetes API 규약: spec과 status](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#spec-and-status)
 - [AWS: 가용 영역 단위로 나눈 서비스](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/zonal-services.html)
 - [AWS FIS: Spot 중단 액션](https://docs.aws.amazon.com/fis/latest/userguide/fis-actions-reference.html)
+- [4편: 재시작해도 하던 일을 잇는 CRD와 controller](../eks-crd-controller/)
+- [3편: EKS 증설 신호와 병목: CPU, DB 연결, 검색 노드](../eks-scaling-signals/)
 - [2편: EKS 같은 AZ 라우팅의 비용 절감과 대가](../eks-locality-network-cost/)
 - [1편: 앱 전체를 Spot으로 운영하는 EKS의 안정성](../eks-all-spot-stability/)
 - [EKS의 관리형 kro 실측](../eks-capabilities-kro/)

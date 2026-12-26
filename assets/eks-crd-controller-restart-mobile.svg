@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 650" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
+<title>제어기를 죽인 뒤의 Ready Pod 수</title>
+<desc>리더를 강제로 죽인 두 회차. 1편 제어기는 이어받은 뒤 Ready Pod가 6개까지 줄었고, 새 제어기는 9개를 지켰다. 새 자리는 통지 30초 뒤에 열린다.</desc>
+<defs><marker id="m-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f6b5f"/></marker><marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f5d8a"/></marker><marker id="m-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker><marker id="m-ochre" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a6d2f"/></marker><marker id="m-white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686a63"/></marker></defs>
+<rect width="360" height="650" rx="16" fill="#faf9f6"/>
+<text x="16" y="40" font-size="15.5" fill="#b44824" font-weight="bold" text-anchor="start">G · 옮긴 수를 메모리에 둔 1편 제어기</text>
+<text x="16" y="59" font-size="12.5" fill="#55574f" text-anchor="start">초과 축출 3개 · 가장 적을 때 6개</text>
+<path d="M38 260.0H344" stroke="#dcdad2" stroke-width="1"/>
+<text x="30" y="264.0" font-size="12" fill="#686a63" text-anchor="end">0</text>
+<path d="M38 224.4H344" stroke="#dcdad2" stroke-width="1"/>
+<text x="30" y="228.375" font-size="12" fill="#686a63" text-anchor="end">3</text>
+<path d="M38 188.8H344" stroke="#dcdad2" stroke-width="1"/>
+<text x="30" y="192.75" font-size="12" fill="#686a63" text-anchor="end">6</text>
+<path d="M38 153.1H344" stroke="#8a8c84" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="30" y="157.125" font-size="12" fill="#686a63" text-anchor="end">9</text>
+<path d="M38 117.5H344" stroke="#dcdad2" stroke-width="1"/>
+<text x="30" y="121.5" font-size="12" fill="#686a63" text-anchor="end">12</text>
+<path d="M38 81.9H344" stroke="#dcdad2" stroke-width="1"/>
+<text x="30" y="85.875" font-size="12" fill="#686a63" text-anchor="end">15</text>
+<text x="38.0" y="278" font-size="12" fill="#686a63" text-anchor="middle">0초</text>
+<text x="81.71428571428572" y="278" font-size="12" fill="#686a63" text-anchor="middle"></text>
+<text x="125.42857142857143" y="278" font-size="12" fill="#686a63" text-anchor="middle">20초</text>
+<text x="169.14285714285714" y="278" font-size="12" fill="#686a63" text-anchor="middle"></text>
+<text x="212.85714285714286" y="278" font-size="12" fill="#686a63" text-anchor="middle">40초</text>
+<text x="256.57142857142856" y="278" font-size="12" fill="#686a63" text-anchor="middle"></text>
+<text x="300.2857142857143" y="278" font-size="12" fill="#686a63" text-anchor="middle">60초</text>
+<text x="344.0" y="278" font-size="12" fill="#686a63" text-anchor="middle"></text>
+<path d="M38.0 153.1H40.7V153.1H43.2V141.2H43.2V129.4H44.3V141.2H51.9V129.4H89.8V141.2H92.0V153.1H106.8V165.0H109.1V176.9H152.3V188.8H172.9V176.9H173.2V165.0H173.3V153.1H173.4V141.2H173.4V129.4H173.5V117.5H173.6V105.6H173.6V93.8H175.4V105.6H175.4V117.5H175.4V129.4H175.4V141.2H175.4V153.1H344.0L344.0 260.0L38.0 260.0Z" fill="#f6e7de"/>
+<path d="M38.0 153.1H40.7V153.1H43.2V141.2H43.2V129.4H44.3V141.2H51.9V129.4H89.8V141.2H92.0V153.1H106.8V165.0H109.1V176.9H152.3V188.8H172.9V176.9H173.2V165.0H173.3V153.1H173.4V141.2H173.4V129.4H173.5V117.5H173.6V105.6H173.6V93.8H175.4V105.6H175.4V117.5H175.4V129.4H175.4V141.2H175.4V153.1H344.0" fill="none" stroke="#b44824" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M101.7 70V260" stroke="#262724" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="106.73542857142857" y="250" font-size="12.5" fill="#262724" font-weight="bold" text-anchor="start">강제 종료</text>
+<path d="M170.0 70V260" stroke="#262724" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="174.9734285714286" y="250" font-size="12.5" fill="#262724" font-weight="bold" text-anchor="start">새 자리 열림</text>
+<text x="16" y="336" font-size="15.5" fill="#3f6b5f" font-weight="bold" text-anchor="start">P · 잃을 Pod를 먼저 적는 새 제어기</text>
+<text x="16" y="355" font-size="12.5" fill="#55574f" text-anchor="start">초과 축출 0개 · 가장 적을 때 9개</text>
+<path d="M38 556.0H344" stroke="#dcdad2" stroke-width="1"/>
+<text x="30" y="560.0" font-size="12" fill="#686a63" text-anchor="end">0</text>
+<path d="M38 520.4H344" stroke="#dcdad2" stroke-width="1"/>
+<text x="30" y="524.375" font-size="12" fill="#686a63" text-anchor="end">3</text>
+<path d="M38 484.8H344" stroke="#dcdad2" stroke-width="1"/>
+<text x="30" y="488.75" font-size="12" fill="#686a63" text-anchor="end">6</text>
+<path d="M38 449.1H344" stroke="#8a8c84" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="30" y="453.125" font-size="12" fill="#686a63" text-anchor="end">9</text>
+<path d="M38 413.5H344" stroke="#dcdad2" stroke-width="1"/>
+<text x="30" y="417.5" font-size="12" fill="#686a63" text-anchor="end">12</text>
+<path d="M38 377.9H344" stroke="#dcdad2" stroke-width="1"/>
+<text x="30" y="381.875" font-size="12" fill="#686a63" text-anchor="end">15</text>
+<text x="38.0" y="574" font-size="12" fill="#686a63" text-anchor="middle">0초</text>
+<text x="81.71428571428572" y="574" font-size="12" fill="#686a63" text-anchor="middle"></text>
+<text x="125.42857142857143" y="574" font-size="12" fill="#686a63" text-anchor="middle">20초</text>
+<text x="169.14285714285714" y="574" font-size="12" fill="#686a63" text-anchor="middle"></text>
+<text x="212.85714285714286" y="574" font-size="12" fill="#686a63" text-anchor="middle">40초</text>
+<text x="256.57142857142856" y="574" font-size="12" fill="#686a63" text-anchor="middle"></text>
+<text x="300.2857142857143" y="574" font-size="12" fill="#686a63" text-anchor="middle">60초</text>
+<text x="344.0" y="574" font-size="12" fill="#686a63" text-anchor="middle"></text>
+<path d="M38.0 449.1H39.8V449.1H42.2V437.2H42.3V425.4H42.4V437.2H42.5V449.1H44.1V437.2H44.2V449.1H172.3V437.2H172.3V425.4H172.4V413.5H172.5V425.4H172.6V437.2H172.6V449.1H174.9V437.2H174.9V425.4H175.0V413.5H175.4V401.6H175.4V389.8H175.5V377.9H175.6V389.8H175.6V401.6H175.6V413.5H175.6V425.4H175.6V437.2H175.6V449.1H344.0L344.0 556.0L38.0 556.0Z" fill="#e7f2ec"/>
+<path d="M38.0 449.1H39.8V449.1H42.2V437.2H42.3V425.4H42.4V437.2H42.5V449.1H44.1V437.2H44.2V449.1H172.3V437.2H172.3V425.4H172.4V413.5H172.5V425.4H172.6V437.2H172.6V449.1H174.9V437.2H174.9V425.4H175.0V413.5H175.4V401.6H175.4V389.8H175.5V377.9H175.6V389.8H175.6V401.6H175.6V413.5H175.6V425.4H175.6V437.2H175.6V449.1H344.0" fill="none" stroke="#3f6b5f" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M53.6 366V556" stroke="#262724" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="58.64971428571428" y="546" font-size="12.5" fill="#262724" font-weight="bold" text-anchor="start">강제 종료</text>
+<path d="M169.2 366V556" stroke="#262724" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="174.18657142857145" y="546" font-size="12.5" fill="#262724" font-weight="bold" text-anchor="start">새 자리 열림</text>
+<text x="16" y="606" font-size="12.5" fill="#55574f" text-anchor="start">가로축: 통지부터의 시간</text>
+<text x="16" y="626" font-size="12.5" fill="#55574f" text-anchor="start">세로축: Ready Pod 수(원래 + 임시), 점선은 원하는 9개</text>
+</svg>

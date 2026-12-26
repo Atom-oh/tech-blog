@@ -50,6 +50,22 @@ class FrontMatterTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.parse("date: 2026-12-05\nupdated: 2026-12-01")
 
+    def test_order_defaults_to_zero_and_must_be_an_integer(self):
+        self.assertEqual(self.parse("date: 2026-12-01")["order"], 0)
+        self.assertEqual(self.parse("date: 2026-12-01\norder: 5")["order"], 5)
+        for bad in ("first", "1.5", ""):
+            with self.subTest(bad), self.assertRaises(SystemExit) as error:
+                self.parse(f"date: 2026-12-01\norder: {bad}")
+            self.assertIn("order must be an integer", str(error.exception))
+
+    def test_posts_sort_by_date_then_order_then_slug(self):
+        def post(slug, day, order=0):
+            return {"slug": slug, "date": build.datetime(2026, 12, day), "order": order}
+        posts = [post("a", 26, 5), post("z", 26, 3), post("m", 26, 4), post("b", 26), post("c", 26),
+                 post("old", 25, 9), post("new", 27)]
+        self.assertEqual([p["slug"] for p in build.newest_first(posts)],
+                         ["new", "a", "m", "z", "c", "b", "old"])
+
     def test_inline_structured_data_is_rejected(self):
         for body in ('<script type="application/ld+json">{}</script>',
                      '<div itemscope itemtype="https://schema.org/Article"></div>'):

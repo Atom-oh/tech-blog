@@ -240,7 +240,7 @@ trafficPolicy:
 <p>세 조건을 3회씩 쟀고 회차 사이의 차이는 0.2%p를 넘지 않았습니다. 끔에서는 요청이 처음부터 Pod 9개로 흩어져 AZ a의 Pod가 넘치지 않았습니다. 켬에서는 같은 AZ에 받을 Pod가 <strong>있기만 하면</strong> 바빠도 그쪽으로 갑니다. Kubernetes 문서도 이 방식은 "endpoint 과부하를 피하는 것이 사용자의 책임"이라고 적습니다. <a href="https://kubernetes.io/docs/reference/networking/virtual-ips/#comparison-with-service-kubernetes-io-topology-mode-auto">Kubernetes 문서</a> 용량으로만 보면 AZ a의 실패는 25%입니다. 400건 중 300건을 처리하고 100건이 넘치기 때문입니다. kube-proxy 경로의 75%는 이보다 훨씬 나쁘고, 그 이유는 뒤에서 봅니다.</p>
 <h3>AZ마다 따로 증설하기</h3>
 <p>AZ마다 Deployment를 나누고 KEDA로 각각 늘렸습니다. 신호는 그 AZ의 처리 중인 요청 수이고, 목표는 Pod당 7건입니다. Deployment 하나에 HPA(Pod 수를 자동으로 조절하는 Kubernetes 기능) 하나를 두면 이 문제가 풀리지 않습니다. 평균 사용률이 낮게 보이고, 늘어난 Pod가 다른 AZ에 뜰 수도 있기 때문입니다. EKS 모범 사례도 AZ마다 Deployment와 HPA를 두는 방법을 소개합니다. <a href="https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-networking.html">EKS 네트워크 비용 모범 사례</a></p>
-<p>sidecar 경로는 부하가 몰린 뒤 10~20초만 실패했고, 그 뒤로는 3회 모두 0%였습니다. 마지막 2분의 같은 AZ 비율은 100%였습니다. 회차 전체로는 응답의 0.3~0.5%(약 430~710건)가 다른 AZ에서 왔고, 모두 처음 2분에 나왔습니다. 이유는 확인하지 않았습니다. 앱 노드에 빈자리가 있어 Pod만 늘리면 됐던 경우입니다. 새 노드가 필요하면 더 걸립니다. 1편에서는 Karpenter가 노드를 만들기 시작한 뒤 첫 Pod가 준비되기까지 34초(중앙값)였습니다.</p>
+<p>sidecar 경로는 부하가 몰린 뒤 10~20초만 실패했고, 그 뒤로는 3회 모두 0%였습니다. 마지막 2분의 같은 AZ 비율은 100%였습니다. 회차 전체로는 응답의 0.3~0.5%(약 430~710건)가 다른 AZ에서 왔고, 모두 처음 2분에 나왔습니다. 이유는 확인하지 않았습니다. 앱 노드에 빈자리가 있어 Pod만 늘리면 됐던 경우입니다. 새 노드가 필요하면 더 걸립니다. <a href="../eks-all-spot-stability/">1편</a>에서는 Karpenter가 노드를 만들기 시작한 뒤 첫 Pod가 준비되기까지 34초(중앙값)였습니다.</p>
 <h3>kube-proxy에서는 늘려도 소용없던 이유</h3>
 <p>kube-proxy 경로도 Pod가 3개에서 5개로 늘었습니다. 그런데 실패율은 그대로였습니다.</p>
 <figure class="diagram" id="pods-figure">
@@ -260,7 +260,7 @@ trafficPolicy:
 <p><strong>75%라는 크기는 시험 조건에 많이 달려 있습니다.</strong> 이 클라이언트는 연결을 4,000개까지 붙들고, 앱은 넘치면 바로 거절합니다. Go 기본값처럼 연결을 2개만 남긴다면 새 연결을 자주 맺으므로 결과가 다를 수 있습니다. 그 경우는 재지 않았습니다. 다만 kube-proxy는 연결을 맺을 때만 Pod를 고르므로, <strong>연결을 오래 쓰는 클라이언트는 늘어난 Pod를 바로 쓰지 못합니다</strong>. 연결 풀을 크게 잡은 앱이나 gRPC처럼 연결 하나를 계속 쓰는 앱이 여기에 해당합니다. sidecar 없이 같은 AZ 라우팅을 켠다면 연결의 수명을 제한하거나, 클라이언트가 요청마다 Pod를 고르게 하세요. 이 두 방법도 재지 않았습니다.</p>
 <h2 id="istiod">5. istiod와 모니터링</h2>
 
-<p>앱의 통신만 AZ에 가두면 될까요? sidecar는 istiod와 연결을 유지하며 설정을 받고, Pod는 CoreDNS에 이름을 묻습니다. 1편처럼 istiod와 CoreDNS를 AZ마다 하나씩 두고 그 Service에도 같은 설정을 넣었습니다.</p>
+<p>앱의 통신만 AZ에 가두면 될까요? sidecar는 istiod와 연결을 유지하며 설정을 받고, Pod는 CoreDNS에 이름을 묻습니다. <a href="../eks-all-spot-stability/">1편</a>처럼 istiod와 CoreDNS를 AZ마다 하나씩 두고 그 Service에도 같은 설정을 넣었습니다.</p>
 <table>
 <thead>
 <tr>
@@ -401,12 +401,12 @@ trafficPolicy:
 <li><strong>kube-proxy 경로는 AZ별 증설 기준에 못 미쳤습니다.</strong> 연결 수명을 줄이면 나아지는지는 재지 않았습니다.</li>
 <li><strong>처음 10~20초의 실패는 증설로 없애지 못했습니다.</strong> 급증을 견디려면 AZ마다 여유 Pod가 있어야 합니다.</li>
 <li><strong>금액은 모두 계산입니다.</strong> 측정한 바이트에 공개 단가를 곱했고 청구서와 대조하지 않았습니다.</li>
-<li>AZ별 NAT와 단일 NAT, interface endpoint, IPv6, ambient mesh, <code>PreferSameNode</code>는 재지 않았습니다. AZ 하나를 끊는 시험은 1편에서 했으므로 다시 하지 않았습니다.</li>
+<li>AZ별 NAT와 단일 NAT, interface endpoint, IPv6, ambient mesh, <code>PreferSameNode</code>는 재지 않았습니다. AZ 하나를 끊는 시험은 <a href="../eks-all-spot-stability/">1편</a>에서 했으므로 다시 하지 않았습니다.</li>
 <li>istiod를 지운 관찰은 1회이고 표본 간격이 약 20초입니다. 그 사이에 다른 AZ에 잠깐 붙었다 돌아왔는지는 알 수 없습니다.</li>
 </ul>
 <h2 id="lab">10. 직접 해 보기와 정리</h2>
 
-<p>코드와 회차별 결과는 <a href="https://github.com/Atom-oh/eks-all-spot-demo/tree/main/02-locality">eks-all-spot-demo 저장소의 02-locality 폴더</a>에 있습니다. 1편의 클러스터 위에 앱과 flow log만 더합니다. 새 VPC, 공인 IP를 가진 노드, 인터넷에 열린 로드밸런서는 만들지 않습니다.</p>
+<p>코드와 회차별 결과는 <a href="https://github.com/Atom-oh/eks-all-spot-demo/tree/main/02-locality">eks-all-spot-demo 저장소의 02-locality 폴더</a>에 있습니다. <a href="../eks-all-spot-stability/">1편</a>의 클러스터 위에 앱과 flow log만 더합니다. 새 VPC, 공인 IP를 가진 노드, 인터넷에 열린 로드밸런서는 만들지 않습니다.</p>
 <pre><code class="language-bash"># 1편과 같은 클러스터
 scripts/01-infra.sh
 scripts/02-tunnel.sh start
@@ -443,7 +443,7 @@ cd .. &amp;&amp; scripts/99-down.sh
 <li><a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html">Amazon ECR: VPC endpoint</a></li>
 <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html">Amazon VPC: Flow log 기록</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-kro-zonal-rollout/index.html"><span>← 이전 글</span>버전 한 줄로 끝내는 AZ 순차 배포와 되돌리기: kro로 묶은 앱</a><a href="../running-kernel-after-patch/index.html"><span>다음 글 →</span>보안 패치 뒤에도 그대로인 실행 중 커널</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-all-spot-stability/index.html"><span>← 이전 글</span>앱 전체를 Spot으로 운영하는 EKS의 안정성</a><a href="../running-kernel-after-patch/index.html"><span>다음 글 →</span>보안 패치 뒤에도 그대로인 실행 중 커널</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
