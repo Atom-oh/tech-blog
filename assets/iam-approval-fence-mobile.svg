@@ -5,10 +5,10 @@
 <text x="24.0" y="98.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">현재 정책과 견주면</text>
 <text x="24.0" y="120.0" font-size="14.5" fill="#2f5f51" font-weight="bold" text-anchor="start">울타리: 지금 있는 권한</text>
 <rect x="18" y="136" width="324" height="76" rx="12" fill="#dcebe4" stroke="#2f5f51" stroke-width="3" stroke-dasharray="9 6"/>
-<rect x="28.0" y="146.0" width="304.0" height="56.0" rx="10" fill="#ffffff" stroke="#5f615a" stroke-width="1.5"/>
+<rect x="28.0" y="146.0" width="304.0" height="56.0" rx="10" fill="#ffffff" stroke="#55574f" stroke-width="1.5"/>
 <text x="42.0" y="170.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">카탈로그 버킷 읽기</text>
 <text x="42.0" y="192.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">이미 쓰는 권한</text>
-<text x="318.0" y="180.0" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="end">그대로</text>
+<text x="318.0" y="180.0" font-size="17" fill="#55574f" font-weight="bold" text-anchor="end">그대로</text>
 <rect x="28.0" y="226.0" width="304.0" height="56.0" rx="10" fill="#ffffff" stroke="#a03c1c" stroke-width="1.5"/>
 <text x="42.0" y="250.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">보고서 버킷 읽기</text>
 <text x="42.0" y="272.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">버킷 하나를 더함</text>
@@ -21,10 +21,10 @@
 <text x="24.0" y="416.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">저위험 목록과 견주면</text>
 <text x="24.0" y="438.0" font-size="14.5" fill="#2f5f51" font-weight="bold" text-anchor="start">울타리: 미리 허락한 권한</text>
 <rect x="18" y="454" width="324" height="148" rx="12" fill="#dcebe4" stroke="#2f5f51" stroke-width="3" stroke-dasharray="9 6"/>
-<rect x="28.0" y="464.0" width="304.0" height="56.0" rx="10" fill="#ffffff" stroke="#5f615a" stroke-width="1.5"/>
+<rect x="28.0" y="464.0" width="304.0" height="56.0" rx="10" fill="#ffffff" stroke="#55574f" stroke-width="1.5"/>
 <text x="42.0" y="488.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">카탈로그 버킷 읽기</text>
 <text x="42.0" y="510.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">이미 쓰는 권한</text>
-<text x="318.0" y="498.0" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="end">그대로</text>
+<text x="318.0" y="498.0" font-size="17" fill="#55574f" font-weight="bold" text-anchor="end">그대로</text>
 <rect x="28.0" y="536.0" width="304.0" height="56.0" rx="10" fill="#ffffff" stroke="#2f5f51" stroke-width="1.5"/>
 <text x="42.0" y="560.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">보고서 버킷 읽기</text>
 <text x="42.0" y="582.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">버킷 하나를 더함</text>

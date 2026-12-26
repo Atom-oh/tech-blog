@@ -9,7 +9,7 @@ from xml.sax.saxutils import escape as e
 S, out = json.loads(Path(sys.argv[1]).read_text()), Path(sys.argv[2])
 FONT = "Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"
 INK, MUTED, BG, PANEL = "#262724", "#5f615a", "#faf9f6", "#f1efe9"
-TONE = {"ok": ("#2f5f51", "#dcebe4"), "no": ("#a03c1c", "#f6e7de"), "mid": ("#7a5a00", "#f7edcf"), "gray": (MUTED, "#eceae3")}
+TONE = {"ok": ("#2f5f51", "#dcebe4"), "no": ("#a03c1c", "#f6e7de"), "mid": ("#7a5a00", "#f7edcf"), "gray": ("#55574f", "#eceae3")}
 
 
 def t(x, y, s, size=15, color=INK, weight="normal", anchor="start"):

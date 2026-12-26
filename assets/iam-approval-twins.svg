@@ -5,8 +5,8 @@
 <text x="361.0" y="112.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">검사의 답</text>
 <text x="599.0" y="112.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">실제 상황</text>
 <text x="836.0" y="112.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">정답</text>
-<rect x="28.0" y="178.0" width="230.0" height="104.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
-<text x="143.0" y="214.2" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">보고서 버킷 읽기</text>
+<rect x="28.0" y="178.0" width="230.0" height="104.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="143.0" y="214.2" font-size="17" fill="#55574f" font-weight="bold" text-anchor="middle">보고서 버킷 읽기</text>
 <text x="143.0" y="235.9" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">s3:GetObject</text>
 <text x="143.0" y="257.7" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">amzn-s3-demo-reports/*</text>
 <path d="M258 230L284 230" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M292 230l-10 -6v12z" fill="#5f615a"/>

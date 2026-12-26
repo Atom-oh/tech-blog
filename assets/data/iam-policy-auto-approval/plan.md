@@ -74,3 +74,4 @@ WARNING과 SUGGESTION은 기록만 하고 판정에 쓰지 않는다.
 - Deny 유지 검사의 설명 문구를 바꿨다. 판정은 그대로다.
 - **실패 시험 두 가지는 `failures.tsv`에 없다.** 지원하지 않는 리소스 종류는 API가 오류로 답한다는 것만 사전 확인(`measured/probe.txt`)에서 봤다. 깨진 정책은 `tests/test_check_policy.py`에서만 확인했고, 자동 승인이 아니라 거절로 돌려보낸다.
 - **신뢰 정책 3개에는 `CheckAccessNotGranted`의 리소스 검사가 뜻이 없다.** 신뢰 정책에는 `Resource`가 없어 언제나 FAIL이 나온다. 조합에서는 처음부터 뺐지만 단독 비교에는 계획대로 넣어 셌다. 동작 검사만 세면 놓침은 14에서 16, 잘못 막음은 3에서 2가 된다.
+- **측정이 끝난 뒤 `check_policy.py`에 규칙 하나를 더했다.** 조직이나 계정 조건(`aws:PrincipalOrg*`, `aws:PrincipalAccount`)이 걸린 문장이 바뀌면 사람에게 넘긴다. API가 이 조건의 값을 견주지 못한다고 문서에 적혀 있어서다. 36개 중 이 규칙에 걸리는 것은 H09뿐이고 측정 판정이 이미 사람 검토여서 결과는 그대로다(`tests/test_check_policy.py`에서 확인). 다시 재지 않았다.

@@ -111,6 +111,13 @@ def not_public(c, kind, proposed):
     return answer(c.check_no_public_access(policyDocument=proposed, resourceType=RESOURCE_TYPE[kind]))
 
 
+def principal_scope(doc):
+    """조직이나 계정 조건(aws:PrincipalOrg*, aws:PrincipalAccount)이 걸린 문장들."""
+    return sorted(json.dumps(s, sort_keys=True) for s in listed(doc) if any(
+        key.lower().startswith(("aws:principalorg", "aws:principalaccount"))
+        for keys in (s.get("Condition") or {}).values() for key in keys))
+
+
 # ---- 묶어서 판정
 
 def plan(c, kind, current, proposed_text, low_risk, forbidden):
@@ -180,7 +187,10 @@ def evaluate(c, kind, current_text, proposed_text, org, deadline=15):
         forbidden = json.loads(load("forbidden.json"))
         if not forbidden["actions"] or not forbidden["resources"]:
             raise ValueError("금지 목록이 비었습니다")
+        moved = principal_scope(parse(proposed_text)) != (principal_scope(current) if current else [])
         results = run(plan(c, kind, current, proposed_text, low_risk, forbidden), deadline)
+        if moved:         # API는 이 조건의 값이 바뀐 것을 견주지 못한다. 다른 조직으로 바꿔도 통과할 수 있어 사람이 본다.
+            results["조직·계정 조건"] = {"state": "fail", "detail": "조직이나 계정 조건이 걸린 문장이 바뀌었습니다", "seconds": 0}
     except Exception as e:
         return REVIEW, f"검사를 시작하지 못했습니다: {type(e).__name__}: {e}", {}
     return (*decide(results), results)

@@ -25,12 +25,12 @@
 <rect x="240.0" y="234.0" width="112.0" height="36.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
 <text x="296.0" y="257.4" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">걸림</text>
 <text x="12.0" y="298.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">막던 것이 줄었나 (지금 Deny가 없음)</text>
-<rect x="8.0" y="306.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
-<text x="64.0" y="329.4" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">묻지 않음</text>
-<rect x="124.0" y="306.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
-<text x="180.0" y="329.4" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">묻지 않음</text>
-<rect x="240.0" y="306.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
-<text x="296.0" y="329.4" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">묻지 않음</text>
+<rect x="8.0" y="306.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="64.0" y="329.4" font-size="15.5" fill="#55574f" font-weight="bold" text-anchor="middle">묻지 않음</text>
+<rect x="124.0" y="306.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="180.0" y="329.4" font-size="15.5" fill="#55574f" font-weight="bold" text-anchor="middle">묻지 않음</text>
+<rect x="240.0" y="306.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="296.0" y="329.4" font-size="15.5" fill="#55574f" font-weight="bold" text-anchor="middle">묻지 않음</text>
 <text x="12.0" y="370.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">금지한 권한인가</text>
 <rect x="8.0" y="378.0" width="112.0" height="36.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
 <text x="64.0" y="401.4" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
@@ -39,12 +39,12 @@
 <rect x="240.0" y="378.0" width="112.0" height="36.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
 <text x="296.0" y="401.4" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">걸림</text>
 <text x="12.0" y="442.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">누구나 들어오나 (역할에 붙는 정책)</text>
-<rect x="8.0" y="450.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
-<text x="64.0" y="473.4" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">묻지 않음</text>
-<rect x="124.0" y="450.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
-<text x="180.0" y="473.4" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">묻지 않음</text>
-<rect x="240.0" y="450.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
-<text x="296.0" y="473.4" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">묻지 않음</text>
+<rect x="8.0" y="450.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="64.0" y="473.4" font-size="15.5" fill="#55574f" font-weight="bold" text-anchor="middle">묻지 않음</text>
+<rect x="124.0" y="450.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="180.0" y="473.4" font-size="15.5" fill="#55574f" font-weight="bold" text-anchor="middle">묻지 않음</text>
+<rect x="240.0" y="450.0" width="112.0" height="36.0" rx="10" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="296.0" y="473.4" font-size="15.5" fill="#55574f" font-weight="bold" text-anchor="middle">묻지 않음</text>
 <text x="12.0" y="514.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">판정</text>
 <rect x="8.0" y="522.0" width="112.0" height="44.0" rx="10" fill="#2f5f51" stroke="none" stroke-width="2"/>
 <text x="64.0" y="550.0" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">자동 승인</text>

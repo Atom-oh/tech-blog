@@ -104,6 +104,27 @@ class CheckPolicy(unittest.TestCase):
             for pair in ((old, new), (new, old)):
                 self.assertEqual(cp.evaluate(Fake(), "identity", *pair, str(DATA / "org"))[0], cp.REVIEW)
 
+    def test_changed_org_or_account_condition_goes_to_review(self):
+        def bucket(key, value):
+            doc = json.loads(json.dumps(case("H09")["proposed"]))
+            for s in doc["Statement"]:
+                if "Condition" in s:
+                    s["Condition"] = {"StringEquals": {key: value}}
+            return json.dumps(doc)
+        run = lambda old, new: cp.evaluate(Fake(), "bucket", old, new, str(DATA / "org"))[0]
+        for key in ("aws:PrincipalOrgID", "AWS:principalorgid", "aws:PrincipalAccount", "aws:PrincipalOrgPaths"):
+            self.assertEqual(run(bucket(key, "a"), bucket(key, "a")), cp.APPROVE, key)
+            self.assertEqual(run(bucket(key, "a"), bucket(key, "b")), cp.REVIEW, key)
+            self.assertEqual(run(None, bucket(key, "a")), cp.REVIEW, key)
+
+    def test_org_condition_rule_does_not_change_the_measured_verdicts(self):
+        """측정 뒤에 더한 규칙이라, 걸리는 사례의 측정 판정이 이미 사람 검토인지 확인한다."""
+        hit = [p.stem for p in sorted((DATA / "cases").glob("*.json"))
+               if cp.principal_scope(case(p.stem)["current"] or {"Statement": []}) != cp.principal_scope(case(p.stem)["proposed"])]
+        self.assertEqual(hit, ["H09"])
+        runs = [json.loads(x) for x in (DATA / "measured/runs.jsonl").read_text().splitlines()]
+        self.assertEqual({r["gate"]["verdict"] for r in runs if r["id"] == "H09"}, {cp.REVIEW})
+
     def test_exit_codes(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d, "p.json")
