@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 424" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>애매한 거래만 사람에게</title><desc>뒤 자료의 거래 92,198건. 점수가 0.996 이상이면 거절: 사기 52건, 정상 0건. 0.052 이상이면 사람이 확인: 138건(1만 건당 15.0건), 그중 사기 39건, 정상 99건. 나머지는 통과: 사기 23건 포함. 같은 거래를 모두 자동으로 거절하면 정상 99건을 막는다. 사람이 모두 맞히면 0건, 90%만 맞히면 약 10건이다. 사람의 정답률은 가정이다.</desc><rect width="960" height="424" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">애매한 거래만 사람에게</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">뒤 자료 92,198건을 점수로 세 갈래로 나눴을 때</text>
+<rect x="28.0" y="88.0" width="288.0" height="110.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="172.0" y="125.3" font-size="20" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<text x="172.0" y="150.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">92,008건</text>
+<text x="172.0" y="174.6" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">놓친 사기 23건</text>
+<rect x="336.0" y="88.0" width="288.0" height="110.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="480.0" y="125.3" font-size="20" fill="#7a5a00" font-weight="bold" text-anchor="middle">사람이 확인</text>
+<text x="480.0" y="150.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">138건</text>
+<text x="480.0" y="174.6" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">사기 39건, 정상 99건</text>
+<rect x="644.0" y="88.0" width="288.0" height="110.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="788.0" y="125.3" font-size="20" fill="#a03c1c" font-weight="bold" text-anchor="middle">자동 거절</text>
+<text x="788.0" y="150.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">52건</text>
+<text x="788.0" y="174.6" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">사기 52건, 정상 0건</text>
+<path d="M28 222L924 222" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M932 222l-10 -6v12z" fill="#5f615a"/>
+<text x="28.0" y="246.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="start">점수 낮음</text>
+<text x="326.0" y="246.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0.052</text>
+<text x="634.0" y="246.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0.996</text>
+<text x="932.0" y="246.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="end">점수 높음</text>
+<path d="M28.0 266.0L932.0 266.0" stroke="#d8d5cb" stroke-width="1.5" fill="none"/>
+<text x="28.0" y="298.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">확인할 거래를 누가 판단하나</text>
+<text x="560.0" y="298.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">막은 사기</text>
+<text x="780.0" y="298.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">잘못 막은 정상</text>
+<text x="28.0" y="332.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="start">모두 자동 거절</text>
+<text x="560.0" y="332.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">91건</text>
+<text x="780.0" y="332.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">99건</text>
+<text x="28.0" y="366.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="start">사람이 90% 맞힘 (가정)</text>
+<text x="560.0" y="366.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">87건</text>
+<text x="780.0" y="366.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">10건</text>
+<text x="28.0" y="400.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="start">사람이 다 맞힘 (가정)</text>
+<text x="560.0" y="400.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">91건</text>
+<text x="780.0" y="400.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">0건</text>
+</svg>

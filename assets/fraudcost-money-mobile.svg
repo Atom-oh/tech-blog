@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 522" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>놓친 손해가 클수록 기준값은 내려간다</title><desc>사기 하나를 놓친 손해가 정상 하나를 막은 손해의 몇 배인지에 따라 고른 기준값. 배수는 가정이다. 1배: 기준값 0.96, 1만 건당 놓친 사기 4.2건, 잘못 막은 정상 1.3건. 10배: 기준값 0.34, 1만 건당 놓친 사기 2.7건, 잘못 막은 정상 3.6건. 100배: 기준값 0.0075, 1만 건당 놓친 사기 2.4건, 잘못 막은 정상 29.3건. 1000배: 기준값 0.0002, 1만 건당 놓친 사기 1.7건, 잘못 막은 정상 531.7건.</desc><rect width="360" height="522" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">놓친 손해가 클수록</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">사기 하나의 손해가 정상 하나의 몇 배?</text>
+<rect x="8.0" y="72.0" width="344.0" height="94.0" rx="10" fill="#ffffff" stroke="#d8d5cb" stroke-width="2"/>
+<text x="24.0" y="104.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">1배</text>
+<text x="336.0" y="104.0" font-size="17" fill="#2b5c78" font-weight="bold" text-anchor="end">기준값 0.96</text>
+<text x="24.0" y="130.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">놓친 사기 4.2건</text>
+<text x="24.0" y="153.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="start">잘못 막은 정상 1.3건</text>
+<rect x="8.0" y="176.0" width="344.0" height="94.0" rx="10" fill="#ffffff" stroke="#d8d5cb" stroke-width="2"/>
+<text x="24.0" y="208.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">10배</text>
+<text x="336.0" y="208.0" font-size="17" fill="#2b5c78" font-weight="bold" text-anchor="end">기준값 0.34</text>
+<text x="24.0" y="234.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">놓친 사기 2.7건</text>
+<text x="24.0" y="257.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="start">잘못 막은 정상 3.6건</text>
+<rect x="8.0" y="280.0" width="344.0" height="94.0" rx="10" fill="#ffffff" stroke="#d8d5cb" stroke-width="2"/>
+<text x="24.0" y="312.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">100배</text>
+<text x="336.0" y="312.0" font-size="17" fill="#2b5c78" font-weight="bold" text-anchor="end">기준값 0.0075</text>
+<text x="24.0" y="338.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">놓친 사기 2.4건</text>
+<text x="24.0" y="361.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="start">잘못 막은 정상 29.3건</text>
+<rect x="8.0" y="384.0" width="344.0" height="94.0" rx="10" fill="#ffffff" stroke="#d8d5cb" stroke-width="2"/>
+<text x="24.0" y="416.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">1,000배</text>
+<text x="336.0" y="416.0" font-size="17" fill="#2b5c78" font-weight="bold" text-anchor="end">기준값 0.0002</text>
+<text x="24.0" y="442.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">놓친 사기 1.7건</text>
+<text x="24.0" y="465.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="start">잘못 막은 정상 531.7건</text>
+<text x="16.0" y="506.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">배수는 가정, 건수는 1만 건당</text>
+</svg>

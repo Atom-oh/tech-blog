@@ -54,7 +54,8 @@ def learn_rules(X, y, n=5, noise=.001):
     hit = {c: (bad[:, c[0]] > c[2]) if c[1] == ">" else (bad[:, c[0]] < c[2]) for c in cand}
     chosen, got = [], np.zeros(len(bad), bool)
     for _ in range(n):
-        best = max(cand, key=lambda c: int((hit[c] & ~got).sum()))
+        # 새로 잡는 사기가 같으면(0건 포함) 혼자 잡는 사기가 많은 쪽. 이미 고른 조건은 다시 고르지 않는다
+        best = max((c for c in cand if c not in chosen), key=lambda c: (int((hit[c] & ~got).sum()), int(hit[c].sum())))
         chosen.append(best)
         got |= hit[best]
     return chosen
@@ -108,6 +109,16 @@ def paired(a, b, rng, n=10000):
     d = a.astype(int) - b.astype(int)
     boot = d[rng.integers(0, len(d), (n, len(d)))].mean(1)
     return dict(diff=float(d.mean()), ci=[float(v) for v in np.quantile(boot, (.025, .975))], only_a=int((d > 0).sum()), only_b=int((d < 0).sum()))
+
+
+def cost_gap(a, b, y, r, rng, n=10000):
+    """손해의 차이 a - b를 거래를 다시 뽑아 구한다. 두 판정이 갈린 거래만 차이를 만든다."""
+    miss, extra = (a < b) & (y == 1), (a > b) & (y == 1)
+    more, less = (a > b) & (y == 0), (a < b) & (y == 0)
+    v = np.array([r, -r, 1, -1, 0])
+    k = np.array([m.sum() for m in (miss, extra, more, less)])
+    draw = rng.multinomial(len(y), np.r_[k, len(y) - k.sum()] / len(y), n)
+    return [float(q) for q in np.quantile(draw @ v, (.025, .975))]
 
 
 def parts(t):
@@ -194,7 +205,7 @@ def stage_final(data, out):
         k = cell(s >= v["t"], y)
         cost = lambda x: int(r) * x["missed"] + x["blocked_good"]
         best = int((int(r) * (y.sum() - tp) + fp).min())
-        res["cost"][r] = dict(t=v["t"], cell=k, cost=cost(k), cost_half=cost(res["half"]), cost_pass_all=int(r) * int(y.sum()), cost_best_hindsight=min(best, int(r) * int(y.sum())))
+        res["cost"][r] = dict(t=v["t"], cell=k, cost=cost(k), cost_half=cost(res["half"]), cost_pass_all=int(r) * int(y.sum()), cost_best_hindsight=min(best, int(r) * int(y.sum())), vs_half_ci=cost_gap(s >= v["t"], s >= .5, y, int(r), rng))
     for r, v in choice["review"].items():
         rej, rev = s >= v["hi"], (s >= v["lo"]) & (s < v["hi"])
         n = len(y)
@@ -225,10 +236,10 @@ def one_split(job):
     sb, sc = score(m, X[b]), score(m, X[c])
     r = dict(kind=kind, seed=seed, dedup=dedup, fraud=int(y[c].sum()), ap=average_precision(sc, y[c]), budget={})
     late = t[c] >= CUTS[1]
-    for g in (1, 10, 50):
+    for g in BUDGETS:
         th = threshold_for(sb, y[b], math.floor(g * len(sb) / 1e4))
         k = cell(sc >= th, y[c])
-        v = dict(recall=k["recall"], blocked_good_per10k=k["per10k"]["blocked_good"], precision=k["precision"])
+        v = dict(threshold=th, recall=k["recall"], blocked_good_per10k=k["per10k"]["blocked_good"], precision=k["precision"])
         if kind == "random":
             v["late_recall"], v["late_fraud"] = float((sc[late & (y[c] == 1)] >= th).mean()), int((late & (y[c] == 1)).sum())
         r["budget"][g] = v
