@@ -10,7 +10,7 @@ tags: security, linux, ecr, eks
 
 <p class="lead">유명 패키지에서 백도어가 나왔습니다. CVE 번호는 아직 없고 스캐너는 조용합니다. <strong>우리 서버 중 어디에 설치돼 있을까요?</strong> 정답을 아는 서버와 이미지 22개를 만들고 다섯 가지 방법으로 찾아 봤습니다. 방법마다 보이는 곳이 달랐고, 가장 위험한 답은 "없음"이었습니다. 숫자는 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: "없음"과 "못 봤음"을 나눠 적으세요</strong>영향받은 배포판인 Ubuntu 26.10과 Debian sid는 <strong>Amazon Inspector가 지원하지 않는 OS</strong>여서 SBOM 보고서에서 경고 없이 빠졌습니다. 꺼진 서버의 옛 목록과 파일만 복사한 이미지는 "없음"처럼 보였습니다. 켜진 서버는 <strong>Run Command</strong>로, 이미지는 <strong>실행 중인 Pod의 imageID</strong>를 Syft로 읽는 것이 가장 빠르고 빠짐이 적었습니다. 그래도 답을 얻지 못한 대상은 "없음"이 아니라 <strong>"확인 불가"</strong>로 남겨야 합니다. 바로 찾아야 한다면 <a href="#order">조회 순서</a>로 가세요.</div>
+<div class="callout warn"><strong>먼저 결론: "없음"과 "못 봤음"을 나눠 적으세요</strong>영향받은 배포판인 Ubuntu 26.10과 Debian sid는 <strong>Amazon Inspector의 서버·이미지 스캔이 지원하지 않는 OS</strong>여서 SBOM 보고서에서 경고 없이 빠졌습니다. 꺼진 서버의 옛 목록과 파일만 복사한 이미지는 "없음"처럼 보였습니다. 켜진 서버는 <strong>Run Command</strong>로, 이미지는 <strong>실행 중인 Pod의 imageID</strong>를 Syft로 읽는 것이 가장 빠르고 빠짐이 적었습니다. 그래도 답을 얻지 못한 대상은 "없음"이 아니라 <strong>"확인 불가"</strong>로 남겨야 합니다. 바로 찾아야 한다면 <a href="#order">조회 순서</a>로 가세요.</div>
 
 <nav class="toc" markdown="1">
 
@@ -217,7 +217,7 @@ arm64와 amd64를 묶은 이미지(I13)는 태그가 **묶음(index)의 digest**
 - **패키지 DB가 아예 없는 이미지(I11, busybox)**: 목록이 비어 있으니 "확인 불가"라고 말할 수 있습니다. 그런데 Inspector는 이 이미지를 스캔 성공으로 표시하고 **구성 요소가 0개인 SBOM**을 줬습니다. "없음"으로 읽기 쉽습니다.
 - **DB는 있는데 파일만 끼어든 이미지(I10, Debian)**: 목록은 멀쩡하고 그 파일만 빠져 있습니다. 목록만 봐서는 이상을 알 수 없습니다.
 
-두 번째를 조금이라도 줄이려고 조회 스크립트에는 `--file anacron` 옵션을 넣었습니다. 이미지에 그 이름의 실행 권한이 있는 파일이 있는데 **어느 패키지의 것인지 기록이 없으면** "확인 불가"로 알립니다. 파일 이름을 바꿨다면 이것도 소용없습니다. 패키지에 없는 파일은 이 글의 방법으로 찾기 어렵습니다. 그런 파일이 자동으로 실행되는 경우는 다음 글에서 다룹니다. 찾는 방법은 [패키지에 없는 자동 실행 서비스의 정체](/unpackaged-autostart-services/)에 있습니다.
+두 번째를 조금이라도 줄이려고 조회 스크립트에는 `--file anacron` 옵션을 넣었습니다. 이미지에 그 이름의 실행 권한이 있는 파일이 있는데 **어느 패키지의 것인지 기록이 없으면** "확인 불가"로 알립니다. 파일 이름을 바꿨다면 이것도 소용없습니다. 패키지에 없는 파일은 이 글의 방법으로 찾기 어렵습니다. 그런 파일이 자동으로 실행되는 경우는 다음 글에서 다룹니다. Amazon Linux 2023 서버에서 찾는 방법은 [패키지에 없는 자동 실행 서비스의 정체](/unpackaged-autostart-services/)에 있습니다.
 
 <h2 id="nocve">7. CVE 번호가 없을 때의 조회</h2>
 
@@ -234,7 +234,7 @@ S1  Ubuntu 26.10   INACTIVE  UNSUPPORTED_OS
 I1, I2, S1에 이 CVE로 나온 finding: 0건
 ```
 
-I13도 I1과 같은 Debian sid라 지원되지 않아 0건이었습니다. 나머지 대상도 0건이었지만, 탐지 대상 플랫폼이 아니거나 아직 새로 스캔되지 않은 때라 놓쳤다는 증거는 아닙니다. [지원 OS 목록](https://docs.aws.amazon.com/inspector/latest/user/supported.html)에도 두 OS가 없습니다. 지원하지 않는 OS는 SBOM 보고서에서도 **빠졌다는 표시 없이** 빠집니다. 파일 수를 세어 보기 전에는 알 수 없습니다. 멀티 아키텍처의 묶음 자체는 `UNSUPPORTED_MEDIA_TYPE`, 그 안의 Debian sid 이미지는 `UNSUPPORTED_OS`였습니다.
+I13도 I1과 같은 Debian sid라 지원되지 않아 0건이었습니다. 나머지 대상도 0건이었지만, 탐지 대상 플랫폼이 아니거나 아직 새로 스캔되지 않은 때라 놓쳤다는 증거는 아닙니다. [지원 OS 목록](https://docs.aws.amazon.com/inspector/latest/user/supported.html)의 EC2와 ECR 스캔 표에도 두 OS가 없습니다. SBOM을 직접 보내 검사하는 Scan API의 표에는 있지만 시험하지 않았습니다. 지원하지 않는 OS는 SBOM 보고서에서도 **빠졌다는 표시 없이** 빠집니다. 파일 수를 세어 보기 전에는 알 수 없습니다. 멀티 아키텍처의 묶음 자체는 `UNSUPPORTED_MEDIA_TYPE`, 그 안의 Debian sid 이미지는 `UNSUPPORTED_OS`였습니다.
 
 반면 지원하는 OS의 서버와 이미지에서는 이름과 버전으로 잘 찾았습니다. CVE 번호는 필요 없었습니다. Inspector의 SBOM을 쓸 때는 **지원하지 않아 빠진 대상부터** 확인하세요.
 
@@ -356,7 +356,7 @@ comm -23 \
 | 문서와 기록으로만 확인한 것 | 사건의 경위, 영향 범위, 공격 조건, 배포판의 수정 시각 |
 | 추정한 것 | Inspector 서버 목록의 최대 지연 3시간(서버의 타이머 설정에서), 비용 |
 | 제 판단 | 조회 순서 |
-| 확인하지 못한 것 | 진짜 백도어 패키지로 시험했을 때의 차이, CVE 번호가 없던 시간의 Inspector 동작, 서버 수백 대와 이미지 수천 개에서의 시간, 다른 스캐너, Fargate, Windows, 다른 리전 |
+| 확인하지 못한 것 | 진짜 백도어 패키지로 시험했을 때의 차이, CVE 번호가 없던 시간의 Inspector 동작, Inspector Scan API, 서버 수백 대와 이미지 수천 개에서의 시간, 다른 스캐너, Fargate, Windows, 다른 리전 |
 
 **이름과 버전만 같은 빈 패키지로 실험했습니다.** 패키지 DB를 읽는 방법에는 같은 조건이지만, 파일 내용을 보고 백도어를 찾는 도구를 시험한 것은 아닙니다.
 
