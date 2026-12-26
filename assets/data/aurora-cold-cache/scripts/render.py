@@ -72,7 +72,7 @@ def split():
         return b
     foot = f"조건마다 {C['off']['n']}회의 중앙값. 느림 = 응답 시간의 중앙값(p50)이 평소 수준으로 올 때까지"
     both("cold-cache-split", lambda: (draw(28, 904, 96, 128, 44, 19, 18, 130) + [t(28, 344, foot, 15, MUTED)], 364),
-         lambda: (draw(16, 328, 82, 128, 40, 17, 17, 116) + [t(16, 326, foot.split(". ")[0], 15, MUTED), t(16, 348, "느림 = 응답 시간의 중앙값(p50)이", 15, MUTED), t(16, 370, "평소 수준으로 올 때까지", 15, MUTED)], 388), T, D)
+         lambda: (draw(16, 328, 82, 128, 40, 17, 17, 116) + [t(16, 326, foot.split(". ")[0], 15, MUTED), t(16, 348, "느림 = 응답 시간의 중앙값(p50)이", 15, MUTED), t(16, 370, "평소 수준으로 올 때까지", 15, MUTED), t(16, 392, "짧은 막대는 실제보다 넓게 그림", 15, MUTED)], 410), T, D)
 
 
 # ---- 2. CCM이 하는 일
@@ -96,7 +96,7 @@ def ccm():
     both("cold-cache-ccm", wide, narrow, T, D)
 
 
-# ---- 3. 시간에 따른 p99와 적중률 (10초 구간, 조건별 중앙값)
+# ---- 3. 시간에 따른 p50과 적중률 (10초 구간, 조건별 중앙값)
 def series():
     def med(c, k):
         xs = [r for r in S["trials"] if r["condition"] == c and r["start_ok"]]; n = min(len(r["windows"]) for r in xs); r_ = []
@@ -104,14 +104,14 @@ def series():
             v = [r["windows"][i][k] for r in xs if r["windows"][i][k] is not None]
             r_.append((xs[0]["windows"][i]["after"], st.median(v)))
         return [p for p in r_ if p[0] <= 300]
-    P = {(c, k): med(c, k) for c in ("off", "on") for k in ("p99", "hit_table")}; col = {"off": NO[0], "on": OK[0]}; nm = {"off": "CCM 끔", "on": "CCM 켬"}
+    P = {(c, k): med(c, k) for c in ("off", "on") for k in ("p50", "hit_table")}; col = {"off": NO[0], "on": OK[0]}; nm = {"off": "CCM 끔", "on": "CCM 켬"}
     f = lambda c, k, a: next(v for x, v in P[c, k] if x == a)
     T = "쓰기가 돌아온 뒤 5분"
     D = ("쓰기가 돌아온 때부터 10초씩 묶은 값의 중앙값. " + " ".join(f"{nm[c]}: 표 페이지의 적중률은 처음 10초 {pct(f(c, 'hit_table', 0))}, 60초 뒤 {pct(f(c, 'hit_table', 60))}, 180초 뒤 {pct(f(c, 'hit_table', 180))}. "
-         f"p99는 처음 10초 {ms(f(c, 'p99', 0))}, 60초 뒤 {ms(f(c, 'p99', 60))}, 180초 뒤 {ms(f(c, 'p99', 180))}." for c in ("off", "on")))
+         f"p50은 처음 10초 {ms(f(c, 'p50', 0))}, 60초 뒤 {ms(f(c, 'p50', 60))}, 180초 뒤 {ms(f(c, 'p50', 180))}." for c in ("off", "on")))
     def panel(x, y, w, h, k, title, fs, ts):
         X = lambda v: x + v / 300 * w
-        if k == "p99": Y = lambda v: y + h - (math.log10(max(v, 1)) / 3.2) * h; ticks = [(1, "1ms"), (10, "10ms"), (100, "100ms"), (1000, "1초")]
+        if k == "p50": Y = lambda v: y + h - ((math.log10(max(v, .1)) + 1) / 4.2) * h; ticks = [(.1, "0.1ms"), (1, "1ms"), (10, "10ms"), (100, "100ms"), (1000, "1초")]
         else: Y = lambda v: y + h - v * h; ticks = [(0, "0%"), (.5, "50%"), (1, "100%")]
         b = [t(x - 46, y - 18, title, ts, INK, "bold")]
         for v, l in ticks: b += [f'<path d="M{x:.1f} {Y(v):.1f}H{x + w:.1f}" stroke="{LINE}" stroke-width="1"/>', t(x - 8, Y(v) + 5, l, fs, MUTED, "normal", "end")]
@@ -119,8 +119,8 @@ def series():
         for c in ("off", "on"): b.append(f'<path d="M' + "L".join(f"{X(a):.1f} {Y(v):.1f}" for a, v in P[c, k]) + f'" fill="none" stroke="{col[c]}" stroke-width="3.2" stroke-linejoin="round"{"" if c == "off" else " stroke-dasharray=" + chr(34) + "9 4" + chr(34)}/>')
         return b
     def key(x, y, fs, d): return [f'<path d="M{x + i * d} {y - 5}h30" stroke="{col[c]}" stroke-width="3.6"{"" if c == "off" else " stroke-dasharray=" + chr(34) + "9 4" + chr(34)}/>' for i, c in enumerate(("off", "on"))] + [t(x + 38 + i * d, y, nm[c], fs, col[c], "bold") for i, c in enumerate(("off", "on"))]
-    both("cold-cache-series", lambda: (key(660, 42, 17, 136) + panel(78, 106, 370, 200, "hit_table", "표 페이지의 적중률", 15, 17) + panel(552, 106, 370, 200, "p99", "p99 지연 (세로축은 10배씩)", 15, 17), 350),
-         lambda: (key(16, 62, 16, 130) + panel(62, 112, 274, 170, "hit_table", "표 페이지의 적중률", 14, 16) + panel(62, 356, 274, 170, "p99", "p99 지연 (세로축은 10배씩)", 14, 16), 566), T, D)
+    both("cold-cache-series", lambda: (key(660, 42, 17, 136) + panel(78, 106, 370, 200, "hit_table", "표 페이지의 적중률", 15, 17) + panel(552, 106, 370, 200, "p50", "p50 응답 시간 (세로축은 10배씩)", 15, 17), 350),
+         lambda: (key(16, 62, 16, 130) + panel(62, 112, 274, 170, "hit_table", "표 페이지의 적중률", 14, 16) + panel(62, 356, 274, 170, "p50", "p50 응답 시간 (세로축은 10배씩)", 14, 16), 566), T, D)
 
 
 # ---- 4. 켰는데도 비어 있는 경우
@@ -159,8 +159,8 @@ def reader():
 # ---- 6. 켤지 판단하기
 def decide():
     T = "CCM을 켤지 정하는 순서"
-    Q = [(("자주 읽는 데이터가", "캐시에 들어가나?"), ("아니요", "다 채우지 못함. 시험 환경에서 넘겨 보기")), (("지금 리더가", "같은 표를 읽나?"), ("예", "이미 차 있을 수 있음. 리더의 표 비율 확인")),
-         (("몇 분 느린 것이", "문제가 되나?"), ("아니요", "끔. 느린 시간을 알림에 적어 둠")), (("같은 크기 리더를", "비워 둘 수 있나?"), ("아니요", "끔. 장애 조치 뒤 트래픽을 천천히 올림"))]
+    Q = [(("자주 읽는 데이터가", "캐시에 들어가나?"), ("아니요", "다 채우지 못함. 시험 환경에서 장애 조치해 보기")), (("지금 리더가", "같은 표를 읽나?"), ("예", "이미 차 있을 수 있음. 리더의 표 비율 확인")),
+         (("몇 분 느린 것이", "문제가 되나?"), ("아니요", "끔. 느린 시간을 알림에 적어 둠")), (("같은 크기 리더를", "비워 둘 수 있나?"), ("아니요", "처음 충격만 줄어듦. 리더 CPU와 요금 보고 결정"))]
     D = " ".join(f"{i + 1}. {' '.join(q)} {a}이면 {r}." for i, (q, (a, r)) in enumerate(Q)) + " 모두 지나면 켬. 두 서버의 크기를 맞추고 리더의 캐시를 직접 확인한다."
     last = ("CCM 켬", ("두 서버의 shared_buffers를 맞추고", "리더의 캐시를 직접 확인"))
     def wide():
@@ -190,6 +190,6 @@ for n in [n for n in alts if not n.endswith("-mobile.svg")]:
     <source media="(max-width: 820px)" srcset="../assets/{s}-mobile.svg" width="{mw}" height="{mh}">
     <img class="cold-cache-figure" src="/assets/{n}" width="{w}" height="{h}" loading="lazy" alt="{e(d)}">
   </picture></a>
-  <figcaption>CAPTION <a href="/assets/{n}">데스크톱 그림 확대</a> · <a href="/assets/{s}-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption style="font-size:14px">CAPTION <a href="/assets/{n}">데스크톱 그림 확대</a> · <a href="/assets/{s}-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 """)

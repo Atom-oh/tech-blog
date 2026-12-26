@@ -10,7 +10,7 @@ tags: aws, aurora, postgresql, failover, reinvent
 
 <p class="lead">단골의 주문을 다 외우던 점원이 퇴근하고 새 점원이 왔습니다. 가게 문은 바로 열렸지만, 새 점원은 손님마다 장부를 뒤집니다. <strong>문은 열렸는데 줄은 왜 줄지 않을까요?</strong> 데이터베이스의 장애 조치도 똑같습니다. 다시 접속되는 순간과 다시 빨라지는 순간은 다릅니다. 두 시간을 나눠서, 2026년 12월 26일 서울 리전의 Aurora PostgreSQL에서 쟀습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론</strong>쓰기는 <b>0.5초</b> 만에 돌아왔지만 응답 시간의 중앙값(p50)은 <b>118초</b> 동안 평소보다 느렸습니다. 가장 심한 때는 첫 30초(처음에는 약 1초)였고, 그 뒤 5ms에서 1ms 아래로 천천히 내려와 평소의 0.4ms에 가까워졌습니다. 교대할 서버의 캐시를 미리 채우는 클러스터 캐시 관리(CCM)를 켜자 느린 시간이 <b>2.5초</b>로 줄었습니다(조건마다 6회의 중앙값). 다만 CCM은 켜져 있어도 채우지 않을 때가 있고, 그 서버에 다른 표의 조회를 맡기면 처음의 충격은 줄어도 평소로 돌아오는 시간은 거의 줄지 않았습니다(4회). 켤지 고민 중이라면 <a href="#decide">8장</a>, 이미 켰다면 <a href="#silent">6장</a>의 점검부터 보세요.</div>
+<div style="font-size:15px" class="callout warn"><strong>먼저 결론</strong>쓰기는 <b>0.5초</b> 만에 돌아왔지만 응답 시간의 중앙값(p50)은 <b>118초</b> 동안 평소보다 느렸습니다. 가장 심한 첫 30초에는 응답 하나에 1초 가까이 걸리기도 했습니다. 그 뒤 5ms에서 1ms 아래로 천천히 내려와 평소의 0.4ms에 가까워졌습니다. 교대할 서버의 캐시를 미리 채우는 클러스터 캐시 관리(CCM)를 켜자 느린 시간이 <b>2.5초</b>로 줄었습니다(조건마다 6회의 중앙값). 다만 CCM은 켜져 있어도 채우지 않을 때가 있고, 그 서버에 다른 표의 조회를 맡기면 처음의 충격은 줄어도 평소로 돌아오는 시간은 거의 줄지 않았습니다(4회). 켤지 고민 중이라면 <a href="#decide">8장</a>, 이미 켰다면 <a href="#silent">6장</a>의 점검부터 보세요.</div>
 
 <nav class="toc" markdown="1">
 
@@ -35,7 +35,7 @@ tags: aws, aurora, postgresql, failover, reinvent
 
 이번 실험의 평소 상태와 장애 조치 직후를 같은 조회로 비교하면 이렇습니다.
 
-<table>
+<table style="font-size:14px">
 <thead><tr><th scope="col" style="white-space:normal">언제</th><th scope="col" style="white-space:normal">표 페이지의 적중률</th><th scope="col" style="white-space:normal">응답 시간의 중앙값(p50)</th></tr></thead>
 <tbody>
 <tr><th scope="row" style="white-space:normal">평소</th><td>100%</td><td>0.4ms</td></tr>
@@ -51,26 +51,26 @@ Aurora에는 쓰기를 맡는 **라이터**와 읽기를 맡는 **리더**가 �
 
 메모리 16GB인 같은 크기의 서버 두 대로 라이터와 리더를 두고, 약 8GB짜리 주문 표를 만들었습니다. 캐시(약 10GB)에 다 들어가는 크기입니다. 여기에 초당 3,000건의 요청을 보내며 장애 조치를 일으켰습니다. 95%는 주문 8건을 읽는 조회, 5%는 한 줄 수정입니다.
 
-- **요청은 정해진 시각에 보냅니다.** 응답이 늦어도 다음 요청을 미루지 않습니다. 손님은 줄이 길다고 천천히 오지 않으니까요. 지연도 보내기로 한 시각부터 잽니다. 보내기로 한 시각에서 1초가 지나도록 보내지 못한 요청은 실패로 셉니다. p50과 p99는 성공한 조회만으로 구합니다.
+- **요청은 정해진 시각에 보냅니다.** 응답이 늦어도 다음 요청을 미루지 않습니다. 손님은 줄이 길다고 천천히 오지 않으니까요. 지연도 보내기로 한 시각부터 잽니다. 보내기로 한 시각에서 1초가 지나도록 보내지 못한 요청은 실패로 셉니다. 응답 시간은 성공한 조회만으로 구합니다. **p50**은 100건 중 가운데, **p99**는 100건 중 가장 느린 1건의 경계입니다. p50이 보통 손님이라면 p99는 가장 오래 기다린 손님입니다.
 - **끊긴 시간**은 0.1초마다 한 줄씩 써 보는 별도 연결로 쟀습니다. 새 라이터로 직접 접속하므로 DNS가 늦게 바뀌는 시간이 섞이지 않습니다.
 - **느린 시간**은 쓰기가 돌아온 때부터 p50이 평소 수준으로 돌아올 때까지입니다. 평소의 1.5배와 평소+0.5ms 가운데 큰 값까지 내려오면 돌아온 것으로 봤습니다. 평소가 0.42ms라면 약 0.9ms입니다.
 - 회차마다 리더의 캐시를 비우고 라이터의 캐시를 채운 뒤, `pg_buffercache`로 확인하고 시작했습니다. CCM을 켠 회차와 끈 회차의 순서는 섞었습니다.
 
-조건과 판정 기준은 [측정 전에 파일로 고정](/assets/data/aurora-cold-cache/plan.md)했습니다. 고정한 방식은 10초씩 묶어 판정하는 것이었는데, 켠 쪽이 너무 짧아 0초로 나왔습니다. 그래서 같은 기준을 **1초 단위로 다시 센 값**(10초 이어져야 인정)을 결과를 본 뒤 더했고, 이 글의 118초와 2.5초가 그 값입니다. 원래 방식으로는 115초와 0초입니다. 10초 대신 30초 이어질 때로 바꿔 세어도 118초와 2.5초는 그대로였습니다.
+조건과 판정 기준은 [측정 전에 파일로 고정](/assets/data/aurora-cold-cache/plan.md)했습니다. 고정한 방식은 10초씩 묶어 판정하는 것이었는데, 켠 쪽이 너무 짧아 0초로 나왔습니다. 그래서 같은 기준을 **1초 단위로 다시 센 값**(10초 이어져야 인정)을 결과를 본 뒤 더했고, 이 글의 118초와 2.5초가 그 값입니다. 원래 방식으로는 115초와 0초입니다.
 
-사전 확인에서 뜻밖의 사실도 하나 나왔습니다. **재시작만으로는 캐시가 비지 않았습니다.** Aurora PostgreSQL 17.9였고, 본 측정이 끝난 뒤 다시 확인했을 때도 주문 표의 페이지 약 102만 장이 재시작 뒤에 그대로 남았습니다. 그래서 회차마다 `shared_buffers`(버퍼 캐시의 크기)를 잠깐 바꿔 재시작하는 방법으로 비웠습니다.
+사전 확인에서 뜻밖의 사실도 하나 나왔습니다. **재시작만으로는 캐시가 비지 않았습니다.** Aurora 문서가 [survivable page cache](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Reliability.html)로 설명하는 동작입니다. 캐시를 데이터베이스와 다른 프로세스가 관리해서 재시작해도 남습니다. 본 측정이 끝난 뒤 다시 확인했을 때도 주문 표의 페이지 약 102만 장이 재시작 뒤에 그대로 남았습니다. 그래서 회차마다 `shared_buffers`(버퍼 캐시의 크기)를 잠깐 바꿔 재시작하는 방법으로 비웠습니다.
 
 <h2 id="result">3. 결과: 끊긴 1초, 느린 2분</h2>
 
 <figure class="diagram" id="fig-split">
   <a href="/assets/cold-cache-split.svg"><picture>
-    <source media="(max-width: 820px)" srcset="../assets/cold-cache-split-mobile.svg" width="360" height="388">
+    <source media="(max-width: 820px)" srcset="../assets/cold-cache-split-mobile.svg" width="360" height="410">
     <img class="cold-cache-figure" src="/assets/cold-cache-split.svg" width="960" height="364" loading="lazy" alt="장애 조치 뒤의 시간을 둘로 나눈 막대. CCM 끔: 쓰기가 끊긴 시간 0.5초, 쓰기가 돌아온 뒤 p50이 평소 수준이 될 때까지 118초. CCM 켬: 쓰기가 끊긴 시간 0.7초, 쓰기가 돌아온 뒤 p50이 평소 수준이 될 때까지 2.5초. 조건마다 6회의 중앙값.">
   </picture></a>
-  <figcaption>쓰기가 끊긴 시간(검정)과 돌아온 뒤 느린 시간(색). 중앙값으로 보면 두 조건 모두 쓰기는 1초 안에 돌아왔습니다. <a href="/assets/cold-cache-split.svg">데스크톱 그림 확대</a> · <a href="/assets/cold-cache-split-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption style="font-size:14px">쓰기가 끊긴 시간(검정)과 돌아온 뒤 느린 시간(색). 중앙값으로 보면 두 조건 모두 쓰기는 1초 안에 돌아왔습니다. <a href="/assets/cold-cache-split.svg">데스크톱 그림 확대</a> · <a href="/assets/cold-cache-split-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-<table>
+<table style="font-size:14px">
 <thead><tr><th scope="col" style="white-space:normal">중앙값(최소~최대)</th><th scope="col" style="white-space:normal">CCM 끔</th><th scope="col" style="white-space:normal">CCM 켬</th></tr></thead>
 <tbody>
 <tr><th scope="row" style="white-space:normal">쓰기가 끊긴 시간</th><td>0.5초(0.3~0.6)</td><td>0.7초(0.6~1.8)</td></tr>
@@ -87,15 +87,17 @@ Aurora에는 쓰기를 맡는 **라이터**와 읽기를 맡는 **리더**가 �
 - **이 끊긴 시간은 건강한 서버에 일부러 장애 조치를 일으켰을 때의 값입니다.** 진짜 고장은 시험하지 않았고, 알아차리는 시간이 더해질 수 있습니다. 일부러 일으켜도 환경마다 다릅니다. AWS 발표자의 시험에서는 장애 조치에 23초가 걸렸습니다. 느린 시간은 그 뒤에 따로 붙습니다.
 - **클러스터 엔드포인트(현재 라이터를 가리키는 주소)로 접속하면 더 늦을 수 있습니다.** 같은 쓰기를 엔드포인트 주소로 보냈더니, 주 비교 12회 중 7회는 직접 접속보다 0.1초 넘게 늦었고(최대 3.5초), 5회는 같거나 먼저 성공했습니다. DNS가 바뀌는 때의 차이로 보이지만 원인을 따로 확인하지는 않았습니다.
 
-<details markdown="1"><summary>미리 정한 p99 기준의 결과</summary>
+<details markdown="1"><summary>세는 방법을 바꾸면: 30초 유지, p99 기준</summary>
 
-느린 쪽 1%의 경계인 p99에도 기준을 정해 뒀습니다. "평소의 1.5배 이하가 30초 이어질 때"입니다. 이 기준은 잘 맞지 않았습니다. 평소 p99가 회차마다 1.2~3.0ms로 달라서, 캐시가 다 찬 뒤의 작은 흔들림도 "아직 느림"으로 나왔습니다. CCM을 끈 6회 중 4회는 150~320초에 돌아왔고 2회는 420초 안에 돌아오지 않았습니다. 켠 6회는 10~270초로 흩어졌습니다.
+118초와 2.5초는 10초 이어질 때 인정한 값입니다. 30초 이어질 때로 바꿔 세어도 그대로였습니다.
+
+p99에도 기준을 정해 뒀습니다. "평소의 1.5배 이하가 30초 이어질 때"입니다. 이 기준은 잘 맞지 않았습니다. 평소 p99가 회차마다 1.2~3.0ms로 달라서, 캐시가 다 찬 뒤의 작은 흔들림도 "아직 느림"으로 나왔습니다. CCM을 끈 6회 중 4회는 150~320초에 돌아왔고 2회는 420초 안에 돌아오지 않았습니다. 켠 6회는 10~270초로 흩어졌습니다.
 
 그래서 결과를 본 뒤 알아보기 쉬운 값을 하나 더했습니다. **p99가 10ms를 넘은 마지막 시각**은 끈 쪽이 100~170초, 켠 쪽이 10~20초입니다.
 
 </details>
 
-<div class="callout"><strong>확인 문제 1</strong>장애 조치 훈련에서 "쓰기 복구 1초"를 확인하고 합격 처리했습니다. 무엇이 빠졌을까요?
+<div style="font-size:15px" class="callout"><strong>확인 문제 1</strong>장애 조치 훈련에서 "쓰기 복구 1초"를 확인하고 합격 처리했습니다. 무엇이 빠졌을까요?
 <details><summary>답 보기</summary>쓰기가 돌아온 뒤의 응답 시간과 실패한 요청입니다. 이번 실험에서 CCM을 끈 쪽은 쓰기가 0.5초 만에 돌아왔지만, 그 뒤로 1만 건에 가까운 요청이 1초가 지나도록 차례를 얻지 못해 실패했습니다.</details></div>
 
 <h2 id="warm">4. 빈 캐시가 차오르는 모습</h2>
@@ -103,18 +105,16 @@ Aurora에는 쓰기를 맡는 **라이터**와 읽기를 맡는 **리더**가 �
 <figure class="diagram" id="fig-series">
   <a href="/assets/cold-cache-series.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/cold-cache-series-mobile.svg" width="360" height="566">
-    <img class="cold-cache-figure" src="/assets/cold-cache-series.svg" width="960" height="350" loading="lazy" alt="쓰기가 돌아온 때부터 10초씩 묶은 값의 중앙값. CCM 끔: 표 페이지의 적중률은 처음 10초 8%, 60초 뒤 75%, 180초 뒤 98%. p99는 처음 10초 1.1초, 60초 뒤 100ms, 180초 뒤 3.7ms. CCM 켬: 표 페이지의 적중률은 처음 10초 99.7%, 60초 뒤 99.9%, 180초 뒤 99.9%. p99는 처음 10초 1.0초, 60초 뒤 2.8ms, 180초 뒤 2.1ms.">
+    <img class="cold-cache-figure" src="/assets/cold-cache-series.svg" width="960" height="350" loading="lazy" alt="쓰기가 돌아온 때부터 10초씩 묶은 값의 중앙값. CCM 끔: 표 페이지의 적중률은 처음 10초 8%, 60초 뒤 75%, 180초 뒤 98%. p50은 처음 10초 1.0초, 60초 뒤 2.6ms, 180초 뒤 0.5ms. CCM 켬: 표 페이지의 적중률은 처음 10초 99.7%, 60초 뒤 99.9%, 180초 뒤 99.9%. p50은 처음 10초 0.5ms, 60초 뒤 0.4ms, 180초 뒤 0.4ms.">
   </picture></a>
-  <figcaption>쓰기가 돌아온 때를 0초로 놓고 10초씩 묶은 값. 조건마다 6회의 중앙값입니다. <a href="/assets/cold-cache-series.svg">데스크톱 그림 확대</a> · <a href="/assets/cold-cache-series-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption style="font-size:14px">쓰기가 돌아온 때를 0초로 놓고 10초씩 묶은 값. 조건마다 6회의 중앙값입니다. <a href="/assets/cold-cache-series.svg">데스크톱 그림 확대</a> · <a href="/assets/cold-cache-series-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-그림의 **p99**는 요청 100건 가운데 가장 느린 1건의 경계입니다. p50이 보통 손님이라면 p99는 가장 오래 기다린 손님입니다.
-
-CCM을 끈 쪽의 첫 30초가 가장 나쁩니다. 조회 한 건이 페이지 8장을 찾는데 거의 다 저장소까지 다녀와야 합니다. 요청은 계속 들어오니 연결 64개가 모두 기다리는 일에 묶이고 줄이 생깁니다. 점원 64명이 전부 장부를 뒤지는 셈입니다. 30초쯤 지나 적중률이 50%를 넘자 줄이 풀렸고, p50은 1초에서 5ms로 떨어졌습니다.
+CCM을 끈 쪽의 첫 30초가 가장 나쁩니다. 조회 한 건이 페이지 8장을 찾는데 거의 다 저장소까지 다녀와야 합니다. 요청은 계속 들어오니 연결 64개가 모두 기다리는 일에 묶이고 줄이 생깁니다. 점원 64명이 전부 장부를 뒤지는 셈입니다. 22~37초가 지나 적중률이 35~51%에 이르자 줄이 풀렸고(p50이 처음 20ms 아래로 내려온 때), 그 뒤 p50은 5ms 안팎이 됐습니다. 새 라이터의 CPU도 이때 1분 평균 75~91%까지 올랐습니다. CCM을 켠 쪽은 41~44%였습니다. 저장소를 기다리는 시간만이 아니라 CPU도 느린 데 한몫했을 수 있습니다.
 
 **적중률은 어떤 값을 보느냐에 따라 달라집니다.** 같은 첫 10초를 두 가지로 읽으면 이렇습니다.
 
-<table>
+<table style="font-size:14px">
 <thead><tr><th scope="col" style="white-space:normal">어디서 읽었나</th><th scope="col" style="white-space:normal">처음 10초의 적중률</th></tr></thead>
 <tbody>
 <tr><th scope="row" style="white-space:normal">데이터베이스 전체(<code>pg_stat_database</code>)</th><td>73%</td></tr>
@@ -124,9 +124,9 @@ CCM을 끈 쪽의 첫 30초가 가장 나쁩니다. 조회 한 건이 페이지 
 
 전체 값에는 인덱스의 윗부분처럼 몇 장 안 되지만 조회마다 거치는 페이지가 섞입니다. 그래서 73%여도 표는 거의 비어 있을 수 있습니다. 장애 조치 뒤의 감시에는 표를 따로 보는 편이 낫습니다.
 
-re:Invent 2026의 DAT451 세션에도 비교할 숫자가 있습니다. 서버와 부하가 달라 같은 값을 기대할 수는 없습니다.
+re:Invent 2026의 DAT451 세션에도 비교할 숫자가 있습니다. 서버와 부하가 달라 같은 값을 기대할 수는 없습니다. 재기 시작한 때도 다릅니다. AWS 발표자의 숫자는 장애 조치를 일으킨 때부터로 보이고, 이 글의 숫자는 쓰기가 돌아온 때부터입니다.
 
-<table>
+<table style="font-size:14px">
 <thead><tr><th scope="col" style="white-space:normal">시험</th><th scope="col" style="white-space:normal">캐시가 빈 채로</th><th scope="col" style="white-space:normal">CCM을 켜고</th></tr></thead>
 <tbody>
 <tr><th scope="row" style="white-space:normal">AWS 발표자의 pgbench 시험</th><td>성능이 다 돌아오기까지 340초</td><td>23초(장애 조치 시간과 같음)</td></tr>
@@ -148,12 +148,12 @@ Netflix의 60%와 이 글의 99.7%가 다른 까닭은 데이터의 크기로 �
     <source media="(max-width: 820px)" srcset="../assets/cold-cache-ccm-mobile.svg" width="360" height="576">
     <img class="cold-cache-figure" src="/assets/cold-cache-ccm.svg" width="960" height="430" loading="lazy" alt="라이터의 캐시는 자주 쓰는 페이지로 차 있고 리더의 캐시는 절반쯤 차 있다. 1. 리더가 이미 가진 페이지의 요약을 라이터에 보낸다. 2. 라이터가 리더에 없는 페이지 가운데 자주 쓴 것의 주소만 보낸다. 3. 리더가 그 페이지를 저장소에서 직접 읽어 캐시에 올린다. 이 일을 되풀이한다.">
   </picture></a>
-  <figcaption>라이터가 보내는 것은 페이지의 내용이 아니라 주소입니다. 채우는 읽기는 리더가 합니다. <a href="/assets/cold-cache-ccm.svg">데스크톱 그림 확대</a> · <a href="/assets/cold-cache-ccm-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption style="font-size:14px">라이터가 보내는 것은 페이지의 내용이 아니라 주소입니다. 채우는 읽기는 리더가 합니다. <a href="/assets/cold-cache-ccm.svg">데스크톱 그림 확대</a> · <a href="/assets/cold-cache-ccm-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-리더가 먼저 "나는 이런 페이지를 갖고 있다"는 요약을 보냅니다. 전체 목록 대신 아주 작게 줄인 표시(블룸 필터)입니다. 라이터는 이것을 보고 리더에게 없는 페이지를 알아냅니다.
+리더가 먼저 "나는 이런 페이지를 갖고 있다"는 요약을 보냅니다. 전체 목록 대신 아주 작게 줄인 표시(블룸 필터)입니다. 라이터는 이것을 보고 리더에게 없는 페이지를 알아냅니다. 라이터가 주소를 보낸다는 설명은 [AWS의 CCM 소개 글](https://aws.amazon.com/blogs/database/introduction-to-aurora-postgresql-cluster-cache-management/)에 있고, 발표자도 내용은 보내지 않는다고 말했습니다. 채우는 1분 동안 리더가 저장소를 초당 약 1만 7천 번 읽는 모습은 CloudWatch에서도 보였습니다.
 
-라이터는 자주 쓴 페이지만 고릅니다. PostgreSQL은 페이지마다 최근에 쓰인 횟수를 5까지 세는데, [기본값](https://docs.aws.amazon.com/prescriptive-guidance/latest/ccm-and-qpm-aurora-postgresql/cluster-cache-management.html)에서는 3보다 큰 것만 보냅니다(DAT451 발표자는 3도 포함된다고 말했습니다). 빈 리더에 약 8GB가 차는 데는 **30초 안팎**이 걸렸습니다.
+라이터는 자주 쓴 페이지만 고릅니다. PostgreSQL은 페이지마다 최근에 쓰인 횟수를 5까지 세는데, [기본값](https://docs.aws.amazon.com/prescriptive-guidance/latest/ccm-and-qpm-aurora-postgresql/cluster-cache-management.html)에서는 3보다 큰 것만 보냅니다(AWS 발표자는 3도 포함된다고 말했습니다). 빈 리더의 약 8GB는 **32초 뒤 첫 확인에서 이미 차 있었습니다.**
 
 켜는 방법은 두 가지 설정입니다. 클러스터 파라미터 `apg_ccm_enabled`를 1로, 라이터와 리더 한 대의 승격 우선순위(promotion tier)를 0으로 둡니다. 재시작은 필요 없었습니다. 기본 파라미터 그룹은 고칠 수 없으니 따로 만든 그룹이 연결돼 있어야 합니다.
 
@@ -179,7 +179,7 @@ aws rds describe-db-clusters --db-cluster-identifier $CLUSTER --output table \
 Aurora Global Database의 보조 클러스터에서는 CCM을 쓸 수 없습니다. 쓸 수 있는 곳에서도 대가가 두 가지 있습니다.
 
 - **라이터와 같은 크기의 리더가 필요합니다.** 문서는 이 리더에 부하를 주지 말라고 권합니다. 7장에서 이유를 봅니다.
-- **리더가 캐시를 채우려고 저장소를 읽습니다.** 읽기 요금을 따로 받는 Aurora Standard라면 8GB를 한 번 채울 때 약 0.25달러입니다(읽기 약 105만 번, 서울 100만 번당 $0.24). 이 실험은 읽기 요금이 없는 I/O-Optimized로 했습니다.
+- **리더가 캐시를 채우려고 저장소를 읽습니다.** 읽기 요금을 따로 받는 Aurora Standard라면 8GB를 한 번 채울 때 약 0.25달러입니다(읽기 약 105만 번, 서울 100만 번당 $0.24, 2026년 12월 26일 AWS 가격표). 이 실험은 읽기 요금이 없는 I/O-Optimized로 했습니다.
 
 놀고 있는 리더의 CPU는 CCM을 끄면 약 9%, 켜고 다 채운 뒤에는 약 12%였습니다. 라이터의 CPU는 37%와 39%로 차이가 작았습니다.
 
@@ -192,7 +192,7 @@ Aurora Global Database의 보조 클러스터에서는 CCM을 쓸 수 없습니�
     <source media="(max-width: 820px)" srcset="../assets/cold-cache-silent-mobile.svg" width="360" height="562">
     <img class="cold-cache-figure" src="/assets/cold-cache-silent.svg" width="960" height="344" loading="lazy" alt="shared_buffers가 다를 때: 문서의 warm_percent 식은 100%, 리더에 실제로 찬 표는 0%. shared_buffers가 같을 때: 문서의 warm_percent 식은 100%, 리더에 실제로 찬 표는 99.9%.">
   </picture></a>
-  <figcaption>CCM이 잘 돌던 중에 리더의 크기만 0.15% 줄여 재시작했을 때와, 크기가 같을 때. 각각 90초 뒤에 확인했습니다. <a href="/assets/cold-cache-silent.svg">데스크톱 그림 확대</a> · <a href="/assets/cold-cache-silent-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption style="font-size:14px">CCM이 잘 돌던 중에 리더의 크기만 0.15% 줄여 재시작했을 때와, 크기가 같을 때. 각각 90초 뒤에 확인했습니다. <a href="/assets/cold-cache-silent.svg">데스크톱 그림 확대</a> · <a href="/assets/cold-cache-silent-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 더 곤란한 것은 상태 함수의 답입니다. 문서에는 `aurora_ccm_status()`로 리더가 채워진 비율(warm_percent)을 구하는 식이 있습니다. "자주 쓰는 페이지 중 방금 보낸 것"이 적을수록 100%에 가까워지는 식입니다. 리더가 이미 다 갖고 있어서 안 보낸 것과, 보내지 못하는 것을 구분하지 못합니다. 그래서 **리더의 캐시를 직접 봐야 합니다.** [점검용 SQL](/assets/data/aurora-cold-cache/scripts/check-ccm.sql)의 1번은 라이터에서, 2번과 3번은 라이터와 리더에서 모두 실행하세요. 아래는 채우지 않는 상태에서 1번과 2번이 낸 답입니다.
@@ -216,7 +216,7 @@ shared_buffers |   pages | filled_pages
 
 문서는 두 서버의 인스턴스 종류와 크기가 같아야 한다고 설명합니다. 여기서는 그 둘이 같아도 `shared_buffers`가 다르면 **7번 중 6번**은 채우지 않았습니다.
 
-<table>
+<table style="font-size:14px">
 <thead><tr><th scope="col" style="white-space:normal">크기를 다르게 둔 시험</th><th scope="col" style="white-space:normal">리더에 찬 주문 표</th><th scope="col" style="white-space:normal">상태 함수로 구한 비율</th></tr></thead>
 <tbody>
 <tr><th scope="row" style="white-space:normal">4번(원자료 공개)</th><td>0%</td><td>100%</td></tr>
@@ -229,7 +229,7 @@ shared_buffers |   pages | filled_pages
 
 두 서버가 같은 기본값을 쓰면 크기도 같을 것으로 보이지만, 따로 확인하지는 않았습니다. 두 서버에서 `SHOW shared_buffers`를 실행해 비교하세요. 특히 인스턴스마다 파라미터 그룹을 따로 두거나, 값을 바꾸고 한쪽만 재시작했다면 꼭 확인하세요. 리더가 여러 대라면 우선순위가 0인 리더가 한 대뿐인지도 보세요. 문서는 CCM 대상 리더를 한 대만 정하라고 합니다.
 
-<div class="callout"><strong>확인 문제 2</strong><code>aurora_ccm_status()</code>로 구한 비율이 99.9%입니다. 장애 조치를 해도 안전할까요?
+<div style="font-size:15px" class="callout"><strong>확인 문제 2</strong><code>aurora_ccm_status()</code>로 구한 비율이 99.9%입니다. 장애 조치를 해도 안전할까요?
 <details><summary>답 보기</summary>그 값만으로는 모릅니다. 리더에서 <code>pg_buffercache</code>로 자주 쓰는 표가 실제로 얼마나 올라와 있는지 확인해야 합니다. 이번 실험에서는 비어 있는 리더에서도 100%가 나왔습니다.</details></div>
 
 <h2 id="reader">7. 리더가 다른 일을 하고 있을 때</h2>
@@ -241,10 +241,10 @@ shared_buffers |   pages | filled_pages
     <source media="(max-width: 820px)" srcset="../assets/cold-cache-reader-mobile.svg" width="360" height="380">
     <img class="cold-cache-figure" src="/assets/cold-cache-reader.svg" width="960" height="388" loading="lazy" alt="끔, 노는 리더: 장애 조치 직전 표가 0% 차 있었고 p50이 평소로 돌아오는 데 118초. 끔, 같은 표를 읽던 리더: 장애 조치 직전 표가 97% 차 있었고 p50이 평소로 돌아오는 데 3초. 켬, 노는 리더: 장애 조치 직전 표가 99.7% 차 있었고 p50이 평소로 돌아오는 데 2.5초. 켬, 다른 표를 읽던 리더: 장애 조치 직전 표가 73% 차 있었고 p50이 평소로 돌아오는 데 116초.">
   </picture></a>
-  <figcaption>막대는 장애 조치 직전 리더의 캐시에 있던 주문 표의 비율, 오른쪽은 p50이 평소로 돌아오는 데 걸린 시간입니다. <a href="/assets/cold-cache-reader.svg">데스크톱 그림 확대</a> · <a href="/assets/cold-cache-reader-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption style="font-size:14px">막대는 장애 조치 직전 리더의 캐시에 있던 주문 표의 비율, 오른쪽은 p50이 평소로 돌아오는 데 걸린 시간입니다. <a href="/assets/cold-cache-reader.svg">데스크톱 그림 확대</a> · <a href="/assets/cold-cache-reader-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-<table>
+<table style="font-size:14px">
 <thead><tr><th scope="col" style="white-space:normal">측정 항목</th><th scope="col" style="white-space:normal">끔 · 같은 표(3회)</th><th scope="col" style="white-space:normal">켬 · 다른 표(4회)</th></tr></thead>
 <tbody>
 <tr><th scope="row" style="white-space:normal">직전에 주문 표가 있던 비율</th><td>97%</td><td>73%(70~79%)</td></tr>
@@ -254,20 +254,24 @@ shared_buffers |   pages | filled_pages
 </tbody>
 </table>
 
-이 두 조건은 세는 방법에 따라 값이 조금 달라집니다. 측정 전에 고정한 10초 묶음 방식으로는 0초(0~10)와 100초(80~110)입니다. CCM을 끄고 놀던 리더의 115초보다 조금 짧습니다. 1초 단위에서 30초 이어질 때로 세면 5초(3~27)와 126초(88~142)입니다. 어느 쪽으로 세도 다른 표를 읽던 리더는 1분을 훌쩍 넘깁니다.
+<details markdown="1"><summary>세는 방법을 바꾸면</summary>
+
+측정 전에 고정한 10초 묶음 방식으로는 0초(0~10)와 100초(80~110)입니다. CCM을 끄고 놀던 리더의 115초보다 조금 짧습니다. 1초 단위에서 30초 이어질 때로 세면 5초(3~27)와 126초(88~142)입니다. 어느 쪽으로 세도 다른 표를 읽던 리더는 1분을 훌쩍 넘깁니다.
+
+</details>
 
 **같은 표를 읽던 리더는 CCM 없이도 이미 차 있었습니다.** 점원 둘이 같은 단골을 받아 왔다면 인수인계가 따로 필요 없습니다.
 
-**다른 표를 읽던 리더에서는 CCM이 켜져 있어도 느린 시간이 거의 줄지 않았습니다.** 처음의 충격은 작았지만(p50 16ms, 끈 쪽은 1,017ms) 평소로 돌아오는 데는 끈 쪽과 비슷하게 걸렸습니다. 표 두 개는 합쳐 16GB인데 캐시는 10GB입니다. 리더에 있는 주문 표의 비율이 70%와 100% 사이를 오르내린 것을 보면, CCM이 채운 것을 리더의 조회가 밀어내고 다시 채우기를 되풀이한 것으로 보입니다. 장애 조치 직전 이 리더는 저장소를 초당 약 3만 번 읽었고 CPU는 91%였습니다. Standard였다면 읽기 요금만 시간당 약 26달러입니다(리더의 조회가 읽은 몫을 포함한 계산). 부하를 주지 말라는 권고에는 이유가 있습니다.
+**다른 표를 읽던 리더에서는 CCM이 켜져 있어도 느린 시간이 거의 줄지 않았습니다.** 처음의 충격은 작았습니다. CCM을 끄고 놀던 리더와 견주면 처음 10초의 p50은 1,017ms에서 16ms로, 실패한 요청은 9,955건에서 1,783건으로 줄었습니다. 그러나 평소로 돌아오는 데는 비슷하게 걸렸습니다. 표 두 개는 합쳐 16GB인데 캐시는 10GB입니다. 리더에 있는 주문 표의 비율이 처음에는 94~100%였다가 그 뒤 68~86% 사이를 오르내린 것을 보면, CCM이 채운 것을 리더의 조회가 밀어내고 다시 채우기를 되풀이한 것으로 보입니다. 장애 조치 직전 이 리더는 저장소를 초당 약 3만 번 읽었고 CPU는 91%였습니다. Standard였다면 읽기 요금만 시간당 약 26달러입니다(리더의 조회가 읽은 몫을 포함한 계산). 부하를 주지 말라는 권고에는 이유가 있습니다.
 
 <h2 id="decide">8. 내 부하에서 켤지 정하기</h2>
 
 <figure class="diagram" id="fig-decide">
   <a href="/assets/cold-cache-decide.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/cold-cache-decide-mobile.svg" width="360" height="726">
-    <img class="cold-cache-figure" src="/assets/cold-cache-decide.svg" width="960" height="480" loading="lazy" alt="1. 자주 읽는 데이터가 캐시에 들어가나? 아니요이면 다 채우지 못함. 시험 환경에서 넘겨 보기. 2. 지금 리더가 같은 표를 읽나? 예이면 이미 차 있을 수 있음. 리더의 표 비율 확인. 3. 몇 분 느린 것이 문제가 되나? 아니요이면 끔. 느린 시간을 알림에 적어 둠. 4. 같은 크기 리더를 비워 둘 수 있나? 아니요이면 끔. 장애 조치 뒤 트래픽을 천천히 올림. 모두 지나면 켬. 두 서버의 크기를 맞추고 리더의 캐시를 직접 확인한다.">
+    <img class="cold-cache-figure" src="/assets/cold-cache-decide.svg" width="960" height="480" loading="lazy" alt="1. 자주 읽는 데이터가 캐시에 들어가나? 아니요이면 다 채우지 못함. 시험 환경에서 장애 조치해 보기. 2. 지금 리더가 같은 표를 읽나? 예이면 이미 차 있을 수 있음. 리더의 표 비율 확인. 3. 몇 분 느린 것이 문제가 되나? 아니요이면 끔. 느린 시간을 알림에 적어 둠. 4. 같은 크기 리더를 비워 둘 수 있나? 아니요이면 처음 충격만 줄어듦. 리더 CPU와 요금 보고 결정. 모두 지나면 켬. 두 서버의 크기를 맞추고 리더의 캐시를 직접 확인한다.">
   </picture></a>
-  <figcaption>이 실험의 결과로 정리한 제 판단입니다. <a href="/assets/cold-cache-decide.svg">데스크톱 그림 확대</a> · <a href="/assets/cold-cache-decide-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption style="font-size:14px">이 실험의 결과로 정리한 제 판단입니다. <a href="/assets/cold-cache-decide.svg">데스크톱 그림 확대</a> · <a href="/assets/cold-cache-decide-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 **먼저, 얼마나 느릴지 어림합니다.** 빈 캐시는 요청이 읽는 만큼만 찹니다. 그래서 두 숫자면 됩니다. 라이터에서 자주 읽는 표를 10초 간격으로 두 번 봅니다.
@@ -294,9 +298,9 @@ FROM pg_statio_user_tables WHERE relname = 'orders' \watch i=10 c=2
 
 이 실험에 넣으면 4.6 × 1,025,293 ÷ 22,833 ≈ **207초**이고, 실제로는 210초였습니다. 자주 읽는 데이터가 100GB이고 초당 5만 장을 읽는 서비스라면 약 20분입니다. 모든 줄을 고르게 읽는다고 본 계산이라, 일부만 자주 읽는 서비스는 체감이 더 빨리 돌아올 수 있습니다. 맞는지 확인한 부하는 이 실험 하나뿐입니다.
 
-**그다음, 그 시간의 값과 리더의 값을 견줍니다.** 이 실험의 서버라면 비워 둘 리더 한 대가 한 달에 약 316달러입니다(db.r8g.large, I/O-Optimized, 시간당 $0.433 × 730시간). 이미 같은 크기의 리더를 대기용으로만 두고 있다면 추가로 낼 것이 거의 없으니 켤 이유가 충분합니다. 리더가 다른 조회로 바쁘다면 CCM만 켜지 말고 대기용 리더를 따로 두거나, 끄고 장애 조치 뒤의 요청을 조금씩 늘리는 편이 낫습니다.
+**그다음, 그 시간의 값과 리더의 값을 견줍니다.** 이 실험의 서버라면 비워 둘 리더 한 대가 한 달에 약 316달러입니다(db.r8g.large, I/O-Optimized, 시간당 $0.433 × 730시간). 이미 같은 크기의 리더를 대기용으로만 두고 있다면 추가로 낼 것이 거의 없으니 켤 이유가 충분합니다. 리더가 다른 조회로 바쁘다면 CCM을 켜도 처음의 충격만 줄어들 수 있습니다. 리더의 CPU와 읽기 요금에 여유가 있을 때 켜고, 돌아오는 시간까지 줄이려면 대기용 리더를 따로 두세요. 둘 다 어렵다면 장애 조치 뒤의 요청을 조금씩 늘리는 방법이 남습니다.
 
-**마지막으로 시험 환경에서 실제로 넘겨 봅니다.** 연결이 끊기니 운영 DB에서 바로 하지 마세요.
+**마지막으로 시험 환경에서 실제로 장애 조치를 일으켜 봅니다.** 연결이 끊기니 운영 DB에서 바로 하지 마세요.
 
 ```bash
 aws rds failover-db-cluster --db-cluster-identifier $CLUSTER \
@@ -305,29 +309,29 @@ aws rds failover-db-cluster --db-cluster-identifier $CLUSTER \
 
 명령을 부르고 실제로 끊기기까지 6~13초 걸렸습니다(주 비교 12회). 이때부터 쓰기 성공, p50, 실패한 요청, 표의 적중률을 함께 기록하세요. 데이터가 메모리보다 훨씬 크다면 CCM으로도 다 채울 수 없습니다. DAT451 세션은 그런 경우의 방법으로 서버의 로컬 SSD까지 캐시로 쓰는 계층형 캐시를 소개했습니다. 이 글에서는 시험하지 않았습니다.
 
-<div class="callout"><strong>확인 문제 3</strong>대시보드용 조회를 전담하는 리더가 한 대 있습니다. 주문 서비스는 라이터만 씁니다. 이 리더를 CCM 대상으로 정하면 될까요?
-<details><summary>답 보기</summary>기대한 효과가 나지 않을 가능성이 큽니다. 대시보드가 읽는 표와 주문 표가 한 캐시를 두고 다툽니다. 둘을 합쳐도 캐시에 들어간다면 괜찮을 수 있으니, 리더의 <code>pg_buffercache</code>에서 주문 표의 비율이 유지되는지 확인하고 정하세요.</details></div>
+<div style="font-size:15px" class="callout"><strong>확인 문제 3</strong>대시보드용 조회를 전담하는 리더가 한 대 있습니다. 주문 서비스는 라이터만 씁니다. 이 리더를 CCM 대상으로 정하면 될까요?
+<details><summary>답 보기</summary>처음의 충격은 줄어도, 평소로 돌아오는 시간은 거의 줄지 않을 가능성이 큽니다. 대시보드가 읽는 표와 주문 표가 한 캐시를 두고 다툽니다. 둘을 합쳐도 캐시에 들어간다면 괜찮을 수 있으니, 리더의 <code>pg_buffercache</code>에서 주문 표의 비율이 유지되는지 확인하고 정하세요.</details></div>
 
 <h2 id="scope">9. 측정 범위와 비용</h2>
 
-<table>
+<table style="font-size:14px">
 <thead><tr><th scope="col" style="white-space:normal">구분</th><th scope="col" style="white-space:normal">항목</th></tr></thead>
 <tbody>
 <tr><th scope="row" style="white-space:normal">직접 잰 것</th><td>CCM 끔·켬 각 6회, 리더 부하 두 조건(3회, 4회), <code>shared_buffers</code>가 다를 때(7번. 준비 중에 본 2번은 원자료를 남기지 않음), 재시작 뒤 남은 캐시(2번. 1번은 원자료 없음), 본문의 명령</td></tr>
-<tr><th scope="row" style="white-space:normal">문서와 발표로만 확인한 것</th><td>CCM이 주소를 보내고 리더가 읽는다는 설명, 사용 횟수 기준, AWS 발표자와 Netflix의 숫자, 계층형 캐시</td></tr>
+<tr><th scope="row" style="white-space:normal">문서와 발표로만 확인한 것</th><td>CCM이 주소만 보낸다는 설명, 사용 횟수 기준, AWS 발표자와 Netflix의 숫자, 계층형 캐시</td></tr>
 <tr><th scope="row" style="white-space:normal">추정한 것</th><td>CCM을 켰을 때 남는 2.5초의 원인, Netflix와 값이 다른 까닭, 캐시가 차는 시간의 식, 요금 계산</td></tr>
 <tr><th scope="row" style="white-space:normal">제 판단</th><td>켤지 정하는 순서</td></tr>
-<tr><th scope="row" style="white-space:normal">확인하지 못한 것</th><td>크기가 다른데도 한 번은 43%가 찬 까닭, 진짜 고장, 다른 가용 영역으로의 장애 조치, 일부 데이터만 자주 읽는 부하, 캐시보다 큰 데이터, 더 큰 서버, 다른 엔진 버전, 리더가 여러 대일 때, 장애 조치 뒤 <code>pg_prewarm</code>으로 직접 채우는 방법</td></tr>
+<tr><th scope="row" style="white-space:normal">확인하지 못한 것</th><td>크기가 다른데도 한 번은 43%가 찬 까닭, CCM을 끄고 다른 표를 읽던 리더, 진짜 고장, 다른 가용 영역으로의 장애 조치, 일부 데이터만 자주 읽는 부하, 캐시보다 큰 데이터, 더 큰 서버, 다른 엔진 버전, 리더가 여러 대일 때, 장애 조치 뒤 <code>pg_prewarm</code>으로 직접 채우는 방법</td></tr>
 </tbody>
 </table>
 
-Aurora PostgreSQL 17.9, db.r8g.large 두 대씩의 클러스터 두 개, 부하 서버 c7g.large 두 대입니다. 네트워크 거리가 섞이지 않게 **모두 한 가용 영역에** 뒀습니다. 운영에서는 라이터와 리더를 다른 영역에 두세요. 부하 생성기는 `SELECT 1`을 초당 9,000건 보내도 밀리지 않았고(p99 1.7ms 이하), 본 측정의 CPU는 최대 54%였습니다.
+Aurora PostgreSQL 17.9, db.r8g.large 두 대씩의 클러스터 두 개, 부하 서버 c7g.large 두 대입니다. 네트워크 거리가 섞이지 않게 **모두 한 가용 영역에** 뒀습니다. 운영에서는 라이터와 리더를 다른 영역에 두세요. 부하 생성기는 `SELECT 1`을 초당 9,000건 보내도 밀리지 않았고(p99 1.7ms 이하), 본 측정에서 부하 서버의 CPU는 최대 54%였습니다.
 
 알아 둘 점이 세 가지 있습니다. 전체 20회 가운데 한 번은 장애 조치 9초 뒤 Aurora가 라이터를 원래 서버로 되돌려 집계에서 뺐습니다. 리더에도 부하를 준 두 조건은 평소 p99가 14~18ms로 높았고 원인을 찾지 못해 p50으로만 비교했습니다. 계정의 자동화 도구가 부하 서버의 역할에 네트워크 감시 정책을 붙였는데, 부하 서버의 CPU에 여유가 있어 영향은 작다고 봤습니다.
 
 이 글은 문서로 정리한 [Aurora MySQL의 장애 조치](/aurora-mysql-failover/)의 실측 후속편입니다. **엔진이 다릅니다.** CCM은 Aurora PostgreSQL의 기능이므로 이 글의 숫자와 설정을 MySQL에 옮기지 마세요. 끊긴 연결을 다시 맺는 방법은 앞 글에서 다뤘습니다.
 
-모든 서버는 사설 서브넷에 두고 Session Manager로만 접속했습니다. DB에는 IAM 인증으로 접속했습니다. 접속 계정을 처음 만들 때만 RDS가 관리하는 암호를 썼고, 값은 꺼내 보지 않았습니다. 끝난 뒤 자원을 지우고 조회로 확인했습니다([본 측정](/assets/data/aurora-cold-cache/measured/teardown.txt), [재실행](/assets/data/aurora-cold-cache/measured/teardown-rerun.txt)). 예약 삭제로 지운 클러스터의 자동 스냅샷은 약 20분 뒤에야 사라졌습니다. 공개한 스크립트는 새 자원에서 처음부터 다시 실행해 봤습니다. 한 번 멈춰서, 고친 뒤 그 단계부터 이어서 끝냈습니다([고친 내용](/assets/data/aurora-cold-cache/plan.md)). 비용은 **약 9달러**로 추정합니다.
+모든 서버는 사설 서브넷에 두고 Session Manager로만 접속했습니다. DB에는 IAM 인증으로 접속했습니다. 접속 계정을 처음 만들 때만 RDS가 관리하는 암호를 썼고, 값은 꺼내 보지 않았습니다. 끝난 뒤 자원을 지우고 조회로 확인했습니다([본 측정](/assets/data/aurora-cold-cache/measured/teardown.txt), [재실행](/assets/data/aurora-cold-cache/measured/teardown-rerun.txt)). 예약 삭제로 지운 클러스터의 자동 스냅샷은 약 20분 뒤에야 사라졌습니다. 공개한 스크립트는 새 클러스터 하나에서 단계별로 다시 실행해 봤습니다. 장애 조치 회차는 10회 전부가 아니라 CCM을 켠 짧은 1회만 돌렸습니다. 한 번 멈춰서, 고친 뒤 그 단계부터 이어서 끝냈습니다([고친 내용](/assets/data/aurora-cold-cache/plan.md)). 비용은 **약 9달러**로 추정합니다. 사용 시간과 공개 단가로 계산했고 청구서로 확인한 값은 아닙니다.
 
 <h2 id="refs">10. 참고 자료</h2>
 
