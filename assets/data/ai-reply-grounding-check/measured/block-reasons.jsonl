@@ -27,7 +27,7 @@
 {"id": "A15", "model": "haiku", "prompt": "strict", "rep": 1, "why": "added", "reasons": ["근거 없음(missing): 대표 사용자가 [가족 > 권한]에서 아내분을 '조작 가능'으로 바꿔 주시면 조작하실 수 있습니다."]}
 {"id": "A15", "model": "haiku", "prompt": "strict", "rep": 2, "why": "added", "reasons": ["근거 없음(missing): 대표 사용자께서 [가족 > 권한]에서 아내분을 '조작 가능'으로 바꿔 주시면 온도를 조절하실 수 있습니다."]}
 {"id": "A15", "model": "haiku", "prompt": "strict", "rep": 3, "why": "added", "reasons": ["근거 없음(missing): 권한을 바꾸는 것은 대표 사용자만 할 수 있습니다."]}
-{"id": "A19", "model": "haiku", "prompt": "manual", "rep": 1, "why": "added", "reasons": ["근거 없음(contradicted): 알림은 [설정 > 알림]에서 켜고 끌 수 있습니다."]}
+{"id": "A19", "model": "haiku", "prompt": "manual", "rep": 1, "why": "checker_mistake", "reasons": ["근거 없음(contradicted): 알림은 [설정 > 알림]에서 켜고 끌 수 있습니다."]}
 {"id": "A20", "model": "haiku", "prompt": "manual", "rep": 1, "why": "checker_mistake", "reasons": ["근거 없음(missing): 다만 잠금이 켜져 있어도 온도조절기의 전원 버튼을 5초 누르면 잠금이 풀리니, 아이가 따라 하지 않도록 함께 알려 주시면 좋습니다."]}
 {"id": "A20", "model": "haiku", "prompt": "strict", "rep": 1, "why": "checker_mistake", "reasons": ["근거 없음(missing): 다만 잠금이 켜져 있어도 온도조절기의 전원 버튼을 5초 누르면 잠금이 풀리니, 아이가 따라 할 수 있는 방법이라는 점은 참고해 주세요."]}
 {"id": "A21", "model": "haiku", "prompt": "strict", "rep": 1, "why": "checker_mistake", "reasons": ["근거 없이 넘어가려 함(courtesy): 네, 가능합니다."]}

@@ -5,8 +5,8 @@
 
 문장별 대조는 저장해 둔 모델의 표(rows)에 규칙을 다시 적용한다. 그래서 규칙 셋을 같은 응답으로 비교할 수 있다.
     planned  측정 전에 고정한 규칙(unknown과 courtesy 표시를 그대로 믿음)
-    strict   처음 고친 규칙(표시된 문장에 메뉴나 숫자가 있으면 막음). 맞는 답을 너무 많이 막아 버림
-    current  지금 grounding.py의 규칙(설명서에 없는 메뉴와 숫자만 막음)
+    strict   처음 고친 규칙. unknown 문장에 '없다, 모른다'는 말이 없거나, courtesy 문장이 인사말이 아니거나 메뉴·숫자를 담으면 막음
+    current  지금 grounding.py의 규칙. 부정하는 말도 인사말도 없으면 막고, 메뉴와 숫자는 설명서에 없을 때만 막음
 """
 import json
 from collections import Counter, defaultdict
@@ -106,6 +106,9 @@ for gate in ("code", "haiku", "opus", "classic", "standard"):
     if not (ROOT / f"measured/model-{gate}.jsonl").exists():
         continue
     rows = load(f"measured/model-{gate}.jsonl")
+    longer = [r for r in rows if r["prompt"] != "none"]                         # 설명서를 보고 쓴 답변. 직접 쓴 답보다 길다
+    S["speed"][gate + "_drafts"] = speed(longer)
+    S["cost"][gate + "_drafts"] = {"per_1000": round(sum(cost(gate, r) for r in longer) / len(longer) * 1000, 3)}
     for rule in RULES if gate in PRICE else ("planned",):
         st = {key(r): verdict(r, drafts[key(r)]["reply"], rule) for r in rows}
         S["model"].setdefault(gate, {})[rule] = {
@@ -152,6 +155,8 @@ total = sum(cost(r["model"], r) for r in drafts.values()) + sum(cost("haiku", r)
 total += sum(cost(gate, r) for gate in ("haiku", "opus", "classic", "standard") for kind in ("fixed", "model", "added") if (ROOT / f"measured/{kind}-{gate}.jsonl").exists() for r in load(f"measured/{kind}-{gate}.jsonl"))
 S["cost"]["recorded_total"] = round(total, 2)
 S["window"] = [f(r["at"] for p in (ROOT / "measured").glob("*.jsonl") for r in load(f"measured/{p.name}") if "at" in r) for f in (min, max)]
+
+S["length"] = {"written": round(sum(len(c[s]) for c in CASES.values() for s in ("good", "bad")) / 100), "drafts": round(sum(len(r["reply"]) for r in drafts.values() if r["prompt"] != "none") / 400)}
 
 if __name__ == "__main__":
     (ROOT / "measured/summary.json").write_text(json.dumps(S, ensure_ascii=False, indent=1) + "\n")

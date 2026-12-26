@@ -1033,6 +1033,26 @@
    "p50": 710,
    "p95": 828
   },
+  "code_drafts": {
+   "n": 400,
+   "p50": 0,
+   "p95": 0
+  },
+  "haiku_drafts": {
+   "n": 400,
+   "p50": 823,
+   "p95": 3106
+  },
+  "opus_drafts": {
+   "n": 400,
+   "p50": 1306,
+   "p95": 3447
+  },
+  "classic_drafts": {
+   "n": 400,
+   "p50": 739,
+   "p95": 842
+  },
   "draft_haiku": {
    "n": 450,
    "p50": 844,
@@ -1056,6 +1076,18 @@
   },
   "classic": {
    "per_1000": 0.2
+  },
+  "code_drafts": {
+   "per_1000": 0.0
+  },
+  "haiku_drafts": {
+   "per_1000": 0.123
+  },
+  "opus_drafts": {
+   "per_1000": 3.689
+  },
+  "classic_drafts": {
+   "per_1000": 0.226
   },
   "draft_haiku": {
    "per_1000": 0.09
@@ -1154,8 +1186,8 @@
  },
  "block_reasons": {
   "manual_gap": 13,
-  "checker_mistake": 8,
-  "added": 51,
+  "checker_mistake": 9,
+  "added": 50,
   "handoff": 33
  },
  "added": {
@@ -1327,5 +1359,9 @@
  "window": [
   "2026-12-26T14:20:14Z",
   "2026-12-26T14:35:20Z"
- ]
+ ],
+ "length": {
+  "written": 49,
+  "drafts": 110
+ }
 }

@@ -113,7 +113,7 @@ W, A = S["block_reasons"], S["added"]["opus"]
 total = sum(W.values())
 WHY = [("added", "gray", "설명서에 없는 말을 덧붙임", "“공유기에서 2.4GHz를 켜신 뒤…”"), ("handoff", "blue", "고객센터에 물어보라는 말", "“정확한 가격은 고객센터에 문의해 주세요”"), ("manual_gap", "mid", "설명서에 빠진 메뉴 위치", "“온도는 [홈 > 난방]에서 바꿉니다”"), ("checker_mistake", "no", "검사의 실수", "“네, 가능합니다”를 막음")]
 T3 = f"막힌 맞는 답 {total}개, 검사의 실수는 {W['checker_mistake']}개"
-D3 = f"AI가 설명서를 보고 쓴 맞는 답 393개 중 Opus 검사가 막은 {total}개의 까닭. " + ", ".join(f"{n} {W[k]}개" for k, _, n, _ in WHY) + f". 설명서에 두 문장을 더하자 막힌 맞는 답이 {A['before']['correct']['block']}개에서 {A['after']['correct']['block']}개로 줄었다."
+D3 = f"AI가 설명서를 보고 쓴 맞는 답 393개 중 Opus 검사가 막은 {total}개의 까닭. " + ", ".join(f"{n} {W[k]}개" for k, _, n, _ in WHY) + f". 설명서에 두 문장(온도는 [홈 > 난방]에서 바꾼다, 설명서에 없는 내용은 고객센터에 문의하도록 안내한다)을 더하자 막힌 맞는 답이 {A['before']['correct']['block']}개에서 {A['after']['correct']['block']}개로 줄었다."
 
 
 def reasons(x, y, w, s, mobile):
@@ -130,18 +130,18 @@ def reasons(x, y, w, s, mobile):
     return b, y
 
 
-sub = f"맞는 답 393개 중 Opus 5.5 검사가 막은 {total}개. 까닭은 작업자(Claude)가 읽고 나눔"
+sub = f"맞는 답 393개 중 Opus 5.5 검사가 막은 {total}개. Claude가 읽고 나눴고 예문은 줄여 옮김"
 g_, y = reasons(28, 92, 904, 16, False)
 g_ += card(28, y + 6, 904, 66, "ok", f"설명서에 두 문장을 더하자 막힌 맞는 답 {A['before']['correct']['block']}개 → {A['after']['correct']['block']}개", ("“온도는 [홈 > 난방]에서 바꿉니다”, “설명서에 없는 내용은 고객센터에 문의하도록 안내합니다”",), 19, 16)
 save("replycheck-reasons.svg", 960, y + 92, T3, D3, heads(T3, sub, False) + g_)
 g_, y = reasons(16, 72, 328, 15, True)
 g_ += card(16, y, 328, 74, "ok", f"막힌 맞는 답 {A['before']['correct']['block']}개 → {A['after']['correct']['block']}개", ("설명서에 두 문장을 더한 뒤",), 18, 15)
-save("replycheck-reasons-mobile.svg", 360, y + 90, T3, D3, heads(f"막힌 맞는 답 {total}개의 까닭", f"검사의 실수는 {W['checker_mistake']}개", True) + g_)
+save("replycheck-reasons-mobile.svg", 360, y + 90, T3, D3, heads(f"막힌 맞는 답 {total}개의 까닭", f"검사의 실수는 {W['checker_mistake']}개. 예문은 줄여 옮김", True) + g_)
 
 # ---- 4. 규칙 하나를 고쳤을 때
 Q = {r: (S["model"]["haiku"][r]["with_manual"]["correct"]["block"], S["fresh"][r]) for r in ("planned", "strict", "current")}
 T4 = "구멍 하나를 막은 규칙이 맞는 답을 더 막았다"
-RULES = [("planned", "처음 규칙", "표시를 그대로 믿음", "gray"), ("strict", "급히 고친 규칙", "메뉴·숫자가 있으면 막음", "no"), ("current", "다시 고친 규칙", "설명서에 없는 것만 막음", "ok")]
+RULES = [("planned", "처음 규칙", "표시를 그대로 믿음", "gray"), ("strict", "급히 고친 규칙", "말투 + 메뉴·숫자", "no"), ("current", "다시 고친 규칙", "말투 + 설명서에 없는 것", "ok")]
 D4 = "Haiku 검사에 규칙 셋을 적용한 결과. " + " ".join(f"{n}({d}): 맞는 답 393개 중 {Q[r][0]}개를 막음. 새 문의에서 틀린 답 20개 중 {Q[r][1]['bad']['block']}개, 맞는 답 35개 중 {Q[r][1]['correct']['block']}개를 막음." for r, n, d, _ in RULES)
 
 
