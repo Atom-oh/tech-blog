@@ -15,7 +15,7 @@ python3 scripts/skillcheck.py --skills <SKILL.md가 든 폴더> --questions <내
 - 폴더가 `<폴더>/<역할>/<스킬>/SKILL.md` 모양이면 역할로 좁힌 결과도 나옵니다. JSONL(`name`, `description`, `role`)도 받습니다.
 - 질문 파일은 `text`, `answer`, `role` 열이 있는 TSV입니다(`example-questions.tsv` 참고). 맞는 스킬이 없는 질문은 `answer`에 `NONE`을 적습니다. `role`은 묻는 사람의 역할입니다.
 - `--dry-run`은 AWS를 부르지 않습니다. 글자 수로 어림한 토큰이라 실제와 다를 수 있습니다. 실제로 재면 표에 정확한 수가 나옵니다.
-- 이름과 설명, 질문이 도쿄 리전의 모델로 전송됩니다. Claude는 일본 안에서만 처리되는 `jp` 프로필입니다.
+- 이름과 설명, 질문이 도쿄 리전으로 전송됩니다. Claude는 일본 안(도쿄, 오사카)에서만 처리되는 `jp` 프로필입니다.
 - IAM 권한은 `bedrock:InvokeModel`, `bedrock:InvokeModelWithResponseStream`입니다.
 - `--max-usd`에 닿으면 새 호출을 멈춥니다. 이미 보낸 호출의 비용만큼 조금 넘을 수 있습니다.
 - 종료 코드: 0 끝까지 잼, 2 목록이나 질문에 고칠 것이 있음, 3 일부 호출이 실패했거나 비용 한도에 닿음.
