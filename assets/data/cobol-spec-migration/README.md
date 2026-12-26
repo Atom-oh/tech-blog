@@ -35,6 +35,8 @@ python3 scripts/summarize.py extra measured      # 까닭별 건수, 비율, API
 python3 scripts/judge-docs.py RUNS/low/spec-01/ws/docs WORK docs-01.json --model gemini-helium-medium
 ```
 
+재검토의 첫 차례 Java는 실행 폴더의 `src-after-turn1/`에 남습니다. `score.py`로 채점해 `RUNS/low/turn1/review-NN.json`에 두면 `collect`가 함께 모읍니다.
+
 규칙 변경은 `run-agent.py change-docs`와 `change-code`에 `--start RUNS/low/spec-01`을 붙여 돌리고, `original/INTPOST-v2.cbl`로 만든 정답과 견줍니다.
 
 ## 파일
@@ -51,7 +53,7 @@ python3 scripts/judge-docs.py RUNS/low/spec-01/ws/docs WORK docs-01.json --model
 | `measured/change.jsonl` | 규칙 변경 10회 |
 | `measured/pilot.jsonl` | 결과에 넣지 않은 연습 실행 7회. 한도를 많이 써서 도중에 끈 1회는 기록이 없음 |
 | `measured/docs.json` | 문서 15벌 × 규칙 28개의 판정과 인용문, 손으로 고친 칸 |
-| `measured/runs/` | 실행마다 나온 Java와 문서. `first-turn/`은 재검토의 첫 차례 Java |
+| `measured/runs/` | 실행마다 나온 Java와 문서. `review-NN-first-turn/`은 재검토의 첫 차례 Java |
 | `measured/tool-calls.jsonl` | 에이전트가 쓴 도구와 인자. 파일 내용과 대화 ID는 뺌 |
 | `measured/summary.txt` | `summarize.py report`와 `extra`의 출력 |
 
