@@ -1,0 +1,12 @@
+# 2026-12-26 01:52 UTC, 시험용 패키지를 설치하기 전의 서버 S1(Ubuntu 26.10)과 S4(Debian 13). anacron은 설치돼 있지 않습니다.
+$ dpkg-query -W -f '[${Package}] [${Version}] [${Status}] [${Maintainer}]\n' anacron; echo "exit=$?"
+[anacron] [] [unknown ok not-installed] []
+exit=0
+$ dpkg-query -W anacron; echo "exit=$?"
+anacron	
+exit=0
+$ dpkg-query -W no-such-pkg; echo "exit=$?"
+dpkg-query: no packages found matching no-such-pkg
+exit=1
+$ grep -E '^(Recommends|Suggests|Depends).*anacron' /var/lib/dpkg/status       (S4)
+Recommends: systemd-sysv | cron | cron-daemon | anacron

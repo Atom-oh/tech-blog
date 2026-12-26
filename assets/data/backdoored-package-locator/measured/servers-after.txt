@@ -1,0 +1,9 @@
+# after all repetitions; S7 and S8 were started again for this check
+S1 installed anacron 2.3-50ubuntu1 pkgfind-lab <lab@example.invalid>
+S2 installed anacron 2.3-50ubuntu1.1 pkgfind-lab <lab@example.invalid>
+S3 installed anacron 2.3-46 pkgfind-lab <lab@example.invalid>
+S4 installed anacron 2.3-53 pkgfind-lab <lab@example.invalid>
+S5 installed anacron 2.3-45ubuntu1 pkgfind-lab <lab@example.invalid>
+S6 installed cronie-anacron 1.5.7-1.amzn2023.0.2 Amazon Linux
+S7 installed anacron 2.3-50 pkgfind-lab <lab@example.invalid>
+S8 installed anacron 2.3-50 pkgfind-lab <lab@example.invalid>

@@ -1,0 +1,5 @@
+# A harmless stand-in file at the program's path, copied without a package.
+ARG BASE
+FROM ${BASE}
+COPY stand-in /usr/sbin/anacron
+CMD ["sleep","infinity"]

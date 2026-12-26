@@ -1,0 +1,12 @@
+S1 ubuntu/images/hvm-ssd-gp3/ubuntu-stonking-26.10-arm64-server-20261222
+S2 ubuntu/images/hvm-ssd-gp3/ubuntu-stonking-26.10-arm64-server-20261222
+S3 ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-arm64-server-20261218
+S7 ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-arm64-server-20261218
+S8 ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-arm64-server-20261218
+S5 ubuntu/images/hvm-ssd-gp3/ubuntu-resolute-26.04-arm64-server-20261218
+S4 debian-13-arm64-20261217-2695
+S9 debian-13-arm64-20261217-2695
+S6 al2023-ami-2023.12.20261219.0-kernel-6.1-arm64
+S5 ubuntu/images/hvm-ssd-gp3/ubuntu-resolute-26.04-arm64-server-20261218
+S9 debian-13-arm64-20261217-2695
+S6 al2023-ami-2023.12.20261219.0-kernel-6.1-arm64

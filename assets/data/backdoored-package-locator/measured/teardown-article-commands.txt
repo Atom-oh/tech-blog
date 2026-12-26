@@ -1,0 +1,40 @@
+# 첫 번째로 띄운 5대
+2026-12-26T03:29:25Z terminate 5 servers
+2026-12-26T03:29:51Z instances (not terminated) none
+2026-12-26T03:29:52Z cluster NOT_FOUND (ResourceNotFoundException)
+2026-12-26T03:30:05Z volumes none
+2026-12-26T03:30:06Z snapshots none
+2026-12-26T03:30:07Z network-interfaces none
+2026-12-26T03:30:07Z node-interfaces none
+2026-12-26T03:30:08Z cluster-interfaces none
+2026-12-26T03:30:09Z security-groups none
+2026-12-26T03:30:10Z cluster-security-groups none
+2026-12-26T03:30:10Z repositories none
+2026-12-26T03:30:11Z log-groups none
+2026-12-26T03:30:11Z ssm-associations none
+2026-12-26T03:30:12Z bucket NOT_FOUND (Not Found)
+2026-12-26T03:30:12Z launch-template NOT_FOUND (InvalidLaunchTemplateName.NotFoundException)
+2026-12-26T03:30:13Z role pkgfind-lab-cluster NOT_FOUND (NoSuchEntity)
+2026-12-26T03:30:14Z role pkgfind-lab-node NOT_FOUND (NoSuchEntity)
+2026-12-26T03:30:16Z role pkgfind-lab-ec2 NOT_FOUND (NoSuchEntity)
+2026-12-26T03:30:17Z instance-profile NOT_FOUND (NoSuchEntity)
+# 답 읽기 명령을 고친 뒤 다시 띄운 5대
+2026-12-26T03:34:54Z terminate 5 servers
+2026-12-26T03:35:25Z instances (not terminated) none
+2026-12-26T03:35:25Z cluster NOT_FOUND (ResourceNotFoundException)
+2026-12-26T03:35:39Z volumes none
+2026-12-26T03:35:39Z snapshots none
+2026-12-26T03:35:40Z network-interfaces none
+2026-12-26T03:35:41Z node-interfaces none
+2026-12-26T03:35:41Z cluster-interfaces none
+2026-12-26T03:35:42Z security-groups none
+2026-12-26T03:35:43Z cluster-security-groups none
+2026-12-26T03:35:43Z repositories none
+2026-12-26T03:35:44Z log-groups none
+2026-12-26T03:35:44Z ssm-associations none
+2026-12-26T03:35:45Z bucket NOT_FOUND (Not Found)
+2026-12-26T03:35:46Z launch-template NOT_FOUND (InvalidLaunchTemplateName.NotFoundException)
+2026-12-26T03:35:47Z role pkgfind-lab-cluster NOT_FOUND (NoSuchEntity)
+2026-12-26T03:35:48Z role pkgfind-lab-node NOT_FOUND (NoSuchEntity)
+2026-12-26T03:35:49Z role pkgfind-lab-ec2 NOT_FOUND (NoSuchEntity)
+2026-12-26T03:35:50Z instance-profile NOT_FOUND (NoSuchEntity)

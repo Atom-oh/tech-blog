@@ -1,0 +1,31 @@
+# 2026-12-26T02:04:16Z  aws inspector2 search-vulnerabilities (CVE-2026-159651)
+{
+  "id": "CVE-2026-159651",
+  "source": "NVD",
+  "vendorCreatedAt": "2026-12-25T00:21:07+00:00",
+  "vendorUpdatedAt": "2026-12-25T18:18:57+00:00",
+  "detectionPlatforms": [
+    "DEBIAN_SID",
+    "UBUNTU_26_10"
+  ]
+}
+findings for this CVE in pkgfind-lab/i1: 0
+findings for this CVE in pkgfind-lab/i2: 0
+findings for this CVE in pkgfind-lab/i3: 0
+findings for this CVE in pkgfind-lab/i4: 0
+findings for this CVE in pkgfind-lab/i5: 0
+findings for this CVE in pkgfind-lab/moved: 0
+findings for this CVE in pkgfind-lab/sametag: 0
+findings for this CVE in pkgfind-lab/i10: 0
+findings for this CVE in pkgfind-lab/i11: 0
+findings for this CVE in pkgfind-lab/i12: 0
+findings for this CVE in pkgfind-lab/i13: 0
+findings for this CVE on S1: 0
+findings for this CVE on S2: 0
+findings for this CVE on S3: 0
+findings for this CVE on S4: 0
+findings for this CVE on S5: 0
+findings for this CVE on S6: 0
+findings for this CVE on S7: 0
+findings for this CVE on S8: 0
+findings for this CVE on S9: 0

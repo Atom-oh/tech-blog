@@ -1,0 +1,11 @@
+# The same for a second architecture without emulation: dpkg runs on the build machine and writes into the target's root.
+ARG BASE
+FROM ${BASE} AS target
+FROM --platform=$BUILDPLATFORM ${BASE} AS build
+ARG NAME=anacron VERSION
+COPY --from=target / /target
+COPY make-empty-deb.sh /tmp/m.sh
+RUN sh /tmp/m.sh "$NAME" "$VERSION" /tmp/e.deb && dpkg --root=/target -i /tmp/e.deb
+FROM scratch
+COPY --from=build /target /
+CMD ["sleep","infinity"]

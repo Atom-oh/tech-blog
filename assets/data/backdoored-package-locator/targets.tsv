@@ -1,0 +1,23 @@
+# id	kind	os	package	version	how	running	present	trap
+S1	server	ubuntu-26.10	anacron	2.3-50ubuntu1	empty deb	yes	yes	실제 영향 배포판
+S2	server	ubuntu-26.10	anacron	2.3-50ubuntu1.1	empty deb	yes	no	수정판인데 CVE 버전 범위 안
+S3	server	ubuntu-24.04	anacron	2.3-46	empty deb	yes	yes	범위의 첫 버전
+S4	server	debian-13	anacron	2.3-53	empty deb	yes	yes	범위의 마지막 버전
+S5	server	ubuntu-26.04	anacron	2.3-45ubuntu1	empty deb	yes	no	안전한 버전
+S6	server	al2023	cronie-anacron	repo	real rpm	yes	no	이름만 비슷한 패키지
+S7	server	ubuntu-24.04	anacron	2.3-50	empty deb	stopped-after-collection	yes	목록 수집 뒤 꺼진 서버
+S8	server	ubuntu-24.04	anacron	2.3-50	empty deb	stopped-before-collection	yes	설치 직후 꺼져 옛 목록만 남은 서버
+S9	server	debian-13	anacron	2.3-50	empty deb	yes	yes	SSM Agent가 없는 서버
+I1	image	debian-sid	anacron	2.3-53	empty deb	yes	yes	실제 영향 배포판
+I2	image	ubuntu-26.10	anacron	2.3-50ubuntu1	empty deb	yes	yes	실제 영향 배포판
+I3	image	ubuntu-26.10	anacron	2.3-50ubuntu1.1	empty deb	yes	no	수정판인데 CVE 버전 범위 안
+I4	image	debian-13	anacron	2.3-43	empty deb	yes	no	안전한 버전
+I5	image	al2023	cronie-anacron	repo	real rpm	yes	no	이름만 비슷한 패키지
+I6	image	ubuntu-24.04	anacron	2.3-50	empty deb	yes	yes	실행 중이지만 태그가 다른 이미지로 옮겨 감
+I7	image	ubuntu-24.04	-	-	none	no	no	I6의 태그를 물려받은 이미지
+I8	image	debian-13	anacron	2.3-50	empty deb	yes	yes	I9와 태그가 같고 내용이 다름
+I9	image	debian-13	-	-	none	yes	no	I8과 태그가 같고 내용이 다름
+I10	image	debian-13	-	-	file copied	yes	yes	패키지 DB는 있지만 기록 없이 실행 파일만 복사
+I11	image	busybox	-	-	file copied	yes	yes	패키지 DB 자체가 없음
+I12	image	debian-13	anacron	2.3-50	empty deb	no	yes	ECR에 있지만 실행하지 않음
+I13	image	debian-sid	anacron	2.3-53	empty deb	yes	yes	멀티 아키텍처. 태그가 index digest를 가리킴
