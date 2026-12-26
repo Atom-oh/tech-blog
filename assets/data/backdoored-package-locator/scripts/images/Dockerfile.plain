@@ -1,0 +1,4 @@
+ARG BASE
+FROM ${BASE}
+RUN echo pkgfind-lab > /etc/pkgfind-lab
+CMD ["sleep","infinity"]

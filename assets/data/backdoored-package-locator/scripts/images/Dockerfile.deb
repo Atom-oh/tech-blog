@@ -1,0 +1,7 @@
+# An image whose package database lists an EMPTY package with the given name and version.
+ARG BASE
+FROM ${BASE}
+ARG NAME=anacron VERSION
+COPY make-empty-deb.sh /tmp/m.sh
+RUN sh /tmp/m.sh "$NAME" "$VERSION" /tmp/e.deb && dpkg -i /tmp/e.deb && rm -f /tmp/e.deb /tmp/m.sh
+CMD ["sleep","infinity"]
