@@ -212,6 +212,12 @@ def stage_final(data, out):
         res["review"][r] = dict(hi=v["hi"], lo=v["lo"], reject=cell(rej, y), queue=int(rev.sum()), queue_per10k=float(rev.sum() / n * 1e4), queue_fraud=int((rev & (y == 1)).sum()), queue_good=int((rev & (y == 0)).sum()),
                                 passed_fraud=int((~rej & ~rev & (y == 1)).sum()), single_low=cell(rej | rev, y),
                                 human={str(a): dict(caught=int((rej & (y == 1)).sum()) + a * int((rev & (y == 1)).sum()), blocked_good=int((rej & (y == 0)).sum()) + (1 - a) * int((rev & (y == 0)).sum())) for a in HUMAN})
+    # 계획에 없던 참고 비교: 규칙과 같은 수의 정상을 막도록 모델 기준값을 채점 자료에서 맞춘다
+    res["matched"] = {}
+    for n in (1, 2, 3):
+        r = h >= n
+        m = s >= threshold_for(s, y, int((r & (y == 0)).sum()))
+        res["matched"][n] = dict(blocked_good=int((r & (y == 0)).sum()), rules=int((r & (y == 1)).sum()), model=int((m & (y == 1)).sum()), paired=paired(m[y == 1], r[y == 1], rng))
     k = res["budget"]["10"]["model"]
     good = k["n"] - k["fraud"]
     for p in (.0001, .001, .01, .1, .5):

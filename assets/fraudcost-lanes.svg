@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 424" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>애매한 거래만 사람에게</title><desc>뒤 자료의 거래 92,198건. 점수가 0.996 이상이면 거절: 사기 52건, 정상 0건. 0.052 이상이면 사람이 확인: 138건(1만 건당 15.0건), 그중 사기 39건, 정상 99건. 나머지는 통과: 사기 23건 포함. 같은 거래를 모두 자동으로 거절하면 정상 99건을 막는다. 사람이 모두 맞히면 0건, 90%만 맞히면 약 10건이다. 사람의 정답률은 가정이다.</desc><rect width="960" height="424" rx="16" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 424" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>애매한 거래만 사람에게</title><desc>채점 자료의 거래 92,198건. 점수가 0.996 이상이면 거절: 사기 52건, 정상 0건. 0.052 이상이면 사람이 확인: 138건(1만 건당 15.0건), 그중 사기 39건, 정상 99건. 나머지는 통과: 사기 23건 포함. 같은 거래를 모두 자동으로 거절하면 정상 99건을 막는다. 사람이 모두 맞히면 0건, 90%만 맞히면 약 10건이다. 사람의 정답률은 가정이다.</desc><rect width="960" height="424" rx="16" fill="#faf9f6"/>
 <text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">애매한 거래만 사람에게</text>
-<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">뒤 자료 92,198건을 점수로 세 갈래로 나눴을 때</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">채점 자료 92,198건을 점수로 세 갈래로 나눴을 때</text>
 <rect x="28.0" y="88.0" width="288.0" height="110.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
 <text x="172.0" y="125.3" font-size="20" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
 <text x="172.0" y="150.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">92,008건</text>

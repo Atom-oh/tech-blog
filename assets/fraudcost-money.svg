@@ -29,5 +29,5 @@
 <text x="350.0" y="356.0" font-size="21" fill="#2b5c78" font-weight="bold" text-anchor="middle">0.0002</text>
 <text x="590.0" y="356.0" font-size="21" fill="#a03c1c" font-weight="bold" text-anchor="middle">1.7건</text>
 <text x="810.0" y="356.0" font-size="21" fill="#7a5a00" font-weight="bold" text-anchor="middle">531.7건</text>
-<text x="28.0" y="412.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="start">건수는 뒤 자료의 거래 1만 건당</text>
+<text x="28.0" y="412.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="start">건수는 채점 자료의 거래 1만 건당</text>
 </svg>
