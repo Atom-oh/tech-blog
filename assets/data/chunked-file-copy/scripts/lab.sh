@@ -29,6 +29,12 @@ up() {
   echo "준비됨. 다음을 실행하세요: . ./lab.env"
 }
 
+gone() {    # gone <없을 때 나오는 말> <조회 명령...>. pipefail 때문에 파이프로 grep하지 않는다
+  local said want=$1; shift
+  said=$("$@" 2>&1) && return 1
+  [[ $said == *"$want"* ]]
+}
+
 empty() {   # 객체, 옛 버전, 끝나지 않은 멀티파트 업로드까지 비운다
   aws s3 rm "s3://$1" --recursive --only-show-errors
   local list
@@ -46,17 +52,17 @@ down() {
   local b arn tag left=0
   for b in "$RE33_BUCKET" "$RE33_RACE_BUCKET"; do
     tag=$(aws s3api get-bucket-tagging --bucket "$b" --query "TagSet[?Key=='Project'].Value | [0]" --output text 2>/dev/null || true)
-    if [ "$tag" = "$TAG" ]; then empty "$b"; aws s3api delete-bucket --bucket "$b"; else echo "태그가 달라 지우지 않음: $b"; fi
+    if [ "$tag" = "$TAG" ]; then empty "$b"; aws s3api delete-bucket --bucket "$b"; else echo "없거나 태그가 달라 건너뜀: $b"; fi
   done
   arn=$(aws dynamodb describe-table --table-name "$RE33_TABLE" --query Table.TableArn --output text 2>/dev/null || true)
   tag=$([ -z "$arn" ] || aws dynamodb list-tags-of-resource --resource-arn "$arn" --query "Tags[?Key=='Project'].Value | [0]" --output text)
   if [ "$tag" = "$TAG" ]; then
     aws dynamodb delete-table --table-name "$RE33_TABLE" > /dev/null; aws dynamodb wait table-not-exists --table-name "$RE33_TABLE"
-  else echo "태그가 달라 지우지 않음: $RE33_TABLE"; fi
+  else echo "없거나 태그가 달라 건너뜀: $RE33_TABLE"; fi
   for b in "$RE33_BUCKET" "$RE33_RACE_BUCKET"; do
-    if aws s3api head-bucket --bucket "$b" 2>&1 | grep -q '404'; then echo "없음 확인: 버킷 ${b%-*}"; else echo "아직 있음: $b"; left=1; fi
+    if gone 404 aws s3api head-bucket --bucket "$b"; then echo "없음 확인: 버킷 ${b%-*}"; else echo "아직 있음: $b"; left=1; fi
   done
-  if aws dynamodb describe-table --table-name "$RE33_TABLE" 2>&1 | grep -q ResourceNotFound; then echo "없음 확인: 표 ${RE33_TABLE%-*}"; else echo "아직 있음: $RE33_TABLE"; left=1; fi
+  if gone ResourceNotFound aws dynamodb describe-table --table-name "$RE33_TABLE"; then echo "없음 확인: 표 ${RE33_TABLE%-*}"; else echo "아직 있음: $RE33_TABLE"; left=1; fi
   [ $left = 0 ] && rm lab.env
   return $left
 }

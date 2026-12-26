@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>여섯 조각으로 나뉜 큰 파일에서 한 조각만 붉게 바뀌고, 이름표 두 개가 같은 파일을 가리키는 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e3e8dc"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#433425" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- two name tags -->
+    <path d="M34 48h84l18 20-18 20H34z" fill="#fffdf4"/>
+    <circle cx="116" cy="68" r="4" fill="#433425"/>
+    <path d="M48 68h46" stroke-width="7"/>
+    <path d="M286 48h-84l-18 20 18 20h84z" fill="#8fb8a6"/>
+    <circle cx="204" cy="68" r="4" fill="#433425"/>
+    <path d="M226 68h46" stroke="#fffdf4" stroke-width="7"/>
+    <!-- both strings lead to the same file -->
+    <path d="M116 68q34 14 40 52M204 68q-34 14 -40 52" stroke-width="5"/>
+    <!-- one file, six chunks, one changed -->
+    <path d="M52 126h70v62H52zM122 126h92v62h-92zM214 126h54v62h-54z" fill="#8fb8a6"/>
+    <path d="M52 188h54v68H52zM186 188h82v68h-82z" fill="#8fb8a6"/>
+    <path d="M106 188h80v68h-80z" fill="#f3dccb" stroke="#b44824" stroke-width="5"/>
+    <path d="M146 206v32M130 222h32" stroke="#b44824" stroke-width="7"/>
+  </g>
+</svg>

@@ -134,9 +134,9 @@ def race(rounds=10):
 
 def names(rounds=10, people=10):
     """열 명이 같은 이름을 동시에 바꾼다. 진 사람은 거절을 받고, 이름은 이긴 사람의 파일을 가리켜야 한다."""
-    st = Store()
+    st, run = Store(), os.urandom(3).hex()
     for r in range(rounds):
-        name, files, ready = f"names/{r}", [os.urandom(200000) for _ in range(people)], threading.Barrier(people)
+        name, files, ready = f"names/{run}/{r}", [os.urandom(200000) for _ in range(people)], threading.Barrier(people)
         st.push(os.urandom(200000), name)
 
         def one(i):
@@ -161,33 +161,33 @@ def gc():
         except (Conflict, SystemExit) as e:
             return "거절: " + str(e)
 
-    st, data = Store(), os.urandom(20 * MIB)
-    st.push(data, "gc/a"); st.copy("gc/a", "gc/b")
-    parts, lists = st.listing(st.ref("gc/a"))
+    st, n, data = Store(), "gc/" + os.urandom(3).hex(), os.urandom(20 * MIB)
+    st.push(data, n + "/a"); st.copy(n + "/a", n + "/b")
+    parts, lists = st.listing(st.ref(n + "/a"))
     saved = {h: st.get(h) for h in {h for h, _ in parts} | set(lists)}
-    st.remove("gc/a")
+    st.remove(n + "/a")
     for h in saved:
         st.s3.delete_object(Bucket=st.bucket, Key="c/" + h.hex())
-    say(test="gc", case="원본의 조각을 바로 지움", copy=broken(lambda: st.pull("gc/b")))
+    say(test="gc", case="원본의 조각을 바로 지움", copy=broken(lambda: st.pull(n + "/b")))
     for h, body in saved.items():
         st.put(h, body)
-    say(test="gc", case="원본 이름만 지우고 청소", gc=st.gc(), copy=broken(lambda: st.pull("gc/b")))
+    say(test="gc", case="원본 이름만 지우고 청소", gc=st.gc(), copy=broken(lambda: st.pull(n + "/b")))
 
     late = os.urandom(20 * MIB)
-    st.push(late, "gc/late", pause=lambda: say(test="gc", case="올리는 중에 막지 않고 청소", gc=st.sweep()))
-    say(test="gc", case="올리는 중에 막지 않고 청소", result=broken(lambda: st.pull("gc/late")))
-    st.remove("gc/late")
+    st.push(late, n + "/late", pause=lambda: say(test="gc", case="올리는 중에 막지 않고 청소", gc=st.sweep()))
+    say(test="gc", case="올리는 중에 막지 않고 청소", result=broken(lambda: st.pull(n + "/late")))
+    st.remove(n + "/late")
     late = os.urandom(20 * MIB)
-    st.push(late, "gc/safe", pause=lambda: say(test="gc", case="올리는 중에 gc 명령", gc=broken(st.gc)))
-    say(test="gc", case="올리는 중에 gc 명령", result=broken(lambda: st.pull("gc/safe")))
+    st.push(late, n + "/safe", pause=lambda: say(test="gc", case="올리는 중에 gc 명령", gc=broken(st.gc)))
+    say(test="gc", case="올리는 중에 gc 명령", result=broken(lambda: st.pull(n + "/safe")))
     st.gate("SET gc = :t", "attribute_not_exists(gc) AND attribute_not_exists(pushers)", **{":t": {"S": "test"}})
-    say(test="gc", case="청소 중에 하는 일", push=broken(lambda: st.push(b"x", "gc/c")), rm=broken(lambda: st.remove("gc/b")), copy=broken(lambda: st.copy("gc/b", "gc/d")))
+    say(test="gc", case="청소 중에 하는 일", push=broken(lambda: st.push(b"x", n + "/c")), rm=broken(lambda: st.remove(n + "/b")), copy=broken(lambda: st.copy(n + "/b", n + "/d")))
     st.unlock("gc")
-    say(test="gc", case="청소 중에 만든 복사본", result=broken(lambda: st.pull("gc/d")))
-    h = st.listing(st.ref("gc/b"))[0][0][0]
+    say(test="gc", case="청소 중에 만든 복사본", result=broken(lambda: st.pull(n + "/d")))
+    h = st.listing(st.ref(n + "/b"))[0][0][0]
     st.s3.put_object(Bucket=st.bucket, Key="c/" + h.hex(), Body=b"broken")
     try:
-        st.pull("gc/b"); caught = False
+        st.pull(n + "/b"); caught = False
     except ValueError as e:
         caught = str(e)[:20]
     say(test="gc", case="조각 하나를 망가뜨림", caught=caught)

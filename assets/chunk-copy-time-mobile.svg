@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 384" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>복사가 끝날 때까지 걸린 시간</title><desc>S3 객체 복사와 이름만 적는 복사의 중앙값. 1MiB: S3 63밀리초, 이름만 24밀리초. 1GiB: S3 1.2초, 이름만 23밀리초. 10GiB: S3 2.0초, 이름만 22밀리초. 100GiB: S3 7.2초, 이름만 20밀리초. 1TiB: S3 1분 2초, 이름만 20밀리초.</desc><rect width="360" height="384" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">복사가 끝날 때까지 걸린 시간</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">S3 복사는 요청 256개를 동시에</text>
+<text x="84.0" y="92.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">S3 객체 복사</text>
+<text x="222.0" y="92.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="start">이름만 적기</text>
+<text x="10.0" y="133.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">1MiB</text>
+<rect x="84.0" y="104.0" width="128.0" height="44.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="148.0" y="132.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">63밀리초</text>
+<rect x="222.0" y="104.0" width="128.0" height="44.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="286.0" y="132.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">24밀리초</text>
+<text x="10.0" y="187.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">1GiB</text>
+<rect x="84.0" y="158.0" width="128.0" height="44.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="148.0" y="186.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">1.2초</text>
+<rect x="222.0" y="158.0" width="128.0" height="44.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="286.0" y="186.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">23밀리초</text>
+<text x="10.0" y="241.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">10GiB</text>
+<rect x="84.0" y="212.0" width="128.0" height="44.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="148.0" y="240.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">2.0초</text>
+<rect x="222.0" y="212.0" width="128.0" height="44.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="286.0" y="240.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">22밀리초</text>
+<text x="10.0" y="295.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">100GiB</text>
+<rect x="84.0" y="266.0" width="128.0" height="44.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="148.0" y="294.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">7.2초</text>
+<rect x="222.0" y="266.0" width="128.0" height="44.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="286.0" y="294.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">20밀리초</text>
+<text x="10.0" y="349.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">1TiB</text>
+<rect x="84.0" y="320.0" width="128.0" height="44.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="148.0" y="348.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">1분 2초</text>
+<rect x="222.0" y="320.0" width="128.0" height="44.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="286.0" y="348.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">20밀리초</text>
+</svg>

@@ -123,12 +123,17 @@ class Store:
                 time.sleep(wait * (1 + random.random()))
 
     def gate(self, change, condition, **values):
-        self.tally(db_write=1)
-        try:
-            self.db.update_item(TableName=self.table, Key={"name": {"S": GATE}}, UpdateExpression=change,
-                                ConditionExpression=condition, **({"ExpressionAttributeValues": values} if values else {}))
-        except self.db.exceptions.ConditionalCheckFailedException:
-            raise Conflict("올리기와 청소는 함께 할 수 없습니다. 남은 작업은 ls로 확인하세요") from None
+        for wait in (.05, .1, .2, .4, .8, 1.6, None):
+            self.tally(db_write=1)
+            try:
+                return self.db.update_item(TableName=self.table, Key={"name": {"S": GATE}}, UpdateExpression=change,
+                                           ConditionExpression=condition, **({"ExpressionAttributeValues": values} if values else {}))
+            except self.db.exceptions.ConditionalCheckFailedException:
+                raise Conflict("올리기와 청소는 함께 할 수 없습니다. 남은 작업은 ls로 확인하세요") from None
+            except self.db.exceptions.TransactionConflictException:     # 다른 트랜잭션이 이 항목을 쓰는 중. SDK가 재시도하지 않는다
+                if wait is None:
+                    raise
+                time.sleep(wait * (1 + random.random()))
 
     # ── 명령 ───────────────────────────────────────────────
 
@@ -161,8 +166,7 @@ class Store:
                                    "ExpressionAttributeValues": {":me": me, ":job": {"S": job}}}))
             return ref
         except BaseException:
-            self.db.update_item(TableName=self.table, Key={"name": {"S": GATE}}, UpdateExpression="DELETE pushers :me",
-                                ExpressionAttributeValues={":me": me})
+            self.gate("DELETE pushers :me", "attribute_not_exists(gc)", **{":me": me})
             raise
 
     def pull(self, name):

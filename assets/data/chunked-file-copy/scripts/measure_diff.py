@@ -76,7 +76,7 @@ def opaque(trials=5):
     rng = np.random.default_rng(35)
     n = 256 << 20
     words = [w.encode() for w in "asset texture mesh audio level script build cook check publish region player ok retry warn".split()]
-    picks, ids = rng.integers(0, len(words), (1500000, 8)), rng.integers(0, 1 << 40, 1500000)
+    picks, ids = rng.integers(0, len(words), (4000000, 8)), rng.integers(0, 1 << 40, 4000000)
     base = b"".join(b"%012d %s id=%010x\n" % (i, b" ".join([words[j] for j in p]), k) for i, (p, k) in enumerate(zip(picks.tolist(), ids.tolist())))
     base = (base * (n // len(base) + 1))[:n]
 

@@ -1,0 +1,4164 @@
+{
+ "base": {
+  "fixed 16": {
+   "chunks": 65536,
+   "lists": 145,
+   "mean": 16384.0,
+   "at_max": 0
+  },
+  "fixed 64": {
+   "chunks": 16384,
+   "lists": 10,
+   "mean": 65536.0,
+   "at_max": 0
+  },
+  "fixed 256": {
+   "chunks": 4096,
+   "lists": 1,
+   "mean": 262144.0,
+   "at_max": 0
+  },
+  "fixed 1024": {
+   "chunks": 1024,
+   "lists": 1,
+   "mean": 1048576.0,
+   "at_max": 0
+  },
+  "fixed 4096": {
+   "chunks": 256,
+   "lists": 1,
+   "mean": 4194304.0,
+   "at_max": 0
+  },
+  "content 16": {
+   "chunks": 57336,
+   "lists": 110,
+   "mean": 18727.184037951723,
+   "at_max": 0
+  },
+  "content 64": {
+   "chunks": 14296,
+   "lists": 8,
+   "mean": 75107.85002797986,
+   "at_max": 0
+  },
+  "content 256": {
+   "chunks": 3544,
+   "lists": 1,
+   "mean": 302974.5553047404,
+   "at_max": 0
+  },
+  "content 1024": {
+   "chunks": 879,
+   "lists": 1,
+   "mean": 1221549.2878270762,
+   "at_max": 0
+  },
+  "content 4096": {
+   "chunks": 222,
+   "lists": 1,
+   "mean": 4836674.882882883,
+   "at_max": 0
+  }
+ },
+ "edits": {
+  "fixed 16384 overwrite front": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 16384.0,
+    "min": 16384,
+    "max": 16384
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 21568.0,
+    "min": 21568,
+    "max": 21568
+   },
+   "sent": {
+    "n": 20,
+    "median": 37952.0,
+    "min": 37952,
+    "max": 37952
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 2375680.0,
+    "min": 2375680,
+    "max": 2375680
+   }
+  },
+  "fixed 65536 overwrite front": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 65536.0,
+    "min": 65536,
+    "max": 65536
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 65860.0,
+    "min": 65860,
+    "max": 65860
+   },
+   "sent": {
+    "n": 20,
+    "median": 131396.0,
+    "min": 131396,
+    "max": 131396
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 655360.0,
+    "min": 655360,
+    "max": 655360
+   }
+  },
+  "fixed 262144 overwrite front": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 262144.0,
+    "min": 262144,
+    "max": 262144
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 147456.0,
+    "min": 147456,
+    "max": 147456
+   },
+   "sent": {
+    "n": 20,
+    "median": 409600.0,
+    "min": 409600,
+    "max": 409600
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 409600.0,
+    "min": 409600,
+    "max": 409600
+   }
+  },
+  "fixed 1048576 overwrite front": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 1048576.0,
+    "min": 1048576,
+    "max": 1048576
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 36864.0,
+    "min": 36864,
+    "max": 36864
+   },
+   "sent": {
+    "n": 20,
+    "median": 1085440.0,
+    "min": 1085440,
+    "max": 1085440
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 1085440.0,
+    "min": 1085440,
+    "max": 1085440
+   }
+  },
+  "fixed 4194304 overwrite front": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 4194304.0,
+    "min": 4194304,
+    "max": 4194304
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 9216.0,
+    "min": 9216,
+    "max": 9216
+   },
+   "sent": {
+    "n": 20,
+    "median": 4203520.0,
+    "min": 4203520,
+    "max": 4203520
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 4203520.0,
+    "min": 4203520,
+    "max": 4203520
+   }
+  },
+  "content 16384 overwrite front": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 20957.0,
+    "min": 20957,
+    "max": 20957
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 14832.0,
+    "min": 14832,
+    "max": 14832
+   },
+   "sent": {
+    "n": 20,
+    "median": 35789.0,
+    "min": 35789,
+    "max": 35789
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 2085053.0,
+    "min": 2085053,
+    "max": 2085053
+   }
+  },
+  "content 65536 overwrite front": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 32325.0,
+    "min": 32325,
+    "max": 32325
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 68612.0,
+    "min": 68612,
+    "max": 68612
+   },
+   "sent": {
+    "n": 20,
+    "median": 100937.0,
+    "min": 100937,
+    "max": 100937
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 546981.0,
+    "min": 546981,
+    "max": 546981
+   }
+  },
+  "content 262144 overwrite front": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 386357.0,
+    "min": 386357,
+    "max": 386357
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 127584.0,
+    "min": 127584,
+    "max": 127584
+   },
+   "sent": {
+    "n": 20,
+    "median": 513941.0,
+    "min": 513941,
+    "max": 513941
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 513941.0,
+    "min": 513941,
+    "max": 513941
+   }
+  },
+  "content 1048576 overwrite front": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 767329.0,
+    "min": 767329,
+    "max": 767329
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 31644.0,
+    "min": 31644,
+    "max": 31644
+   },
+   "sent": {
+    "n": 20,
+    "median": 798973.0,
+    "min": 798973,
+    "max": 798973
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 798973.0,
+    "min": 798973,
+    "max": 798973
+   }
+  },
+  "content 4194304 overwrite front": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 2077096.0,
+    "min": 2077096,
+    "max": 2077096
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 7992.0,
+    "min": 7992,
+    "max": 7992
+   },
+   "sent": {
+    "n": 20,
+    "median": 2085088.0,
+    "min": 2085088,
+    "max": 2085088
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 2085088.0,
+    "min": 2085088,
+    "max": 2085088
+   }
+  },
+  "fixed 16384 overwrite middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 16384.0,
+    "min": 16384,
+    "max": 16384
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 21568.0,
+    "min": 21568,
+    "max": 21568
+   },
+   "sent": {
+    "n": 20,
+    "median": 37952.0,
+    "min": 37952,
+    "max": 37952
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 2375680.0,
+    "min": 2375680,
+    "max": 2375680
+   }
+  },
+  "fixed 65536 overwrite middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 65536.0,
+    "min": 65536,
+    "max": 65536
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 65860.0,
+    "min": 65860,
+    "max": 65860
+   },
+   "sent": {
+    "n": 20,
+    "median": 131396.0,
+    "min": 131396,
+    "max": 131396
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 655360.0,
+    "min": 655360,
+    "max": 655360
+   }
+  },
+  "fixed 262144 overwrite middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 262144.0,
+    "min": 262144,
+    "max": 262144
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 147456.0,
+    "min": 147456,
+    "max": 147456
+   },
+   "sent": {
+    "n": 20,
+    "median": 409600.0,
+    "min": 409600,
+    "max": 409600
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 409600.0,
+    "min": 409600,
+    "max": 409600
+   }
+  },
+  "fixed 1048576 overwrite middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 1048576.0,
+    "min": 1048576,
+    "max": 1048576
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 36864.0,
+    "min": 36864,
+    "max": 36864
+   },
+   "sent": {
+    "n": 20,
+    "median": 1085440.0,
+    "min": 1085440,
+    "max": 1085440
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 1085440.0,
+    "min": 1085440,
+    "max": 1085440
+   }
+  },
+  "fixed 4194304 overwrite middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 4194304.0,
+    "min": 4194304,
+    "max": 4194304
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 9216.0,
+    "min": 9216,
+    "max": 9216
+   },
+   "sent": {
+    "n": 20,
+    "median": 4203520.0,
+    "min": 4203520,
+    "max": 4203520
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 4203520.0,
+    "min": 4203520,
+    "max": 4203520
+   }
+  },
+  "content 16384 overwrite middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 19371.5,
+    "min": 10496,
+    "max": 28552
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 23685.5,
+    "min": 20487,
+    "max": 44129
+   },
+   "sent": {
+    "n": 20,
+    "median": 43747.0,
+    "min": 34170,
+    "max": 65253
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 4
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 2083467.5,
+    "min": 2074592,
+    "max": 2092648
+   }
+  },
+  "content 65536 overwrite middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 79136.5,
+    "min": 53807,
+    "max": 123942
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 68737.0,
+    "min": 68737,
+    "max": 71478
+   },
+   "sent": {
+    "n": 20,
+    "median": 149181.0,
+    "min": 125285,
+    "max": 192679
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 593792.5,
+    "min": 568463,
+    "max": 638598
+   }
+  },
+  "content 262144 overwrite middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 330819.0,
+    "min": 266453,
+    "max": 486981
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 127584.0,
+    "min": 127584,
+    "max": 127584
+   },
+   "sent": {
+    "n": 20,
+    "median": 458403.0,
+    "min": 394037,
+    "max": 614565
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 458403.0,
+    "min": 394037,
+    "max": 614565
+   }
+  },
+  "content 1048576 overwrite middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 1321082.5,
+    "min": 860503,
+    "max": 2019618
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 31644.0,
+    "min": 31644,
+    "max": 31644
+   },
+   "sent": {
+    "n": 20,
+    "median": 1352726.5,
+    "min": 892147,
+    "max": 2051262
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 1352726.5,
+    "min": 892147,
+    "max": 2051262
+   }
+  },
+  "content 4194304 overwrite middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 5610666.0,
+    "min": 4416956,
+    "max": 7601987
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 7992.0,
+    "min": 7992,
+    "max": 7992
+   },
+   "sent": {
+    "n": 20,
+    "median": 5618658.0,
+    "min": 4424948,
+    "max": 7609979
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 5618658.0,
+    "min": 4424948,
+    "max": 7609979
+   }
+  },
+  "fixed 16384 overwrite end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 16384.0,
+    "min": 16384,
+    "max": 16384
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 21568.0,
+    "min": 21568,
+    "max": 21568
+   },
+   "sent": {
+    "n": 20,
+    "median": 37952.0,
+    "min": 37952,
+    "max": 37952
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 2375680.0,
+    "min": 2375680,
+    "max": 2375680
+   }
+  },
+  "fixed 65536 overwrite end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 65536.0,
+    "min": 65536,
+    "max": 65536
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 65860.0,
+    "min": 65860,
+    "max": 65860
+   },
+   "sent": {
+    "n": 20,
+    "median": 131396.0,
+    "min": 131396,
+    "max": 131396
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 655360.0,
+    "min": 655360,
+    "max": 655360
+   }
+  },
+  "fixed 262144 overwrite end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 262144.0,
+    "min": 262144,
+    "max": 262144
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 147456.0,
+    "min": 147456,
+    "max": 147456
+   },
+   "sent": {
+    "n": 20,
+    "median": 409600.0,
+    "min": 409600,
+    "max": 409600
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 409600.0,
+    "min": 409600,
+    "max": 409600
+   }
+  },
+  "fixed 1048576 overwrite end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 1048576.0,
+    "min": 1048576,
+    "max": 1048576
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 36864.0,
+    "min": 36864,
+    "max": 36864
+   },
+   "sent": {
+    "n": 20,
+    "median": 1085440.0,
+    "min": 1085440,
+    "max": 1085440
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 1085440.0,
+    "min": 1085440,
+    "max": 1085440
+   }
+  },
+  "fixed 4194304 overwrite end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 4194304.0,
+    "min": 4194304,
+    "max": 4194304
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 9216.0,
+    "min": 9216,
+    "max": 9216
+   },
+   "sent": {
+    "n": 20,
+    "median": 4203520.0,
+    "min": 4203520,
+    "max": 4203520
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 4203520.0,
+    "min": 4203520,
+    "max": 4203520
+   }
+  },
+  "content 16384 overwrite end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 13566.0,
+    "min": 13566,
+    "max": 13566
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 12969.0,
+    "min": 12969,
+    "max": 12969
+   },
+   "sent": {
+    "n": 20,
+    "median": 26535.0,
+    "min": 26535,
+    "max": 26535
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 2077662.0,
+    "min": 2077662,
+    "max": 2077662
+   }
+  },
+  "content 65536 overwrite end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 52320.0,
+    "min": 52320,
+    "max": 52320
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 71436.0,
+    "min": 71436,
+    "max": 71472
+   },
+   "sent": {
+    "n": 20,
+    "median": 123756.0,
+    "min": 123756,
+    "max": 123792
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 4
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 566976.0,
+    "min": 566976,
+    "max": 566976
+   }
+  },
+  "content 262144 overwrite end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 197718.0,
+    "min": 197718,
+    "max": 197718
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 127584.0,
+    "min": 127584,
+    "max": 127584
+   },
+   "sent": {
+    "n": 20,
+    "median": 325302.0,
+    "min": 325302,
+    "max": 325302
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 325302.0,
+    "min": 325302,
+    "max": 325302
+   }
+  },
+  "content 1048576 overwrite end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 197718.0,
+    "min": 197718,
+    "max": 197718
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 31644.0,
+    "min": 31644,
+    "max": 31644
+   },
+   "sent": {
+    "n": 20,
+    "median": 229362.0,
+    "min": 229362,
+    "max": 229362
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 229362.0,
+    "min": 229362,
+    "max": 229362
+   }
+  },
+  "content 4194304 overwrite end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 3597154.0,
+    "min": 3597154,
+    "max": 3597154
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 7992.0,
+    "min": 7992,
+    "max": 7992
+   },
+   "sent": {
+    "n": 20,
+    "median": 3605146.0,
+    "min": 3605146,
+    "max": 3605146
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 3605146.0,
+    "min": 3605146,
+    "max": 3605146
+   }
+  },
+  "fixed 16384 insert front": {
+   "chunks": {
+    "n": 20,
+    "median": 65537.0,
+    "min": 65537,
+    "max": 65537
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 1073742848.0,
+    "min": 1073742848,
+    "max": 1073742848
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 2364552.0,
+    "min": 2364552,
+    "max": 2364552
+   },
+   "sent": {
+    "n": 20,
+    "median": 1076107400.0,
+    "min": 1076107400,
+    "max": 1076107400
+   },
+   "puts": {
+    "n": 20,
+    "median": 65683.0,
+    "min": 65683,
+    "max": 65683
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 1076102180.0,
+    "min": 1076102180,
+    "max": 1076102180
+   }
+  },
+  "fixed 65536 insert front": {
+   "chunks": {
+    "n": 20,
+    "median": 16385.0,
+    "min": 16385,
+    "max": 16385
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 1073742848.0,
+    "min": 1073742848,
+    "max": 1073742848
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 590220.0,
+    "min": 590220,
+    "max": 590220
+   },
+   "sent": {
+    "n": 20,
+    "median": 1074333068.0,
+    "min": 1074333068,
+    "max": 1074333068
+   },
+   "puts": {
+    "n": 20,
+    "median": 16396.0,
+    "min": 16396,
+    "max": 16396
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 1074332708.0,
+    "min": 1074332708,
+    "max": 1074332708
+   }
+  },
+  "fixed 262144 insert front": {
+   "chunks": {
+    "n": 20,
+    "median": 4097.0,
+    "min": 4097,
+    "max": 4097
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 1073742848.0,
+    "min": 1073742848,
+    "max": 1073742848
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 147492.0,
+    "min": 147492,
+    "max": 147492
+   },
+   "sent": {
+    "n": 20,
+    "median": 1073890340.0,
+    "min": 1073890340,
+    "max": 1073890340
+   },
+   "puts": {
+    "n": 20,
+    "median": 4098.0,
+    "min": 4098,
+    "max": 4098
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 1073890340.0,
+    "min": 1073890340,
+    "max": 1073890340
+   }
+  },
+  "fixed 1048576 insert front": {
+   "chunks": {
+    "n": 20,
+    "median": 1025.0,
+    "min": 1025,
+    "max": 1025
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 1073742848.0,
+    "min": 1073742848,
+    "max": 1073742848
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 36900.0,
+    "min": 36900,
+    "max": 36900
+   },
+   "sent": {
+    "n": 20,
+    "median": 1073779748.0,
+    "min": 1073779748,
+    "max": 1073779748
+   },
+   "puts": {
+    "n": 20,
+    "median": 1026.0,
+    "min": 1026,
+    "max": 1026
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 1073779748.0,
+    "min": 1073779748,
+    "max": 1073779748
+   }
+  },
+  "fixed 4194304 insert front": {
+   "chunks": {
+    "n": 20,
+    "median": 257.0,
+    "min": 257,
+    "max": 257
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 1073742848.0,
+    "min": 1073742848,
+    "max": 1073742848
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 9252.0,
+    "min": 9252,
+    "max": 9252
+   },
+   "sent": {
+    "n": 20,
+    "median": 1073752100.0,
+    "min": 1073752100,
+    "max": 1073752100
+   },
+   "puts": {
+    "n": 20,
+    "median": 258.0,
+    "min": 258,
+    "max": 258
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 1073752100.0,
+    "min": 1073752100,
+    "max": 1073752100
+   }
+  },
+  "content 16384 insert front": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 21981.0,
+    "min": 21981,
+    "max": 21981
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 14832.0,
+    "min": 14832,
+    "max": 14832
+   },
+   "sent": {
+    "n": 20,
+    "median": 36813.0,
+    "min": 36813,
+    "max": 36813
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 2086077.0,
+    "min": 2086077,
+    "max": 2086077
+   }
+  },
+  "content 65536 insert front": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 33349.0,
+    "min": 33349,
+    "max": 33349
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 68612.0,
+    "min": 68612,
+    "max": 68612
+   },
+   "sent": {
+    "n": 20,
+    "median": 101961.0,
+    "min": 101961,
+    "max": 101961
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 548005.0,
+    "min": 548005,
+    "max": 548005
+   }
+  },
+  "content 262144 insert front": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 387381.0,
+    "min": 387381,
+    "max": 387381
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 127584.0,
+    "min": 127584,
+    "max": 127584
+   },
+   "sent": {
+    "n": 20,
+    "median": 514965.0,
+    "min": 514965,
+    "max": 514965
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 514965.0,
+    "min": 514965,
+    "max": 514965
+   }
+  },
+  "content 1048576 insert front": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 768353.0,
+    "min": 768353,
+    "max": 768353
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 31644.0,
+    "min": 31644,
+    "max": 31644
+   },
+   "sent": {
+    "n": 20,
+    "median": 799997.0,
+    "min": 799997,
+    "max": 799997
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 799997.0,
+    "min": 799997,
+    "max": 799997
+   }
+  },
+  "content 4194304 insert front": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 2078120.0,
+    "min": 2078120,
+    "max": 2078120
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 7992.0,
+    "min": 7992,
+    "max": 7992
+   },
+   "sent": {
+    "n": 20,
+    "median": 2086112.0,
+    "min": 2086112,
+    "max": 2086112
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 2086112.0,
+    "min": 2086112,
+    "max": 2086112
+   }
+  },
+  "fixed 16384 insert middle": {
+   "chunks": {
+    "n": 20,
+    "median": 31213.5,
+    "min": 26279,
+    "max": 39151
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 511386624.0,
+    "min": 430539776,
+    "max": 641434624
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 1135752.0,
+    "min": 955528,
+    "max": 1430664
+   },
+   "sent": {
+    "n": 20,
+    "median": 512522376.0,
+    "min": 431495304,
+    "max": 642865288
+   },
+   "puts": {
+    "n": 20,
+    "median": 31284.5,
+    "min": 26339,
+    "max": 39240
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 513745956.0,
+    "min": 432899108,
+    "max": 643793956
+   }
+  },
+  "fixed 65536 insert middle": {
+   "chunks": {
+    "n": 20,
+    "median": 7804.5,
+    "min": 6571,
+    "max": 9789
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 511411200.0,
+    "min": 430572544,
+    "max": 641467392
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 328076.0,
+    "min": 262540,
+    "max": 393612
+   },
+   "sent": {
+    "n": 20,
+    "median": 511739276.0,
+    "min": 430835084,
+    "max": 641861004
+   },
+   "puts": {
+    "n": 20,
+    "median": 7811.5,
+    "min": 6577,
+    "max": 9797
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 512001060.0,
+    "min": 431162404,
+    "max": 642057252
+   }
+  },
+  "fixed 262144 insert middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1952.5,
+    "min": 1644,
+    "max": 2448
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 511575040.0,
+    "min": 430703616,
+    "max": 641467392
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 147492.0,
+    "min": 147492,
+    "max": 147492
+   },
+   "sent": {
+    "n": 20,
+    "median": 511722532.0,
+    "min": 430851108,
+    "max": 641614884
+   },
+   "puts": {
+    "n": 20,
+    "median": 1953.5,
+    "min": 1645,
+    "max": 2449
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 511722532.0,
+    "min": 430851108,
+    "max": 641614884
+   }
+  },
+  "fixed 1048576 insert middle": {
+   "chunks": {
+    "n": 20,
+    "median": 489.0,
+    "min": 412,
+    "max": 613
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 511706112.0,
+    "min": 430965760,
+    "max": 641729536
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 36900.0,
+    "min": 36900,
+    "max": 36900
+   },
+   "sent": {
+    "n": 20,
+    "median": 511743012.0,
+    "min": 431002660,
+    "max": 641766436
+   },
+   "puts": {
+    "n": 20,
+    "median": 490.0,
+    "min": 413,
+    "max": 614
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 511743012.0,
+    "min": 431002660,
+    "max": 641766436
+   }
+  },
+  "fixed 4194304 insert middle": {
+   "chunks": {
+    "n": 20,
+    "median": 123.0,
+    "min": 104,
+    "max": 154
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 511706112.0,
+    "min": 432014336,
+    "max": 641729536
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 9252.0,
+    "min": 9252,
+    "max": 9252
+   },
+   "sent": {
+    "n": 20,
+    "median": 511715364.0,
+    "min": 432023588,
+    "max": 641738788
+   },
+   "puts": {
+    "n": 20,
+    "median": 124.0,
+    "min": 105,
+    "max": 155
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 511715364.0,
+    "min": 432023588,
+    "max": 641738788
+   }
+  },
+  "content 16384 insert middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 2
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 20453.0,
+    "min": 6246,
+    "max": 52500
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 23446.5,
+    "min": 10912,
+    "max": 26665
+   },
+   "sent": {
+    "n": 20,
+    "median": 45067.5,
+    "min": 27394,
+    "max": 78449
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 4
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 2084549.0,
+    "min": 2070342,
+    "max": 2116596
+   }
+  },
+  "content 65536 insert middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 85988.0,
+    "min": 68265,
+    "max": 114520
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 68737.0,
+    "min": 68737,
+    "max": 71478
+   },
+   "sent": {
+    "n": 20,
+    "median": 154725.0,
+    "min": 138991,
+    "max": 183257
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 600644.0,
+    "min": 582921,
+    "max": 629176
+   }
+  },
+  "content 262144 insert middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 303492.5,
+    "min": 264394,
+    "max": 590686
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 127584.0,
+    "min": 127584,
+    "max": 127584
+   },
+   "sent": {
+    "n": 20,
+    "median": 431076.5,
+    "min": 391978,
+    "max": 718270
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 431076.5,
+    "min": 391978,
+    "max": 718270
+   }
+  },
+  "content 1048576 insert middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 1718459.0,
+    "min": 416605,
+    "max": 2401998
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 31644.0,
+    "min": 31644,
+    "max": 31644
+   },
+   "sent": {
+    "n": 20,
+    "median": 1750103.0,
+    "min": 448249,
+    "max": 2433642
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 1750103.0,
+    "min": 448249,
+    "max": 2433642
+   }
+  },
+  "content 4194304 insert middle": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 4979371.0,
+    "min": 4344259,
+    "max": 7442046
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 7992.0,
+    "min": 7992,
+    "max": 7992
+   },
+   "sent": {
+    "n": 20,
+    "median": 4987363.0,
+    "min": 4352251,
+    "max": 7450038
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 4987363.0,
+    "min": 4352251,
+    "max": 7450038
+   }
+  },
+  "fixed 16384 insert end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 1024.0,
+    "min": 1024,
+    "max": 1024
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 5256.0,
+    "min": 5256,
+    "max": 5256
+   },
+   "sent": {
+    "n": 20,
+    "median": 6280.0,
+    "min": 6280,
+    "max": 6280
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 2360356.0,
+    "min": 2360356,
+    "max": 2360356
+   }
+  },
+  "fixed 65536 insert end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 1024.0,
+    "min": 1024,
+    "max": 1024
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 396.0,
+    "min": 396,
+    "max": 396
+   },
+   "sent": {
+    "n": 20,
+    "median": 1420.0,
+    "min": 1420,
+    "max": 1420
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 590884.0,
+    "min": 590884,
+    "max": 590884
+   }
+  },
+  "fixed 262144 insert end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 1024.0,
+    "min": 1024,
+    "max": 1024
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 147492.0,
+    "min": 147492,
+    "max": 147492
+   },
+   "sent": {
+    "n": 20,
+    "median": 148516.0,
+    "min": 148516,
+    "max": 148516
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 148516.0,
+    "min": 148516,
+    "max": 148516
+   }
+  },
+  "fixed 1048576 insert end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 1024.0,
+    "min": 1024,
+    "max": 1024
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 36900.0,
+    "min": 36900,
+    "max": 36900
+   },
+   "sent": {
+    "n": 20,
+    "median": 37924.0,
+    "min": 37924,
+    "max": 37924
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 37924.0,
+    "min": 37924,
+    "max": 37924
+   }
+  },
+  "fixed 4194304 insert end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 1024.0,
+    "min": 1024,
+    "max": 1024
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 9252.0,
+    "min": 9252,
+    "max": 9252
+   },
+   "sent": {
+    "n": 20,
+    "median": 10276.0,
+    "min": 10276,
+    "max": 10276
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 10276.0,
+    "min": 10276,
+    "max": 10276
+   }
+  },
+  "content 16384 insert end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 14590.0,
+    "min": 14590,
+    "max": 14590
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 12969.0,
+    "min": 12969,
+    "max": 12969
+   },
+   "sent": {
+    "n": 20,
+    "median": 27559.0,
+    "min": 27559,
+    "max": 27559
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 2078686.0,
+    "min": 2078686,
+    "max": 2078686
+   }
+  },
+  "content 65536 insert end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 53344.0,
+    "min": 53344,
+    "max": 53344
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 71436.0,
+    "min": 71436,
+    "max": 71436
+   },
+   "sent": {
+    "n": 20,
+    "median": 124780.0,
+    "min": 124780,
+    "max": 124780
+   },
+   "puts": {
+    "n": 20,
+    "median": 3.0,
+    "min": 3,
+    "max": 3
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 568000.0,
+    "min": 568000,
+    "max": 568000
+   }
+  },
+  "content 262144 insert end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 198742.0,
+    "min": 198742,
+    "max": 198742
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 127584.0,
+    "min": 127584,
+    "max": 127584
+   },
+   "sent": {
+    "n": 20,
+    "median": 326326.0,
+    "min": 326326,
+    "max": 326326
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 326326.0,
+    "min": 326326,
+    "max": 326326
+   }
+  },
+  "content 1048576 insert end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 198742.0,
+    "min": 198742,
+    "max": 198742
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 31644.0,
+    "min": 31644,
+    "max": 31644
+   },
+   "sent": {
+    "n": 20,
+    "median": 230386.0,
+    "min": 230386,
+    "max": 230386
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 230386.0,
+    "min": 230386,
+    "max": 230386
+   }
+  },
+  "content 4194304 insert end": {
+   "chunks": {
+    "n": 20,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "chunk_bytes": {
+    "n": 20,
+    "median": 3598178.0,
+    "min": 3598178,
+    "max": 3598178
+   },
+   "list_bytes": {
+    "n": 20,
+    "median": 7992.0,
+    "min": 7992,
+    "max": 7992
+   },
+   "sent": {
+    "n": 20,
+    "median": 3606170.0,
+    "min": 3606170,
+    "max": 3606170
+   },
+   "puts": {
+    "n": 20,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "sent_flat_list": {
+    "n": 20,
+    "median": 3606170.0,
+    "min": 3606170,
+    "max": 3606170
+   }
+  }
+ },
+ "spread": {
+  "16384 1": {
+   "share": {
+    "n": 5,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "chunks": {
+    "n": 5,
+    "median": 1,
+    "min": 1,
+    "max": 1
+   }
+  },
+  "65536 1": {
+   "share": {
+    "n": 5,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "chunks": {
+    "n": 5,
+    "median": 1,
+    "min": 1,
+    "max": 1
+   }
+  },
+  "262144 1": {
+   "share": {
+    "n": 5,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "chunks": {
+    "n": 5,
+    "median": 1,
+    "min": 1,
+    "max": 1
+   }
+  },
+  "1048576 1": {
+   "share": {
+    "n": 5,
+    "median": 0.001,
+    "min": 0.0,
+    "max": 0.002
+   },
+   "chunks": {
+    "n": 5,
+    "median": 1,
+    "min": 1,
+    "max": 1
+   }
+  },
+  "4194304 1": {
+   "share": {
+    "n": 5,
+    "median": 0.005,
+    "min": 0.004,
+    "max": 0.007
+   },
+   "chunks": {
+    "n": 5,
+    "median": 1,
+    "min": 1,
+    "max": 1
+   }
+  },
+  "16384 10": {
+   "share": {
+    "n": 5,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "chunks": {
+    "n": 5,
+    "median": 11,
+    "min": 10,
+    "max": 13
+   }
+  },
+  "65536 10": {
+   "share": {
+    "n": 5,
+    "median": 0.001,
+    "min": 0.001,
+    "max": 0.001
+   },
+   "chunks": {
+    "n": 5,
+    "median": 10,
+    "min": 10,
+    "max": 13
+   }
+  },
+  "262144 10": {
+   "share": {
+    "n": 5,
+    "median": 0.003,
+    "min": 0.003,
+    "max": 0.004
+   },
+   "chunks": {
+    "n": 5,
+    "median": 10,
+    "min": 10,
+    "max": 11
+   }
+  },
+  "1048576 10": {
+   "share": {
+    "n": 5,
+    "median": 0.011,
+    "min": 0.011,
+    "max": 0.015
+   },
+   "chunks": {
+    "n": 5,
+    "median": 10,
+    "min": 9,
+    "max": 10
+   }
+  },
+  "4194304 10": {
+   "share": {
+    "n": 5,
+    "median": 0.049,
+    "min": 0.048,
+    "max": 0.052
+   },
+   "chunks": {
+    "n": 5,
+    "median": 10,
+    "min": 9,
+    "max": 10
+   }
+  },
+  "16384 100": {
+   "share": {
+    "n": 5,
+    "median": 0.002,
+    "min": 0.002,
+    "max": 0.002
+   },
+   "chunks": {
+    "n": 5,
+    "median": 119,
+    "min": 116,
+    "max": 125
+   }
+  },
+  "65536 100": {
+   "share": {
+    "n": 5,
+    "median": 0.008,
+    "min": 0.007,
+    "max": 0.008
+   },
+   "chunks": {
+    "n": 5,
+    "median": 104,
+    "min": 101,
+    "max": 109
+   }
+  },
+  "262144 100": {
+   "share": {
+    "n": 5,
+    "median": 0.03,
+    "min": 0.029,
+    "max": 0.032
+   },
+   "chunks": {
+    "n": 5,
+    "median": 99,
+    "min": 96,
+    "max": 103
+   }
+  },
+  "1048576 100": {
+   "share": {
+    "n": 5,
+    "median": 0.116,
+    "min": 0.103,
+    "max": 0.118
+   },
+   "chunks": {
+    "n": 5,
+    "median": 93,
+    "min": 88,
+    "max": 100
+   }
+  },
+  "4194304 100": {
+   "share": {
+    "n": 5,
+    "median": 0.374,
+    "min": 0.368,
+    "max": 0.409
+   },
+   "chunks": {
+    "n": 5,
+    "median": 76,
+    "min": 74,
+    "max": 84
+   }
+  },
+  "16384 1000": {
+   "share": {
+    "n": 5,
+    "median": 0.022,
+    "min": 0.021,
+    "max": 0.022
+   },
+   "chunks": {
+    "n": 5,
+    "median": 1173,
+    "min": 1146,
+    "max": 1202
+   }
+  },
+  "65536 1000": {
+   "share": {
+    "n": 5,
+    "median": 0.076,
+    "min": 0.075,
+    "max": 0.078
+   },
+   "chunks": {
+    "n": 5,
+    "median": 1010,
+    "min": 1000,
+    "max": 1032
+   }
+  },
+  "262144 1000": {
+   "share": {
+    "n": 5,
+    "median": 0.263,
+    "min": 0.259,
+    "max": 0.271
+   },
+   "chunks": {
+    "n": 5,
+    "median": 873,
+    "min": 858,
+    "max": 886
+   }
+  },
+  "1048576 1000": {
+   "share": {
+    "n": 5,
+    "median": 0.689,
+    "min": 0.677,
+    "max": 0.697
+   },
+   "chunks": {
+    "n": 5,
+    "median": 591,
+    "min": 579,
+    "max": 601
+   }
+  },
+  "4194304 1000": {
+   "share": {
+    "n": 5,
+    "median": 0.988,
+    "min": 0.98,
+    "max": 0.991
+   },
+   "chunks": {
+    "n": 5,
+    "median": 216,
+    "min": 214,
+    "max": 217
+   }
+  },
+  "16384 10000": {
+   "share": {
+    "n": 5,
+    "median": 0.199,
+    "min": 0.198,
+    "max": 0.2
+   },
+   "chunks": {
+    "n": 5,
+    "median": 10650,
+    "min": 10624,
+    "max": 10744
+   }
+  },
+  "65536 10000": {
+   "share": {
+    "n": 5,
+    "median": 0.542,
+    "min": 0.539,
+    "max": 0.543
+   },
+   "chunks": {
+    "n": 5,
+    "median": 7321,
+    "min": 7270,
+    "max": 7347
+   }
+  },
+  "262144 10000": {
+   "share": {
+    "n": 5,
+    "median": 0.942,
+    "min": 0.938,
+    "max": 0.947
+   },
+   "chunks": {
+    "n": 5,
+    "median": 3262,
+    "min": 3240,
+    "max": 3289
+   }
+  },
+  "1048576 10000": {
+   "share": {
+    "n": 5,
+    "median": 0.999,
+    "min": 0.999,
+    "max": 1.0
+   },
+   "chunks": {
+    "n": 5,
+    "median": 899,
+    "min": 892,
+    "max": 903
+   }
+  },
+  "4194304 10000": {
+   "share": {
+    "n": 5,
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "chunks": {
+    "n": 5,
+    "median": 221,
+    "min": 218,
+    "max": 221
+   }
+  }
+ },
+ "opaque": {
+  "plain": {
+   "share": {
+    "n": 5,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "chunks": {
+    "n": 5,
+    "median": 1,
+    "min": 1,
+    "max": 1
+   },
+   "bytes": {
+    "n": 5,
+    "median": 101809,
+    "min": 79339,
+    "max": 113691
+   },
+   "size": 268436480
+  },
+  "gzip-then-chunk": {
+   "share": {
+    "n": 5,
+    "median": 0.896,
+    "min": 0.895,
+    "max": 0.898
+   },
+   "chunks": {
+    "n": 5,
+    "median": 780,
+    "min": 775,
+    "max": 793
+   },
+   "bytes": {
+    "n": 5,
+    "median": 58407144,
+    "min": 58325302,
+    "max": 58407163
+   },
+   "size": 64946365
+  },
+  "encrypt-then-chunk": {
+   "share": {
+    "n": 5,
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "chunks": {
+    "n": 5,
+    "median": 3575,
+    "min": 3567,
+    "max": 3607
+   },
+   "bytes": {
+    "n": 5,
+    "median": 268436496,
+    "min": 268436496,
+    "max": 268436496
+   },
+   "size": 268436496
+  },
+  "chunk-then-gzip": {
+   "share": {
+    "n": 5,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "chunks": {
+    "n": 5,
+    "median": 1,
+    "min": 1,
+    "max": 1
+   },
+   "bytes": {
+    "n": 5,
+    "median": 26382,
+    "min": 20855,
+    "max": 29283
+   },
+   "size": 66031235
+  }
+ },
+ "tar": {
+  "linux-6.12.123.tar 16": {
+   "share": 0.4469,
+   "bytes": 697049397,
+   "size": 1559726080
+  },
+  "linux-6.12.123.tar 64": {
+   "share": 0.6481,
+   "bytes": 1010822400,
+   "size": 1559726080
+  },
+  "linux-6.12.123.tar 256": {
+   "share": 0.7547,
+   "bytes": 1177174723,
+   "size": 1559726080
+  },
+  "linux-6.12.123.tar.xz 16": {
+   "share": 1.0,
+   "bytes": 149272836,
+   "size": 149272836
+  },
+  "linux-6.12.123.tar.xz 64": {
+   "share": 1.0,
+   "bytes": 149272836,
+   "size": 149272836
+  },
+  "linux-6.12.123.tar.xz 256": {
+   "share": 1.0,
+   "bytes": 149272836,
+   "size": 149272836
+  }
+ },
+ "upload": {
+  "whole first": {
+   "sent": {
+    "n": 3,
+    "median": 1073741824,
+    "min": 1073741824,
+    "max": 1073741824
+   },
+   "put": {
+    "n": 3,
+    "median": 130,
+    "min": 130,
+    "max": 130
+   },
+   "get": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "db": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "sec": {
+    "n": 3,
+    "median": 1.775,
+    "min": 1.736,
+    "max": 1.818
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 2.141,
+    "min": 2.086,
+    "max": 2.235
+   },
+   "restored": 3
+  },
+  "fixed first": {
+   "sent": {
+    "n": 3,
+    "median": 1074331972,
+    "min": 1074331972,
+    "max": 1074331972
+   },
+   "put": {
+    "n": 3,
+    "median": 16394,
+    "min": 16394,
+    "max": 16394
+   },
+   "get": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "db": {
+    "n": 3,
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "sec": {
+    "n": 3,
+    "median": 31.69,
+    "min": 31.663,
+    "max": 31.715
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 28.141,
+    "min": 28.072,
+    "max": 28.321
+   },
+   "restored": 3
+  },
+  "content first": {
+   "sent": {
+    "n": 3,
+    "median": 1074259432,
+    "min": 1074258712,
+    "max": 1074260080
+   },
+   "put": {
+    "n": 3,
+    "median": 14379,
+    "min": 14359,
+    "max": 14397
+   },
+   "get": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "db": {
+    "n": 3,
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "sec": {
+    "n": 3,
+    "median": 28.608,
+    "min": 28.578,
+    "max": 28.67
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 24.908,
+    "min": 24.87,
+    "max": 24.928
+   },
+   "restored": 3
+  },
+  "whole overwrite-middle": {
+   "sent": {
+    "n": 3,
+    "median": 1073741824,
+    "min": 1073741824,
+    "max": 1073741824
+   },
+   "put": {
+    "n": 3,
+    "median": 130,
+    "min": 130,
+    "max": 130
+   },
+   "get": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "db": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "sec": {
+    "n": 3,
+    "median": 1.733,
+    "min": 1.727,
+    "max": 1.737
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 2.12,
+    "min": 2.113,
+    "max": 2.477
+   },
+   "restored": 3
+  },
+  "content overwrite-middle": {
+   "sent": {
+    "n": 3,
+    "median": 159592,
+    "min": 143470,
+    "max": 175687
+   },
+   "put": {
+    "n": 3,
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "get": {
+    "n": 3,
+    "median": 8,
+    "min": 7,
+    "max": 8
+   },
+   "db": {
+    "n": 3,
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "sec": {
+    "n": 3,
+    "median": 1.672,
+    "min": 1.671,
+    "max": 1.685
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 24.788,
+    "min": 24.786,
+    "max": 26.071
+   },
+   "restored": 3
+  },
+  "fixed overwrite-middle": {
+   "sent": {
+    "n": 3,
+    "median": 131396,
+    "min": 131396,
+    "max": 131396
+   },
+   "put": {
+    "n": 3,
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "get": {
+    "n": 3,
+    "median": 10,
+    "min": 10,
+    "max": 10
+   },
+   "db": {
+    "n": 3,
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "sec": {
+    "n": 3,
+    "median": 0.926,
+    "min": 0.905,
+    "max": 0.946
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 28.016,
+    "min": 28.005,
+    "max": 28.238
+   },
+   "restored": 3
+  },
+  "splice overwrite-middle": {
+   "sent": {
+    "n": 3,
+    "median": 5242880,
+    "min": 5242880,
+    "max": 5242880
+   },
+   "put": {
+    "n": 3,
+    "median": 5,
+    "min": 5,
+    "max": 5
+   },
+   "get": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "db": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "sec": {
+    "n": 3,
+    "median": 10.078,
+    "min": 9.537,
+    "max": 10.521
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 1.285,
+    "min": 1.266,
+    "max": 1.326
+   },
+   "restored": 3
+  },
+  "whole insert-front": {
+   "sent": {
+    "n": 3,
+    "median": 1073742848,
+    "min": 1073742848,
+    "max": 1073742848
+   },
+   "put": {
+    "n": 3,
+    "median": 131,
+    "min": 131,
+    "max": 131
+   },
+   "get": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "db": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "sec": {
+    "n": 3,
+    "median": 1.723,
+    "min": 1.689,
+    "max": 1.751
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 2.12,
+    "min": 2.096,
+    "max": 2.135
+   },
+   "restored": 3
+  },
+  "content insert-front": {
+   "sent": {
+    "n": 3,
+    "median": 184693,
+    "min": 128551,
+    "max": 192855
+   },
+   "put": {
+    "n": 3,
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "get": {
+    "n": 3,
+    "median": 8,
+    "min": 7,
+    "max": 8
+   },
+   "db": {
+    "n": 3,
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "sec": {
+    "n": 3,
+    "median": 1.678,
+    "min": 1.674,
+    "max": 1.678
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 24.793,
+    "min": 24.75,
+    "max": 24.806
+   },
+   "restored": 3
+  },
+  "fixed insert-front": {
+   "sent": {
+    "n": 3,
+    "median": 1074333068,
+    "min": 1074333068,
+    "max": 1074333068
+   },
+   "put": {
+    "n": 3,
+    "median": 16396,
+    "min": 16396,
+    "max": 16396
+   },
+   "get": {
+    "n": 3,
+    "median": 10,
+    "min": 10,
+    "max": 10
+   },
+   "db": {
+    "n": 3,
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "sec": {
+    "n": 3,
+    "median": 31.769,
+    "min": 30.57,
+    "max": 31.794
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 28.092,
+    "min": 28.067,
+    "max": 28.111
+   },
+   "restored": 3
+  },
+  "whole overwrite-end": {
+   "sent": {
+    "n": 3,
+    "median": 1073741824,
+    "min": 1073741824,
+    "max": 1073741824
+   },
+   "put": {
+    "n": 3,
+    "median": 130,
+    "min": 130,
+    "max": 130
+   },
+   "get": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "db": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "sec": {
+    "n": 3,
+    "median": 1.747,
+    "min": 1.722,
+    "max": 1.78
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 2.114,
+    "min": 2.092,
+    "max": 2.149
+   },
+   "restored": 3
+  },
+  "fixed overwrite-end": {
+   "sent": {
+    "n": 3,
+    "median": 131396,
+    "min": 131396,
+    "max": 131396
+   },
+   "put": {
+    "n": 3,
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "get": {
+    "n": 3,
+    "median": 10,
+    "min": 10,
+    "max": 10
+   },
+   "db": {
+    "n": 3,
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "sec": {
+    "n": 3,
+    "median": 0.933,
+    "min": 0.923,
+    "max": 0.938
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 28.124,
+    "min": 28.091,
+    "max": 28.844
+   },
+   "restored": 3
+  },
+  "content overwrite-end": {
+   "sent": {
+    "n": 3,
+    "median": 113734,
+    "min": 89307,
+    "max": 149788
+   },
+   "put": {
+    "n": 3,
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "get": {
+    "n": 3,
+    "median": 8,
+    "min": 7,
+    "max": 8
+   },
+   "db": {
+    "n": 3,
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "sec": {
+    "n": 3,
+    "median": 1.679,
+    "min": 1.656,
+    "max": 1.702
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 24.945,
+    "min": 24.882,
+    "max": 25.118
+   },
+   "restored": 3
+  },
+  "whole insert-end": {
+   "sent": {
+    "n": 3,
+    "median": 1073742848,
+    "min": 1073742848,
+    "max": 1073742848
+   },
+   "put": {
+    "n": 3,
+    "median": 131,
+    "min": 131,
+    "max": 131
+   },
+   "get": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "db": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "sec": {
+    "n": 3,
+    "median": 1.792,
+    "min": 1.77,
+    "max": 1.8
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 2.122,
+    "min": 2.107,
+    "max": 2.134
+   },
+   "restored": 3
+  },
+  "content insert-end": {
+   "sent": {
+    "n": 3,
+    "median": 114758,
+    "min": 90331,
+    "max": 150812
+   },
+   "put": {
+    "n": 3,
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "get": {
+    "n": 3,
+    "median": 8,
+    "min": 7,
+    "max": 8
+   },
+   "db": {
+    "n": 3,
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "sec": {
+    "n": 3,
+    "median": 1.67,
+    "min": 1.667,
+    "max": 1.676
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 24.779,
+    "min": 24.733,
+    "max": 24.87
+   },
+   "restored": 3
+  },
+  "fixed insert-end": {
+   "sent": {
+    "n": 3,
+    "median": 1420,
+    "min": 1420,
+    "max": 1420
+   },
+   "put": {
+    "n": 3,
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "get": {
+    "n": 3,
+    "median": 10,
+    "min": 10,
+    "max": 10
+   },
+   "db": {
+    "n": 3,
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "sec": {
+    "n": 3,
+    "median": 0.907,
+    "min": 0.899,
+    "max": 0.909
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 28.0,
+    "min": 27.99,
+    "max": 28.088
+   },
+   "restored": 3
+  },
+  "fixed overwrite-front": {
+   "sent": {
+    "n": 3,
+    "median": 131396,
+    "min": 131396,
+    "max": 131396
+   },
+   "put": {
+    "n": 3,
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "get": {
+    "n": 3,
+    "median": 10,
+    "min": 10,
+    "max": 10
+   },
+   "db": {
+    "n": 3,
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "sec": {
+    "n": 3,
+    "median": 0.917,
+    "min": 0.903,
+    "max": 0.95
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 28.066,
+    "min": 28.056,
+    "max": 28.184
+   },
+   "restored": 3
+  },
+  "content overwrite-front": {
+   "sent": {
+    "n": 3,
+    "median": 183669,
+    "min": 127527,
+    "max": 191831
+   },
+   "put": {
+    "n": 3,
+    "median": 3,
+    "min": 3,
+    "max": 3
+   },
+   "get": {
+    "n": 3,
+    "median": 8,
+    "min": 7,
+    "max": 8
+   },
+   "db": {
+    "n": 3,
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "sec": {
+    "n": 3,
+    "median": 1.665,
+    "min": 1.656,
+    "max": 1.674
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 24.806,
+    "min": 24.729,
+    "max": 24.929
+   },
+   "restored": 3
+  },
+  "whole overwrite-front": {
+   "sent": {
+    "n": 3,
+    "median": 1073741824,
+    "min": 1073741824,
+    "max": 1073741824
+   },
+   "put": {
+    "n": 3,
+    "median": 130,
+    "min": 130,
+    "max": 130
+   },
+   "get": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "db": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "sec": {
+    "n": 3,
+    "median": 1.725,
+    "min": 1.718,
+    "max": 1.743
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 2.122,
+    "min": 2.121,
+    "max": 2.129
+   },
+   "restored": 3
+  },
+  "fixed insert-middle": {
+   "sent": {
+    "n": 3,
+    "median": 620168588,
+    "min": 604505484,
+    "max": 626591116
+   },
+   "put": {
+    "n": 3,
+    "median": 9466,
+    "min": 9227,
+    "max": 9564
+   },
+   "get": {
+    "n": 3,
+    "median": 10,
+    "min": 10,
+    "max": 10
+   },
+   "db": {
+    "n": 3,
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "sec": {
+    "n": 3,
+    "median": 17.677,
+    "min": 17.079,
+    "max": 18.875
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 28.161,
+    "min": 28.061,
+    "max": 28.202
+   },
+   "restored": 3
+  },
+  "splice insert-middle": {
+   "sent": {
+    "n": 3,
+    "median": 5242880,
+    "min": 5242880,
+    "max": 5242880
+   },
+   "put": {
+    "n": 3,
+    "median": 5,
+    "min": 5,
+    "max": 5
+   },
+   "get": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "db": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "sec": {
+    "n": 3,
+    "median": 10.273,
+    "min": 9.689,
+    "max": 10.874
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 1.313,
+    "min": 1.311,
+    "max": 1.315
+   },
+   "restored": 3
+  },
+  "content insert-middle": {
+   "sent": {
+    "n": 3,
+    "median": 197959,
+    "min": 177232,
+    "max": 229252
+   },
+   "put": {
+    "n": 3,
+    "median": 3,
+    "min": 3,
+    "max": 4
+   },
+   "get": {
+    "n": 3,
+    "median": 8,
+    "min": 7,
+    "max": 8
+   },
+   "db": {
+    "n": 3,
+    "median": 4,
+    "min": 4,
+    "max": 4
+   },
+   "sec": {
+    "n": 3,
+    "median": 1.669,
+    "min": 1.658,
+    "max": 1.683
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 24.746,
+    "min": 24.741,
+    "max": 24.868
+   },
+   "restored": 3
+  },
+  "whole insert-middle": {
+   "sent": {
+    "n": 3,
+    "median": 1073742848,
+    "min": 1073742848,
+    "max": 1073742848
+   },
+   "put": {
+    "n": 3,
+    "median": 131,
+    "min": 131,
+    "max": 131
+   },
+   "get": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "db": {
+    "n": 3,
+    "median": 0,
+    "min": 0,
+    "max": 0
+   },
+   "sec": {
+    "n": 3,
+    "median": 1.733,
+    "min": 1.724,
+    "max": 1.739
+   },
+   "restore_sec": {
+    "n": 3,
+    "median": 2.112,
+    "min": 2.092,
+    "max": 2.146
+   },
+   "restored": 3
+  }
+ },
+ "upload_all_restored": [
+  69,
+  69
+ ],
+ "copy": {
+  "list 10GiB": {
+   "sec": {
+    "n": 10,
+    "median": 0.022,
+    "min": 0.017,
+    "max": 0.027
+   },
+   "requests": 2,
+   "same": true
+  },
+  "cli 10GiB": {
+   "sec": {
+    "n": 10,
+    "median": 25.353,
+    "min": 24.209,
+    "max": 26.433
+   },
+   "requests": 1283,
+   "same": true
+  },
+  "multipart 10GiB": {
+   "sec": {
+    "n": 10,
+    "median": 1.99,
+    "min": 1.27,
+    "max": 2.206
+   },
+   "requests": 162,
+   "same": true
+  },
+  "single 1GiB": {
+   "sec": {
+    "n": 10,
+    "median": 14.938,
+    "min": 11.679,
+    "max": 16.666
+   },
+   "requests": 1,
+   "same": true
+  },
+  "multipart 1GiB": {
+   "sec": {
+    "n": 10,
+    "median": 1.181,
+    "min": 1.063,
+    "max": 1.393
+   },
+   "requests": 18,
+   "same": true
+  },
+  "list 1GiB": {
+   "sec": {
+    "n": 10,
+    "median": 0.023,
+    "min": 0.019,
+    "max": 0.025
+   },
+   "requests": 2,
+   "same": true
+  },
+  "multipart 1MiB": {
+   "sec": {
+    "n": 10,
+    "median": 0.221,
+    "min": 0.199,
+    "max": 0.313
+   },
+   "requests": 3,
+   "same": true
+  },
+  "list 1MiB": {
+   "sec": {
+    "n": 10,
+    "median": 0.024,
+    "min": 0.02,
+    "max": 0.025
+   },
+   "requests": 2,
+   "same": true
+  },
+  "single 1MiB": {
+   "sec": {
+    "n": 10,
+    "median": 0.063,
+    "min": 0.056,
+    "max": 0.094
+   },
+   "requests": 1,
+   "same": true
+  },
+  "multipart 100GiB": {
+   "sec": {
+    "n": 5,
+    "median": 7.19,
+    "min": 6.632,
+    "max": 7.768
+   },
+   "requests": 1602,
+   "same": true
+  },
+  "list 100GiB": {
+   "sec": {
+    "n": 5,
+    "median": 0.02,
+    "min": 0.018,
+    "max": 0.025
+   },
+   "requests": 2,
+   "same": true
+  },
+  "list 1TiB": {
+   "sec": {
+    "n": 3,
+    "median": 0.02,
+    "min": 0.018,
+    "max": 0.021
+   },
+   "requests": 2,
+   "same": true
+  },
+  "multipart 1TiB": {
+   "sec": {
+    "n": 3,
+    "median": 62.476,
+    "min": 62.167,
+    "max": 68.381
+   },
+   "requests": 8194,
+   "same": true
+  },
+  "list 4GiB": {
+   "sec": {
+    "n": 10,
+    "median": 0.026,
+    "min": 0.021,
+    "max": 0.051
+   },
+   "requests": 2,
+   "same": true
+  },
+  "single 4GiB": {
+   "sec": {
+    "n": 10,
+    "median": 55.647,
+    "min": 53.949,
+    "max": 60.649
+   },
+   "requests": 1,
+   "same": true
+  },
+  "multipart 4GiB": {
+   "sec": {
+    "n": 10,
+    "median": 1.5,
+    "min": 1.151,
+    "max": 1.634
+   },
+   "requests": 66,
+   "same": true
+  }
+ },
+ "copy_wire": {
+  "read": {
+   "n": 48,
+   "median": 100.0,
+   "min": 100,
+   "max": 102
+  },
+  "write": {
+   "n": 48,
+   "median": 732.0,
+   "min": 729,
+   "max": 738
+  }
+ },
+ "copy_check": [
+  {
+   "at": "09:52:20Z",
+   "load": 1.1,
+   "test": "prepare",
+   "size": "4GiB",
+   "chunks": 57556,
+   "list_bytes": 2072016,
+   "depth": 2
+  },
+  {
+   "at": "09:52:29Z",
+   "load": 0.9,
+   "test": "prepare",
+   "size": "10GiB",
+   "chunks": 143890,
+   "list_bytes": 5180040,
+   "depth": 2
+  },
+  {
+   "at": "09:53:46Z",
+   "load": 0.7,
+   "test": "prepare",
+   "size": "100GiB",
+   "chunks": 1438900,
+   "list_bytes": 51800400,
+   "depth": 2
+  },
+  {
+   "at": "10:06:35Z",
+   "load": 0.1,
+   "test": "prepare",
+   "size": "1TiB",
+   "chunks": 14734336,
+   "list_bytes": 530436096,
+   "depth": 2
+  },
+  {
+   "at": "10:20:06Z",
+   "load": 0.1,
+   "test": "copy-check",
+   "size": "1GiB",
+   "places": 5,
+   "same": 5
+  },
+  {
+   "at": "10:20:13Z",
+   "load": 0.1,
+   "test": "copy-check",
+   "size": "10GiB",
+   "places": 5,
+   "same": 5
+  },
+  {
+   "at": "10:20:25Z",
+   "load": 0.2,
+   "test": "copy-check",
+   "size": "100GiB",
+   "places": 5,
+   "same": 5
+  },
+  {
+   "at": "10:21:30Z",
+   "load": 0.8,
+   "test": "copy-check",
+   "size": "1TiB",
+   "places": 5,
+   "same": 5
+  },
+  {
+   "at": "10:18:34Z",
+   "load": 0.2,
+   "test": "copy-check",
+   "size": "4GiB",
+   "places": 5,
+   "same": 5
+  }
+ ],
+ "read": {
+  "chunks-4096": {
+   "sec": {
+    "n": 10,
+    "median": 2.058,
+    "min": 2.016,
+    "max": 2.33
+   },
+   "get": 232,
+   "ok": true
+  },
+  "chunks-256": {
+   "sec": {
+    "n": 10,
+    "median": 7.63,
+    "min": 7.581,
+    "max": 7.814
+   },
+   "get": 3614,
+   "ok": true
+  },
+  "whole-64": {
+   "sec": {
+    "n": 10,
+    "median": 2.118,
+    "min": 2.072,
+    "max": 2.295
+   },
+   "get": 128,
+   "ok": true
+  },
+  "chunks-64": {
+   "sec": {
+    "n": 10,
+    "median": 25.044,
+    "min": 24.967,
+    "max": 25.447
+   },
+   "get": 14402,
+   "ok": true
+  },
+  "whole-1": {
+   "sec": {
+    "n": 10,
+    "median": 14.104,
+    "min": 11.003,
+    "max": 15.067
+   },
+   "get": 1,
+   "ok": true
+  },
+  "chunks-1024": {
+   "sec": {
+    "n": 10,
+    "median": 3.216,
+    "min": 3.17,
+    "max": 3.357
+   },
+   "get": 900,
+   "ok": true
+  }
+ },
+ "race": {
+  "2 False": {
+   "rounds": 10,
+   "versions": {
+    "n": 10,
+    "median": 2.0,
+    "min": 2,
+    "max": 2
+   },
+   "refused": {
+    "n": 10,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "other": 0
+  },
+  "2 True": {
+   "rounds": 10,
+   "versions": {
+    "n": 10,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "refused": {
+    "n": 10,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "other": 0
+  },
+  "10 False": {
+   "rounds": 10,
+   "versions": {
+    "n": 10,
+    "median": 10.0,
+    "min": 10,
+    "max": 10
+   },
+   "refused": {
+    "n": 10,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "other": 0
+  },
+  "10 True": {
+   "rounds": 10,
+   "versions": {
+    "n": 10,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "refused": {
+    "n": 10,
+    "median": 9.0,
+    "min": 9,
+    "max": 9
+   },
+   "other": 0
+  },
+  "50 False": {
+   "rounds": 10,
+   "versions": {
+    "n": 10,
+    "median": 50.0,
+    "min": 50,
+    "max": 50
+   },
+   "refused": {
+    "n": 10,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "other": 0
+  },
+  "50 True": {
+   "rounds": 10,
+   "versions": {
+    "n": 10,
+    "median": 1.0,
+    "min": 1,
+    "max": 1
+   },
+   "refused": {
+    "n": 10,
+    "median": 49.0,
+    "min": 49,
+    "max": 49
+   },
+   "other": 0
+  }
+ },
+ "names": [
+  10,
+  10
+ ],
+ "cost_per_gib": {
+  "16": {
+   "first_put_usd": 0.258507,
+   "read_get_usd": 0.0201061,
+   "months_of_storage": 10.3
+  },
+  "64": {
+   "first_put_usd": 0.064368,
+   "read_get_usd": 0.0050064,
+   "months_of_storage": 2.6
+  },
+  "256": {
+   "first_put_usd": 0.0159525,
+   "read_get_usd": 0.00124075,
+   "months_of_storage": 0.6
+  },
+  "1024": {
+   "first_put_usd": 0.00396,
+   "read_get_usd": 0.000308,
+   "months_of_storage": 0.2
+  },
+  "4096": {
+   "first_put_usd": 0.0010035,
+   "read_get_usd": 7.805e-05,
+   "months_of_storage": 0.0
+  }
+ }
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 374" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>올리는 중에 청소하면 생기는 사고</title><desc>막지 않으면: 올리는 쪽이 조각을 먼저 저장한다. 그때 청소가 이름이 없는 조각을 찾아 지운다. 올리는 쪽이 이름을 적는다. 이름은 있는데 조각이 없는 깨진 파일이 된다. 막으면: 올리는 쪽이 올리는 중이라는 표시를 남긴다. 청소는 표시를 보고 시작하지 않는다. 이름을 적으면서 표시를 지운다. 파일이 온전하다.</desc><rect width="960" height="374" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">올리는 중에 청소하면 생기는 사고</text>
+<text x="28.0" y="86.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="start">막지 않았을 때</text>
+<rect x="24.0" y="102.0" width="214.0" height="92.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="131.0" y="143.4" font-size="18" fill="#5f615a" font-weight="bold" text-anchor="middle">1. 조각 저장</text>
+<text x="131.0" y="165.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">아직 이름이 없음</text>
+<path d="M238.0 148.0L246.0 148.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M255.0 148.0L245.3 142.7L245.3 153.3z" fill="#5f615a"/>
+<rect x="256.0" y="102.0" width="214.0" height="92.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="363.0" y="143.4" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">2. 청소</text>
+<text x="363.0" y="165.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">이름 없는 조각을 지움</text>
+<path d="M470.0 148.0L478.0 148.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M487.0 148.0L477.3 142.7L477.3 153.3z" fill="#5f615a"/>
+<rect x="488.0" y="102.0" width="214.0" height="92.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="595.0" y="143.4" font-size="18" fill="#5f615a" font-weight="bold" text-anchor="middle">3. 이름 적기</text>
+<text x="595.0" y="165.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">지워진 줄 모름</text>
+<path d="M702.0 148.0L710.0 148.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M719.0 148.0L709.3 142.7L709.3 153.3z" fill="#5f615a"/>
+<rect x="720.0" y="102.0" width="214.0" height="92.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="827.0" y="143.4" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">깨진 파일</text>
+<text x="827.0" y="165.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">NoSuchKey</text>
+<text x="28.0" y="242.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="start">“올리는 중” 표시를 둘 때</text>
+<rect x="24.0" y="258.0" width="214.0" height="92.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="131.0" y="299.4" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">1. 표시하고 저장</text>
+<text x="131.0" y="321.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">“올리는 중”</text>
+<path d="M238.0 304.0L246.0 304.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M255.0 304.0L245.3 298.7L245.3 309.3z" fill="#5f615a"/>
+<rect x="256.0" y="258.0" width="214.0" height="92.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="363.0" y="299.4" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">2. 청소 거절</text>
+<text x="363.0" y="321.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">표시가 있어 시작 못 함</text>
+<path d="M470.0 304.0L478.0 304.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M487.0 304.0L477.3 298.7L477.3 309.3z" fill="#5f615a"/>
+<rect x="488.0" y="258.0" width="214.0" height="92.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="595.0" y="299.4" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">3. 이름 적기</text>
+<text x="595.0" y="321.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">표시도 함께 지움</text>
+<path d="M702.0 304.0L710.0 304.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M719.0 304.0L709.3 298.7L709.3 309.3z" fill="#5f615a"/>
+<rect x="720.0" y="258.0" width="214.0" height="92.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="827.0" y="299.4" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">온전한 파일</text>
+<text x="827.0" y="321.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">해시가 원본과 같음</text>
+</svg>

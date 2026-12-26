@@ -1,5 +1,5 @@
-"""복사 시간: S3 객체 복사와 목록 복사.  measure_copy.py tune | run"""
-import hashlib, json, random, sys
+"""복사 시간: S3 객체 복사와 목록 복사.  measure_copy.py tune | run [크기...]"""
+import hashlib, os, random, subprocess, sys
 
 import numpy as np
 
@@ -9,6 +9,7 @@ from measure_s3 import MIB, put_whole, say, timed
 from store import Store
 
 PLAN = [("1MiB", MIB, 10), ("1GiB", GIB, 10), ("4GiB", 4 * GIB, 10), ("10GiB", 10 * GIB, 10), ("100GiB", 100 * GIB, 5), ("1TiB", 1024 * GIB, 3)]
+RUN = os.urandom(2).hex()                      # 다시 재도 이름이 겹치지 않게
 
 
 def multipart_copy(st, src, dst, size, part, repeat=1):
@@ -31,7 +32,7 @@ def multipart_copy(st, src, dst, size, part, repeat=1):
 
 
 def part_for(size):
-    return max(16 * MIB, -(-size // 8192 // MIB) * MIB)     # 파트가 1만 개를 넘지 않게
+    return max(64 * MIB, size // 8192)      # tune에서 가장 빨랐던 크기. 1TiB는 128MiB(파트 8,192개, 한도는 1만 개)
 
 
 def tune():
@@ -80,17 +81,18 @@ def span(st, name, at, length):
     return b"".join(st.get(h) for h, _ in parts[first:last + 1])[at - begin:at - begin + length]
 
 
-def run():
+def run(*only):
+    """run 1GiB 10GiB처럼 크기를 적으면 그것만 잰다."""
     st = Store(workers=256)
-    base = prepare(st)
+    base = np.random.default_rng(301).bytes(GIB) if st.ref("copy/1TiB") else prepare(st)
     sizes, wire = {}, []
     st.db.meta.events.register("before-send.dynamodb.*", lambda request, **_: wire.append(len(request.body or b"")))
     order = random.Random(300)
-    turns = [(label, size, r) for label, size, reps in PLAN for r in range(reps)]
+    turns = [(label, size, r) for label, size, reps in PLAN if not only or label in only for r in range(reps)]
     order.shuffle(turns)
     for label, size, r in turns:
-        src, dst = "copy/" + label, f"copy/{label}/to-{r}"
-        ways = ["list", "multipart"] + (["single"] if size <= 5 * 10**9 else [])
+        src, dst = "copy/" + label, f"copy/{label}/{RUN}-{r}"
+        ways = ["list", "multipart"] + (["single"] if size <= 5 * 10**9 else []) + (["cli"] if label == "10GiB" else [])
         for w in order.sample(ways, len(ways)):
             if w == "list":
                 wire.clear()
@@ -100,6 +102,10 @@ def run():
             if w == "single":
                 _, sec = timed(lambda: st.s3.copy_object(Bucket=st.bucket, Key=dst, CopySource={"Bucket": st.bucket, "Key": src}))
                 n = 1
+            elif w == "cli":                    # AWS CLI의 기본 설정(동시 10개, 8MiB)
+                at = f"s3://{st.bucket}/"
+                _, sec = timed(lambda: subprocess.run(["aws", "s3", "cp", at + src, at + dst, "--only-show-errors"], check=True))
+                n = -(-size // (8 * MIB)) + 3
             else:
                 n, sec = timed(lambda: multipart_copy(st, src, dst, size, part_for(size)))
             head = st.s3.head_object(Bucket=st.bucket, Key=dst)["ContentLength"]
@@ -107,13 +113,15 @@ def run():
             st.s3.delete_object(Bucket=st.bucket, Key=dst)
     pick = random.Random(301)
     for label, size, _ in PLAN[1:]:
+        if only and label not in only:
+            continue
         ok = 0
         for _ in range(5):
             at = pick.randrange(size - MIB)
             want = (base + base[:MIB])[at % GIB:at % GIB + MIB]
-            ok += span(st, f"copy/{label}/to-0", at, MIB) == want
+            ok += span(st, f"copy/{label}/{RUN}-0", at, MIB) == want
         say(test="copy-check", size=label, places=5, same=ok)
 
 
 if __name__ == "__main__":
-    {"tune": tune, "run": run}[sys.argv[1]]()
+    {"tune": tune, "run": run}[sys.argv[1]](*sys.argv[2:])
