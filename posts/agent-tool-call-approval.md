@@ -48,7 +48,7 @@ re:Invent 2026의 커뮤니티 세션 [COM318](https://youtu.be/6hBPK0ZBj_Q)도 
 
 그림의 가운데가 **Amazon Bedrock AgentCore Gateway**입니다. 에이전트가 도구를 부를 때 지나는 문입니다. 여기에 **AgentCore Policy**를 붙이면 호출마다 정책을 확인하고, 허락된 것만 도구로 보냅니다. 두 기능 모두 정식 출시(GA)됐고 [서울 리전에서 쓸 수 있습니다](https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/).
 
-AI에게 들어오는 글에서 공격을 **찾아내는** 방법은 다루지 않습니다. 이 글은 못 찾았을 때도 피해가 나지 않게 하는 쪽입니다.
+AI에게 들어오는 글에서 공격을 **찾아내는** 방법은 다루지 않습니다. 그 방법은 11편 [프롬프트 인젝션 탐지 API가 잡는 공격과 놓치는 공격](/prompt-injection-detection/)에서 쟀습니다. 이 글은 못 찾았을 때도 피해가 나지 않게 하는 쪽입니다.
 
 <h2 id="policy">2. 정책 한 장 읽기</h2>
 
@@ -320,7 +320,7 @@ for i in 1 2 3; do python3 gateway.py ledger cs shop___issue_refund '{"orderId":
 - **확인하지 못한 것**: 장부를 붙인 Gateway와 모델의 대화, 정책 서비스 자체의 장애, OAuth(JWT) 인증, 많은 호출이 몰릴 때의 시간, 실제 결제
 - **비용**: 실험 전체는 약 4달러로 추정합니다. 대부분 Sonnet 5의 대화 비용입니다. AWS Pricing API에서 본 서울 가격은 정책 판정 100만 번에 25달러, Gateway 호출 100만 번에 5달러입니다.
 
-실험 자원은 모두 지웠고 [남은 것이 없음을 확인했습니다](/assets/data/agent-tool-call-approval/measured/teardown.txt). `aws/spans`의 추적 기록만 로그 보존 기간 동안 남습니다. 스크립트와 원자료는 [데이터 폴더](/assets/data/agent-tool-call-approval/)에 있습니다.
+실험 자원은 모두 지웠고 [남은 것이 없음을 확인했습니다](/assets/data/agent-tool-call-approval/measured/teardown.txt). `aws/spans`의 추적 기록만 로그 보존 기간 동안 남습니다. 스크립트와 원자료는 [데이터 폴더](https://github.com/Atom-oh/tech-blog/tree/main/assets/data/agent-tool-call-approval)에 있습니다.
 
 <h2 id="refs">11. 참고 자료</h2>
 
