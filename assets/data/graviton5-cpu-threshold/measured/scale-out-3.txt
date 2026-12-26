@@ -1,0 +1,7 @@
+GreaterThanThreshold	50.0	60	3	None
+LessThanThreshold	45.0	60	15	None
+2026-12-26T12:10:49.495Z LOAD target=50 rate=7200 type=m9g.xlarge
+2026-12-26T12:15:47.581Z SECOND_LAUNCH 2026-12-26T12:15:44+00:00
+2026-12-26T12:15:53.592Z FIRST_ANSWER 	2026-12-26T12:15:53.126Z
+2026-12-26T12:15:44.860000+00:00	None	WaitingForInstanceWarmup	At 2026-12-26T12:15:33Z a monitor alarm TargetTracking-re-25-lab-asg-3-AlarmHigh in state ALARM triggered policy cpu changing the desired capacity from 1 to 2.  At 2026-12-26T12:15:43Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 1 to 2.
+2026-12-26T12:09:47.446000+00:00	2026-12-26T12:10:51+00:00	Successful	At 2026-12-26T12:09:43Z a user request created an AutoScalingGroup changing the desired capacity from 0 to 1.  At 2026-12-26T12:09:45Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 0 to 1.

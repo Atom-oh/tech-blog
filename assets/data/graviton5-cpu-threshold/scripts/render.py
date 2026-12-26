@@ -22,6 +22,7 @@ def arrow(x1, y1, x2, y2, c=MUTED):
 def save(name, W, H, title, desc, body):
     (out / name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:.0f}" font-family="{FONT}"><title>{e(title)}</title><desc>{e(desc)}</desc><rect width="{W}" height="{H:.0f}" rx="16" fill="{BG}"/>\n' + "\n".join(body) + "\n</svg>\n", encoding="utf-8")
 def person(x, y, c=MUTED, s=1): return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{5 * s:.1f}" fill="{c}"/><path d="M{x - 7 * s:.1f} {y + 18 * s:.1f}a{7 * s:.1f} {10 * s:.1f} 0 0 1 {14 * s:.1f} 0z" fill="{c}"/>'
+def eok(v): return f"{v / 100:.2f}억"
 def num(v): return f"{v:,.0f}"
 
 
@@ -46,8 +47,8 @@ save("graviton-shop-mobile.svg", 360, 744, T1, D1, b)
 smt = lambda k, ty: med([x[k] for x in S["smt"][ty]])
 same, two, two9 = smt("same_core", "m7i.xlarge"), smt("two_cores", "m7i.xlarge"), smt("two_cores", "m9g.xlarge")
 share = lambda ty, w="web": 100 * S["share_at_cpu"][w][ty]["50"]["median"]
-s7, s9 = share("m7i.xlarge"), share("m9g.xlarge")
-T2 = "vCPU 4개, 코어는 2개와 4개"; D2 = f"m7i.xlarge는 물리 코어 2개에 vCPU가 두 개씩 붙는다. m9g.xlarge는 코어 4개에 vCPU가 하나씩이다. vCPU 하나의 일을 1이라 하면 m7i에서 같은 코어의 vCPU 둘은 {same:.2f}, 다른 코어의 둘은 {two:.2f}. m9g의 둘은 {two9:.2f}. 웹 부하에서 CPU 50%일 때 이미 쓰고 있는 최대 처리량의 비율은 m7i {s7:.0f}%, m9g {s9:.0f}%."
+s7, s9, d7, d9 = share("m7i.xlarge"), share("m9g.xlarge"), share("m7i.xlarge", "db"), share("m9g.xlarge", "db")
+T2 = "vCPU 4개, 코어는 2개와 4개"; D2 = f"m7i.xlarge는 물리 코어 2개에 vCPU가 두 개씩 붙는다. m9g.xlarge는 코어 4개에 vCPU가 하나씩이다. vCPU 하나의 일을 1이라 하면 m7i에서 같은 코어의 vCPU 둘은 {same:.2f}, 다른 코어의 둘은 {two:.2f}. m9g의 둘은 {two9:.2f}. CPU 50%일 때 이미 쓰고 있는 최대 처리량의 비율은 웹에서 m7i {s7:.0f}%, m9g {s9:.0f}%, PostgreSQL에서 m7i {d7:.0f}%, m9g {d9:.0f}%."
 def chip(x, y, w, cores, per, c, cb):
     b = []; g = w / cores
     for i in range(cores):
@@ -61,7 +62,7 @@ def bars2(x, y, w, rows, mx, lw):
 def side(x, y, w, ty, lw):
     a = ty == "m9g.xlarge"; c, cb = (ARM, ARMB) if a else (X86, X86B); rows = [("vCPU 하나", 1, "1.0", c)] + ([] if a else [("같은 코어의 둘", same, f"{same:.1f}", c)]) + [("다른 코어의 둘", two9 if a else two, f"{two9 if a else two:.1f}", c)]
     b = [box(x, y, w, 390, PANEL), t(x + 16, y + 32, "m9g.xlarge: 코어 4개" if a else "m7i.xlarge: 코어 2개", 18, c, "bold")] + chip(x + 10, y + 48, w - 20, 4 if a else 2, 1 if a else 2, c, cb) + [t(x + 16, y + 194, "함께 한 일의 양", 15.5, MUTED, "bold")] + bars2(x + 16, y + 204, w - 32, rows, 2.1, lw)
-    v = s9 if a else s7; return b + [line(x + 16, y + 326, x + w - 16, y + 326), t(x + 16, y + 364, "CPU 50%일 때 이미 쓴 힘", 16), t(x + w - 16, y + 366, f"{v:.0f}%", 25, c, "bold", "end")]
+    v, q = (s9, d9) if a else (s7, d7); return b + [line(x + 16, y + 324, x + w - 16, y + 324), t(x + 16, y + 348, "CPU 50%일 때 이미 쓴 힘(최대 처리량 대비)", 15, MUTED), t(x + 16, y + 376, f"웹 {v:.0f}%", 19, c, "bold"), t(x + w - 16, y + 376, f"PostgreSQL {q:.0f}%", 19, c, "bold", "end")]
 b = [t(28, 42, T2, 22, INK, "bold"), t(28, 68, "같은 웹 작업을 vCPU에 고정해 잰 값", 16, MUTED)] + side(28, 86, 440, "m7i.xlarge", 116) + side(492, 86, 440, "m9g.xlarge", 116)
 save("graviton-cores.svg", 960, 496, T2, D2, b)
 b = [t(16, 32, T2, 19.5, INK, "bold"), t(16, 56, "같은 웹 작업을 vCPU에 고정해 잰 값", 15, MUTED)] + side(8, 70, 344, "m7i.xlarge", 112) + side(8, 470, 344, "m9g.xlarge", 112)
@@ -69,7 +70,7 @@ save("graviton-cores-mobile.svg", 360, 872, T2, D2, b)
 
 # ---- 3. closed loop and open loop
 O = [o for o in S["overload"] if o["type"] == "m9g.xlarge"]; ov = {k: med([o[k] for o in O]) for k in ("closed_rps", "closed_p50", "closed_p99", "open_offered", "open_p50", "open_p99")}
-sec = lambda ms: f"{ms / 1000:.1f}초" if ms >= 1000 else f"{ms:.0f}ms"
+sec = lambda ms: f"{ms / 1000:.1f}초" if ms >= 1000 else f"{ms:.0f}ms" if ms >= 20 else f"{ms:.1f}ms"
 T3 = "부하를 보내는 두 가지 방식"; D3 = f"답을 받아야 다음을 보내는 방식은 서버가 느려지면 요청도 줄어든다. 정한 시각에 보내는 방식은 서버가 느려져도 계속 보내므로 밀린 시간이 지연에 드러난다. 한계에 이른 m9g에서 앞의 방식은 p99 {sec(ov['closed_p99'])}, 한계보다 10% 많이 보낸 뒤의 방식은 p99 {sec(ov['open_p99'])}."
 def lane(x, y, w, opened):
     c, cb = (ARM, ARMB) if opened else (X86, X86B); b = [box(x, y, w, 236, PANEL), t(x + 16, y + 30, "정한 시각에 보내기 (open loop)" if opened else "답을 받아야 보내기 (closed loop)", 17, c, "bold")]
@@ -87,10 +88,10 @@ save("graviton-openloop-mobile.svg", 360, 748, T3, D3, b)
 
 # ---- 4. generations
 T4 = "같은 크기, 세대별 처리량"; GEN = ["m7g.xlarge", "m8g.xlarge", "m9g.xlarge", "m7i.xlarge"]; TP = S["throughput"]
-D4 = " ".join(f"{n}: " + ", ".join(f"{NAME[g]} 초당 {num(TP[w][g]['median'])}개(최소 {num(TP[w][g]['min'])}, 최대 {num(TP[w][g]['max'])}), 1달러에 {TP[w][g]['per_dollar_million']['median']:.0f}백만 개" for g in GEN) + "." for w, n in (("web", "웹"), ("db", "PostgreSQL 읽기")))
+D4 = " ".join(f"{n}: " + ", ".join(f"{NAME[g]} 초당 {num(TP[w][g]['median'])}개(최소 {num(TP[w][g]['min'])}, 최대 {num(TP[w][g]['max'])}), 1달러에 {eok(TP[w][g]['per_dollar_million']['median'])} 개" for g in GEN) + "." for w, n in (("web", "웹"), ("db", "PostgreSQL 읽기")))
 def gen(x, y, w, work, title, lw):
     b = [box(x, y, w, 334, PANEL), t(x + 16, y + 31, title, 18, INK, "bold")]; full = w - 32
-    for k, (h, get, f) in enumerate((("초당 처리량", lambda g: TP[work][g], lambda v: num(v)), ("1달러에 처리한 양", lambda g: TP[work][g]["per_dollar_million"], lambda v: f"{v:.0f}백만"))):
+    for k, (h, get, f) in enumerate((("초당 처리량", lambda g: TP[work][g], lambda v: num(v)), ("1달러에 처리한 양", lambda g: TP[work][g]["per_dollar_million"], eok))):
         yy = y + 58 + k * 140; mx = max(get(g)["max"] for g in GEN); b.append(t(x + 16, yy, h, 15, MUTED, "bold")); bw = full - lw - 74
         for i, g in enumerate(GEN):
             r = get(g); c = {"m9g.xlarge": ARM, "m7i.xlarge": X86}.get(g, "#8fb3a6"); yb = yy + 9 + i * 27; ex = x + 16 + lw
@@ -113,29 +114,29 @@ def curve(x, y, w, h, work, title, top, step):
         C = S["curve"][work][g]; ks = [k for k in KEYS if k in C]; up = [(px(C[k]["cpu"]["median"]), py(C[k]["p99"]["max"])) for k in ks]; dn = [(px(C[k]["cpu"]["median"]), py(C[k]["p99"]["min"])) for k in ks][::-1]
         b.append(f'<path d="M{"L".join(f"{a:.1f} {q:.1f}" for a, q in up + dn)}z" fill="{c}" opacity=".16"/>')
         pts = [(px(C[k]["cpu"]["median"]), py(C[k]["p99"]["median"]), C[k]["p99"]["median"]) for k in ks]; b.append(f'<path d="M{"L".join(f"{a:.1f} {q:.1f}" for a, q, _ in pts)}" fill="none" stroke="{c}" stroke-width="2.8" stroke-linejoin="round"/>')
-        b += [f'<circle cx="{a:.1f}" cy="{q:.1f}" r="4" fill="{c}"/>' if v <= top else t(a - 6, q + 14, f"{v:.0f}ms ↑", 14.5, c, "bold", "end") for a, q, v in pts]
-    return b + [box(x + w - 208, y + 14, 14, 14, X86, rx=3), t(x + w - 189, y + 27, "m7i", 15.5, X86, "bold"), box(x + w - 140, y + 14, 14, 14, ARM, rx=3), t(x + w - 121, y + 27, "m9g", 15.5, ARM, "bold"), t(px(85) - 6, Y1 + 10, "85%", 14.5, MID, "bold", "end")]
+        b += [f'<circle cx="{a:.1f}" cy="{q:.1f}" r="4" fill="{c}"/>' if v <= top else t(X1, Y1 - 8, f"{NAME[g].split(' ')[0]} 95%: {v:.0f}ms ↑", 14.5, c, "bold", "end") for a, q, v in pts]
+    return b + [box(x + w - 208, y + 14, 14, 14, X86, rx=3), t(x + w - 189, y + 27, "m7i", 15.5, X86, "bold"), box(x + w - 140, y + 14, 14, 14, ARM, rx=3), t(x + w - 121, y + 27, "m9g", 15.5, ARM, "bold")]
 topw = lambda w: max(S["curve"][w][g][k]["p99"]["median"] for g in ("m7i.xlarge", "m9g.xlarge") for k in ("50", "60", "70", "80", "85", "90"))
 WT = 10 * (int(topw("web") * 1.25 / 10) + 1); DT = 2 * (int(min(topw("db"), 12) * 1.25 / 2) + 1)
-b = [t(28, 42, T5, 22, INK, "bold"), t(28, 68, "선은 서버 5대의 중앙값, 옅은 띠는 최소~최대", 16, MUTED)] + curve(28, 86, 440, 340, "web", "웹", WT, WT / 5) + curve(492, 86, 440, 340, "db", "PostgreSQL", DT, DT / 4 if DT % 4 == 0 else 2)
+b = [t(28, 42, T5, 22, INK, "bold"), t(28, 68, "선은 중앙값, 옅은 띠는 최소~최대. 서버는 웹 3대씩, PostgreSQL 2~5대씩", 16, MUTED)] + curve(28, 86, 440, 340, "web", "웹", WT, WT / 5) + curve(492, 86, 440, 340, "db", "PostgreSQL", DT, DT / 4 if DT % 4 == 0 else 2)
 save("graviton-latency.svg", 960, 444, T5, D5, b)
-b = [t(16, 32, T5, 20, INK, "bold"), t(16, 56, "선은 5대의 중앙값, 띠는 최소~최대", 15, MUTED)] + curve(8, 70, 344, 320, "web", "웹", WT, WT / 5) + curve(8, 400, 344, 320, "db", "PostgreSQL", DT, DT / 4 if DT % 4 == 0 else 2)
+b = [t(16, 32, T5, 20, INK, "bold"), t(16, 56, "선은 중앙값, 띠는 최소~최대", 15, MUTED)] + curve(8, 70, 344, 320, "web", "웹", WT, WT / 5) + curve(8, 400, 344, 320, "db", "PostgreSQL", DT, DT / 4 if DT % 4 == 0 else 2)
 save("graviton-latency-mobile.svg", 360, 732, T5, D5, b)
 
 # ---- 6. waiting for the new server
 T6 = "새 서버가 답하기까지"; SO = {m: {k: med([r[k] for r in S["scale_out"] if r["metric"] == n]) for k in ("alarm_s", "launch_s", "answer_s")} for m, n in (("1분 지표", "ASGAverageCPUUtilization"), ("10초 지표", "ASGAverageCPUUtilizationHighResolution"))}
-RAMP = [r for r in S["ramp"] if r["type"] == "m9g.xlarge"]; clock = lambda s: f"{int(s) // 60}분 {int(s) % 60}초" if s >= 60 else f"{s:.0f}초"
+RAMP = [r for r in S["ramp"] if r["type"] == "m9g.xlarge"]; clock = lambda s: f"{round(s) // 60}분 {round(s) % 60}초" if round(s) >= 60 else f"{round(s)}초"
 def rp(f): v = [r for r in RAMP if r["from"] == f]; return med([r["base_p99"] for r in v]), med([r["last_minute_p99"] for r in v])
-D6 = " ".join(f"{m}: 부하 시작 {clock(v['alarm_s'])} 뒤 경보, {clock(v['answer_s'])} 뒤 새 서버의 첫 응답." for m, v in SO.items()) + " 요청이 분당 5%씩 5분 동안 늘 때 m9g의 p99: " + ", ".join(f"CPU {f}%에서 시작하면 {rp(f)[0]:.0f}ms에서 마지막 1분 최대 {sec(rp(f)[1])}" for f in (50, 70, 85)) + "."
+D6 = " ".join(f"{m}: 부하 시작 {clock(v['alarm_s'])} 뒤 경보, {clock(v['answer_s'])} 뒤 새 서버의 첫 응답." for m, v in SO.items()) + " 요청이 분당 5%씩 5분 동안 늘 때 m9g의 p99: " + ", ".join(f"CPU {f}%에서 시작하면 {sec(rp(f)[0])}에서 마지막 1분 최대 {sec(rp(f)[1])}" for f in (50, 70, 85)) + "."
 def wait(x, y, w):
     b = []; mx = max(v["answer_s"] for v in SO.values())
     for i, (m, v) in enumerate(SO.items()):
-        yy = y + i * 88; k = w / mx; b += [t(x, yy + 16, m, 16.5, INK, "bold"), t(x + w, yy + 16, clock(v["answer_s"]), 18, X86 if i == 0 else ARM, "bold", "end"), box(x, yy + 26, v["alarm_s"] * k, 26, MIDB, MID, 5, 1.6), box(x + v["alarm_s"] * k, yy + 26, max(5, (v["answer_s"] - v["alarm_s"]) * k), 26, ARM, rx=3), t(x, yy + 70, f"알아채기 {clock(v['alarm_s'])}, 켜기 {clock(v['answer_s'] - v['alarm_s'])}", 15, MUTED)]
+        yy = y + i * 88; k = w / mx; b += [t(x, yy + 16, m, 16.5, INK, "bold"), t(x + w, yy + 16, clock(v["answer_s"]), 18, X86 if i == 0 else ARM, "bold", "end"), box(x, yy + 26, v["alarm_s"] * k, 26, MIDB, MID, 5, 1.6), box(x + v["alarm_s"] * k, yy + 26, max(5, (v["answer_s"] - v["alarm_s"]) * k), 26, ARM, rx=3), t(x, yy + 70, f"알아채기 {clock(v['alarm_s'])}, 켜기 {clock(round(v['answer_s']) - round(v['alarm_s']))}", 15, MUTED)]
     return b
 def grow(x, y, w):
     b = [t(x, y + 16, "그동안 요청이 분당 5%씩 늘면 (m9g)", 16.5, INK, "bold")]
     for i, f in enumerate((50, 70, 85)):
-        yy = y + 32 + i * 46; a, z = rp(f); bad = z > 2 * a; b += [box(x, yy, w, 40, X86B if bad else ARMB, X86 if bad else ARM, 7, 1.6), t(x + 12, yy + 26, f"CPU {f}%에서 시작", 15.5), t(x + w - 12, yy + 26, f"p99 {a:.0f}ms → {sec(z)}", 16, X86 if bad else ARM, "bold", "end")]
+        yy = y + 32 + i * 46; a, z = rp(f); bad = z > 2 * a; b += [box(x, yy, w, 40, X86B if bad else ARMB, X86 if bad else ARM, 7, 1.6), t(x + 12, yy + 26, f"CPU {f}%에서 시작", 15.5), t(x + w - 12, yy + 26, f"p99 {sec(a)} → {sec(z)}", 16, X86 if bad else ARM, "bold", "end")]
     return b
 b = [t(28, 42, T6, 22, INK, "bold"), t(28, 68, "가벼운 웹 서버를 Auto Scaling으로 늘린 시간. 각 3회의 중앙값", 16, MUTED), box(28, 86, 440, 212, PANEL), box(492, 86, 440, 212, PANEL)] + wait(48, 104, 400) + grow(512, 100, 400)
 save("graviton-wait.svg", 960, 316, T6, D6, b)

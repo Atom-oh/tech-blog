@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 496" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>vCPU 4개, 코어는 2개와 4개</title><desc>m7i.xlarge는 물리 코어 2개에 vCPU가 두 개씩 붙는다. m9g.xlarge는 코어 4개에 vCPU가 하나씩이다. vCPU 하나의 일을 1이라 하면 m7i에서 같은 코어의 vCPU 둘은 1.28, 다른 코어의 둘은 1.98. m9g의 둘은 2.00. CPU 50%일 때 이미 쓰고 있는 최대 처리량의 비율은 웹에서 m7i 52%, m9g 47%, PostgreSQL에서 m7i 57%, m9g 50%.</desc><rect width="960" height="496" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">vCPU 4개, 코어는 2개와 4개</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">같은 웹 작업을 vCPU에 고정해 잰 값</text>
+<rect x="28.0" y="86.0" width="440.0" height="390.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="44.0" y="118.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="start">m7i.xlarge: 코어 2개</text>
+<rect x="43.0" y="134.0" width="200.0" height="112.0" rx="10" fill="#fff" stroke="#a03c1c" stroke-width="2.2"/>
+<text x="143.0" y="158.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="middle">코어 1</text>
+<rect x="53.0" y="170.0" width="88.0" height="62.0" rx="6" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.4"/>
+<text x="97.0" y="207.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="middle">vCPU</text>
+<rect x="145.0" y="170.0" width="88.0" height="62.0" rx="6" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.4"/>
+<text x="189.0" y="207.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="middle">vCPU</text>
+<rect x="253.0" y="134.0" width="200.0" height="112.0" rx="10" fill="#fff" stroke="#a03c1c" stroke-width="2.2"/>
+<text x="353.0" y="158.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="middle">코어 2</text>
+<rect x="263.0" y="170.0" width="88.0" height="62.0" rx="6" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.4"/>
+<text x="307.0" y="207.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="middle">vCPU</text>
+<rect x="355.0" y="170.0" width="88.0" height="62.0" rx="6" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.4"/>
+<text x="399.0" y="207.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="middle">vCPU</text>
+<text x="44.0" y="280.0" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="start">함께 한 일의 양</text>
+<text x="44.0" y="311.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">vCPU 하나</text>
+<rect x="160.0" y="294.0" width="109.5" height="24.0" rx="4" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="277.5" y="312.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">1.0</text>
+<text x="44.0" y="349.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">같은 코어의 둘</text>
+<rect x="160.0" y="332.0" width="140.1" height="24.0" rx="4" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="308.1" y="350.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">1.3</text>
+<text x="44.0" y="387.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">다른 코어의 둘</text>
+<rect x="160.0" y="370.0" width="216.9" height="24.0" rx="4" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="384.9" y="388.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">2.0</text>
+<path d="M44.0 410.0L452.0 410.0" stroke="#deded6" stroke-width="1.5" fill="none"/>
+<text x="44.0" y="434.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">CPU 50%일 때 이미 쓴 힘(최대 처리량 대비)</text>
+<text x="44.0" y="462.0" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="start">웹 52%</text>
+<text x="452.0" y="462.0" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="end">PostgreSQL 57%</text>
+<rect x="492.0" y="86.0" width="440.0" height="390.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="508.0" y="118.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="start">m9g.xlarge: 코어 4개</text>
+<rect x="507.0" y="134.0" width="95.0" height="112.0" rx="10" fill="#fff" stroke="#2f5f51" stroke-width="2.2"/>
+<text x="554.5" y="158.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="middle">코어 1</text>
+<rect x="517.0" y="170.0" width="75.0" height="62.0" rx="6" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.4"/>
+<text x="554.5" y="207.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="middle">vCPU</text>
+<rect x="612.0" y="134.0" width="95.0" height="112.0" rx="10" fill="#fff" stroke="#2f5f51" stroke-width="2.2"/>
+<text x="659.5" y="158.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="middle">코어 2</text>
+<rect x="622.0" y="170.0" width="75.0" height="62.0" rx="6" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.4"/>
+<text x="659.5" y="207.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="middle">vCPU</text>
+<rect x="717.0" y="134.0" width="95.0" height="112.0" rx="10" fill="#fff" stroke="#2f5f51" stroke-width="2.2"/>
+<text x="764.5" y="158.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="middle">코어 3</text>
+<rect x="727.0" y="170.0" width="75.0" height="62.0" rx="6" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.4"/>
+<text x="764.5" y="207.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="middle">vCPU</text>
+<rect x="822.0" y="134.0" width="95.0" height="112.0" rx="10" fill="#fff" stroke="#2f5f51" stroke-width="2.2"/>
+<text x="869.5" y="158.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="middle">코어 4</text>
+<rect x="832.0" y="170.0" width="75.0" height="62.0" rx="6" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.4"/>
+<text x="869.5" y="207.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="middle">vCPU</text>
+<text x="508.0" y="280.0" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="start">함께 한 일의 양</text>
+<text x="508.0" y="311.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">vCPU 하나</text>
+<rect x="624.0" y="294.0" width="109.5" height="24.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="741.5" y="312.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="start">1.0</text>
+<text x="508.0" y="349.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">다른 코어의 둘</text>
+<rect x="624.0" y="332.0" width="218.8" height="24.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="850.8" y="350.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="start">2.0</text>
+<path d="M508.0 410.0L916.0 410.0" stroke="#deded6" stroke-width="1.5" fill="none"/>
+<text x="508.0" y="434.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">CPU 50%일 때 이미 쓴 힘(최대 처리량 대비)</text>
+<text x="508.0" y="462.0" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="start">웹 47%</text>
+<text x="916.0" y="462.0" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="end">PostgreSQL 50%</text>
+</svg>

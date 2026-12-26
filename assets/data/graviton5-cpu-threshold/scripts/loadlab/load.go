@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"os"
 	"runtime"
+	"runtime/debug"
 	"slices"
 	"strconv"
 	"strings"
@@ -102,6 +103,10 @@ func load(args []string) {
 	small := fs.Int("small", 300, "orders in 90% of the requests")
 	big := fs.Int("big", 1200, "orders in 10% of the requests")
 	fs.Parse(args)
+	// With one P per vCPU, a sender asleep in nanosleep keeps its P for a while, and the request it just started waits
+	// for a free one: 1 to 3 ms late at p99 on a generator that was 80% idle. More Ps than sleeping threads fixes it.
+	runtime.GOMAXPROCS(32)
+	debug.SetGCPercent(400)
 	tr := &http.Transport{MaxConnsPerHost: *conns, MaxIdleConnsPerHost: *conns, DisableCompression: true}
 	client := &http.Client{Transport: tr, Timeout: 15 * time.Second}
 	var errs atomic.Int64

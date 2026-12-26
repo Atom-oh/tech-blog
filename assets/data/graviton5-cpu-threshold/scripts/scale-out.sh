@@ -9,6 +9,7 @@ u=$(fill "$HERE/user-data-server.sh" MINUTES=40 BUCKET="$BUCKET" ROLE=asg PASSWO
 aws ec2 create-launch-template --launch-template-name "$N" --tag-specifications "ResourceType=launch-template,$(tags "$N")" --query LaunchTemplate.LaunchTemplateName --output text --launch-template-data "$(jq -n --arg a "$ami" --arg t "$t" --arg p "$P" --arg g "$SG_SRV" --arg u "$(base64 -w0 "$u")" --arg tag "$TAG" --arg n "$N" --arg c "$CAT" \
   '{ImageId:$a,InstanceType:$t,IamInstanceProfile:{Name:$p},NetworkInterfaces:[{DeviceIndex:0,Groups:[$g],AssociatePublicIpAddress:false}],UserData:$u,Monitoring:({Enabled:true}+(if $c=="" then {} else {MetricCategoryIds:[$c]} end)),InstanceInitiatedShutdownBehavior:"terminate",MetadataOptions:{HttpTokens:"required"},TagSpecifications:[("instance","volume")|{ResourceType:.,Tags:[{Key:"Project",Value:$tag},{Key:"Name",Value:$n}]}]}')"; rm -f "$u"
 aws autoscaling create-auto-scaling-group --auto-scaling-group-name "$N" --launch-template "LaunchTemplateName=$N" --min-size 1 --max-size 2 --desired-capacity 1 --default-instance-warmup 60 --vpc-zone-identifier "${SUBNETS[0]}" --tags "Key=Project,Value=$TAG,PropagateAtLaunch=false"
+trap 'aws autoscaling delete-auto-scaling-group --auto-scaling-group-name "$N" --force-delete || true' EXIT      # stopped halfway: without this the group would keep replacing servers that shut themselves down
 members(){ aws ec2 describe-instances --filters "Name=tag:aws:autoscaling:groupName,Values=$N" Name=instance-state-name,Values=running,pending --query 'sort_by(Reservations[].Instances[],&LaunchTime)[].[InstanceId,PrivateIpAddress,LaunchTime]' --output text; }
 until read -r A ip _ < <(members) && [ -n "${ip:-}" ]; do sleep 3; done
 sleep 60   # let the first server settle before the policy exists
@@ -22,5 +23,5 @@ cid=$(aws ssm send-command --instance-ids "$gen" --document-name AWS-RunShellScr
 until o=$(aws ssm get-command-invocation --command-id "$cid" --instance-id "$gen" --query '[Status,StandardOutputContent]' --output text 2>/dev/null) && [[ $o == Success* ]]; do sleep 2; done
 say "FIRST_ANSWER ${o#Success}"
 aws autoscaling describe-scaling-activities --auto-scaling-group-name "$N" --query 'reverse(sort_by(Activities,&StartTime))[].[StartTime,EndTime,StatusCode,Cause]' --output text | tee -a "$L"
-aws autoscaling delete-auto-scaling-group --auto-scaling-group-name "$N" --force-delete; aws ec2 delete-launch-template --launch-template-name "$N" --query LaunchTemplate.LaunchTemplateName --output text
+aws autoscaling delete-auto-scaling-group --auto-scaling-group-name "$N" --force-delete; trap - EXIT; aws ec2 delete-launch-template --launch-template-name "$N" --query LaunchTemplate.LaunchTemplateName --output text
 [ -z "$CAT" ] || { sleep 60; aws ec2 delete-metric-category --metric-category-id "$CAT" --output text; }

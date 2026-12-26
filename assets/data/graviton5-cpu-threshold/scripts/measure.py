@@ -87,7 +87,7 @@ class Lab:
         levels = LEVELS[:]; self.rng.shuffle(levels)
         for lv in levels:
             if align: time.sleep(max(0, 60 - time.time() % 60))      # 10 s warm-up + 110 s: one whole CloudWatch minute fits inside
-            self.step("level", work, rate_for(lv), 10, 110 if align else 60, target=lv)
+            self.step("level", work, rate_for(lv), 10, 110 if align else 60, target=lv, window=10 if work == "web" else 0)
         if work == "web":
             self.step("overload-open", work, top * 1.1, 5, 30); time.sleep(3)
             for lv in self.o.ramp and self.rng.sample(self.o.ramp, len(self.o.ramp)):

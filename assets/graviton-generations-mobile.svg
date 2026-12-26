@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>같은 크기, 세대별 처리량</title><desc>웹: m7g (Graviton3) 초당 5,465개(최소 5,351, 최대 5,514), 1달러에 0.98억 개, m8g (Graviton4) 초당 6,684개(최소 6,595, 최대 6,919), 1달러에 1.09억 개, m9g (Graviton5) 초당 8,860개(최소 8,635, 최대 9,120), 1달러에 1.33억 개, m7i (Intel) 초당 4,079개(최소 3,841, 최대 4,718), 1달러에 0.59억 개. PostgreSQL 읽기: m7g (Graviton3) 초당 7,715개(최소 7,374, 최대 7,890), 1달러에 1.38억 개, m8g (Graviton4) 초당 10,849개(최소 10,579, 최대 11,440), 1달러에 1.77억 개, m9g (Graviton5) 초당 14,683개(최소 14,546, 최대 14,795), 1달러에 2.20억 개, m7i (Intel) 초당 8,014개(최소 7,562, 최대 9,221), 1달러에 1.16억 개.</desc><rect width="360" height="760" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">같은 크기, 세대별 처리량</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">막대는 5대의 중앙값, 검은 선은 최소~최대</text>
+<rect x="8.0" y="70.0" width="344.0" height="334.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="24.0" y="101.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">웹</text>
+<text x="24.0" y="128.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="start">초당 처리량</text>
+<text x="24.0" y="153.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">m7g</text>
+<rect x="72.0" y="139.0" width="113.9" height="18.0" rx="3" fill="#8fb3a6" stroke="none" stroke-width="2"/>
+<path d="M183.5 148.0L186.9 148.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="154.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">5,465</text>
+<text x="24.0" y="180.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">m8g</text>
+<rect x="72.0" y="166.0" width="139.2" height="18.0" rx="3" fill="#8fb3a6" stroke="none" stroke-width="2"/>
+<path d="M209.4 175.0L216.1 175.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="181.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">6,684</text>
+<text x="24.0" y="207.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">m9g</text>
+<rect x="72.0" y="193.0" width="184.6" height="18.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M251.9 202.0L262.0 202.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="208.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">8,860</text>
+<text x="24.0" y="234.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">m7i</text>
+<rect x="72.0" y="220.0" width="85.0" height="18.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<path d="M152.0 229.0L170.3 229.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="235.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">4,079</text>
+<text x="24.0" y="268.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="start">1달러에 처리한 양</text>
+<text x="24.0" y="293.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">m7g</text>
+<rect x="72.0" y="279.0" width="136.5" height="18.0" rx="3" fill="#8fb3a6" stroke="none" stroke-width="2"/>
+<path d="M205.7 288.0L209.8 288.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="294.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">0.98억</text>
+<text x="24.0" y="320.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">m8g</text>
+<rect x="72.0" y="306.0" width="151.8" height="18.0" rx="3" fill="#8fb3a6" stroke="none" stroke-width="2"/>
+<path d="M221.8 315.0L229.1 315.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="321.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">1.09억</text>
+<text x="24.0" y="347.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">m9g</text>
+<rect x="72.0" y="333.0" width="184.6" height="18.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M251.9 342.0L262.0 342.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="348.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">1.33억</text>
+<text x="24.0" y="374.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">m7i</text>
+<rect x="72.0" y="360.0" width="82.5" height="18.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<path d="M149.7 369.0L167.4 369.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="375.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">0.59억</text>
+<rect x="8.0" y="414.0" width="344.0" height="334.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="24.0" y="445.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">PostgreSQL 읽기</text>
+<text x="24.0" y="472.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="start">초당 처리량</text>
+<text x="24.0" y="497.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">m7g</text>
+<rect x="72.0" y="483.0" width="99.1" height="18.0" rx="3" fill="#8fb3a6" stroke="none" stroke-width="2"/>
+<path d="M166.7 492.0L173.3 492.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="498.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">7,715</text>
+<text x="24.0" y="524.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">m8g</text>
+<rect x="72.0" y="510.0" width="139.3" height="18.0" rx="3" fill="#8fb3a6" stroke="none" stroke-width="2"/>
+<path d="M207.9 519.0L218.9 519.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="525.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">10,849</text>
+<text x="24.0" y="551.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">m9g</text>
+<rect x="72.0" y="537.0" width="188.6" height="18.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M258.8 546.0L262.0 546.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="552.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">14,683</text>
+<text x="24.0" y="578.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">m7i</text>
+<rect x="72.0" y="564.0" width="102.9" height="18.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<path d="M169.1 573.0L190.4 573.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="579.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">8,014</text>
+<text x="24.0" y="612.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="start">1달러에 처리한 양</text>
+<text x="24.0" y="637.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">m7g</text>
+<rect x="72.0" y="623.0" width="118.8" height="18.0" rx="3" fill="#8fb3a6" stroke="none" stroke-width="2"/>
+<path d="M185.6 632.0L193.5 632.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="638.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">1.38억</text>
+<text x="24.0" y="664.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">m8g</text>
+<rect x="72.0" y="650.0" width="151.9" height="18.0" rx="3" fill="#8fb3a6" stroke="none" stroke-width="2"/>
+<path d="M220.1 659.0L232.2 659.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="665.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">1.77억</text>
+<text x="24.0" y="691.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">m9g</text>
+<rect x="72.0" y="677.0" width="188.6" height="18.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M258.8 686.0L262.0 686.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="692.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">2.20억</text>
+<text x="24.0" y="718.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">m7i</text>
+<rect x="72.0" y="704.0" width="99.9" height="18.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<path d="M166.3 713.0L187.0 713.0" stroke="#262724" stroke-width="2" fill="none"/>
+<text x="338.0" y="719.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">1.16억</text>
+</svg>
