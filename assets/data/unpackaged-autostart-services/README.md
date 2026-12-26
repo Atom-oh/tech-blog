@@ -14,7 +14,7 @@ sudo python3 -I scripts/check-autostart.py --root /mnt/evidence   # 읽기 전�
 Python 3.9 이상과 rpm이 필요합니다. 읽기만 합니다. `--all`은 패키지 소속까지 모두, `--json`은 JSON으로 보여 줍니다.
 
 - 답은 **패키지 소속, 패키지 밖, 내용이 바뀜, 확인 불가** 넷입니다. 종료 코드는 모두 패키지 소속이면 0, 패키지 밖이나 바뀐 것이 있으면 10, 확인 불가만 있으면 30입니다.
-- "패키지 밖"은 악성이라는 뜻이 아닙니다. EKS 노드의 `kubelet`도 패키지 밖입니다.
+- "패키지 밖"은 악성이라는 뜻이 아닙니다. EKS용 AMI의 `kubelet`도 패키지 밖입니다.
 - 보는 곳: systemd 유닛과 drop-in, generator(시스템과 모든 사용자), cron, at, rc.local, 부팅 때마다 실행되는 cloud-init 스크립트.
 - 보지 않는 곳: 셸 시작 파일, udev 규칙, 커널 모듈, PAM, `ld.so.preload`, 컨테이너의 재시작 설정, 데스크톱 자동 시작, `EnvironmentFile`, 스크립트가 다시 부르는 스크립트.
 - 컨테이너 안에서 실행하면 호스트를 볼 수 없으므로 "확인 불가"로 끝납니다.
@@ -42,7 +42,7 @@ on $A1 host/survive.sh reboot-after-login > "$OUT/survive-reboot-login-A1.txt"
 on $B1 host/bottlerocket.sh after > "$OUT/bottlerocket-after-B1.txt"
 ./servers.sh R1 R2 R3 R4 R5 S1 S2 S3 S4 S5  # 교체한 서버. 같은 두 스크립트로 확인
 on $A1 host/peek.sh > "$OUT/peek-A1.txt"    # 상태 조회만으로 실행되는지, mask로 멈추는지
-./findings.sh A1 A2 A3 A4 A5 C1             # 심고 60분 넘게 지난 뒤
+./findings.sh A1 A2 A3 A4 A5 C1             # 심고 60분 넘게 지난 뒤. 공개한 findings.txt는 E1, B1~B5까지 12대를 조회
 python3 summarize.py "$OUT" ../targets.tsv > summary.json
 ./teardown.sh                               # Project=tech-blog-autostart 태그가 붙은 것만 지우고 없어질 때까지 조회
 ```
@@ -64,7 +64,7 @@ python3 summarize.py "$OUT" ../targets.tsv > summary.json
 | `session-*.txt`, `survive-*.txt`, `bottlerocket-*.txt` | 로그아웃, 재부팅, 교체 뒤의 상태 |
 | `peek-*.txt` | 상태 조회만으로 사용자 서비스가 실행되는지, `mask`로 멈추는지 |
 | `check-E1.txt`, `check-offline-A1.txt`, `check-nonroot-A2.txt`, `fleet.txt` | EKS용 AMI, 디스크 사본, root가 아닌 실행, 여러 서버에 보낸 결과 |
-| `article-commands-A2.txt` | 본문 9장의 명령을 실제로 실행한 출력 |
+| `article-commands-A2.txt` | 본문 명령을 실행한 출력(시스템 서비스). 본문에서 피하라고 한 `systemctl --user -M`도 들어 있음. 나머지 명령은 `peek-*.txt`, `terminal-record.txt` |
 | `amis.txt`, `teardown.txt` | AMI 이름, 자원 삭제와 확인 기록 |
 
 공개하기 전에 가리세요: `ACCOUNT_ID=$EXPECTED_ACCOUNT AGENT_NAMES='<정규식>' python3 sanitize.py "$WORKDIR/out" <대상 폴더>`. 그림은 `python3 render.py ../measured/summary.json <출력 폴더>`로 다시 만듭니다.

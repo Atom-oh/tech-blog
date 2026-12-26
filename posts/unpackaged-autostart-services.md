@@ -10,7 +10,7 @@ tags: security, linux, ec2, eks
 
 <p class="lead">서버에 <code>system-update</code>라는 서비스가 있습니다. 이름은 그럴듯한데 설치한 기억이 없습니다. 백신은 이상이 없다고 합니다. <strong>지워도 될까요?</strong> 답은 "아직 지우지 마세요"입니다. 누가 넣었는지부터 확인해야 합니다. 내가 설치하지 않았는데 재부팅해도 다시 실행되는 프로그램을 찾는 방법을, 정답을 아는 서버로 재 봤습니다. 숫자는 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 설정 파일과 실행 파일의 출처를 둘 다 물어보세요</strong><code>systemctl</code> 목록에는 이름만 나오고, 사용자 서비스와 cron은 아예 나오지 않았습니다. 패키지 검사로 유명한 <code>rpm -Va</code>는 새로 추가된 파일을 말해 주지 않아 12개 중 10개를 놓쳤습니다. 자동 실행 경로의 파일마다 <strong>"어느 패키지가 넣었나"와 "내용이 그대로인가"</strong>를 함께 물으면 12개를 모두 찾았습니다. 다만 <strong>패키지 밖이라고 악성은 아닙니다.</strong> EKS용 AMI에서는 노드의 핵심인 <code>kubelet</code>도 패키지 밖이었습니다. 바로 점검하려면 <a href="#check">점검 방법</a>으로, 이미 찾았다면 <a href="#found">지우기 전에 할 일</a>로 가세요.</div>
+<div class="callout warn"><strong>먼저 결론: 설정 파일과 실행 파일의 출처를 둘 다 물어보세요</strong><code>systemctl</code> 목록에는 이름만 나오고, 사용자 서비스와 cron은 아예 나오지 않았습니다. 패키지 검사로 유명한 <code>rpm -Va</code>는 새로 추가된 파일을 말해 주지 않아 12개 중 10개를 놓쳤습니다. 자동 실행 경로의 파일마다 <strong>"어느 패키지가 넣었나"와 "내용이 그대로인가"</strong>를 함께 물으면 12개를 모두 찾았습니다. 다만 <strong>패키지 밖이라고 악성은 아닙니다.</strong> EKS(AWS의 관리형 Kubernetes)용 서버 이미지에서는 노드의 핵심인 <code>kubelet</code>도 패키지 밖이었습니다. 바로 점검하려면 <a href="#check">점검 방법</a>으로, 이미 찾았다면 <a href="#found">지우기 전에 할 일</a>로 가세요.</div>
 
 <nav class="toc" markdown="1">
 
@@ -223,7 +223,7 @@ ls /var/lib/systemd/linger
 
 ### 서버 여러 대
 
-Run Command로 보내면 서버마다 요약 한 줄을 모을 수 있습니다. 태그는 자기 것으로 바꾸세요. `SendCommand`는 서버에서 명령을 실행하는 강한 권한이니 대상 태그로 좁혀서 주세요.
+Run Command(AWS Systems Manager, 줄여서 SSM으로 여러 서버에 명령을 보내는 기능)로 보내면 서버마다 요약 한 줄을 모을 수 있습니다. 태그는 자기 것으로 바꾸세요. `SendCommand`는 서버에서 명령을 실행하는 강한 권한이니 대상 태그로 좁혀서 주세요.
 
 ```bash
 jq -Rs '{commands: ["python3 -I - <<'"'EOF'"'\n" + . + "\nEOF"]}' check-autostart.py > params.json
@@ -240,13 +240,13 @@ aws ssm list-command-invocations --command-id "$CID" --details --output json |
 
 ### Bottlerocket 노드: 스크립트가 엉뚱한 곳을 봤다
 
-직접 걸린 함정입니다. 위 명령을 Bottlerocket(컨테이너 실행 전용으로 줄인 AWS의 Linux)에 보냈더니 처음 만든 스크립트는 이렇게 답했습니다.
+직접 걸린 함정입니다. 위 명령을 Bottlerocket(컨테이너 실행 전용으로 줄인 AWS의 Linux)에 보냈더니 처음 만든 스크립트는 이렇게 답했습니다([터미널 기록](/assets/data/unpackaged-autostart-services/measured/terminal-record.txt)).
 
 ```text
 자동 실행 항목 5개 · 모두 패키지 소속 5 · 패키지 밖 0 · 내용이 바뀜 0 · 확인 불가 0
 ```
 
-([터미널 기록](/assets/data/unpackaged-autostart-services/measured/terminal-record.txt)) 완벽하게 깨끗해 보이지만 틀린 답입니다. Bottlerocket에서 Run Command는 호스트가 아니라 **제어용(control) 컨테이너 안에서** 실행됩니다. 스크립트는 그 컨테이너의 파일만 보고 정상이라고 답한 것입니다. 지금은 systemd가 돌지 않는 곳이면 "확인 불가"와 종료 코드 30으로 답하도록 고쳤습니다. 다른 점검 도구를 쓸 때도 **지금 보고 있는 것이 호스트인지 컨테이너인지** 먼저 확인하세요.
+완벽하게 깨끗해 보이지만 틀린 답입니다. Bottlerocket에서 Run Command는 호스트가 아니라 **제어용(control) 컨테이너 안에서** 실행됩니다. 스크립트는 그 컨테이너의 파일만 보고 정상이라고 답한 것입니다. 지금은 systemd가 돌지 않는 곳이면 "확인 불가"와 종료 코드 30으로 답하도록 고쳤습니다. 다른 점검 도구를 쓸 때도 **지금 보고 있는 것이 호스트인지 컨테이너인지** 먼저 확인하세요.
 
 Bottlerocket 호스트에는 rpm 기록이 없습니다. 대신 자동으로 켜지는 컨테이너가 설정에 모여 있으니 Session Manager로 접속해 설정을 봅니다.
 
@@ -320,7 +320,7 @@ stat $F > "$E/stat.txt"; sha256sum $F > "$E/sha256.txt"; cp -a --parents $F "$E/
 
 사용자 서비스에는 이 명령을 그대로 쓸 수 없습니다. 시스템 systemd는 그 유닛을 몰라서 `MainPID`를 0으로 답하고, 실행 중인 프로그램이 **말없이 빠집니다.** 대신 `ps`에서 그 사용자의 프로세스 번호를 찾아 `/proc/<번호>/exe`를 복사하고, 기록은 `journalctl _SYSTEMD_USER_UNIT=<유닛 이름>`으로 봅니다(이 방법은 시험하지 않았습니다).
 
-**4. 격리하고 멈춥니다.** 바깥과 통신하고 있다면 3번보다 격리가 먼저입니다. [GuardDuty의 대응 안내](https://docs.aws.amazon.com/guardduty/latest/ug/compromised-ec2.html)는 전용 보안 그룹으로 바꿔 격리하라고 권하면서, 보안 그룹이 추적하고 있는 **기존 연결은 바꿔도 끊기지 않는다**고 적습니다. 그런 연결을 막는 방법으로는 네트워크 ACL을 안내합니다. 멈출 때는 파일을 남깁니다.
+**4. 격리하고 멈춥니다.** 바깥과 통신하고 있다면 3번보다 격리가 먼저입니다. [GuardDuty의 대응 안내](https://docs.aws.amazon.com/guardduty/latest/ug/compromised-ec2.html)는 전용 보안 그룹으로 바꿔 격리하라고 권하면서, 보안 그룹이 추적하고 있는 **기존 연결은 바꿔도 끊기지 않는다**고 적습니다. 그런 연결을 막는 방법으로는 네트워크 ACL을 안내하는데, 같은 서브넷의 다른 서버에도 적용되니 주의하세요. 멈출 때는 파일을 남깁니다.
 
 ```bash
 sudo systemctl disable --now system-update.service
@@ -330,7 +330,7 @@ sudo systemctl mask --now "user@$(id -u labon).service"   # 이 사용자의 유
 
 뒤의 두 줄은 그 사용자의 **모든** 사용자 서비스를 멈춥니다. 실험 서버에서는 멈춘 뒤 다시 로그인해도 실행되지 않았고, 파일은 그대로 남았습니다. 되돌릴 때는 `unmask`를 쓰고, linger가 켜져 있었다면 `enable-linger`도 합니다. 유닛에 `ExecStop=`이 있으면 멈출 때 그 명령이 실행됩니다. 그래서 1번에서 내용을 먼저 읽습니다.
 
-cron, `rc.local`, cloud-init 스크립트에는 끄는 스위치가 따로 없습니다. 파일을 복사해 두고 서버를 격리한 뒤, 고쳐 쓰지 말고 5번으로 갑니다.
+cron과 cloud-init 스크립트에는 **항목 하나만** 끄는 `systemctl` 명령이 없습니다. 증거를 복사하고 서버를 격리한 뒤 5번으로 가는 편이 낫습니다. 당장 멈춰야 한다면 cron은 `sudo systemctl disable --now crond`로 전체를 멈출 수 있지만 정상 작업도 함께 멈추고, 이미 시작된 작업은 계속 돌 수 있습니다. `rc.local`은 실행 권한을 빼면 다음 부팅부터 실행되지 않습니다(두 방법은 시험하지 않았습니다).
 
 **5. 새 서버로 교체하고 자격 증명을 바꿉니다.** 믿을 수 있는 AMI와 user data로 새로 켭니다. 그 서버에 있던 키와 비밀번호, 인스턴스 역할로 할 수 있던 일도 확인합니다. 같은 항목이 다른 서버에도 있는지 7장의 방법으로 찾습니다.
 
@@ -352,7 +352,7 @@ sudo python3 -I check-autostart.py --root /mnt/evidence
 |---|---|
 | 직접 잰 것 | AL2023 서버 5대에서 방법별 판정과 시간, 로그아웃과 재부팅과 교체 뒤의 생존, Bottlerocket 5대의 재부팅과 교체, 상태 조회만으로 사용자 서비스가 실행되는지와 <code>mask</code>로 멈추는지 |
 | 한두 대로만 본 것 | 정상 서버(1대)와 EKS용 AL2023(1대)의 의심 항목, 구운 AMI(2대), 증거를 남기고 시스템 서비스를 멈추는 명령(1대), 스냅샷 점검(1대), root가 아닌 실행(1대) |
-| 본문의 명령 | 실험 서버에서 실행해 확인. 태그, 인스턴스 ID, 장치 이름은 바꿔 적음. 예외: <code>find</code>의 링크 조건(<code>-type l</code>)은 나중에 더해 실험 서버에서는 돌리지 않았고, 사용자 서비스의 증거를 남기는 방법은 시험하지 않음 |
+| 본문의 명령 | 실험 서버에서 실행해 확인. 태그, 인스턴스 ID, 장치 이름은 바꿔 적음. 예외: <code>find</code>의 링크 조건(<code>-type l</code>)은 나중에 더해 실험 서버에서는 돌리지 않았고, 사용자 서비스의 증거를 남기는 방법과 cron, <code>rc.local</code>을 멈추는 방법은 시험하지 않음 |
 | 문서와 게시글로만 확인한 것 | 1장의 사례, GuardDuty가 경고를 만드는 조건, 보안 그룹을 바꿨을 때의 기존 연결 |
 | 추정한 것 | 비용 |
 | 제 판단 | 9장의 순서 |
