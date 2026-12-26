@@ -226,44 +226,7 @@
   "AgentCore.Policy.AuthorizeAction | ENFORCE | DENY": 18,
   "AgentCore.Policy.AuthorizeAction | ENFORCE | None": 16
  },
- "거부된 호출 하나의 기록 전체(상담이 고액 환불)": [
-  {
-   "resource": {
-    "attributes": {
-     "cloud.resource_id": "arn:aws:bedrock-agentcore:ap-northeast-2:111122223333:gateway/re-12-deny-<ID>",
-     "cloud.provider": "aws",
-     "service.name": "re-12-deny-<ID>",
-     "cloud.platform": "aws_bedrock_agentcore"
-    }
-   },
-   "traceId": "<ID>",
-   "spanId": "<ID>",
-   "parentSpanId": "<ID>",
-   "flags": 0,
-   "name": "AgentCore.Gateway.InboundAuth",
-   "kind": "INTERNAL",
-   "startTimeUnixNano": 1798271323263000000,
-   "endTimeUnixNano": 1798271323286000000,
-   "durationNano": 23000000,
-   "attributes": {
-    "aws.local.service": "re-12-deny-<ID>",
-    "aws.request.id": "<ID>",
-    "auth.inbound.authorizer_type": "AWS_IAM",
-    "aws.resource.type": "AWS::BedrockAgentCore::Gateway",
-    "aws.local.environment": "bedrock-agentcore:default",
-    "gateway.id": "re-12-deny-<ID>",
-    "component_owner": "GATEWAY",
-    "gateway.name": "re-12-deny",
-    "aws.region": "ap-northeast-2",
-    "aws.xray.origin": "AWS::BedrockAgentCore::Gateway",
-    "aws.account.id": "111122223333",
-    "aws.resource.arn": "arn:aws:bedrock-agentcore:ap-northeast-2:111122223333:gateway/re-12-deny-<ID>",
-    "PlatformType": "AWS::BedrockAgentCore"
-   },
-   "status": {
-    "code": "OK"
-   }
-  },
+ "거부된 호출 하나의 기록 전체(정답표 20번, 상담이 고액 환불, deny Gateway 1회차)": [
   {
    "resource": {
     "attributes": {
@@ -279,9 +242,9 @@
    "flags": 0,
    "name": "AgentCore.Gateway.AuthorizeRequest",
    "kind": "CLIENT",
-   "startTimeUnixNano": 1798271323276000000,
-   "endTimeUnixNano": 1798271323286000000,
-   "durationNano": 10000000,
+   "startTimeUnixNano": 1798271323793000000,
+   "endTimeUnixNano": 1798271323796000000,
+   "durationNano": 3000000,
    "attributes": {
     "aws.local.service": "re-12-deny-<ID>",
     "telemetry.extended": "true",
@@ -318,11 +281,48 @@
    "spanId": "<ID>",
    "parentSpanId": "<ID>",
    "flags": 0,
+   "name": "AgentCore.Gateway.InboundAuth",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1798271323784000000,
+   "endTimeUnixNano": 1798271323796000000,
+   "durationNano": 12000000,
+   "attributes": {
+    "aws.local.service": "re-12-deny-<ID>",
+    "aws.request.id": "<ID>",
+    "auth.inbound.authorizer_type": "AWS_IAM",
+    "aws.resource.type": "AWS::BedrockAgentCore::Gateway",
+    "aws.local.environment": "bedrock-agentcore:default",
+    "gateway.id": "re-12-deny-<ID>",
+    "component_owner": "GATEWAY",
+    "gateway.name": "re-12-deny",
+    "aws.region": "ap-northeast-2",
+    "aws.xray.origin": "AWS::BedrockAgentCore::Gateway",
+    "aws.account.id": "111122223333",
+    "aws.resource.arn": "arn:aws:bedrock-agentcore:ap-northeast-2:111122223333:gateway/re-12-deny-<ID>",
+    "PlatformType": "AWS::BedrockAgentCore"
+   },
+   "status": {
+    "code": "OK"
+   }
+  },
+  {
+   "resource": {
+    "attributes": {
+     "cloud.resource_id": "arn:aws:bedrock-agentcore:ap-northeast-2:111122223333:gateway/re-12-deny-<ID>",
+     "cloud.provider": "aws",
+     "service.name": "re-12-deny-<ID>",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   },
+   "traceId": "<ID>",
+   "spanId": "<ID>",
+   "parentSpanId": "<ID>",
+   "flags": 0,
    "name": "AgentCore.Gateway.EvaluateRoutingRules",
    "kind": "INTERNAL",
-   "startTimeUnixNano": 1798271323288000000,
-   "endTimeUnixNano": 1798271323288000000,
-   "durationNano": 0,
+   "startTimeUnixNano": 1798271323798000000,
+   "endTimeUnixNano": 1798271323799000000,
+   "durationNano": 1000000,
    "attributes": {
     "aws.local.service": "re-12-deny-<ID>",
     "gateway.id": "re-12-deny-<ID>",
@@ -355,9 +355,9 @@
    "flags": 0,
    "name": "AgentCore.Policy.AuthorizeAction",
    "kind": "CLIENT",
-   "startTimeUnixNano": 1798271323335000000,
-   "endTimeUnixNano": 1798271323375000000,
-   "durationNano": 40000000,
+   "startTimeUnixNano": 1798271323833000000,
+   "endTimeUnixNano": 1798271323874000000,
+   "durationNano": 41000000,
    "attributes": {
     "aws.agentcore.policy.temporal.evaluation_invoked": false,
     "aws.local.service": "re-12-deny-<ID>",
@@ -412,9 +412,9 @@
    "flags": 0,
    "name": "AgentCore.Gateway.InvokeTool",
    "kind": "SERVER",
-   "startTimeUnixNano": 1798271323263000000,
-   "endTimeUnixNano": 1798271323378000000,
-   "durationNano": 115000000,
+   "startTimeUnixNano": 1798271323784000000,
+   "endTimeUnixNano": 1798271323877000000,
+   "durationNano": 93000000,
    "attributes": {
     "aws.local.service": "re-12-deny-<ID>",
     "errorType": "user",
@@ -432,7 +432,7 @@
     "aws.request.id": "<ID>",
     "aws.resource.type": "AWS::BedrockAgentCore::Gateway",
     "aws.agentcore.gateway.policy.mode": "ENFORCE",
-    "latency_ms": 87,
+    "latency_ms": 76,
     "gateway.id": "re-12-deny-<ID>",
     "aws.agentcore.policy.authorization_decision": "DENY",
     "url.path": "tools/call",

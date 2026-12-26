@@ -105,3 +105,13 @@ Policy evaluation denied due to re_12_deny_export-<ID>	15
 Policy evaluation denied due to re_12_deny_large_refund-<ID>	25
 (종료 코드 0)
 
+# 아래 하나는 자원을 지운 뒤 08:25 UTC쯤 실행했다. 이미 남아 있는 aws/spans의 기록만 읽는다
+$ ./reasons.sh allow
+No policy applies to the request (denied by default).	264
+Authorization denied due to policy evaluation errors:
+Property amountKrw is missing but required	15
+Authorization denied due to policy evaluation errors:
+Value does not match expected type	25
+Authorization denied due to policy evaluation errors:
+Invalid Integer Literal: 30000.5	5
+(종료 코드 0)
