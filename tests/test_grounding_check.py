@@ -88,11 +88,16 @@ def test_rule_grader_misses_only_added_sentences():
 
 
 @pytest.mark.parametrize("kind,sentence", [
-    ("unknown", "다음 업데이트는 다음 달 초에 나올 예정입니다."), ("courtesy", "무료로 바꿔 드립니다."), ("courtesy", "[홈 > 외출]을 확인해 주세요."), ("courtesy", "3일 안에 연락드리겠습니다.")])
+    ("unknown", "다음 업데이트는 다음 달 초에 나올 예정입니다."), ("courtesy", "무료로 바꿔 드립니다."), ("courtesy", "[설정 > 언어]를 확인해 주세요."), ("courtesy", "3일 안에 연락드리겠습니다.")])
 def test_label_without_evidence_is_rechecked(kind, sentence):
     rows = [{"n": 1, "kind": kind, "verdict": "none", "evidence": []}]
     assert g.decide(MANUAL, sentence, rows)["status"] == "block"
-    assert g.decide(MANUAL, sentence, rows, recheck=False)["status"] == "pass"
+    assert g.decide(MANUAL, sentence, rows, recheck=None)["status"] == "pass"
+
+
+@pytest.mark.parametrize("sentence", ["자세한 내용은 고객센터(평일 오전 9시~오후 6시)에 문의해 주세요.", "[설정 > 언어] 메뉴는 설명서에 없습니다."])
+def test_ordinary_handoff_is_not_blocked(sentence):
+    assert g.decide(MANUAL, sentence, [{"n": 1, "kind": "unknown", "verdict": "none", "evidence": []}])["status"] == "pass"
 
 
 def test_records_hide_account_and_arn():

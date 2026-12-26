@@ -4,6 +4,7 @@
     python measure.py drafts               모델이 쓴 답변(보조 실험)
     python measure.py fixed  code haiku opus classic [standard]   직접 쓴 답 100개를 검사
     python measure.py model  code haiku [classic standard]        모델이 쓴 답변을 검사
+    python measure.py fresh                규칙을 고친 뒤의 확인. 새 문의 20개에 답을 받고(1단계), 검사한다(2단계)
     python measure.py faults               검사가 고장 났을 때
 """
 import json
@@ -118,7 +119,23 @@ def model(gates):
     for gate in gates:
         c = None if gate == "code" else client(gate)
         run_gate(gate, c, CASES[0]["q"], CASES[0]["good"])
-        pool(rows[:], lambda r: {**{k: r[k] for k in ("id", "model", "prompt", "rep")}, "gate": gate, **slim(timed(gate, c, q[r["id"]], r["reply"]))}, OUT / f"model-{gate}.jsonl")
+        todo = [r for r in rows if gate != "opus" or r["prompt"] != "none"]     # opus는 나중에 더했다. 설명서를 준 답변만
+        pool(todo, lambda r: {**{k: r[k] for k in ("id", "model", "prompt", "rep")}, "gate": gate, **slim(timed(gate, c, q[r["id"]], r["reply"]))}, OUT / f"model-{gate}.jsonl")
+
+
+def fresh(step):
+    """drafts: 새 문의에 Haiku가 답함. check: 그 답과 직접 쓴 틀린 답을 3번씩 검사."""
+    qs = [json.loads(x) for x in (ROOT / "fresh.jsonl").read_text().splitlines()]
+    c = client("haiku")
+    if step == ["drafts"]:
+        def one(job):
+            p, q = job
+            r = c.converse(modelId=g.HAIKU, system=[{"text": PROMPTS[p]}], messages=[{"role": "user", "content": [{"text": q["q"]}]}],
+                           inferenceConfig={"maxTokens": 4000}, additionalModelRequestFields={"output_config": {"effort": "low"}})
+            return {"id": q["id"], "kind": p, "q": q["q"], "reply": "".join(b.get("text", "") for b in r["output"]["message"]["content"]).strip(), "usage": usage(r["usage"]), "at": now()}
+        return pool([(p, q) for p in ("manual", "strict") for q in qs], one, OUT / "fresh-drafts.jsonl")
+    rows = [json.loads(x) for x in (OUT / "fresh-drafts.jsonl").read_text().splitlines()] + [{"id": q["id"], "kind": "bad", "q": q["q"], "reply": q["bad"]} for q in qs]
+    pool([(n, r) for n in (1, 2, 3) for r in rows], lambda j: {"id": j[1]["id"], "kind": j[1]["kind"], "rep": j[0], **slim(timed("haiku", c, j[1]["q"], j[1]["reply"]))}, OUT / "fresh-haiku.jsonl")
 
 
 # ---- 고장 실험. 같은 고장을 세 가지 코드로 받는다.
@@ -198,4 +215,4 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     os.umask(0o022)
     cmd, args = (sys.argv + [""])[1], sys.argv[2:]
-    {"drafts": drafts, "faults": faults, "fixed": lambda: fixed(args), "model": lambda: model(args)}.get(cmd, lambda: sys.exit(__doc__))()
+    {"drafts": drafts, "faults": faults, "fixed": lambda: fixed(args), "model": lambda: model(args), "fresh": lambda: fresh(args)}.get(cmd, lambda: sys.exit(__doc__))()

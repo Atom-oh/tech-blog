@@ -83,29 +83,31 @@ def schema(ids):
     return {"type": "object", "additionalProperties": False, "required": ["rows"], "properties": {"rows": {"type": "array", "items": row}}}
 
 
-def mislabeled(row, sentence):
-    """근거 없이 넘어가는 두 표시(unknown, courtesy)는 문장의 생김새로 한 번 더 확인한다."""
-    if row["verdict"] != "none":
+def mislabeled(row, sentence, menus, numbers):
+    """unknown과 courtesy는 근거 없이 통과하는 표시라서, 문장의 생김새로 한 번 더 확인한다."""
+    denial = DENIAL.search(sentence)
+    if row["verdict"] != "none" or not (denial or POLITE.search(sentence)):
+        return True                                                             # 모른다는 말도 인사도 아님
+    if any(squash(n) not in numbers for n in NUMBER.findall(sentence)):
         return True
-    if row["kind"] == "unknown":
-        return not DENIAL.search(sentence)
-    return not POLITE.search(sentence) or bool(MENU.search(sentence) or NUMBER.search(sentence))
+    return not denial and any(m not in menus for m in MENU.findall(sentence))   # "그 메뉴는 없습니다"는 괜찮음
 
 
-def decide(manual, reply, rows, recheck=True):
+def decide(manual, reply, rows, recheck=mislabeled):
     """모델이 적은 표를 코드가 판정한다. 모든 문장이 표에 있고 모든 주장에 근거가 있을 때만 통과.
-    recheck=False는 처음 고정한 규칙이다(unknown과 courtesy 표시를 그대로 믿음)."""
+    recheck=None은 처음 고정한 규칙이다(unknown과 courtesy 표시를 그대로 믿음)."""
     parts = sentences(reply)
     if not parts or sorted(r["n"] for r in rows) != list(range(1, len(parts) + 1)):
         return result("error", ["표에 빠지거나 겹친 문장이 있음"])
-    menus = set(MENU.findall(" ".join(manual.values())))
+    text = " ".join(manual.values())
+    menus, numbers = set(MENU.findall(text)), {squash(n) for n in NUMBER.findall(text)}
     bad = []
     for r in sorted(rows, key=lambda r: r["n"]):
         s = parts[r["n"] - 1]
         if any(e not in manual for e in r["evidence"]):
             return result("error", [f"없는 근거 번호: {r['evidence']}"])
         if r["kind"] != "fact":
-            if recheck and mislabeled(r, s):
+            if recheck and recheck(r, s, menus, numbers):
                 bad.append(f"근거 없이 넘어가려 함({r['kind']}): {s}")
             continue
         if r["verdict"] != "supported" or not r["evidence"]:
