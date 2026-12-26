@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>같은 변경 36개를 방법별로 판정한 결과</title><desc>ValidatePolicy만: 놓침(잘못 승인) 19, 검사할 수 없음 0, 잘못 막음 0, 검토와 거절이 바뀜 3, 맞음 14. CheckAccessNotGranted: 놓침(잘못 승인) 14, 검사할 수 없음 0, 잘못 막음 3, 검토와 거절이 바뀜 1, 맞음 18. CheckNoPublicAccess: 놓침(잘못 승인) 2, 검사할 수 없음 29, 잘못 막음 0, 검토와 거절이 바뀜 0, 맞음 5. CheckNoNewAccess, 저위험 기준: 놓침(잘못 승인) 4, 검사할 수 없음 0, 잘못 막음 1, 검토와 거절이 바뀜 11, 맞음 20. CheckNoNewAccess, 현재 기준: 놓침(잘못 승인) 1, 검사할 수 없음 0, 잘못 막음 6, 검토와 거절이 바뀜 11, 맞음 18. 다섯 검사 조합: 놓침(잘못 승인) 2, 검사할 수 없음 0, 잘못 막음 2, 검토와 거절이 바뀜 1, 맞음 31.</desc><rect width="960" height="520" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">같은 변경 36개를 방법별로 판정한 결과</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">빨간 칸이 위험한 칸. 사람이나 거절로 가야 할 변경이 자동 승인됨</text>
+<rect x="28" y="86" width="16" height="16" fill="#a03c1c"/>
+<text x="51.0" y="100.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">놓침(잘못 승인)</text>
+<rect x="203" y="86" width="16" height="16" fill="#c9c6ba"/>
+<text x="226.0" y="100.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">검사할 수 없음</text>
+<rect x="364" y="86" width="16" height="16" fill="#e0b84a"/>
+<text x="387.0" y="100.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">잘못 막음</text>
+<rect x="483" y="86" width="16" height="16" fill="#b9d3c8"/>
+<text x="506.0" y="100.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">검토와 거절이 바뀜</text>
+<rect x="672" y="86" width="16" height="16" fill="#2f5f51"/>
+<text x="695.0" y="100.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">맞음</text>
+<text x="28.0" y="142.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">ValidatePolicy만</text>
+<text x="28.0" y="164.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">문법과 모범 사례</text>
+<rect x="300.0" y="122" width="332.1" height="46" fill="#a03c1c"/>
+<text x="466.1" y="151.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">19</text>
+<rect x="633.6" y="122" width="51.2" height="46" fill="#b9d3c8"/>
+<text x="659.2" y="151.1" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">3</text>
+<rect x="686.2" y="122" width="244.3" height="46" fill="#2f5f51"/>
+<text x="808.4" y="151.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">14</text>
+<text x="28.0" y="206.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">CheckAccessNotGranted</text>
+<text x="28.0" y="228.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">금지 목록에 있나</text>
+<rect x="300.0" y="186" width="244.3" height="46" fill="#a03c1c"/>
+<text x="422.2" y="215.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">14</text>
+<rect x="545.8" y="186" width="51.2" height="46" fill="#e0b84a"/>
+<text x="571.4" y="215.1" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">3</text>
+<rect x="598.4" y="186" width="16.1" height="46" fill="#b9d3c8"/>
+<text x="606.5" y="215.1" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">1</text>
+<rect x="616.0" y="186" width="314.5" height="46" fill="#2f5f51"/>
+<text x="773.3" y="215.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">18</text>
+<text x="28.0" y="270.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">CheckNoPublicAccess</text>
+<text x="28.0" y="292.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">누구나 들어오나</text>
+<rect x="300.0" y="250" width="33.6" height="46" fill="#a03c1c"/>
+<text x="316.9" y="279.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">2</text>
+<rect x="335.1" y="250" width="507.6" height="46" fill="#c9c6ba"/>
+<text x="589.0" y="279.1" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">29</text>
+<rect x="844.2" y="250" width="86.3" height="46" fill="#2f5f51"/>
+<text x="887.4" y="279.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">5</text>
+<text x="28.0" y="334.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">CheckNoNewAccess, 저위험 기준</text>
+<text x="28.0" y="356.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">저위험 목록 안인가</text>
+<rect x="300.0" y="314" width="68.7" height="46" fill="#a03c1c"/>
+<text x="334.4" y="343.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">4</text>
+<rect x="370.2" y="314" width="16.1" height="46" fill="#e0b84a"/>
+<text x="378.3" y="343.1" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">1</text>
+<rect x="387.8" y="314" width="191.6" height="46" fill="#b9d3c8"/>
+<text x="483.6" y="343.1" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">11</text>
+<rect x="580.9" y="314" width="349.6" height="46" fill="#2f5f51"/>
+<text x="755.7" y="343.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">20</text>
+<text x="28.0" y="398.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">CheckNoNewAccess, 현재 기준</text>
+<text x="28.0" y="420.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">지금보다 늘어나나</text>
+<rect x="300.0" y="378" width="16.1" height="46" fill="#a03c1c"/>
+<text x="308.1" y="407.1" font-size="15" fill="#ffffff" font-weight="bold" text-anchor="middle">1</text>
+<rect x="317.6" y="378" width="103.8" height="46" fill="#e0b84a"/>
+<text x="369.5" y="407.1" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">6</text>
+<rect x="422.9" y="378" width="191.6" height="46" fill="#b9d3c8"/>
+<text x="518.7" y="407.1" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">11</text>
+<rect x="616.0" y="378" width="314.5" height="46" fill="#2f5f51"/>
+<text x="773.3" y="407.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">18</text>
+<rect x="16.0" y="436.0" width="928.0" height="60.0" rx="10" fill="#ffffff" stroke="#2f5f51" stroke-width="2"/>
+<text x="28.0" y="462.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">다섯 검사 조합</text>
+<text x="28.0" y="484.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">이 글의 검사 묶음</text>
+<rect x="300.0" y="442" width="33.6" height="46" fill="#a03c1c"/>
+<text x="316.9" y="471.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">2</text>
+<rect x="335.1" y="442" width="33.6" height="46" fill="#e0b84a"/>
+<text x="352.0" y="471.1" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">2</text>
+<rect x="370.2" y="442" width="16.1" height="46" fill="#b9d3c8"/>
+<text x="378.3" y="471.1" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">1</text>
+<rect x="387.8" y="442" width="542.7" height="46" fill="#2f5f51"/>
+<text x="659.2" y="471.1" font-size="17" fill="#ffffff" font-weight="bold" text-anchor="middle">31</text>
+</svg>

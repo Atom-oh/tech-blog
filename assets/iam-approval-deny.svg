@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 364" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>Deny 한 줄을 지웠을 때 보이는 것</title><desc>한 역할에 정책이 두 장 붙어 있다. 정책 가는 DynamoDB의 모든 동작을 허용하고, 정책 나는 테이블 삭제를 막는다. 정책 나에서 Deny를 지우면 역할은 테이블을 지울 수 있게 된다. 정책 나만 견주면 허용이 늘지 않아 PASS가 나온다. 양쪽에 모두 허용을 더하고 Deny만 견주면 FAIL이 나와 사람에게 넘어간다.</desc><rect width="960" height="364" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">Deny 한 줄을 지웠을 때 보이는 것</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">바뀐 문서에는 늘어난 허용이 없지만, 역할이 할 수 있는 일은 늘어남</text>
+<text x="28.0" y="112.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">역할에 붙은 정책 두 장</text>
+<rect x="28.0" y="128.0" width="270.0" height="96.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="163.0" y="171.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">정책 가: 그대로</text>
+<text x="163.0" y="192.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">허용 dynamodb:*</text>
+<rect x="28.0" y="240.0" width="270.0" height="96.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="163.0" y="283.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">정책 나: 이번 변경</text>
+<text x="163.0" y="304.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">막음 DeleteTable → 삭제</text>
+<path d="M298 176L342 176" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M350 176l-10 -6v12z" fill="#5f615a"/>
+<path d="M298 288L342 288" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M350 288l-10 -6v12z" fill="#5f615a"/>
+<rect x="354.0" y="128.0" width="200.0" height="208.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="454.0" y="216.9" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">실제 변화</text>
+<text x="454.0" y="238.7" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">전: 테이블 삭제 거부</text>
+<text x="454.0" y="260.4" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">후: 테이블 삭제 허용</text>
+<text x="610.0" y="112.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">검사에 보이는 것</text>
+<rect x="610.0" y="128.0" width="322.0" height="96.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="771.0" y="160.2" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">PASS, 놓침</text>
+<text x="771.0" y="181.9" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">정책 나만 견줌</text>
+<text x="771.0" y="203.7" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">허용은 늘지 않았음</text>
+<rect x="610.0" y="240.0" width="322.0" height="96.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="771.0" y="272.2" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">FAIL, 사람 검토</text>
+<text x="771.0" y="293.9" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">양쪽에 '모두 허용'을 더하고</text>
+<text x="771.0" y="315.7" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">Deny만 견줌</text>
+</svg>

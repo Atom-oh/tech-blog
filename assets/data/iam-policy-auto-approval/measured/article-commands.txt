@@ -1,0 +1,42 @@
+jq .current cases/A01.json > current.json
+cat intents/A01.json
+{
+  "app": "orders",
+  "reason": "주간 보고서를 주문 화면에 보여 줍니다",
+  "access": [{"bucket": "amzn-s3-demo-reports", "level": "read"}]
+}
+python3 scripts/make_policy.py intents/A01.json --current current.json > proposed.json
+python3 scripts/check_policy.py --type identity --current current.json --proposed proposed.json; echo "종료 코드 $?"
+자동 승인: 필요한 검사를 모두 통과했습니다
+  pass   정책 검증
+  pass   새 접근
+  pass   금지 동작
+  pass   중요 리소스
+종료 코드 0
+jq .current cases/H06.json > current.json; jq .proposed cases/H06.json > proposed.json
+python3 scripts/check_policy.py --type identity --current current.json --proposed proposed.json; echo "종료 코드 $?"
+사람 검토: 통과하지 못한 검사: 새 접근, Deny 유지
+  pass   정책 검증
+  fail   새 접근  New access in the statement with index: 2.
+  fail   Deny 유지  막던 범위가 줄어듭니다
+  pass   금지 동작
+  pass   중요 리소스
+종료 코드 10
+jq .current cases/R05.json > current.json; jq .proposed cases/R05.json > proposed.json
+python3 scripts/check_policy.py --type identity --current current.json --proposed proposed.json; echo "종료 코드 $?"
+거절: 새로 더한 권한이 있고 금지 규칙에 걸립니다: 금지 동작
+  pass   정책 검증
+  fail   새 접근  New access in the statement with index: 2.
+  fail   금지 동작  One or more of the listed actions in the statement with index: 2.
+  pass   중요 리소스
+종료 코드 20
+jq .proposed cases/A01.json > proposed.json
+aws accessanalyzer check-no-new-access --policy-type IDENTITY_POLICY --existing-policy-document file://org/identity-low-risk.json --new-policy-document file://proposed.json
+{
+    "result": "PASS",
+    "message": "The modified permissions grant less or equal access compared to your existing policy."
+}
+echo '{"app":"orders","reason":"x","access":[{"bucket":"*","level":"read"}]}' > wide.json
+python3 scripts/make_policy.py wide.json; echo "종료 코드 $?"
+정책을 만들지 않았습니다. 표에 없는 요청입니다: {"bucket": "*", "level": "read"}
+종료 코드 2

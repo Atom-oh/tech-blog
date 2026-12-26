@@ -98,7 +98,8 @@ def denies_kept(c, kind, current, proposed):
         everything["Resource"] = "*"
     def only_denies(doc):
         return document([everything] + [s for s in listed(doc) if s.get("Effect") == "Deny"])
-    return no_new_access(c, kind, only_denies(current), only_denies(proposed))
+    state, detail = no_new_access(c, kind, only_denies(current), only_denies(proposed))
+    return state, "막던 범위가 줄어듭니다" if state == "fail" else detail      # 문장 번호는 비교용 문서의 것이라 뺀다
 
 
 def not_granted(c, kind, proposed, access):
