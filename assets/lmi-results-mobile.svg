@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 830" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>바쁠수록 싸진 것은 Managed Instances뿐</title><desc>100만 회당 비용. 사용률 4.9%(동시 실행 2.4개): Managed Instances 9.17달러, p50 214ms, p99 229ms, 일반 2,048 MB 5.57달러, p50 215ms, p99 224ms, 일반 512 MB 1.54달러, p50 216ms, p99 226ms. 사용률 12.9%(동시 실행 6.2개): Managed Instances 3.60달러, p50 213ms, p99 227ms, 일반 2,048 MB 5.57달러, p50 215ms, p99 223ms, 일반 512 MB 1.54달러, p50 215ms, p99 225ms. 사용률 30.1%(동시 실행 14.4개): Managed Instances 1.66달러, p50 213ms, p99 225ms, 일반 2,048 MB 5.57달러, p50 215ms, p99 223ms, 일반 512 MB 1.54달러, p50 215ms, p99 224ms. 사용률 60.4%(동시 실행 29.0개): Managed Instances 0.93달러, p50 213ms, p99 226ms, 일반 2,048 MB 5.57달러, p50 215ms, p99 223ms, 일반 512 MB 1.54달러, p50 215ms, p99 225ms.</desc><rect width="360" height="830" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">바쁠수록 싸진 쪽</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">100만 회당 비용과 p50 / p99(ms)</text>
+<text x="16.0" y="96.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">사용률 4.9%</text>
+<text x="344.0" y="96.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="end">동시 2.4개</text>
+<text x="16.0" y="120.0" font-size="14.5" fill="#2f5f51" font-weight="bold" text-anchor="start">Managed Instances</text>
+<text x="344.0" y="120.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">214 / 229</text>
+<rect x="16.0" y="126.0" width="200.0" height="18.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="222.0" y="141.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">$9.17</text>
+<text x="16.0" y="166.0" font-size="14.5" fill="#a03c1c" font-weight="bold" text-anchor="start">일반 2,048 MB</text>
+<text x="344.0" y="166.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">215 / 224</text>
+<rect x="16.0" y="172.0" width="121.4" height="18.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="143.4" y="187.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">$5.57 (2 GB끼리 더 쌈)</text>
+<text x="16.0" y="212.0" font-size="14.5" fill="#7a5a00" font-weight="bold" text-anchor="start">일반 512 MB</text>
+<text x="344.0" y="212.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">216 / 226</text>
+<rect x="16.0" y="218.0" width="33.7" height="18.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="55.7" y="233.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">$1.54</text>
+<text x="16.0" y="278.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">사용률 12.9%</text>
+<text x="344.0" y="278.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="end">동시 6.2개</text>
+<text x="16.0" y="302.0" font-size="14.5" fill="#2f5f51" font-weight="bold" text-anchor="start">Managed Instances</text>
+<text x="344.0" y="302.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">213 / 227</text>
+<rect x="16.0" y="308.0" width="78.6" height="18.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="100.6" y="323.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">$3.60 (2 GB끼리 더 쌈)</text>
+<text x="16.0" y="348.0" font-size="14.5" fill="#a03c1c" font-weight="bold" text-anchor="start">일반 2,048 MB</text>
+<text x="344.0" y="348.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">215 / 223</text>
+<rect x="16.0" y="354.0" width="121.5" height="18.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="143.5" y="369.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">$5.57</text>
+<text x="16.0" y="394.0" font-size="14.5" fill="#7a5a00" font-weight="bold" text-anchor="start">일반 512 MB</text>
+<text x="344.0" y="394.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">215 / 225</text>
+<rect x="16.0" y="400.0" width="33.7" height="18.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="55.7" y="415.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">$1.54</text>
+<text x="16.0" y="460.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">사용률 30.1%</text>
+<text x="344.0" y="460.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="end">동시 14.4개</text>
+<text x="16.0" y="484.0" font-size="14.5" fill="#2f5f51" font-weight="bold" text-anchor="start">Managed Instances</text>
+<text x="344.0" y="484.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">213 / 225</text>
+<rect x="16.0" y="490.0" width="36.1" height="18.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="58.1" y="505.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">$1.66 (2 GB끼리 더 쌈)</text>
+<text x="16.0" y="530.0" font-size="14.5" fill="#a03c1c" font-weight="bold" text-anchor="start">일반 2,048 MB</text>
+<text x="344.0" y="530.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">215 / 223</text>
+<rect x="16.0" y="536.0" width="121.5" height="18.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="143.5" y="551.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">$5.57</text>
+<text x="16.0" y="576.0" font-size="14.5" fill="#7a5a00" font-weight="bold" text-anchor="start">일반 512 MB</text>
+<text x="344.0" y="576.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">215 / 224</text>
+<rect x="16.0" y="582.0" width="33.7" height="18.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="55.7" y="597.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">$1.54</text>
+<text x="16.0" y="642.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">사용률 60.4%</text>
+<text x="344.0" y="642.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="end">동시 29.0개</text>
+<text x="16.0" y="666.0" font-size="14.5" fill="#2f5f51" font-weight="bold" text-anchor="start">Managed Instances</text>
+<text x="344.0" y="666.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">213 / 226</text>
+<rect x="16.0" y="672.0" width="20.2" height="18.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="42.2" y="687.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">$0.93 (2 GB끼리 더 쌈)</text>
+<text x="16.0" y="712.0" font-size="14.5" fill="#a03c1c" font-weight="bold" text-anchor="start">일반 2,048 MB</text>
+<text x="344.0" y="712.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">215 / 223</text>
+<rect x="16.0" y="718.0" width="121.5" height="18.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="143.5" y="733.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">$5.57</text>
+<text x="16.0" y="758.0" font-size="14.5" fill="#7a5a00" font-weight="bold" text-anchor="start">일반 512 MB</text>
+<text x="344.0" y="758.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">215 / 225</text>
+<rect x="16.0" y="764.0" width="33.7" height="18.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="55.7" y="779.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">$1.54</text>
+<text x="16.0" y="814.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">“2 GB끼리”는 512 MB를 뺀 비교</text>
+</svg>

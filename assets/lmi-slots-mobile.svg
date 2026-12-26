@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 788" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>같은 4개가 실행 중인데 사용률은 다르다</title><desc>인스턴스 3대가 떠 있다. 한 대는 2 vCPU이고 그중 1 vCPU에 실행 환경이 하나씩 있다. 나머지 1 vCPU는 이미 할당된 것으로 나와 실행 환경을 더 올리지 못했다. 실행 환경마다 요청을 받는 자리가 16개라 모두 48개다. 요청 4개가 실행 중이면 사용률은 8.3%다. 자리를 실행 환경마다 64개로 늘리면 같은 4개가 192개 중 2.1%가 된다. 인스턴스 요금은 두 경우가 같다. 아무도 부르지 않아도 최소 대수의 요금은 나간다.</desc><rect width="360" height="788" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">4개가 실행 중일 때의 사용률</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">빨간 점은 처리 중, 흰 점은 빈자리</text>
+<rect x="8.0" y="72.0" width="344.0" height="158.0" rx="10" fill="#ffffff" stroke="#262724" stroke-width="2"/>
+<text x="20.0" y="94.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">인스턴스 1</text>
+<rect x="16.0" y="104.0" width="106.0" height="118.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="69.0" y="123.0" font-size="14" fill="#2f5f51" font-weight="bold" text-anchor="middle">실행 환경</text>
+<circle cx="37.5" cy="140.5" r="7.140000000000001" fill="#a03c1c" stroke="#a03c1c" stroke-width="1.6"/>
+<circle cx="58.5" cy="140.5" r="7.140000000000001" fill="#a03c1c" stroke="#a03c1c" stroke-width="1.6"/>
+<circle cx="79.5" cy="140.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="100.5" cy="140.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="37.5" cy="161.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="58.5" cy="161.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="79.5" cy="161.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="100.5" cy="161.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="37.5" cy="182.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="58.5" cy="182.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="79.5" cy="182.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="100.5" cy="182.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="37.5" cy="203.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="58.5" cy="203.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="79.5" cy="203.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="100.5" cy="203.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<rect x="128.0" y="104" width="216.0" height="118" rx="10" fill="#f1efe9" stroke="#5f615a" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="236.0" y="161.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">1 vCPU</text>
+<text x="236.0" y="179.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">못 씀</text>
+<rect x="8.0" y="238.0" width="344.0" height="158.0" rx="10" fill="#ffffff" stroke="#262724" stroke-width="2"/>
+<text x="20.0" y="260.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">인스턴스 2</text>
+<rect x="16.0" y="270.0" width="106.0" height="118.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="69.0" y="289.0" font-size="14" fill="#2f5f51" font-weight="bold" text-anchor="middle">실행 환경</text>
+<circle cx="37.5" cy="306.5" r="7.140000000000001" fill="#a03c1c" stroke="#a03c1c" stroke-width="1.6"/>
+<circle cx="58.5" cy="306.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="79.5" cy="306.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="100.5" cy="306.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="37.5" cy="327.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="58.5" cy="327.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="79.5" cy="327.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="100.5" cy="327.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="37.5" cy="348.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="58.5" cy="348.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="79.5" cy="348.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="100.5" cy="348.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="37.5" cy="369.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="58.5" cy="369.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="79.5" cy="369.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="100.5" cy="369.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<rect x="128.0" y="270" width="216.0" height="118" rx="10" fill="#f1efe9" stroke="#5f615a" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="236.0" y="327.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">1 vCPU</text>
+<text x="236.0" y="345.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">못 씀</text>
+<rect x="8.0" y="404.0" width="344.0" height="158.0" rx="10" fill="#ffffff" stroke="#262724" stroke-width="2"/>
+<text x="20.0" y="426.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">인스턴스 3</text>
+<rect x="16.0" y="436.0" width="106.0" height="118.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="69.0" y="455.0" font-size="14" fill="#2f5f51" font-weight="bold" text-anchor="middle">실행 환경</text>
+<circle cx="37.5" cy="472.5" r="7.140000000000001" fill="#a03c1c" stroke="#a03c1c" stroke-width="1.6"/>
+<circle cx="58.5" cy="472.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="79.5" cy="472.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="100.5" cy="472.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="37.5" cy="493.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="58.5" cy="493.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="79.5" cy="493.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="100.5" cy="493.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="37.5" cy="514.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="58.5" cy="514.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="79.5" cy="514.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="100.5" cy="514.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="37.5" cy="535.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="58.5" cy="535.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="79.5" cy="535.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<circle cx="100.5" cy="535.5" r="7.140000000000001" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<rect x="128.0" y="436" width="216.0" height="118" rx="10" fill="#f1efe9" stroke="#5f615a" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="236.0" y="493.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">1 vCPU</text>
+<text x="236.0" y="511.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">못 씀</text>
+<rect x="8.0" y="572.0" width="344.0" height="62.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="598.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">48자리 중 4개: 8.3%</text>
+<text x="180.0" y="619.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">실행 환경마다 16자리</text>
+<rect x="8.0" y="642.0" width="344.0" height="62.0" rx="10" fill="#dfeaf0" stroke="#2b5c78" stroke-width="2"/>
+<text x="180.0" y="668.1" font-size="17" fill="#2b5c78" font-weight="bold" text-anchor="middle">192자리 중 4개: 2.1%</text>
+<text x="180.0" y="689.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">실행 환경마다 64자리</text>
+<rect x="8.0" y="712.0" width="344.0" height="62.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="180.0" y="738.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">요금은 모두 시간당 $0.38</text>
+<text x="180.0" y="759.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">요청이 0개여도 나감</text>
+</svg>

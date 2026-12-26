@@ -72,7 +72,7 @@ def parser():
     f("--memory", type=int, default=2048, help="지금 일반 Lambda의 메모리(MB)")
     f("--instance", choices=sorted(INSTANCES), default="m8g.large"); f("--min-instances", type=int, default=3, help="늘 떠 있는 대수")
     f("--env-per-instance", type=int, default=1, help="인스턴스 한 대에 뜬 실행 환경 수"); f("--slots", type=int, default=16, help="실행 환경 하나가 동시에 받는 요청 수")
-    f("--max-util", type=float, default=50, help="가장 바쁠 때도 넘기지 않을 슬롯 사용률(%%)"); f("--peak", type=float, default=1, help="가장 바쁠 때가 평균의 몇 배인가")
+    f("--max-util", type=float, default=45, help="가장 바쁠 때 채울 슬롯 사용률(%%). 직접 잰 자동 확장에서 새로 시작했을 때 45%%, 몰린 직후에는 30%%였다"); f("--peak", type=float, default=1, help="가장 바쁠 때가 평균의 몇 배인가")
     f("--ebs-gb", type=float, default=0, help="인스턴스당 디스크(GB)"); f("--ebs-price", type=float, default=0.0912)
     f("--endpoints", type=int, default=0, help="이 함수 때문에 새로 만든 VPC 엔드포인트 종류 수"); f("--azs", type=int, default=2, help="엔드포인트를 둔 가용 영역 수"); f("--endpoint-price", type=float, default=0.013)
     f("--nat", type=int, default=0, help="이 함수 때문에 새로 만든 NAT 게이트웨이 수"); f("--nat-gb", type=float, default=0, help="NAT를 지나는 월 데이터(GB)"); f("--nat-price", type=float, default=0.059); f("--nat-price-gb", type=float, default=0.059)
@@ -89,16 +89,21 @@ def main(argv=None):
     total_s, total_m = sum(standard.values()), sum(managed.values())
     show = lambda d: " + ".join(f"{k} {v:,.2f}" for k, v in d.items() if v)
     print(f"평균 동시 실행     {concurrency:.2f}개")
-    print(f"일반 Lambda        월 ${total_s:,.2f}  ({show(standard)})")
-    print(f"Managed Instances  월 ${total_m:,.2f}  ({a.instance} {n}대: {show(managed)})")
+    print(f"일반 Lambda        월 ${total_s:,.2f}")
+    print(f"  {show(standard)}")
+    print(f"Managed Instances  월 ${total_m:,.2f} ({a.instance} {n}대)")
+    print(f"  {show(managed)}")
     print(f"슬롯 사용률        {concurrency / (n * a.env_per_instance * a.slots) * 100:.1f}%  (자리 {n * a.env_per_instance * a.slots}개)")
     print(f"더 싼 쪽           {'Managed Instances' if total_m < total_s else '일반 Lambda'}, 월 ${abs(total_m - total_s):,.2f} 차이")
     calls, m = breakeven(a)
     if calls is None:
-        print("손익분기           이 조건에서는 호출이 늘어도 Managed Instances가 싸지지 않음")
+        print("손익분기           없음. 호출이 늘어도 싸지지 않음")
     else:
         c = calls * a.ms / 1000 / (HOURS * 3600)
-        print(f"손익분기           월 {calls:,.0f}회 = 평균 동시 실행 {c:.2f}개 = 슬롯 사용률 {c / (m * a.env_per_instance * a.slots) * 100:.1f}% ({m}대)")
+        print(f"손익분기           평균 동시 실행 {c:.2f}개부터 싸짐")
+        print(f"  월 {calls:,.0f}회, 슬롯 사용률 {c / (m * a.env_per_instance * a.slots) * 100:.1f}%, {m}대")
+        if concurrency > c and total_m >= total_s:
+            print(f"  주의: 지금은 {n}대가 필요해 다시 비싸진 구간. 위의 '더 싼 쪽'을 따르세요")
 
 
 if __name__ == "__main__":

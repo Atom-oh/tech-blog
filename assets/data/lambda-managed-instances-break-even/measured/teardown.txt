@@ -1,0 +1,44 @@
+$ ./lab.sh down
+2026-12-26T11:58:39Z re-24-lab 삭제 시작
+2026-12-26T12:02:11Z re-24-lab 삭제 끝
+2026-12-26T12:02:11Z re-24-guard 삭제 시작
+2026-12-26T12:02:43Z re-24-guard 삭제 끝
+인스턴스(종료됨 제외): 0
+볼륨: 0
+네트워크 인터페이스: 0
+보안 그룹: 0
+용량 공급자: 0
+함수: 0
+로그 그룹: 0
+역할: 0
+일정: 0
+2026-12-26T12:02:54Z 남은 것 없음
+
+# 이 실험이 10:48:30Z에 처음 만든 서비스 연결 역할. 모든 리전에 용량 공급자가 없는 것을 확인하고 따로 지움
+$ aws iam delete-service-linked-role --role-name AWSServiceRoleForLambda
+$ aws iam get-role --role-name AWSServiceRoleForLambda
+NoSuchEntity (약 1분 뒤 조회)
+
+# 본문 명령을 다시 확인하려고 잠깐 만든 함수와 역할(호출하지 않음)
+$ aws lambda delete-function --function-name re-24-standard; aws iam delete-role --role-name re-24-function
+ResourceNotFoundException, NoSuchEntity (지운 뒤 조회)
+
+# 추가 측정 뒤
+$ ./lab.sh down
+2026-12-26T13:08:36Z re-24-lab 삭제 시작
+2026-12-26T13:12:38Z re-24-lab 삭제 끝
+2026-12-26T13:12:38Z re-24-guard 삭제 시작
+2026-12-26T13:13:09Z re-24-guard 삭제 끝
+인스턴스(종료됨 제외): 0
+볼륨: 0
+네트워크 인터페이스: 0
+보안 그룹: 0
+용량 공급자: 0
+함수: 0
+로그 그룹: 0
+역할: 0
+일정: 0
+2026-12-26T13:13:23Z 남은 것 없음
+$ aws iam delete-service-linked-role --role-name AWSServiceRoleForLambda   # 스택을 다시 올릴 때 또 생긴 것
+$ aws iam get-role --role-name AWSServiceRoleForLambda
+NoSuchEntity

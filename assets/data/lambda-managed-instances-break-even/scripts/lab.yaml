@@ -3,7 +3,7 @@ Description: re-24 Lambda Managed Instances break-even lab. Instances bill while
 Parameters:
   VpcId: { Type: AWS::EC2::VPC::Id }
   VpcCidr: { Type: String }
-  SubnetIds: { Type: List<AWS::EC2::Subnet::Id>, Description: private or isolated subnets with a CloudWatch Logs endpoint or NAT }
+  SubnetIds: { Type: List<AWS::EC2::Subnet::Id>, Description: private or isolated subnets with a CloudWatch Logs VPC endpoint }
   InstanceType: { Type: String, Default: m8g.large }
   MaxVCpu: { Type: Number, Default: 12, Description: hard ceiling on managed instances }
   Slots: { Type: Number, Default: 16, Description: PerExecutionEnvironmentMaxConcurrency }
@@ -66,6 +66,7 @@ Resources:
       FunctionScalingConfig: { MinExecutionEnvironments: 3, MaxExecutionEnvironments: 3 }
   Standard:
     Type: AWS::Lambda::Function
+    DependsOn: Provider      # 방금 만든 역할을 Lambda가 맡을 수 있을 때까지 시간을 번다
     Properties:
       FunctionName: re-24-standard
       Runtime: nodejs24.x
@@ -78,6 +79,7 @@ Resources:
       LoggingConfig: { LogFormat: Text, LogGroup: !Ref FunctionLogs }
   StandardSmall:
     Type: AWS::Lambda::Function
+    DependsOn: Provider      # 방금 만든 역할을 Lambda가 맡을 수 있을 때까지 시간을 번다
     Properties:
       FunctionName: re-24-standard-512
       Runtime: nodejs24.x

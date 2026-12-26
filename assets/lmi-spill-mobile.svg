@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 678" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>자리가 없다는 답(429)을 받았을 때</title><desc>요청은 Managed Instances로 먼저 간다. 429를 받으면 잠깐 쉬고 다시 시도하고, 그래도 자리가 없으면 일반 Lambda로 넘긴다. 측정: 다시 시도만: 한 번에 40.9%, 재시도 28.8%, 실패 30.3%, p50 216ms, p99 464ms. 바로 넘기기: 한 번에 68.7%, 넘김 31.3%, p50 216ms, p99 233ms. 다시 시도 뒤 넘기기: 한 번에 41.7%, 재시도 28.3%, 넘김 30.0%, p50 284ms, p99 496ms. 일반 Lambda만: 일반 100.0%, p50 215ms, p99 229ms.</desc><rect width="360" height="678" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">429를 받았을 때</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">자리가 없을 때만 일반 Lambda로</text>
+<rect x="8.0" y="72.0" width="344.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="96.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">Managed Instances</text>
+<text x="180.0" y="117.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">자리 48개</text>
+<path d="M180 130L180 150" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M180 158l-6 -10h12z" fill="#a03c1c"/>
+<text x="194.0" y="149.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="start">429</text>
+<rect x="8.0" y="162.0" width="344.0" height="58.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="180.0" y="186.1" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">다시 시도</text>
+<text x="180.0" y="207.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">0~100 ms 쉬고 3번</text>
+<path d="M180 220L180 240" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M180 248l-6 -10h12z" fill="#a03c1c"/>
+<text x="194.0" y="239.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="start">429</text>
+<rect x="8.0" y="252.0" width="344.0" height="58.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="180.0" y="276.1" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">일반 Lambda</text>
+<text x="180.0" y="297.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">넘친 것만</text>
+<rect x="16.0" y="330.0" width="14.0" height="14.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="35.0" y="342.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">한 번에</text>
+<rect x="100.0" y="330.0" width="14.0" height="14.0" rx="3" fill="#7fb09c" stroke="none" stroke-width="2"/>
+<text x="119.0" y="342.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">재시도</text>
+<rect x="170.5" y="330.0" width="14.0" height="14.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="189.5" y="342.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">넘김·일반</text>
+<rect x="268.0" y="330.0" width="14.0" height="14.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="287.0" y="342.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">실패</text>
+<text x="16.0" y="377.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">다시 시도만</text>
+<text x="344.0" y="377.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">p50 216 / p99 464</text>
+<rect x="16.0" y="386.0" width="132.8" height="34.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="83.1" y="408.2" font-size="14.5" fill="#ffffff" font-weight="bold" text-anchor="middle">한 번에 41%</text>
+<rect x="150.3" y="386.0" width="92.8" height="34.0" rx="3" fill="#7fb09c" stroke="none" stroke-width="2"/>
+<text x="197.4" y="408.2" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="middle">재시도 29%</text>
+<rect x="244.6" y="386.0" width="97.9" height="34.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="294.3" y="408.2" font-size="14.5" fill="#ffffff" font-weight="bold" text-anchor="middle">실패 30%</text>
+<text x="16.0" y="455.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">바로 넘기기</text>
+<text x="344.0" y="455.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">p50 216 / p99 233</text>
+<rect x="16.0" y="464.0" width="223.9" height="34.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="128.7" y="486.2" font-size="14.5" fill="#ffffff" font-weight="bold" text-anchor="middle">한 번에 69%</text>
+<rect x="241.4" y="464.0" width="101.1" height="34.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="292.7" y="486.2" font-size="14.5" fill="#ffffff" font-weight="bold" text-anchor="middle">넘김 31%</text>
+<text x="16.0" y="533.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">다시 시도 뒤 넘기기</text>
+<text x="344.0" y="533.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">p50 284 / p99 496</text>
+<rect x="16.0" y="542.0" width="135.1" height="34.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="84.3" y="564.2" font-size="14.5" fill="#ffffff" font-weight="bold" text-anchor="middle">한 번에 42%</text>
+<rect x="152.6" y="542.0" width="91.4" height="34.0" rx="3" fill="#7fb09c" stroke="none" stroke-width="2"/>
+<text x="199.1" y="564.2" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="middle">재시도 28%</text>
+<rect x="245.6" y="542.0" width="96.9" height="34.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="294.8" y="564.2" font-size="14.5" fill="#ffffff" font-weight="bold" text-anchor="middle">넘김 30%</text>
+<text x="16.0" y="611.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">일반 Lambda만</text>
+<text x="344.0" y="611.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">p50 215 / p99 229</text>
+<rect x="16.0" y="620.0" width="326.5" height="34.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="180.0" y="642.2" font-size="14.5" fill="#ffffff" font-weight="bold" text-anchor="middle">일반 100%</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 442" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>바쁠수록 일반 Lambda의 요금은 오르고, 빌린 서버의 요금은 그대로</title><desc>가로축은 평균 동시 실행 수, 세로축은 한 시간 요금이다. Managed Instances 3대는 바쁘든 한가하든 시간당 0.38달러다. 일반 Lambda 2,048 MB는 동시 실행 하나마다 0.096달러씩 올라 4.0개에서 만난다. 512 MB로 충분한 일은 15.9개에서야 만난다. 공개 가격으로 계산했고 요청 요금은 같아서 뺐다.</desc><rect width="360" height="442" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">빌린 서버의 요금은 그대로</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">한 시간 요금. 점선이 손익분기</text>
+<path d="M50.0 376.0L344.0 376.0" stroke="#262724" stroke-width="2.0" fill="none"/>
+<path d="M50.0 76.0L50.0 376.0" stroke="#262724" stroke-width="2.0" fill="none"/>
+<text x="50.0" y="394.9" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">0</text>
+<text x="123.5" y="394.9" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">5</text>
+<text x="197.0" y="394.9" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">10</text>
+<text x="270.5" y="394.9" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">15</text>
+<text x="344.0" y="394.9" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">20</text>
+<text x="44.0" y="380.9" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">$0.0</text>
+<text x="44.0" y="305.9" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">$0.2</text>
+<text x="44.0" y="230.9" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">$0.4</text>
+<text x="44.0" y="155.9" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">$0.6</text>
+<text x="44.0" y="80.9" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">$0.8</text>
+<path d="M50.0 376.0L172.5 76.0" stroke="#a03c1c" stroke-width="4" fill="none"/>
+<path d="M50.0 376.0L344.0 196.0" stroke="#7a5a00" stroke-width="4" fill="none"/>
+<path d="M50.0 233.3L344.0 233.3" stroke="#2f5f51" stroke-width="4" fill="none"/>
+<path d="M108.3 233.3L108.3 376.0" stroke="#a03c1c" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<circle cx="108.3" cy="233.3" r="8" fill="#ffffff" stroke="#a03c1c" stroke-width="1.6"/>
+<circle cx="108.3" cy="233.3" r="4.5" fill="#a03c1c" stroke="none" stroke-width="1.6"/>
+<path d="M283.2 233.3L283.2 376.0" stroke="#7a5a00" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<circle cx="283.2" cy="233.3" r="8" fill="#ffffff" stroke="#7a5a00" stroke-width="1.6"/>
+<circle cx="283.2" cy="233.3" r="4.5" fill="#7a5a00" stroke="none" stroke-width="1.6"/>
+<text x="177.9" y="113.5" font-size="14.5" fill="#a03c1c" font-weight="bold" text-anchor="start">일반 2,048 MB</text>
+<text x="147.0" y="218.5" font-size="14.5" fill="#2f5f51" font-weight="bold" text-anchor="start">빌린 서버 3대</text>
+<text x="185.2" y="336.6" font-size="14.5" fill="#7a5a00" font-weight="bold" text-anchor="start">일반 512 MB</text>
+<text x="115.3" y="366.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">4.0개</text>
+<text x="290.2" y="366.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="start">15.9개</text>
+<text x="180.0" y="424.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="middle">평균 동시 실행 수</text>
+</svg>

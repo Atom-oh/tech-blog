@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>저울 한쪽에는 택시가, 다른 쪽에는 한 달 빌린 차와 달력이 올라가 있는 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#2b3a45" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#ece6d6"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#2b3a45" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- balance -->
+    <path d="M160 196l34 66h-68z" fill="#fffdf4"/>
+    <path d="M26 182L294 182" stroke-width="8"/>
+    <circle cx="160" cy="182" r="10" fill="#f1c98f"/>
+    <!-- taxi -->
+    <path d="M30 150v-24l14-4 14-24h42l16 24 14 5v23z" fill="#f0bf4c"/>
+    <path d="M62 104h16v18H51zM86 104h11l12 18H86z" fill="#fffdf4"/>
+    <path d="M68 98V84h22v14z" fill="#fffdf4"/>
+    <circle cx="54" cy="154" r="13" fill="#fffdf4"/>
+    <circle cx="108" cy="154" r="13" fill="#fffdf4"/>
+    <!-- rented car -->
+    <path d="M190 150v-24l14-4 14-24h42l16 24 14 5v23z" fill="#8fc0a5"/>
+    <path d="M222 104h16v18h-27zM246 104h11l12 18h-23z" fill="#fffdf4"/>
+    <circle cx="214" cy="154" r="13" fill="#fffdf4"/>
+    <circle cx="268" cy="154" r="13" fill="#fffdf4"/>
+    <!-- calendar -->
+    <path d="M212 30h56v52h-56z" fill="#fffdf4"/>
+    <path d="M212 46h56M226 24v12M254 24v12"/>
+    <path d="M225 58h2M239 58h2M253 58h2M225 70h2M239 70h2M253 70h2" stroke-width="5"/>
+  </g>
+</svg>
