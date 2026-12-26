@@ -14,7 +14,7 @@ python3 scripts/compare-output.py 옛출력 새출력 --lrecl 80 --fields 계좌
 
 ## 정답 다시 만들기
 
-Docker가 필요합니다.
+Docker가 필요합니다. `~/cobol-lab/cases`가 이미 있으면 덮어쓰지 않고 멈춥니다.
 
 ```bash
 python3 scripts/gen_cases.py ~/cobol-lab/cases
