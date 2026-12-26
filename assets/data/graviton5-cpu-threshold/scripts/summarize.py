@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Turn the per-server step logs into one summary. Usage: summarize.py <out dir with *.r.jsonl> <launch.txt> [cloudwatch.jsonl] > summary.json
+Rules (what is excluded, what counts as different, "held CPU") are the ones fixed in plan.md."""
+import json, re, statistics as st, sys
+from pathlib import Path
+
+PRICE = {"m7g.xlarge": .2006, "m8g.xlarge": .22068, "m9g.xlarge": .24056, "m7i.xlarge": .2478}      # Seoul, Linux on-demand, USD per hour, 2026-12-26
+med = st.median
+rng = lambda v: {"median": round(med(v), 4), "min": round(min(v), 4), "max": round(max(v), 4), "n": len(v)}
+
+
+def interp(pts, x):
+    pts = sorted(pts)
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if x0 <= x <= x1 and x1 > x0: return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+
+
+def main(out, launch, cw=None):
+    servers = {}
+    for l in Path(launch).read_text().splitlines():
+        m = re.match(r"\S+ (\S+) (\S+) (ap-\S+) .*?seed=(\d+)(.*)", l)
+        if m: servers[m[1]] = {"type": m[2] + (" ht-off" if m[2] == "m7i.2xlarge" else ""), "az": m[3]}
+    excluded, flags, data, connect = [], [], {}, {}
+    for name, s in servers.items():
+        f = Path(out, f"{name}.r.jsonl")
+        if name.startswith("p") or not f.exists(): continue
+        for r in map(json.loads, f.read_text().splitlines()):
+            if r["kind"] == "connect": connect.setdefault(s["type"], []).append(r["p50_ms"]); continue
+            g, why = max(r["generator"]["each"]), None
+            if r["kind"] == "max" and (r["server"]["cpu"] < 95 or r["server"]["iowait"] > 2): why = "server CPU is not the bottleneck"
+            if g > 90: why = "generator too busy"
+            if r["mode"] == "open" and r["work"] == "web" and r["server"]["cpu"] <= 90 and r["lag_p99_ms"] > 1: why = "requests left late"
+            if r["errors"] or r["ena"]: flags.append({"server": name, "kind": r["kind"], "work": r["work"], "target": r["target_cpu"], "errors": r["errors"], "ena": r["ena"]})
+            if why: excluded.append({"server": name, "kind": r["kind"], "work": r["work"], "target": r["target_cpu"], "why": why}); continue
+            data.setdefault(s["type"], {}).setdefault(r["work"], {}).setdefault(name, []).append(r)
+    res = {"throughput": {}, "curve": {}, "held_cpu": {}, "share_at_cpu": {}, "ramp": [], "overload": [], "smt": {}, "excluded": excluded, "flags": flags, "connect_ms": {t: rng(v) for t, v in connect.items()}}
+    for t, works in data.items():
+        for w, by in works.items():
+            peak = {n: med([r["done_rps"] for r in rows if r["kind"] == "max"]) for n, rows in by.items() if any(r["kind"] == "max" for r in rows)}
+            x = {"each": {n: round(v, 1) for n, v in peak.items()}, **rng(list(peak.values()))}
+            if t in PRICE: x["per_dollar_million"] = rng([v * 3600 / PRICE[t] / 1e6 for v in peak.values()])
+            res["throughput"].setdefault(w, {})[t] = x
+            curve, held, share = {}, {}, {}
+            for n, rows in by.items():
+                lv = {r["target_cpu"]: r for r in rows if r["kind"] == "level"}
+                for k, r in lv.items(): curve.setdefault(k, []).append({"server": n, "cpu": r["server"]["cpu"], "share": round(r["offered_rps"] / peak[n], 4), "rps": round(r["offered_rps"], 1), "p50": round(r["p50_ms"], 3), "p99": round(r["p99_ms"], 3), "start": r["start"]})
+                if 50 in lv:
+                    base, best = lv[50]["p99_ms"], None
+                    for k in sorted(lv):
+                        if abs(lv[k]["server"]["cpu"] - k) > 4: continue
+                        if lv[k]["p99_ms"] <= 2 * base: best = k
+                        else: break
+                    held[n] = best
+                pts = [(0, 0)] + [(r["server"]["cpu"], r["offered_rps"] / peak[n]) for r in lv.values()] + [(100, 1)]
+                share[n] = {c: interp(pts, c) for c in (50, 70, 85)}
+            res["curve"].setdefault(w, {})[t] = {k: {"points": v, "cpu": rng([p["cpu"] for p in v]), "share": rng([p["share"] for p in v]), "p50": rng([p["p50"] for p in v]), "p99": rng([p["p99"] for p in v])} for k, v in sorted(curve.items())}
+            res["held_cpu"].setdefault(w, {})[t] = held
+            res["share_at_cpu"].setdefault(w, {})[t] = {c: rng([s[c] for s in share.values()]) for c in (50, 70, 85)}
+            for n, rows in by.items():
+                for r in rows:
+                    if r["kind"] == "ramp":
+                        base = med([x["p99_ms"] for x in r["windows"][:6]]); over = next((x["start"] - 10 for x in r["windows"] if x["p99_ms"] > 2 * base), None)
+                        res["ramp"].append({"type": t, "server": n, "from": r["target_cpu"], "base_p99": round(base, 2), "over_after_s": over, "last_minute_p99": round(max(x["p99_ms"] for x in r["windows"][-6:]), 1), "cpu_whole": r["server"]["cpu"], "p99": [round(x["p99_ms"], 2) for x in r["windows"]]})
+                    if r["kind"] == "overload-open":
+                        c = [x for x in rows if x["kind"] == "max"]
+                        res["overload"].append({"type": t, "server": n, "open_offered": r["offered_rps"], "open_done": r["done_rps"], "open_p50": round(r["p50_ms"], 1), "open_p99": round(r["p99_ms"], 1), "closed_rps": round(med([x["done_rps"] for x in c]), 1), "closed_p50": round(med([x["p50_ms"] for x in c]), 2), "closed_p99": round(med([x["p99_ms"] for x in c]), 2)})
+    for n, s in servers.items():
+        f = Path(out, f"{n}.info")
+        if n.startswith("p") or not f.exists(): continue
+        v = {}
+        for l in f.read_text().split("processes:")[0].splitlines():
+            k, _, x = l.partition("=")
+            if k in ("one_vcpu", "same_core", "two_cores"): v.setdefault(k, []).append(float(x))
+        one = med(v["one_vcpu"]); res["smt"].setdefault(s["type"], []).append({"server": n, **{k: round(med(x) / one, 3) for k, x in v.items()}, "one": one})
+    if cw:
+        d = []
+        for r in map(json.loads, Path(cw).read_text().splitlines()):
+            for t, works in data.items():
+                for rows in [works.get("web", {}).get(r["server"], [])]:
+                    for x in rows:
+                        if x["kind"] == "level" and x["start"] - 1 <= r["minute"] and r["minute"] + 60 <= x["start"] + x["seconds"] + 1: d.append({"type": t, "server": r["server"], "target": x["target_cpu"], "guest": x["server"]["cpu"], "cloudwatch": round(r["cpu"], 2)})
+        res["cloudwatch"] = d
+    print(json.dumps(res, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__": main(*sys.argv[1:])
