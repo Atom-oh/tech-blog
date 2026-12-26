@@ -72,7 +72,8 @@ out["post_hoc_core_only"] = {"approved": approved, "missed": [i for i in approve
 FIRST = [json.loads(x) for x in open(ROOT + "/measured/runs-first-throttled.jsonl")]
 throttled = lambda r: any("TooManyRequests" in c["detail"] for c in r["gate"]["checks"].values())
 out["first_run_throttled"] = {"gates": len(FIRST), "gates_with_throttling": sum(map(throttled, FIRST)),
-    "truth_ok_sent_to_review_by_throttling": sum(throttled(r) and CASES[r["id"]]["truth"] == OK for r in FIRST),
+    # 제한이 없던 두 번째 측정에서는 승인됐는데 첫 측정에서는 제한 때문에 승인되지 않은 것
+    "approvals_lost_to_throttling": sum(throttled(r) and CASES[r["id"]]["truth"] == OK and out["cases"][r["id"]]["조합"]["verdict"] == OK for r in FIRST),
     "truth_ok_gates": sum(CASES[r["id"]]["truth"] == OK for r in FIRST),
     "wrong_approvals": sorted({r["id"] for r in FIRST if r["gate"]["verdict"] == OK and CASES[r["id"]]["truth"] != OK})}
 json.dump(out, open(ROOT + "/measured/summary.json", "w"), ensure_ascii=False, indent=1)

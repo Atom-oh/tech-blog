@@ -5,10 +5,10 @@ import os
 import sys
 
 S = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "measured", "summary.json")))
-M = ["ValidatePolicy만", "CheckNoNewAccess(저위험 목록)", "CheckNoNewAccess(현재 정책)", "조합"]
+M = ["조합", "ValidatePolicy만", "CheckNoNewAccess(저위험 목록)", "CheckNoNewAccess(현재 정책)"]
 SHORT = {"자동 승인": "승인", "사람 검토": "검토", "거절": "거절"}
 row = lambda tag, cells: "<tr>" + "".join(f"<{tag}>{c}</{tag}>" for c in cells) + "</tr>"
-out = ["<table><thead>" + row("th", ["변경", "정답", "Validate<wbr>Policy", "저위험 기준", "현재 기준", "조합"]) + "</thead><tbody>"]
+out = ["<table><thead>" + row("th", ["변경", "정답", "조합", "Validate<wbr>Policy", "저위험 기준", "현재 기준"]) + "</thead><tbody>"]
 for i, c in S["cases"].items():
     cells = []
     for m in M:

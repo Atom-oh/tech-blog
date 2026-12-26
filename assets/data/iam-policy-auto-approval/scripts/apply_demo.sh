@@ -27,7 +27,7 @@ for i in 1 2 3 4 5 6 7 8 9 10; do aws iam get-role-policy --role-name $ROLE --po
 echo "붙이기 전: $(can)"
 
 # ---- 본문에 실은 부분
-aws iam get-role-policy --role-name $ROLE --policy-name app --query PolicyDocument > "$W/current.json"
+aws iam get-role-policy --role-name $ROLE --policy-name app --query PolicyDocument --output json > "$W/current.json"
 python3 scripts/make_policy.py intents/A01.json --current "$W/current.json" > "$W/proposed.json"
 if python3 scripts/check_policy.py --type identity --current "$W/current.json" --proposed "$W/proposed.json"; then
   aws iam put-role-policy --role-name $ROLE --policy-name app --policy-document "file://$W/proposed.json"

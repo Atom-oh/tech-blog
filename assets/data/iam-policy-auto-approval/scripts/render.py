@@ -48,7 +48,7 @@ CHECK = [("문법이 맞나", "ValidatePolicy"), ("새 권한이 생기나", "Ch
          ("금지한 권한인가", "CheckAccessNotGranted"), ("누구나 들어오나", "CheckNoPublicAccess")]
 END = [("ok", "자동 승인", ("필요한 검사가", "모두 통과")), ("mid", "사람 검토", ("새 권한, 검사 실패,", "시간 초과, 모르는 답")), ("no", "거절", ("문법 오류, 또는 새 권한이", "금지나 공개에 걸림"))]
 D1 = "의도 파일(누가, 어디에, 읽기 또는 쓰기)을 정책 JSON으로 바꾼다. 다섯 가지를 묻는다: " + ", ".join(f"{a}({b})" for a, b in CHECK) + ". 결과는 셋이다. " + " ".join(f"{h}: {' '.join(r)}." for _, h, r in END)
-b = [t(28, 42, T1, 22, INK, "bold"), t(28, 68, "모두 통과한 것만 자동으로 승인하고, 나머지는 사람에게 넘김", 16, MUTED)]
+b = [t(28, 42, T1, 22, INK, "bold"), t(28, 68, "모두 통과한 것만 자동으로 승인하고, 나머지는 승인하지 않음", 16, MUTED)]
 for i, (h, r) in enumerate(STEP):
     b += card(28, 130 + i * 160, 168, 112, "gray", h, r)
 b += [arrow(112, 242, 112, 286), arrow(196, 346, 240, 346), box(244, 92, 380, 396, PANEL), t(264, 122, "3. 검사 다섯 가지", 17, INK, "bold")]
@@ -83,6 +83,7 @@ METHOD = [("ValidatePolicy만", "문법과 모범 사례"), ("CheckAccessNotGran
 NAME = {"CheckNoNewAccess(저위험 목록)": "CheckNoNewAccess, 저위험 기준", "CheckNoNewAccess(현재 정책)": "CheckNoNewAccess, 현재 기준", "조합": "다섯 검사 조합"}
 GRADE = [("놓침", "놓침(잘못 승인)", "#a03c1c", "#ffffff"), ("검사할 수 없음", "검사할 수 없음", "#c9c6ba", INK), ("잘못 막음", "잘못 막음", "#e0b84a", INK),
          ("넘긴 곳이 다름", "검토와 거절이 바뀜", "#b9d3c8", INK), ("맞음", "맞음", "#2f5f51", "#ffffff")]
+SHORT = {"놓침": "놓침", "검사할 수 없음": "검사 불가", "잘못 막음": "막음", "넘긴 곳이 다름": "바뀜", "맞음": "맞음"}
 count = lambda m, g: S["methods"][m].get(g, {}).get("count", 0)
 D2 = " ".join(f"{NAME.get(m, m)}: " + ", ".join(f"{label} {count(m, g)}" for g, label, *_ in GRADE) + "." for m, _ in METHOD)
 
@@ -93,7 +94,9 @@ def bar(m, x, y, w, h, size):
         n = count(m, g)
         if n:
             r += [f'<rect x="{x:.1f}" y="{y}" width="{n * unit - 1.5:.1f}" height="{h}" fill="{fill}"/>']
-            r += [t(x + n * unit / 2 - .7, y + h / 2 + size * .36, str(n), size if n > 1 else size - 2, ink, "bold", "middle")]
+            short = SHORT[g]                              # 색을 못 가려도 읽히게, 자리가 되면 이름을 함께 적는다
+            s = f"{short} {n}" if n * unit > (len(short) + 1.6) * size * .92 else str(n)
+            r += [t(x + n * unit / 2 - .7, y + h / 2 + size * .36, s, size if n > 1 else size - 2, ink, "bold", "middle")]
             x += n * unit
     return r
 

@@ -1510,7 +1510,7 @@
  "first_run_throttled": {
   "gates": 180,
   "gates_with_throttling": 98,
-  "truth_ok_sent_to_review_by_throttling": 42,
+  "approvals_lost_to_throttling": 34,
   "truth_ok_gates": 65,
   "wrong_approvals": [
    "H11"
