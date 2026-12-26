@@ -183,7 +183,7 @@ class Check:
             for n in self.ls(kind, d):
                 p = f"{d}/{n}"
                 if n.endswith((".wants", ".requires", ".upholds")): wanted.update(self.ls(kind, p))
-                elif n.endswith(".d"): drop.setdefault(n[:-2], []).extend(f"{p}/{c}" for c in self.ls(kind, p) if c.endswith(".conf"))
+                elif n.endswith(".d") and not n.endswith(".scope.d"): drop.setdefault(n[:-2], []).extend(f"{p}/{c}" for c in self.ls(kind, p) if c.endswith(".conf"))      # a scope only describes something already running, such as a container
                 elif n.endswith(SUFFIX): main.setdefault(n, []).append(p)
         real = {}
         for n, ps in main.items():
