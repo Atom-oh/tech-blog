@@ -320,7 +320,7 @@ for i in 1 2 3; do python3 gateway.py ledger cs shop___issue_refund '{"orderId":
 - **확인하지 못한 것**: 장부를 붙인 Gateway와 모델의 대화, 정책 서비스 자체의 장애, OAuth(JWT) 인증, 많은 호출이 몰릴 때의 시간, 실제 결제
 - **비용**: 실험 전체는 약 4달러로 추정합니다. 대부분 Sonnet 5의 대화 비용입니다. AWS Pricing API에서 본 서울 가격은 정책 판정 100만 번에 25달러, Gateway 호출 100만 번에 5달러입니다.
 
-실험 자원은 모두 지웠고 [남은 것이 없음을 확인했습니다](/assets/data/agent-tool-call-approval/measured/teardown.txt). `aws/spans`의 추적 기록만 로그 보존 기간 동안 남습니다. 스크립트와 원자료는 [데이터 폴더](https://github.com/Atom-oh/tech-blog/tree/main/assets/data/agent-tool-call-approval)에 있습니다.
+실험 자원은 모두 지웠고 [남은 것이 없음을 확인했습니다](/assets/data/agent-tool-call-approval/measured/teardown.txt). `aws/spans`의 추적 기록만 로그 보존 기간 동안 남습니다. 스크립트와 원자료는 [데이터 폴더](/assets/data/agent-tool-call-approval/)에 있습니다.
 
 <h2 id="refs">11. 참고 자료</h2>
 
