@@ -111,9 +111,10 @@ def rank(found, kev, epss):
                      "kev": entry["dateAdded"] if entry else (UNKNOWN if kev is None else "")})
     first = sorted((r for r in rows if r["kev"] not in ("", UNKNOWN)), key=lambda r: r["cve"])
     first.sort(key=lambda r: r["kev"], reverse=True)
-    rest = [r for r in rows if r["kev"] in ("", UNKNOWN)]
-    return [("KEV", first), ("다음", take_turns([r for r in rest if r["epss"] is not None])),
-            (UNKNOWN, sorted((r for r in rest if r["epss"] is None), key=lambda r: (-(r["cvss"] or 0), r["cve"])))]
+    # KEV를 받지 못했으면 악용이 확인된 것인지 모르므로 아무것도 순위를 매기지 않는다
+    known = [r for r in rows if r["kev"] == "" and r["epss"] is not None]
+    unknown = [r for r in rows if r["kev"] == UNKNOWN or (r["kev"] == "" and r["epss"] is None)]
+    return [("KEV", first), ("다음", take_turns(known)), (UNKNOWN, take_turns(unknown))]
 
 
 def main(argv=None):

@@ -17,6 +17,8 @@ Python 3.9 이상이면 됩니다. KEV(약 2MB)와 EPSS(약 3MB) 파일을 받�
 ./scripts/fetch.sh ~/patch-order-data                                  # 약 3GB를 읽고 약 150MB를 저장
 python3 -I scripts/analyze.py ~/patch-order-data /tmp/patch-order-out  # 약 15초(16코어)
 python3 -I scripts/explore.py ~/patch-order-data /tmp/patch-order-out  # 사후 탐색
+# 확인용 숫자. NVD 공식 2026년 파일(약 59MB)을 먼저 받으세요
+python3 -I scripts/checks.py ~/patch-order-data nvdcve-2.0-2026.json.gz /tmp/patch-order-out
 python3 scripts/render.py measured/summary.json <assets 폴더>           # 그림
 ```
 
@@ -33,6 +35,7 @@ python3 scripts/render.py measured/summary.json <assets 폴더>           # 그�
 | `measured/targets.tsv` | 채점 대상 494개. `after_cut`은 순서를 정한 뒤 공개된 것 |
 | `measured/explore.json` | 계획에 없던 추가 계산 |
 | `measured/kev-chain.tsv` | KEV 설명에 이어 쓴다는 말과 다른 CVE가 함께 있는 항목 |
+| `measured/checks.json` | 회차별 9.8점 CVE 수, 미러와 NVD 공식 2026년 파일의 비교(`scripts/checks.py`) |
 | `measured/sharepoint-epss.tsv` | 본문 2장 두 취약점의 날짜별 EPSS |
 
 KEV 2026.12.23판의 sha256은 `a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b`입니다.
@@ -44,4 +47,4 @@ KEV 2026.12.23판의 sha256은 `a3f9e35384b410faf0a31248ec922163be10495022af76ba
 - **KEV**: [CC0 1.0](https://www.cisa.gov/sites/default/files/licenses/kev/license.txt). CISA나 DHS가 이 글을 보증하지 않습니다.
 - **NVD**: 공공 서비스로 제공되는 자료입니다. This product uses the NVD API but is not endorsed or certified by the NVD. 이 글은 NVD API를 직접 부르지 않고 그 결과를 옮긴 [미러](https://github.com/fkie-cad/nvd-json-data-feeds)를 읽었습니다. 고른 점수와 집계는 이 글이 만든 것입니다.
 - **CVE**: [CVE 이용 조건](https://www.cve.org/Legal/TermsOfUse). CVE는 The MITRE Corporation의 등록 상표입니다.
-- **EPSS**: FIRST가 [무료로 공개](https://www.first.org/epss/data)하는 점수입니다. See EPSS at https://www.first.org/epss. FIRST의 [이용 약관](https://www.first.org/about/policies/terms)은 취약점 공개, 침해 대응, 예방 보안 목적의 이용과 배포를 허용합니다.
+- **EPSS**: FIRST가 [무료로 공개](https://www.first.org/epss/data)하는 점수입니다. See EPSS at https://www.first.org/epss 를 출처로 적습니다. FIRST의 [이용 약관](https://www.first.org/about/policies/terms)은 취약점 공개, 침해 대응, 예방 보안 목적의 이용과 배포를 허용합니다.

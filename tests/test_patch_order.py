@@ -72,7 +72,7 @@ class PatchOrder(unittest.TestCase):
 
     def test_failed_download_is_unknown(self):
         code, rows, text = self.run_tool("CVE-2026-1111, 9.8", None, {"CVE-2026-1111": 0.9})
-        self.assertEqual((code, rows[0][3]), (2, "확인 불가"))
+        self.assertEqual((code, rows[0][:2], rows[0][3]), (2, ["?", "확인 불가"], "확인 불가"))
         self.assertIn("KEV 확인 불가", text)
         (self.dir / "epss.csv.gz").unlink()
         code, rows, text = self.run_tool("CVE-2026-1111, 9.8", kev(("CVE-2020-0001", "2020-01-01", "x")), None)

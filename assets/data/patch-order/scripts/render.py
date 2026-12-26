@@ -50,7 +50,7 @@ R = [("1%", "전체의 1%만", "EPSS가 많음"), ("5%", "전체의 5%", "EPSS�
      ("crit", "'심각'과 같은 수(약 14%)", "차이를 말할 수 없음"), ("high", "'높음' 이상과 같은 수(약 51%)", "CVSS가 많음")]
 T2 = "같은 수를 고쳤을 때 미리 고친 개수"
 v = lambda k, c: round(M[k][c])
-D2 = f"매달 1일 이후 KEV에 새로 오른 {N}개 가운데. " + " ".join(f"{n}: CVSS 순서 {v(k, 'cvss')}개, EPSS 순서 {v(k, 'epss')}개, 무작위 기대치 {v(k, 'random')}개, {j}." for k, n, j in R)
+D2 = f"1일에 이미 공개돼 있었고 그 뒤 KEV에 오른 {N}개 가운데. " + " ".join(f"{n}: CVSS 순서 {v(k, 'cvss')}개, EPSS 순서 {v(k, 'epss')}개, 무작위 기대치 {v(k, 'random')}개, {j}." for k, n, j in R)
 def bars(x0, y, W, k, size):
     o = []
     for j, (c, name, col) in enumerate((("cvss", "CVSS", GOLD), ("epss", "EPSS", GREEN))):
@@ -58,11 +58,11 @@ def bars(x0, y, W, k, size):
         o += [t(x0, yy + 17, name, size, col, "bold"), box(x0 + 54, yy, W, 22, "#e6e3da", rx=4), box(x0 + 54, yy, w, 22, col, rx=4), t(x0 + 54 + W + 8, yy + 17, f"{v(k, c)}개", size, col, "bold")]
     rx = x0 + 54 + W * M[k]["random"] / N
     return o + [f'<path d="M{rx:.1f} {y - 4}V{y + 56}" stroke="{RED}" stroke-width="2.4" stroke-dasharray="5 4"/>']
-b = [t(28, 42, T2, 22, INK, "bold"), t(28, 69, f"순서를 정한 뒤 KEV에 새로 오른 {N}개 가운데(18개월 합계). 붉은 점선은 무작위로 골랐을 때의 기대치", 16, MUTED)]
+b = [t(28, 42, T2, 22, INK, "bold"), t(28, 69, f"1일에 이미 공개돼 있었고 그 뒤 KEV에 오른 {N}개 가운데(18개월 합계). 붉은 점선은 무작위 기대치", 16, MUTED)]
 for i, (k, n, j) in enumerate(R):
     y = 86 + i * 88; b += [box(20, y, 920, 80, PANEL), t(36, y + 35, n, 17, INK, "bold"), t(36, y + 60, j, 16, MUTED)] + bars(330, y + 14, 480, k, 16)
 save("patchorder-budget.svg", 960, 446, T2, D2, b)
-b = [t(16, 32, T2, 18, INK, "bold"), t(16, 56, f"순서를 정한 뒤 KEV에 오른 {N}개 가운데", 15, MUTED), t(16, 78, "붉은 점선은 무작위로 골랐을 때의 기대치", 15, MUTED)]
+b = [t(16, 32, T2, 18, INK, "bold"), t(16, 56, f"1일에 이미 공개돼 있던 {N}개 가운데", 15, MUTED), t(16, 78, "붉은 점선은 무작위로 골랐을 때의 기대치", 15, MUTED)]
 for i, (k, n, j) in enumerate(R):
     y = 92 + i * 130; b += [box(12, y, 336, 122, PANEL), t(24, y + 27, n, 16, INK, "bold"), t(24, y + 49, j, 15, MUTED)] + bars(24, y + 60, 206, k, 15)
 save("patchorder-budget-mobile.svg", 360, 616, T2, D2, b)
