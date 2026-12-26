@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 406" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>틀린 이유 둘: 목록에 없었나, 있는데 틀렸나</title><desc>전부: 맞음 150개, 목록에 없었음 0개, 있었는데 틀림 0개. 역할이 맞을 때: 맞음 150개, 목록에 없었음 0개, 있었는데 틀림 0개. 다른 부서 일일 때: 맞음 0개, 목록에 없었음 150개, 있었는데 틀림 0개. 검색 5개: 맞음 132개, 목록에 없었음 18개, 있었는데 틀림 0개. 검색 20개: 맞음 140개, 목록에 없었음 9개, 있었는데 틀림 1개.</desc><rect width="960" height="406" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">틀린 이유 둘: 목록에 없었나, 있는데 틀렸나</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">정답이 있는 질문 150개 (Sonnet 5.5, 1회)</text>
+<rect x="28.0" y="92.0" width="16.0" height="16.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="52.0" y="106.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">맞음</text>
+<rect x="122.0" y="92.0" width="16.0" height="16.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="146.0" y="106.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">목록에 정답이 없었음</text>
+<rect x="369.0" y="92.0" width="16.0" height="16.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="393.0" y="106.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">있었는데 틀림</text>
+<text x="28.0" y="145.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">전부</text>
+<text x="28.0" y="166.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">1,000개</text>
+<rect x="210.0" y="132.0" width="468.0" height="30.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="445.0" y="153.0" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle">150</text>
+<text x="932.0" y="154.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">맞음 150, 없었음 0, 틀림 0</text>
+<text x="28.0" y="199.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">역할이 맞을 때</text>
+<text x="28.0" y="220.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">200개</text>
+<rect x="210.0" y="186.0" width="468.0" height="30.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="445.0" y="207.0" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle">150</text>
+<text x="932.0" y="208.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">맞음 150, 없었음 0, 틀림 0</text>
+<text x="28.0" y="253.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">다른 부서 일일 때</text>
+<text x="28.0" y="274.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">200개</text>
+<rect x="210.0" y="240.0" width="468.0" height="30.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="445.0" y="261.0" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle">150</text>
+<text x="932.0" y="262.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">맞음 0, 없었음 150, 틀림 0</text>
+<text x="28.0" y="307.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">검색 5개</text>
+<text x="28.0" y="328.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">가까운 5개</text>
+<rect x="210.0" y="294.0" width="411.6" height="30.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="416.8" y="315.0" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle">132</text>
+<rect x="623.6" y="294.0" width="54.4" height="30.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="651.8" y="315.0" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle">18</text>
+<text x="932.0" y="316.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">맞음 132, 없었음 18, 틀림 0</text>
+<text x="28.0" y="361.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">검색 20개</text>
+<text x="28.0" y="382.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">가까운 20개</text>
+<rect x="210.0" y="348.0" width="436.7" height="30.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="429.3" y="369.0" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle">140</text>
+<rect x="648.7" y="348.0" width="26.2" height="30.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<rect x="676.9" y="348.0" width="3.0" height="30.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="932.0" y="370.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">맞음 140, 없었음 9, 틀림 1</text>
+</svg>

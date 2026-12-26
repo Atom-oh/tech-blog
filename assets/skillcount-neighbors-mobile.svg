@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 496" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>이름이 비슷한 이웃 다섯</title><desc>purchase-order 이웃은 create 새로 주문, change 수정, approve 승인, status 진행 확인, report 집계 다섯이다. 주문을 천 개에서 천오백 개로 늘려 달라는 부탁의 정답은 change이다. 주문을 취소해 달라는 부탁에는 맞는 스킬이 없으므로 정답은 없음(NONE)이다.</desc><rect width="360" height="496" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">이름이 비슷한 이웃 다섯</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">대상은 같고 할 일만 다릅니다</text>
+<rect x="8.0" y="74.0" width="344.0" height="40.0" rx="10" fill="#f1efe9" stroke="#5f615a" stroke-width="2"/>
+<text x="22.0" y="100.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">create</text>
+<text x="338.0" y="100.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">새로 주문</text>
+<rect x="8.0" y="122.0" width="344.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="22.0" y="148.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="start">change</text>
+<text x="338.0" y="148.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">수량, 날짜 수정</text>
+<rect x="8.0" y="170.0" width="344.0" height="40.0" rx="10" fill="#f1efe9" stroke="#5f615a" stroke-width="2"/>
+<text x="22.0" y="196.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">approve</text>
+<text x="338.0" y="196.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">승인, 반려</text>
+<rect x="8.0" y="218.0" width="344.0" height="40.0" rx="10" fill="#f1efe9" stroke="#5f615a" stroke-width="2"/>
+<text x="22.0" y="244.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">status</text>
+<text x="338.0" y="244.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">진행 확인</text>
+<rect x="8.0" y="266.0" width="344.0" height="40.0" rx="10" fill="#f1efe9" stroke="#5f615a" stroke-width="2"/>
+<text x="22.0" y="292.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">report</text>
+<text x="338.0" y="292.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">건수, 금액 집계</text>
+<rect x="8.0" y="324.0" width="344.0" height="72.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="354.4" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">“천 개를 천오백 개로 늘려야 해요”</text>
+<text x="180.0" y="377.1" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="middle">정답: change</text>
+<rect x="8.0" y="408.0" width="344.0" height="72.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="180.0" y="438.4" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">“자재 주문을 취소해 주세요”</text>
+<text x="180.0" y="461.1" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="middle">정답: 없음(NONE)</text>
+</svg>
