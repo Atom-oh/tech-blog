@@ -1,0 +1,47 @@
+{
+ "note": "사후 탐색. 판정에 쓰지 않는다.",
+ "targets": 243,
+ "mixed_orders": {
+  "cvss_then_epss": {
+   "1%": 8,
+   "5%": 51,
+   "10%": 73,
+   "crit": 112,
+   "high": 211
+  },
+  "epss_then_cvss": {
+   "1%": 38,
+   "5%": 76,
+   "10%": 92,
+   "crit": 101,
+   "high": 157
+  },
+  "take_turns": {
+   "1%": 34,
+   "5%": 84,
+   "10%": 101,
+   "crit": 115,
+   "high": 208
+  }
+ },
+ "publish_to_kev_days": {
+  "all": {
+   "n": 494,
+   "median_days": 12.0,
+   "le0": 104,
+   "le1": 143,
+   "le7": 218,
+   "le30": 292,
+   "gt365": 99
+  },
+  "published_after_cut": {
+   "n": 251,
+   "median_days": 1,
+   "le0": 104,
+   "le1": 143,
+   "le7": 207,
+   "le30": 251,
+   "gt365": 0
+  }
+ }
+}

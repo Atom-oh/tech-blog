@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>하나씩 보면 '심각'이 아닌 두 취약점</title><desc>CVE-2025-49706은 CVSS 6.5 보통이고 정상 사용자인 척하는 취약점. CVE-2025-49704는 CVSS 8.8 높음이고 권한 있는 사용자가 코드를 실행하는 취약점. 둘을 이으면 로그인 없이 서버에서 코드를 실행. 9.0 이상만 급히 고치면 둘 다 다음 달로 밀림.</desc><rect width="960" height="310" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">하나씩 보면 '심각'이 아닌 두 취약점</text>
+<text x="28.0" y="69.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">2025년 7월 SharePoint 서버 공격(CISA 경보)</text>
+<rect x="24.0" y="92.0" width="264.0" height="130.0" rx="12" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="156.0" y="136.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">CVE-2025-49706</text>
+<text x="156.0" y="163.0" font-size="20" fill="#7a5a00" font-weight="bold" text-anchor="middle">CVSS 6.5 보통</text>
+<text x="156.0" y="190.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">정상 사용자인 척하기</text>
+<text x="312.0" y="164.0" font-size="30" fill="#262724" font-weight="bold" text-anchor="middle">+</text>
+<rect x="336.0" y="92.0" width="264.0" height="130.0" rx="12" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="468.0" y="136.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">CVE-2025-49704</text>
+<text x="468.0" y="163.0" font-size="20" fill="#7a5a00" font-weight="bold" text-anchor="middle">CVSS 8.8 높음</text>
+<text x="468.0" y="190.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">권한 있는 사용자의 코드 실행</text>
+<path d="M610 157L652 157" stroke="#262724" stroke-width="2.6" fill="none"/><path d="M660 157l-10 -6v12z" fill="#262724"/>
+<rect x="668.0" y="92.0" width="268.0" height="130.0" rx="12" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="802.0" y="136.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">둘을 이으면</text>
+<text x="802.0" y="163.0" font-size="20" fill="#a03c1c" font-weight="bold" text-anchor="middle">로그인 없이</text>
+<text x="802.0" y="190.0" font-size="20" fill="#a03c1c" font-weight="bold" text-anchor="middle">서버에서 코드 실행</text>
+<rect x="24.0" y="242.0" width="912.0" height="48.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="480.0" y="272.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">9.0 이상만 급히 고치면 둘 다 다음 달로 밀립니다</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>줄지어 선 고리 가운데 붉은 고리 세 개가 이어져 자물쇠를 여는 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e9e3d3"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#433425" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- opened padlock -->
+    <path d="M190 132V92a38 38 0 0 1 74-12" stroke-width="13"/>
+    <path d="M190 132V92a38 38 0 0 1 74-12" stroke="#fffdf4" stroke-width="6"/>
+    <rect x="170" y="130" width="112" height="96" rx="12" fill="#f0a53c"/>
+    <circle cx="226" cy="170" r="11" fill="#433425"/>
+    <path d="M226 176v22" stroke-width="9"/>
+    <!-- three weak links joined together -->
+    <g stroke="#433425" stroke-width="21"><rect x="24" y="66" width="46" height="70" rx="23" transform="rotate(-28 47 101)"/><rect x="62" y="116" width="46" height="70" rx="23" transform="rotate(-62 85 151)"/><rect x="112" y="150" width="46" height="70" rx="23" transform="rotate(-84 135 185)"/></g>
+    <g stroke="#d9754c" stroke-width="13"><rect x="24" y="66" width="46" height="70" rx="23" transform="rotate(-28 47 101)"/><rect x="62" y="116" width="46" height="70" rx="23" transform="rotate(-62 85 151)"/><rect x="112" y="150" width="46" height="70" rx="23" transform="rotate(-84 135 185)"/></g>
+  </g>
+</svg>
