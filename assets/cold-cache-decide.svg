@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>CCM을 켤지 정하는 순서</title><desc>1. 자주 읽는 데이터가 캐시에 들어가나? 아니요: 다 채우지 못함. 시험 환경에서 장애 조치해 보기. 2. 지금 리더가 같은 표를 읽나? 예: 이미 차 있을 수 있음. 리더의 표 비율 확인. 3. 몇 분 느린 것이 문제가 되나? 아니요: 끔. 느린 시간을 알림에 적어 둠. 4. 같은 크기 리더를 비워 둘 수 있나? 아니요: 처음 충격만 줄 수 있음. 리더 CPU와 요금 보고 결정. 모두 지나면 켬. 두 서버의 shared_buffers를 맞추고 리더의 캐시를 직접 확인한다.</desc><rect width="960" height="480" rx="16" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>CCM을 켤지 정하는 순서</title><desc>1. 자주 읽는 데이터가 캐시에 들어가나? 아니요: 다 채우지 못함. 시험 환경에서 장애 조치해 보기. 2. 지금 리더가 같은 표를 읽나? 예: 이미 차 있을 수 있음. 리더의 표 비율 확인. 3. 몇 분 느린 것이 문제가 되나? 아니요: 끔. 느린 시간을 알림에 적어 둠. 4. 같은 크기 리더를 비워 둘 수 있나? 아니요: 처음 충격만 줄어들 수 있음. 리더 CPU와 요금 보고 결정. 모두 지나면 켬. 두 서버의 shared_buffers를 맞추고 리더의 캐시를 직접 확인한다.</desc><rect width="960" height="480" rx="16" fill="#faf9f6"/>
 <text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">CCM을 켤지 정하는 순서</text>
 <rect x="28.0" y="64.0" width="390.0" height="60.0" rx="10" fill="#f1efe9" stroke="#262724" stroke-width="1.8"/>
 <text x="223.0" y="101.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">1. 자주 읽는 데이터가 캐시에 들어가나?</text>
@@ -29,7 +29,7 @@
 <path d="M420.0 346.0L511.0 346.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M520.0 346.0L510.3 340.7L510.3 351.3z" fill="#5f615a"/>
 <text x="470.0" y="337.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">아니요</text>
 <rect x="526.0" y="316.0" width="406.0" height="60.0" rx="10" fill="#eceae3" stroke="#cfcdc4" stroke-width="1.5"/>
-<text x="546.0" y="353.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">처음 충격만 줄 수 있음. 리더 CPU와 요금 보고 결정</text>
+<text x="546.0" y="353.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">처음 충격만 줄어들 수 있음. 리더 CPU와 요금 보고 결정</text>
 <path d="M223.0 378.0L223.0 389.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M223.0 398.0L228.3 388.3L217.7 388.3z" fill="#5f615a"/>
 <text x="236.0" y="394.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="start">예</text>
 <rect x="28.0" y="400.0" width="904.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
