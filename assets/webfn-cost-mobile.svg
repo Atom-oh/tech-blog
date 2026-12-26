@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 462" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>같은 일을 시켰을 때의 함수 요금</title><desc>같은 일을 시켰을 때의 함수 요금. 짧은 요청 몰림, 한 번(0.2초 요청 401개를 1분 안에): 이벤트 함수 0.11센트, Web Function, 처음 3.49센트, Web Function, 겪은 뒤 0.14센트. 긴 연결 200개(90초 동안 열어 둠): 이벤트 함수 11.79센트, Web Function, 처음 1.50센트, Web Function, 겪은 뒤 0.16센트. </desc><rect width="360" height="462" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">같은 일을 시켰을 때의 함수 요금</text>
+<text x="16.0" y="56.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">공개 단가로 계산한 추정(미국 센트), 가운데값</text>
+<text x="16.0" y="92.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">짧은 요청 몰림, 한 번</text>
+<text x="344.0" y="92.0" font-size="13.5" fill="#5f615a" font-weight="normal" text-anchor="end">0.2초 요청 401개를 1분 안에</text>
+<text x="16.0" y="121.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">이벤트 함수</text>
+<text x="344.0" y="121.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="end">0.11센트</text>
+<rect x="16.0" y="129.0" width="9.9" height="14.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="16.0" y="169.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">Web Function, 처음</text>
+<text x="344.0" y="169.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="end">3.49센트</text>
+<rect x="16.0" y="177.0" width="328.0" height="14.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="16.0" y="217.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">Web Function, 겪은 뒤</text>
+<text x="344.0" y="217.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="end">0.14센트</text>
+<rect x="16.0" y="225.0" width="13.6" height="14.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="16.0" y="286.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">긴 연결 200개</text>
+<text x="344.0" y="286.0" font-size="13.5" fill="#5f615a" font-weight="normal" text-anchor="end">90초 동안 열어 둠</text>
+<text x="16.0" y="315.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">이벤트 함수</text>
+<text x="344.0" y="315.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="end">11.79센트</text>
+<rect x="16.0" y="323.0" width="328.0" height="14.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="16.0" y="363.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">Web Function, 처음</text>
+<text x="344.0" y="363.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="end">1.50센트</text>
+<rect x="16.0" y="371.0" width="41.7" height="14.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="16.0" y="411.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">Web Function, 겪은 뒤</text>
+<text x="344.0" y="411.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="end">0.16센트</text>
+<rect x="16.0" y="419.0" width="4.5" height="14.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+</svg>

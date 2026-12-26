@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 466" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>10% 배포와 되돌리기에 걸린 시간</title><desc>10% 배포와 되돌리기에 걸린 시간. v2를 10%로: 명령 2.2~9.7초 뒤 첫 v2 응답. 15초 뒤부터 v2가 9~12%. v2를 100%로: 명령 3.3~6.9초 뒤 마지막 v1 응답. 그 뒤로는 모두 v2. v1로 되돌리기: 명령 8.2~8.6초 뒤 마지막 v2 응답. 그 뒤로는 모두 v1.</desc><rect width="360" height="466" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">10% 배포와 되돌리기에 걸린 시간</text>
+<text x="16.0" y="56.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">초당 10개 요청, 스택 5개의 최소~최대</text>
+<rect x="8.0" y="72.0" width="344.0" height="112.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="22.0" y="101.0" font-size="16.5" fill="#7a5a00" font-weight="bold" text-anchor="start">1. v2를 10%로</text>
+<text x="22.0" y="136.0" font-size="23" fill="#262724" font-weight="bold" text-anchor="start">2.2~9.7초</text>
+<text x="338.0" y="135.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">뒤 첫 v2 응답</text>
+<text x="22.0" y="166.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">15초 뒤부터 v2가 9~12%</text>
+<path d="M60 184V196" stroke="#5f615a" stroke-width="2.4"/><path d="M60 204l-6 -10h12z" fill="#5f615a"/>
+<rect x="8.0" y="206.0" width="344.0" height="112.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="22.0" y="235.0" font-size="16.5" fill="#2f5f51" font-weight="bold" text-anchor="start">2. v2를 100%로</text>
+<text x="22.0" y="270.0" font-size="23" fill="#262724" font-weight="bold" text-anchor="start">3.3~6.9초</text>
+<text x="338.0" y="269.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">뒤 마지막 v1 응답</text>
+<text x="22.0" y="300.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">그 뒤로는 모두 v2</text>
+<path d="M60 318V330" stroke="#5f615a" stroke-width="2.4"/><path d="M60 338l-6 -10h12z" fill="#5f615a"/>
+<rect x="8.0" y="340.0" width="344.0" height="112.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="22.0" y="369.0" font-size="16.5" fill="#a03c1c" font-weight="bold" text-anchor="start">3. v1로 되돌리기</text>
+<text x="22.0" y="404.0" font-size="23" fill="#262724" font-weight="bold" text-anchor="start">8.2~8.6초</text>
+<text x="338.0" y="403.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">뒤 마지막 v2 응답</text>
+<text x="22.0" y="434.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">그 뒤로는 모두 v1</text>
+</svg>
