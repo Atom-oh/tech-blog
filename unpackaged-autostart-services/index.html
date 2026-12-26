@@ -233,7 +233,7 @@ S.5....T.    /usr/lib/systemd/system/acpid.service
 <h3>정상 서버와 비교: 폴더 밖은 모른다</h3>
 <p>같은 AMI로 켠 정상 서버가 있다면 가장 간단하고 빨랐습니다. 하나를 놓쳤는데, 유닛은 그대로 두고 유닛이 부르는 <strong>실행 파일만 고친 경우</strong>입니다. 비교한 폴더 밖의 파일이었습니다. 유닛이 가리키는 파일까지 목록에 넣어야 합니다.</p>
 <h3>GuardDuty: 조용했지만 실패가 아니다</h3>
-<p>{GD}</p>
+<p>Runtime Monitoring 에이전트는 심기 전에도, 심고 64분 뒤에도 5대 모두 정상(HEALTHY)이었습니다. 그 시점까지 이 서버들에 대한 경고는 <strong>0건</strong>이었습니다(<a href="../assets/data/unpackaged-autostart-services/measured/findings.txt">조회 결과</a>). 그 뒤는 보지 않았습니다.</p>
 <p><a href="https://docs.aws.amazon.com/guardduty/latest/ug/findings-runtime-monitoring.html">문서</a>를 보면 이유를 짐작할 수 있습니다. 자동 실행과 관련된 두 경고(<code>Persistence:Runtime/SensitiveFileModified</code>, <code>Persistence:Runtime/SuspiciousCommand</code>)는 파일이 바뀌었다고 바로 나오지 않습니다. 정상 관리 작업에서도 흔한 일이라, <strong>다른 의심스러운 활동과 이어질 때만</strong> 만든다고 적혀 있습니다. 이 실험의 스크립트는 시각만 적었고 공격 행위를 하지 않았습니다. 그래서 이 결과는 탐지 실패가 아닙니다. 얻을 교훈은 다릅니다. <strong>GuardDuty의 침묵을 "모르는 자동 실행 항목이 없다"로 읽으면 안 됩니다.</strong> 목록을 만드는 일은 따로 해야 합니다.</p>
 <div class="callout"><strong>확인 문제 1</strong><code>rpm -Va</code>를 실행했더니 자동 실행과 관련된 줄이 하나도 없습니다. 추가된 서비스가 없다고 말해도 될까요?
 <details><summary>답 보기</summary>안 됩니다. 이 명령은 패키지가 넣은 파일의 변경만 봅니다. 새로 추가된 유닛과 스크립트는 기록에 없어서 출력에도 없습니다.</details></div>
@@ -410,7 +410,7 @@ sudo python3 -I check-autostart.py --root /mnt/evidence
 </table>
 <p><strong>점검 스크립트가 보지 않는 곳</strong>도 있습니다. 셸 시작 파일(<code>.bashrc</code>, <code>/etc/profile.d</code>), udev 규칙, 커널 모듈, PAM, <code>ld.so.preload</code>, 컨테이너의 재시작 설정, 데스크톱 자동 시작입니다. 스크립트가 다시 부르는 다른 스크립트도 따라가지 않습니다. 패키지로 설치된 악성 프로그램은 "패키지 소속"으로 나옵니다. "0개"라는 답은 <strong>이 스크립트가 보는 범위에서</strong> 없다는 뜻입니다.</p>
 <p>서버는 모두 t4g.small(arm64)입니다. AL2023은 2023.12.20261219(systemd 252, rpm 4.16), Bottlerocket은 EKS 1.35용 1.72.0을 클러스터 없이 켰습니다. AL2023의 기본 AMI에는 cron이 없어서 <code>cronie</code>를 설치하고 시험했습니다. GuardDuty는 계정에 이미 켜져 있던 설정을 그대로 썼고 에이전트는 1.17.4입니다.</p>
-<p>모든 서버는 사설 서브넷에 두고 Session Manager로만 관리했습니다. 끝난 뒤 자원을 지우고 조회로 확인했습니다(<a href="../assets/data/unpackaged-autostart-services/measured/teardown.txt">teardown.txt</a>). 비용은 <strong>약 {COST}달러</strong>로 추정합니다(청구서로 확인하지 않음).</p>
+<p>모든 서버는 사설 서브넷에 두고 Session Manager로만 관리했습니다. 끝난 뒤 자원을 지우고 조회로 확인했습니다(<a href="../assets/data/unpackaged-autostart-services/measured/teardown.txt">teardown.txt</a>). 비용은 서버 시간과 디스크, 스냅샷을 합쳐 <strong>1달러 미만</strong>으로 추정합니다(t4g.small 시간당 0.0208달러 기준, 청구서로 확인하지 않음).</p>
 <h2 id="refs">11. 참고 자료</h2>
 
 <ul>

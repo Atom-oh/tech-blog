@@ -142,7 +142,7 @@ Amazon Linux 2023(AL2023) 서버 5대에 자동 실행 항목 **12가지**를 �
 
 ### GuardDuty: 조용했지만 실패가 아니다
 
-{GD}
+Runtime Monitoring 에이전트는 심기 전에도, 심고 64분 뒤에도 5대 모두 정상(HEALTHY)이었습니다. 그 시점까지 이 서버들에 대한 경고는 **0건**이었습니다([조회 결과](/assets/data/unpackaged-autostart-services/measured/findings.txt)). 그 뒤는 보지 않았습니다.
 
 [문서](https://docs.aws.amazon.com/guardduty/latest/ug/findings-runtime-monitoring.html)를 보면 이유를 짐작할 수 있습니다. 자동 실행과 관련된 두 경고(`Persistence:Runtime/SensitiveFileModified`, `Persistence:Runtime/SuspiciousCommand`)는 파일이 바뀌었다고 바로 나오지 않습니다. 정상 관리 작업에서도 흔한 일이라, **다른 의심스러운 활동과 이어질 때만** 만든다고 적혀 있습니다. 이 실험의 스크립트는 시각만 적었고 공격 행위를 하지 않았습니다. 그래서 이 결과는 탐지 실패가 아닙니다. 얻을 교훈은 다릅니다. **GuardDuty의 침묵을 "모르는 자동 실행 항목이 없다"로 읽으면 안 됩니다.** 목록을 만드는 일은 따로 해야 합니다.
 

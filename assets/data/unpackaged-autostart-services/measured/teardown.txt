@@ -1,0 +1,11 @@
+2026-12-26T04:59:24Z terminate 6 servers
+2026-12-26T05:00:00Z instances (not terminated) none
+2026-12-26T05:00:18Z images none
+2026-12-26T05:00:19Z snapshots none
+2026-12-26T05:00:19Z volumes none
+2026-12-26T05:00:20Z network-interfaces none
+2026-12-26T05:00:21Z security-groups none
+2026-12-26T05:00:22Z launch-templates none
+2026-12-26T05:00:22Z log-groups none
+2026-12-26T05:00:23Z role NOT_FOUND (NoSuchEntity)
+2026-12-26T05:00:24Z instance-profile NOT_FOUND (NoSuchEntity)

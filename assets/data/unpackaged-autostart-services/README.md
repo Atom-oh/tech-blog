@@ -59,7 +59,7 @@ python3 summarize.py "$OUT" ../targets.tsv > summary.json
 | `m/after-A*.jsonl` | 심은 서버의 방법별 출력과 걸린 시간 |
 | `m/final-*.jsonl` | 점검 스크립트에 컨테이너 확인을 넣은 뒤 다시 잰 것. A의 판정은 after와 같음 |
 | `summary.json` | 정답표와 견준 판정, 생존 집계 |
-| `plant-*.txt`, `coverage-before-plant.txt`, `findings.txt` | 심은 시각, 심기 직전의 GuardDuty 에이전트 상태, 경고 조회 |
+| `plant-*.txt`, `coverage-before-plant.txt`, `coverage-after-plant.txt`, `findings.txt` | 심은 시각, 심기 직전과 64분 뒤의 GuardDuty 에이전트 상태, 64분 뒤의 경고 조회 |
 | `session-*.txt`, `survive-*.txt`, `bottlerocket-*.txt` | 로그아웃, 재부팅, 교체 뒤의 상태 |
 | `peek-*.txt` | 상태 조회만으로 사용자 서비스가 실행되는지, `mask`로 멈추는지 |
 | `check-E1.txt`, `check-offline-A1.txt`, `check-nonroot-A2.txt`, `fleet.txt` | EKS용 AMI, 디스크 사본, root가 아닌 실행, 여러 서버에 보낸 결과 |
