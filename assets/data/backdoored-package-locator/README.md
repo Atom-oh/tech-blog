@@ -54,7 +54,7 @@ python3 summarize.py "$OUT" > summary.json
 | `m/<방법>.jsonl` | 반복 한 번이 한 줄. 걸린 시간과 대상마다 본 목록 |
 | `summary.json` | 위 파일을 정답표와 견준 판정과 집계 |
 | `inventory-watch.jsonl`, `sbom-watch.jsonl` | 설치 뒤 목록에 나타날 때까지 되풀이한 조회 |
-| `install-S*.txt`, `stop-S*.txt` | 빈 패키지를 설치하고 서버를 끈 시각 |
+| `install-s*.txt`, `stop-s*.txt` | 빈 패키지를 설치하고 서버를 끈 시각 |
 | `images.tsv`, `image-coverage.jsonl` | 이미지를 올린 시각과 Inspector의 스캔 상태 |
 | `inspector-cve.txt`, `inspector-scan.txt`, `inspector-s9.txt` | CVE 항목과 finding 수, 서버의 스캐너 타이머, 에이전트 없는 서버의 스캔 시각 |
 | `finder-text.txt` | `find-package.py`의 출력 전체 |
