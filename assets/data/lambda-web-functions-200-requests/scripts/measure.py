@@ -3,6 +3,7 @@
 
   measure.py web <스택>           Web Function: order1~4, burst, sse, pair, cpu (환경이 0개가 될 때까지 기다리므로 오래 걸린다)
   measure.py more <스택>          Web Function: order5, train1, order6, train2, order7
+  measure.py sse2 <스택>          Web Function: 위 실험을 모두 겪은 뒤의 90초 연결 200개
   measure.py event <스택> ...     이벤트 함수: 스택을 하나씩 차례로 돌린다
 """
 import json
@@ -61,6 +62,12 @@ def more(stack):
         zero(stack)
 
 
+def sse2(stack):
+    zero(stack)
+    phase(stack, 'sse2', lambda: one(lib.outputs(stack)['Site'], f'{stack}-web-sse2', '/stream?seconds=90', 200))
+    zero(stack)
+
+
 def web(stack):
     site = lib.outputs(stack)['Site']
 
@@ -99,4 +106,4 @@ def event(stack):
 if __name__ == '__main__':
     kind, *stacks = sys.argv[1:]
     for s in stacks:
-        {'web': web, 'more': more, 'event': event}[kind](s)
+        {'web': web, 'more': more, 'sse2': sse2, 'event': event}[kind](s)

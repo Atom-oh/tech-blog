@@ -10,6 +10,7 @@ import sys
 import time
 
 import lib
+from measure import phase
 
 
 def now():
@@ -76,4 +77,4 @@ if __name__ == '__main__':
     args = sys.argv[1:]
     work = limit_one if '--one' in args else canary
     for s in (a for a in args if a != '--one'):
-        work(s)
+        phase(s, 'one' if work is limit_one else 'canary', lambda: work(s))

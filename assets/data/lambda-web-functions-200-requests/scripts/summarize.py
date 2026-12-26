@@ -22,6 +22,13 @@ def rows(name):
         return [{k: number(v) for k, v in r.items()} for r in csv.DictReader(f)]
 
 
+def rounded(x):
+    """파이썬 버전마다 합의 끝자리가 달라 소수 아홉째 자리에서 맞춘다."""
+    if isinstance(x, dict):
+        return {k: rounded(v) for k, v in x.items()}
+    return [rounded(v) for v in x] if isinstance(x, list) else round(x, 9) if isinstance(x, float) else x
+
+
 def spread(values):
     """반복별 값과 가운데값, 최소, 최대."""
     v = list(values)
@@ -84,10 +91,10 @@ def main():
 
     for (phase,), items in sorted(group(env, 'phase').items()):
         by = group(items, 'stack')
-        prefix = {'warm': ('cpu', 'pair')}.get(phase, (phase,))
+        prefix = {'warm': ('cpu', 'pair'), 'one': ('one-',)}.get(phase, (phase,))
         use = []
         for (s,), v in by.items():
-            n = sum(r['stack'] == s and r['function'] == 'web' and str(r['step']).startswith(prefix) for r in req)
+            n = sum(r['stack'] == s and r['function'] == 'web' and (r['step'] == phase if phase.startswith('sse') else str(r['step']).startswith(prefix)) for r in req)
             if phase == 'sse':                # sse에서 켜진 환경이 바로 뒤의 warm 요청도 받는다
                 n += sum(r['stack'] == s and r['function'] == 'web' and str(r['step']).startswith(('cpu', 'pair')) for r in req)
             use.append(web_use(v, n))
@@ -121,7 +128,7 @@ def main():
                          'new_share_after_15s': sum(r['version'] == new for r in settled) / len(settled) if settled else None}
         canary.append(one)
     out['canary'] = canary
-    (DATA / 'summary.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')
+    (DATA / 'summary.json').write_text(json.dumps(rounded(out), ensure_ascii=False, indent=1) + '\n')
     return out
 
 
