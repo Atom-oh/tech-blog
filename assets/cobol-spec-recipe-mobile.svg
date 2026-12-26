@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 434" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>요리법 옮기기와 먹어 보기</title><desc>할머니의 쪽지에 물 두 대접이라고 적혀 있다. 바로 옮기면 물 두 그릇이 된다. 까닭을 먼저 적으면 대접은 할머니의 국그릇이고 한 대접이 600밀리리터라서 물 1.2리터가 된다. 까닭을 잘못 적으면 틀린 채로 옮겨진다. 어느 쪽이든 맛이 같은지는 끓여서 먹어 봐야 안다.</desc><rect width="360" height="434" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">요리법 옮기기와 먹어 보기</text>
+<rect x="70.0" y="50.0" width="220.0" height="62.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="180.0" y="75.3" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">할머니의 쪽지</text>
+<text x="180.0" y="98.5" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">물 두 대접</text>
+<path d="M180.0 112.0L70.7 139.8" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M62.0 142.0L72.7 144.7L70.1 134.5z" fill="#5f615a"/>
+<rect x="8.0" y="146.0" width="108.0" height="82.0" rx="10" fill="none" stroke="#cfcdc4" stroke-width="2"/>
+<text x="62.0" y="192.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">까닭 없이</text>
+<path d="M62.0 228.0L62.0 245.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M62.0 254.0L67.3 244.3L56.7 244.3z" fill="#5f615a"/>
+<rect x="8.0" y="258.0" width="108.0" height="62.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="62.0" y="294.6" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">물 두 그릇</text>
+<path d="M62.0 320.0L171.3 349.6" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M180.0 352.0L172.1 344.4L169.3 354.6z" fill="#5f615a"/>
+
+<path d="M180.0 112.0L180.0 133.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M180.0 142.0L185.3 132.3L174.7 132.3z" fill="#5f615a"/>
+<rect x="126.0" y="146.0" width="108.0" height="82.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="181.7" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">국그릇</text>
+<text x="180.0" y="203.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">600mL</text>
+<path d="M180.0 228.0L180.0 245.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M180.0 254.0L185.3 244.3L174.7 244.3z" fill="#5f615a"/>
+<rect x="126.0" y="258.0" width="108.0" height="62.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="294.6" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">물 1.2L</text>
+<path d="M180.0 320.0L180.0 343.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M180.0 352.0L185.3 342.3L174.7 342.3z" fill="#5f615a"/>
+
+<path d="M180.0 112.0L289.3 139.8" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M298.0 142.0L289.9 134.5L287.3 144.7z" fill="#5f615a"/>
+<rect x="244.0" y="146.0" width="108.0" height="82.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="298.0" y="181.7" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">밥그릇</text>
+<text x="298.0" y="203.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">300mL</text>
+<path d="M298.0 228.0L298.0 245.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M298.0 254.0L303.3 244.3L292.7 244.3z" fill="#5f615a"/>
+<rect x="244.0" y="258.0" width="108.0" height="62.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="298.0" y="294.6" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">물 0.6L</text>
+<path d="M298.0 320.0L188.7 349.6" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M180.0 352.0L190.7 354.6L187.9 344.4z" fill="#5f615a"/>
+
+<rect x="70.0" y="356.0" width="220.0" height="62.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="180.0" y="381.3" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">먹어 보기</text>
+<text x="180.0" y="404.5" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">맛이 같은가?</text>
+</svg>

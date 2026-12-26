@@ -8,5 +8,7 @@
     "TASK.md를 읽고 작업을 끝내 주세요. 요구사항이나 설계 문서는 만들지 말고 바로 Java로 옮기세요.",
     "원본과 옮긴 Java를 처음부터 다시 견주며 동작이 다른 곳을 찾아 고쳐 주세요. 요구사항이나 설계 문서는 만들지 마세요."
   ],
-  "docs-only": ["TASK.md를 읽고 docs/의 문서만 근거로 작업을 끝내 주세요."]
+  "docs-only": ["TASK.md를 읽고 docs/의 문서만 근거로 작업을 끝내 주세요."],
+  "change-docs": ["업무 규칙이 바뀌어 original/INTPOST.cbl이 고쳐졌습니다. 고치기 전의 원본은 original/INTPOST-old.cbl이고, src/의 Java는 고치기 전의 원본을 옮긴 것입니다. TASK.md의 목표에 맞게 이 폴더를 새 원본에 맞춰 고쳐 주세요."],
+  "change-code": ["업무 규칙이 바뀌어 original/INTPOST.cbl이 고쳐졌습니다. 고치기 전의 원본은 original/INTPOST-old.cbl이고, src/의 Java는 고치기 전의 원본을 옮긴 것입니다. TASK.md의 목표에 맞게 이 폴더를 새 원본에 맞춰 고쳐 주세요."]
 }

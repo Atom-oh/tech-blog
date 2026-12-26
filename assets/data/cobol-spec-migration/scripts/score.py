@@ -11,6 +11,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import safetree
+
 JDK = "eclipse-temurin@sha256:a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d"
 INPUTS, OUTPUTS = ("PARMIN", "RATEIN", "ACCTIN", "TXNIN"), ("ACCTOUT", "REJOUT", "RPTOUT")
 JOB = r"""
@@ -21,6 +23,7 @@ find /cases -name PARMIN | sort | xargs -P 8 -I{} sh -c 'd=$(dirname {}); timeou
 
 
 def score(src, cases):
+    safetree.check(src)
     names = sorted(str(p.parent.relative_to(cases)) for p in cases.rglob("PARMIN"))
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
@@ -31,18 +34,18 @@ def score(src, cases):
         subprocess.run(["docker", "run", "--rm", "--network", "none", "--cap-drop", "ALL", "--memory", "2g",
                         "-u", f"{shutil.os.getuid()}:{shutil.os.getgid()}", "-v", f"{src.resolve()}:/src:ro",
                         "-v", f"{tmp}:/cases", JDK, "sh", "-c", JOB], check=True)
-        compiled = (tmp / "COMPILE").read_text().strip() == "ok"
+        compiled = (safetree.read(tmp / "COMPILE") or b"").strip() == b"ok"
         result = {}
         for n in names:
             got, bad = tmp / n, []
             if not compiled:
                 result[n] = ["compile"]
                 continue
-            if (got / "RC").read_text() != (cases / n / "RC").read_text():
+            if safetree.read(got / "RC") != (cases / n / "RC").read_bytes():
                 bad.append("RC")
             for f in OUTPUTS:
                 want = (cases / n / f).read_bytes() if (cases / n / f).exists() else None
-                have = (got / f).read_bytes() if (got / f).exists() else None
+                have = safetree.read(got / f)
                 # A run that stops before writing leaves an empty file; treat missing and empty alike.
                 if (want or b"") != (have or b""):
                     bad.append(f)

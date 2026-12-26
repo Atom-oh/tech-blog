@@ -1,0 +1,26 @@
+== gemini-helium-low
+direct    n=10 compiled=10 ordinary=200/200 boundary mean=23.4/28 runs=[21, 21, 22, 22, 22, 23, 23, 26, 27, 27] without-undefined=22.2/26 seconds=60 output-tokens=11841
+          missed: b26x10 b28x8 b12x7 b24x6 b06x5 b09x3 b04x2 b07x2 b20x2 b11x1
+spec      n=10 compiled=10 ordinary=200/200 boundary mean=24.5/28 runs=[22, 24, 24, 24, 24, 25, 25, 25, 25, 27] without-undefined=23.2/26 seconds=91 output-tokens=19005
+          missed: b26x10 b06x9 b28x7 b12x5 b04x2 b09x1 b24x1
+review    n=10 compiled=10 ordinary=200/200 boundary mean=24.8/28 runs=[23, 24, 24, 24, 25, 25, 25, 26, 26, 26] without-undefined=23.5/26 seconds=73 output-tokens=14931
+          missed: b26x10 b06x9 b28x7 b12x4 b07x1 b04x1
+docs-only n=10 compiled=10 ordinary=180/200 boundary mean=22.5/28 runs=[16, 21, 21, 22, 22, 24, 24, 24, 25, 26] without-undefined=21.2/26 seconds=57 output-tokens=10901
+          missed: b06x10 b26x10 b12x7 b28x7 b09x5 b24x5 b04x2 b11x2 b20x1 b01x1 b10x1 b13x1 b17x1 b25x1 b27x1 o01x1 o02x1 o03x1 o04x1 o05x1 o06x1 o07x1 o08x1 o09x1 o10x1 o11x1 o12x1 o13x1 o14x1 o15x1 o16x1 o17x1 o18x1 o19x1 o20x1
+spec - direct: +1.10 cases, p=0.2532
+spec - review: -0.30 cases, p=0.7061
+review - direct: +1.40 cases, p=0.1307
+docs-only - spec: -2.00 cases, p=0.0594
+== gemini-helium-medium
+direct    n= 5 compiled=5 ordinary=100/100 boundary mean=27.2/28 runs=[27, 27, 27, 27, 28] without-undefined=25.2/26 seconds=123 output-tokens=26929
+          missed: b26x4
+spec      n= 5 compiled=5 ordinary=100/100 boundary mean=27.2/28 runs=[27, 27, 27, 27, 28] without-undefined=25.2/26 seconds=186 output-tokens=43682
+          missed: b26x4
+review    n= 5 compiled=5 ordinary=100/100 boundary mean=27.4/28 runs=[27, 27, 27, 28, 28] without-undefined=25.4/26 seconds=160 output-tokens=38634
+          missed: b26x3
+docs-only n= 5 compiled=5 ordinary=100/100 boundary mean=27.2/28 runs=[27, 27, 27, 27, 28] without-undefined=25.2/26 seconds=97 output-tokens=20227
+          missed: b26x4
+spec - direct: +0.00 cases, p=1.0000
+spec - review: -0.20 cases, p=1.0000
+review - direct: +0.20 cases, p=1.0000
+docs-only - spec: +0.00 cases, p=1.0000

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>읽지 말고 돌려서 확인하는 순서</title><desc>다섯 단계. 첫째, 원본을 실행해 정답을 만든다. 둘째, 숫자 칸마다 경계 입력을 만든다. 셋째, 입력을 숨기고 옮긴다. 넷째, 두 출력을 바이트로 견준다. 다섯째, 다른 칸이 있으면 문서와 코드를 함께 고치고 넷째로 돌아간다.</desc><rect width="960" height="260" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">읽지 말고 돌려서 확인하는 순서</text>
+<rect x="28.0" y="78.0" width="160.0" height="96.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="108.0" y="120.7" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">1. 정답 만들기</text>
+<text x="108.0" y="143.9" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">원본을 실행</text>
+<path d="M188.0 126.0L201.0 126.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M210.0 126.0L200.3 120.7L200.3 131.3z" fill="#5f615a"/>
+<rect x="212.0" y="78.0" width="160.0" height="96.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="292.0" y="120.7" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">2. 경계 찾기</text>
+<text x="292.0" y="143.9" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">숫자 칸마다</text>
+<path d="M372.0 126.0L385.0 126.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M394.0 126.0L384.3 120.7L384.3 131.3z" fill="#5f615a"/>
+<rect x="396.0" y="78.0" width="160.0" height="96.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="476.0" y="120.7" font-size="18" fill="#5f615a" font-weight="bold" text-anchor="middle">3. 옮기기</text>
+<text x="476.0" y="143.9" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">입력은 숨김</text>
+<path d="M556.0 126.0L569.0 126.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M578.0 126.0L568.3 120.7L568.3 131.3z" fill="#5f615a"/>
+<rect x="580.0" y="78.0" width="160.0" height="96.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="660.0" y="120.7" font-size="18" fill="#7a5a00" font-weight="bold" text-anchor="middle">4. 출력 견주기</text>
+<text x="660.0" y="143.9" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">바이트마다</text>
+<path d="M740.0 126.0L753.0 126.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M762.0 126.0L752.3 120.7L752.3 131.3z" fill="#5f615a"/>
+<rect x="764.0" y="78.0" width="160.0" height="96.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="844.0" y="120.7" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">5. 고치기</text>
+<text x="844.0" y="143.9" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">문서와 코드</text>
+<path d="M844 174V214H660V186" stroke="#a03c1c" stroke-width="2.4" fill="none"/>
+<path d="M660.0 200.0L660.0 185.0" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M660.0 176.0L654.7 185.7L665.3 185.7z" fill="#a03c1c"/>
+<text x="752.0" y="238.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">다른 칸이 없을 때까지</text>
+</svg>
