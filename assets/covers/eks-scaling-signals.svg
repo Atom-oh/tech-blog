@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>늘어난 Pod의 요청이 좁은 DB 연결 통로 앞에서 막힌 모습</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#1f3b4d" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e9ecdf"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#1f3b4d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="24" y="44" width="62" height="42" rx="8" fill="#5aa7c4"/>
+    <rect x="24" y="100" width="62" height="42" rx="8" fill="#5aa7c4"/>
+    <rect x="24" y="156" width="62" height="42" rx="8" fill="#fffdf4" stroke-dasharray="9 8"/>
+    <rect x="24" y="212" width="62" height="42" rx="8" fill="#fffdf4" stroke-dasharray="9 8"/>
+    <path d="M96 65c46 0 40 72 82 76M96 121c36 0 44 26 82 27" stroke="#2f7d5b" stroke-width="7"/>
+    <path d="M96 177c24 0 34-3 44-8M96 233c32 0 40-26 48-42" stroke="#b44824" stroke-width="7"/>
+    <path d="M150 158l13 13m0-13-13 13M150 179l13 13m0-13-13 13" stroke="#b44824" stroke-width="6"/>
+    <path d="M180 84h20v46h28v29h-28v46h-20v-46-29z" fill="#fffdf4"/>
+    <path d="M178 145h50" stroke="#2f7d5b" stroke-width="8"/>
+    <path d="M232 100v92c0 11 14 19 32 19s32-8 32-19v-92z" fill="#ffca57"/>
+    <ellipse cx="264" cy="100" rx="32" ry="14" fill="#fffdf4"/>
+    <path d="M232 131c0 10 14 18 32 18s32-8 32-18M232 162c0 10 14 18 32 18s32-8 32-18"/>
+  </g>
+</svg>

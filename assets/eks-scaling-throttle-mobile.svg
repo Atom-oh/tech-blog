@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 660" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
+<title>평균 CPU 사용률별 throttling 비율과 p99</title>
+<desc>평균 50%: limit 없음 throttling 0.0%, p99 31ms, limit 1 throttling 7.2%, p99 98ms, limit 1, GOMAXPROCS=1 throttling 0.0%, p99 157ms. 평균 70%: limit 없음 throttling 0.0%, p99 34ms, limit 1 throttling 26.4%, p99 279ms, limit 1, GOMAXPROCS=1 throttling 0.2%, p99 279ms. 평균 85%: limit 없음 throttling 0.0%, p99 34ms, limit 1 throttling 55.6%, p99 598ms, limit 1, GOMAXPROCS=1 throttling 0.0%, p99 449ms.</desc>
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6690"/></marker></defs>
+<rect width="360" height="660" rx="16" fill="#faf9f6"/>
+<text x="20" y="34" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">평균 CPU와 throttling, p99</text>
+<text x="20" y="56" font-size="13" fill="#55574f" text-anchor="start">Pod 1개에 60초씩, 3회의 중앙값. 막대 하나가 조건 하나</text>
+<rect x="20" y="70" width="12" height="12" rx="2" fill="#63655d" stroke="none" />
+<text x="38" y="81" font-size="13" fill="#262724" text-anchor="start">limit 없음</text>
+<rect x="20" y="90" width="12" height="12" rx="2" fill="#b44824" stroke="none" />
+<text x="38" y="101" font-size="13" fill="#262724" text-anchor="start">limit 1</text>
+<rect x="20" y="110" width="12" height="12" rx="2" fill="#2f6690" stroke="none" />
+<text x="38" y="121" font-size="13" fill="#262724" text-anchor="start">limit 1, GOMAXPROCS=1</text>
+<rect x="20" y="140" width="320" height="240" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="34" y="164" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">throttling 비율</text>
+<line x1="34" y1="348" x2="326" y2="348" stroke="#a9aba3" stroke-width="1"/>
+<text x="82.6667" y="368" font-size="13" fill="#262724" text-anchor="middle">평균 50%</text>
+<rect x="44" y="346.5" width="23.1111" height="1.5" rx="2" fill="#63655d" stroke="none" />
+<text x="55.5556" y="341.5" font-size="12" fill="#262724" text-anchor="middle">-</text>
+<rect x="71.1111" y="329.684" width="23.1111" height="18.316" rx="2" fill="#b44824" stroke="none" />
+<text x="82.6667" y="324.684" font-size="12" fill="#262724" text-anchor="middle">7</text>
+<rect x="98.2222" y="346.5" width="23.1111" height="1.5" rx="2" fill="#2f6690" stroke="none" />
+<text x="109.778" y="341.5" font-size="12" fill="#262724" text-anchor="middle">0</text>
+<text x="180" y="368" font-size="13" fill="#262724" text-anchor="middle">평균 70%</text>
+<rect x="141.333" y="346.5" width="23.1111" height="1.5" rx="2" fill="#63655d" stroke="none" />
+<text x="152.889" y="341.5" font-size="12" fill="#262724" text-anchor="middle">-</text>
+<rect x="168.444" y="281.019" width="23.1111" height="66.9813" rx="2" fill="#b44824" stroke="none" />
+<text x="180" y="276.019" font-size="12" fill="#262724" text-anchor="middle">26</text>
+<rect x="195.556" y="346.5" width="23.1111" height="1.5" rx="2" fill="#2f6690" stroke="none" />
+<text x="207.111" y="341.5" font-size="12" fill="#262724" text-anchor="middle">0</text>
+<text x="277.333" y="368" font-size="13" fill="#262724" text-anchor="middle">평균 85%</text>
+<rect x="238.667" y="346.5" width="23.1111" height="1.5" rx="2" fill="#63655d" stroke="none" />
+<text x="250.222" y="341.5" font-size="12" fill="#262724" text-anchor="middle">-</text>
+<rect x="265.778" y="207.172" width="23.1111" height="140.828" rx="2" fill="#b44824" stroke="none" />
+<text x="277.333" y="202.172" font-size="12" fill="#262724" text-anchor="middle">56</text>
+<rect x="292.889" y="346.5" width="23.1111" height="1.5" rx="2" fill="#2f6690" stroke="none" />
+<text x="304.444" y="341.5" font-size="12" fill="#262724" text-anchor="middle">0</text>
+<text x="326" y="164" font-size="13" fill="#55574f" text-anchor="end">%</text>
+<rect x="20" y="400" width="320" height="240" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="34" y="424" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">p99</text>
+<line x1="34" y1="608" x2="326" y2="608" stroke="#a9aba3" stroke-width="1"/>
+<text x="82.6667" y="628" font-size="13" fill="#262724" text-anchor="middle">평균 50%</text>
+<rect x="44" y="601.238" width="23.1111" height="6.76183" rx="2" fill="#63655d" stroke="none" />
+<text x="55.5556" y="596.238" font-size="12" fill="#262724" text-anchor="middle">31</text>
+<rect x="71.1111" y="586.77" width="23.1111" height="21.2301" rx="2" fill="#b44824" stroke="none" />
+<text x="82.6667" y="581.77" font-size="12" fill="#262724" text-anchor="middle">98</text>
+<rect x="98.2222" y="573.807" width="23.1111" height="34.1935" rx="2" fill="#2f6690" stroke="none" />
+<text x="109.778" y="568.807" font-size="12" fill="#262724" text-anchor="middle">157</text>
+<text x="180" y="628" font-size="13" fill="#262724" text-anchor="middle">평균 70%</text>
+<rect x="141.333" y="600.563" width="23.1111" height="7.43714" rx="2" fill="#63655d" stroke="none" />
+<text x="152.889" y="595.563" font-size="12" fill="#262724" text-anchor="middle">34</text>
+<rect x="168.444" y="547.424" width="23.1111" height="60.5763" rx="2" fill="#b44824" stroke="none" />
+<text x="180" y="542.424" font-size="12" fill="#262724" text-anchor="middle">279</text>
+<rect x="195.556" y="547.424" width="23.1111" height="60.5763" rx="2" fill="#2f6690" stroke="none" />
+<text x="207.111" y="542.424" font-size="12" fill="#262724" text-anchor="middle">279</text>
+<text x="277.333" y="628" font-size="13" fill="#262724" text-anchor="middle">평균 85%</text>
+<rect x="238.667" y="600.563" width="23.1111" height="7.43714" rx="2" fill="#63655d" stroke="none" />
+<text x="250.222" y="595.563" font-size="12" fill="#262724" text-anchor="middle">34</text>
+<rect x="265.778" y="478.144" width="23.1111" height="129.856" rx="2" fill="#b44824" stroke="none" />
+<text x="277.333" y="473.144" font-size="12" fill="#262724" text-anchor="middle">598</text>
+<rect x="292.889" y="510.438" width="23.1111" height="97.5623" rx="2" fill="#2f6690" stroke="none" />
+<text x="304.444" y="505.438" font-size="12" fill="#262724" text-anchor="middle">449</text>
+<text x="326" y="424" font-size="13" fill="#55574f" text-anchor="end">ms</text>
+</svg>
