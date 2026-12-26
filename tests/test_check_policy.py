@@ -117,13 +117,13 @@ class CheckPolicy(unittest.TestCase):
             self.assertEqual(run(bucket(key, "a"), bucket(key, "b")), cp.REVIEW, key)
             self.assertEqual(run(None, bucket(key, "a")), cp.REVIEW, key)
 
-    def test_malformed_condition_is_still_rejected_by_validation(self):
+    def test_malformed_condition_is_never_approved(self):
         old, error = json.dumps(case("A01")["current"]), {"findings": [{"findingType": "ERROR", "issueCode": "C"}]}
         for bad in ([], ["x"], "x", {"StringEquals": "x"}, {"StringEquals": ["aws:PrincipalOrgID"]}):
             doc = json.loads(old)
             doc["Statement"][0]["Condition"] = bad
-            got = cp.evaluate(Fake(validate_policy=error), "identity", old, json.dumps(doc), str(DATA / "org"))[0]
-            self.assertEqual(got, cp.REJECT, bad)
+            for fake, want in ((Fake(validate_policy=error), cp.REJECT), (Fake(), cp.REVIEW)):
+                self.assertEqual(cp.evaluate(fake, "identity", old, json.dumps(doc), str(DATA / "org"))[0], want, bad)
 
     def test_org_condition_rule_does_not_change_the_measured_verdicts(self):
         """측정 뒤에 더한 규칙이라, 걸리는 사례의 측정 판정이 이미 사람 검토인지 확인한다."""

@@ -605,8 +605,8 @@
 </table>
 <p>실패 상황 22건에서 자동 승인은 <strong>0건</strong>이었습니다(<a href="../assets/data/iam-policy-auto-approval/measured/failures.tsv">전체 결과</a>). 정상일 때는 승인된다는 대조군도 확인했습니다.</p>
 <h3>예상하지 못한 실패: 호출 제한</h3>
-<p>첫 측정에서 진짜 실패를 만났습니다. 변경 네 개를 동시에 검사했더니 판정 180번 중 <strong>98번에서 호출 제한(<code>TooManyRequestsException</code>)</strong> 이 났습니다. 정답도 승인이고 원래 승인될 판정 55번 중 34번이 이 때문에 사람에게 갔습니다. 잘못 승인된 것은 6장의 "똑같은 문서" 사례뿐이었습니다. 안전하지만 쓸모는 거의 없었습니다.</p>
-<p>속도를 정해 다시 불러 보니 유료 검사 두 가지는 초당 5번까지 모두 성공했고, 초당 8번에서는 40번 중 5번이 거절됐습니다. 이 계정에서 5초씩 한 번 잰 값입니다. <a href="https://docs.aws.amazon.com/general/latest/gr/access-analyzer.html">공개된 할당량 표</a>에는 이 API의 초당 한도가 없었습니다. 변경이 한꺼번에 몰리는 파이프라인이라면 <strong>줄을 세우고, 간격을 늘려 다시 시도</strong>하게 하세요. 지금 샘플은 다섯 번까지 시도하고 15초가 지나면 사람에게 넘깁니다. 본문의 다른 숫자는 한 번에 하나씩 천천히 다시 잰 것입니다.</p>
+<p>첫 측정에서 진짜 실패를 만났습니다. 변경 네 개를 동시에 검사했더니 판정 180번 중 <strong>98번에서 호출 제한(<code>TooManyRequestsException</code>)</strong> 이 났습니다. 정답도 승인이고 원래 승인될 판정 55번 중 34번이 이 때문에 사람에게 갔습니다. 잘못 승인된 것은 6장의 "똑같은 문서" 사례뿐이었습니다. 안전하게 실패했지만 자동 승인은 거의 쓸모가 없었습니다.</p>
+<p>속도를 정해 다시 불러 보니 유료 검사 두 가지는 초당 5번까지 모두 성공했고, 초당 8번에서는 40번 중 5번이 거절됐습니다. 이 계정에서 5초씩 한 번 잰 값입니다. <a href="https://docs.aws.amazon.com/general/latest/gr/access-analyzer.html">공개된 할당량 표</a>에는 이 API의 초당 한도가 없었습니다. 변경이 한꺼번에 몰리는 파이프라인이라면 <strong>줄을 세우고, 간격을 늘려 다시 시도</strong>하게 하세요. 지금 샘플은 다섯 번까지 시도하고 15초가 지나면 사람에게 넘깁니다. 본문의 다른 숫자는 한 번에 하나씩 다시 잰 것입니다.</p>
 <h2 id="try">8. 내 정책으로 해 보기</h2>
 
 <p>Python 3.9 이상, <code>boto3</code>, <code>jq</code>가 필요합니다. 실행하는 사람에게는 <code>access-analyzer:ValidatePolicy</code>, <code>CheckNoNewAccess</code>, <code>CheckAccessNotGranted</code>, <code>CheckNoPublicAccess</code> 권한이 있어야 합니다. 역할의 정책을 읽고 붙이는 예제에는 <code>iam:GetRolePolicy</code>와 <code>iam:PutRolePolicy</code>도 필요합니다. 분석기는 만들지 않아도 됩니다.</p>
@@ -686,7 +686,7 @@ aws accessanalyzer check-no-new-access --policy-type IDENTITY_POLICY \
 <tbody>
 <tr>
 <td>직접 잰 것</td>
-<td>변경 36개를 방법별로 5번씩 판정한 결과와 시간, 실패 상황 22건, 초당 호출 수별 성공 여부(5초씩 한 번), 역할 하나에 붙이기(1번)</td>
+<td>변경 36개를 방법별로 5번씩 판정한 결과와 시간, 실패 상황 22건, 초당 호출 수별 성공 여부, 역할 하나에 붙이기(1번)</td>
 </tr>
 <tr>
 <td>다른 도구로 확인한 것</td>
