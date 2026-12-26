@@ -19,14 +19,15 @@ import boto3
 from botocore.config import Config
 
 APPROVE, REVIEW, REJECT = "자동 승인", "사람 검토", "거절"
+VERSION = "2012-10-17"
 EXIT = {APPROVE: 0, REVIEW: 10, REJECT: 20}
 RESOURCE_TYPE = {"bucket": "AWS::S3::Bucket", "trust": "AWS::IAM::AssumeRolePolicyDocument"}
 
 
 def client(region=None, endpoint=None, read_timeout=5):
-    # 기본 재시도는 실패를 오래 끈다. 시도는 두 번까지만 한다.
+    # 호출 제한에 걸리면 간격을 늘려 다시 부른다. 전체 시간은 run()의 마감이 끊는다.
     return boto3.client("accessanalyzer", region_name=region, endpoint_url=endpoint, config=Config(
-        connect_timeout=2, read_timeout=read_timeout, retries={"total_max_attempts": 2, "mode": "standard"}))
+        connect_timeout=2, read_timeout=read_timeout, retries={"total_max_attempts": 5, "mode": "standard"}))
 
 
 def parse(text):
@@ -48,7 +49,7 @@ def listed(doc):
 
 
 def document(statements):
-    return json.dumps({"Version": "2012-10-17", "Statement": statements})
+    return json.dumps({"Version": VERSION, "Statement": statements})
 
 
 def policy_type(kind):
@@ -168,6 +169,9 @@ def evaluate(c, kind, current_text, proposed_text, org, deadline=15):
         return REJECT, f"읽을 수 없는 정책이라 돌려보냅니다: {e}", {}
     try:
         current = parse(current_text) if current_text is not None else None
+        # 옛 Version은 ${...}를 글자 그대로 읽는다. 섞어 견주면 뜻이 달라지므로 사람에게 넘긴다.
+        if any(d.get("Version") != VERSION for d in (parse(proposed_text), current) if d):
+            return REVIEW, f"Version이 {VERSION}이 아니라 견주지 않았습니다", {}
         def load(name):
             with open(os.path.join(org, name), encoding="utf-8") as f:
                 return f.read()

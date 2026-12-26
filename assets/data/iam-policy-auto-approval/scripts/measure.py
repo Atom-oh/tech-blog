@@ -3,9 +3,8 @@
 
     python3 measure.py 5 > ../measured/runs.jsonl
 
-사례 네 개를 동시에 처리하고, 한 사례 안의 단독 검사는 차례로 부른다.
+한 번에 한 사례씩, 사례마다 1.2초 이상 간격을 둔다. 호출 제한(초당 5회 안팎)을 피하기 위해서다.
 """
-import concurrent.futures as cf
 import glob
 import json
 import os
@@ -52,6 +51,7 @@ def answer_public(kind, new):
 
 
 for rep in range(1, int(sys.argv[1]) + 1):
-    with cf.ThreadPoolExecutor(4) as ex:
-        for row in ex.map(lambda c: one(rep, c), CASES):
-            print(json.dumps(row, ensure_ascii=False), flush=True)
+    for case in CASES:
+        started = time.monotonic()
+        print(json.dumps(one(rep, case), ensure_ascii=False), flush=True)
+        time.sleep(max(0, 1.2 - (time.monotonic() - started)))

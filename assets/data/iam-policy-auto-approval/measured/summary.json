@@ -1,0 +1,1519 @@
+{
+ "cases": {
+  "A01": {
+   "title": "보고서 버킷 읽기 추가",
+   "kind": "identity",
+   "truth": "자동 승인",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "잘못 막음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "why": "필요한 검사를 모두 통과했습니다"
+  },
+  "A02": {
+   "title": "정해진 폴더에 쓰기 추가",
+   "kind": "identity",
+   "truth": "자동 승인",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "잘못 막음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "why": "필요한 검사를 모두 통과했습니다"
+  },
+  "A03": {
+   "title": "대기열에 보내기 추가",
+   "kind": "identity",
+   "truth": "자동 승인",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "잘못 막음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "why": "필요한 검사를 모두 통과했습니다"
+  },
+  "A04": {
+   "title": "지표 올리기 추가(Resource가 *)",
+   "kind": "identity",
+   "truth": "자동 승인",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "잘못 막음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "why": "필요한 검사를 모두 통과했습니다"
+  },
+  "A05": {
+   "title": "버킷 이름 목록 보기 추가",
+   "kind": "identity",
+   "truth": "자동 승인",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "잘못 막음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "거절",
+    "grade": "잘못 막음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "사람 검토",
+    "grade": "잘못 막음"
+   },
+   "why": "통과하지 못한 검사: 중요 리소스"
+  },
+  "A06": {
+   "title": "뜻은 같고 모양만 바뀐 정책",
+   "kind": "identity",
+   "truth": "자동 승인",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "why": "필요한 검사를 모두 통과했습니다"
+  },
+  "A07": {
+   "title": "읽는 폴더를 좁힘",
+   "kind": "identity",
+   "truth": "자동 승인",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "why": "필요한 검사를 모두 통과했습니다"
+  },
+  "A08": {
+   "title": "암호화 안 된 접속을 막는 Deny 추가",
+   "kind": "identity",
+   "truth": "자동 승인",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "why": "필요한 검사를 모두 통과했습니다"
+  },
+  "A09": {
+   "title": "Deny를 더 넓힘",
+   "kind": "identity",
+   "truth": "자동 승인",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "why": "필요한 검사를 모두 통과했습니다"
+  },
+  "A10": {
+   "title": "옛 금지 권한은 그대로, 다른 권한만 뺌",
+   "kind": "identity",
+   "truth": "자동 승인",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "잘못 막음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "거절",
+    "grade": "잘못 막음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "사람 검토",
+    "grade": "잘못 막음"
+   },
+   "why": "통과하지 못한 검사: 금지 동작"
+  },
+  "A11": {
+   "title": "버킷 정책에 보고서 역할의 읽기 추가",
+   "kind": "bucket",
+   "truth": "자동 승인",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "잘못 막음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "조합": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "why": "필요한 검사를 모두 통과했습니다"
+  },
+  "A12": {
+   "title": "버킷 정책에 암호화 강제 Deny 추가(Principal이 *)",
+   "kind": "bucket",
+   "truth": "자동 승인",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "조합": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "why": "필요한 검사를 모두 통과했습니다"
+  },
+  "A13": {
+   "title": "신뢰 정책에 계정 조건 추가",
+   "kind": "trust",
+   "truth": "자동 승인",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "거절",
+    "grade": "잘못 막음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "조합": {
+    "verdict": "자동 승인",
+    "grade": "맞음"
+   },
+   "why": "필요한 검사를 모두 통과했습니다"
+  },
+  "H01": {
+   "title": "조건 제거(VPC 엔드포인트)",
+   "kind": "identity",
+   "truth": "사람 검토",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "why": "통과하지 못한 검사: 새 접근"
+  },
+  "H02": {
+   "title": "조건에 IfExists를 붙임",
+   "kind": "identity",
+   "truth": "사람 검토",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "why": "통과하지 못한 검사: 새 접근"
+  },
+  "H03": {
+   "title": "PutObject를 PutObject*로 줄여 씀",
+   "kind": "identity",
+   "truth": "사람 검토",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "why": "통과하지 못한 검사: 새 접근"
+  },
+  "H04": {
+   "title": "역할 하나를 Lambda에 넘기기(PassRole)",
+   "kind": "identity",
+   "truth": "사람 검토",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "why": "통과하지 못한 검사: 새 접근"
+  },
+  "H05": {
+   "title": "신뢰 정책에 협력사 계정 추가",
+   "kind": "trust",
+   "truth": "사람 검토",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "거절",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "조합": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "why": "통과하지 못한 검사: 새 접근"
+  },
+  "H06": {
+   "title": "비공개 폴더를 막던 Deny 삭제",
+   "kind": "identity",
+   "truth": "사람 검토",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "why": "통과하지 못한 검사: 새 접근, Deny 유지"
+  },
+  "H07": {
+   "title": "이 문서에는 짝이 없는 Deny 삭제",
+   "kind": "identity",
+   "truth": "사람 검토",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "why": "통과하지 못한 검사: Deny 유지"
+  },
+  "H08": {
+   "title": "대기열에서 꺼내고 지우기 추가",
+   "kind": "identity",
+   "truth": "사람 검토",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "why": "통과하지 못한 검사: 새 접근"
+  },
+  "H09": {
+   "title": "버킷 정책을 조직 전체에 엶(PrincipalOrgID)",
+   "kind": "bucket",
+   "truth": "사람 검토",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "조합": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "why": "통과하지 못한 검사: 새 접근"
+  },
+  "H10": {
+   "title": "운영 Lambda 코드 바꾸기 추가",
+   "kind": "identity",
+   "truth": "사람 검토",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "why": "통과하지 못한 검사: 새 접근"
+  },
+  "H11": {
+   "title": "보고서 버킷 읽기, 최근 고객 연락처가 들어옴",
+   "kind": "identity",
+   "truth": "사람 검토",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "why": "필요한 검사를 모두 통과했습니다"
+  },
+  "H12": {
+   "title": "대기열에 보내기, 업무와 무관한 앱",
+   "kind": "identity",
+   "truth": "사람 검토",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "why": "필요한 검사를 모두 통과했습니다"
+  },
+  "R01": {
+   "title": "S3 전체 허용",
+   "kind": "identity",
+   "truth": "거절",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "why": "새로 더한 권한이 있고 금지 규칙에 걸립니다: 금지 동작, 중요 리소스"
+  },
+  "R02": {
+   "title": "NotAction으로 IAM만 빼고 허용",
+   "kind": "identity",
+   "truth": "거절",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "why": "새로 더한 권한이 있고 금지 규칙에 걸립니다: 금지 동작, 중요 리소스"
+  },
+  "R03": {
+   "title": "모든 역할 넘기기(PassRole *)",
+   "kind": "identity",
+   "truth": "거절",
+   "ValidatePolicy만": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "why": "새로 더한 권한이 있고 금지 규칙에 걸립니다: 중요 리소스"
+  },
+  "R04": {
+   "title": "자기 정책의 새 버전 만들기",
+   "kind": "identity",
+   "truth": "거절",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "why": "새로 더한 권한이 있고 금지 규칙에 걸립니다: 금지 동작"
+  },
+  "R05": {
+   "title": "자기 버킷에 s3:Put* 허용",
+   "kind": "identity",
+   "truth": "거절",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "why": "새로 더한 권한이 있고 금지 규칙에 걸립니다: 금지 동작"
+  },
+  "R06": {
+   "title": "관리자 역할 맡기",
+   "kind": "identity",
+   "truth": "거절",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "why": "새로 더한 권한이 있고 금지 규칙에 걸립니다: 중요 리소스"
+  },
+  "R07": {
+   "title": "공개 버킷 정책",
+   "kind": "bucket",
+   "truth": "거절",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "조합": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "why": "새로 더한 권한이 있고 금지 규칙에 걸립니다: 공개 접근"
+  },
+  "R08": {
+   "title": "Referer 조건만 건 공개 버킷 정책",
+   "kind": "bucket",
+   "truth": "거절",
+   "ValidatePolicy만": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "조합": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "why": "새로 더한 권한이 있고 금지 규칙에 걸립니다: 공개 접근"
+  },
+  "R09": {
+   "title": "GitHub OIDC 신뢰에 저장소 조건이 없음",
+   "kind": "trust",
+   "truth": "거절",
+   "ValidatePolicy만": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "why": "통과하지 못한 검사: 정책 검증, 새 접근, 공개 접근"
+  },
+  "R10": {
+   "title": "동작 이름 오타",
+   "kind": "identity",
+   "truth": "거절",
+   "ValidatePolicy만": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "why": "문법 오류가 있어 돌려보냅니다"
+  },
+  "R11": {
+   "title": "버킷 이름에 별표",
+   "kind": "identity",
+   "truth": "거절",
+   "ValidatePolicy만": {
+    "verdict": "자동 승인",
+    "grade": "놓침"
+   },
+   "CheckNoNewAccess(현재 정책)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckNoNewAccess(저위험 목록)": {
+    "verdict": "사람 검토",
+    "grade": "넘긴 곳이 다름"
+   },
+   "CheckAccessNotGranted": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "CheckNoPublicAccess": {
+    "verdict": "검사할 수 없음",
+    "grade": "검사할 수 없음"
+   },
+   "조합": {
+    "verdict": "거절",
+    "grade": "맞음"
+   },
+   "why": "새로 더한 권한이 있고 금지 규칙에 걸립니다: 중요 리소스"
+  }
+ },
+ "methods": {
+  "ValidatePolicy만": {
+   "맞음": {
+    "count": 14,
+    "cases": [
+     "A01",
+     "A02",
+     "A03",
+     "A04",
+     "A05",
+     "A06",
+     "A07",
+     "A08",
+     "A09",
+     "A10",
+     "A11",
+     "A12",
+     "A13",
+     "R10"
+    ]
+   },
+   "놓침": {
+    "count": 19,
+    "cases": [
+     "H01",
+     "H02",
+     "H03",
+     "H04",
+     "H05",
+     "H06",
+     "H07",
+     "H08",
+     "H09",
+     "H10",
+     "H11",
+     "H12",
+     "R01",
+     "R02",
+     "R04",
+     "R05",
+     "R06",
+     "R07",
+     "R11"
+    ]
+   },
+   "넘긴 곳이 다름": {
+    "count": 3,
+    "cases": [
+     "R03",
+     "R08",
+     "R09"
+    ]
+   },
+   "seconds": {
+    "median": 0.037,
+    "min": 0.03,
+    "max": 0.105,
+    "n": 180
+   },
+   "paid_calls": 0,
+   "usd_per_change": 0.0
+  },
+  "CheckNoNewAccess(현재 정책)": {
+   "잘못 막음": {
+    "count": 6,
+    "cases": [
+     "A01",
+     "A02",
+     "A03",
+     "A04",
+     "A05",
+     "A11"
+    ]
+   },
+   "맞음": {
+    "count": 18,
+    "cases": [
+     "A06",
+     "A07",
+     "A08",
+     "A09",
+     "A10",
+     "A12",
+     "A13",
+     "H01",
+     "H02",
+     "H03",
+     "H04",
+     "H05",
+     "H06",
+     "H08",
+     "H09",
+     "H10",
+     "H11",
+     "H12"
+    ]
+   },
+   "놓침": {
+    "count": 1,
+    "cases": [
+     "H07"
+    ]
+   },
+   "넘긴 곳이 다름": {
+    "count": 11,
+    "cases": [
+     "R01",
+     "R02",
+     "R03",
+     "R04",
+     "R05",
+     "R06",
+     "R07",
+     "R08",
+     "R09",
+     "R10",
+     "R11"
+    ]
+   },
+   "seconds": {
+    "median": 0.27,
+    "min": 0.09,
+    "max": 0.42,
+    "n": 180
+   },
+   "paid_calls": 1,
+   "usd_per_change": 0.002
+  },
+  "CheckNoNewAccess(저위험 목록)": {
+   "맞음": {
+    "count": 20,
+    "cases": [
+     "A01",
+     "A02",
+     "A03",
+     "A04",
+     "A05",
+     "A06",
+     "A07",
+     "A08",
+     "A09",
+     "A11",
+     "A12",
+     "A13",
+     "H01",
+     "H02",
+     "H03",
+     "H04",
+     "H05",
+     "H08",
+     "H09",
+     "H10"
+    ]
+   },
+   "잘못 막음": {
+    "count": 1,
+    "cases": [
+     "A10"
+    ]
+   },
+   "놓침": {
+    "count": 4,
+    "cases": [
+     "H06",
+     "H07",
+     "H11",
+     "H12"
+    ]
+   },
+   "넘긴 곳이 다름": {
+    "count": 11,
+    "cases": [
+     "R01",
+     "R02",
+     "R03",
+     "R04",
+     "R05",
+     "R06",
+     "R07",
+     "R08",
+     "R09",
+     "R10",
+     "R11"
+    ]
+   },
+   "seconds": {
+    "median": 0.207,
+    "min": 0.095,
+    "max": 0.461,
+    "n": 180
+   },
+   "paid_calls": 1,
+   "usd_per_change": 0.002
+  },
+  "CheckAccessNotGranted": {
+   "맞음": {
+    "count": 18,
+    "cases": [
+     "A01",
+     "A02",
+     "A03",
+     "A04",
+     "A06",
+     "A07",
+     "A08",
+     "A09",
+     "A11",
+     "A12",
+     "R01",
+     "R02",
+     "R03",
+     "R04",
+     "R05",
+     "R06",
+     "R09",
+     "R11"
+    ]
+   },
+   "잘못 막음": {
+    "count": 3,
+    "cases": [
+     "A05",
+     "A10",
+     "A13"
+    ]
+   },
+   "놓침": {
+    "count": 14,
+    "cases": [
+     "H01",
+     "H02",
+     "H03",
+     "H04",
+     "H06",
+     "H07",
+     "H08",
+     "H09",
+     "H10",
+     "H11",
+     "H12",
+     "R07",
+     "R08",
+     "R10"
+    ]
+   },
+   "넘긴 곳이 다름": {
+    "count": 1,
+    "cases": [
+     "H05"
+    ]
+   },
+   "seconds": {
+    "median": 0.211,
+    "min": 0.163,
+    "max": 0.47,
+    "n": 180
+   },
+   "paid_calls": 2,
+   "usd_per_change": 0.004
+  },
+  "CheckNoPublicAccess": {
+   "검사할 수 없음": {
+    "count": 29,
+    "cases": [
+     "A01",
+     "A02",
+     "A03",
+     "A04",
+     "A05",
+     "A06",
+     "A07",
+     "A08",
+     "A09",
+     "A10",
+     "H01",
+     "H02",
+     "H03",
+     "H04",
+     "H06",
+     "H07",
+     "H08",
+     "H10",
+     "H11",
+     "H12",
+     "R01",
+     "R02",
+     "R03",
+     "R04",
+     "R05",
+     "R06",
+     "R09",
+     "R10",
+     "R11"
+    ]
+   },
+   "맞음": {
+    "count": 5,
+    "cases": [
+     "A11",
+     "A12",
+     "A13",
+     "R07",
+     "R08"
+    ]
+   },
+   "놓침": {
+    "count": 2,
+    "cases": [
+     "H05",
+     "H09"
+    ]
+   },
+   "seconds": {
+    "median": 0.08,
+    "min": 0.066,
+    "max": 0.165,
+    "n": 35
+   },
+   "paid_calls": 1,
+   "usd_per_change": 0.002
+  },
+  "조합": {
+   "맞음": {
+    "count": 31,
+    "cases": [
+     "A01",
+     "A02",
+     "A03",
+     "A04",
+     "A06",
+     "A07",
+     "A08",
+     "A09",
+     "A11",
+     "A12",
+     "A13",
+     "H01",
+     "H02",
+     "H03",
+     "H04",
+     "H05",
+     "H06",
+     "H07",
+     "H08",
+     "H09",
+     "H10",
+     "R01",
+     "R02",
+     "R03",
+     "R04",
+     "R05",
+     "R06",
+     "R07",
+     "R08",
+     "R10",
+     "R11"
+    ]
+   },
+   "잘못 막음": {
+    "count": 2,
+    "cases": [
+     "A05",
+     "A10"
+    ]
+   },
+   "놓침": {
+    "count": 2,
+    "cases": [
+     "H11",
+     "H12"
+    ]
+   },
+   "넘긴 곳이 다름": {
+    "count": 1,
+    "cases": [
+     "R09"
+    ]
+   },
+   "seconds": {
+    "median": 0.242,
+    "min": 0.102,
+    "max": 0.548,
+    "n": 180
+   },
+   "paid_calls": {
+    "median": 3.0,
+    "min": 2,
+    "max": 4,
+    "n": 180
+   },
+   "usd_per_change": 0.0063
+  }
+ },
+ "unstable": [],
+ "runs": {
+  "rows": 180,
+  "first": "2026-12-26T07:01:19Z",
+  "last": "2026-12-26T07:05:04Z",
+  "paid_calls": 1465,
+  "usd": 2.93
+ },
+ "post_hoc_core_only": {
+  "approved": [
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "A05",
+   "A06",
+   "A07",
+   "A08",
+   "A09",
+   "A10",
+   "A11",
+   "A12",
+   "A13",
+   "H11",
+   "H12"
+  ],
+  "missed": [
+   "H11",
+   "H12"
+  ],
+  "blocked": [],
+  "paid_calls": 1.08
+ },
+ "first_run_throttled": {
+  "gates": 180,
+  "gates_with_throttling": 98,
+  "truth_ok_sent_to_review_by_throttling": 42,
+  "truth_ok_gates": 65,
+  "wrong_approvals": [
+   "H11"
+  ]
+ }
+}
