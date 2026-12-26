@@ -1,0 +1,65 @@
+amazon-guardduty-agent.service  [시스템, 부팅 때]
+  설정  내용이 바뀜  /usr/lib/systemd/system/amazon-guardduty-agent.service  2026-12-26T03:33Z  (amazon-guardduty-agent, 설정 파일로 표시된 파일)
+  실행  패키지 소속  /opt/aws/amazon-guardduty-agent/bin/amazon-guardduty-agent  (amazon-guardduty-agent)
+-.mount  [시스템, 부팅 때]
+  설정  패키지 밖   /run/systemd/generator/-.mount  2026-12-26T03:40Z  (부팅할 때마다 새로 만들어짐)
+amazon-ssm-agent.service  [시스템, 부팅 때]
+  설정  패키지 소속  /usr/lib/systemd/system/amazon-ssm-agent.service  (amazon-ssm-agent)
+  설정  패키지 밖   /etc/systemd/system/amazon-ssm-agent.service.d/00-oom-score.conf  2026-12-20T18:13Z
+  실행  패키지 소속  /usr/bin/amazon-ssm-agent  (amazon-ssm-agent)
+boot-efi.automount  [시스템, 부팅 때]
+  설정  패키지 밖   /run/systemd/generator/boot-efi.automount  2026-12-26T03:40Z  (부팅할 때마다 새로 만들어짐)
+boot-efi.mount  [시스템, 직접 연결 없음]
+  설정  패키지 밖   /run/systemd/generator/boot-efi.mount  2026-12-26T03:40Z  (부팅할 때마다 새로 만들어짐)
+account-agent.service  [시스템, 부팅 때]
+  설정  패키지 밖   /usr/lib/systemd/system/account-agent.service  2026-12-26T03:33Z
+  실행  패키지 소속  /usr/local/account-agent/sbin/account-agent  (account-agent)
+account-agent.timer  [시스템, 부팅 때]
+  설정  패키지 밖   /usr/lib/systemd/system/account-agent.timer  2026-12-26T03:33Z
+cloud-init-local.service  [시스템, 부팅 때]
+  설정  패키지 소속  /usr/lib/systemd/system/cloud-init-local.service  (cloud-init)
+  설정  패키지 밖   /usr/lib/systemd/system/cloud-init-local.service.d/skip-ec2.conf  2026-12-19T04:58Z
+  실행  패키지 소속  /usr/bin/cloud-init  (cloud-init)
+  실행  패키지 소속  /bin/rm  (coreutils)
+cni-cache-reset.service  [시스템, 부팅 때]
+  설정  패키지 밖   /etc/systemd/system/cni-cache-reset.service  2026-12-20T18:13Z
+  실행  패키지 소속  /usr/bin/rm  (coreutils)
+containerd.service  [시스템, 직접 연결 없음]
+  설정  패키지 소속  /usr/lib/systemd/system/containerd.service  (containerd)
+  설정  패키지 밖   /etc/systemd/system/containerd.service.d/00-runtime-slice.conf  2026-12-20T18:13Z
+  실행  패키지 소속  /sbin/modprobe  (kmod)
+  실행  패키지 소속  /usr/bin/containerd  (containerd)
+ebs-initialize-bin@.service  [시스템, 부팅 때]
+  설정  패키지 밖   /etc/systemd/system/ebs-initialize-bin@.service  2026-12-20T18:13Z
+  실행  패키지 밖   /usr/bin/ebs-initialize  2026-12-20T18:13Z
+kubelet.service  [시스템, 직접 연결 없음]
+  설정  패키지 밖   /etc/systemd/system/kubelet.service  2026-12-20T18:13Z
+  실행  패키지 소속  /sbin/iptables  (iptables-nft)
+  실행  패키지 소속  /usr/bin/mkdir  (coreutils)
+  실행  패키지 소속  /usr/bin/touch  (coreutils)
+  실행  패키지 밖   /usr/bin/kubelet  2026-12-18T17:49Z
+mnt-cgroup\x2dnfm.mount  [시스템, 부팅 때]
+  설정  패키지 밖   /run/systemd/generator/mnt-cgroup\x2dnfm.mount  2026-12-26T03:40Z  (부팅할 때마다 새로 만들어짐)
+nodeadm-boot-hook.service  [시스템, 부팅 때]
+  설정  패키지 밖   /etc/systemd/system/nodeadm-boot-hook.service  2026-12-20T18:13Z
+  실행  패키지 밖   /usr/bin/nodeadm-internal  2026-12-20T18:15Z
+nodeadm-config.service  [시스템, 부팅 때]
+  설정  패키지 밖   /etc/systemd/system/nodeadm-config.service  2026-12-20T18:13Z
+  실행  패키지 밖   /usr/bin/nodeadm  2026-12-20T18:15Z
+nodeadm-run.service  [시스템, 부팅 때]
+  설정  패키지 밖   /etc/systemd/system/nodeadm-run.service  2026-12-20T18:13Z
+  실행  패키지 밖   /usr/bin/nodeadm  2026-12-20T18:15Z
+runtime.slice  [시스템, 직접 연결 없음]
+  설정  패키지 밖   /etc/systemd/system/runtime.slice  2026-12-20T18:13Z
+soci-snapshotter.service  [시스템, soci-snapshotter.socket가 부름]
+  설정  패키지 밖   /etc/systemd/system/soci-snapshotter.service  2026-12-20T18:13Z  (/usr/lib/systemd/system/soci-snapshotter.service 대신 쓰임)
+  실행  패키지 소속  /usr/bin/soci-snapshotter-grpc  (soci-snapshotter)
+soci-snapshotter.socket  [시스템, 부팅 때]
+  설정  패키지 밖   /etc/systemd/system/soci-snapshotter.socket  2026-12-20T18:13Z
+udev-net-manager@.service  [시스템, 직접 연결 없음]
+  설정  패키지 밖   /etc/systemd/system/udev-net-manager@.service  2026-12-20T18:13Z
+  실행  패키지 밖   /usr/bin/nodeadm-internal  2026-12-20T18:15Z
+  실행  패키지 소속  /usr/bin/networkctl  (systemd-networkd)
+
+자동 실행 항목 364개 · 모두 패키지 소속 344 · 패키지 밖 19 · 내용이 바뀜 1 · 확인 불가 0
+한 항목이 여러 칸에 들어갈 수 있습니다. '패키지 밖'은 악성이라는 뜻이 아니라 누가 넣었는지 물어볼 목록입니다.

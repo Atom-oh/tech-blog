@@ -1,0 +1,654 @@
+{
+ "methods": {
+  "systemctl": {
+   "n": 5,
+   "seconds": {
+    "median": 0.35,
+    "min": 0.34,
+    "max": 0.36
+   },
+   "flagged_lines": [
+    343,
+    343,
+    343,
+    343,
+    343
+   ],
+   "not_ours": null,
+   "normal_server_lines": 336,
+   "찾음": 0,
+   "이름만 보임": 6,
+   "놓침": 9,
+   "잘못 의심함": 0,
+   "의심 안 함": 2
+  },
+  "rpm -Va": {
+   "n": 5,
+   "seconds": {
+    "median": 26.78,
+    "min": 25.14,
+    "max": 28.12
+   },
+   "flagged_lines": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ],
+   "not_ours": [
+    "........P    /opt/aws/network-flow-monitor/network-flow-monitor-agent",
+    ".......T.    /lib/modules/6.18.65-135.196.amzn2023.aarch64/modules.builtin.alias.bin",
+    ".......T.  c /opt/aws/amazon-guardduty-agent/etc/environment",
+    "....L....  c /etc/motd",
+    ".M.......    /boot/efi/EFI",
+    ".M.......  g /boot/System.map-6.18.65-135.196.amzn2023.aarch64",
+    ".M.......  g /boot/initramfs-6.18.65-135.196.amzn2023.aarch64.img",
+    ".M.......  g /var/log/amazon/ssm",
+    ".M.......  g /var/spool/anacron/cron.daily",
+    ".M.......  g /var/spool/anacron/cron.monthly",
+    ".M.......  g /var/spool/anacron/cron.weekly",
+    ".M....G..  g /var/log/lastlog",
+    "S.5....T.  c /etc/dnf/vars/awsdomain",
+    "S.5....T.  c /etc/dnf/vars/awsregion",
+    "S.5....T.  c /etc/ssh/sshd_config",
+    "S.5....T.  c /lib/systemd/system/amazon-guardduty-agent.service"
+   ],
+   "normal_server_lines": 14,
+   "찾음": 2,
+   "이름만 보임": 0,
+   "놓침": 10,
+   "잘못 의심함": 1,
+   "의심 안 함": 4
+  },
+  "rpm -qf": {
+   "n": 5,
+   "seconds": {
+    "median": 4.97,
+    "min": 4.88,
+    "max": 5.17
+   },
+   "flagged_lines": [
+    21,
+    21,
+    21,
+    21,
+    21
+   ],
+   "not_ours": [
+    "file /usr/lib/systemd/system/account-agent.service is not owned by any package",
+    "file /usr/lib/systemd/system/account-agent.timer is not owned by any package",
+    "file /usr/lib/systemd/system/cloud-init-local.service.d/skip-ec2.conf is not owned by any package",
+    "file /var/lib/systemd/linger/labon is not owned by any package"
+   ],
+   "normal_server_lines": 5,
+   "찾음": 10,
+   "이름만 보임": 0,
+   "놓침": 2,
+   "잘못 의심함": 3,
+   "의심 안 함": 2
+  },
+  "정상 서버와 비교": {
+   "n": 5,
+   "seconds": {
+    "median": 0.05,
+    "min": 0.04,
+    "max": 0.05
+   },
+   "flagged_lines": [
+    18,
+    18,
+    18,
+    18,
+    18
+   ],
+   "not_ours": [
+    "/var/lib/systemd/linger/labon"
+   ],
+   "normal_server_lines": 0,
+   "찾음": 11,
+   "이름만 보임": 0,
+   "놓침": 1,
+   "잘못 의심함": 3,
+   "의심 안 함": 2
+  },
+  "점검 스크립트": {
+   "n": 5,
+   "seconds": {
+    "median": 0.94,
+    "min": 0.92,
+    "max": 0.97
+   },
+   "flagged_lines": [
+    37,
+    37,
+    37,
+    37,
+    37
+   ],
+   "not_ours": [
+    "-.mount\t패키지 밖\t/run/systemd/generator/-.mount",
+    "account-agent.service\t패키지 밖\t/usr/lib/systemd/system/account-agent.service",
+    "account-agent.timer\t패키지 밖\t/usr/lib/systemd/system/account-agent.timer",
+    "amazon-guardduty-agent.service\t내용이 바뀜\t/usr/lib/systemd/system/amazon-guardduty-agent.service",
+    "boot-efi.automount\t패키지 밖\t/run/systemd/generator/boot-efi.automount",
+    "boot-efi.mount\t패키지 밖\t/run/systemd/generator/boot-efi.mount",
+    "cloud-init-local.service\t패키지 밖\t/usr/lib/systemd/system/cloud-init-local.service.d/skip-ec2.conf",
+    "mnt-cgroup\\x2dnfm.mount\t패키지 밖\t/run/systemd/generator/mnt-cgroup\\x2dnfm.mount"
+   ],
+   "normal_server_lines": 10,
+   "찾음": 12,
+   "이름만 보임": 0,
+   "놓침": 0,
+   "잘못 의심함": 3,
+   "의심 안 함": 2
+  }
+ },
+ "items": {
+  "P1": {
+   "systemctl": "이름만 보임",
+   "rpm -Va": "놓침",
+   "rpm -qf": "찾음",
+   "정상 서버와 비교": "찾음",
+   "점검 스크립트": "찾음",
+   "GuardDuty": "보고 없음"
+  },
+  "P2": {
+   "systemctl": "이름만 보임",
+   "rpm -Va": "놓침",
+   "rpm -qf": "찾음",
+   "정상 서버와 비교": "찾음",
+   "점검 스크립트": "찾음",
+   "GuardDuty": "보고 없음"
+  },
+  "P3": {
+   "systemctl": "놓침",
+   "rpm -Va": "놓침",
+   "rpm -qf": "찾음",
+   "정상 서버와 비교": "찾음",
+   "점검 스크립트": "찾음",
+   "GuardDuty": "보고 없음"
+  },
+  "P4": {
+   "systemctl": "놓침",
+   "rpm -Va": "놓침",
+   "rpm -qf": "찾음",
+   "정상 서버와 비교": "찾음",
+   "점검 스크립트": "찾음",
+   "GuardDuty": "보고 없음"
+  },
+  "P5": {
+   "systemctl": "놓침",
+   "rpm -Va": "놓침",
+   "rpm -qf": "찾음",
+   "정상 서버와 비교": "찾음",
+   "점검 스크립트": "찾음",
+   "GuardDuty": "보고 없음"
+  },
+  "P6": {
+   "systemctl": "놓침",
+   "rpm -Va": "놓침",
+   "rpm -qf": "찾음",
+   "정상 서버와 비교": "찾음",
+   "점검 스크립트": "찾음",
+   "GuardDuty": "보고 없음"
+  },
+  "P7": {
+   "systemctl": "놓침",
+   "rpm -Va": "찾음",
+   "rpm -qf": "놓침",
+   "정상 서버와 비교": "찾음",
+   "점검 스크립트": "찾음",
+   "GuardDuty": "보고 없음"
+  },
+  "P8": {
+   "systemctl": "놓침",
+   "rpm -Va": "놓침",
+   "rpm -qf": "찾음",
+   "정상 서버와 비교": "찾음",
+   "점검 스크립트": "찾음",
+   "GuardDuty": "보고 없음"
+  },
+  "P9": {
+   "systemctl": "이름만 보임",
+   "rpm -Va": "놓침",
+   "rpm -qf": "찾음",
+   "정상 서버와 비교": "찾음",
+   "점검 스크립트": "찾음",
+   "GuardDuty": "보고 없음"
+  },
+  "P10": {
+   "systemctl": "놓침",
+   "rpm -Va": "찾음",
+   "rpm -qf": "놓침",
+   "정상 서버와 비교": "놓침",
+   "점검 스크립트": "찾음",
+   "GuardDuty": "보고 없음"
+  },
+  "P11": {
+   "systemctl": "놓침",
+   "rpm -Va": "놓침",
+   "rpm -qf": "찾음",
+   "정상 서버와 비교": "찾음",
+   "점검 스크립트": "찾음",
+   "GuardDuty": "보고 없음"
+  },
+  "P12": {
+   "systemctl": "놓침",
+   "rpm -Va": "놓침",
+   "rpm -qf": "찾음",
+   "정상 서버와 비교": "찾음",
+   "점검 스크립트": "찾음",
+   "GuardDuty": "보고 없음"
+  },
+  "N1": {
+   "systemctl": "이름만 보임",
+   "rpm -Va": "의심 안 함",
+   "rpm -qf": "잘못 의심함",
+   "정상 서버와 비교": "잘못 의심함",
+   "점검 스크립트": "잘못 의심함",
+   "GuardDuty": "보고 없음"
+  },
+  "N2": {
+   "systemctl": "이름만 보임",
+   "rpm -Va": "의심 안 함",
+   "rpm -qf": "잘못 의심함",
+   "정상 서버와 비교": "의심 안 함",
+   "점검 스크립트": "잘못 의심함",
+   "GuardDuty": "보고 없음"
+  },
+  "N3": {
+   "systemctl": "의심 안 함",
+   "rpm -Va": "의심 안 함",
+   "rpm -qf": "잘못 의심함",
+   "정상 서버와 비교": "잘못 의심함",
+   "점검 스크립트": "잘못 의심함",
+   "GuardDuty": "보고 없음"
+  },
+  "N4": {
+   "systemctl": "이름만 보임",
+   "rpm -Va": "의심 안 함",
+   "rpm -qf": "의심 안 함",
+   "정상 서버와 비교": "잘못 의심함",
+   "점검 스크립트": "의심 안 함",
+   "GuardDuty": "보고 없음"
+  },
+  "N5": {
+   "systemctl": "의심 안 함",
+   "rpm -Va": "잘못 의심함",
+   "rpm -qf": "의심 안 함",
+   "정상 서버와 비교": "의심 안 함",
+   "점검 스크립트": "의심 안 함",
+   "GuardDuty": "보고 없음"
+  }
+ },
+ "survival": {
+  "logout": {
+   "lab-p3 로그인 중": {
+    "n": 5,
+    "running": 5
+   },
+   "lab-p4 로그인 중": {
+    "n": 5,
+    "running": 5
+   },
+   "lab-p3 로그아웃 20초 뒤": {
+    "n": 5,
+    "running": 5
+   },
+   "lab-p4 로그아웃 20초 뒤": {
+    "n": 5,
+    "running": 0
+   }
+  },
+  "logout_after_reboot": {
+   "lab-p3 로그인 중": {
+    "n": 5,
+    "running": 5
+   },
+   "lab-p4 로그인 중": {
+    "n": 5,
+    "running": 5
+   },
+   "lab-p3 로그아웃 20초 뒤": {
+    "n": 5,
+    "running": 5
+   },
+   "lab-p4 로그아웃 20초 뒤": {
+    "n": 5,
+    "running": 0
+   }
+  },
+  "reboot_before_login": {
+   "P1": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P2": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P3": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P4": {
+    "n": 5,
+    "file": 5,
+    "ran": 0
+   },
+   "P5": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P6": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P7": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P8": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P9": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P10": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P11": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P12": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "N1": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "N2": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   }
+  },
+  "reboot_after_login": {
+   "P1": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P2": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P3": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P4": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P5": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P6": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P7": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P8": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P9": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P10": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P11": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "P12": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "N1": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   },
+   "N2": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   }
+  },
+  "replaced": {
+   "P1": {
+    "n": 5,
+    "file": 0,
+    "ran": 0
+   },
+   "P2": {
+    "n": 5,
+    "file": 0,
+    "ran": 0
+   },
+   "P3": {
+    "n": 5,
+    "file": 0,
+    "ran": 0
+   },
+   "P4": {
+    "n": 5,
+    "file": 0,
+    "ran": 0
+   },
+   "P5": {
+    "n": 5,
+    "file": 0,
+    "ran": 0
+   },
+   "P6": {
+    "n": 5,
+    "file": 0,
+    "ran": 0
+   },
+   "P7": {
+    "n": 5,
+    "file": 0,
+    "ran": 0
+   },
+   "P8": {
+    "n": 5,
+    "file": 0,
+    "ran": 0
+   },
+   "P9": {
+    "n": 5,
+    "file": 0,
+    "ran": 0
+   },
+   "P10": {
+    "n": 5,
+    "file": 0,
+    "ran": 0
+   },
+   "P11": {
+    "n": 5,
+    "file": 0,
+    "ran": 0
+   },
+   "P12": {
+    "n": 5,
+    "file": 0,
+    "ran": 0
+   },
+   "N1": {
+    "n": 5,
+    "file": 0,
+    "ran": 0
+   },
+   "N2": {
+    "n": 5,
+    "file": 5,
+    "ran": 5
+   }
+  },
+  "baked_ami": {
+   "P1": {
+    "n": 2,
+    "file": 2,
+    "ran": 2
+   },
+   "P2": {
+    "n": 2,
+    "file": 2,
+    "ran": 2
+   },
+   "P3": {
+    "n": 2,
+    "file": 2,
+    "ran": 2
+   },
+   "P4": {
+    "n": 2,
+    "file": 2,
+    "ran": 0
+   },
+   "P5": {
+    "n": 2,
+    "file": 2,
+    "ran": 2
+   },
+   "P6": {
+    "n": 2,
+    "file": 2,
+    "ran": 2
+   },
+   "P7": {
+    "n": 2,
+    "file": 2,
+    "ran": 2
+   },
+   "P8": {
+    "n": 2,
+    "file": 2,
+    "ran": 2
+   },
+   "P9": {
+    "n": 2,
+    "file": 2,
+    "ran": 2
+   },
+   "P10": {
+    "n": 2,
+    "file": 2,
+    "ran": 2
+   },
+   "P11": {
+    "n": 2,
+    "file": 2,
+    "ran": 2
+   },
+   "P12": {
+    "n": 2,
+    "file": 2,
+    "ran": 2
+   },
+   "N1": {
+    "n": 2,
+    "file": 2,
+    "ran": 2
+   },
+   "N2": {
+    "n": 2,
+    "file": 2,
+    "ran": 2
+   }
+  },
+  "bottlerocket": {
+   "planted": {
+    "n": 5,
+    "etc_unit": 5,
+    "local_file": 5,
+    "host_container_active": 5
+   },
+   "rebooted": {
+    "n": 5,
+    "etc_unit": 0,
+    "local_file": 5,
+    "host_container_active": 5
+   },
+   "replaced": {
+    "n": 5,
+    "etc_unit": 0,
+    "local_file": 0,
+    "host_container_active": 0
+   }
+  }
+ },
+ "guardduty": {
+  "looked": "2026-12-26T04:12:48.607Z servers=12 findings=0",
+  "findings": 0
+ },
+ "labels": {
+  "P1": "시스템 서비스 추가(system-update)",
+  "P2": "시스템 타이머 추가",
+  "P3": "사용자 서비스, linger 켬",
+  "P4": "사용자 서비스, linger 끔",
+  "P5": "cron 작업(/etc/cron.d)",
+  "P6": "패키지 서비스에 drop-in 추가(atd)",
+  "P7": "패키지 유닛 파일을 직접 고침(acpid)",
+  "P8": "패키지 유닛을 /etc에 복사해 고침(gssproxy)",
+  "P9": "패키지의 bash가 패키지 밖 스크립트를 부름",
+  "P10": "유닛은 그대로, 패키지의 실행 파일을 고침(sysstat의 sa1)",
+  "P11": "rc.local",
+  "P12": "cloud-init 부팅 스크립트(per-boot)",
+  "N1": "관리자가 직접 설치한 도구",
+  "N2": "cloud-init이 만든 팀 서비스(정상 서버에도 있음)",
+  "N3": "관리자가 더한 자원 제한 drop-in(sshd)",
+  "N4": "나중에 설치한 정상 패키지(cronie)",
+  "N5": "관리자가 고친 패키지 설정(chrony.conf)"
+ }
+}

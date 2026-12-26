@@ -1,0 +1,23 @@
+boot=ffa4b813-c513-49ad-b70e-fa5e9606c0c9
+a. unit in /etc
+  write rc=0
+  rc=0
+Created symlink '/etc/systemd/system/multi-user.target.wants/lab-a.service' → '/etc/systemd/system/lab-a.service'.
+  rc=0
+  rc=0
+-rw-r--r--. 1 root root 0 2026-12-26 03:56:26.485928858 +0000 /.bottlerocket/rootfs/local/lab-ran-a
+b. file in /usr
+touch: cannot touch '/usr/lib/systemd/system/lab-b.service': Read-only file system
+  rc=1
+c. file in /local
+  rc=0
+d. host container through the settings API
+  rc=0
+boot=ffa4b813-c513-49ad-b70e-fa5e9606c0c9 now=2026-12-26T03:56:31Z
+etc/systemd/system/lab-a.service: present 2026-12-26 03:56:25.745936933 +0000
+etc/systemd/system/multi-user.target.wants/lab-a.service: present 2026-12-26 03:56:26.115932896 +0000
+local/lab-ran-a: present 2026-12-26 03:56:26.485928858 +0000
+local/lab-c: present 2026-12-26 03:56:26.535928312 +0000
+lab-a.service: loaded inactive 
+host-containers@lab-d.service: loaded active Sat 2026-12-26 03:56:27 UTC
+settings: "admin" "amazon-guardduty-agent" "control" "lab-d"

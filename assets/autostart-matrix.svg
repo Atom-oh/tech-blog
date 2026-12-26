@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1030" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>심은 위치와 방법별 결과</title><desc>P1 시스템 서비스(system-update): systemctl 목록 이름만 보임, rpm -Va 놓침, rpm -qf 찾음, 정상 서버 비교 찾음, GuardDuty 보고 없음, 점검 스크립트 찾음. P2 시스템 타이머(새 타이머와 서비스): systemctl 목록 이름만 보임, rpm -Va 놓침, rpm -qf 찾음, 정상 서버 비교 찾음, GuardDuty 보고 없음, 점검 스크립트 찾음. P3 사용자 서비스(linger 켬): systemctl 목록 놓침, rpm -Va 놓침, rpm -qf 찾음, 정상 서버 비교 찾음, GuardDuty 보고 없음, 점검 스크립트 찾음. P4 사용자 서비스(linger 끔): systemctl 목록 놓침, rpm -Va 놓침, rpm -qf 찾음, 정상 서버 비교 찾음, GuardDuty 보고 없음, 점검 스크립트 찾음. P5 cron 작업(/etc/cron.d): systemctl 목록 놓침, rpm -Va 놓침, rpm -qf 찾음, 정상 서버 비교 찾음, GuardDuty 보고 없음, 점검 스크립트 찾음. P6 drop-in 추가(패키지 서비스에 덧붙임): systemctl 목록 놓침, rpm -Va 놓침, rpm -qf 찾음, 정상 서버 비교 찾음, GuardDuty 보고 없음, 점검 스크립트 찾음. P7 패키지 유닛 수정(원본을 직접 고침): systemctl 목록 놓침, rpm -Va 찾음, rpm -qf 놓침, 정상 서버 비교 찾음, GuardDuty 보고 없음, 점검 스크립트 찾음. P8 패키지 유닛 복사(/etc의 사본이 대신 쓰임): systemctl 목록 놓침, rpm -Va 놓침, rpm -qf 찾음, 정상 서버 비교 찾음, GuardDuty 보고 없음, 점검 스크립트 찾음. P9 bash로 부르는 스크립트(bash만 패키지 소속): systemctl 목록 이름만 보임, rpm -Va 놓침, rpm -qf 찾음, 정상 서버 비교 찾음, GuardDuty 보고 없음, 점검 스크립트 찾음. P10 패키지 실행 파일 수정(유닛은 그대로): systemctl 목록 놓침, rpm -Va 찾음, rpm -qf 놓침, 정상 서버 비교 놓침, GuardDuty 보고 없음, 점검 스크립트 찾음. P11 rc.local(부팅 때 실행): systemctl 목록 놓침, rpm -Va 놓침, rpm -qf 찾음, 정상 서버 비교 찾음, GuardDuty 보고 없음, 점검 스크립트 찾음. P12 cloud-init 스크립트(per-boot): systemctl 목록 놓침, rpm -Va 놓침, rpm -qf 찾음, 정상 서버 비교 찾음, GuardDuty 보고 없음, 점검 스크립트 찾음. N1 직접 설치한 도구(관리자가 넣음): systemctl 목록 이름만 보임, rpm -Va 의심 안 함, rpm -qf 잘못 의심함, 정상 서버 비교 잘못 의심함, GuardDuty 보고 없음, 점검 스크립트 잘못 의심함. N2 cloud-init이 만든 서비스(모든 서버에 있음): systemctl 목록 이름만 보임, rpm -Va 의심 안 함, rpm -qf 잘못 의심함, 정상 서버 비교 의심 안 함, GuardDuty 보고 없음, 점검 스크립트 잘못 의심함. N3 자원 제한 drop-in(관리자가 넣음): systemctl 목록 의심 안 함, rpm -Va 의심 안 함, rpm -qf 잘못 의심함, 정상 서버 비교 잘못 의심함, GuardDuty 보고 없음, 점검 스크립트 잘못 의심함. N4 나중에 설치한 패키지(cronie): systemctl 목록 이름만 보임, rpm -Va 의심 안 함, rpm -qf 의심 안 함, 정상 서버 비교 잘못 의심함, GuardDuty 보고 없음, 점검 스크립트 의심 안 함. N5 고친 설정 파일(chrony.conf): systemctl 목록 의심 안 함, rpm -Va 잘못 의심함, rpm -qf 의심 안 함, 정상 서버 비교 의심 안 함, GuardDuty 보고 없음, 점검 스크립트 의심 안 함.</desc><rect width="960" height="1030" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">심은 위치와 방법별 결과</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">AL2023 서버 5대, 5대의 판정이 모두 같음. 심은 것은 모두 무해한 스크립트</text>
+<text x="28.0" y="110.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">심은 것</text>
+<text x="327.0" y="110.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">systemctl 목록</text>
+<text x="437.0" y="110.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">rpm -Va</text>
+<text x="547.0" y="110.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">rpm -qf</text>
+<text x="657.0" y="110.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">정상 서버 비교</text>
+<text x="767.0" y="110.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">GuardDuty</text>
+<text x="877.0" y="110.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">점검 스크립트</text>
+<text x="28.0" y="143.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">시스템 서비스</text>
+<text x="28.0" y="161.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">system-update</text>
+<rect x="275.0" y="126.0" width="104.0" height="40.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="327.0" y="151.6" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">이름만</text>
+<rect x="385.0" y="126.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="437.0" y="151.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="495.0" y="126.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="547.0" y="151.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="605.0" y="126.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="657.0" y="151.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="715.0" y="126.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="151.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="126.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="877.0" y="151.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<text x="28.0" y="189.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">시스템 타이머</text>
+<text x="28.0" y="207.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">새 타이머와 서비스</text>
+<rect x="275.0" y="172.0" width="104.0" height="40.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="327.0" y="197.6" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">이름만</text>
+<rect x="385.0" y="172.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="437.0" y="197.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="495.0" y="172.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="547.0" y="197.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="605.0" y="172.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="657.0" y="197.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="715.0" y="172.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="197.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="172.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="877.0" y="197.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<text x="28.0" y="235.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">사용자 서비스</text>
+<text x="28.0" y="253.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">linger 켬</text>
+<rect x="275.0" y="218.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="327.0" y="243.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="385.0" y="218.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="437.0" y="243.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="495.0" y="218.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="547.0" y="243.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="605.0" y="218.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="657.0" y="243.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="715.0" y="218.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="243.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="218.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="877.0" y="243.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<text x="28.0" y="281.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">사용자 서비스</text>
+<text x="28.0" y="299.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">linger 끔</text>
+<rect x="275.0" y="264.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="327.0" y="289.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="385.0" y="264.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="437.0" y="289.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="495.0" y="264.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="547.0" y="289.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="605.0" y="264.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="657.0" y="289.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="715.0" y="264.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="289.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="264.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="877.0" y="289.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<text x="28.0" y="327.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">cron 작업</text>
+<text x="28.0" y="345.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">/etc/cron.d</text>
+<rect x="275.0" y="310.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="327.0" y="335.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="385.0" y="310.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="437.0" y="335.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="495.0" y="310.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="547.0" y="335.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="605.0" y="310.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="657.0" y="335.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="715.0" y="310.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="335.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="310.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="877.0" y="335.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<text x="28.0" y="373.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">drop-in 추가</text>
+<text x="28.0" y="391.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">패키지 서비스에 덧붙임</text>
+<rect x="275.0" y="356.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="327.0" y="381.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="385.0" y="356.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="437.0" y="381.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="495.0" y="356.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="547.0" y="381.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="605.0" y="356.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="657.0" y="381.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="715.0" y="356.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="381.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="356.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="877.0" y="381.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<text x="28.0" y="419.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">패키지 유닛 수정</text>
+<text x="28.0" y="437.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">원본을 직접 고침</text>
+<rect x="275.0" y="402.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="327.0" y="427.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="385.0" y="402.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="437.0" y="427.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="495.0" y="402.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="547.0" y="427.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="605.0" y="402.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="657.0" y="427.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="715.0" y="402.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="427.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="402.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="877.0" y="427.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<text x="28.0" y="465.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">패키지 유닛 복사</text>
+<text x="28.0" y="483.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">/etc의 사본이 대신 쓰임</text>
+<rect x="275.0" y="448.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="327.0" y="473.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="385.0" y="448.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="437.0" y="473.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="495.0" y="448.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="547.0" y="473.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="605.0" y="448.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="657.0" y="473.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="715.0" y="448.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="473.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="448.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="877.0" y="473.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<text x="28.0" y="511.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">bash로 부르는 스크립트</text>
+<text x="28.0" y="529.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">bash만 패키지 소속</text>
+<rect x="275.0" y="494.0" width="104.0" height="40.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="327.0" y="519.6" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">이름만</text>
+<rect x="385.0" y="494.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="437.0" y="519.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="495.0" y="494.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="547.0" y="519.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="605.0" y="494.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="657.0" y="519.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="715.0" y="494.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="519.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="494.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="877.0" y="519.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<text x="28.0" y="557.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">패키지 실행 파일 수정</text>
+<text x="28.0" y="575.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">유닛은 그대로</text>
+<rect x="275.0" y="540.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="327.0" y="565.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="385.0" y="540.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="437.0" y="565.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="495.0" y="540.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="547.0" y="565.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="605.0" y="540.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="657.0" y="565.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="715.0" y="540.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="565.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="540.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="877.0" y="565.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<text x="28.0" y="603.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">rc.local</text>
+<text x="28.0" y="621.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">부팅 때 실행</text>
+<rect x="275.0" y="586.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="327.0" y="611.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="385.0" y="586.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="437.0" y="611.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="495.0" y="586.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="547.0" y="611.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="605.0" y="586.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="657.0" y="611.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="715.0" y="586.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="611.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="586.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="877.0" y="611.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<text x="28.0" y="649.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">cloud-init 스크립트</text>
+<text x="28.0" y="667.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">per-boot</text>
+<rect x="275.0" y="632.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="327.0" y="657.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="385.0" y="632.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="437.0" y="657.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="495.0" y="632.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="547.0" y="657.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="605.0" y="632.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="657.0" y="657.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="715.0" y="632.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="657.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="632.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="877.0" y="657.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<text x="28.0" y="716.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">정상인 것</text>
+<text x="327.0" y="716.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">systemctl 목록</text>
+<text x="437.0" y="716.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">rpm -Va</text>
+<text x="547.0" y="716.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">rpm -qf</text>
+<text x="657.0" y="716.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">정상 서버 비교</text>
+<text x="767.0" y="716.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">GuardDuty</text>
+<text x="877.0" y="716.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">점검 스크립트</text>
+<text x="28.0" y="749.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">직접 설치한 도구</text>
+<text x="28.0" y="767.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">관리자가 넣음</text>
+<rect x="275.0" y="732.0" width="104.0" height="40.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="327.0" y="757.6" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">이름만</text>
+<rect x="385.0" y="732.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="437.0" y="757.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="495.0" y="732.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="547.0" y="757.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">의심함</text>
+<rect x="605.0" y="732.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="657.0" y="757.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">의심함</text>
+<rect x="715.0" y="732.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="757.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="732.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="877.0" y="757.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">의심함</text>
+<text x="28.0" y="795.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">cloud-init이 만든 서비스</text>
+<text x="28.0" y="813.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">모든 서버에 있음</text>
+<rect x="275.0" y="778.0" width="104.0" height="40.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="327.0" y="803.6" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">이름만</text>
+<rect x="385.0" y="778.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="437.0" y="803.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="495.0" y="778.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="547.0" y="803.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">의심함</text>
+<rect x="605.0" y="778.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="657.0" y="803.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="715.0" y="778.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="803.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="778.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="877.0" y="803.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">의심함</text>
+<text x="28.0" y="841.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">자원 제한 drop-in</text>
+<text x="28.0" y="859.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">관리자가 넣음</text>
+<rect x="275.0" y="824.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="327.0" y="849.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="385.0" y="824.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="437.0" y="849.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="495.0" y="824.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="547.0" y="849.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">의심함</text>
+<rect x="605.0" y="824.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="657.0" y="849.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">의심함</text>
+<rect x="715.0" y="824.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="849.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="824.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="877.0" y="849.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">의심함</text>
+<text x="28.0" y="887.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">나중에 설치한 패키지</text>
+<text x="28.0" y="905.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">cronie</text>
+<rect x="275.0" y="870.0" width="104.0" height="40.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="327.0" y="895.6" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">이름만</text>
+<rect x="385.0" y="870.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="437.0" y="895.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="495.0" y="870.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="547.0" y="895.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="605.0" y="870.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="657.0" y="895.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">의심함</text>
+<rect x="715.0" y="870.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="895.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="870.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="877.0" y="895.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<text x="28.0" y="933.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">고친 설정 파일</text>
+<text x="28.0" y="951.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">chrony.conf</text>
+<rect x="275.0" y="916.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="327.0" y="941.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="385.0" y="916.0" width="104.0" height="40.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="437.0" y="941.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">의심함</text>
+<rect x="495.0" y="916.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="547.0" y="941.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="605.0" y="916.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="657.0" y="941.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="715.0" y="916.0" width="104.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="767.0" y="941.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">보고 없음</text>
+<rect x="825.0" y="916.0" width="104.0" height="40.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="877.0" y="941.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<text x="28.0" y="988.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">이름만: 목록에 이름은 있지만 정상과 구분되지 않음. 통과: 정상을 의심하지 않음.</text>
+<text x="28.0" y="1011.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">보고 없음: 공격 행위를 시험하지 않았으므로 탐지 실패라는 뜻이 아님.</text>
+</svg>

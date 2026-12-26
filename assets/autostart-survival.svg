@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 697" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>재부팅과 교체 뒤에 남는 것, 그리고 점검 순서</title><desc>AL2023 시스템 유닛, cron 등 10가지: 로그아웃 해당 없음, 재부팅 다시 실행, 교체 사라짐. AL2023 사용자 서비스, linger 켬: 로그아웃 계속 실행, 재부팅 다시 실행, 교체 사라짐. AL2023 사용자 서비스, linger 끔: 로그아웃 멈춤, 재부팅 로그인하면 실행, 교체 사라짐. AL2023 user data가 만든 서비스: 로그아웃 해당 없음, 재부팅 다시 실행, 교체 다시 생김. Bottlerocket /etc에 넣은 유닛: 로그아웃 해당 없음, 재부팅 사라짐, 교체 사라짐. Bottlerocket /local에 넣은 파일: 로그아웃 해당 없음, 재부팅 파일만 남음, 교체 사라짐. Bottlerocket 설정 API로 켠 컨테이너: 로그아웃 해당 없음, 재부팅 다시 실행, 교체 사라짐. 심은 서버로 구운 AMI로 교체하면 모두 다시 생김. 점검 순서: 1. 출처 확인: 설정과 실행 파일 모두, 점검 스크립트로 목록 만들기. 2. 물어보기: 누가 언제 넣었나, user data, 배포 기록과 대조. 3. 증거 보존: 지우기 전에 스냅샷, 프로세스와 통신도 기록. 4. 격리하고 중지: 파일은 지우지 않기, 다른 서버에도 있는지 확인. 5. 새 서버로 교체: AMI와 user data부터 확인, 자격 증명도 새로 발급.</desc><rect width="960" height="697" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">재부팅과 교체 뒤에 남는 것, 그리고 점검 순서</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">조건마다 서버 5대. 교체는 같은 AMI와 user data로 새로 켠 서버</text>
+<text x="542.0" y="104.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">로그아웃</text>
+<text x="690.0" y="104.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">재부팅</text>
+<text x="838.0" y="104.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">새 서버로 교체</text>
+<text x="28.0" y="136.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">시스템 유닛, cron 등 10가지</text>
+<text x="28.0" y="155.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">AL2023</text>
+<rect x="471.0" y="118.0" width="142.0" height="42.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="542.0" y="144.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">해당 없음</text>
+<rect x="619.0" y="118.0" width="142.0" height="42.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="690.0" y="144.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">다시 실행</text>
+<rect x="767.0" y="118.0" width="142.0" height="42.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="838.0" y="144.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">사라짐</text>
+<text x="28.0" y="185.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">사용자 서비스, linger 켬</text>
+<text x="28.0" y="204.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">AL2023</text>
+<rect x="471.0" y="167.0" width="142.0" height="42.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="542.0" y="193.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">계속 실행</text>
+<rect x="619.0" y="167.0" width="142.0" height="42.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="690.0" y="193.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">다시 실행</text>
+<rect x="767.0" y="167.0" width="142.0" height="42.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="838.0" y="193.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">사라짐</text>
+<text x="28.0" y="234.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">사용자 서비스, linger 끔</text>
+<text x="28.0" y="253.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">AL2023</text>
+<rect x="471.0" y="216.0" width="142.0" height="42.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="542.0" y="242.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">멈춤</text>
+<rect x="619.0" y="216.0" width="142.0" height="42.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="690.0" y="242.6" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">로그인하면 실행</text>
+<rect x="767.0" y="216.0" width="142.0" height="42.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="838.0" y="242.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">사라짐</text>
+<text x="28.0" y="283.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">user data가 만든 서비스</text>
+<text x="28.0" y="302.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">AL2023</text>
+<rect x="471.0" y="265.0" width="142.0" height="42.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="542.0" y="291.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">해당 없음</text>
+<rect x="619.0" y="265.0" width="142.0" height="42.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="690.0" y="291.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">다시 실행</text>
+<rect x="767.0" y="265.0" width="142.0" height="42.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="838.0" y="291.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">다시 생김</text>
+<text x="28.0" y="332.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">/etc에 넣은 유닛</text>
+<text x="28.0" y="351.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">Bottlerocket</text>
+<rect x="471.0" y="314.0" width="142.0" height="42.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="542.0" y="340.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">해당 없음</text>
+<rect x="619.0" y="314.0" width="142.0" height="42.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="690.0" y="340.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">사라짐</text>
+<rect x="767.0" y="314.0" width="142.0" height="42.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="838.0" y="340.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">사라짐</text>
+<text x="28.0" y="381.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">/local에 넣은 파일</text>
+<text x="28.0" y="400.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">Bottlerocket</text>
+<rect x="471.0" y="363.0" width="142.0" height="42.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="542.0" y="389.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">해당 없음</text>
+<rect x="619.0" y="363.0" width="142.0" height="42.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="690.0" y="389.6" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">파일만 남음</text>
+<rect x="767.0" y="363.0" width="142.0" height="42.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="838.0" y="389.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">사라짐</text>
+<text x="28.0" y="430.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">설정 API로 켠 컨테이너</text>
+<text x="28.0" y="449.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">Bottlerocket</text>
+<rect x="471.0" y="412.0" width="142.0" height="42.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="542.0" y="438.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">해당 없음</text>
+<rect x="619.0" y="412.0" width="142.0" height="42.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="690.0" y="438.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">다시 실행</text>
+<rect x="767.0" y="412.0" width="142.0" height="42.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="838.0" y="438.6" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">사라짐</text>
+<rect x="28.0" y="467.0" width="904.0" height="42.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="480.0" y="494.0" font-size="16.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">심은 서버로 구운 AMI(서버 2대): 교체해도 심은 것이 모두 다시 생김</text>
+<text x="28.0" y="549.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">의심스러운 항목을 찾았을 때</text>
+<rect x="28.0" y="565.0" width="172.0" height="112.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="114.0" y="597.0" font-size="16.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">1. 출처 확인</text>
+<text x="114.0" y="627.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="middle">설정과 실행 파일 모두</text>
+<text x="114.0" y="653.0" font-size="12.8" fill="#5f615a" font-weight="normal" text-anchor="middle">점검 스크립트로 목록 만들기</text>
+<rect x="211.0" y="565.0" width="172.0" height="112.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="297.0" y="597.0" font-size="16.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">2. 물어보기</text>
+<text x="297.0" y="627.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="middle">누가 언제 넣었나</text>
+<text x="297.0" y="653.0" font-size="12.8" fill="#5f615a" font-weight="normal" text-anchor="middle">user data, 배포 기록과 대조</text>
+<rect x="394.0" y="565.0" width="172.0" height="112.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="480.0" y="597.0" font-size="16.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">3. 증거 보존</text>
+<text x="480.0" y="627.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="middle">지우기 전에 스냅샷</text>
+<text x="480.0" y="653.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">프로세스와 통신도 기록</text>
+<rect x="577.0" y="565.0" width="172.0" height="112.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="663.0" y="597.0" font-size="16.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">4. 격리하고 중지</text>
+<text x="663.0" y="627.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="middle">파일은 지우지 않기</text>
+<text x="663.0" y="653.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">다른 서버에도 있는지 확인</text>
+<rect x="760.0" y="565.0" width="172.0" height="112.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="846.0" y="597.0" font-size="16.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">5. 새 서버로 교체</text>
+<text x="846.0" y="627.0" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="middle">AMI와 user data부터 확인</text>
+<text x="846.0" y="653.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">자격 증명도 새로 발급</text>
+</svg>

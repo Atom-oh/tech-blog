@@ -52,7 +52,9 @@ class Disk:
         except (FileNotFoundError, NotADirectoryError): return []
     def open(self, p):
         """Only regular files are opened, and never through a link swapped in meanwhile: a named pipe must not hang the check."""
-        fd = os.open(self.host(self.real(p)), os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW | os.O_CLOEXEC)
+        path = self.host(self.real(p))
+        if not stat.S_ISREG(os.lstat(path).st_mode): raise OSError(22, "일반 파일이 아님", p)      # opening a device can have effects
+        fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW | os.O_CLOEXEC)
         if not stat.S_ISREG(os.fstat(fd).st_mode): os.close(fd); raise OSError(22, "일반 파일이 아님", p)
         return os.fdopen(fd, "rb")
     def read(self, p, limit=1 << 20):
@@ -159,8 +161,8 @@ class Check:
 
     def execs(self, path, home):
         """Every Exec*= line in a unit file or drop-in, with continuation lines joined."""
-        text = re.sub(r"\\\r?\n\s*", " ", self.disk.read(path).decode("utf-8", "replace"))
-        return [m[1] for m in re.finditer(r"(?m)^\s*Exec\w+\s*=[ \t]*(\S.*)$", text)]
+        text = re.sub(r"\\\r?\n[ \t]*", " ", self.disk.read(path).decode("utf-8", "replace"))
+        return [m[1] for m in re.finditer(r"(?m)^[ \t]*Exec\w+[ \t]*=[ \t]*(\S.*)$", text)]
 
     def units(self, dirs, kind, home=None, linger=None):
         main, drop, wanted, timers = {}, {}, set(), {}
@@ -183,7 +185,7 @@ class Check:
         wanted |= {template(n) for n in wanted}
         for n in real:
             if n.endswith((".timer", ".path", ".socket")) and n in wanted:
-                try: m = re.search(r"(?m)^\s*(?:Unit|Service)\s*=\s*(\S+)", self.disk.read(real[n]).decode("utf-8", "replace"))
+                try: m = re.search(r"(?m)^[ \t]*(?:Unit|Service)[ \t]*=[ \t]*(\S+)", self.disk.read(real[n]).decode("utf-8", "replace"))
                 except OSError: m = None
                 timers[m[1] if m else n.rsplit(".", 1)[0] + ".service"] = n
         when = "부팅 때" if home is None and kind == "시스템" else "부팅 때(linger)" if linger else "로그인할 때"
@@ -198,7 +200,7 @@ class Check:
             if not settings: continue
             if n in real and settings[0]["origin"] != PKG and len(main[n]) > 1 and self.origin(main[n][1])["origin"] in (PKG, MOD): settings[0]["note"] = f"{main[n][1]} 대신 쓰임"
             if settings[0]["path"].startswith("/run/systemd/generator"): settings[0]["note"] = "부팅할 때마다 새로 만들어짐"
-            starts = when if n in wanted else f"{timers[n]}가 부름" if n in timers else when if n not in real else "직접 연결 없음"
+            starts = when if n in wanted else f"{timers[n]}가 부름" if n in timers else when if n not in real else "켜는 링크 없음, 다른 유닛이 부를 수 있음"
             self.items.append({"name": n, "kind": kind, "starts": starts, "settings": settings, "runs": list({r["path"]: r for r in runs}.values())})
 
     def script(self, kind, path, starts): self.items.append({"name": path, "kind": kind, "starts": starts, "settings": [], "runs": [self.origin(path)]})
@@ -214,7 +216,17 @@ class Check:
             runs += self.command(f[-1], None, o["origin"] == PKG, shell=True)
         self.items.append({"name": path, "kind": "cron", "starts": "정해진 때", "settings": [o], "runs": list({r["path"]: r for r in runs}.values())})
 
+    def wrong_place(self):
+        """Why the files seen here are not the ones this machine booted from, or None. A container has its own, tidy package database: checking it would report a whole host as normal."""
+        if self.disk.root: return None if self.disk.isfile("/etc/passwd") else "서버의 디스크로 보이지 않음(/etc/passwd가 없음)"
+        if not os.path.isdir("/run/systemd/system"): return "이 파일 시스템에서 systemd가 돌고 있지 않음. 컨테이너 안이라면 호스트를 본 것이 아님"
+        try: a, b = os.stat("/"), os.stat("/proc/1/root/")
+        except OSError: return None      # only root may compare; the test above still holds
+        return None if (a.st_dev, a.st_ino) == (b.st_dev, b.st_ino) else "호스트가 아니라 컨테이너 안에서 실행됨"
+
     def run(self):
+        why = self.wrong_place()
+        if why: self.items.append({"name": self.disk.root or "/", "kind": "점검 위치", "starts": "모름", "settings": [{"path": self.disk.root or "/", "origin": UNK, "note": why, "modified": ""}], "runs": []}); return self.items
         self.units(SYSTEM, "시스템"); self.units(USER, "모든 사용자")
         homes = {}
         try: rows = [l.split(":") for l in self.disk.read("/etc/passwd").decode("utf-8", "replace").splitlines()]
@@ -265,13 +277,14 @@ def main():
     a.add_argument("--root", default="/", help="mounted copy of another server's disk"); a.add_argument("--all", action="store_true", help="also list items that are fully package-owned"); a.add_argument("--json", action="store_true")
     o = a.parse_args(); c = Check(o.root); items = c.run(); s = summary(items)
     if o.json: print(json.dumps({"summary": s, "items": [i for i in items if o.all or not classes(i) <= {PKG}]})); return status(items)
+    # The totals come first: Run Command cuts long output at the end.
+    print(f"자동 실행 항목 {s['전체']}개 · 모두 패키지 소속 {s[PKG]} · 패키지 밖 {s[OUT]} · 내용이 바뀜 {s[MOD]} · 확인 불가 {s[UNK]}\n한 항목이 여러 칸에 들어갈 수 있습니다. '패키지 밖'은 악성이라는 뜻이 아니라 누가 넣었는지 물어볼 목록입니다.\n")
     if os.geteuid(): print("주의: root가 아니라서 읽지 못하는 곳이 있습니다. 그런 곳은 '확인 불가'입니다.\n")
     for i in sorted(items, key=lambda i: (min([UNK, MOD, OUT, PKG].index(x) for x in classes(i) or {PKG}), i["kind"], i["name"])):
         if classes(i) <= {PKG} and not o.all: continue
         print(show(f"{i['name']}  [{i['kind']}, {i['starts']}]"))
         for label, fs in (("설정", i["settings"]), ("실행", i["runs"])):
             for f in fs: print(show(f"  {label}  {f['origin']:<6}  {f['path']}" + (f"  {f['modified']}" if f["modified"] and f["origin"] != PKG else "") + (f"  ({f['note']})" if f["note"] else "")))
-    print(f"\n자동 실행 항목 {s['전체']}개 · 모두 패키지 소속 {s[PKG]} · 패키지 밖 {s[OUT]} · 내용이 바뀜 {s[MOD]} · 확인 불가 {s[UNK]}\n한 항목이 여러 칸에 들어갈 수 있습니다. '패키지 밖'은 악성이라는 뜻이 아니라 누가 넣었는지 물어볼 목록입니다.")
     return status(items)
 
 

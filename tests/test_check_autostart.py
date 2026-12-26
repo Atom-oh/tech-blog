@@ -87,11 +87,16 @@ class CheckAutostart(unittest.TestCase):
         self.assertEqual(i["a.service"]["settings"][0]["origin"], OUT); self.assertNotIn("m.service", i)
 
     def test_hostile_names_and_files_cannot_hang_crash_or_repaint_the_report(self):
-        d = self.root / "etc/systemd/system"; d.mkdir(parents=True); os.mkfifo(d / "pipe.service"); self.put("/etc/systemd/system/big.service", "#" * (1 << 21)); self.put("/etc/systemd/system/ok.service", UNIT.format("/opt/x")); self.put("/opt/x", "x")
+        d = self.root / "etc/systemd/system"; d.mkdir(parents=True); os.mkfifo(d / "pipe.service"); self.put("/etc/systemd/system/big.service", "#" * (1 << 21)); self.put("/etc/systemd/system/lines.service", "\n" * ((1 << 20) - 1)); self.put("/etc/systemd/system/ok.service", UNIT.format("/opt/x")); self.put("/opt/x", "x")
         self.put("/etc/systemd/system/\x1b[2Jz\u202e.service", UNIT.format("/opt/x")); Path(os.fsdecode(os.fsencode(d) + b"/bad\xff.service")).write_text(UNIT.format("/opt/x")); i = self.check()
         self.assertEqual({f["origin"] for f in i["pipe.service"]["settings"]}, {UNK}); self.assertIn(UNK, {f["origin"] for f in i["big.service"]["settings"]}); self.assertIn("ok.service", i)
         r = subprocess.run([sys.executable, "-I", str(SCRIPT), "--root", str(self.root)], env={**os.environ, "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}"}, capture_output=True, text=True, timeout=60)
         self.assertEqual(r.returncode, 10, r.stderr); self.assertNotIn("\x1b", r.stdout); self.assertNotIn("\u202e", r.stdout); self.assertIn("\\x1b[2Jz\\u202e.service", r.stdout); self.assertIn("bad\\udcff.service", r.stdout)
+
+    def test_a_container_or_an_empty_mount_is_not_reported_as_a_normal_server(self):
+        code = "import importlib.util,json,os,sys;s=importlib.util.spec_from_file_location('c',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);m.os.path.isdir=lambda p:False;c=m.Check('/');i=c.run();print(json.dumps([m.status(i),m.summary(i)]))"
+        r = subprocess.run([sys.executable, "-B", "-c", code, str(SCRIPT)], capture_output=True, text=True, timeout=60); code, s = json.loads(r.stdout); self.assertEqual((code, s[UNK], s[PKG]), (30, 1, 0))
+        (self.root / "etc/passwd").unlink(); i = self.check(); self.assertEqual((self.code, self.summary[UNK], len(i)), (30, 1, 1))
 
     def test_text_output_never_says_malicious_and_nothing_is_written(self):
         self.put("/etc/systemd/system/a.service", UNIT.format("/opt/x")); self.check(); before = sorted((str(p), p.lstat().st_mtime_ns) for p in self.root.rglob("*"))
