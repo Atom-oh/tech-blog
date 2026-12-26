@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 486" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>인터넷을 막은 서버에 남은 길</title><desc>인터넷을 막은 서버에서 웹 접속(443), 다른 DNS 서버(53), HTTPS로 감싼 DNS(443)는 보안 그룹에서 막힌다. VPC 기본 DNS로 가는 조회는 보안 그룹을 거치지 않고 Route 53 VPC Resolver로 가며, Resolver가 도메인 주인의 DNS 서버에 이름 전체를 전달한다.</desc><rect width="960" height="486" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">인터넷을 막은 서버에 남은 길</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">같은 서버에서 네 가지 길을 확인한 결과</text>
+<rect x="28.0" y="100.0" width="170.0" height="330.0" rx="10" fill="#f1efe9" stroke="#262724" stroke-width="2"/>
+<text x="113.0" y="235.4" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">서버</text>
+<text x="113.0" y="259.2" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">공인 IP 없음</text>
+<text x="113.0" y="283.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">나가는 규칙은</text>
+<text x="113.0" y="306.8" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">VPC 안 443만</text>
+<rect x="410.0" y="100.0" width="24.0" height="214.0" rx="4" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="422.0" y="92.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">보안 그룹</text>
+<text x="214.0" y="132.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">웹 접속</text>
+<text x="214.0" y="154.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">example.com:443</text>
+<path d="M214 166H396" stroke="#a03c1c" stroke-width="2.4" stroke-dasharray="7 6"/>
+<path d="M413 149l18 18M431 149l-18 18" stroke="#a03c1c" stroke-width="5" stroke-linecap="round"/>
+<text x="214.0" y="204.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">다른 DNS 서버</text>
+<text x="214.0" y="226.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">1.1.1.1:53</text>
+<path d="M214 238H396" stroke="#a03c1c" stroke-width="2.4" stroke-dasharray="7 6"/>
+<path d="M413 221l18 18M431 221l-18 18" stroke="#a03c1c" stroke-width="5" stroke-linecap="round"/>
+<text x="214.0" y="276.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">HTTPS로 감싼 DNS</text>
+<text x="214.0" y="298.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">dns.google:443</text>
+<path d="M214 310H396" stroke="#a03c1c" stroke-width="2.4" stroke-dasharray="7 6"/>
+<path d="M413 293l18 18M431 293l-18 18" stroke="#a03c1c" stroke-width="5" stroke-linecap="round"/>
+<text x="456.0" y="214.0" font-size="20" fill="#a03c1c" font-weight="bold" text-anchor="start">막힘</text>
+<text x="214.0" y="366.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">VPC 기본 DNS</text>
+<path d="M200 386L448 386" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M456 386l-10 -6v12z" fill="#2f5f51"/>
+<rect x="462.0" y="340.0" width="200.0" height="92.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="562.0" y="379.9" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">Route 53</text>
+<text x="562.0" y="405.1" font-size="18" fill="#262724" font-weight="normal" text-anchor="middle">VPC Resolver</text>
+<path d="M664 386L718 386" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M726 386l-10 -6v12z" fill="#2f5f51"/>
+<rect x="732.0" y="340.0" width="200.0" height="92.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="832.0" y="379.9" font-size="18" fill="#7a5a00" font-weight="bold" text-anchor="middle">도메인 주인의</text>
+<text x="832.0" y="405.1" font-size="18" fill="#262724" font-weight="normal" text-anchor="middle">DNS 서버</text>
+<text x="695.0" y="462.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">물어본 이름 전체가 그대로 전달됨</text>
+</svg>

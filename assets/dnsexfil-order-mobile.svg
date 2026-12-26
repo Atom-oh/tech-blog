@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 668" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>규칙 순서에 따라 달라지는 결과</title><desc>경고 규칙이 앞이면 조회는 경고만 남기고 통과해 뒤의 차단 규칙에 닿지 않는다(막음 0/90). 차단 규칙이 앞이면 막힌다(막음 90/90).</desc><rect width="360" height="668" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">규칙 순서에 따라 달라지는 결과</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">같은 이름, 같은 규칙 두 개, 순서만 바꿈</text>
+<text x="180.0" y="90.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">경고가 앞</text>
+<rect x="8.0" y="102.0" width="344.0" height="58.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="180.0" y="137.1" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">1. ALERT: 일치, 여기서 끝</text>
+<path d="M180.0 162L180.0 180" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M180.0 188l-6 -10h12z" fill="#a03c1c"/>
+<rect x="8.0" y="192.0" width="344.0" height="70.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="180.0" y="221.2" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">통과함</text>
+<text x="180.0" y="245.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">막음 0/90</text>
+<rect x="8.0" y="290.0" width="344.0" height="58.0" rx="10" fill="#eceae3" stroke="#deded6" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="180.0" y="313.6" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">2. BLOCK</text>
+<text x="180.0" y="336.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">닿지 않음</text>
+<text x="180.0" y="392.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">차단이 앞</text>
+<rect x="8.0" y="404.0" width="344.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="439.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">1. BLOCK: 일치, 여기서 끝</text>
+<path d="M180.0 464L180.0 482" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M180.0 490l-6 -10h12z" fill="#2f5f51"/>
+<rect x="8.0" y="494.0" width="344.0" height="70.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="523.2" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="180.0" y="547.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">90/90</text>
+<rect x="8.0" y="592.0" width="344.0" height="58.0" rx="10" fill="#eceae3" stroke="#deded6" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="180.0" y="615.6" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">2. ALERT</text>
+<text x="180.0" y="638.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">닿지 않음</text>
+</svg>

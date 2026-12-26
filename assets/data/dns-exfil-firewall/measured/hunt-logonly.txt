@@ -1,0 +1,11 @@
+names	lookups	parent
+520	520	my-domain.example
+14	14	edgekey.net
+13	15	amazonaws.com
+12	12	akamaiedge.net
+8	8	fastly.net
+3	3	akadns.net
+3	3	cloudfront.net
+2	2	etsy.com
+2	2	cloudflare.net
+2	2	paypal.com

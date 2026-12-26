@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 476" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>이름 속에 숨은 데이터</title><desc>평소의 조회는 www.example.com이 어디인지 묻는다. 데이터를 실은 조회는 앞부분에 잘게 자른 조각을 넣는다. 도메인 주인의 DNS 서버는 답을 주지 않아도 물어본 이름을 통째로 받는다. 이름은 점과 점 사이 63자, 전체 253자까지다.</desc><rect width="960" height="476" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">이름 속에 숨은 데이터</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">물어보는 이름의 앞부분은 아무 글자나 됩니다</text>
+<text x="28.0" y="116.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">평소의 조회</text>
+<rect x="28.0" y="130.0" width="110.0" height="52.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="83.0" y="162.8" font-size="19" fill="#5f615a" font-weight="bold" text-anchor="middle">www</text>
+<rect x="146.0" y="130.0" width="240.0" height="52.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="266.0" y="162.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">example.com</text>
+<text x="420.0" y="162.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="start">“www의 주소가 어디인가요?”</text>
+<text x="28.0" y="234.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="start">데이터를 실은 조회</text>
+<rect x="28.0" y="248.0" width="220.0" height="52.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="138.0" y="280.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">잘라 낸 조각 1</text>
+<rect x="256.0" y="248.0" width="220.0" height="52.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="366.0" y="280.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">잘라 낸 조각 2</text>
+<rect x="484.0" y="248.0" width="90.0" height="52.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="529.0" y="280.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">조각 3</text>
+<rect x="582.0" y="248.0" width="240.0" height="52.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="702.0" y="280.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">example.com</text>
+<path d="M28 314v12H574v-12" stroke="#a03c1c" stroke-width="2.2" fill="none"/>
+<text x="301.0" y="350.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">묻는 쪽이 마음대로 쓰는 자리</text>
+<path d="M582 314v12H822v-12" stroke="#2f5f51" stroke-width="2.2" fill="none"/>
+<text x="702.0" y="350.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">이름을 받아 보는 주인</text>
+<rect x="28.0" y="378.0" width="904.0" height="76.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="48.0" y="409.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">답이 “없는 이름”이어도 조각은 이미 도착했습니다.</text>
+<text x="48.0" y="437.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">점과 점 사이는 63자, 이름 전체는 253자까지입니다(RFC 1035).</text>
+</svg>

@@ -1,0 +1,5 @@
+web https://example.com blocked
+vpc-dns example.com ok
+other-dns-udp 1.1.1.1:53 blocked
+other-dns-tcp 1.1.1.1:53 blocked
+doh dns.google:443 blocked
