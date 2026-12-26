@@ -1,6 +1,6 @@
 ---
 title: "재시작해도 하던 일을 잇는 CRD와 controller"
-date: 2026-12-25
+date: 2026-12-26
 description: "Spot 회수 정책을 CRD로 선언하고, 회수 처리를 절반쯤 했을 때 제어기를 강제로 죽여 남은 일을 이어받는지 쟀습니다. 진행 상태를 메모리에 둔 제어기와 status에 먼저 적은 제어기를 비교합니다."
 tags: kubernetes, eks, crd, controller, karpenter, spot
 ---
@@ -231,7 +231,7 @@ G는 통지 후 40~54초에 Pod가 6개였습니다. 6개는 초당 600건까지
 
 **리더가 갑자기 죽으면 바로 이어받지 못합니다.** 두 제어기 모두 2개를 띄우고 Lease를 가진 하나만 일합니다. [Kubernetes: Leases](https://kubernetes.io/docs/concepts/architecture/leases/) Lease 기간은 둘 다 8초로 같지만 이어받는 데 G는 0.29~1.14초, P는 7.5~10.25초가 걸렸습니다(추가 시험 포함). G는 Lease에 Pod 이름을 적으므로, 같은 Pod에서 되살아난 프로세스가 자기 Lease를 바로 다시 씁니다. controller-runtime으로 만든 P는 프로세스마다 새 이름을 쓰므로 Lease가 만료되기를 기다립니다. G가 빨리 이어받은 것은 장점이 아니었습니다. 잘못된 판단을 더 빨리 했을 뿐입니다. P의 몇 초는 이 정책의 마감인 55초 안에서 감당할 수 있었습니다.
 
-**Pod가 준비됐다고 요청이 가지는 않습니다.** 추가 시험에서 Pod마다 처리 중인 요청 수를 1초마다 적었습니다. G의 3회 모두 새 자리가 열린 뒤 Ready Pod는 9개가 됐는데 **3개만 요청을 받고 새 Pod 6개는 하나도 받지 못했습니다.** 부하 생성기는 HTTP 연결을 계속 재사용하고, 기본 Service는 연결을 **맺을 때만** 대상을 고릅니다. 그래서 Pod 수를 회복한 뒤에도 측정이 끝날 때까지 실패가 이어졌습니다. 같은 조건의 P는 3회 모두 새 Pod도 요청을 받았고 실패가 없었습니다. [2편](../eks-locality-network-cost/#skew)의 kube-proxy 경로에서도 늘어난 Pod가 요청을 받지 못했습니다. 추가 시험에서 왜 G만 쏠림이 굳었는지는 재지 않았습니다. 재시작 없는 P의 1회차에서 정리 뒤에 실패가 이어진 것도 같은 모양이지만, 그 회차에는 Pod별 기록이 없어 같은 원인이라고 확정하지 못합니다. 1편의 예매 앱은 Istio가 요청마다 대상을 고르는 구성이라 조건이 다릅니다. 메시 없이 연결을 오래 유지하는 클라이언트를 쓴다면 연결 수명을 제한해야 합니다.
+**Pod가 준비됐다고 요청이 가지는 않습니다.** 추가 시험에서 Pod마다 처리 중인 요청 수를 1초마다 적었습니다. G의 3회 모두 새 자리가 열린 뒤 Ready Pod는 9개가 됐는데 **3개만 요청을 받고 새 Pod 6개는 하나도 받지 못했습니다.** 부하 생성기는 HTTP 연결을 계속 재사용하고, 기본 Service는 연결을 **맺을 때만** 대상을 고릅니다. 그래서 Pod 수를 회복한 뒤에도 측정이 끝날 때까지 실패가 이어졌습니다. 같은 조건의 P는 3회 모두 새 Pod도 요청을 받았고 실패가 없었습니다. [2편](../eks-locality-network-cost/#skew)의 kube-proxy 경로에서도 늘어난 Pod가 요청을 받지 못했습니다. [3편](../eks-scaling-signals/#reader)에서 새로 늘린 Aurora reader도 이미 맺은 연결을 계속 쓰는 클라이언트에게서는 조회를 한 건도 받지 못했습니다. 추가 시험에서 왜 G만 쏠림이 굳었는지는 재지 않았습니다. 재시작 없는 P의 1회차에서 정리 뒤에 실패가 이어진 것도 같은 모양이지만, 그 회차에는 Pod별 기록이 없어 같은 원인이라고 확정하지 못합니다. 1편의 예매 앱은 Istio가 요청마다 대상을 고르는 구성이라 조건이 다릅니다. 메시 없이 연결을 오래 유지하는 클라이언트를 쓴다면 연결 수명을 제한해야 합니다.
 
 <h2 id="when">8. CRD와 controller가 필요한 때</h2>
 
@@ -288,3 +288,4 @@ python3 run.py more         # 추가 시험 6회
 - [Amazon EC2: Spot 인스턴스 중단 통지](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html)
 - [1편: 앱 전체를 Spot으로 운영하는 EKS의 안정성](../eks-all-spot-stability/)
 - [2편: EKS 같은 AZ 라우팅의 비용 절감과 대가](../eks-locality-network-cost/)
+- [3편: EKS 증설 신호와 병목: CPU, DB 연결, 검색 노드](../eks-scaling-signals/)

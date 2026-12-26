@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
+<title>CPU 신호와 처리 중 요청 신호의 증설</title>
+<desc>CPU 70%: 필요한 Pod 수 변화 -23초 3개, 34초 5개, 65초 7개, 139초 6개. 나쁜 요청 6,056건. 처리 중 요청: 필요한 Pod 수 변화 -23초 3개, 5초 6개, 20초 10개, 80초 7개, 94초 5개, 110초 6개, 170초 5개, 185초 8개. 나쁜 요청 709건.</desc>
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6690"/></marker></defs>
+<rect width="960" height="330" rx="16" fill="#faf9f6"/>
+<text x="24" y="34" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">부하를 세 배로 올린 뒤 3분</text>
+<text x="24" y="56" font-size="15" fill="#55574f" text-anchor="start">선: HPA가 정한 Pod 수. 막대: 5초마다 나쁜 요청의 비율(%). 1회차</text>
+<rect x="24" y="76" width="444" height="236" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="38" y="100" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">CPU 70%</text>
+<text x="454" y="100" font-size="15" fill="#b44824" font-weight="bold" text-anchor="end">나쁜 요청 6,056건</text>
+<rect x="98.1" y="172.103" width="8.9" height="111.897" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="108" y="121.158" width="8.9" height="162.842" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="117.9" y="120" width="8.9" height="164" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="127.8" y="120.244" width="8.9" height="163.756" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="137.7" y="120" width="8.9" height="164" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="147.6" y="120" width="8.9" height="164" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="157.5" y="120" width="8.9" height="164" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="167.4" y="187.783" width="8.9" height="96.2167" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="177.3" y="175.161" width="8.9" height="108.839" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="187.2" y="194.945" width="8.9" height="89.055" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="197.1" y="235.004" width="8.9" height="48.9959" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="207" y="269.895" width="8.9" height="14.105" rx="1" fill="#cf7a58" stroke="none" />
+<text x="54" y="288" font-size="14" fill="#55574f" text-anchor="end">0</text>
+<text x="54" y="206" font-size="14" fill="#55574f" text-anchor="end">50</text>
+<text x="54" y="124" font-size="14" fill="#55574f" text-anchor="end">100</text>
+<line x1="58" y1="284" x2="454" y2="284" stroke="#a9aba3" stroke-width="1"/>
+<polyline points="58.0,243.0 165.7,243.0 165.7,215.7 226.5,215.7 226.5,188.3 373.6,188.3 373.6,202.0 454.0,202.0 454.0,202.0" fill="none" stroke="#fff" stroke-width="6"/>
+<polyline points="58.0,243.0 165.7,243.0 165.7,215.7 226.5,215.7 226.5,188.3 373.6,188.3 373.6,202.0 454.0,202.0 454.0,202.0" fill="none" stroke="#b44824" stroke-width="2.5"/>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="61" y="237" font-size="14" fill="#b44824" font-weight="bold" text-anchor="start">3개</text>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="168.712" y="209.667" font-size="14" fill="#b44824" font-weight="bold" text-anchor="start">5개</text>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="229.498" y="182.333" font-size="14" fill="#b44824" font-weight="bold" text-anchor="start">7개</text>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="376.612" y="196" font-size="14" fill="#b44824" font-weight="bold" text-anchor="start">6개</text>
+<line x1="97.6" y1="284" x2="97.6" y2="120" stroke="#55574f" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="97.6" y="302" font-size="14" fill="#55574f" text-anchor="middle">0초</text>
+<text x="216.4" y="302" font-size="14" fill="#55574f" text-anchor="middle">60초</text>
+<text x="335.2" y="302" font-size="14" fill="#55574f" text-anchor="middle">120초</text>
+<text x="454" y="302" font-size="14" fill="#55574f" text-anchor="end">180초</text>
+<rect x="492" y="76" width="444" height="236" rx="8" fill="#fff" stroke="#a9aba3" />
+<text x="506" y="100" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">처리 중 요청</text>
+<text x="922" y="100" font-size="15" fill="#2f6690" font-weight="bold" text-anchor="end">나쁜 요청 709건</text>
+<rect x="566.1" y="203.514" width="8.9" height="80.4862" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="576" y="195.32" width="8.9" height="88.6798" rx="1" fill="#cf7a58" stroke="none" />
+<rect x="764.1" y="282.763" width="8.9" height="1.2368" rx="1" fill="#cf7a58" stroke="none" />
+<text x="522" y="288" font-size="14" fill="#55574f" text-anchor="end">0</text>
+<text x="522" y="206" font-size="14" fill="#55574f" text-anchor="end">50</text>
+<text x="522" y="124" font-size="14" fill="#55574f" text-anchor="end">100</text>
+<line x1="526" y1="284" x2="922" y2="284" stroke="#a9aba3" stroke-width="1"/>
+<polyline points="526.0,243.0 574.7,243.0 574.7,202.0 605.2,202.0 605.2,147.3 725.0,147.3 725.0,188.3 752.7,188.3 752.7,215.7 783.0,215.7 783.0,202.0 903.0,202.0 903.0,215.7 922.0,215.7 922.0,215.7" fill="none" stroke="#fff" stroke-width="6"/>
+<polyline points="526.0,243.0 574.7,243.0 574.7,202.0 605.2,202.0 605.2,147.3 725.0,147.3 725.0,188.3 752.7,188.3 752.7,215.7 783.0,215.7 783.0,202.0 903.0,202.0 903.0,215.7 922.0,215.7 922.0,215.7" fill="none" stroke="#2f6690" stroke-width="2.5"/>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="529" y="237" font-size="14" fill="#2f6690" font-weight="bold" text-anchor="start">3개</text>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="577.708" y="196" font-size="14" fill="#2f6690" font-weight="bold" text-anchor="start">6개</text>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="608.2" y="141.333" font-size="14" fill="#2f6690" font-weight="bold" text-anchor="start">10개</text>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="727.99" y="182.333" font-size="14" fill="#2f6690" font-weight="bold" text-anchor="start">7개</text>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="755.71" y="209.667" font-size="14" fill="#2f6690" font-weight="bold" text-anchor="start">5개</text>
+<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" x="786.004" y="196" font-size="14" fill="#2f6690" font-weight="bold" text-anchor="start">6개</text>
+<line x1="565.6" y1="284" x2="565.6" y2="120" stroke="#55574f" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="565.6" y="302" font-size="14" fill="#55574f" text-anchor="middle">0초</text>
+<text x="684.4" y="302" font-size="14" fill="#55574f" text-anchor="middle">60초</text>
+<text x="803.2" y="302" font-size="14" fill="#55574f" text-anchor="middle">120초</text>
+<text x="922" y="302" font-size="14" fill="#55574f" text-anchor="end">180초</text>
+</svg>
