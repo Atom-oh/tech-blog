@@ -1,0 +1,115 @@
+작업 터미널의 기록에서 옮긴 출력입니다. 스크립트가 파일로 저장한 것이 아니며, 필요한 줄만 골랐습니다. 시각은 명령이 끝난 때입니다.
+
+== AL2023 정상 서버의 버전 (2026-12-26T03:42:43Z)
+package cronie is not installed
+at-3.1.23-6.amzn2023.0.2.aarch64
+systemd-252.23-16.amzn2023.aarch64
+rpm-4.16.1.3-29.amzn2023.0.10.aarch64
+dracut-102-3.amzn2023.0.4.aarch64
+amazon-guardduty-agent-1.17-4.aarch64
+systemd 252 (252.23-16.amzn2023)
+Python 3.9.25
+bash-5.2.15-1.amzn2023.0.2.aarch64
+bash-5.2.15-1.amzn2023.0.2.aarch64
+
+== Bottlerocket 호스트에 있는 프로그램. 빈칸은 없음 (2026-12-26T03:49:30Z)
+rpm: 
+crond: 
+atd: 
+bash: 
+sh: /.bottlerocket/rootfs/usr/bin/sh
+brush: /.bottlerocket/rootfs/usr/bin/brush
+python3: 
+touch: /.bottlerocket/rootfs/usr/bin/touch
+date: /.bottlerocket/rootfs/usr/bin/date
+tee: /.bottlerocket/rootfs/usr/bin/tee
+loginctl: /.bottlerocket/rootfs/usr/bin/loginctl
+systemctl: /.bottlerocket/rootfs/usr/bin/systemctl
+systemd-run: /.bottlerocket/rootfs/usr/bin/systemd-run
+cat: /.bottlerocket/rootfs/usr/bin/cat
+systemd: /.bottlerocket/rootfs/usr/lib/systemd/systemd
+
+== Bottlerocket 호스트의 /home, /root, /etc/passwd, 사용자 유닛 폴더, 연결된 디스크
+/.bottlerocket/rootfs/home:
+
+/.bottlerocket/rootfs/root:
+root:x:0:0:Super User:/root:/usr/sbin/nologin
+nobody:x:65534:65534:Kernel Overflow User:/:/usr/sbin/nologin
+chrony:x:982:982:chrony user:/:/usr/sbin/nologin
+dbus:x:81:81::/:/usr/sbin/nologin
+systemd-network:x:981:981:systemd Network Management:/:/usr/sbin/nologin
+systemd-resolve:x:980:980:systemd Resolver:/:/usr/sbin/nologin
+tss:x:59:59::/:/usr/sbin/nologin
+ls: cannot access '/.bottlerocket/rootfs/usr/lib/systemd/user': No such file or directory
+261
+/dev/root / erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+tmpfs /etc tmpfs rw,context=system_u:object_r:etc_t:s0,nosuid,nodev,noexec,noatime,mode=755 0 0
+/dev/nvme1n1p1 /local xfs rw,seclabel,nosuid,nodev,noatime,attr2,inode64,logbufs=8,logbsize=32k,sunit=8,swidth=8,noquota 0 0
+/dev/nvme1n1p1 /mnt xfs rw,seclabel,nosuid,nodev,noatime,attr2,inode64,logbufs=8,logbsize=32k,sunit=8,swidth=8,noquota 0 0
+/dev/nvme1n1p1 /opt xfs rw,seclabel,nosuid,nodev,noatime,attr2,inode64,logbufs=8,logbsize=32k,sunit=8,swidth=8,noquota 0 0
+/dev/nvme1n1p1 /var xfs rw,seclabel,nosuid,nodev,noatime,attr2,inode64,logbufs=8,logbsize=32k,sunit=8,swidth=8,noquota 0 0
+
+== 서버 여러 대에 보낸 첫 시험, 스크립트를 고치기 전 (2026-12-26T04:02:40Z). 답 없음은 출력이 잘려 요약 줄이 없었던 서버.
+<R1>	10	자동 실행 항목 349개 · 모두 패키지 소속 344 · 패키지 밖 5 · 내용이 바뀜 0 · 확인 불가 0
+<A5>	10	답 없음
+<R5>	10	자동 실행 항목 349개 · 모두 패키지 소속 344 · 패키지 밖 5 · 내용이 바뀜 0 · 확인 불가 0
+<A3>	10	답 없음
+<S3>	0	자동 실행 항목 5개 · 모두 패키지 소속 5 · 패키지 밖 0 · 내용이 바뀜 0 · 확인 불가 0
+<R3>	10	자동 실행 항목 349개 · 모두 패키지 소속 344 · 패키지 밖 5 · 내용이 바뀜 0 · 확인 불가 0
+<S2>	0	자동 실행 항목 5개 · 모두 패키지 소속 5 · 패키지 밖 0 · 내용이 바뀜 0 · 확인 불가 0
+<S4>	0	자동 실행 항목 5개 · 모두 패키지 소속 5 · 패키지 밖 0 · 내용이 바뀜 0 · 확인 불가 0
+<A2>	10	답 없음
+<R4>	10	자동 실행 항목 349개 · 모두 패키지 소속 344 · 패키지 밖 5 · 내용이 바뀜 0 · 확인 불가 0
+<B1>	0	자동 실행 항목 5개 · 모두 패키지 소속 5 · 패키지 밖 0 · 내용이 바뀜 0 · 확인 불가 0
+<A1>	10	답 없음
+<A4>	10	답 없음
+<R2>	10	자동 실행 항목 349개 · 모두 패키지 소속 344 · 패키지 밖 5 · 내용이 바뀜 0 · 확인 불가 0
+<C1>	10	자동 실행 항목 355개 · 모두 패키지 소속 346 · 패키지 밖 8 · 내용이 바뀜 1 · 확인 불가 0
+<S1>	0	자동 실행 항목 5개 · 모두 패키지 소속 5 · 패키지 밖 0 · 내용이 바뀜 0 · 확인 불가 0
+<S5>	0	자동 실행 항목 5개 · 모두 패키지 소속 5 · 패키지 밖 0 · 내용이 바뀜 0 · 확인 불가 0
+
+== 고친 뒤 A2에서 본문 명령 (2026-12-26T04:11:54Z): check-autostart.py | head -3, sudo cat 사용자 유닛
+자동 실행 항목 369개 · 모두 패키지 소속 343 · 패키지 밖 23 · 내용이 바뀜 4 · 확인 불가 0
+한 항목이 여러 칸에 들어갈 수 있습니다. '패키지 밖'은 악성이라는 뜻이 아니라 누가 넣었는지 물어볼 목록입니다.
+
+[Unit]
+Description=Lab P3
+[Service]
+ExecStart=%h/.local/bin/lab-p3
+[Install]
+WantedBy=default.target
+
+== 같은 때 B1에서 본문 명령: apiclient get settings.host-containers settings.bootstrap-containers settings.bootstrap-commands
+{
+  "settings": {
+    "host-containers": {
+      "admin": {
+        "enabled": true,
+        "source": "<AWS_ACCOUNT>.dkr.ecr.ap-northeast-2.amazonaws.com/bottlerocket-admin:v0.21.9",
+        "superpowered": true,
+        "user-data": "<생략>"
+      },
+      "amazon-guardduty-agent": {
+        "enabled": true,
+        "source": "<AWS_ACCOUNT>.dkr.ecr.ap-northeast-2.amazonaws.com/aws-guardduty-agent-ecs-ec2:v1.17.4-ecs_ec2_arm64",
+        "superpowered": true
+      },
+      "control": {
+        "enabled": true,
+        "source": "<AWS_ACCOUNT>.dkr.ecr.ap-northeast-2.amazonaws.com/bottlerocket-control:v0.21.9",
+        "superpowered": false
+      },
+      "lab-d": {
+        "enabled": true,
+        "source": "<AWS_ACCOUNT>.dkr.ecr.ap-northeast-2.amazonaws.com/bottlerocket-admin:v0.21.9",
+        "superpowered": false
+      }
+    }
+  }
+}
+
+== 증거 스냅샷: A1에서 본문의 create-snapshots에 --tag-specifications와 --query만 더해 실행 (2026-12-26T04:02:17Z)
+snap <snap-ID>
+
+== 디스크 사본을 연결한 명령(R1). 결과는 check-offline-A1.txt
+mkdir -p /mnt/evidence; mount -o ro,nouuid,norecovery,nosuid,nodev,noexec /dev/$D /mnt/evidence

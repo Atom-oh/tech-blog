@@ -10,7 +10,7 @@ tags: security, linux, ec2, eks
 
 <p class="lead">서버에 <code>system-update</code>라는 서비스가 있습니다. 이름은 그럴듯한데 설치한 기억이 없습니다. 백신은 이상이 없다고 합니다. <strong>지워도 될까요?</strong> 답은 "아직 지우지 마세요"입니다. 누가 넣었는지부터 확인해야 합니다. 내가 설치하지 않았는데 재부팅해도 다시 실행되는 프로그램을 찾는 방법을, 정답을 아는 서버로 재 봤습니다. 숫자는 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 설정 파일과 실행 파일의 출처를 둘 다 물어보세요</strong><code>systemctl</code> 목록에는 이름만 나오고, 사용자 서비스와 cron은 아예 나오지 않았습니다. 패키지 검사로 유명한 <code>rpm -Va</code>는 새로 추가된 파일을 말해 주지 않아 12개 중 10개를 놓쳤습니다. 자동 실행 경로의 파일마다 <strong>"어느 패키지가 넣었나"와 "내용이 그대로인가"</strong>를 함께 물으면 12개를 모두 찾았습니다. 다만 <strong>패키지 밖이라고 악성은 아닙니다.</strong> 정상 EKS 노드에서는 <code>kubelet</code>도 패키지 밖이었습니다. 바로 점검하려면 <a href="#check">점검 방법</a>으로, 이미 찾았다면 <a href="#found">지우기 전에 할 일</a>로 가세요.</div>
+<div class="callout warn"><strong>먼저 결론: 설정 파일과 실행 파일의 출처를 둘 다 물어보세요</strong><code>systemctl</code> 목록에는 이름만 나오고, 사용자 서비스와 cron은 아예 나오지 않았습니다. 패키지 검사로 유명한 <code>rpm -Va</code>는 새로 추가된 파일을 말해 주지 않아 12개 중 10개를 놓쳤습니다. 자동 실행 경로의 파일마다 <strong>"어느 패키지가 넣었나"와 "내용이 그대로인가"</strong>를 함께 물으면 12개를 모두 찾았습니다. 다만 <strong>패키지 밖이라고 악성은 아닙니다.</strong> EKS용 AMI에서는 노드의 핵심인 <code>kubelet</code>도 패키지 밖이었습니다. 바로 점검하려면 <a href="#check">점검 방법</a>으로, 이미 찾았다면 <a href="#found">지우기 전에 할 일</a>로 가세요.</div>
 
 <nav class="toc" markdown="1">
 
@@ -32,7 +32,7 @@ tags: security, linux, ec2, eks
 
 <h2 id="case">1. 사례: 업데이트 서비스처럼 보인 프로그램</h2>
 
-2026년 10월 27일, 한 NixOS 노트북 사용자가 [포럼에 글](https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793)을 올렸습니다. 홈 폴더의 `~/.config/systemd/user/`에 `nix-update`라는 서비스와 타이머가 있는데, 자기가 넣은 것이 아니라는 내용입니다. 글쓴이는 이 서비스가 부르는 12MB짜리 프로그램을 AI의 도움으로 분석해 원격 조종용 백도어라고 판단했습니다. 같은 폴더를 ClamAV로 검사했을 때 감염된 파일은 **0건**이었습니다. 나중에 VirusTotal에 올리자 일부 엔진은 의심스럽다고 답했습니다.
+2026년 10월 27일, 한 NixOS 노트북 사용자가 [포럼에 글](https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793)을 올렸습니다. 홈 폴더의 `~/.config/systemd/user/`에 `nix-update`라는 서비스와 타이머가 있는데, 자기가 넣은 것이 아니라는 내용입니다. 글쓴이는 이 서비스가 부르는 12MB짜리 프로그램을 AI의 도움으로 분석해 원격 조종용 백도어라고 판단했습니다. 그 프로그램이 있던 폴더(`~/.local/share/nix`)를 ClamAV로 검사했을 때 감염된 파일은 **0건**이었습니다. 나중에 VirusTotal에 올리자 일부 엔진은 의심스럽다고 답했습니다.
 
 이 이야기에서 가져올 것은 하나입니다. **이름이 그럴듯하고 백신이 조용해도, 내가 넣지 않은 자동 실행 항목일 수 있습니다.** 나머지는 조심해서 읽어야 합니다. 분석은 글쓴이 한 사람의 것이고, 어떻게 들어왔는지는 밝혀지지 않았습니다. NixOS의 공식 배포가 뚫렸다는 근거도 없습니다.
 
@@ -126,7 +126,7 @@ Amazon Linux 2023(AL2023) 서버 5대에 자동 실행 항목 **12가지**를 �
 
 목록은 343줄이었습니다. `system-update`는 그 안에 있었지만 **의심하라는 표시는 없습니다.** 이름을 보고 "아, 업데이트구나" 하고 지나가기 쉽습니다.
 
-더 큰 문제는 나오지 않는 것들입니다. root로 실행해도 **다른 사용자의 유닛은 나오지 않습니다.** 이 명령은 시스템 유닛만 묻기 때문입니다. cron과 cloud-init 스크립트도 유닛이 아니라서 없습니다. 기존 서비스에 drop-in을 붙이거나 내용을 고친 경우에는 원래 이름만 그대로 보입니다.
+더 큰 문제는 나오지 않는 것들입니다. root로 실행해도 **다른 사용자의 유닛은 나오지 않습니다.** 이 명령은 시스템 유닛만 묻기 때문입니다. cron과 cloud-init(클라우드 서버의 첫 설정을 맡는 프로그램)의 스크립트도 유닛이 아니라서 없습니다. 기존 서비스에 drop-in을 붙이거나 내용을 고친 경우에는 원래 이름만 그대로 보입니다.
 
 ### `rpm -Va`: 고친 것만 말한다
 
@@ -138,13 +138,13 @@ Amazon Linux 2023(AL2023) 서버 5대에 자동 실행 항목 **12가지**를 �
 
 ### 정상 서버와 비교: 폴더 밖은 모른다
 
-같은 AMI로 켠 정상 서버가 있다면 가장 간단하고 빨랐습니다. 하나를 놓쳤는데, 유닛은 그대로 두고 유닛이 부르는 **실행 파일만 고친 경우**입니다. 비교한 폴더 밖의 파일이었습니다. 유닛이 가리키는 파일까지 목록에 넣어야 합니다.
+같은 AMI(서버를 켤 때 쓰는 디스크 이미지)로 켠 정상 서버가 있다면 가장 간단하고 빨랐습니다. 하나를 놓쳤는데, 유닛은 그대로 두고 유닛이 부르는 **실행 파일만 고친 경우**입니다. 비교한 폴더 밖의 파일이었습니다. 유닛이 가리키는 파일까지 목록에 넣어야 합니다.
 
 ### GuardDuty: 조용했지만 실패가 아니다
 
 Runtime Monitoring 에이전트는 심기 전에도, 심고 64분 뒤에도 5대 모두 정상(HEALTHY)이었습니다. 그 시점까지 이 서버들에 대한 경고는 **0건**이었습니다([조회 결과](/assets/data/unpackaged-autostart-services/measured/findings.txt)). 그 뒤는 보지 않았습니다.
 
-[문서](https://docs.aws.amazon.com/guardduty/latest/ug/findings-runtime-monitoring.html)를 보면 이유를 짐작할 수 있습니다. 자동 실행과 관련된 두 경고(`Persistence:Runtime/SensitiveFileModified`, `Persistence:Runtime/SuspiciousCommand`)는 파일이 바뀌었다고 바로 나오지 않습니다. 정상 관리 작업에서도 흔한 일이라, **다른 의심스러운 활동과 이어질 때만** 만든다고 적혀 있습니다. 이 실험의 스크립트는 시각만 적었고 공격 행위를 하지 않았습니다. 그래서 이 결과는 탐지 실패가 아닙니다. 얻을 교훈은 다릅니다. **GuardDuty의 침묵을 "모르는 자동 실행 항목이 없다"로 읽으면 안 됩니다.** 목록을 만드는 일은 따로 해야 합니다.
+[문서](https://docs.aws.amazon.com/guardduty/latest/ug/findings-runtime-monitoring.html)를 보면 이유를 짐작할 수 있습니다. 자동 실행과 관련된 두 경고(`Persistence:Runtime/SensitiveFileModified`, `Persistence:Runtime/SuspiciousCommand`)는 파일이 바뀌었다고 바로 나오지 않습니다. 문서에 따르면 앞의 것은 파일 변경이 **다른 의심스러운 활동과 이어질 때만**, 뒤의 것은 **관련 활동과 맥락이 평소와 다르거나 의심스러울 때만** 만듭니다. 이 실험의 스크립트는 시각만 적었고 공격 행위를 하지 않았습니다. 그래서 이 결과는 탐지 실패가 아닙니다. 얻을 교훈은 다릅니다. **GuardDuty의 침묵을 "모르는 자동 실행 항목이 없다"로 읽으면 안 됩니다.** 목록을 만드는 일은 따로 해야 합니다.
 
 <div class="callout"><strong>확인 문제 1</strong><code>rpm -Va</code>를 실행했더니 자동 실행과 관련된 줄이 하나도 없습니다. 추가된 서비스가 없다고 말해도 될까요?
 <details><summary>답 보기</summary>안 됩니다. 이 명령은 패키지가 넣은 파일의 변경만 봅니다. 새로 추가된 유닛과 스크립트는 기록에 없어서 출력에도 없습니다.</details></div>
@@ -158,26 +158,29 @@ Runtime Monitoring 에이전트는 심기 전에도, 심고 64분 뒤에도 5대
 - **AMI를 만들 때 들어간 것**: `cloud-init-local.service`에 붙은 drop-in
 - **보안 에이전트**: GuardDuty 에이전트의 유닛은 패키지 소속인데 "내용이 바뀜"으로 나왔습니다. 설치된 날 바뀌어 있었고, rpm은 이 파일을 고쳐 쓰는 설정 파일로 표시해 두었습니다. 계정에서 자동으로 설치하는 다른 관리 에이전트의 유닛도 패키지 밖이었습니다.
 
-**EKS 노드에서는 더 많습니다.** EKS용 AL2023 AMI를 클러스터 없이 켜서 보니 364개 중 20개가 나왔습니다(1대). 노드의 핵심인 `kubelet`부터 패키지 밖입니다.
+**EKS 노드에서는 더 많습니다.** EKS용 AL2023 AMI를 클러스터 없이 켜서 보니 364개 중 20개가 나왔습니다(1대). `kubelet`부터 패키지 밖입니다. 결과의 일부입니다.
 
 ```text
-kubelet.service  [시스템, 켜는 링크 없음, 다른 유닛이 부를 수 있음]
+kubelet.service  [시스템, 직접 연결 없음]
   설정  패키지 밖   /etc/systemd/system/kubelet.service  2026-12-20T18:13Z
+  …
   실행  패키지 밖   /usr/bin/kubelet  2026-12-18T17:49Z
 nodeadm-run.service  [시스템, 부팅 때]
   설정  패키지 밖   /etc/systemd/system/nodeadm-run.service  2026-12-20T18:13Z
   실행  패키지 밖   /usr/bin/nodeadm  2026-12-20T18:15Z
 ```
 
+`kubelet`이 부르는 `iptables` 같은 패키지 소속 줄은 `…`로 줄였습니다. "직접 연결 없음"은 부팅 때 켜는 링크가 없어 다른 유닛이 부를 수 있다는 뜻이고, 지금 스크립트는 그렇게 풀어서 보여 줍니다.
+
 AMI를 만드는 쪽에서 rpm이 아니라 파일을 직접 넣었기 때문입니다. 그래서 "패키지 밖이면 삭제" 같은 자동 규칙은 **노드를 망가뜨립니다.**
 
-걸러 내는 가장 쉬운 방법은 **같은 AMI로 막 켠 서버의 결과와 견주는 것**입니다. 양쪽에 똑같이 있으면 AMI나 user data에서 온 것입니다. 단, 그 AMI를 믿을 수 있을 때만 통합니다([8장](#survive)).
+걸러 내는 가장 쉬운 방법은 **같은 AMI로 막 켠 서버의 결과와 견주는 것**입니다. 양쪽에 똑같이 있으면 AMI나 user data(서버를 처음 켤 때 실행하도록 넘기는 설정)에서 온 것입니다. 단, 그 AMI를 믿을 수 있을 때만 통합니다([8장](#survive)).
 
 <h2 id="check">7. 내 서버 점검하기</h2>
 
 ### 서버 한 대
 
-[check-autostart.py](/assets/data/unpackaged-autostart-services/scripts/check-autostart.py)를 내려받아 root로 실행합니다. 읽기만 하고, 아무것도 지우거나 멈추지 않습니다. rpm을 쓰는 배포판용이며 AL2023에서 확인했습니다.
+[check-autostart.py](/assets/data/unpackaged-autostart-services/scripts/check-autostart.py)를 내려받아 root로 실행합니다. 읽기만 하고, 아무것도 지우거나 멈추지 않습니다. rpm을 쓰는 배포판용이고 Python 3.9 이상이 필요합니다. AL2023에서 확인했습니다.
 
 ```bash
 sudo python3 -I check-autostart.py
@@ -205,6 +208,8 @@ lab-p9.service  [시스템, 부팅 때]
   실행  패키지 밖   /opt/lab/lab-p9.sh  2026-12-26T03:55Z
 ```
 
+한 항목이 두 칸에 들어갈 수 있어서 칸을 더하면 369보다 큽니다.
+
 두 조각을 나눠 보는 이유가 여기 있습니다. 첫 항목은 **정상 유닛이 바뀐 파일을 부르는** 경우입니다. 유닛만 봤다면 정상입니다. 마지막 항목은 반대로 **패키지 밖 유닛이 패키지의 `bash`를 부르는** 경우입니다. `ExecStart`의 첫 단어만 보면 정상 프로그램이지만, 실제로 도는 것은 뒤에 적힌 스크립트입니다.
 
 종료 코드는 모두 패키지 소속이면 0, 패키지 밖이나 바뀐 것이 있으면 10, 그런 것은 없고 확인 못 한 것만 있으면 30입니다. root가 아닌 계정으로 실행하면 다른 사용자의 홈 폴더를 읽지 못합니다. 그런 곳은 "없음"이 아니라 **"확인 불가"**로 나옵니다. 실험 서버에서는 17개였습니다.
@@ -212,7 +217,7 @@ lab-p9.service  [시스템, 부팅 때]
 스크립트 없이 사용자 유닛만 빨리 보려면 이렇게 합니다. 둘째 명령은 linger를 켠 사용자를 보여 줍니다.
 
 ```bash
-sudo find /root /home -path '*/systemd/user/*' -type f
+sudo find /root /home -path '*/systemd/user/*' \( -type f -o -type l \)
 ls /var/lib/systemd/linger
 ```
 
@@ -235,13 +240,13 @@ aws ssm list-command-invocations --command-id "$CID" --details --output json |
 
 ### Bottlerocket 노드: 스크립트가 엉뚱한 곳을 봤다
 
-직접 걸린 함정입니다. 위 명령을 Bottlerocket에 보냈더니 처음 만든 스크립트는 이렇게 답했습니다.
+직접 걸린 함정입니다. 위 명령을 Bottlerocket(컨테이너 실행 전용으로 줄인 AWS의 Linux)에 보냈더니 처음 만든 스크립트는 이렇게 답했습니다.
 
 ```text
 자동 실행 항목 5개 · 모두 패키지 소속 5 · 패키지 밖 0 · 내용이 바뀜 0 · 확인 불가 0
 ```
 
-완벽하게 깨끗해 보이지만 틀린 답입니다. Bottlerocket에서 Run Command는 호스트가 아니라 **관리용 컨테이너 안에서** 실행됩니다. 스크립트는 그 컨테이너의 파일만 보고 정상이라고 답한 것입니다. 지금은 systemd가 돌지 않는 곳이면 "확인 불가"와 종료 코드 30으로 답하도록 고쳤습니다. 다른 점검 도구를 쓸 때도 **지금 보고 있는 것이 호스트인지 컨테이너인지** 먼저 확인하세요.
+([터미널 기록](/assets/data/unpackaged-autostart-services/measured/terminal-record.txt)) 완벽하게 깨끗해 보이지만 틀린 답입니다. Bottlerocket에서 Run Command는 호스트가 아니라 **제어용(control) 컨테이너 안에서** 실행됩니다. 스크립트는 그 컨테이너의 파일만 보고 정상이라고 답한 것입니다. 지금은 systemd가 돌지 않는 곳이면 "확인 불가"와 종료 코드 30으로 답하도록 고쳤습니다. 다른 점검 도구를 쓸 때도 **지금 보고 있는 것이 호스트인지 컨테이너인지** 먼저 확인하세요.
 
 Bottlerocket 호스트에는 rpm 기록이 없습니다. 대신 자동으로 켜지는 컨테이너가 설정에 모여 있으니 Session Manager로 접속해 설정을 봅니다.
 
@@ -256,7 +261,7 @@ apiclient get settings.host-containers settings.bootstrap-containers settings.bo
 <figure class="diagram" id="fig-survival">
   <a href="/assets/autostart-survival.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/autostart-survival-mobile.svg" width="360" height="1581">
-    <img class="autostart-figure" src="/assets/autostart-survival.svg" width="960" height="697" loading="lazy" alt="AL2023 시스템 유닛, cron 등 10가지: 로그아웃 해당 없음, 재부팅 다시 실행, 교체 사라짐. AL2023 사용자 서비스, linger 켬: 로그아웃 계속 실행, 재부팅 다시 실행, 교체 사라짐. AL2023 사용자 서비스, linger 끔: 로그아웃 멈춤, 재부팅 로그인하면 실행, 교체 사라짐. AL2023 user data가 만든 서비스: 로그아웃 해당 없음, 재부팅 다시 실행, 교체 다시 생김. Bottlerocket /etc에 넣은 유닛: 로그아웃 해당 없음, 재부팅 사라짐, 교체 사라짐. Bottlerocket /local에 넣은 파일: 로그아웃 해당 없음, 재부팅 파일만 남음, 교체 사라짐. Bottlerocket 설정 API로 켠 컨테이너: 로그아웃 해당 없음, 재부팅 다시 실행, 교체 사라짐. 심은 서버로 구운 AMI로 교체하면 모두 다시 생김. 점검 순서: 1. 출처 확인: 설정과 실행 파일 모두, 점검 스크립트로 목록 만들기. 2. 물어보기: 누가 언제 넣었나, user data, 배포 기록과 대조. 3. 증거 보존: 지우기 전에 스냅샷, 프로세스와 통신도 기록. 4. 격리하고 중지: 파일은 지우지 않기, 다른 서버에도 있는지 확인. 5. 새 서버로 교체: AMI와 user data부터 확인, 자격 증명도 새로 발급.">
+    <img class="autostart-figure" src="/assets/autostart-survival.svg" width="960" height="697" loading="lazy" alt="AL2023 시스템 유닛, cron 등 10가지: 로그아웃 해당 없음, 재부팅 다시 실행, 교체 사라짐. AL2023 사용자 서비스, linger 켬: 로그아웃 계속 실행, 재부팅 다시 실행, 교체 사라짐. AL2023 사용자 서비스, linger 끔: 로그아웃 멈춤, 재부팅 로그인하면 실행, 교체 사라짐. AL2023 user data가 만든 서비스: 로그아웃 해당 없음, 재부팅 다시 실행, 교체 다시 생김. Bottlerocket /etc에 넣은 유닛: 로그아웃 해당 없음, 재부팅 사라짐, 교체 사라짐. Bottlerocket /local에 넣은 파일: 로그아웃 해당 없음, 재부팅 파일만 남음, 교체 사라짐. Bottlerocket 설정 API로 켠 컨테이너: 로그아웃 해당 없음, 재부팅 다시 실행, 교체 사라짐. 심은 서버로 구운 AMI로 교체하면 모두 다시 생김. 점검 순서: 1. 내용 읽기: 실행하지 않고 읽기, 설정과 실행 파일 모두. 2. 물어보기: 누가 언제 넣었나, user data, 배포 기록과 대조. 3. 증거 남기기: 지우기 전에 스냅샷, 통신 중이면 격리 먼저. 4. 격리하고 멈추기: 서비스를 멈춤, 파일은 지우지 않기. 5. 새 서버로 교체: 자격 증명도 새로 발급, 다른 서버에도 있는지 확인.">
   </picture></a>
   <figcaption>"다시 실행"은 새 부팅 번호가 기록에 남았는지로 판정했습니다. 로그아웃은 사용자 서비스에서만 쟀습니다. 순서도는 측정이 아니라 제가 정리한 것입니다. <a href="/assets/autostart-survival.svg">데스크톱 그림 확대</a> · <a href="/assets/autostart-survival-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -265,14 +270,14 @@ apiclient get settings.host-containers settings.bootstrap-containers settings.bo
 
 **Bottlerocket은 다릅니다.** [공식 문서](https://github.com/bottlerocket-os/bottlerocket/blob/develop/SECURITY_FEATURES.md)대로 루트 파일 시스템은 읽기 전용이라 `/usr`에 쓰려고 하자 `Read-only file system` 오류가 났습니다. `/etc`는 메모리에 있어서, 넣은 유닛이 그 자리에서는 실행됐지만 재부팅하자 사라졌습니다. 그렇다고 아무것도 남지 않는 것은 아닙니다. **설정 API로 켠 컨테이너는 재부팅 뒤에도 다시 떴습니다.** Bottlerocket이 원래 제공하는 자동 실행 방법이고, 그래서 7장의 설정 조회가 필요합니다.
 
-cron, 사용자 유닛, 패키지 대조는 Bottlerocket에서 시험하지 않았습니다. 확인한 버전(1.72.0)의 호스트에는 cron과 rpm이 없고, 사용자 유닛 폴더도, 로그인할 수 있는 일반 사용자도 없었습니다.
+cron, 사용자 유닛, 패키지 대조는 Bottlerocket에서 시험하지 않았습니다. 확인한 버전(1.72.0)의 호스트에는 cron과 rpm이 없고, 사용자 유닛 폴더도, 로그인할 수 있는 일반 사용자도 없었습니다([확인한 기록](/assets/data/unpackaged-autostart-services/measured/terminal-record.txt)).
 
 **새 서버로 교체하면 심은 것이 모두 사라졌습니다.** 단, 예외가 두 가지입니다.
 
 - **user data가 만든 것은 다시 생깁니다.** cloud-init으로 만든 정상 서비스가 새 서버 5대에 모두 돌아왔습니다. 시작 템플릿이나 user data에 모르는 내용이 들어갔다면 교체해도 그대로 돌아옵니다.
 - **심은 서버로 AMI를 구우면 따라옵니다.** 그 AMI로 켠 서버 2대에는 12가지가 모두 있었고, 로그인이 필요한 하나를 뺀 11가지가 실행됐습니다.
 
-EKS에서는 하나를 더 봐야 합니다. DaemonSet처럼 **클러스터가 띄우는 것**은 노드를 바꿔도 새 노드에 다시 뜹니다. 이번 실험에는 클러스터가 없어 재지 않았습니다.
+EKS에서는 하나를 더 봐야 합니다. DaemonSet(노드마다 하나씩 띄우는 컨테이너)처럼 **클러스터가 띄우는 것**은 노드를 바꿔도 새 노드에 다시 뜹니다. 이번 실험에는 클러스터가 없어 재지 않았습니다.
 
 <div class="callout"><strong>확인 문제 2</strong>의심스러운 서비스가 있던 노드를 새 노드로 교체했습니다. 끝났을까요?
 <details><summary>답 보기</summary>아직 모릅니다. 새 노드의 AMI와 user data가 깨끗한지, 클러스터의 DaemonSet이 다시 띄우지 않는지 확인해야 합니다. 처음에 어떻게 들어왔는지 모르면 같은 일이 되풀이될 수 있습니다.</details></div>
@@ -288,7 +293,7 @@ systemctl cat system-update.service --no-pager
 sudo cat /home/labon/.config/systemd/user/lab-p3.service
 ```
 
-<div class="callout bad"><strong>상태를 물어보기만 해도 실행될 수 있습니다</strong>다른 사용자의 유닛은 <code>systemctl --user -M 사용자@ status …</code>로도 볼 수 있습니다. 그런데 linger를 끄고 로그아웃한 사용자에게 이 명령을 쓰자, <strong>멈춰 있던 서비스가 실행됐습니다</strong>(서버 5대 모두). 명령이 그 사용자의 systemd를 깨우기 때문으로 보입니다. <code>su - 사용자</code>로 들어가 보는 것도 같은 이유로 피하세요. <code>cat</code>으로 읽거나 점검 스크립트를 쓰면 실행되지 않습니다.</div>
+<div class="callout bad"><strong>상태를 물어보기만 해도 실행될 수 있습니다</strong>다른 사용자의 유닛은 <code>systemctl --user -M 사용자@ status …</code>로도 볼 수 있습니다. 그런데 linger를 끄고 로그아웃한 사용자에게 이 명령을 쓰자, <strong>멈춰 있던 서비스가 실행됐습니다</strong>(서버 5대 모두). 명령이 그 사용자의 systemd를 깨우기 때문으로 보입니다. <code>su - 사용자</code>로 들어가 보는 것도 같은 이유로 피하세요. <code>cat</code>으로 읽었을 때는 실행되지 않았습니다. 점검 스크립트도 파일만 읽고 사용자의 systemd에 묻지 않습니다.</div>
 
 **2. 누가 넣었는지 물어봅니다.** user data, 배포 도구의 기록, 팀의 변경 기록과 견줍니다. 점검 결과의 수정 시각이 단서입니다. 다만 이 시각은 바꿀 수 있어서 증명은 되지 않습니다. 설명이 되면 여기서 끝입니다.
 
@@ -299,7 +304,7 @@ aws ec2 create-snapshots --instance-specification InstanceId=<인스턴스 ID> \
   --description "evidence $(date -u +%FT%TZ)"
 ```
 
-스냅샷에는 디스크만 담깁니다. 지금 도는 프로세스와 통신은 끄면 사라지므로 서버에서 따로 적습니다. root 셸에서 실행합니다.
+스냅샷에는 디스크만 담깁니다. 지금 도는 프로세스와 통신은 끄면 사라지므로 서버에서 따로 적습니다. 아래는 **시스템 서비스용**입니다. root 셸에서 실행합니다.
 
 ```bash
 U=system-update.service; F="/etc/systemd/system/$U /usr/local/bin/system-update"
@@ -313,14 +318,19 @@ stat $F > "$E/stat.txt"; sha256sum $F > "$E/sha256.txt"; cp -a --parents $F "$E/
 
 이 폴더는 서버 밖으로 옮겨 두세요. 스크립트로 만든 서비스라면 `running-program`에는 스크립트가 아니라 `bash`나 마지막에 실행한 프로그램이 담깁니다.
 
-**4. 격리하고 멈춥니다.** 바깥과 통신하고 있다면 3번보다 격리가 먼저입니다. [GuardDuty의 대응 안내](https://docs.aws.amazon.com/guardduty/latest/ug/compromised-ec2.html)는 전용 보안 그룹으로 바꿔 격리하라고 권하면서, **이미 맺어진 연결은 바로 끊기지 않을 수 있다**고 적습니다. 멈출 때는 파일을 남깁니다.
+사용자 서비스에는 이 명령을 그대로 쓸 수 없습니다. 시스템 systemd는 그 유닛을 몰라서 `MainPID`를 0으로 답하고, 실행 중인 프로그램이 **말없이 빠집니다.** 대신 `ps`에서 그 사용자의 프로세스 번호를 찾아 `/proc/<번호>/exe`를 복사하고, 기록은 `journalctl _SYSTEMD_USER_UNIT=<유닛 이름>`으로 봅니다(이 방법은 시험하지 않았습니다).
+
+**4. 격리하고 멈춥니다.** 바깥과 통신하고 있다면 3번보다 격리가 먼저입니다. [GuardDuty의 대응 안내](https://docs.aws.amazon.com/guardduty/latest/ug/compromised-ec2.html)는 전용 보안 그룹으로 바꿔 격리하라고 권하면서, 보안 그룹이 추적하고 있는 **기존 연결은 바꿔도 끊기지 않는다**고 적습니다. 그런 연결을 막는 방법으로는 네트워크 ACL을 안내합니다. 멈출 때는 파일을 남깁니다.
 
 ```bash
 sudo systemctl disable --now system-update.service
+sudo loginctl disable-linger labon
 sudo systemctl mask --now "user@$(id -u labon).service"   # 이 사용자의 유닛 전체를 멈추고 다시 켜지지 않게 함
 ```
 
-둘째 줄은 그 사용자의 **모든** 사용자 서비스를 멈춥니다. 실험 서버에서는 멈춘 뒤 다시 로그인해도 실행되지 않았고, 파일은 그대로 남았습니다. 되돌릴 때는 `unmask`를 씁니다. 유닛에 `ExecStop=`이 있으면 멈출 때 그 명령이 실행됩니다. 그래서 1번에서 내용을 먼저 읽습니다.
+뒤의 두 줄은 그 사용자의 **모든** 사용자 서비스를 멈춥니다. 실험 서버에서는 멈춘 뒤 다시 로그인해도 실행되지 않았고, 파일은 그대로 남았습니다. 되돌릴 때는 `unmask`를 쓰고, linger가 켜져 있었다면 `enable-linger`도 합니다. 유닛에 `ExecStop=`이 있으면 멈출 때 그 명령이 실행됩니다. 그래서 1번에서 내용을 먼저 읽습니다.
+
+cron, `rc.local`, cloud-init 스크립트에는 끄는 스위치가 따로 없습니다. 파일을 복사해 두고 서버를 격리한 뒤, 고쳐 쓰지 말고 5번으로 갑니다.
 
 **5. 새 서버로 교체하고 자격 증명을 바꿉니다.** 믿을 수 있는 AMI와 user data로 새로 켭니다. 그 서버에 있던 키와 비밀번호, 인스턴스 역할로 할 수 있던 일도 확인합니다. 같은 항목이 다른 서버에도 있는지 7장의 방법으로 찾습니다.
 
@@ -342,17 +352,17 @@ sudo python3 -I check-autostart.py --root /mnt/evidence
 |---|---|
 | 직접 잰 것 | AL2023 서버 5대에서 방법별 판정과 시간, 로그아웃과 재부팅과 교체 뒤의 생존, Bottlerocket 5대의 재부팅과 교체, 상태 조회만으로 사용자 서비스가 실행되는지와 <code>mask</code>로 멈추는지 |
 | 한두 대로만 본 것 | 정상 서버(1대)와 EKS용 AL2023(1대)의 의심 항목, 구운 AMI(2대), 증거를 남기고 시스템 서비스를 멈추는 명령(1대), 스냅샷 점검(1대), root가 아닌 실행(1대) |
-| 본문의 명령 | 모두 실제 실험 서버에서 실행해 확인. 태그, 인스턴스 ID만 바꿔 적음 |
+| 본문의 명령 | 실험 서버에서 실행해 확인. 태그, 인스턴스 ID, 장치 이름은 바꿔 적음. 예외: <code>find</code>의 링크 조건(<code>-type l</code>)은 나중에 더해 실험 서버에서는 돌리지 않았고, 사용자 서비스의 증거를 남기는 방법은 시험하지 않음 |
 | 문서와 게시글로만 확인한 것 | 1장의 사례, GuardDuty가 경고를 만드는 조건, 보안 그룹을 바꿨을 때의 기존 연결 |
 | 추정한 것 | 비용 |
 | 제 판단 | 9장의 순서 |
 | 확인하지 못한 것 | 진짜 악성코드나 공격 행위에 대한 GuardDuty의 반응, GuardDuty가 사용자 유닛의 변경까지 살피는지, Debian과 Ubuntu, x86_64, 실제 클러스터에 붙은 노드와 DaemonSet |
 
-**점검 스크립트가 보지 않는 곳**도 있습니다. 셸 시작 파일(`.bashrc`, `/etc/profile.d`), udev 규칙, 커널 모듈, PAM, `ld.so.preload`, 컨테이너의 재시작 설정, 데스크톱 자동 시작입니다. 스크립트가 다시 부르는 다른 스크립트도 따라가지 않습니다. 패키지로 설치된 악성 프로그램은 "패키지 소속"으로 나옵니다. "0개"라는 답은 **이 스크립트가 보는 범위에서** 없다는 뜻입니다.
+**점검 스크립트가 보지 않는 곳**도 있습니다. 셸 시작 파일(`.bashrc`, `/etc/profile.d`), udev 규칙, 커널 모듈, PAM, `ld.so.preload`, 컨테이너의 재시작 설정, 데스크톱 자동 시작, 유닛의 `EnvironmentFile`입니다. 스크립트가 다시 부르는 다른 스크립트도 따라가지 않습니다. 패키지로 설치된 악성 프로그램은 "패키지 소속"으로 나옵니다. "0개"라는 답은 **이 스크립트가 보는 범위에서** 없다는 뜻입니다.
 
 서버는 모두 t4g.small(arm64)입니다. AL2023은 2023.12.20261219(systemd 252, rpm 4.16), Bottlerocket은 EKS 1.35용 1.72.0을 클러스터 없이 켰습니다. AL2023의 기본 AMI에는 cron이 없어서 `cronie`를 설치하고 시험했습니다. GuardDuty는 계정에 이미 켜져 있던 설정을 그대로 썼고 에이전트는 1.17.4입니다.
 
-모든 서버는 사설 서브넷에 두고 Session Manager로만 관리했습니다. 끝난 뒤 자원을 지우고 조회로 확인했습니다([teardown.txt](/assets/data/unpackaged-autostart-services/measured/teardown.txt)). 비용은 서버 시간과 디스크, 스냅샷을 합쳐 **1달러 미만**으로 추정합니다(t4g.small 시간당 0.0208달러 기준, 청구서로 확인하지 않음).
+모든 서버는 사설 서브넷에 두고 Session Manager로만 관리했습니다. 끝난 뒤 자원을 지우고 조회로 확인했습니다([teardown.txt](/assets/data/unpackaged-autostart-services/measured/teardown.txt)). 비용은 **1달러 미만**으로 추정합니다. 서버 시간(t4g.small 시간당 0.0208달러)에 디스크와 스냅샷을 더한 값이고, GuardDuty와 NAT 사용료는 따로 계산하지 않았습니다. 청구서로도 확인하지 않았습니다.
 
 <h2 id="refs">11. 참고 자료</h2>
 

@@ -24,7 +24,7 @@ role(){ # role <name> <service> <managed policy>...
   for p in "$@"; do aws iam attach-role-policy --role-name "$r" --policy-arn "arn:aws:iam::aws:policy/$p"; done; }
 # Run a local script on ONE instance of this lab through Run Command and print its output. Exit status follows the remote script.
 on(){ # on <instance-id> <file> [args...]
-  local i=$1 f=$2 id s; shift 2      # the file is sent as plain text: decoding base64 into bash would itself look suspicious to runtime monitoring
+  local i=$1 f=$2 id s; shift 2      # sent as plain text so that the way it is sent does not affect the measurement
   id=$(aws ssm send-command --instance-ids "$i" --document-name AWS-RunShellScript --timeout-seconds 600 \
     --parameters "$(python3 -c 'import json,sys;print(json.dumps({"commands":["J=$(mktemp /root/job.XXXX); cat > $J <<\'"'"'LAB_EOF\'"'"'\n%s\nLAB_EOF\nbash $J %s; e=$?; rm -f $J; exit $e"%(open(sys.argv[1]).read().rstrip("\n")," ".join(sys.argv[2:]))]}))' "$f" "$@")" --query Command.CommandId --output text) || return 1
   while :; do s=$(aws ssm get-command-invocation --command-id "$id" --instance-id "$i" --query Status --output text 2>/dev/null || echo Pending)

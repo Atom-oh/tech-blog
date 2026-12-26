@@ -9,11 +9,11 @@
 <text x="103.0" y="584.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">사용자 systemd</text>
 <rect x="250.0" y="92.0" width="452.0" height="76.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <text x="268.0" y="122.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">시스템 유닛</text>
-<text x="268.0" y="148.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">/etc/systemd/system, /usr/lib/…</text>
+<text x="268.0" y="148.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">/etc/systemd/system, /usr/lib/systemd/system</text>
 <text x="684.0" y="122.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">서비스, 타이머, drop-in</text>
 <rect x="250.0" y="177.0" width="452.0" height="76.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <text x="268.0" y="207.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">cron</text>
-<text x="268.0" y="233.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">/etc/cron.d, /etc/crontab</text>
+<text x="268.0" y="233.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">/etc/cron.d, /etc/crontab, /var/spool/cron</text>
 <text x="684.0" y="207.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">crond가 정해진 때 실행</text>
 <rect x="250.0" y="262.0" width="452.0" height="76.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <text x="268.0" y="292.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">rc.local</text>

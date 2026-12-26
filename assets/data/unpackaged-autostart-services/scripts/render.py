@@ -39,7 +39,7 @@ b = [t(28, 42, T1, 22, INK, "bold"), t(28, 68, "설정 파일이 어디 있고, 
 b += cell(28, 210, 150, 84, "ok", ["전원 켜짐", "systemd 시작"], 17) + cell(28, 524, 150, 84, "mid", ["로그인", "사용자 systemd"], 17)
 y = 92; mids = []
 for a, p, q, d in BOOT + [USERS[0][:4]]:
-    h = 76; b += [box(250, y, 452, h, PANEL), t(268, y + 30, a, 17.5, INK, "bold"), t(268, y + 56, p + (f", {q.replace('/usr/lib/systemd/system', '/usr/lib/…')}" if q and a == "시스템 유닛" else ""), 15, MUTED), t(684, y + 30, d, 15, INK, "normal", "end")]; mids.append(y + h / 2); y += h + 9
+    h = 76; b += [box(250, y, 452, h, PANEL), t(268, y + 30, a, 17.5, INK, "bold"), t(268, y + 56, p + (f", {q}" if q else ""), 15, MUTED), t(684, y + 30, d, 15, INK, "normal", "end")]; mids.append(y + h / 2); y += h + 9
 b += [f'<path d="M178 252H214M214 {mids[0]}V{mids[-1]}" stroke="{OK}" stroke-width="2.4" fill="none"/>'] + [arrow(214, m, 246, m, OK) for m in mids]
 a, p, q, d, _ = USERS[1]; b += [box(250, 528, 452, 76, MIDB), t(268, 558, a, 17.5, INK, "bold"), t(268, 584, p, 15, MUTED), t(684, 558, "로그인해야 실행", 15, INK, "normal", "end"), t(684, 584, "나가면 멈춤", 15, INK, "normal", "end"), arrow(178, 566, 246, 566, MID)]
 b += [box(752, 92, 180, 512, OKB, OK)] + lines(842, 110, 150, ["확인할 것 1", "설정 파일은", "누가 넣었나"], 18, OK) + [f'<path d="M772 270H912" stroke="{OK}" stroke-width="1.5"/>'] + lines(842, 290, 180, ["확인할 것 2", "설정이 가리키는", "실행 파일은", "누가 넣었나"], 18, OK) + lines(842, 480, 70, ["둘 다 봐야", "빠지지 않음"], 16, INK)
@@ -102,7 +102,7 @@ assert al("N2", "replaced") and all(al(i, "baked_ami") for i in sysp + ["P3"])
 RUN, STOP, GONE = ("no", "다시 실행"), ("ok", "멈춤"), ("ok", "사라짐")
 ROWS = [("AL2023", "시스템 유닛, cron 등 10가지", ("gray", "해당 없음"), RUN, GONE), ("AL2023", "사용자 서비스, linger 켬", ("no", "계속 실행"), RUN, GONE), ("AL2023", "사용자 서비스, linger 끔", STOP, ("mid", "로그인하면 실행"), GONE), ("AL2023", "user data가 만든 서비스", ("gray", "해당 없음"), RUN, ("no", "다시 생김")),
         ("Bottlerocket", "/etc에 넣은 유닛", ("gray", "해당 없음"), GONE, GONE), ("Bottlerocket", "/local에 넣은 파일", ("gray", "해당 없음"), ("mid", "파일만 남음"), GONE), ("Bottlerocket", "설정 API로 켠 컨테이너", ("gray", "해당 없음"), RUN, GONE)]
-STEPS = [("ok", "1. 출처 확인", "설정과 실행 파일 모두", "점검 스크립트로 목록 만들기"), ("ok", "2. 물어보기", "누가 언제 넣었나", "user data, 배포 기록과 대조"), ("mid", "3. 증거 보존", "지우기 전에 스냅샷", "프로세스와 통신도 기록"), ("mid", "4. 격리하고 중지", "파일은 지우지 않기", "다른 서버에도 있는지 확인"), ("no", "5. 새 서버로 교체", "AMI와 user data부터 확인", "자격 증명도 새로 발급")]
+STEPS = [("ok", "1. 내용 읽기", "실행하지 않고 읽기", "설정과 실행 파일 모두"), ("ok", "2. 물어보기", "누가 언제 넣었나", "user data, 배포 기록과 대조"), ("mid", "3. 증거 남기기", "지우기 전에 스냅샷", "통신 중이면 격리 먼저"), ("mid", "4. 격리하고 멈추기", "서비스를 멈춤", "파일은 지우지 않기"), ("no", "5. 새 서버로 교체", "자격 증명도 새로 발급", "다른 서버에도 있는지 확인")]
 T3 = "재부팅과 교체 뒤에 남는 것, 그리고 점검 순서"; HD = ("로그아웃", "재부팅", "새 서버로 교체")
 D3 = " ".join(f"{a} {n}: 로그아웃 {x[1]}, 재부팅 {y_[1]}, 교체 {z[1]}." for a, n, x, y_, z in ROWS) + " 심은 서버로 구운 AMI로 교체하면 모두 다시 생김. 점검 순서: " + " ".join(f"{h}: {p}, {q}." for _, h, p, q in STEPS)
 b = [t(28, 42, T3, 22, INK, "bold"), t(28, 68, "조건마다 서버 5대. 교체는 같은 AMI와 user data로 새로 켠 서버", 16, MUTED)] + [t(500 + 148 * k + 74 - 32, 104, h, 16, INK, "bold", "middle") for k, h in enumerate(HD)]; y = 116

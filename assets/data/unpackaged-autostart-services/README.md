@@ -59,6 +59,7 @@ python3 summarize.py "$OUT" ../targets.tsv > summary.json
 | `m/after-A*.jsonl` | 심은 서버의 방법별 출력과 걸린 시간 |
 | `m/final-*.jsonl` | 점검 스크립트에 컨테이너 확인을 넣은 뒤 다시 잰 것. A의 판정은 after와 같음 |
 | `summary.json` | 정답표와 견준 판정, 생존 집계 |
+| `terminal-record.txt` | 파일로 저장하지 않은 출력을 작업 터미널 기록에서 옮긴 것: 버전, Bottlerocket 호스트의 구성, 고치기 전의 여러 대 점검, 설정 조회, 스냅샷 |
 | `plant-*.txt`, `coverage-before-plant.txt`, `coverage-after-plant.txt`, `findings.txt` | 심은 시각, 심기 직전과 64분 뒤의 GuardDuty 에이전트 상태, 64분 뒤의 경고 조회 |
 | `session-*.txt`, `survive-*.txt`, `bottlerocket-*.txt` | 로그아웃, 재부팅, 교체 뒤의 상태 |
 | `peek-*.txt` | 상태 조회만으로 사용자 서비스가 실행되는지, `mask`로 멈추는지 |
