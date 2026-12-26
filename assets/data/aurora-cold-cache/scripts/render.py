@@ -51,7 +51,7 @@ def shelf(x, y, w, h, n, full, tone, cols):
 
 def m(c, k, w="median"): return C[c][k][w] if C.get(c, {}).get(k) else None
 def ms(v): return f"{v / 1000:.1f}초" if v >= 1000 else f"{v:.0f}ms" if v >= 10 else f"{v:.1f}ms"
-def pct(v): return f"{100 * v:.0f}%" if v < .995 or v == 1 else f"{min(round(100 * v, 1), 99.9):g}%"
+def pct(v): return f"{100 * v:.0f}%" if v < .995 or v == 1 else f"{round(100 * v, 1):g}%" if v < .9995 or v == 1 else "거의 100%"
 def sec(v): return f"{v:.1f}초" if v < 10 and v % 1 else f"{v:.0f}초"
 def both(name, wide, narrow, T, D):
     b, h = wide(); save(f"{name}.svg", 960, h, T, D, [t(28, 42, T, 22, INK, "bold"), *b])
@@ -160,7 +160,7 @@ def reader():
 def decide():
     T = "CCM을 켤지 정하는 순서"
     Q = [(("자주 읽는 데이터가", "캐시에 들어가나?"), ("아니요", "다 채우지 못함. 시험 환경에서 장애 조치해 보기")), (("지금 리더가", "같은 표를 읽나?"), ("예", "이미 차 있을 수 있음. 리더의 표 비율 확인")),
-         (("몇 분 느린 것이", "문제가 되나?"), ("아니요", "끔. 느린 시간을 알림에 적어 둠")), (("같은 크기 리더를", "비워 둘 수 있나?"), ("아니요", "처음 충격만 줄어듦. 리더 CPU와 요금 보고 결정"))]
+         (("몇 분 느린 것이", "문제가 되나?"), ("아니요", "끔. 느린 시간을 알림에 적어 둠")), (("같은 크기 리더를", "비워 둘 수 있나?"), ("아니요", "처음 충격만 줄 수 있음. 리더 CPU와 요금 보고 결정"))]
     D = " ".join(f"{i + 1}. {' '.join(q)} {a}: {r}." for i, (q, (a, r)) in enumerate(Q)) + " 모두 지나면 켬. 두 서버의 shared_buffers를 맞추고 리더의 캐시를 직접 확인한다."
     last = ("CCM 켬", ("두 서버의 shared_buffers를 맞추고", "리더의 캐시를 직접 확인"))
     def wide():

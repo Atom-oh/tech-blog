@@ -7,6 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 STEP, BASE, WIN, HOLD = 1.02, 120, 10, 3      # seconds of baseline before the failover, seconds per window, windows in a row
+HOLD_S = 10   # the second-by-second count: this many good seconds in a row
 FACTOR, SLACK, HITGAP = 1.5, .5, .01      # SLACK in ms: another server of the same zone can be 0.3 ms further away, cache or not
 
 
@@ -79,7 +80,9 @@ def trial(meta_path):
         return None
     # Added after the main runs (see plan.md): the rule for p99 turned out to be noisy, so two plain counts stand next to it.
     after = [x for x in ser if x["t"] >= start]; lim = max(FACTOR * base["p50"], base["p50"] + SLACK)
-    p50_slow = next((i for i in range(len(after) - 10) if all(x["p50"] is not None and x["p50"] <= lim for x in after[i:i + 10])), None)   # seconds, second by second
+    # Whole seconds are judged, but the time runs from the first successful write itself, not from the next whole second.
+    good = next((i for i in range(len(after) - HOLD_S) if all(x["p50"] is not None and x["p50"] <= lim for x in after[i:i + HOLD_S])), None)
+    p50_slow = None if good is None else round(after[good]["t"] - start, 1)
     over = [round(a - start) + WIN for a, w in wins if w and (w["p99"] or 0) > 10]
     R = lambda a, b: round(a - b, 1) if a is not None and b is not None else None
     pg = m["before"]["reader"]["orders_pages"]
@@ -87,7 +90,7 @@ def trial(meta_path):
             "reader_held": round(m["before"]["reader"]["orders"] / pg, 4), "writer_held": round(m["before"]["writer"]["orders"] / pg, 4),
             "call_to_down": R(down, t0), "outage": R(up, down), "endpoint_extra": R(eup, up), "dns_after_up": R(dns, up), "pool_after_up": R(pool, up),
             "base": base, "first10": wins[0][1], "worst_p99": max((w["p99"] for _, w in wins if w), default=None),
-            "failed_after_up": sum(w["fail"] for _, w in wins if w), "slow_requests": sum(1 for s in ser if s["t"] >= start and (s["p99"] or 0) > FACTOR * base["p99"]),
+            "failed_after_call": sum(s["fail"] for s in ser if s["t"] > -1), "failed_after_up": sum(w["fail"] for _, w in wins if w), "slow_requests": sum(1 for s in ser if s["t"] >= start and (s["p99"] or 0) > FACTOR * base["p99"]),
             "back_p50": back(lambda w: w["p50"] <= max(FACTOR * base["p50"], base["p50"] + SLACK)), "back_p99": back(lambda w: w["p99"] <= FACTOR * base["p99"] and w["fail"] == 0),
             "p50_slow_s": p50_slow, "p99_over_10ms_until": max(over, default=0), "p99_over_10ms_windows": len(over), "back_hit": back(lambda w: w["hit_table"] is not None and w["hit_table"] >= base["hit_table"] - HITGAP),
             "gen_lag_ms": round(max(s["lag_ms"] for s in ser[5:]), 1), "gen_cpu": max((s["cpu"] or 0) for s in ser[5:]), "up_at": round(start, 1), "down_at": R(down, t0),
@@ -100,7 +103,7 @@ if __name__ == "__main__":
     for p in sorted(src.glob(f"{pre}*.meta.json")):
         r, ser = trial(p); all_.append(r)
         cols = list(ser[0]); (dst / "series" / f"{r['name']}.csv").write_text("\n".join([",".join(cols)] + [",".join("" if s[c] is None else f"{s[c]:.4g}" if isinstance(s[c], float) and c != "t" else str(s[c]) for c in cols) for s in ser]) + "\n")
-    keys = ("reader_held", "call_to_down", "outage", "endpoint_extra", "dns_after_up", "pool_after_up", "back_p50", "back_p99", "back_hit", "p50_slow_s", "p99_over_10ms_until", "p99_over_10ms_windows", "worst_p99", "failed_after_up")
+    keys = ("reader_held", "call_to_down", "outage", "endpoint_extra", "dns_after_up", "pool_after_up", "back_p50", "back_p99", "back_hit", "p50_slow_s", "p99_over_10ms_until", "p99_over_10ms_windows", "worst_p99", "failed_after_call", "failed_after_up")
     summ = {}
     for c in dict.fromkeys(r["condition"] for r in all_):
         x = [r for r in all_ if r["condition"] == c and r["start_ok"] and r["stayed"]]; summ[c] = {"n": len(x)}
