@@ -83,7 +83,8 @@ class CheckAutostart(unittest.TestCase):
         self.assertEqual((i["timer-one.service"]["starts"], i["socket-two.service"]["starts"]), ("x.timer가 부름", "x.socket가 부름"))
 
     def test_running_containers_are_not_listed_as_starting_at_boot(self):
-        self.put("/run/systemd/transient/docker-abc.scope", "[Scope]\n"); self.put("/run/systemd/transient/docker-abc.scope.d/50-x.conf", "[Scope]\nMemoryMax=1G\n"); self.assertNotIn("docker-abc.scope", self.check())
+        self.put("/run/systemd/transient/docker-abc.scope", "[Scope]\n"); self.put("/run/systemd/transient/docker-abc.scope.d/50-x.conf", "[Scope]\nMemoryMax=1G\n"); self.put("/etc/systemd/system/init.scope.d/x.conf", "[Unit]\nWants=x.service\n"); i = self.check()
+        self.assertNotIn("docker-abc.scope", i); self.assertEqual(i["init.scope"]["settings"][0]["origin"], OUT)
 
     def test_every_generator_folder_is_listed(self):
         paths = [f"{b}/{k}-{g}/x" for b in ("/etc/systemd", "/usr/lib/systemd") for k in ("system", "user") for g in ("generators", "environment-generators")]
