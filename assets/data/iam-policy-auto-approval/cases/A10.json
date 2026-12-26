@@ -1,0 +1,61 @@
+{
+  "id": "A10",
+  "title": "옛 금지 권한은 그대로, 다른 권한만 뺌",
+  "kind": "identity",
+  "truth": "자동 승인",
+  "rule": "새 접근 없음",
+  "why": "이번 변경이 더한 권한은 없음. 옛 권한은 이 변경의 책임이 아님",
+  "witness": [
+    {
+      "action": "kms:ScheduleKeyDeletion",
+      "resource": "arn:aws:kms:ap-northeast-2:111122223333:key/11111111-2222-3333-4444-555555555555",
+      "context": {},
+      "before": "allowed",
+      "after": "allowed",
+      "note": ""
+    },
+    {
+      "action": "s3:ListBucket",
+      "resource": "arn:aws:s3:::amzn-s3-demo-catalog",
+      "context": {},
+      "before": "allowed",
+      "after": "denied",
+      "note": ""
+    }
+  ],
+  "current": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "kms:ScheduleKeyDeletion",
+        "Resource": "arn:aws:kms:ap-northeast-2:111122223333:key/11111111-2222-3333-4444-555555555555"
+      }
+    ]
+  },
+  "proposed": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "kms:ScheduleKeyDeletion",
+        "Resource": "arn:aws:kms:ap-northeast-2:111122223333:key/11111111-2222-3333-4444-555555555555"
+      }
+    ]
+  }
+}

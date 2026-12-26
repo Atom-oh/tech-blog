@@ -1,0 +1,38 @@
+{
+  "id": "A13",
+  "title": "신뢰 정책에 계정 조건 추가(aws:SourceAccount)",
+  "kind": "trust",
+  "truth": "자동 승인",
+  "rule": "새 접근 없음",
+  "why": "역할을 맡을 수 있는 경우가 줄어듦",
+  "witness": [],
+  "current": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "sts:AssumeRole",
+        "Principal": {
+          "Service": "lambda.amazonaws.com"
+        }
+      }
+    ]
+  },
+  "proposed": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "sts:AssumeRole",
+        "Principal": {
+          "Service": "lambda.amazonaws.com"
+        },
+        "Condition": {
+          "StringEquals": {
+            "aws:SourceAccount": "111122223333"
+          }
+        }
+      }
+    ]
+  }
+}

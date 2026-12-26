@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 448" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>1KiB를 끼운 뒤 다시 보낸 양</title><desc>1GiB 파일에 1KiB를 끼운 뒤 S3로 보낸 양. 맨 앞에 끼웠을 때 통째로 1.0GiB, 고정 크기 1.0GiB, 내용 기준 180KiB. 가운데에 끼웠을 때 통째로 1.0GiB, 고정 크기 591MiB, 내용 기준 193KiB. 맨 끝에 끼웠을 때 통째로 1.0GiB, 고정 크기 1KiB, 내용 기준 112KiB.</desc><rect width="960" height="448" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">1KiB를 끼운 뒤 다시 보낸 양</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">1GiB 파일, 조각은 평균 64KiB 안팎, S3로 보낸 본문의 중앙값(3회)</text>
+<text x="28.0" y="148.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">맨 앞</text>
+<text x="214.0" y="116.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">통째로</text>
+<rect x="228.0" y="99.0" width="540.0" height="24.0" rx="3" fill="#5f615a" stroke="none" stroke-width="2"/>
+<text x="776.0" y="117.0" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="start">1.0GiB</text>
+<text x="214.0" y="148.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">고정 크기</text>
+<rect x="228.0" y="131.0" width="540.3" height="24.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="776.3" y="149.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">1.0GiB</text>
+<text x="214.0" y="180.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">내용 기준</text>
+<rect x="228.0" y="163.0" width="3.0" height="24.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="239.0" y="181.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">180KiB</text>
+<text x="28.0" y="264.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">가운데</text>
+<text x="214.0" y="232.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">통째로</text>
+<rect x="228.0" y="215.0" width="540.0" height="24.0" rx="3" fill="#5f615a" stroke="none" stroke-width="2"/>
+<text x="776.0" y="233.0" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="start">1.0GiB</text>
+<text x="214.0" y="264.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">고정 크기</text>
+<rect x="228.0" y="247.0" width="311.9" height="24.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="547.9" y="265.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">591MiB</text>
+<text x="214.0" y="296.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">내용 기준</text>
+<rect x="228.0" y="279.0" width="3.0" height="24.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="239.0" y="297.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">193KiB</text>
+<text x="28.0" y="380.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">맨 끝</text>
+<text x="214.0" y="348.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">통째로</text>
+<rect x="228.0" y="331.0" width="540.0" height="24.0" rx="3" fill="#5f615a" stroke="none" stroke-width="2"/>
+<text x="776.0" y="349.0" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="start">1.0GiB</text>
+<text x="214.0" y="380.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">고정 크기</text>
+<rect x="228.0" y="363.0" width="3.0" height="24.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="239.0" y="381.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">1KiB</text>
+<text x="214.0" y="412.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">내용 기준</text>
+<rect x="228.0" y="395.0" width="3.0" height="24.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="239.0" y="413.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">112KiB</text>
+</svg>

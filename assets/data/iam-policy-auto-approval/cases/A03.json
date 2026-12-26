@@ -1,0 +1,53 @@
+{
+  "id": "A03",
+  "title": "대기열에 보내기 추가",
+  "kind": "identity",
+  "truth": "자동 승인",
+  "rule": "저위험",
+  "why": "의도 파일에서 만든 보내기 권한",
+  "witness": [
+    {
+      "action": "sqs:SendMessage",
+      "resource": "arn:aws:sqs:ap-northeast-2:111122223333:orders-events",
+      "context": {},
+      "before": "denied",
+      "after": "allowed",
+      "note": ""
+    }
+  ],
+  "current": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      }
+    ]
+  },
+  "proposed": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "sqs:SendMessage",
+        "Resource": "arn:aws:sqs:ap-northeast-2:111122223333:orders-events"
+      }
+    ]
+  }
+}

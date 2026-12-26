@@ -6,3 +6,6 @@ __pycache__/
 .claude/
 .remember/
 results/
+
+# 실험 자원 이름(공개 금지)
+lab.env

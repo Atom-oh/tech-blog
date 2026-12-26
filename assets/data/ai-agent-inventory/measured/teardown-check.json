@@ -1,0 +1,15 @@
+{
+ "at": "2026-12-26T10:19:10+00:00",
+ "runtimes": [],
+ "gateways": [],
+ "workload identities": [],
+ "registries": [],
+ "functions": [],
+ "roles": [],
+ "log groups": [],
+ "tables": [],
+ "buckets": [],
+ "tagged": [],
+ "registry recorder": [],
+ "AWSServiceRoleForAgentRegistry": "none"
+}

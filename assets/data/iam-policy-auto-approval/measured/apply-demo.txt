@@ -1,0 +1,9 @@
+re-08-orders
+붙이기 전: implicitDeny
+자동 승인: 필요한 검사를 모두 통과했습니다
+  pass   정책 검증
+  pass   새 접근
+  pass   금지 동작
+  pass   중요 리소스
+붙인 뒤: allowed
+역할 삭제 확인: NoSuchEntity

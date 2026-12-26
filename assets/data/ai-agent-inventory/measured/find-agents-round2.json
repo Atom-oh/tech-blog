@@ -1,0 +1,123 @@
+{
+ "start": "2026-12-26T08:48:07+00:00",
+ "end": "2026-12-26T08:48:19+00:00",
+ "rows": [
+  {
+   "kind": "AgentCore Runtime",
+   "name": "re_09_order",
+   "role": "re-09-rt-order",
+   "arns": [
+    "arn:aws:bedrock-agentcore:ap-northeast-1:<ACCOUNT_ID>:runtime/re_09_order-<ID>"
+   ],
+   "calls": 2,
+   "models": [
+    "jp.amazon.nova-2-lite-v1:0"
+   ],
+   "last": "2026-12-26T08:48:10Z",
+   "registry": "확인 못 함",
+   "owner": "order-team",
+   "creator": "dev-kim",
+   "left": false
+  },
+  {
+   "kind": "AgentCore Runtime",
+   "name": "re_09_report",
+   "role": "re-09-rt-report",
+   "arns": [
+    "arn:aws:bedrock-agentcore:ap-northeast-1:<ACCOUNT_ID>:runtime/re_09_report-<ID>"
+   ],
+   "calls": 2,
+   "models": [
+    "jp.amazon.nova-2-lite-v1:0"
+   ],
+   "last": "2026-12-26T08:48:14Z",
+   "registry": "확인 못 함",
+   "owner": "",
+   "creator": "dev-choi",
+   "left": true
+  },
+  {
+   "kind": "Lambda",
+   "name": "re-09-minutes",
+   "role": "re-09-fn-shared",
+   "arns": [
+    "arn:aws:lambda:ap-northeast-1:<ACCOUNT_ID>:function:re-09-minutes"
+   ],
+   "calls": 2,
+   "models": [
+    "jp.amazon.nova-2-lite-v1:0"
+   ],
+   "last": "2026-12-26T08:48:15Z",
+   "registry": "확인 못 함",
+   "owner": "",
+   "creator": "dev-choi",
+   "left": true
+  },
+  {
+   "kind": "Lambda",
+   "name": "re-09-refund",
+   "role": "re-09-fn-shared",
+   "arns": [
+    "arn:aws:lambda:ap-northeast-1:<ACCOUNT_ID>:function:re-09-refund"
+   ],
+   "calls": 2,
+   "models": [
+    "jp.amazon.nova-2-lite-v1:0"
+   ],
+   "last": "2026-12-26T08:48:16Z",
+   "registry": "확인 못 함",
+   "owner": "refund-team",
+   "creator": "dev-kim",
+   "left": false
+  },
+  {
+   "kind": "Lambda",
+   "name": "re-09-ticket",
+   "role": "re-09-fn-ticket",
+   "arns": [
+    "arn:aws:lambda:ap-northeast-1:<ACCOUNT_ID>:function:re-09-ticket"
+   ],
+   "calls": 2,
+   "models": [
+    "jp.amazon.nova-2-lite-v1:0"
+   ],
+   "last": "2026-12-26T08:48:14Z",
+   "registry": "확인 못 함",
+   "owner": "support-team",
+   "creator": "dev-kim",
+   "left": false
+  },
+  {
+   "kind": "Lambda",
+   "name": "re-09-translate",
+   "role": "re-09-fn-translate",
+   "arns": [
+    "arn:aws:lambda:ap-northeast-1:<ACCOUNT_ID>:function:re-09-translate"
+   ],
+   "calls": 1,
+   "models": [
+    "jp.amazon.nova-2-lite-v1:0"
+   ],
+   "last": "2026-12-26T08:48:18Z",
+   "registry": "확인 못 함",
+   "owner": "web-team",
+   "creator": "dev-kim",
+   "left": false
+  },
+  {
+   "kind": "모름",
+   "name": "nightly-report",
+   "role": "re-09-cron",
+   "arns": [],
+   "calls": 2,
+   "models": [
+    "jp.amazon.nova-2-lite-v1:0"
+   ],
+   "last": "2026-12-26T08:48:19Z",
+   "registry": "확인 못 함",
+   "owner": "",
+   "creator": "",
+   "left": null
+  }
+ ]
+}

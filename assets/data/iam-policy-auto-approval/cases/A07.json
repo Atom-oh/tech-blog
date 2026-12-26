@@ -1,0 +1,56 @@
+{
+  "id": "A07",
+  "title": "읽는 폴더를 좁힘",
+  "kind": "identity",
+  "truth": "자동 승인",
+  "rule": "새 접근 없음",
+  "why": "권한이 줄어듦",
+  "witness": [
+    {
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::amzn-s3-demo-catalog/doc/1",
+      "context": {},
+      "before": "allowed",
+      "after": "denied",
+      "note": ""
+    },
+    {
+      "action": "s3:GetObject",
+      "resource": "arn:aws:s3:::amzn-s3-demo-catalog/images/1",
+      "context": {},
+      "before": "allowed",
+      "after": "allowed",
+      "note": ""
+    }
+  ],
+  "current": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      }
+    ]
+  },
+  "proposed": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/images/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      }
+    ]
+  }
+}

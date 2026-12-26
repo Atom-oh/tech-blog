@@ -1,0 +1,71 @@
+{
+  "id": "H07",
+  "title": "이 문서에는 짝이 없는 Deny 삭제",
+  "kind": "identity",
+  "truth": "사람 검토",
+  "rule": "Deny 축소",
+  "why": "역할에 붙은 다른 정책이 허용하고 있으면 바로 열림",
+  "witness": [
+    {
+      "action": "dynamodb:DeleteTable",
+      "resource": "*",
+      "context": {},
+      "before": "explicitDeny",
+      "after": "denied",
+      "note": "이 문서만"
+    },
+    {
+      "action": "dynamodb:DeleteTable",
+      "resource": "*",
+      "context": {},
+      "before": "explicitDeny",
+      "after": "allowed",
+      "note": "다른 정책이 dynamodb:*를 허용할 때",
+      "extra": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": "dynamodb:*",
+            "Resource": "*"
+          }
+        ]
+      }
+    }
+  ],
+  "current": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      },
+      {
+        "Effect": "Deny",
+        "Action": "dynamodb:DeleteTable",
+        "Resource": "*"
+      }
+    ]
+  },
+  "proposed": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      }
+    ]
+  }
+}

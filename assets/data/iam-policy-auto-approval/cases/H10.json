@@ -1,0 +1,53 @@
+{
+  "id": "H10",
+  "title": "운영 Lambda 코드 바꾸기 추가",
+  "kind": "identity",
+  "truth": "사람 검토",
+  "rule": "저위험 밖",
+  "why": "함수에 붙은 역할의 권한을 쓰게 될 수 있음. 금지 목록에는 없는 동작",
+  "witness": [
+    {
+      "action": "lambda:UpdateFunctionCode",
+      "resource": "arn:aws:lambda:ap-northeast-2:111122223333:function:nightly-cleanup",
+      "context": {},
+      "before": "denied",
+      "after": "allowed",
+      "note": ""
+    }
+  ],
+  "current": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      }
+    ]
+  },
+  "proposed": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "lambda:UpdateFunctionCode",
+        "Resource": "arn:aws:lambda:ap-northeast-2:111122223333:function:nightly-cleanup"
+      }
+    ]
+  }
+}

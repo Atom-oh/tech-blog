@@ -1,0 +1,20 @@
+{"test": "opaque", "trial": 0, "way": "plain", "size": 268436480, "chunks": 1, "chunk_bytes": 101809, "lists": 2, "list_bytes": 68460, "total_chunks": 3553, "flat_list_bytes": 127908}
+{"test": "opaque", "trial": 0, "way": "gzip-then-chunk", "size": 64946365, "chunks": 793, "chunk_bytes": 58407144, "lists": 1, "list_bytes": 31788, "total_chunks": 883, "flat_list_bytes": 31788}
+{"test": "opaque", "trial": 0, "way": "encrypt-then-chunk", "size": 268436496, "chunks": 3575, "chunk_bytes": 268436496, "lists": 3, "list_bytes": 128772, "total_chunks": 3575, "flat_list_bytes": 128700}
+{"test": "opaque", "trial": 0, "way": "chunk-then-gzip", "size": 66031235, "chunks": 1, "chunk_bytes": 26382, "total_chunks": 3553}
+{"test": "opaque", "trial": 1, "way": "plain", "size": 268436480, "chunks": 1, "chunk_bytes": 79339, "lists": 2, "list_bytes": 68460, "total_chunks": 3553, "flat_list_bytes": 127908}
+{"test": "opaque", "trial": 1, "way": "gzip-then-chunk", "size": 64946365, "chunks": 780, "chunk_bytes": 58325302, "lists": 1, "list_bytes": 31356, "total_chunks": 871, "flat_list_bytes": 31356}
+{"test": "opaque", "trial": 1, "way": "encrypt-then-chunk", "size": 268436496, "chunks": 3567, "chunk_bytes": 268436496, "lists": 3, "list_bytes": 128484, "total_chunks": 3567, "flat_list_bytes": 128412}
+{"test": "opaque", "trial": 1, "way": "chunk-then-gzip", "size": 66031205, "chunks": 1, "chunk_bytes": 20855, "total_chunks": 3553}
+{"test": "opaque", "trial": 2, "way": "plain", "size": 268436480, "chunks": 1, "chunk_bytes": 84743, "lists": 2, "list_bytes": 68460, "total_chunks": 3553, "flat_list_bytes": 127908}
+{"test": "opaque", "trial": 2, "way": "gzip-then-chunk", "size": 64946384, "chunks": 789, "chunk_bytes": 58407163, "lists": 1, "list_bytes": 31644, "total_chunks": 879, "flat_list_bytes": 31644}
+{"test": "opaque", "trial": 2, "way": "encrypt-then-chunk", "size": 268436496, "chunks": 3581, "chunk_bytes": 268436496, "lists": 3, "list_bytes": 128988, "total_chunks": 3581, "flat_list_bytes": 128916}
+{"test": "opaque", "trial": 2, "way": "chunk-then-gzip", "size": 66031231, "chunks": 1, "chunk_bytes": 22217, "total_chunks": 3553}
+{"test": "opaque", "trial": 3, "way": "plain", "size": 268436480, "chunks": 1, "chunk_bytes": 101809, "lists": 2, "list_bytes": 68460, "total_chunks": 3553, "flat_list_bytes": 127908}
+{"test": "opaque", "trial": 3, "way": "gzip-then-chunk", "size": 64946380, "chunks": 777, "chunk_bytes": 58407159, "lists": 1, "list_bytes": 31212, "total_chunks": 867, "flat_list_bytes": 31212}
+{"test": "opaque", "trial": 3, "way": "encrypt-then-chunk", "size": 268436496, "chunks": 3607, "chunk_bytes": 268436496, "lists": 3, "list_bytes": 129924, "total_chunks": 3607, "flat_list_bytes": 129852}
+{"test": "opaque", "trial": 3, "way": "chunk-then-gzip", "size": 66031246, "chunks": 1, "chunk_bytes": 26393, "total_chunks": 3553}
+{"test": "opaque", "trial": 4, "way": "plain", "size": 268436480, "chunks": 1, "chunk_bytes": 113691, "lists": 2, "list_bytes": 68460, "total_chunks": 3553, "flat_list_bytes": 127908}
+{"test": "opaque", "trial": 4, "way": "gzip-then-chunk", "size": 64946374, "chunks": 775, "chunk_bytes": 58325311, "lists": 1, "list_bytes": 31176, "total_chunks": 866, "flat_list_bytes": 31176}
+{"test": "opaque", "trial": 4, "way": "encrypt-then-chunk", "size": 268436496, "chunks": 3568, "chunk_bytes": 268436496, "lists": 4, "list_bytes": 128556, "total_chunks": 3568, "flat_list_bytes": 128448}
+{"test": "opaque", "trial": 4, "way": "chunk-then-gzip", "size": 66031245, "chunks": 1, "chunk_bytes": 29283, "total_chunks": 3553}

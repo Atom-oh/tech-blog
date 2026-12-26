@@ -43,10 +43,12 @@ tags: security, linux, ec2, eks
 ```ini
 # /etc/systemd/system/system-update.service
 [Service]
-ExecStart=/usr/local/bin/system-update    # 실제로 실행되는 파일
+# 실제로 실행되는 파일
+ExecStart=/usr/local/bin/system-update
 
 [Install]
-WantedBy=multi-user.target                # 부팅할 때 함께 켜기
+# 부팅할 때 함께 켜기
+WantedBy=multi-user.target
 ```
 
 자동 실행은 언제나 두 조각입니다. **"무엇을 언제 실행하라"는 설정 파일**과 **실제로 실행되는 파일**입니다. 이 글 내내 두 조각을 나눠 봅니다.
@@ -372,5 +374,5 @@ sudo python3 -I check-autostart.py --root /mnt/evidence
 - systemd: [유닛 파일과 읽는 폴더](https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html) · [loginctl과 linger](https://www.freedesktop.org/software/systemd/man/latest/loginctl.html) · [서비스 유닛의 ExecStart와 ExecStop](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html)
 - AWS: [GuardDuty Runtime Monitoring의 경고 종류](https://docs.aws.amazon.com/guardduty/latest/ug/findings-runtime-monitoring.html) · [침해가 의심되는 EC2의 대응](https://docs.aws.amazon.com/guardduty/latest/ug/compromised-ec2.html)
 - Bottlerocket: [보안 기능](https://github.com/bottlerocket-os/bottlerocket/blob/develop/SECURITY_FEATURES.md)
-- 원리 문서: [Linux 기초](https://www.atomai.click/kubernetes-docs/ko/basics/01-linux-basics) · [런타임 보안](https://www.atomai.click/kubernetes-docs/ko/security/08-runtime-security)
+- 원리 문서: [systemd 자동 실행과 파일 출처](https://www.atomai.click/kubernetes-docs/ko/basics/07-systemd-autostart-file-origin) · [Linux 기초](https://www.atomai.click/kubernetes-docs/ko/basics/01-linux-basics) · [런타임 보안](https://www.atomai.click/kubernetes-docs/ko/security/08-runtime-security)
 - 이 글의 [스크립트와 원자료](/assets/data/unpackaged-autostart-services/README.md)

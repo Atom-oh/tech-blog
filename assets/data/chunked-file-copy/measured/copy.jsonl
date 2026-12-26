@@ -1,0 +1,145 @@
+{"at": "09:52:20Z", "load": 1.1, "test": "prepare", "size": "4GiB", "chunks": 57556, "list_bytes": 2072016, "depth": 2}
+{"at": "09:52:29Z", "load": 0.9, "test": "prepare", "size": "10GiB", "chunks": 143890, "list_bytes": 5180040, "depth": 2}
+{"at": "09:53:46Z", "load": 0.7, "test": "prepare", "size": "100GiB", "chunks": 1438900, "list_bytes": 51800400, "depth": 2}
+{"at": "10:06:35Z", "load": 0.1, "test": "prepare", "size": "1TiB", "chunks": 14734336, "list_bytes": 530436096, "depth": 2}
+{"at": "10:08:49Z", "load": 0.1, "test": "copy", "size": "10GiB", "round": 8, "way": "list", "sec": 0.023, "requests": 2, "wire": [101, 735], "same": true}
+{"at": "10:09:14Z", "load": 0.2, "test": "copy", "size": "10GiB", "round": 8, "way": "cli", "sec": 25.246, "requests": 1283, "same": true}
+{"at": "10:09:17Z", "load": 0.5, "test": "copy", "size": "10GiB", "round": 8, "way": "multipart", "sec": 2.206, "requests": 162, "same": true}
+{"at": "10:09:42Z", "load": 0.3, "test": "copy", "size": "10GiB", "round": 5, "way": "cli", "sec": 25.031, "requests": 1283, "same": true}
+{"at": "10:09:44Z", "load": 0.3, "test": "copy", "size": "10GiB", "round": 5, "way": "multipart", "sec": 1.959, "requests": 162, "same": true}
+{"at": "10:09:44Z", "load": 0.3, "test": "copy", "size": "10GiB", "round": 5, "way": "list", "sec": 0.025, "requests": 2, "wire": [101, 735], "same": true}
+{"at": "10:09:44Z", "load": 0.3, "test": "copy", "size": "10GiB", "round": 1, "way": "list", "sec": 0.022, "requests": 2, "wire": [101, 735], "same": true}
+{"at": "10:09:45Z", "load": 0.4, "test": "copy", "size": "10GiB", "round": 1, "way": "multipart", "sec": 1.27, "requests": 162, "same": true}
+{"at": "10:10:10Z", "load": 0.2, "test": "copy", "size": "10GiB", "round": 1, "way": "cli", "sec": 24.209, "requests": 1283, "same": true}
+{"at": "10:10:35Z", "load": 0.5, "test": "copy", "size": "10GiB", "round": 6, "way": "cli", "sec": 25.777, "requests": 1283, "same": true}
+{"at": "10:10:38Z", "load": 0.5, "test": "copy", "size": "10GiB", "round": 6, "way": "multipart", "sec": 2.035, "requests": 162, "same": true}
+{"at": "10:10:38Z", "load": 0.5, "test": "copy", "size": "10GiB", "round": 6, "way": "list", "sec": 0.022, "requests": 2, "wire": [101, 735], "same": true}
+{"at": "10:10:54Z", "load": 0.4, "test": "copy", "size": "1GiB", "round": 5, "way": "single", "sec": 16.47, "requests": 1, "same": true}
+{"at": "10:10:55Z", "load": 0.3, "test": "copy", "size": "1GiB", "round": 5, "way": "multipart", "sec": 1.393, "requests": 18, "same": true}
+{"at": "10:10:56Z", "load": 0.3, "test": "copy", "size": "1GiB", "round": 5, "way": "list", "sec": 0.023, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:10:56Z", "load": 0.3, "test": "copy", "size": "1MiB", "round": 6, "way": "multipart", "sec": 0.313, "requests": 3, "same": true}
+{"at": "10:10:56Z", "load": 0.3, "test": "copy", "size": "1MiB", "round": 6, "way": "list", "sec": 0.024, "requests": 2, "wire": [100, 729], "same": true}
+{"at": "10:10:56Z", "load": 0.3, "test": "copy", "size": "1MiB", "round": 6, "way": "single", "sec": 0.077, "requests": 1, "same": true}
+{"at": "10:11:04Z", "load": 0.3, "test": "copy", "size": "100GiB", "round": 3, "way": "multipart", "sec": 7.768, "requests": 1602, "same": true}
+{"at": "10:11:04Z", "load": 0.3, "test": "copy", "size": "100GiB", "round": 3, "way": "list", "sec": 0.023, "requests": 2, "wire": [102, 738], "same": true}
+{"at": "10:11:04Z", "load": 0.3, "test": "copy", "size": "1TiB", "round": 0, "way": "list", "sec": 0.018, "requests": 2, "wire": [100, 735], "same": true}
+{"at": "10:12:12Z", "load": 0.3, "test": "copy", "size": "1TiB", "round": 0, "way": "multipart", "sec": 68.381, "requests": 8194, "same": true}
+{"at": "10:12:19Z", "load": 0.3, "test": "copy", "size": "100GiB", "round": 0, "way": "multipart", "sec": 6.672, "requests": 1602, "same": true}
+{"at": "10:12:19Z", "load": 0.3, "test": "copy", "size": "100GiB", "round": 0, "way": "list", "sec": 0.019, "requests": 2, "wire": [102, 738], "same": true}
+{"at": "10:12:19Z", "load": 0.3, "test": "copy", "size": "1GiB", "round": 4, "way": "list", "sec": 0.019, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:12:31Z", "load": 0.2, "test": "copy", "size": "1GiB", "round": 4, "way": "single", "sec": 11.679, "requests": 1, "same": true}
+{"at": "10:12:32Z", "load": 0.2, "test": "copy", "size": "1GiB", "round": 4, "way": "multipart", "sec": 1.239, "requests": 18, "same": true}
+{"at": "10:12:47Z", "load": 0.2, "test": "copy", "size": "1GiB", "round": 2, "way": "single", "sec": 14.31, "requests": 1, "same": true}
+{"at": "10:12:48Z", "load": 0.2, "test": "copy", "size": "1GiB", "round": 2, "way": "multipart", "sec": 1.274, "requests": 18, "same": true}
+{"at": "10:12:48Z", "load": 0.2, "test": "copy", "size": "1GiB", "round": 2, "way": "list", "sec": 0.02, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:13:03Z", "load": 0.1, "test": "copy", "size": "1GiB", "round": 7, "way": "single", "sec": 14.819, "requests": 1, "same": true}
+{"at": "10:13:03Z", "load": 0.1, "test": "copy", "size": "1GiB", "round": 7, "way": "list", "sec": 0.024, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:13:04Z", "load": 0.1, "test": "copy", "size": "1GiB", "round": 7, "way": "multipart", "sec": 1.147, "requests": 18, "same": true}
+{"at": "10:13:04Z", "load": 0.1, "test": "copy", "size": "1MiB", "round": 8, "way": "single", "sec": 0.094, "requests": 1, "same": true}
+{"at": "10:13:04Z", "load": 0.1, "test": "copy", "size": "1MiB", "round": 8, "way": "multipart", "sec": 0.214, "requests": 3, "same": true}
+{"at": "10:13:05Z", "load": 0.1, "test": "copy", "size": "1MiB", "round": 8, "way": "list", "sec": 0.024, "requests": 2, "wire": [100, 729], "same": true}
+{"at": "10:13:05Z", "load": 0.1, "test": "copy", "size": "100GiB", "round": 2, "way": "list", "sec": 0.025, "requests": 2, "wire": [102, 738], "same": true}
+{"at": "10:13:12Z", "load": 0.3, "test": "copy", "size": "100GiB", "round": 2, "way": "multipart", "sec": 7.19, "requests": 1602, "same": true}
+{"at": "10:13:12Z", "load": 0.3, "test": "copy", "size": "10GiB", "round": 4, "way": "list", "sec": 0.022, "requests": 2, "wire": [101, 735], "same": true}
+{"at": "10:13:37Z", "load": 0.2, "test": "copy", "size": "10GiB", "round": 4, "way": "cli", "sec": 25.22, "requests": 1283, "same": true}
+{"at": "10:13:39Z", "load": 0.2, "test": "copy", "size": "10GiB", "round": 4, "way": "multipart", "sec": 2.022, "requests": 162, "same": true}
+{"at": "10:13:39Z", "load": 0.2, "test": "copy", "size": "1MiB", "round": 9, "way": "multipart", "sec": 0.199, "requests": 3, "same": true}
+{"at": "10:13:40Z", "load": 0.2, "test": "copy", "size": "1MiB", "round": 9, "way": "list", "sec": 0.025, "requests": 2, "wire": [100, 729], "same": true}
+{"at": "10:13:40Z", "load": 0.2, "test": "copy", "size": "1MiB", "round": 9, "way": "single", "sec": 0.059, "requests": 1, "same": true}
+{"at": "10:13:40Z", "load": 0.2, "test": "copy", "size": "1MiB", "round": 2, "way": "single", "sec": 0.063, "requests": 1, "same": true}
+{"at": "10:13:40Z", "load": 0.2, "test": "copy", "size": "1MiB", "round": 2, "way": "multipart", "sec": 0.213, "requests": 3, "same": true}
+{"at": "10:13:40Z", "load": 0.2, "test": "copy", "size": "1MiB", "round": 2, "way": "list", "sec": 0.024, "requests": 2, "wire": [100, 729], "same": true}
+{"at": "10:13:40Z", "load": 0.2, "test": "copy", "size": "1MiB", "round": 1, "way": "multipart", "sec": 0.214, "requests": 3, "same": true}
+{"at": "10:13:40Z", "load": 0.2, "test": "copy", "size": "1MiB", "round": 1, "way": "single", "sec": 0.056, "requests": 1, "same": true}
+{"at": "10:13:40Z", "load": 0.2, "test": "copy", "size": "1MiB", "round": 1, "way": "list", "sec": 0.023, "requests": 2, "wire": [100, 729], "same": true}
+{"at": "10:13:40Z", "load": 0.2, "test": "copy", "size": "10GiB", "round": 3, "way": "list", "sec": 0.025, "requests": 2, "wire": [101, 735], "same": true}
+{"at": "10:13:42Z", "load": 0.2, "test": "copy", "size": "10GiB", "round": 3, "way": "multipart", "sec": 1.295, "requests": 162, "same": true}
+{"at": "10:14:07Z", "load": 0.1, "test": "copy", "size": "10GiB", "round": 3, "way": "cli", "sec": 24.969, "requests": 1283, "same": true}
+{"at": "10:14:07Z", "load": 0.1, "test": "copy", "size": "1GiB", "round": 6, "way": "list", "sec": 0.023, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:14:08Z", "load": 0.1, "test": "copy", "size": "1GiB", "round": 6, "way": "multipart", "sec": 1.212, "requests": 18, "same": true}
+{"at": "10:14:25Z", "load": 0.1, "test": "copy", "size": "1GiB", "round": 6, "way": "single", "sec": 16.548, "requests": 1, "same": true}
+{"at": "10:14:41Z", "load": 0.1, "test": "copy", "size": "1GiB", "round": 9, "way": "single", "sec": 16.666, "requests": 1, "same": true}
+{"at": "10:14:41Z", "load": 0.1, "test": "copy", "size": "1GiB", "round": 9, "way": "list", "sec": 0.025, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:14:43Z", "load": 0.1, "test": "copy", "size": "1GiB", "round": 9, "way": "multipart", "sec": 1.102, "requests": 18, "same": true}
+{"at": "10:14:43Z", "load": 0.1, "test": "copy", "size": "10GiB", "round": 9, "way": "list", "sec": 0.027, "requests": 2, "wire": [101, 735], "same": true}
+{"at": "10:15:09Z", "load": 0.1, "test": "copy", "size": "10GiB", "round": 9, "way": "cli", "sec": 26.165, "requests": 1283, "same": true}
+{"at": "10:15:11Z", "load": 0.1, "test": "copy", "size": "10GiB", "round": 9, "way": "multipart", "sec": 2.018, "requests": 162, "same": true}
+{"at": "10:15:11Z", "load": 0.1, "test": "copy", "size": "1MiB", "round": 7, "way": "list", "sec": 0.024, "requests": 2, "wire": [100, 729], "same": true}
+{"at": "10:15:11Z", "load": 0.1, "test": "copy", "size": "1MiB", "round": 7, "way": "multipart", "sec": 0.246, "requests": 3, "same": true}
+{"at": "10:15:11Z", "load": 0.1, "test": "copy", "size": "1MiB", "round": 7, "way": "single", "sec": 0.063, "requests": 1, "same": true}
+{"at": "10:15:13Z", "load": 0.1, "test": "copy", "size": "10GiB", "round": 0, "way": "multipart", "sec": 1.331, "requests": 162, "same": true}
+{"at": "10:15:38Z", "load": 0.1, "test": "copy", "size": "10GiB", "round": 0, "way": "cli", "sec": 25.461, "requests": 1283, "same": true}
+{"at": "10:15:38Z", "load": 0.1, "test": "copy", "size": "10GiB", "round": 0, "way": "list", "sec": 0.017, "requests": 2, "wire": [101, 735], "same": true}
+{"at": "10:15:39Z", "load": 0.1, "test": "copy", "size": "1MiB", "round": 4, "way": "multipart", "sec": 0.223, "requests": 3, "same": true}
+{"at": "10:15:39Z", "load": 0.1, "test": "copy", "size": "1MiB", "round": 4, "way": "single", "sec": 0.058, "requests": 1, "same": true}
+{"at": "10:15:39Z", "load": 0.1, "test": "copy", "size": "1MiB", "round": 4, "way": "list", "sec": 0.02, "requests": 2, "wire": [100, 729], "same": true}
+{"at": "10:15:54Z", "load": 0.0, "test": "copy", "size": "1GiB", "round": 8, "way": "single", "sec": 15.242, "requests": 1, "same": true}
+{"at": "10:15:55Z", "load": 0.0, "test": "copy", "size": "1GiB", "round": 8, "way": "multipart", "sec": 1.233, "requests": 18, "same": true}
+{"at": "10:15:55Z", "load": 0.0, "test": "copy", "size": "1GiB", "round": 8, "way": "list", "sec": 0.023, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:16:10Z", "load": 0.0, "test": "copy", "size": "1GiB", "round": 1, "way": "single", "sec": 15.056, "requests": 1, "same": true}
+{"at": "10:16:11Z", "load": 0.0, "test": "copy", "size": "1GiB", "round": 1, "way": "list", "sec": 0.02, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:16:12Z", "load": 0.0, "test": "copy", "size": "1GiB", "round": 1, "way": "multipart", "sec": 1.117, "requests": 18, "same": true}
+{"at": "10:16:19Z", "load": 0.0, "test": "copy", "size": "100GiB", "round": 4, "way": "multipart", "sec": 7.25, "requests": 1602, "same": true}
+{"at": "10:16:19Z", "load": 0.0, "test": "copy", "size": "100GiB", "round": 4, "way": "list", "sec": 0.02, "requests": 2, "wire": [102, 738], "same": true}
+{"at": "10:16:20Z", "load": 0.0, "test": "copy", "size": "1GiB", "round": 3, "way": "multipart", "sec": 1.063, "requests": 18, "same": true}
+{"at": "10:16:35Z", "load": 0.0, "test": "copy", "size": "1GiB", "round": 3, "way": "single", "sec": 14.751, "requests": 1, "same": true}
+{"at": "10:16:35Z", "load": 0.0, "test": "copy", "size": "1GiB", "round": 3, "way": "list", "sec": 0.022, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:16:35Z", "load": 0.0, "test": "copy", "size": "1MiB", "round": 3, "way": "single", "sec": 0.059, "requests": 1, "same": true}
+{"at": "10:16:35Z", "load": 0.0, "test": "copy", "size": "1MiB", "round": 3, "way": "list", "sec": 0.024, "requests": 2, "wire": [100, 729], "same": true}
+{"at": "10:16:35Z", "load": 0.0, "test": "copy", "size": "1MiB", "round": 3, "way": "multipart", "sec": 0.241, "requests": 3, "same": true}
+{"at": "10:16:36Z", "load": 0.0, "test": "copy", "size": "1MiB", "round": 5, "way": "single", "sec": 0.066, "requests": 1, "same": true}
+{"at": "10:16:36Z", "load": 0.0, "test": "copy", "size": "1MiB", "round": 5, "way": "list", "sec": 0.025, "requests": 2, "wire": [100, 729], "same": true}
+{"at": "10:16:36Z", "load": 0.0, "test": "copy", "size": "1MiB", "round": 5, "way": "multipart", "sec": 0.261, "requests": 3, "same": true}
+{"at": "10:16:36Z", "load": 0.0, "test": "copy", "size": "1GiB", "round": 0, "way": "list", "sec": 0.025, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:16:51Z", "load": 0.0, "test": "copy", "size": "1GiB", "round": 0, "way": "single", "sec": 14.601, "requests": 1, "same": true}
+{"at": "10:16:52Z", "load": 0.0, "test": "copy", "size": "1GiB", "round": 0, "way": "multipart", "sec": 1.15, "requests": 18, "same": true}
+{"at": "10:17:17Z", "load": 0.1, "test": "copy", "size": "10GiB", "round": 7, "way": "cli", "sec": 25.598, "requests": 1283, "same": true}
+{"at": "10:17:17Z", "load": 0.1, "test": "copy", "size": "10GiB", "round": 7, "way": "list", "sec": 0.021, "requests": 2, "wire": [101, 735], "same": true}
+{"at": "10:17:19Z", "load": 0.1, "test": "copy", "size": "10GiB", "round": 7, "way": "multipart", "sec": 1.961, "requests": 162, "same": true}
+{"at": "10:18:22Z", "load": 0.1, "test": "copy", "size": "1TiB", "round": 1, "way": "multipart", "sec": 62.167, "requests": 8194, "same": true}
+{"at": "10:18:22Z", "load": 0.1, "test": "copy", "size": "1TiB", "round": 1, "way": "list", "sec": 0.021, "requests": 2, "wire": [100, 735], "same": true}
+{"at": "10:18:22Z", "load": 0.1, "test": "copy", "size": "100GiB", "round": 1, "way": "list", "sec": 0.018, "requests": 2, "wire": [102, 738], "same": true}
+{"at": "10:18:29Z", "load": 0.1, "test": "copy", "size": "100GiB", "round": 1, "way": "multipart", "sec": 6.632, "requests": 1602, "same": true}
+{"at": "10:18:29Z", "load": 0.1, "test": "copy", "size": "1MiB", "round": 0, "way": "single", "sec": 0.089, "requests": 1, "same": true}
+{"at": "10:18:29Z", "load": 0.1, "test": "copy", "size": "1MiB", "round": 0, "way": "list", "sec": 0.024, "requests": 2, "wire": [100, 729], "same": true}
+{"at": "10:18:29Z", "load": 0.1, "test": "copy", "size": "1MiB", "round": 0, "way": "multipart", "sec": 0.219, "requests": 3, "same": true}
+{"at": "10:19:32Z", "load": 0.1, "test": "copy", "size": "1TiB", "round": 2, "way": "multipart", "sec": 62.476, "requests": 8194, "same": true}
+{"at": "10:19:32Z", "load": 0.1, "test": "copy", "size": "1TiB", "round": 2, "way": "list", "sec": 0.02, "requests": 2, "wire": [100, 735], "same": true}
+{"at": "10:19:58Z", "load": 0.1, "test": "copy", "size": "10GiB", "round": 2, "way": "cli", "sec": 26.433, "requests": 1283, "same": true}
+{"at": "10:20:00Z", "load": 0.1, "test": "copy", "size": "10GiB", "round": 2, "way": "multipart", "sec": 2.033, "requests": 162, "same": true}
+{"at": "10:20:00Z", "load": 0.1, "test": "copy", "size": "10GiB", "round": 2, "way": "list", "sec": 0.02, "requests": 2, "wire": [101, 735], "same": true}
+{"at": "10:20:06Z", "load": 0.1, "test": "copy-check", "size": "1GiB", "places": 5, "same": 5}
+{"at": "10:20:13Z", "load": 0.1, "test": "copy-check", "size": "10GiB", "places": 5, "same": 5}
+{"at": "10:20:25Z", "load": 0.2, "test": "copy-check", "size": "100GiB", "places": 5, "same": 5}
+{"at": "10:21:30Z", "load": 0.8, "test": "copy-check", "size": "1TiB", "places": 5, "same": 5}
+{"at": "10:08:51Z", "load": 0.1, "test": "copy", "size": "4GiB", "round": 1, "way": "list", "sec": 0.023, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:09:52Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 1, "way": "single", "sec": 60.649, "requests": 1, "same": true}
+{"at": "10:09:53Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 1, "way": "multipart", "sec": 1.552, "requests": 66, "same": true}
+{"at": "10:09:54Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 6, "way": "multipart", "sec": 1.181, "requests": 66, "same": true}
+{"at": "10:10:50Z", "load": 0.1, "test": "copy", "size": "4GiB", "round": 6, "way": "single", "sec": 55.34, "requests": 1, "same": true}
+{"at": "10:10:50Z", "load": 0.1, "test": "copy", "size": "4GiB", "round": 6, "way": "list", "sec": 0.048, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:11:44Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 4, "way": "single", "sec": 54.366, "requests": 1, "same": true}
+{"at": "10:11:44Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 4, "way": "list", "sec": 0.024, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:11:46Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 4, "way": "multipart", "sec": 1.55, "requests": 66, "same": true}
+{"at": "10:12:42Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 7, "way": "single", "sec": 55.953, "requests": 1, "same": true}
+{"at": "10:12:42Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 7, "way": "list", "sec": 0.025, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:12:43Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 7, "way": "multipart", "sec": 1.508, "requests": 66, "same": true}
+{"at": "10:12:45Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 2, "way": "multipart", "sec": 1.151, "requests": 66, "same": true}
+{"at": "10:13:41Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 2, "way": "single", "sec": 56.394, "requests": 1, "same": true}
+{"at": "10:13:41Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 2, "way": "list", "sec": 0.026, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:14:35Z", "load": 0.1, "test": "copy", "size": "4GiB", "round": 3, "way": "single", "sec": 53.949, "requests": 1, "same": true}
+{"at": "10:14:37Z", "load": 0.2, "test": "copy", "size": "4GiB", "round": 3, "way": "multipart", "sec": 1.58, "requests": 66, "same": true}
+{"at": "10:14:37Z", "load": 0.2, "test": "copy", "size": "4GiB", "round": 3, "way": "list", "sec": 0.021, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:14:37Z", "load": 0.2, "test": "copy", "size": "4GiB", "round": 0, "way": "list", "sec": 0.021, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:15:31Z", "load": 0.1, "test": "copy", "size": "4GiB", "round": 0, "way": "single", "sec": 54.549, "requests": 1, "same": true}
+{"at": "10:15:33Z", "load": 0.1, "test": "copy", "size": "4GiB", "round": 0, "way": "multipart", "sec": 1.634, "requests": 66, "same": true}
+{"at": "10:16:31Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 8, "way": "single", "sec": 57.324, "requests": 1, "same": true}
+{"at": "10:16:31Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 8, "way": "list", "sec": 0.051, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:16:32Z", "load": 0.1, "test": "copy", "size": "4GiB", "round": 8, "way": "multipart", "sec": 1.491, "requests": 66, "same": true}
+{"at": "10:16:33Z", "load": 0.1, "test": "copy", "size": "4GiB", "round": 5, "way": "multipart", "sec": 1.191, "requests": 66, "same": true}
+{"at": "10:16:33Z", "load": 0.1, "test": "copy", "size": "4GiB", "round": 5, "way": "list", "sec": 0.026, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:17:28Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 5, "way": "single", "sec": 54.851, "requests": 1, "same": true}
+{"at": "10:17:28Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 9, "way": "list", "sec": 0.027, "requests": 2, "wire": [100, 732], "same": true}
+{"at": "10:17:30Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 9, "way": "multipart", "sec": 1.456, "requests": 66, "same": true}
+{"at": "10:18:27Z", "load": 0.0, "test": "copy", "size": "4GiB", "round": 9, "way": "single", "sec": 57.452, "requests": 1, "same": true}
+{"at": "10:18:34Z", "load": 0.2, "test": "copy-check", "size": "4GiB", "places": 5, "same": 5}

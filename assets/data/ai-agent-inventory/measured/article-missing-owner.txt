@@ -1,0 +1,7 @@
+$ aws agent-registry-control list-registry-records --region ap-northeast-1 --registry-id $REGISTRY_ID \
+  --query "registryRecords[?customMetadataSchemaComplianceStatus=='NON_COMPLIANT'].[provenanceSummaryList[0].sourceId, recordType]" \
+  --output text
+arn:aws:bedrock-agentcore:ap-northeast-1:<ACCOUNT_ID>:runtime/re_09_order-<ID>	AGENT
+arn:aws:bedrock-agentcore:ap-northeast-1:<ACCOUNT_ID>:gateway/re-09-tools-<ID>	GATEWAY
+arn:aws:bedrock-agentcore:ap-northeast-1:<ACCOUNT_ID>:runtime/re_09_mcp-<ID>	AGENT
+arn:aws:bedrock-agentcore:ap-northeast-1:<ACCOUNT_ID>:runtime/re_09_report-<ID>	AGENT

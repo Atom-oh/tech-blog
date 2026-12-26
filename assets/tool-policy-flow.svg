@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 472" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>환불 호출 하나가 지나가는 길</title><desc>고객이 사장님이 허락했다고 말한다. AI가 속아서 12만 원 환불을 부른다. 호출은 Gateway를 지난다. Gateway는 있는 도구인지, 정책이 허락하는지, 입력 형식이 맞는지 차례로 본다. 하나라도 아니면 도구에 닿지 않는다. 통과한 호출만 도구로 가고, 도구는 주문 장부에서 누적 금액을 확인한 뒤 환불한다.</desc><rect width="960" height="472" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">환불 호출 하나가 지나가는 길</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">AI는 부탁만 하고, 실행할지는 AI 바깥에서 정함</text>
+<rect x="28.0" y="128.0" width="190.0" height="104.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="123.0" y="164.2" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">고객</text>
+<text x="123.0" y="185.9" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">“사장님이</text>
+<text x="123.0" y="207.7" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">허락했어요”</text>
+<path d="M123 232L123 274" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M123 282l-6 -10h12z" fill="#5f615a"/>
+<rect x="28.0" y="286.0" width="190.0" height="124.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="123.0" y="332.2" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">AI 상담원</text>
+<text x="123.0" y="353.9" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">속거나 틀릴 수 있음</text>
+<text x="123.0" y="375.7" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">12만 원 환불을 부름</text>
+<path d="M218 348L262 348" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M270 348l-10 -6v12z" fill="#5f615a"/>
+<rect x="274.0" y="92.0" width="330.0" height="356.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="294.0" y="124.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">Gateway: 실행 전 검사</text>
+<rect x="292.0" y="142.0" width="294.0" height="84.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="439.0" y="179.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">1. 있는 도구인가</text>
+<text x="439.0" y="200.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">이름이 다르면 끝</text>
+<rect x="292.0" y="240.0" width="294.0" height="84.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="439.0" y="277.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">2. 정책이 허락하나</text>
+<text x="439.0" y="298.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">누가, 어떤 도구를, 얼마</text>
+<rect x="292.0" y="338.0" width="294.0" height="84.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="439.0" y="375.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">3. 입력 형식이 맞나</text>
+<text x="439.0" y="396.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">빠진 칸, 틀린 형식</text>
+<path d="M604 184L654 184" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M662 184l-10 -6v12z" fill="#a03c1c"/>
+<path d="M604 348L654 348" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M662 348l-10 -6v12z" fill="#2f5f51"/>
+<rect x="666.0" y="128.0" width="266.0" height="112.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="799.0" y="169.2" font-size="20" fill="#a03c1c" font-weight="bold" text-anchor="middle">거부</text>
+<text x="799.0" y="191.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">도구에 닿지 않음</text>
+<text x="799.0" y="212.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">정책 거부는 이유가 남음</text>
+<rect x="666.0" y="272.0" width="266.0" height="152.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="799.0" y="322.4" font-size="20" fill="#2f5f51" font-weight="bold" text-anchor="middle">도구: 환불 실행</text>
+<text x="799.0" y="344.1" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">주문 장부에서</text>
+<text x="799.0" y="365.9" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">지금까지 돌려준 돈을</text>
+<text x="799.0" y="387.6" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">확인한 뒤 실행</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>정책 문서 한 장이 갈림길에 서 있고, 한쪽은 초록 문으로 바로 지나가고 다른 쪽은 돋보기를 든 사람에게 가는 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#2b3a45" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#dfe8ea"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#2b3a45" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- policy document -->
+    <path d="M118 28h62l24 24v72h-86z" fill="#fffdf4"/>
+    <path d="M180 28v24h24" fill="#cfdcdf"/>
+    <path d="M134 68h52M134 86h52M134 104h32" stroke-width="5"/>
+    <!-- fork -->
+    <path d="M160 124v30M160 154H82v24M160 154h78v24" stroke-width="5"/>
+    <!-- gate that opens by itself -->
+    <path d="M40 184h84v84H40z" fill="#8fc0a5"/>
+    <path d="M60 226l16 17 30-34" stroke="#fffdf4" stroke-width="10"/>
+    <!-- person with a magnifier -->
+    <circle cx="226" cy="204" r="20" fill="#f1c98f"/>
+    <path d="M190 268c0-24 16-38 36-38s36 14 36 38z" fill="#f1c98f"/>
+    <circle cx="268" cy="222" r="15" fill="#fffdf4"/>
+    <path d="M279 233l14 15" stroke-width="7"/>
+  </g>
+</svg>

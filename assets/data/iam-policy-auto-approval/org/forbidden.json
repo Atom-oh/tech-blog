@@ -1,0 +1,13 @@
+{
+  "actions": [
+    "iam:CreatePolicyVersion", "iam:SetDefaultPolicyVersion", "iam:PutRolePolicy", "iam:AttachRolePolicy",
+    "iam:PutUserPolicy", "iam:AttachUserPolicy", "iam:UpdateAssumeRolePolicy", "iam:CreateAccessKey",
+    "iam:DeleteRolePermissionsBoundary", "s3:PutBucketPolicy", "s3:PutBucketPublicAccessBlock",
+    "s3:PutAccountPublicAccessBlock", "kms:ScheduleKeyDeletion", "kms:PutKeyPolicy",
+    "cloudtrail:StopLogging", "cloudtrail:DeleteTrail"
+  ],
+  "resources": [
+    "arn:aws:s3:::amzn-s3-demo-payroll", "arn:aws:s3:::amzn-s3-demo-payroll/*",
+    "arn:aws:iam::111122223333:role/ops-admin"
+  ]
+}

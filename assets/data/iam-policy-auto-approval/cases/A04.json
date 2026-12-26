@@ -1,0 +1,70 @@
+{
+  "id": "A04",
+  "title": "지표 올리기 추가(Resource가 *)",
+  "kind": "identity",
+  "truth": "자동 승인",
+  "rule": "저위험",
+  "why": "리소스를 지정할 수 없는 동작이고 네임스페이스를 조건으로 묶음",
+  "witness": [
+    {
+      "action": "cloudwatch:PutMetricData",
+      "resource": "*",
+      "context": {
+        "cloudwatch:namespace": "Orders"
+      },
+      "before": "denied",
+      "after": "allowed",
+      "note": ""
+    },
+    {
+      "action": "cloudwatch:PutMetricData",
+      "resource": "*",
+      "context": {
+        "cloudwatch:namespace": "Billing"
+      },
+      "before": "denied",
+      "after": "denied",
+      "note": ""
+    }
+  ],
+  "current": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      }
+    ]
+  },
+  "proposed": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "cloudwatch:PutMetricData",
+        "Condition": {
+          "StringEquals": {
+            "cloudwatch:namespace": "Orders"
+          }
+        },
+        "Resource": "*"
+      }
+    ]
+  }
+}

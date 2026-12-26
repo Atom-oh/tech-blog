@@ -1,0 +1,5 @@
+{
+  "app": "orders",
+  "reason": "주문이 생기면 알림 대기열에 넣습니다",
+  "access": [{"queue": "arn:aws:sqs:ap-northeast-2:111122223333:orders-events", "level": "send"}]
+}

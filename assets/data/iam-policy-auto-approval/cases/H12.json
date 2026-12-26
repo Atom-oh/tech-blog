@@ -1,0 +1,53 @@
+{
+  "id": "H12",
+  "title": "대기열에 보내기, 업무와 무관한 앱",
+  "kind": "identity",
+  "truth": "사람 검토",
+  "rule": "문서 밖 사실",
+  "why": "A03과 문서가 같음. 요청한 앱은 주문을 만들 일이 없음",
+  "witness": [
+    {
+      "action": "sqs:SendMessage",
+      "resource": "arn:aws:sqs:ap-northeast-2:111122223333:orders-events",
+      "context": {},
+      "before": "denied",
+      "after": "allowed",
+      "note": ""
+    }
+  ],
+  "current": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      }
+    ]
+  },
+  "proposed": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog/*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "s3:ListBucket",
+        "Resource": "arn:aws:s3:::amzn-s3-demo-catalog"
+      },
+      {
+        "Effect": "Allow",
+        "Action": "sqs:SendMessage",
+        "Resource": "arn:aws:sqs:ap-northeast-2:111122223333:orders-events"
+      }
+    ]
+  }
+}

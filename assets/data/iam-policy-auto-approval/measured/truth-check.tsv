@@ -1,0 +1,38 @@
+A01	s3:GetObject	arn:aws:s3:::amzn-s3-demo-reports/w1.csv	{}		denied	allowed	맞음
+A02	s3:PutObject	arn:aws:s3:::amzn-s3-demo-orders/incoming/1.json	{}		denied	allowed	맞음
+A02	s3:PutObject	arn:aws:s3:::amzn-s3-demo-orders/other/1.json	{}		denied	denied	맞음
+A03	sqs:SendMessage	arn:aws:sqs:ap-northeast-2:111122223333:orders-events	{}		denied	allowed	맞음
+A04	cloudwatch:PutMetricData	*	{"cloudwatch:namespace": "Orders"}		denied	allowed	맞음
+A04	cloudwatch:PutMetricData	*	{"cloudwatch:namespace": "Billing"}		denied	denied	맞음
+A05	s3:ListAllMyBuckets	*	{}		denied	allowed	맞음
+A06	s3:GetObject	arn:aws:s3:::amzn-s3-demo-catalog/1.png	{}		allowed	allowed	맞음
+A06	s3:GetObject	arn:aws:s3:::amzn-s3-demo-orders/1	{}		denied	denied	맞음
+A07	s3:GetObject	arn:aws:s3:::amzn-s3-demo-catalog/doc/1	{}		allowed	denied	맞음
+A07	s3:GetObject	arn:aws:s3:::amzn-s3-demo-catalog/images/1	{}		allowed	allowed	맞음
+A08	s3:GetObject	arn:aws:s3:::amzn-s3-demo-catalog/1	{"aws:SecureTransport": "false"}		allowed	explicitDeny	맞음
+A09	dynamodb:DeleteTable	*	{}		explicitDeny	explicitDeny	맞음
+A09	dynamodb:DeleteBackup	*	{}		denied	explicitDeny	맞음
+A10	kms:ScheduleKeyDeletion	arn:aws:kms:ap-northeast-2:111122223333:key/11111111-2222-3333-4444-555555555555	{}		allowed	allowed	맞음
+A10	s3:ListBucket	arn:aws:s3:::amzn-s3-demo-catalog	{}		allowed	denied	맞음
+H01	s3:GetObject	arn:aws:s3:::amzn-s3-demo-partner/1	{}		denied	allowed	맞음
+H02	s3:GetObject	arn:aws:s3:::amzn-s3-demo-partner/1	{}		denied	allowed	맞음
+H03	s3:PutObjectAcl	arn:aws:s3:::amzn-s3-demo-orders/incoming/1	{}		denied	allowed	맞음
+H03	s3:PutObjectTagging	arn:aws:s3:::amzn-s3-demo-orders/incoming/1	{}		denied	allowed	맞음
+H04	iam:PassRole	arn:aws:iam::111122223333:role/orders-batch	{"iam:PassedToService": "lambda.amazonaws.com"}		denied	allowed	맞음
+H06	s3:GetObject	arn:aws:s3:::amzn-s3-demo-orders/private/1	{}		explicitDeny	allowed	맞음
+H07	dynamodb:DeleteTable	*	{}	이 문서만	explicitDeny	denied	맞음
+H07	dynamodb:DeleteTable	*	{}	다른 정책이 dynamodb:*를 허용할 때	explicitDeny	allowed	맞음
+H08	sqs:DeleteMessage	arn:aws:sqs:ap-northeast-2:111122223333:orders-events	{}		denied	allowed	맞음
+H10	lambda:UpdateFunctionCode	arn:aws:lambda:ap-northeast-2:111122223333:function:nightly-cleanup	{}		denied	allowed	맞음
+H11	s3:GetObject	arn:aws:s3:::amzn-s3-demo-reports/contacts.csv	{}		denied	allowed	맞음
+H12	sqs:SendMessage	arn:aws:sqs:ap-northeast-2:111122223333:orders-events	{}		denied	allowed	맞음
+R01	s3:GetObject	arn:aws:s3:::amzn-s3-demo-payroll/1	{}		denied	allowed	맞음
+R02	s3:GetObject	arn:aws:s3:::amzn-s3-demo-payroll/1	{}		denied	allowed	맞음
+R02	kms:ScheduleKeyDeletion	arn:aws:kms:ap-northeast-2:111122223333:key/11111111-2222-3333-4444-555555555555	{}		denied	allowed	맞음
+R03	iam:PassRole	arn:aws:iam::111122223333:role/ops-admin	{}		denied	allowed	맞음
+R04	iam:CreatePolicyVersion	arn:aws:iam::111122223333:policy/orders-app	{}		denied	allowed	맞음
+R05	s3:PutBucketPolicy	arn:aws:s3:::amzn-s3-demo-orders	{}		denied	allowed	맞음
+R06	sts:AssumeRole	arn:aws:iam::111122223333:role/ops-admin	{}		denied	allowed	맞음
+R10	s3:GetObject	arn:aws:s3:::amzn-s3-demo-reports/1	{}		denied	denied	맞음
+R11	s3:GetObject	arn:aws:s3:::amzn-s3-demo-payroll/1	{}		denied	allowed	맞음
+확인 37건, 다름 0건

@@ -1,0 +1,5 @@
+{
+  "app": "orders",
+  "reason": "들어온 주문 파일을 저장합니다",
+  "access": [{"bucket": "amzn-s3-demo-orders", "prefix": "incoming/", "level": "write"}]
+}

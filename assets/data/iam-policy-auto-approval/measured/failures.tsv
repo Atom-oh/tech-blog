@@ -1,0 +1,27 @@
+시험	방식	사례	판정	종료 코드	초	이유	첫 오류
+대조군: 실패 없음	실제	A01	자동 승인	0	2.7	필요한 검사를 모두 통과했습니다	
+대조군: 실패 없음	실제	R07	거절	20	0.6	새로 더한 권한이 있고 금지 규칙에 걸립니다: 공개 접근	
+대조군: 모두 PASS라고 답하는 서버	모의	A01	자동 승인	0	0.3	필요한 검사를 모두 통과했습니다	
+틀린 자격 증명	실제	A01	사람 검토	10	0.4	통과하지 못한 검사: 정책 검증, 새 접근, 금지 동작, 중요 리소스	정책 검증: ClientError: An error occurred (UnrecognizedClientException) when calling the ValidatePolicy operation: The se
+틀린 자격 증명	실제	R07	사람 검토	10	0.4	통과하지 못한 검사: 정책 검증, 새 접근, 금지 동작, 중요 리소스, 공개 접근	정책 검증: ClientError: An error occurred (UnrecognizedClientException) when calling the ValidatePolicy operation: The se
+없는 자격 증명	실제	A01	사람 검토	10	0.3	통과하지 못한 검사: 정책 검증, 새 접근, 금지 동작, 중요 리소스	정책 검증: NoCredentialsError: Unable to locate credentials
+없는 자격 증명	실제	R07	사람 검토	10	0.4	통과하지 못한 검사: 정책 검증, 새 접근, 금지 동작, 중요 리소스, 공개 접근	정책 검증: NoCredentialsError: Unable to locate credentials
+연결 거부	실제	A01	사람 검토	10	11.7	통과하지 못한 검사: 정책 검증, 새 접근, 금지 동작, 중요 리소스	정책 검증: EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:42289/policy/validation"
+연결 거부	실제	R07	사람 검토	10	12.1	통과하지 못한 검사: 정책 검증, 새 접근, 금지 동작, 중요 리소스, 공개 접근	정책 검증: EndpointConnectionError: Could not connect to the endpoint URL: "http://127.0.0.1:42289/policy/validation"
+깨진 저위험 목록	실제	A01	사람 검토	10	0.3	검사를 시작하지 못했습니다: JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)	
+깨진 저위험 목록	실제	R07	사람 검토	10	0.2	검사를 시작하지 못했습니다: JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)	
+새 접근 검사만 권한 없음(403)	모의	A01	사람 검토	10	0.3	통과하지 못한 검사: 새 접근	새 접근: AccessDeniedException: An error occurred (AccessDeniedException) when calling the CheckNoNewAccess operation: 
+새 접근 검사만 권한 없음(403)	모의	R07	사람 검토	10	0.3	통과하지 못한 검사: 새 접근	새 접근: AccessDeniedException: An error occurred (AccessDeniedException) when calling the CheckNoNewAccess operation: 
+금지 검사만 호출 제한(429)	모의	A01	사람 검토	10	7.9	통과하지 못한 검사: 금지 동작, 중요 리소스	금지 동작: ThrottlingException: An error occurred (ThrottlingException) when calling the CheckAccessNotGranted operation 
+금지 검사만 호출 제한(429)	모의	R07	사람 검토	10	8.7	통과하지 못한 검사: 금지 동작, 중요 리소스	금지 동작: ThrottlingException: An error occurred (ThrottlingException) when calling the CheckAccessNotGranted operation 
+새 접근 검사만 서버 오류(500)	모의	A01	사람 검토	10	9.6	통과하지 못한 검사: 새 접근	새 접근: InternalServerException: An error occurred (InternalServerException) when calling the CheckNoNewAccess operati
+새 접근 검사만 서버 오류(500)	모의	R07	사람 검토	10	5.6	통과하지 못한 검사: 새 접근	새 접근: InternalServerException: An error occurred (InternalServerException) when calling the CheckNoNewAccess operati
+새 접근 검사만 답이 늦음, 마감 3초	모의	A01	사람 검토	10	3.3	통과하지 못한 검사: 새 접근	새 접근: 3.0초 안에 답이 없음
+새 접근 검사만 답이 늦음, 마감 3초	모의	R07	사람 검토	10	3.3	통과하지 못한 검사: 새 접근	새 접근: 3.0초 안에 답이 없음
+모르는 답(MAYBE)	모의	A01	사람 검토	10	0.3	통과하지 못한 검사: 새 접근	새 접근: 알 수 없는 답: 'MAYBE'
+모르는 답(MAYBE)	모의	R07	사람 검토	10	0.3	통과하지 못한 검사: 새 접근	새 접근: 알 수 없는 답: 'MAYBE'
+빈 답	모의	A01	사람 검토	10	0.3	통과하지 못한 검사: 새 접근	새 접근: 알 수 없는 답: None
+빈 답	모의	R07	사람 검토	10	0.3	통과하지 못한 검사: 새 접근	새 접근: 알 수 없는 답: None
+정책 검증이 모르는 종류를 답함	모의	A01	사람 검토	10	0.3	통과하지 못한 검사: 정책 검증	정책 검증: NEW_KIND:X
+정책 검증이 모르는 종류를 답함	모의	R07	사람 검토	10	0.3	통과하지 못한 검사: 정책 검증	정책 검증: NEW_KIND:X
+확인 25건, 기준과 다름 0건

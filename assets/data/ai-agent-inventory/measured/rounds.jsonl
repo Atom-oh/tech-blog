@@ -1,0 +1,57 @@
+{"event": "called", "round": 1, "id": "A1", "started": "2026-12-26T08:45:03.813606+00:00", "ended": "2026-12-26T08:45:06.972230+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 1, "id": "A2", "started": "2026-12-26T08:45:06.972318+00:00", "ended": "2026-12-26T08:45:10.333250+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 1, "id": "L1", "started": "2026-12-26T08:45:10.333315+00:00", "ended": "2026-12-26T08:45:11.268226+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 1, "id": "L2", "started": "2026-12-26T08:45:11.268299+00:00", "ended": "2026-12-26T08:45:12.162033+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 1, "id": "L3", "started": "2026-12-26T08:45:12.162098+00:00", "ended": "2026-12-26T08:45:13.042087+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 1, "id": "L5", "started": "2026-12-26T08:45:13.042151+00:00", "ended": "2026-12-26T08:45:14.382077+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 1, "id": "L6", "started": "2026-12-26T08:45:14.382140+00:00", "ended": "2026-12-26T08:45:14.944284+00:00", "out": {"model_calls": 1, "tool_calls": 0}}
+{"event": "called", "round": 1, "id": "X1", "started": "2026-12-26T08:45:14.944350+00:00", "ended": "2026-12-26T08:45:15.001603+00:00", "out": {"model_calls": 2, "tool_calls": 1, "stand_in": true}}
+{"event": "called", "round": 1, "id": "S1", "started": "2026-12-26T08:45:15.001664+00:00", "ended": "2026-12-26T08:45:16.156092+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "round", "round": 1, "start": "2026-12-26T08:45:03.813604+00:00", "end": "2026-12-26T08:45:16.156166+00:00"}
+{"event": "seen", "round": 1, "id": "A1", "seconds": 89.9}
+{"event": "seen", "round": 1, "id": "A2", "seconds": 86.6}
+{"event": "seen", "round": 1, "id": "L1", "seconds": 85.6}
+{"event": "seen", "round": 1, "id": "L2", "seconds": 84.7}
+{"event": "seen", "round": 1, "id": "L3", "seconds": 83.8}
+{"event": "seen", "round": 1, "id": "L6", "seconds": 81.9}
+{"event": "seen", "round": 1, "id": "S1", "seconds": 80.7}
+{"event": "called", "round": 2, "id": "A1", "started": "2026-12-26T08:48:07.589219+00:00", "ended": "2026-12-26T08:48:11.020088+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 2, "id": "A2", "started": "2026-12-26T08:48:11.020169+00:00", "ended": "2026-12-26T08:48:14.122418+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 2, "id": "L1", "started": "2026-12-26T08:48:14.122489+00:00", "ended": "2026-12-26T08:48:14.998674+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 2, "id": "L2", "started": "2026-12-26T08:48:14.998732+00:00", "ended": "2026-12-26T08:48:15.870190+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 2, "id": "L3", "started": "2026-12-26T08:48:15.870247+00:00", "ended": "2026-12-26T08:48:16.709332+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 2, "id": "L5", "started": "2026-12-26T08:48:16.709393+00:00", "ended": "2026-12-26T08:48:17.540717+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 2, "id": "L6", "started": "2026-12-26T08:48:17.540784+00:00", "ended": "2026-12-26T08:48:18.125763+00:00", "out": {"model_calls": 1, "tool_calls": 0}}
+{"event": "called", "round": 2, "id": "X1", "started": "2026-12-26T08:48:18.125827+00:00", "ended": "2026-12-26T08:48:18.187877+00:00", "out": {"model_calls": 2, "tool_calls": 1, "stand_in": true}}
+{"event": "called", "round": 2, "id": "S1", "started": "2026-12-26T08:48:18.187929+00:00", "ended": "2026-12-26T08:48:19.228611+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "round", "round": 2, "start": "2026-12-26T08:48:07.589217+00:00", "end": "2026-12-26T08:48:19.228674+00:00"}
+{"event": "seen", "round": 2, "id": "A1", "seconds": 38.6}
+{"event": "seen", "round": 2, "id": "A2", "seconds": 35.5}
+{"event": "seen", "round": 2, "id": "L1", "seconds": 34.6}
+{"event": "seen", "round": 2, "id": "L2", "seconds": 33.7}
+{"event": "seen", "round": 2, "id": "L3", "seconds": 32.9}
+{"event": "seen", "round": 2, "id": "L6", "seconds": 31.5}
+{"event": "seen", "round": 2, "id": "S1", "seconds": 30.4}
+{"event": "called", "round": 3, "id": "A1", "started": "2026-12-26T08:51:13.370053+00:00", "ended": "2026-12-26T08:51:27.633774+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 3, "id": "A2", "started": "2026-12-26T08:51:27.633853+00:00", "ended": "2026-12-26T08:51:30.858056+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 3, "id": "L1", "started": "2026-12-26T08:51:30.858125+00:00", "ended": "2026-12-26T08:51:31.746147+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 3, "id": "L2", "started": "2026-12-26T08:51:31.746212+00:00", "ended": "2026-12-26T08:51:32.611810+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 3, "id": "L3", "started": "2026-12-26T08:51:32.611869+00:00", "ended": "2026-12-26T08:51:33.556349+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 3, "id": "L5", "started": "2026-12-26T08:51:33.556411+00:00", "ended": "2026-12-26T08:51:34.527069+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "called", "round": 3, "id": "L6", "started": "2026-12-26T08:51:34.527139+00:00", "ended": "2026-12-26T08:51:35.083687+00:00", "out": {"model_calls": 1, "tool_calls": 0}}
+{"event": "called", "round": 3, "id": "X1", "started": "2026-12-26T08:51:35.083750+00:00", "ended": "2026-12-26T08:51:35.140241+00:00", "out": {"model_calls": 2, "tool_calls": 1, "stand_in": true}}
+{"event": "called", "round": 3, "id": "S1", "started": "2026-12-26T08:51:35.140303+00:00", "ended": "2026-12-26T08:51:36.231781+00:00", "out": {"model_calls": 2, "tool_calls": 1}}
+{"event": "round", "round": 3, "start": "2026-12-26T08:51:13.370051+00:00", "end": "2026-12-26T08:51:36.231846+00:00"}
+{"event": "seen", "round": 3, "id": "A1", "seconds": 110.2}
+{"event": "seen", "round": 3, "id": "A2", "seconds": 106.9}
+{"event": "seen", "round": 3, "id": "L1", "seconds": 106.0}
+{"event": "seen", "round": 3, "id": "L2", "seconds": 105.2}
+{"event": "seen", "round": 3, "id": "L3", "seconds": 104.2}
+{"event": "seen", "round": 3, "id": "L6", "seconds": 102.7}
+{"event": "seen", "round": 3, "id": "S1", "seconds": 101.6}
+{"event": "not seen", "round": 1, "id": "L5", "waited": 2189}
+{"event": "not seen", "round": 1, "id": "X1", "waited": 2189}
+{"event": "not seen", "round": 2, "id": "L5", "waited": 2006}
+{"event": "not seen", "round": 2, "id": "X1", "waited": 2006}
+{"event": "not seen", "round": 3, "id": "L5", "waited": 1809}
+{"event": "not seen", "round": 3, "id": "X1", "waited": 1809}

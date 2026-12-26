@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 446" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>맨 앞에 한 글자를 끼웠을 때</title><desc>A부터 L까지 열두 글자의 파일 맨 앞에 느낌표를 끼운다. 세 글자마다 자르면 자르는 자리는 그대로인데 글자가 한 칸씩 밀려, ABC가 !AB로, DEF가 CDE로 바뀌고 모든 조각이 새 조각이 된다. 예로 정한 D, F, J 뒤에서 자르면 자르는 자리가 글자를 따라가므로 !ABCD만 새 조각이고 EF, GHIJ, KL은 그대로다.</desc><rect width="960" height="446" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">맨 앞에 한 글자를 끼웠을 때</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">검은 칸이 끼운 글자. 붉은 상자는 새로 올릴 조각, 초록 상자는 이미 저장된 조각</text>
+<text x="28.0" y="122.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">세 글자마다 자르기</text>
+<text x="28.0" y="148.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">자리가 기준</text>
+<text x="262.0" y="138.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="end">전</text>
+<text x="262.0" y="212.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="end">후</text>
+<rect x="282.0" y="104.0" width="140.0" height="54.0" rx="6" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="304.0" y="137.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">A</text>
+<text x="352.0" y="137.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">B</text>
+<text x="400.0" y="137.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">C</text>
+<rect x="426.0" y="104.0" width="140.0" height="54.0" rx="6" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="448.0" y="137.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">D</text>
+<text x="496.0" y="137.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">E</text>
+<text x="544.0" y="137.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">F</text>
+<rect x="570.0" y="104.0" width="140.0" height="54.0" rx="6" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="592.0" y="137.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">G</text>
+<text x="640.0" y="137.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">H</text>
+<text x="688.0" y="137.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">I</text>
+<rect x="714.0" y="104.0" width="140.0" height="54.0" rx="6" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="736.0" y="137.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">J</text>
+<text x="784.0" y="137.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">K</text>
+<text x="832.0" y="137.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">L</text>
+<rect x="282.0" y="178.0" width="140.0" height="54.0" rx="6" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<rect x="285.0" y="183.0" width="41.0" height="44.0" rx="3" fill="#262724" stroke="none" stroke-width="2"/>
+<text x="305.0" y="211.8" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">!</text>
+<text x="352.0" y="211.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">A</text>
+<text x="400.0" y="211.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">B</text>
+<rect x="426.0" y="178.0" width="140.0" height="54.0" rx="6" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="448.0" y="211.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">C</text>
+<text x="496.0" y="211.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">D</text>
+<text x="544.0" y="211.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">E</text>
+<rect x="570.0" y="178.0" width="140.0" height="54.0" rx="6" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="592.0" y="211.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">F</text>
+<text x="640.0" y="211.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">G</text>
+<text x="688.0" y="211.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">H</text>
+<rect x="714.0" y="178.0" width="140.0" height="54.0" rx="6" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="736.0" y="211.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">I</text>
+<text x="784.0" y="211.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">J</text>
+<text x="832.0" y="211.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">K</text>
+<rect x="858.0" y="178.0" width="44.0" height="54.0" rx="6" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="880.0" y="211.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">L</text>
+<text x="28.0" y="212.0" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="start">모두 새 조각</text>
+<text x="28.0" y="308.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">내용을 보고 자르기</text>
+<text x="28.0" y="334.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">예: D, F, J 뒤에서</text>
+<text x="262.0" y="324.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="end">전</text>
+<text x="262.0" y="398.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="end">후</text>
+<rect x="282.0" y="290.0" width="188.0" height="54.0" rx="6" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="304.0" y="323.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">A</text>
+<text x="352.0" y="323.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">B</text>
+<text x="400.0" y="323.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">C</text>
+<text x="448.0" y="323.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">D</text>
+<rect x="474.0" y="290.0" width="92.0" height="54.0" rx="6" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="496.0" y="323.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">E</text>
+<text x="544.0" y="323.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">F</text>
+<rect x="570.0" y="290.0" width="188.0" height="54.0" rx="6" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="592.0" y="323.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">G</text>
+<text x="640.0" y="323.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">H</text>
+<text x="688.0" y="323.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">I</text>
+<text x="736.0" y="323.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">J</text>
+<rect x="762.0" y="290.0" width="92.0" height="54.0" rx="6" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="784.0" y="323.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">K</text>
+<text x="832.0" y="323.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">L</text>
+<rect x="282.0" y="364.0" width="236.0" height="54.0" rx="6" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<rect x="285.0" y="369.0" width="41.0" height="44.0" rx="3" fill="#262724" stroke="none" stroke-width="2"/>
+<text x="305.0" y="397.8" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">!</text>
+<text x="352.0" y="397.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">A</text>
+<text x="400.0" y="397.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">B</text>
+<text x="448.0" y="397.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">C</text>
+<text x="496.0" y="397.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">D</text>
+<rect x="522.0" y="364.0" width="92.0" height="54.0" rx="6" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="544.0" y="397.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">E</text>
+<text x="592.0" y="397.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">F</text>
+<rect x="618.0" y="364.0" width="188.0" height="54.0" rx="6" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="640.0" y="397.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">G</text>
+<text x="688.0" y="397.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">H</text>
+<text x="736.0" y="397.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">I</text>
+<text x="784.0" y="397.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">J</text>
+<rect x="810.0" y="364.0" width="92.0" height="54.0" rx="6" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="832.0" y="397.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">K</text>
+<text x="880.0" y="397.8" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">L</text>
+<text x="28.0" y="398.0" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="start">새 조각 1개</text>
+</svg>

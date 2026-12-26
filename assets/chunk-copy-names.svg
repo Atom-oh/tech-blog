@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 426" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>복사는 이름 하나를 더 적는 일</title><desc>DynamoDB에는 이름이, S3에는 목록과 조각이 있다. 우리 팀의 game.pak이라는 이름은 목록을 가리키고, 목록은 조각들을 가리킨다. 복사하면 옆 팀의 game.pak이라는 이름이 하나 더 생겨 같은 목록을 가리킨다. 목록과 조각은 그대로다.</desc><rect width="960" height="426" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">복사는 이름 하나를 더 적는 일</text>
+<rect x="24.0" y="70.0" width="300.0" height="300.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<rect x="356.0" y="70.0" width="580.0" height="300.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="44.0" y="100.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">DynamoDB: 바뀌는 것</text>
+<text x="376.0" y="100.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">S3: 바뀌지 않는 것</text>
+<rect x="44.0" y="120.0" width="240.0" height="84.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="164.0" y="157.4" font-size="18" fill="#5f615a" font-weight="bold" text-anchor="middle">우리 팀/game.pak</text>
+<text x="164.0" y="179.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">원래 이름</text>
+<rect x="44.0" y="258.0" width="240.0" height="84.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="164.0" y="295.4" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">옆 팀/game.pak</text>
+<text x="164.0" y="317.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">복사로 생긴 한 줄</text>
+<rect x="396.0" y="184.0" width="170.0" height="96.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="481.0" y="227.8" font-size="19" fill="#5f615a" font-weight="bold" text-anchor="middle">목록</text>
+<text x="481.0" y="249.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">조각의 이름과 길이</text>
+<path d="M284.0 162.0L385.9 210.2" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M394.0 214.0L387.5 205.1L383.0 214.6z" fill="#5f615a"/>
+<path d="M284.0 300.0L385.8 253.7" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M394.0 250.0L383.0 249.2L387.4 258.8z" fill="#2f5f51"/>
+<path d="M566.0 232.0L704.4 142.9" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M712.0 138.0L701.0 138.8L706.7 147.7z" fill="#5f615a"/>
+<rect x="716.0" y="118.0" width="196.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="814.0" y="143.9" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">조각 가</text>
+<path d="M566.0 232.0L703.4 188.7" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M712.0 186.0L701.2 183.9L704.4 193.9z" fill="#5f615a"/>
+<rect x="716.0" y="166.0" width="196.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="814.0" y="191.9" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">조각 나</text>
+<path d="M566.0 232.0L703.0 233.9" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M712.0 234.0L702.4 228.6L702.3 239.1z" fill="#5f615a"/>
+<rect x="716.0" y="214.0" width="196.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="814.0" y="239.9" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">조각 다</text>
+<path d="M566.0 232.0L703.5 279.1" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M712.0 282.0L704.6 273.9L701.2 283.9z" fill="#5f615a"/>
+<rect x="716.0" y="262.0" width="196.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="814.0" y="287.9" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">조각 라</text>
+<path d="M566.0 232.0L704.5 325.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M712.0 330.0L706.9 320.2L701.0 329.0z" fill="#5f615a"/>
+<rect x="716.0" y="310.0" width="196.0" height="40.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="814.0" y="335.9" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">조각 마</text>
+<text x="480.0" y="404.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">복사할 때 S3에는 아무 요청도 가지 않음</text>
+</svg>

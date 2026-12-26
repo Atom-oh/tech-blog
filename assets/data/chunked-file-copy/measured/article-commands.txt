@@ -1,0 +1,41 @@
+Python 3.9.25, boto3 1.42.97, numpy 2.0.2. Python 3.9에서 boto3가 내는 지원 종료 경고는 뺐다.
+
+$ ./lab.sh up
+준비됨. 다음을 실행하세요: . ./lab.env
+$ . ./lab.env
+$ head -c 100M /dev/urandom > v1.pak
+$ (head -c 50M v1.pak; echo hello; tail -c +52428801 v1.pak) > v2.pak
+$ python3 store.py push v1.pak team-a/game.pak
+걸린 시간 3.84초
+team-a/game.pak: 파일 100.0 MiB, 보낸 양 100.0 MiB, S3 PUT 1,408번(이미 있던 조각 0), GET 0번
+$ python3 store.py push v2.pak team-a/game.pak
+걸린 시간 0.67초
+team-a/game.pak: 파일 100.0 MiB, 보낸 양 120.1 KiB, S3 PUT 2번(이미 있던 조각 0), GET 1번
+$ python3 store.py copy team-a/game.pak team-b/game.pak
+걸린 시간 0.05초
+team-b/game.pak: 100.0 MiB 복사, S3 요청 0번, DynamoDB 읽기 1번과 쓰기 1번
+$ python3 store.py push v1.pak fixed/game.pak --method fixed
+걸린 시간 3.95초
+fixed/game.pak: 파일 100.0 MiB, 보낸 양 100.1 MiB, S3 PUT 1,601번(이미 있던 조각 0), GET 0번
+$ python3 store.py push v2.pak fixed/game.pak --method fixed
+걸린 시간 2.29초
+fixed/game.pak: 파일 100.0 MiB, 보낸 양 50.1 MiB, S3 PUT 802번(이미 있던 조각 0), GET 1번
+$ python3 store.py ls
+걸린 시간 0.04초
+fb4a9c7ef7c0     100.0 MiB  fixed/game.pak
+3f92420d2c6a     100.0 MiB  team-a/game.pak
+3f92420d2c6a     100.0 MiB  team-b/game.pak
+$ python3 store.py rm team-a/game.pak
+걸린 시간 0.04초
+이름을 지움: team-a/game.pak
+$ python3 store.py gc --dry-run
+걸린 시간 0.72초
+지울 조각 803개(50.2 MiB), 남긴 조각 3,010개
+$ python3 store.py gc
+걸린 시간 4.53초
+지운 조각 803개(50.2 MiB), 남긴 조각 3,010개
+$ python3 store.py pull team-b/game.pak out.pak
+걸린 시간 3.58초
+out.pak: 100.0 MiB, S3 GET 1,408번, sha256 85d6543b2d83bbe9… 원본과 같음
+$ cmp v2.pak out.pak && echo 같음
+같음
