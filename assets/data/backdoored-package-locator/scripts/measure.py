@@ -17,7 +17,7 @@ def aws(*a):
 
 
 def run_command():
-    script = (HERE / "host/check-package.sh").read_text(); js = json.dumps({"commands": ["cat > /tmp/cp.$$ <<'PKGFIND_EOF'\n" + script + "\nPKGFIND_EOF\nbash /tmp/cp.$$ anacron; rm -f /tmp/cp.$$"]})
+    script = (HERE / "host/check-package.sh").read_text(); js = json.dumps({"commands": ["bash -s -- anacron <<'PKGFIND_EOF'\n" + script + "\nPKGFIND_EOF"]})
     d, err = aws("ssm", "send-command", "--targets", f"Key=tag:Project,Values={E['TAG']}", "--document-name", "AWS-RunShellScript", "--timeout-seconds", "30", "--parameters", js)
     if err: raise SystemExit(err)
     cid = d["Command"]["CommandId"]; end = time.time() + 90; got = {}

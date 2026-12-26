@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>선반에 놓인 상자들 가운데 붉은 표시가 붙은 상자 하나를 돋보기로 찾는 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#dfe9e6"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#433425" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shelves -->
+    <path d="M30 128h260M30 226h260" stroke-width="6"/>
+    <path d="M42 128v98M278 128v98M42 226v34M278 226v34"/>
+    <!-- boxes on the upper shelf -->
+    <path d="M52 76h56v50H52zM52 92h56" fill="#fffdf4"/>
+    <path d="M124 66h56v60h-56zM124 84h56" fill="#f0a53c"/>
+    <path d="M212 80h56v46h-56zM212 95h56" fill="#fffdf4"/>
+    <!-- boxes on the lower shelf -->
+    <path d="M58 170h52v54H58zM58 187h52" fill="#f0a53c"/>
+    <path d="M222 176h48v48h-48zM222 192h48" fill="#fffdf4"/>
+    <!-- the marked box under the lens -->
+    <circle cx="166" cy="180" r="50" fill="#fffdf4"/>
+    <path d="M138 158h56v50h-56zM138 175h56" fill="#f3dccb" stroke="#b44824"/>
+    <path d="M166 182v11M166 201v.5" stroke="#b44824" stroke-width="6"/>
+    <circle cx="166" cy="180" r="50"/>
+    <path d="M202 216l34 38" stroke-width="13"/>
+  </g>
+</svg>

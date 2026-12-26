@@ -124,7 +124,10 @@ class Finder:
         t = head.get("CaptureTime", ""); age = (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(t.replace("Z", "+00:00"))).total_seconds() / 60 if t else 1e9
         os_id = f"{(info or {}).get('PlatformName', '').lower().split(' ')[0]}:{(info or {}).get('PlatformVersion', '')}"
         ext = "." + self.a.type
-        vers = [v["Version"] + (f"-{v['Release']}" if v.get("Release") and self.a.type == "rpm" else "") for v in got.get("Entries", []) if v.get("Version") and (not v.get("PackageId") or v["PackageId"].endswith(ext))]
+        mine = [v for v in got.get("Entries", []) if not v.get("PackageId") or v["PackageId"].endswith(ext)]
+        if any(not v.get("Version") for v in mine): return say(UNKNOWN, f"{self.a.name}이 목록에 있지만 버전이 적혀 있지 않음 · {t} 수집")
+        rpm = self.a.type == "rpm"
+        vers = [(f"{v['Epoch']}:" if rpm and v.get("Epoch") and ":" not in v["Version"] else "") + v["Version"] + (f"-{v['Release']}" if rpm and v.get("Release") else "") for v in mine]
         verdict, why = self.judge(vers, os_id); why += f" · {t} 수집"
         if verdict == PRESENT: return say(PRESENT, why + (f" · 지금 {state}" if state != "running" else ""))
         if state != "running": return say(UNKNOWN, f"{why}. 그 뒤 꺼져서 지금 상태를 모름")
@@ -141,13 +144,15 @@ class Finder:
         return {"SYFT_REGISTRY_AUTH_AUTHORITY": host, "SYFT_REGISTRY_AUTH_USERNAME": "AWS", "SYFT_REGISTRY_AUTH_PASSWORD": self.tokens[host]} if self.tokens[host] else {}
     tokens = {}
 
-    def scan(self, ref):
-        """One image digest -> (verdict, why)."""
-        d, err = run("syft", "-q", f"registry:{ref}", "-o", "syft-json", env={"SYFT_CHECK_FOR_APP_UPDATE": "false", **({"SYFT_FILE_METADATA_SELECTION": "all"} if self.a.file else {}), **self.registry_env(ref.split("/")[0])})
+    def scan(self, ref, arch=None):
+        """One image digest -> (verdict, why). arch: the platform to read when the digest is a multi-platform index."""
+        d, err = run("syft", "-q", f"registry:{ref}", "-o", "syft-json", *(["--platform", f"linux/{arch}"] if arch else []), env={"SYFT_CHECK_FOR_APP_UPDATE": "false", **({"SYFT_FILE_METADATA_SELECTION": "all"} if self.a.file else {}), **self.registry_env(ref.split("/")[0])})
         if err: return UNKNOWN, f"이미지를 읽지 못함 ({err})"
         arts = d.get("artifacts") or []; dist = d.get("distro") or {}; dist = dist if isinstance(dist, dict) else {}
         verdict, why = self.judge([x["version"] for x in arts if x["name"] == self.a.name and x["type"] == self.a.type], f"{dist.get('id', '')}:{dist.get('versionID') or ''}")
         if verdict == PRESENT: return verdict, why
+        read = ((d.get("source") or {}).get("metadata") or {}).get("manifestDigest")
+        if not arch and read and read != ref.split("@")[-1]: return UNKNOWN, "멀티 플랫폼 이미지인데 실행한 노드의 아키텍처를 몰라 한 플랫폼만 읽음"
         if self.a.file:
             owned = {self._real(f["path"]) for x in arts for f in ((x.get("metadata") or {}).get("files") or []) if isinstance(f, dict) and f.get("path")}
             loose = [p for p in (f["location"]["path"] for f in d.get("files") or []) if os.path.basename(p) in self.a.file and "bin" in p.split("/")[-2:-1][0] and self._real(p) not in owned]
@@ -187,19 +192,19 @@ class Finder:
     def pods(self, context):
         d, err = run("kubectl", *(["--context", context] if context != "current" else []), "get", "pods", "-A", "-o", "json")
         if err: return self.add("pod", context, UNKNOWN, f"Pod 목록을 얻지 못함 ({err})")
-        todo = []
+        n, _ = run("kubectl", *(["--context", context] if context != "current" else []), "get", "nodes", "-o", "json")
+        arch = {x["metadata"]["name"]: x["status"]["nodeInfo"]["architecture"] for x in (n or {}).get("items", [])}; todo = []
         for p in d["items"]:
             s = p.get("status", {})
             if s.get("phase") in ("Succeeded", "Failed"): continue
             seen = {c["name"]: c for k in ("initContainerStatuses", "containerStatuses", "ephemeralContainerStatuses") for c in s.get(k, [])}
-            for c in p["spec"].get("initContainers", []) + p["spec"]["containers"]:
+            for c in p["spec"].get("initContainers", []) + p["spec"]["containers"] + p["spec"].get("ephemeralContainers", []):
                 ref = re.sub(r"^[a-z-]+://", "", seen.get(c["name"], {}).get("imageID", "")); where = f"{p['metadata']['namespace']}/{p['metadata']['name']}/{c['name']}"
                 if "@sha256:" not in ref: self.add("pod", where, UNKNOWN, "imageID가 없거나 저장소 digest가 아님", image=c.get("image")); continue
-                todo.append((where, ref, c.get("image")))
-        new = sorted({r for _, r, _ in todo if r.split("@")[1] not in self.digests})
-        with concurrent.futures.ThreadPoolExecutor(self.a.jobs) as ex:
-            for r, v in zip(new, ex.map(self.scan, new)): self.digests[r.split("@")[1]] = v
-        for where, ref, image in todo: self.add("pod", where, *self.digests[ref.split("@")[1]], image=image, imageID=ref)
+                todo.append((where, ref, c.get("image"), arch.get(p["spec"].get("nodeName"))))
+        new = sorted({(r, ar or "") for _, r, _, ar in todo if r.split("@")[1] not in self.digests})
+        with concurrent.futures.ThreadPoolExecutor(self.a.jobs) as ex: got = dict(zip(new, ex.map(lambda x: self.scan(x[0], x[1] or None), new)))
+        for where, ref, image, ar in todo: self.add("pod", where, *(self.digests.get(ref.split("@")[1]) or got[ref, ar or ""]), image=image, imageID=ref)
         if not d["items"]: self.add("pod", context, UNKNOWN, "Pod가 하나도 없음")
 
 

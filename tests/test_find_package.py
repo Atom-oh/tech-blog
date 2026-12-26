@@ -20,8 +20,8 @@ with open(os.environ["CALLS"], "a") as f: f.write(tool + " " + " ".join(a[:2]) +
 def out(x):
     if isinstance(x, str): sys.stderr.write(x); sys.exit(254)
     print(json.dumps(x)); sys.exit(0)
-if tool == "kubectl": out(w["pods"])
-if tool == "syft": out(w["syft"].get(a[1].split("@")[-1], "manifest unknown"))
+if tool == "kubectl": out(w["nodes" if "nodes" in a else "pods"])
+if tool == "syft": out(w["syft"].get(a[1].split("@")[-1] + (" " + opt("--platform") if "--platform" in a else ""), w["syft"].get(a[1].split("@")[-1], "manifest unknown")))
 c = a[1]
 if c == "get-login-password": print("token"); sys.exit(0)
 if c == "list-inventory-entries":
@@ -48,7 +48,7 @@ BASH = ("bash", "5.2", ["/bin/bash"])
 class FinderTests(unittest.TestCase):
     def find(self, *args, **world):
         ids = [s["InstanceId"] for s in world.get("servers", [])]
-        w = {"describe-instances": {"Reservations": [{"Instances": world.get("servers", [])}]}, "inventory": {}, "syft": {}, "images": {}, "pods": {"items": []}, "index": {},
+        w = {"describe-instances": {"Reservations": [{"Instances": world.get("servers", [])}]}, "inventory": {}, "syft": {}, "images": {}, "pods": {"items": []}, "nodes": {"items": []}, "index": {},
              "describe-instance-information": {"InstanceInformationList": [{"InstanceId": i, "PingStatus": "Online", "PlatformName": "Ubuntu", "PlatformVersion": world.get("release", "26.10")} for i in ids]},
              "describe-repositories": {"repositories": [{"repositoryName": r, "repositoryUri": "111111111111.dkr.ecr.ap-northeast-2.amazonaws.com/" + r} for r in world.get("images", {})]}}
         w.update({k: v for k, v in world.items() if k not in ("servers", "release")})
@@ -118,6 +118,23 @@ class FinderTests(unittest.TestCase):
         got, _, _ = self.find("--kube-context", "x", syft={D["a"]: image(BASH, ("anacron", "2.3-50", [])), D["b"]: image(BASH)},
                               pods={"items": [pod("old", r + D["a"]), pod("new", r + D["b"]), pod("local", "sha256:" + "1" * 64), pod("pending", "", "Pending"), pod("elsewhere", "example.com/x@" + D["c"]), pod("done", r + D["a"], "Succeeded")]})
         self.assertEqual(got, {"n/old/c": "있음", "n/new/c": "없음", "n/local/c": "확인 불가", "n/pending/c": "확인 불가", "n/elsewhere/c": "확인 불가"})
+
+    def test_ephemeral_container_is_checked(self):
+        r = "111111111111.dkr.ecr.ap-northeast-2.amazonaws.com/app@"; st = lambda n, d: {"name": n, "image": "x:1", "imageID": r + D[d]}
+        pod = {"metadata": {"namespace": "n", "name": "p"}, "spec": {"containers": [{"name": "c"}], "ephemeralContainers": [{"name": "debug"}]}, "status": {"phase": "Running", "containerStatuses": [st("c", "b")], "ephemeralContainerStatuses": [st("debug", "a")]}}
+        got, rc, _ = self.find("--kube-context", "x", syft={D["a"]: image(BASH, ("anacron", "2.3-50", [])), D["b"]: image(BASH)}, pods={"items": [pod]})
+        self.assertEqual((got["n/p/debug"], got["n/p/c"], rc), ("있음", "없음", 10))
+
+    def test_multi_platform_pod_is_read_for_its_own_node(self):
+        pod = {"metadata": {"namespace": "n", "name": "p"}, "spec": {"nodeName": "arm", "containers": [{"name": "c"}]}, "status": {"phase": "Running", "containerStatuses": [{"name": "c", "imageID": "example.com/x@" + D["a"]}]}}
+        read = lambda *p: {**image(*p), "source": {"metadata": {"manifestDigest": D["f"]}}}; nodes = {"items": [{"metadata": {"name": "arm"}, "status": {"nodeInfo": {"architecture": "arm64"}}}]}
+        s = {D["a"]: read(BASH), D["a"] + " linux/arm64": read(BASH, ("anacron", "2.3-50", []))}
+        self.assertEqual(self.find("--kube-context", "x", syft=s, pods={"items": [pod]}, nodes=nodes)[0]["n/p/c"], "있음")
+        self.assertEqual(self.find("--kube-context", "x", syft=s, pods={"items": [pod]}, nodes="Forbidden")[0]["n/p/c"], "확인 불가")      # the node's platform is not known
+
+    def test_rpm_epoch_counts_and_a_missing_version_is_unknown(self):
+        def rpm(**e): return self.find("--servers", "all", "--type", "rpm", "--range", ">=1:1.0-1,<1:2.0-1", servers=[server("i-1")], inventory={"i-1": inventory({"Name": "anacron", "PackageId": "anacron-1.5-1.src.rpm", **e})}, release="0")[0]["i-1"]
+        self.assertEqual([rpm(Version="1.5", Release="1", Epoch="1"), rpm(Version="1.5", Release="1", Epoch="2"), rpm(Version="1.5", Release="1")], ["있음", "없음", "없음"]); self.assertEqual(rpm(), "확인 불가")
 
     def test_only_read_calls_are_made(self):
         self.images(("a", "v2"), syft={"a": image(BASH)}); self.servers_calls = self.calls; self.servers(inventory())

@@ -45,8 +45,8 @@ delay = {}; watch = [json.loads(l) for l in (R / "inventory-watch.jsonl").read_t
 for t in ("S1", "S2", "S3", "S4", "S5", "S7"):
     w = next((x for x in watch if x["server"] == t and x["entries"]), None); e = next((x for x in exports if x.get("servers", {}).get(t)), None)
     delay[t] = {"installed": inst[t], "inventory_captured": w and w["capture"], "inventory_visible_min": w and round((P(w["seen"]) - P(inst[t])).total_seconds() / 60, 1),
-                "sbom_requested": e and e["start"], "sbom_in_hand_min": e and round(((P(e["start"]) - P(inst[t])).total_seconds() + e["total_s"]) / 60, 1)}
-out["delay"] = delay
+                "sbom_last_request_without_it_min": max((round((P(x["start"]) - P(inst[t])).total_seconds() / 60, 1) for x in exports if x.get("servers", {}).get(t) == []), default=None), "sbom_first_request_with_it": e and e["start"]}
+out["delay"] = delay      # the export that finally had it followed 6-inspector-scan.sh, not the scanner's own 3-hour timer
 f = R / "image-coverage.jsonl"
 if f.exists():
     c = [json.loads(l) for l in f.read_text().splitlines()]; out["image_scan"] = {x["target"]: {"reason": x["reason"], "seconds_after_push": x["scanned"] and round((P(x["scanned"]) - P(x["pushed"])).total_seconds())} for x in c}
