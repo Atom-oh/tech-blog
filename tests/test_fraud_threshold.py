@@ -59,6 +59,11 @@ class CommandTest(unittest.TestCase):
         self.assertIn("기준값 하나: 0.9 이상이면 거절", out)
         self.assertIn("사기가 100건보다 적어", out)
 
+    def test_counts_include_human_mistakes(self):
+        rows = "score,label\n" + ".9,1\n" * 10 + ".9,0\n" * 10
+        out = self.run_on(rows, "--block", "10", "--review", "0.01", "--human", "0.9")
+        self.assertIn("세 갈래: 놓친 사기 500.0 · 잘못 막은 정상 500.0 · 사람이 확인 10000.0", out)
+
     def test_rejects_bad_input(self):
         for text in ("score,label\nnan,1\n.1,0\n", "score,label\n.5,2\n", "point,label\n.5,1\n", "score,label\n.5,0\n"):
             with self.subTest(text=text), self.assertRaises(SystemExit):

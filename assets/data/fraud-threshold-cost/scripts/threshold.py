@@ -86,7 +86,8 @@ def report(name, rows, plans, a):
         c = count(rows, hi, lo)
         k = 1e4 / c["n"]
         seen = c["seen_fraud"] + c["seen_good"]
-        print(f"  {label}: 놓친 사기 {c['missed'] * k:.1f} · 잘못 막은 정상 {c['blocked'] * k:.1f}" + (f" · 사람이 확인 {seen * k:.1f}" if lo < hi else "") + f" · 손해 {cost(c, a.miss, a.block, a.review, a.human) * k:,.0f}")
+        wrong = 1 - a.human           # 사람이 틀린 몫도 건수에 넣는다
+        print(f"  {label}: 놓친 사기 {(c['missed'] + wrong * c['seen_fraud']) * k:.1f} · 잘못 막은 정상 {(c['blocked'] + wrong * c['seen_good']) * k:.1f}" + (f" · 사람이 확인 {seen * k:.1f}" if lo < hi else "") + f" · 손해 {cost(c, a.miss, a.block, a.review, a.human) * k:,.0f}")
     if fraud < 100:
         print("  주의: 사기가 100건보다 적어 결과가 크게 흔들립니다")
 

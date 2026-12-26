@@ -103,8 +103,8 @@
 <circle cx="152.0" cy="232.0" r="5.8" fill="#ffffff" stroke="#a9a79c" stroke-width="1.5"/>
 <circle cx="168.0" cy="232.0" r="5.8" fill="#ffffff" stroke="#a9a79c" stroke-width="1.5"/>
 <text x="266.0" y="122.0" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">정상 한도 5건</text>
-<text x="266.0" y="160.0" font-size="28" fill="#a03c1c" font-weight="bold" text-anchor="middle">78건</text>
-<text x="266.0" y="190.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">경보 110건</text>
+<text x="266.0" y="160.0" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">100건 중 78건</text>
+<text x="266.0" y="190.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">실제 경보 110건</text>
 <text x="266.0" y="212.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">그중 사기 86건</text>
 <rect x="8.0" y="256.0" width="344.0" height="176.0" rx="10" fill="#ffffff" stroke="#d8d5cb" stroke-width="2"/>
 <circle cx="24.0" cy="272.0" r="5.8" fill="#a03c1c" stroke="#a03c1c" stroke-width="1.5"/>
@@ -208,8 +208,8 @@
 <circle cx="152.0" cy="416.0" r="5.8" fill="#ffffff" stroke="#a9a79c" stroke-width="1.5"/>
 <circle cx="168.0" cy="416.0" r="5.8" fill="#ffffff" stroke="#a9a79c" stroke-width="1.5"/>
 <text x="266.0" y="306.0" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">정상 한도 20건</text>
-<text x="266.0" y="344.0" font-size="28" fill="#a03c1c" font-weight="bold" text-anchor="middle">36건</text>
-<text x="266.0" y="374.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">경보 253건</text>
+<text x="266.0" y="344.0" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">100건 중 36건</text>
+<text x="266.0" y="374.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">실제 경보 253건</text>
 <text x="266.0" y="396.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">그중 사기 91건</text>
 <rect x="8.0" y="440.0" width="344.0" height="176.0" rx="10" fill="#ffffff" stroke="#d8d5cb" stroke-width="2"/>
 <circle cx="24.0" cy="456.0" r="5.8" fill="#a03c1c" stroke="#a03c1c" stroke-width="1.5"/>
@@ -313,7 +313,7 @@
 <circle cx="152.0" cy="600.0" r="5.8" fill="#ffffff" stroke="#a9a79c" stroke-width="1.5"/>
 <circle cx="168.0" cy="600.0" r="5.8" fill="#ffffff" stroke="#a9a79c" stroke-width="1.5"/>
 <text x="266.0" y="490.0" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">정상 한도 100건</text>
-<text x="266.0" y="528.0" font-size="28" fill="#a03c1c" font-weight="bold" text-anchor="middle">9건</text>
-<text x="266.0" y="558.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">경보 1,008건</text>
+<text x="266.0" y="528.0" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">100건 중 9건</text>
+<text x="266.0" y="558.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">실제 경보 1,008건</text>
 <text x="266.0" y="580.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">그중 사기 95건</text>
 </svg>

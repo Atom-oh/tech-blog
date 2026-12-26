@@ -60,7 +60,7 @@ M = {b: v["model"] for b, v in S["budget"].items()}
 m = M["10"]
 good_ok = N - FRAUD - m["blocked_good"]
 T1 = "거래 1만 건을 네 칸으로 나누면"
-D1 = (f"채점 구간의 거래 1만 건당 건수. 사기 {FRAUD * K:.1f}건 중 막은 사기 {m['caught'] * K:.1f}건, 놓친 사기 {m['missed'] * K:.1f}건. 정상 {(N - FRAUD) * K:,.1f}건 중 잘못 막은 정상 {m['blocked_good'] * K:.1f}건, 통과한 정상 {good_ok * K:,.1f}건. "
+D1 = (f"채점 자료의 거래 1만 건당 건수. 사기 {FRAUD * K:.1f}건 중 막은 사기 {m['caught'] * K:.1f}건, 놓친 사기 {m['missed'] * K:.1f}건. 정상 {(N - FRAUD) * K:,.1f}건 중 잘못 막은 정상 {m['blocked_good'] * K:.1f}건, 통과한 정상 {good_ok * K:,.1f}건. "
       f"모두 통과시켜도 정확도는 {S['pass_all']['accuracy'] * 100:.2f}%지만 막은 사기는 0건이다. 이 기준값의 정확도는 {m['accuracy'] * 100:.2f}%다.")
 cells = [("ok", "막은 사기", m["caught"], "잘한 일"), ("no", "놓친 사기", m["missed"], "사기 피해"), ("mid", "잘못 막은 정상", m["blocked_good"], "고객 피해"), ("gray", "통과한 정상", good_ok, "잘한 일")]
 b = [t(28, 42, T1, 22, INK, "bold"), t(28, 68, "정상을 10건까지만 막기로 하고 고른 기준값의 결과", 16, MUTED), t(330, 108, "막음", 17, INK, "bold", "middle"), t(700, 108, "통과", 17, INK, "bold", "middle"),
@@ -78,7 +78,7 @@ save("fraudcost-cells-mobile.svg", 360, 480, T1, D1, b)
 # ---- 2. 기준값을 낮추면
 T2 = "사기는 조금 더, 정상은 훨씬 더 막힌다"
 B2 = ["5", "10", "20", "50", "100"]
-D2 = f"채점 구간의 사기 {FRAUD}건과 정상 {N - FRAUD:,}건. " + " ".join(f"한도 {k}건(기준값 {S_t:.4f}): 막은 사기 {M[k]['caught']}건, 1만 건당 잘못 막은 정상 {M[k]['blocked_good'] * K:.1f}건." for k in B2 for S_t in [json.loads((src / 'choices.json').read_text())["budget"][k]["model"]["t"]])
+D2 = f"채점 자료의 사기 {FRAUD}건과 정상 {N - FRAUD:,}건. " + " ".join(f"한도 {k}건(기준값 {S_t:.4f}): 막은 사기 {M[k]['caught']}건, 1만 건당 잘못 막은 정상 {M[k]['blocked_good'] * K:.1f}건." for k in B2 for S_t in [json.loads((src / 'choices.json').read_text())["budget"][k]["model"]["t"]])
 top = max(M[k]["blocked_good"] * K for k in B2)
 b = [t(28, 42, T2, 22, INK, "bold"), t(28, 68, "아래로 갈수록 기준값을 낮춰 더 많이 의심한다", 16, MUTED), t(28, 104, "정상 한도", 16, MUTED), t(150, 104, f"막은 사기 (전체 {FRAUD}건)", 16, GREEN, "bold"), t(540, 104, "잘못 막은 정상 (1만 건당)", 16, RED, "bold")]
 for i, k in enumerate(B2):
@@ -113,7 +113,7 @@ save("fraudcost-alarms.svg", 960, 480, T3, D3, b)
 b = [t(16, 32, T3, 20, INK, "bold"), t(16, 56, "빨간 점은 진짜 사기, 흰 점은 정상", 15, MUTED)]
 for i, k in enumerate(B3):
     y = 72 + i * 184
-    b += [box(8, y, 344, 176, WHITE, RULE)] + dots(16, y + 8, round(M[k]["precision"] * 100), 16, 5.8) + [t(266, y + 50, f"정상 한도 {k}건", 15.5, MUTED, "bold", "middle"), t(266, y + 88, f"{M[k]['precision'] * 100:.0f}건", 28, RED, "bold", "middle"), t(266, y + 118, f"경보 {M[k]['caught'] + M[k]['blocked_good']:,}건", 15, INK, "normal", "middle"), t(266, y + 140, f"그중 사기 {M[k]['caught']}건", 15, INK, "normal", "middle")]
+    b += [box(8, y, 344, 176, WHITE, RULE)] + dots(16, y + 8, round(M[k]["precision"] * 100), 16, 5.8) + [t(266, y + 50, f"정상 한도 {k}건", 15.5, MUTED, "bold", "middle"), t(266, y + 88, f"100건 중 {M[k]['precision'] * 100:.0f}건", 19, RED, "bold", "middle"), t(266, y + 118, f"실제 경보 {M[k]['caught'] + M[k]['blocked_good']:,}건", 15, INK, "normal", "middle"), t(266, y + 140, f"그중 사기 {M[k]['caught']}건", 15, INK, "normal", "middle")]
 save("fraudcost-alarms-mobile.svg", 360, 636, T3, D3, b)
 
 # ---- 4. 시간 순서와 무작위
