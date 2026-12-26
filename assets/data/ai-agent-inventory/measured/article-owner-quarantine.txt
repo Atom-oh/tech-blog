@@ -1,0 +1,19 @@
+$ aws agent-registry-control update-registry-record --region ap-northeast-1 \
+  --registry-id $REGISTRY_ID --record-id $RECORD_ID \
+  --custom-metadata '{"optionalValue": {"owner": "audit-team"}}' \
+  --query '[status, customMetadata, customMetadataSchemaComplianceStatus]'
+[
+    "DRAFT",
+    {
+        "owner": "audit-team"
+    },
+    "COMPLIANT"
+]
+$ aws agent-registry-control quarantine-registered-workload --region ap-northeast-1 \
+  --registry-id $REGISTRY_ID --record-id $RECORD_ID --reason "주인을 찾는 중" \
+  --query quarantineStatus --output text
+QUARANTINING
+$ aws agent-registry-control unquarantine-registered-workload --region ap-northeast-1 \
+  --registry-id $REGISTRY_ID --record-id $RECORD_ID \
+  --query quarantineStatus --output text
+UNQUARANTINING

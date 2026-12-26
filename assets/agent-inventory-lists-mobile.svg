@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 608" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>두 목록을 겹치면 나오는 네 가지 답</title><desc>목록 1. 등록된 것(Agent Registry: 무엇이 만들어져 있나)과 목록 2. 일한 흔적(CloudTrail 호출 기록: 누가 모델을 불렀나)을 겹친다. 둘 다 있음: 등록됐고 일하는 중, 할 일은 책임자 이름만 확인. 흔적만 있음: 등록되지 않은 것, 할 일은 주인을 찾아 등록. 등록만 있음: 쉬거나 다른 길로 부름, 할 일은 쓰는지 묻고 정리. 둘 다 없음: 보이지 않는 것, 할 일은 사람에게 묻고 코드 찾기.</desc><rect width="360" height="608" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">두 목록, 네 가지 답</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">한 목록만 보면 나머지는 모른다</text>
+<rect x="8.0" y="70.0" width="168.0" height="100.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="92.0" y="102.6" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">1. 등록된 것</text>
+<text x="92.0" y="125.8" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">Agent Registry</text>
+<text x="92.0" y="149.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">만들어져 있나</text>
+<rect x="184.0" y="70.0" width="168.0" height="100.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="268.0" y="102.6" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">2. 일한 흔적</text>
+<text x="268.0" y="125.8" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">CloudTrail</text>
+<text x="268.0" y="149.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">모델을 불렀나</text>
+<path d="M92 170L92 184" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M92 192l-6 -10h12z" fill="#5f615a"/>
+<path d="M268 170L268 184" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M268 192l-6 -10h12z" fill="#5f615a"/>
+<rect x="8.0" y="194.0" width="344.0" height="34.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="180.0" y="217.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">두 목록을 겹쳐 보기</text>
+<rect x="8.0" y="236.0" width="344.0" height="84.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="22.0" y="270.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="start">둘 다 있음</text>
+<text x="338.0" y="270.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">등록됐고 일하는 중</text>
+<text x="22.0" y="300.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">→ 책임자 이름만 확인</text>
+<rect x="8.0" y="328.0" width="344.0" height="84.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="22.0" y="362.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="start">흔적만 있음</text>
+<text x="338.0" y="362.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">등록되지 않은 것</text>
+<text x="22.0" y="392.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">→ 주인을 찾아 등록</text>
+<rect x="8.0" y="420.0" width="344.0" height="84.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="22.0" y="454.0" font-size="18" fill="#7a5a00" font-weight="bold" text-anchor="start">등록만 있음</text>
+<text x="338.0" y="454.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">쉬거나 다른 길로 부름</text>
+<text x="22.0" y="484.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">→ 쓰는지 묻고 정리</text>
+<rect x="8.0" y="512.0" width="344.0" height="84.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="22.0" y="546.0" font-size="18" fill="#5f615a" font-weight="bold" text-anchor="start">둘 다 없음</text>
+<text x="338.0" y="546.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="end">보이지 않는 것</text>
+<text x="22.0" y="576.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">→ 사람에게 묻고 코드 찾기</text>
+</svg>

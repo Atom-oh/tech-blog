@@ -1,0 +1,15 @@
+$ aws cloudtrail lookup-events --region ap-northeast-1 --no-paginate --max-results 1 \
+  --lookup-attributes AttributeKey=EventName,AttributeValue=Converse \
+  --end-time 2026-12-26T08:48:15Z \
+  --query 'Events[0].CloudTrailEvent' --output text |
+jq '{eventTime, eventName,
+     role: .userIdentity.sessionContext.sessionIssuer.userName,
+     function: .userIdentity.inScopeOf.credentialsIssuedTo,
+     model: .requestParameters.modelId}'
+{
+  "eventTime": "2026-12-26T08:48:15Z",
+  "eventName": "Converse",
+  "role": "re-09-fn-shared",
+  "function": "arn:aws:lambda:ap-northeast-1:<ACCOUNT_ID>:function:re-09-minutes",
+  "model": "jp.amazon.nova-2-lite-v1:0"
+}
