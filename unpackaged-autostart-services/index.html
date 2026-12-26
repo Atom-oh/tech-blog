@@ -65,10 +65,12 @@
 <p>서버를 켜면 커널이 뜬 다음 <strong>systemd</strong>라는 프로그램이 가장 먼저 실행됩니다. systemd는 정해진 폴더에서 <strong>유닛</strong>이라는 작은 설정 파일을 읽고, 거기 적힌 프로그램을 실행합니다. <code>system-update</code>의 유닛은 이렇게 생겼습니다.</p>
 <pre><code class="language-ini"># /etc/systemd/system/system-update.service
 [Service]
-ExecStart=/usr/local/bin/system-update    # 실제로 실행되는 파일
+# 실제로 실행되는 파일
+ExecStart=/usr/local/bin/system-update
 
 [Install]
-WantedBy=multi-user.target                # 부팅할 때 함께 켜기
+# 부팅할 때 함께 켜기
+WantedBy=multi-user.target
 </code></pre>
 <p>자동 실행은 언제나 두 조각입니다. <strong>"무엇을 언제 실행하라"는 설정 파일</strong>과 <strong>실제로 실행되는 파일</strong>입니다. 이 글 내내 두 조각을 나눠 봅니다.</p>
 <figure class="diagram" id="fig-map">
@@ -425,7 +427,7 @@ sudo python3 -I check-autostart.py --root /mnt/evidence
 <li>systemd: <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html">유닛 파일과 읽는 폴더</a> · <a href="https://www.freedesktop.org/software/systemd/man/latest/loginctl.html">loginctl과 linger</a> · <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html">서비스 유닛의 ExecStart와 ExecStop</a></li>
 <li>AWS: <a href="https://docs.aws.amazon.com/guardduty/latest/ug/findings-runtime-monitoring.html">GuardDuty Runtime Monitoring의 경고 종류</a> · <a href="https://docs.aws.amazon.com/guardduty/latest/ug/compromised-ec2.html">침해가 의심되는 EC2의 대응</a></li>
 <li>Bottlerocket: <a href="https://github.com/bottlerocket-os/bottlerocket/blob/develop/SECURITY_FEATURES.md">보안 기능</a></li>
-<li>원리 문서: <a href="https://www.atomai.click/kubernetes-docs/ko/basics/01-linux-basics">Linux 기초</a> · <a href="https://www.atomai.click/kubernetes-docs/ko/security/08-runtime-security">런타임 보안</a></li>
+<li>원리 문서: <a href="https://www.atomai.click/kubernetes-docs/ko/basics/07-systemd-autostart-file-origin">systemd 자동 실행과 파일 출처</a> · <a href="https://www.atomai.click/kubernetes-docs/ko/basics/01-linux-basics">Linux 기초</a> · <a href="https://www.atomai.click/kubernetes-docs/ko/security/08-runtime-security">런타임 보안</a></li>
 <li>이 글의 <a href="../assets/data/unpackaged-autostart-services/README.md">스크립트와 원자료</a></li>
 </ul></div>
 <nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../backdoored-package-locator/index.html"><span>← 이전 글</span>백도어 패키지가 설치된 서버와 컨테이너의 위치</a><a href="../iam-policy-auto-approval/index.html"><span>다음 글 →</span>자동 승인해도 되는 IAM 정책 변경의 기준</a></nav>
