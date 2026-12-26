@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 745" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>정답을 아는 13개를 두 목록이 어떻게 보았나</title><desc>주문 도우미(AgentCore Runtime): 등록 목록 에이전트로 실림, 호출 기록 보임, 겹친 답 둘 다 있음. 보고서 작성(AgentCore Runtime): 등록 목록 에이전트로 실림, 호출 기록 보임, 겹친 답 둘 다 있음. 감사 도우미(AgentCore Runtime, 호출 없음): 등록 목록 에이전트로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 문의 분류(Lambda): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 회의록 정리(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 환불 도우미(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 야간 보고(서버의 cron 작업): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 분기 결산(Lambda, 호출 없음): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 검색 도우미(Lambda, bedrock-mantle): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 외부 모델 사용(Lambda, 가짜 외부 모델): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 도구 서버(MCP 서버, Runtime): 등록 목록 에이전트로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 도구 창구(AgentCore Gateway): 등록 목록 Gateway로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 번역 함수(Lambda, 모델 한 번 호출): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음.</desc><rect width="960" height="745" rx="16" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 745" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>정답을 아는 13개를 두 목록이 어떻게 보았나</title><desc>주문 도우미(AgentCore Runtime): 등록 목록 에이전트로 실림, 호출 기록 보임, 겹친 답 둘 다 있음. 보고서 작성(AgentCore Runtime): 등록 목록 에이전트로 실림, 호출 기록 보임, 겹친 답 둘 다 있음. 감사 도우미(AgentCore Runtime, 호출 없음): 등록 목록 에이전트로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 문의 분류(Lambda): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 회의록 정리(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 환불 도우미(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 야간 보고(서버의 cron 작업): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 분기 결산(Lambda, 호출 없음): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 검색 도우미(Lambda, bedrock-mantle): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 외부 모델 사용(Lambda, 가짜 외부 모델): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 도구 서버(MCP 서버, Runtime, 호출 없음): 등록 목록 에이전트로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 도구 창구(AgentCore Gateway, 호출 없음): 등록 목록 Gateway로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 번역 함수(Lambda, 모델 한 번 호출): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음.</desc><rect width="960" height="745" rx="16" fill="#faf9f6"/>
 <text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">정답을 아는 13개를 두 목록이 어떻게 보았나</text>
 <text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">호출 기록은 11개를 3회(판정 모두 같음), 감사 도우미와 도구 서버는 1회 확인</text>
 <text x="28.0" y="110.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">에이전트 10개</text>
@@ -90,7 +90,7 @@
 <text x="714.0" y="588.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">호출 기록</text>
 <text x="872.0" y="588.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">겹친 답</text>
 <text x="28.0" y="627.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">도구 서버</text>
-<text x="166.0" y="627.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">MCP 서버, Runtime</text>
+<text x="166.0" y="627.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">MCP 서버, Runtime, 호출 없음</text>
 <rect x="480.0" y="602.0" width="152.0" height="38.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
 <text x="556.0" y="626.6" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">에이전트로 실림</text>
 <rect x="638.0" y="602.0" width="152.0" height="38.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
@@ -98,7 +98,7 @@
 <rect x="796.0" y="602.0" width="152.0" height="38.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
 <text x="872.0" y="626.6" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">등록만 있음</text>
 <text x="28.0" y="670.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">도구 창구</text>
-<text x="166.0" y="670.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">AgentCore Gateway</text>
+<text x="166.0" y="670.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">AgentCore Gateway, 호출 없음</text>
 <rect x="480.0" y="645.0" width="152.0" height="38.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
 <text x="556.0" y="669.6" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">Gateway로 실림</text>
 <rect x="638.0" y="645.0" width="152.0" height="38.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>

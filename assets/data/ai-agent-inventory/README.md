@@ -1,6 +1,6 @@
 # 회사에서 돌고 있는 AI 에이전트의 목록: 스크립트와 원자료
 
-[본문](/ai-agent-inventory/)의 숫자와 출력을 만든 스크립트와 원자료입니다. 2026년 12월 26일 도쿄 리전(ap-northeast-1)에서 쟀습니다. 계정 ID, 리소스 ID, 로컬 경로는 `<ACCOUNT_ID>`, `<ID>` 같은 자리 표시로 바꿨습니다. 이름과 부서와 사람은 모두 지어낸 것입니다. 이 실험에서 만들지 않은 자원의 기록은 저장하기 전에 버렸고, 있었는지도 적지 않았습니다.
+[본문](/ai-agent-inventory/)의 숫자와 출력을 만든 스크립트와 원자료입니다. 2026년 12월 26일 도쿄 리전(ap-northeast-1)에서 쟀습니다. `find-agents.py`는 측정 뒤에 고쳤고, 무엇을 고쳤는지는 `plan.md` 맨 아래에 있습니다. 계정 ID, 리소스 ID, 로컬 경로는 `<ACCOUNT_ID>`, `<ID>` 같은 자리 표시로 바꿨습니다. 이름과 부서와 사람은 모두 지어낸 것입니다. 이 실험에서 만들지 않은 자원의 기록은 저장하기 전에 버렸고, 있었는지도 적지 않았습니다.
 
 ## 내 계정에서 찾아보기만 하려면
 
@@ -9,12 +9,13 @@ python3 scripts/find-agents.py --region ap-northeast-1 --hours 24               
 python3 scripts/find-agents.py --region ap-northeast-1 --hours 24 --registry-id <ID> --leavers leavers.txt
 ```
 
-boto3 1.45 이상과 읽기 권한(`cloudtrail:LookupEvents`, `lambda:ListTags`, `iam:GetRole`, `iam:ListRoleTags`, `bedrock-agentcore:ListAgentRuntimes`, `GetAgentRuntime`, `ListTagsForResource`, `agent-registry:ListRegistryRecords`, `GetRegistryRecord`)이 필요합니다. 아무것도 바꾸지 않습니다. `LookupEvents`가 초당 2회로 제한되어 호출이 많은 계정에서는 오래 걸립니다.
+boto3 1.45 이상과 읽기 권한(`cloudtrail:LookupEvents`, `lambda:ListTags`, `iam:ListRoleTags`, `bedrock-agentcore:ListAgentRuntimes`, `GetAgentRuntime`, `ListTagsForResource`, `agent-registry:ListRegistryRecords`, `GetRegistryRecord`)이 필요합니다. 아무것도 바꾸지 않습니다. `LookupEvents`가 초당 2회로 제한되어 호출이 많은 계정에서는 오래 걸립니다.
 
 - **확인 못 함**: `--registry-id`를 주지 않아 견줄 목록이 없음.
 - **미등록**: 모델을 불렀는데 Registry에 없음. 에이전트라는 뜻은 아닙니다. 번역처럼 한 번만 묻는 함수도 나옵니다.
 - **일부만 등록됨**: 역할을 같이 쓰는 Runtime 가운데 일부만 등록됨.
-- **직접 등록됨**: 사람이 `source_arn`을 적은 승인된 레코드와 맞음. AWS가 확인한 것이 아니라 적은 사람의 말입니다.
+- **직접 등록됨**: 사람이 `source_arn`을 적은 승인된 레코드와 맞음. AWS가 확인한 것이 아니라 적은 사람의 말입니다. 책임자도 그 사람이 적은 값이 자원의 `Owner` 태그보다 먼저 나옵니다.
+- **지워진 Runtime**: 모델을 부른 뒤 지운 Runtime. 이름은 찾지 않고 역할마다 한 건으로 묶으며, `--registry-id`를 주면 "미등록"으로 나옵니다. 같은 역할을 쓰던 Runtime 여러 개는 한 건이 되고, 그 역할을 쓰는 다른 Runtime이 남아 있으면 그쪽 호출로 합쳐집니다. 세션 이름이 `AgentCore-`로 시작하는 것만 찾아봅니다. 문서에서 확인한 규칙이 아니라 이 실험의 기록에서 본 형식입니다.
 - **등록됨, 호출 기록 없음**: 이 기간에 부른 기록이 없음. 다른 길로 모델을 부르는 것일 수도 있습니다.
 - **보지 못하는 것**: `bedrock-mantle` 호출과 양방향 스트리밍, 비동기 호출(데이터 이벤트), AWS 밖의 모델, 기간 안에 조용했던 에이전트, 다른 리전과 계정.
 
@@ -49,7 +50,7 @@ python3 registry.py off; python3 lab.py down         # 실패해도 꼭 실행. 
 | `rounds.jsonl` | 호출 3회의 시각, 기록이 보이기까지 걸린 시간 |
 | `find-agents-round1~3.json` | 회차별 호출 기록 대조 결과 |
 | `registry.jsonl` | 자동 발견을 켠 때부터 지운 때까지의 사건과 레코드 내용 |
-| `contain.jsonl` | 세션 멈추기 3회, 격리 3회. 5초 간격 호출의 결과 |
+| `contain.jsonl` | 세션 멈추기 3회, 격리 3회. 한 번 확인한 뒤 5초 쉬고 다시 부른 결과(격리의 실제 간격은 약 7초, 6.5~7.2초) |
 | `lab.jsonl` | 자원을 만들고 지운 기록과 없어진 것을 확인한 기록 |
 | `teardown-check.json` | 모두 지운 뒤 종류별로 다시 조회한 결과. 빈 목록은 남은 것이 없다는 뜻 |
 | `article-*.txt` | 본문에 실은 명령과 출력 |

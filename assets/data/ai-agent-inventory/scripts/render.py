@@ -51,7 +51,7 @@ save("agent-inventory-lists-mobile.svg", 360, y + 4, T1, D1, b)
 G, V = S["registry"], S["cloudtrail"]["verdicts"]
 LABEL = {"A1": ("주문 도우미", "AgentCore Runtime"), "A2": ("보고서 작성", "AgentCore Runtime"), "A3": ("감사 도우미", "AgentCore Runtime, 호출 없음"), "L1": ("문의 분류", "Lambda"), "L2": ("회의록 정리", "Lambda, 역할을 같이 씀"), "L3": ("환불 도우미", "Lambda, 역할을 같이 씀"),
          "S1": ("야간 보고", "서버의 cron 작업"), "L4": ("분기 결산", "Lambda, 호출 없음"), "L5": ("검색 도우미", "Lambda, bedrock-mantle"), "X1": ("외부 모델 사용", "Lambda, 가짜 외부 모델"),
-         "M1": ("도구 서버", "MCP 서버, Runtime"), "G1": ("도구 창구", "AgentCore Gateway"), "L6": ("번역 함수", "Lambda, 모델 한 번 호출")}
+         "M1": ("도구 서버", "MCP 서버, Runtime, 호출 없음"), "G1": ("도구 창구", "AgentCore Gateway, 호출 없음"), "L6": ("번역 함수", "Lambda, 모델 한 번 호출")}
 def reg(i): return ("ok" if i[0] not in "MGL" else "mid", {"AGENT": "에이전트로 실림", "GATEWAY": "Gateway로 실림"}[G["type"][i]]) if G["found"][i] else ("gray", "없음")
 def trail(i): return {"찾음": ("ok", "보임"), "안 보임": ("gray", "없음"), "잘못 의심": ("mid", "보임")}[V[i]]
 def verdict(i):
@@ -143,7 +143,7 @@ if "quarantine" in S:
     old, new, nb = (q[f"quarantine/{w}"] for w in ("old session", "new session", "neighbour"))
     assert all(st_[f"stopped/{w}"]["not_ok"] == 0 for w in ("old session", "new session")) and nb["not_ok"] == 0
     ROWS = [("답하던 중인 응답", f"{sec(st_['stream_last'])} 뒤 끊김", f"{sec(q['stream_last'])} 뒤 끊김"), ("뒤에서 하던 일", f"{sec(st_['work_last'])} 뒤 멈춤", f"{sec(q['work_last'])} 뒤 멈춤"),
-            ("같은 세션을 다시 부르면", "바로 다시 답함", f"{sec(old['first_change'])} 뒤부터 거절"), ("새로 부르면", "바로 답함", f"{sec(new['first_change'])} 뒤부터 거절")]
+            ("같은 세션을 다시 부르면", "바로 다시 답함", f"{sec(old['first_change'])} 안에 거절"), ("새로 부르면", "바로 답함", f"{sec(new['first_change'])} 안에 거절")]
     H = ("세션만 멈추기", "격리")
     D6 = " ".join(f"{a}: {H[0]} {x}, {H[1]} {y_}." for a, x, y_ in ROWS) + " 격리하지 않은 옆 에이전트는 계속 답했다. 두 방법 모두 역할의 권한은 그대로 남는다."
     b = [t(28, 42, T6, 22, INK, "bold"), t(28, 68, "각각 3회, 중앙값. 0초는 명령에 답이 온 때", 16, MUTED), t(480, 108, H[0], 18, INK, "bold", "middle"), t(782, 108, H[1], 18, INK, "bold", "middle")]; y = 120

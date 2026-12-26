@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 560" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>멈추는 두 가지 방법, 돌던 에이전트에 생긴 일</title><desc>답하던 중인 응답: 세션만 멈추기 10초 뒤 끊김, 격리 82초 뒤 끊김. 뒤에서 하던 일: 세션만 멈추기 9초 뒤 멈춤, 격리 83초 뒤 멈춤. 같은 세션을 다시 부르면: 세션만 멈추기 바로 다시 답함, 격리 7초 뒤부터 거절. 새로 부르면: 세션만 멈추기 바로 답함, 격리 7초 뒤부터 거절. 격리하지 않은 옆 에이전트는 계속 답했다. 두 방법 모두 역할의 권한은 그대로 남는다.</desc><rect width="360" height="560" rx="16" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 560" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>멈추는 두 가지 방법, 돌던 에이전트에 생긴 일</title><desc>답하던 중인 응답: 세션만 멈추기 10초 뒤 끊김, 격리 82초 뒤 끊김. 뒤에서 하던 일: 세션만 멈추기 9초 뒤 멈춤, 격리 83초 뒤 멈춤. 같은 세션을 다시 부르면: 세션만 멈추기 바로 다시 답함, 격리 7초 안에 거절. 새로 부르면: 세션만 멈추기 바로 답함, 격리 7초 안에 거절. 격리하지 않은 옆 에이전트는 계속 답했다. 두 방법 모두 역할의 권한은 그대로 남는다.</desc><rect width="360" height="560" rx="16" fill="#faf9f6"/>
 <text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">멈추는 두 가지 방법</text>
 <text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">각각 3회, 중앙값</text>
 <rect x="8.0" y="70.0" width="344.0" height="96.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
@@ -24,7 +24,7 @@
 <text x="96.0" y="358.0" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">바로 다시 답함</text>
 <rect x="182.0" y="316.0" width="164.0" height="52.0" rx="7" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
 <text x="264.0" y="336.0" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="middle">격리</text>
-<text x="264.0" y="358.0" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">7초 뒤부터 거절</text>
+<text x="264.0" y="358.0" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">7초 안에 거절</text>
 <rect x="8.0" y="382.0" width="344.0" height="96.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <text x="18.0" y="409.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">새로 부르면</text>
 <rect x="14.0" y="420.0" width="164.0" height="52.0" rx="7" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
@@ -32,7 +32,7 @@
 <text x="96.0" y="462.0" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">바로 답함</text>
 <rect x="182.0" y="420.0" width="164.0" height="52.0" rx="7" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
 <text x="264.0" y="440.0" font-size="13.5" fill="#262724" font-weight="normal" text-anchor="middle">격리</text>
-<text x="264.0" y="462.0" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">7초 뒤부터 거절</text>
+<text x="264.0" y="462.0" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">7초 안에 거절</text>
 <rect x="8.0" y="486.0" width="344.0" height="62.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
 <text x="180.0" y="511.2" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">둘 다 역할의 권한은 그대로</text>
 <text x="180.0" y="534.4" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">필요하면 권한도 따로 거둔다</text>
