@@ -98,6 +98,19 @@ class CheckAutostart(unittest.TestCase):
         r = subprocess.run([sys.executable, "-B", "-c", code, str(SCRIPT)], capture_output=True, text=True, timeout=60); code, s = json.loads(r.stdout); self.assertEqual((code, s[UNK], s[PKG]), (30, 1, 0))
         (self.root / "etc/passwd").unlink(); i = self.check(); self.assertEqual((self.code, self.summary[UNK], len(i)), (30, 1, 1))
 
+    def test_root_that_cannot_compare_with_pid_1_gets_unknown(self):
+        code = """import importlib.util,json,os,sys
+s=importlib.util.spec_from_file_location('c',sys.argv[1]);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);real=os.stat
+def stat(p,*a,**k):
+    if p=='/proc/1/root/': raise PermissionError(13,'Permission denied')
+    return real(p,*a,**k)
+os.stat=stat;os.path.isdir=lambda p:True;os.path.lexists=lambda p:p==sys.argv[2];out=[]
+for uid in (0,1000): os.geteuid=lambda:uid;out.append(m.Check('/').wrong_place())
+print(json.dumps(out))"""
+        run = lambda marker: json.loads(subprocess.run([sys.executable, "-B", "-c", code, str(SCRIPT), marker], capture_output=True, text=True, timeout=60).stdout)
+        root, other = run("none"); self.assertIn("비교하지 못함", root); self.assertIsNone(other)
+        self.assertTrue(all("컨테이너 안" in w for w in run("/.dockerenv")))
+
     def test_text_output_never_says_malicious_and_nothing_is_written(self):
         self.put("/etc/systemd/system/a.service", UNIT.format("/opt/x")); self.check(); before = sorted((str(p), p.lstat().st_mtime_ns) for p in self.root.rglob("*"))
         r = subprocess.run([sys.executable, "-I", str(SCRIPT), "--root", str(self.root)], env={**os.environ, "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}"}, capture_output=True, text=True, timeout=60)

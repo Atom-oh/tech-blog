@@ -352,7 +352,7 @@ sudo python3 -I check-autostart.py --root /mnt/evidence
 
 서버는 모두 t4g.small(arm64)입니다. AL2023은 2023.12.20261219(systemd 252, rpm 4.16), Bottlerocket은 EKS 1.35용 1.72.0을 클러스터 없이 켰습니다. AL2023의 기본 AMI에는 cron이 없어서 `cronie`를 설치하고 시험했습니다. GuardDuty는 계정에 이미 켜져 있던 설정을 그대로 썼고 에이전트는 1.17.4입니다.
 
-모든 서버는 사설 서브넷에 두고 Session Manager로만 관리했습니다. 끝난 뒤 자원을 지우고 조회로 확인했습니다([teardown.txt](/assets/data/unpackaged-autostart-services/measured/teardown.txt)). 비용은 **약 {COST}달러**로 추정합니다(청구서로 확인하지 않음).
+모든 서버는 사설 서브넷에 두고 Session Manager로만 관리했습니다. 끝난 뒤 자원을 지우고 조회로 확인했습니다([teardown.txt](/assets/data/unpackaged-autostart-services/measured/teardown.txt)). 비용은 서버 시간과 디스크, 스냅샷을 합쳐 **1달러 미만**으로 추정합니다(t4g.small 시간당 0.0208달러 기준, 청구서로 확인하지 않음).
 
 <h2 id="refs">11. 참고 자료</h2>
 

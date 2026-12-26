@@ -220,8 +220,9 @@ class Check:
         """Why the files seen here are not the ones this machine booted from, or None. A container has its own, tidy package database: checking it would report a whole host as normal."""
         if self.disk.root: return None if self.disk.isfile("/etc/passwd") else "서버의 디스크로 보이지 않음(/etc/passwd가 없음)"
         if not os.path.isdir("/run/systemd/system"): return "이 파일 시스템에서 systemd가 돌고 있지 않음. 컨테이너 안이라면 호스트를 본 것이 아님"
+        if any(os.path.lexists(p) for p in ("/.dockerenv", "/run/.containerenv")): return "호스트가 아니라 컨테이너 안에서 실행됨"
         try: a, b = os.stat("/"), os.stat("/proc/1/root/")
-        except OSError: return None      # only root may compare; the test above still holds
+        except OSError as e: return f"호스트인지 컨테이너인지 비교하지 못함({e.strerror})" if os.geteuid() == 0 else None      # another user may never compare, and gets unreadable places reported anyway
         return None if (a.st_dev, a.st_ino) == (b.st_dev, b.st_ino) else "호스트가 아니라 컨테이너 안에서 실행됨"
 
     def run(self):
