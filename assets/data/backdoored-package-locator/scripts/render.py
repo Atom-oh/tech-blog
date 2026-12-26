@@ -50,7 +50,7 @@ save("pkgfind-timeline-mobile.svg", 360, y + 6, T1, D1, b)
 
 # ---- 2. method x trap
 T2 = "방법과 함정별 결과"
-SV = [("S1", "Ubuntu 26.10, 영향 버전"), ("S2", "Ubuntu 26.10, 수정판"), ("S3", "Ubuntu 24.04, 첫 영향 버전"), ("S4", "Debian 13, 끝 영향 버전"), ("S5", "Ubuntu 26.04, 안전한 버전"), ("S6", "cronie-anacron, 이름만 비슷"),
+SV = [("S1", "Ubuntu 26.10, 영향 버전"), ("S2", "Ubuntu 26.10, 수정판"), ("S3", "Ubuntu 24.04에 첫 영향 버전"), ("S4", "Debian 13에 끝 영향 버전"), ("S5", "Ubuntu 26.04, 안전한 버전"), ("S6", "cronie-anacron, 이름만 비슷"),
       ("S7", "목록 수집 뒤 꺼진 서버"), ("S8", "설치 직후 꺼진 서버"), ("S9", "SSM Agent가 없는 서버")]
 IM = [("I1", "Debian sid, 영향 버전"), ("I2", "Ubuntu 26.10, 영향 버전"), ("I3", "Ubuntu 26.10, 수정판"), ("I4", "Debian 13, 안전한 버전"), ("I5", "cronie-anacron, 이름만 비슷"), ("I6", "실행 중, 태그가 옮겨 감"), ("I7", "I6의 태그를 물려받음"),
       ("I8", "같은 태그, 영향 버전"), ("I9", "같은 태그, 패키지 없음"), ("I10", "파일만 복사, DB 있음"), ("I11", "파일만 복사, DB 없음"), ("I12", "ECR에만 있고 실행 안 함"), ("I13", "멀티 아키텍처, 영향 버전")]
@@ -72,7 +72,7 @@ for title, rows, ms in ((f"서버 {len(SV)}대", SV, SM), (f"이미지 {len(IM)}
         y += 45
     y += 12
 save("pkgfind-matrix.svg", 960, y + 4, T2, D2, b)
-b = [t(16, 30, T2, 18, INK, "bold"), t(16, 52, "빨강 = 놓침, 노랑 = 볼 수 없음", 14.5, MUTED)]; y = 62
+b = [t(16, 30, T2, 18, INK, "bold"), t(16, 52, "초록 = 찾음, 회색 = 없는 것을 없다고 답함", 14.5, MUTED), t(16, 72, "빨강 = 놓침, 노랑 = 목록을 볼 수 없음", 14.5, MUTED)]; y = 82
 for title, rows, ms in ((f"서버 {len(SV)}대", SV, SM), (f"이미지 {len(IM)}개", IM, IMM)):
     b += [t(16, y + 26, title, 17, INK, "bold")] + [t(66 + j * 114, y + 50, mn, 14, INK, "bold", "middle") for j, (_, mn) in enumerate(ms)]; y += 58
     for k, n in rows:
@@ -86,7 +86,7 @@ save("pkgfind-matrix-mobile.svg", 360, y + 2, T2, D2, b)
 T3 = "방법별 시간과 조회 순서"
 def sec(v): return f"{v:.1f}초" if v < 10 else f"{v:.0f}초" if v < 90 else f"{int(v // 60)}분 {v % 60:.0f}초"
 N = lambda m: S["seconds"][m]["n"]; q = S["seconds"]
-TM = [("pods", "Pod imageID 대조", "Pod 11개, SBOM이 이미 있음"), ("run-command", "Run Command", "켜진 서버 6대"), ("inventory", "Inventory 조회", "서버 9대, 이미 모인 목록"), ("syft", "Syft", "이미지 13개"), ("sbom-export", "Inspector SBOM", "서버와 이미지, 보고서 3개")]
+TM = [("pods", "Pod imageID 대조", "Pod 11개, SBOM이 이미 있음"), ("run-command", "Run Command", "켜진 서버 6대와 노드 2대"), ("inventory", "Inventory 조회", "서버 9대, 이미 모인 목록"), ("syft", "Syft", "이미지 13개"), ("sbom-export", "Inspector SBOM", "서버와 이미지, 보고서 3개")]
 FL = [("1. 실행 중인 Pod", "imageID로 Syft 실행", "태그로 찾지 않음"), ("2. 켜진 서버", "Run Command로 직접 조회", "방금 설치한 것도 보임"), ("3. 답이 없는 서버", "Inventory의 마지막 목록", "꺼진 서버는 '없음'이 아님"), ("4. ECR의 나머지 이미지", "모든 digest에 Syft 실행", "태그 없는 이미지 포함"), ("5. 남은 '확인 불가'", "담당자를 정해 직접 확인", "0이 될 때까지")]
 D3 = "찾는 시간 중앙값. " + " ".join(f"{n}({s}) {sec(q[m]['median'])}, 범위 {sec(q[m]['min'])}~{sec(q[m]['max'])}." for m, n, s in TM) + " 조회 순서. " + " ".join(f"{a}: {x}, {y_}." for a, x, y_ in FL)
 top = max(q[m]["max"] for m, _, _ in TM)

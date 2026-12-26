@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>방법별 시간과 조회 순서</title><desc>찾는 시간 중앙값. Pod imageID 대조(Pod 11개, SBOM이 이미 있음) 0.9초, 범위 0.9초~0.9초. Run Command(켜진 서버 6대) 2.3초, 범위 2.3초~2.3초. Inventory 조회(서버 9대, 이미 모인 목록) 4.8초, 범위 2.7초~8.4초. Syft(이미지 13개) 6.6초, 범위 6.5초~6.8초. Inspector SBOM(서버와 이미지, 보고서 3개) 4분 59초, 범위 4분 45초~5분 10초. 조회 순서. 1. 실행 중인 Pod: imageID로 Syft 실행, 태그로 찾지 않음. 2. 켜진 서버: Run Command로 직접 조회, 방금 설치한 것도 보임. 3. 답이 없는 서버: Inventory의 마지막 목록, 꺼진 서버는 '없음'이 아님. 4. ECR의 나머지 이미지: 모든 digest에 Syft 실행, 태그 없는 이미지 포함. 5. 남은 '확인 불가': 담당자를 정해 직접 확인, 0이 될 때까지.</desc><rect width="960" height="510" rx="16" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>방법별 시간과 조회 순서</title><desc>찾는 시간 중앙값. Pod imageID 대조(Pod 11개, SBOM이 이미 있음) 0.9초, 범위 0.9초~0.9초. Run Command(켜진 서버 6대와 노드 2대) 2.3초, 범위 2.3초~2.3초. Inventory 조회(서버 9대, 이미 모인 목록) 4.8초, 범위 2.7초~8.4초. Syft(이미지 13개) 6.6초, 범위 6.5초~6.8초. Inspector SBOM(서버와 이미지, 보고서 3개) 4분 59초, 범위 4분 45초~5분 10초. 조회 순서. 1. 실행 중인 Pod: imageID로 Syft 실행, 태그로 찾지 않음. 2. 켜진 서버: Run Command로 직접 조회, 방금 설치한 것도 보임. 3. 답이 없는 서버: Inventory의 마지막 목록, 꺼진 서버는 '없음'이 아님. 4. ECR의 나머지 이미지: 모든 digest에 Syft 실행, 태그 없는 이미지 포함. 5. 남은 '확인 불가': 담당자를 정해 직접 확인, 0이 될 때까지.</desc><rect width="960" height="510" rx="16" fill="#faf9f6"/>
 <text x="28.0" y="40.0" font-size="21" fill="#262724" font-weight="bold" text-anchor="start">방법별 시간과 조회 순서</text>
 <text x="28.0" y="66.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">찾는 시간의 중앙값(5회씩)과 범위</text>
 <text x="556.0" y="66.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">이 순서로 조회</text>
@@ -10,7 +10,7 @@
 <text x="248.0" y="141.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">0.9초~0.9초</text>
 <rect x="20.0" y="166.0" width="500.0" height="76.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <text x="36.0" y="197.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">Run Command</text>
-<text x="36.0" y="222.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">켜진 서버 6대</text>
+<text x="36.0" y="222.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">켜진 서버 6대와 노드 2대</text>
 <rect x="248.0" y="180.0" width="5.0" height="22.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
 <text x="262.0" y="197.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">2.3초</text>
 <text x="248.0" y="225.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">2.3초~2.3초</text>

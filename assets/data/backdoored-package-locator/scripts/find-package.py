@@ -155,10 +155,13 @@ class Finder:
         if not arch and read and read != ref.split("@")[-1]: return UNKNOWN, "멀티 플랫폼 이미지인데 실행한 노드의 아키텍처를 몰라 한 플랫폼만 읽음"
         if self.a.file:
             owned = {self._real(f["path"]) for x in arts for f in ((x.get("metadata") or {}).get("files") or []) if isinstance(f, dict) and f.get("path")}
-            loose = [p for p in (f["location"]["path"] for f in d.get("files") or []) if os.path.basename(p) in self.a.file and "bin" in p.split("/")[-2:-1][0] and self._real(p) not in owned]
+            loose = [p for p, m in ((f["location"]["path"], f.get("metadata") or {}) for f in d.get("files") or []) if os.path.basename(p) in self.a.file and self._runs(m) and self._real(p) not in owned]
             if loose: return UNKNOWN, f"{loose[0]} 파일은 있지만 어느 패키지의 것인지 기록이 없음"
         if not any(x["type"] in ("deb", "rpm", "apk") for x in arts): return UNKNOWN, "이미지에 운영체제 패키지 기록이 없음"
         return verdict, why
+
+    @staticmethod
+    def _runs(m): return m.get("type") != "Directory" and ("mode" not in m or any(int(c) & 1 for c in str(m["mode"])))      # Syft writes 0755 as the number 755; no mode at all counts as runnable
 
     @staticmethod
     def _real(p): return re.sub(r"^/(bin|sbin|lib)/", r"/usr/\1/", p)      # /sbin is a link to /usr/sbin on today's distributions

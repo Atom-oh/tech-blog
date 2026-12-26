@@ -139,10 +139,11 @@
 <h2 id="setup">3. 실험: 정답을 아는 대상 22개</h2>
 
 <p>진짜 백도어 패키지는 내려받지도, 설치하지도 않았습니다. <strong>이름과 버전만 같은 빈 패키지</strong>를 직접 만들어 서버 9대와 이미지 13개에 넣거나 뺐습니다. 안에는 설명 파일 하나만 있습니다. 패키지 DB에 적히는 내용은 진짜와 같은 자리에 같은 모양으로 남으므로 찾는 방법을 시험하기에는 충분합니다.</p>
-<p>정답표와 판정 기준은 측정 전에 <a href="../assets/data/backdoored-package-locator/plan.md">파일로 고정</a>했습니다. 대상에는 일부러 함정을 넣었습니다. 꺼진 서버, 이름이 비슷한 <code>cronie-anacron</code>, 태그가 옮겨 간 이미지 같은 것들입니다.</p>
-<p>결과는 넷으로 나눠 적었습니다.</p>
+<p>정답표와 판정 기준은 측정 전에 <a href="../assets/data/backdoored-package-locator/plan.md">파일로 고정</a>했습니다. 실제 배포판에는 없는 조합도 있습니다. 예를 들어 Debian 13은 영향이 없지만, 찾는 방법을 시험하려고 Debian 13 서버에 버전이 <code>2.3-53</code>인 빈 패키지를 넣었습니다. 일부러 함정도 넣었습니다. 꺼진 서버, 이름이 비슷한 <code>cronie-anacron</code>, 태그가 옮겨 간 이미지 같은 것들입니다.</p>
+<p>결과는 다섯으로 나눠 적었습니다.</p>
 <ul>
 <li><strong>찾음</strong>: 있는 것을 있다고 답함</li>
+<li><strong>없음 맞음</strong>: 없는 것을 없다고 답함</li>
 <li><strong>놓침</strong>: 목록을 보여 줬는데 있는 것이 빠짐</li>
 <li><strong>잘못 찾음</strong>: 없는 것을 있다고 답함</li>
 <li><strong>볼 수 없음</strong>: 목록 자체를 주지 못함</li>
@@ -152,11 +153,13 @@
 
 <figure class="diagram" id="fig-matrix">
   <a href="../assets/pkgfind-matrix.svg"><picture>
-    <source media="(max-width: 820px)" srcset="../assets/pkgfind-matrix-mobile.svg" width="360" height="1780">
-    <img class="pkgfind-figure" src="../assets/pkgfind-matrix.svg" width="960" height="1178" loading="lazy" alt="S1 Ubuntu 26.10, 영향 버전: Run Command 찾음, Inventory 찾음, Inspector SBOM 볼 수 없음. S2 Ubuntu 26.10, 수정판: Run Command 없음 맞음, Inventory 없음 맞음, Inspector SBOM 볼 수 없음. S3 Ubuntu 24.04, 첫 영향 버전: Run Command 찾음, Inventory 찾음, Inspector SBOM 찾음. S4 Debian 13, 끝 영향 버전: Run Command 찾음, Inventory 찾음, Inspector SBOM 찾음. S5 Ubuntu 26.04, 안전한 버전: Run Command 없음 맞음, Inventory 없음 맞음, Inspector SBOM 없음 맞음. S6 cronie-anacron, 이름만 비슷: Run Command 없음 맞음, Inventory 없음 맞음, Inspector SBOM 없음 맞음. S7 목록 수집 뒤 꺼진 서버: Run Command 볼 수 없음, Inventory 찾음, Inspector SBOM 볼 수 없음. S8 설치 직후 꺼진 서버: Run Command 볼 수 없음, Inventory 놓침, Inspector SBOM 볼 수 없음. S9 SSM Agent가 없는 서버: Run Command 볼 수 없음, Inventory 볼 수 없음, Inspector SBOM 4회째부터 찾음. I1 Debian sid, 영향 버전: Inspector SBOM 볼 수 없음, Syft 찾음, Pod imageID 찾음. I2 Ubuntu 26.10, 영향 버전: Inspector SBOM 볼 수 없음, Syft 찾음, Pod imageID 찾음. I3 Ubuntu 26.10, 수정판: Inspector SBOM 볼 수 없음, Syft 없음 맞음, Pod imageID 없음 맞음. I4 Debian 13, 안전한 버전: Inspector SBOM 없음 맞음, Syft 없음 맞음, Pod imageID 없음 맞음. I5 cronie-anacron, 이름만 비슷: Inspector SBOM 없음 맞음, Syft 없음 맞음, Pod imageID 없음 맞음. I6 실행 중, 태그가 옮겨 감: Inspector SBOM 찾음, Syft 찾음, Pod imageID 찾음. I7 I6의 태그를 물려받음: Inspector SBOM 없음 맞음, Syft 없음 맞음, Pod imageID 실행 안 함. I8 같은 태그, 영향 버전: Inspector SBOM 찾음, Syft 찾음, Pod imageID 찾음. I9 같은 태그, 패키지 없음: Inspector SBOM 없음 맞음, Syft 없음 맞음, Pod imageID 없음 맞음. I10 파일만 복사, DB 있음: Inspector SBOM 놓침, Syft 놓침, Pod imageID 놓침. I11 파일만 복사, DB 없음: Inspector SBOM 놓침, Syft 볼 수 없음, Pod imageID 볼 수 없음. I12 ECR에만 있고 실행 안 함: Inspector SBOM 찾음, Syft 찾음, Pod imageID 실행 안 함. I13 멀티 아키텍처, 영향 버전: Inspector SBOM 볼 수 없음, Syft 찾음, Pod imageID 찾음.">
+    <source media="(max-width: 820px)" srcset="../assets/pkgfind-matrix-mobile.svg" width="360" height="1800">
+    <img class="pkgfind-figure" src="../assets/pkgfind-matrix.svg" width="960" height="1178" loading="lazy" alt="서버 9대와 이미지 13개를 방법별로 판정한 표. Run Command는 꺼진 서버와 SSM Agent가 없는 서버를, Inspector SBOM은 Ubuntu 26.10과 Debian sid를 볼 수 없었습니다. Inventory는 설치 직후 꺼진 S8을, 이미지를 보는 세 방법은 파일만 복사한 I10을 놓쳤습니다. 전체 결과는 그림 아래 표에 있습니다.">
   </picture></a>
-  <figcaption>배포판별 버전 범위로 판정한 결과입니다. 방법마다 5번 반복했습니다. 판정이 바뀐 곳은 Inspector SBOM의 S9 하나입니다. Inspector SBOM의 서버 결과는 스캐너를 직접 한 번 실행한 뒤의 것입니다. <a href="../assets/pkgfind-matrix.svg">데스크톱 그림 확대</a> · <a href="../assets/pkgfind-matrix-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>배포판별 버전 범위로 판정한 결과입니다. 방법마다 5번 반복했습니다. 판정이 바뀐 곳은 Inspector SBOM의 S9 하나입니다. Inspector SBOM의 서버 결과는 스캐너를 직접 한 번 실행한 뒤의 것입니다. S6의 Inventory 결과는 <code>cronie-anacron</code>을 설치하기 직전 목록으로 판정했는데, 설치한 뒤의 목록으로 한 번 더 조회해도 "없음"이었습니다. <a href="../assets/pkgfind-matrix.svg">데스크톱 그림 확대</a> · <a href="../assets/pkgfind-matrix-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
+
+<details><summary>그림의 결과를 표로 보기</summary><table><thead><tr><th scope="col">대상</th><th scope="col">Run Command</th><th scope="col">Inventory</th><th scope="col">Inspector SBOM</th></tr></thead><tbody><tr><th scope="row">S1 Ubuntu 26.10, 영향 버전</th><td>찾음</td><td>찾음</td><td>볼 수 없음</td></tr><tr><th scope="row">S2 Ubuntu 26.10, 수정판</th><td>없음 맞음</td><td>없음 맞음</td><td>볼 수 없음</td></tr><tr><th scope="row">S3 Ubuntu 24.04에 첫 영향 버전</th><td>찾음</td><td>찾음</td><td>찾음</td></tr><tr><th scope="row">S4 Debian 13에 끝 영향 버전</th><td>찾음</td><td>찾음</td><td>찾음</td></tr><tr><th scope="row">S5 Ubuntu 26.04, 안전한 버전</th><td>없음 맞음</td><td>없음 맞음</td><td>없음 맞음</td></tr><tr><th scope="row">S6 cronie-anacron, 이름만 비슷</th><td>없음 맞음</td><td>없음 맞음</td><td>없음 맞음</td></tr><tr><th scope="row">S7 목록 수집 뒤 꺼진 서버</th><td>볼 수 없음</td><td>찾음</td><td>볼 수 없음</td></tr><tr><th scope="row">S8 설치 직후 꺼진 서버</th><td>볼 수 없음</td><td>놓침</td><td>볼 수 없음</td></tr><tr><th scope="row">S9 SSM Agent가 없는 서버</th><td>볼 수 없음</td><td>볼 수 없음</td><td>4회째부터 찾음</td></tr></tbody></table><table><thead><tr><th scope="col">대상</th><th scope="col">Inspector SBOM</th><th scope="col">Syft</th><th scope="col">Pod imageID</th></tr></thead><tbody><tr><th scope="row">I1 Debian sid, 영향 버전</th><td>볼 수 없음</td><td>찾음</td><td>찾음</td></tr><tr><th scope="row">I2 Ubuntu 26.10, 영향 버전</th><td>볼 수 없음</td><td>찾음</td><td>찾음</td></tr><tr><th scope="row">I3 Ubuntu 26.10, 수정판</th><td>볼 수 없음</td><td>없음 맞음</td><td>없음 맞음</td></tr><tr><th scope="row">I4 Debian 13, 안전한 버전</th><td>없음 맞음</td><td>없음 맞음</td><td>없음 맞음</td></tr><tr><th scope="row">I5 cronie-anacron, 이름만 비슷</th><td>없음 맞음</td><td>없음 맞음</td><td>없음 맞음</td></tr><tr><th scope="row">I6 실행 중, 태그가 옮겨 감</th><td>찾음</td><td>찾음</td><td>찾음</td></tr><tr><th scope="row">I7 I6의 태그를 물려받음</th><td>없음 맞음</td><td>없음 맞음</td><td>실행 안 함</td></tr><tr><th scope="row">I8 같은 태그, 영향 버전</th><td>찾음</td><td>찾음</td><td>찾음</td></tr><tr><th scope="row">I9 같은 태그, 패키지 없음</th><td>없음 맞음</td><td>없음 맞음</td><td>없음 맞음</td></tr><tr><th scope="row">I10 파일만 복사, DB 있음</th><td>놓침</td><td>놓침</td><td>놓침</td></tr><tr><th scope="row">I11 파일만 복사, DB 없음</th><td>놓침</td><td>볼 수 없음</td><td>볼 수 없음</td></tr><tr><th scope="row">I12 ECR에만 있고 실행 안 함</th><td>찾음</td><td>찾음</td><td>실행 안 함</td></tr><tr><th scope="row">I13 멀티 아키텍처, 영향 버전</th><td>볼 수 없음</td><td>찾음</td><td>찾음</td></tr></tbody></table></details>
 
 <p>표를 읽는 법은 간단합니다. <strong>노란 칸은 다른 방법으로 채우고, 빨간 칸은 조심해야 합니다.</strong> 빨간 칸은 도구가 정상으로 답했는데 틀린 곳입니다.</p>
 <table>
@@ -211,7 +214,7 @@
 <p><strong>설치 뒤의 지연</strong>은 찾는 시간보다 훨씬 깁니다.</p>
 <ul>
 <li><strong>Inventory</strong>: 이 계정은 30분마다 목록을 모읍니다. 서버 5대에 시차를 두고 설치했더니 다음 수집 때 비로소 나타났습니다. 결국 지연은 다음 수집까지 남은 시간입니다. 운이 좋으면 몇 분, 나쁘면 30분쯤입니다.</li>
-<li><strong>Inspector의 서버 목록</strong>: 설치하고 약 28분 뒤에 요청한 보고서에도 없었습니다. 서버를 보니 Inspector의 스캐너가 <strong>3시간마다</strong> 실행되도록 설정돼 있었습니다. 스캐너를 직접 한 번 실행하자 곧바로 요청한 보고서에 나타났습니다. 최대 3시간은 이 설정으로 추정한 값입니다. <a href="https://docs.aws.amazon.com/inspector/latest/user/scanning-ec2.html">문서</a>에는 SSM Inventory를 기본 30분마다 평가한다고 적혀 있으니, 내 서버에서는 <code>systemctl list-timers inspector-vm-scanner.timer</code>로 확인하세요.</li>
+<li><strong>Inspector의 서버 목록</strong>: 설치하고 약 28분 뒤에 요청한 보고서에도 없었습니다. 서버를 보니 Inspector의 스캐너가 <strong>3시간마다</strong> 실행되도록 설정돼 있었습니다. 스캐너를 직접 한 번 실행하자, 그때 만들어지고 있던 보고서부터 나타났습니다. 최대 3시간은 이 설정으로 추정한 값입니다. <a href="https://docs.aws.amazon.com/inspector/latest/user/scanning-ec2.html">문서</a>에는 SSM Inventory를 기본 30분마다 평가한다고 적혀 있으니, 내 서버에서는 <code>systemctl list-timers inspector-vm-scanner.timer</code>로 확인하세요.</li>
 <li><strong>SSM Agent가 없는 서버(S9)</strong>: Inspector가 디스크 스냅샷을 떠서 스캔했습니다. 서버를 켜고 48분 뒤였고, 그래서 SBOM 보고서에 4번째 반복부터 나타났습니다. 이 스캔은 <a href="https://docs.aws.amazon.com/inspector/latest/user/scanning-ec2.html">하이브리드 모드</a>일 때만 하며, 문서에 적힌 주기는 24시간입니다.</li>
 </ul>
 <h2 id="servers">5. 서버의 함정</h2>
@@ -281,29 +284,29 @@ $ dpkg --compare-versions 2.3-50ubuntu1.1 lt 2.3-53.1 &amp;&amp; echo 예
 <h3>여러 아키텍처를 묶은 이미지: digest가 두 겹</h3>
 <p>arm64와 amd64를 묶은 이미지(I13)는 태그가 <strong>묶음(index)의 digest</strong>를 가리키고, 그 안에 아키텍처마다 digest가 따로 있습니다. Pod의 <code>imageID</code>에는 묶음의 digest가 나왔습니다. Syft가 읽은 실제 이미지의 digest는 달랐습니다. 두 값을 그대로 맞춰 보면 "맞는 SBOM 없음"이 나옵니다. SBOM을 저장할 때 <strong>스캔을 요청한 digest도 함께</strong> 적어 두면 이어집니다.</p>
 <h3>패키지 기록이 없는 파일</h3>
-<p>실행 파일만 복사해 넣은 이미지 두 개는 다섯 방법 모두 찾지 못했습니다. 둘은 성격이 다릅니다.</p>
+<p>실행 파일만 복사해 넣은 이미지 두 개는 이미지를 보는 세 방법 모두 찾지 못했습니다. 둘은 성격이 다릅니다.</p>
 <ul>
 <li><strong>패키지 DB가 아예 없는 이미지(I11, busybox)</strong>: 목록이 비어 있으니 "확인 불가"라고 말할 수 있습니다. 그런데 Inspector는 이 이미지를 스캔 성공으로 표시하고 <strong>구성 요소가 0개인 SBOM</strong>을 줬습니다. "없음"으로 읽기 쉽습니다.</li>
 <li><strong>DB는 있는데 파일만 끼어든 이미지(I10, Debian)</strong>: 목록은 멀쩡하고 그 파일만 빠져 있습니다. 목록만 봐서는 이상을 알 수 없습니다.</li>
 </ul>
-<p>두 번째를 조금이라도 줄이려고 조회 스크립트에는 <code>--file anacron</code> 옵션을 넣었습니다. 이미지에 그 이름의 실행 파일이 있는데 <strong>어느 패키지의 것인지 기록이 없으면</strong> "확인 불가"로 알립니다. 파일 이름을 바꿨다면 이것도 소용없습니다. 패키지에 없는 파일은 이 글의 방법으로 찾기 어렵습니다. 그런 파일이 자동으로 실행되는 경우는 다음 글에서 다룹니다.</p>
+<p>두 번째를 조금이라도 줄이려고 조회 스크립트에는 <code>--file anacron</code> 옵션을 넣었습니다. 이미지에 그 이름의 실행 권한이 있는 파일이 있는데 <strong>어느 패키지의 것인지 기록이 없으면</strong> "확인 불가"로 알립니다. 파일 이름을 바꿨다면 이것도 소용없습니다. 패키지에 없는 파일은 이 글의 방법으로 찾기 어렵습니다. 그런 파일이 자동으로 실행되는 경우는 다음 글에서 다룹니다.</p>
 <h2 id="nocve">7. CVE 번호가 없을 때의 조회</h2>
 
 <p>제보부터 CVE 번호까지 약 14시간 반 동안 "CVE-2026-159651이 있는 서버"라는 질문은 할 수 없었습니다. 번호가 생긴 뒤에는 어떨까요?</p>
 <h3>번호가 생긴 뒤에도 조용한 스캐너</h3>
-<p>2026년 12월 26일 11시 4분(한국 시각)에 Inspector에 물었습니다. Inspector의 취약점 데이터베이스에는 이 CVE가 이미 있었고, 탐지 대상 플랫폼으로 <code>DEBIAN_SID</code>와 <code>UBUNTU_26_10</code>이 적혀 있었습니다. 그런데 같은 시각, 바로 그 두 OS의 이미지와 서버는 이렇게 표시됐습니다.</p>
+<p>2026년 12월 26일 11시 4분(한국 시각)에 Inspector에 물었습니다. Inspector의 취약점 데이터베이스에는 이 CVE가 이미 있었고, 탐지 대상 플랫폼으로 <code>DEBIAN_SID</code>와 <code>UBUNTU_26_10</code>이 적혀 있었습니다. 그런데 같은 시각, 바로 그 두 OS의 이미지와 서버는 이렇게 표시됐고 이 CVE의 결과(finding)는 0건이었습니다.</p>
 <pre><code class="language-text">I1  Debian sid     INACTIVE  UNSUPPORTED_OS
 I2  Ubuntu 26.10   INACTIVE  UNSUPPORTED_OS
 S1  Ubuntu 26.10   INACTIVE  UNSUPPORTED_OS
-이 CVE로 나온 결과(finding): 22개 대상 모두 0건
+I1, I2, S1에 이 CVE로 나온 finding: 0건
 </code></pre>
-<p><a href="https://docs.aws.amazon.com/inspector/latest/user/supported.html">지원 OS 목록</a>에도 두 OS가 없습니다. 지원하지 않는 OS는 SBOM 보고서에서도 <strong>빠졌다는 표시 없이</strong> 빠집니다. 파일 수를 세어 보기 전에는 알 수 없습니다. 멀티 아키텍처의 묶음 자체는 <code>UNSUPPORTED_MEDIA_TYPE</code>, 그 안의 Debian sid 이미지는 <code>UNSUPPORTED_OS</code>였습니다.</p>
+<p>다른 대상도 0건이었지만, 탐지 대상 플랫폼이 아니거나 아직 새로 스캔되지 않은 때라 놓쳤다는 증거는 아닙니다. <a href="https://docs.aws.amazon.com/inspector/latest/user/supported.html">지원 OS 목록</a>에도 두 OS가 없습니다. 지원하지 않는 OS는 SBOM 보고서에서도 <strong>빠졌다는 표시 없이</strong> 빠집니다. 파일 수를 세어 보기 전에는 알 수 없습니다. 멀티 아키텍처의 묶음 자체는 <code>UNSUPPORTED_MEDIA_TYPE</code>, 그 안의 Debian sid 이미지는 <code>UNSUPPORTED_OS</code>였습니다.</p>
 <p>반면 지원하는 OS의 서버와 이미지에서는 이름과 버전으로 잘 찾았습니다. CVE 번호는 필요 없었습니다. Inspector의 SBOM을 쓸 때는 <strong>지원하지 않아 빠진 대상부터</strong> 확인하세요.</p>
 <pre><code class="language-bash">aws inspector2 list-coverage \
   --filter-criteria '{&quot;scanStatusReason&quot;:[{&quot;comparison&quot;:&quot;EQUALS&quot;,&quot;value&quot;:&quot;UNSUPPORTED_OS&quot;}]}' \
   --query 'coveredResources[].resourceId' --output text
 </code></pre>
-<p>내보내기에는 제약도 있습니다. 계정에서 <strong>한 번에 하나만</strong> 할 수 있고, 저장소 이름 같은 필터 값은 10개까지입니다. 둘 다 이번에 오류로 확인했습니다.</p>
+<p>내보내기에는 제약도 있습니다. 계정에서 <strong>한 번에 하나만</strong> 할 수 있고, 저장소 이름 같은 필터 값은 10개까지입니다. 둘 다 이번에 <a href="../assets/data/backdoored-package-locator/measured/inspector-export-limits.txt">오류로 확인</a>했습니다.</p>
 <h3>이름과 버전 범위로 찾는 스크립트</h3>
 <p>그래서 읽기 전용 조회 스크립트 <a href="../assets/data/backdoored-package-locator/scripts/find-package.py">find-package.py</a>를 만들었습니다. CVE 번호가 아니라 <strong>이름과 버전 범위</strong>를 받습니다. 서버는 Inventory, 이미지와 Pod는 Syft로 봅니다.</p>
 <pre><code class="language-bash">python3 -I find-package.py --name anacron --range '&gt;=2.3-46,&lt;2.3-53.1' \
@@ -324,7 +327,7 @@ S1  Ubuntu 26.10   INACTIVE  UNSUPPORTED_OS
 </code></pre>
 <p>합계에는 멀티 아키텍처의 자식 이미지, Pod, EKS의 시스템 Pod까지 들어 있습니다. 5번 모두 답이 같았고 25초~28초 걸렸습니다. 다섯 방법 중 하나만 썼다면 놓치거나 빠뜨렸을 S8, S9, I10, I11이 모두 "확인 불가"로 남았습니다.</p>
 <p>규칙은 하나입니다. <strong>최근에 모은 목록이 있고 거기에 없을 때만 "없음"이라고 답합니다.</strong> 꺼진 서버, 권한 부족, 조회 실패, 패키지 기록이 없는 이미지는 모두 이유와 함께 "확인 불가"입니다. 이 규칙은 가짜 명령으로 <a href="https://github.com/Atom-oh/tech-blog/blob/main/tests/test_find_package.py">시험</a>했고, 버전 비교는 실제 dpkg와 rpm의 답 761쌍과 맞춰 봤습니다. 필요한 권한은 <a href="../assets/data/backdoored-package-locator/README.md">README</a>에 있습니다.</p>
-<p>남는 틈도 있습니다. 서버의 "없음"은 <strong>적힌 수집 시각까지만</strong> 맞습니다. 방금 설치된 것까지 보려면 Run Command로 직접 물어야 합니다. 이미지에서 다른 레지스트리의 것은 내려받을 권한이 있어야 읽습니다.</p>
+<p>남는 틈도 있습니다. 스크립트는 <strong>지금 자격 증명의 계정과 리전 하나만</strong> 봅니다. 계정과 리전이 여럿이면 그만큼 반복해야 합니다. 서버의 "없음"은 <strong>적힌 수집 시각까지만</strong> 맞습니다. 방금 설치된 것까지 보려면 Run Command로 직접 물어야 합니다. 이미지에서 다른 레지스트리의 것은 내려받을 권한이 있어야 읽습니다.</p>
 <div class="callout"><strong>확인 문제 2</strong>ECR의 모든 태그를 스캔했고 영향받는 이미지가 없습니다. 실행 중인 Pod도 안전할까요?
 <details><summary>답 보기</summary>모릅니다. Pod가 태그를 빼앗긴 옛 이미지나 다른 레지스트리의 이미지로 돌고 있을 수 있습니다. Pod의 <code>imageID</code>를 모아 그 digest를 스캔하세요.</details></div>
 
@@ -341,11 +344,29 @@ S1  Ubuntu 26.10   INACTIVE  UNSUPPORTED_OS
 <p>급한 순서는 <strong>실행 중인 것부터</strong>입니다. 백도어는 실행돼야 작동하니까요. 이 순서는 측정 결과를 보고 제가 정한 것입니다.</p>
 <ol>
 <li><strong>실행 중인 Pod.</strong> <code>imageID</code>를 모아 Syft로 읽습니다.</li>
-<li><strong>켜진 서버.</strong> Run Command로 직접 묻습니다. 방금 설치한 것도 보입니다.</li>
-<li><strong>대답이 없는 서버.</strong> EC2 목록에서 1, 2번으로 답을 얻은 서버를 빼고, 나머지는 Inventory의 마지막 목록을 봅니다. SSM Agent가 없다면 Inspector의 SBOM을 봅니다. 목록에 있으면 "있음", 없으면 "확인 불가"입니다. 꺼진 서버는 <strong>켜기 전에</strong> 표시해 두세요.</li>
+<li><strong>켜진 서버.</strong> Run Command로 직접 묻습니다. 방금 설치한 것도 보입니다. <strong>EKS 노드도 여기에 들어갑니다.</strong> Pod의 이미지를 봐도 노드에 설치된 패키지는 보이지 않습니다.</li>
+<li><strong>대답이 없는 서버.</strong> EC2 목록에서 2번으로 답을 얻은 서버를 빼고, 나머지는 Inventory의 마지막 목록을 봅니다. SSM Agent가 없다면 Inspector의 SBOM을 봅니다. 목록에 있으면 "있음", 없으면 "확인 불가"입니다. 꺼진 서버는 <strong>켜기 전에</strong> 표시해 두세요.</li>
 <li><strong>ECR의 나머지 이미지.</strong> 지금은 돌지 않아도 다음 배포에 쓰일 수 있습니다. 태그 없는 이미지까지 봅니다.</li>
 <li><strong>남은 "확인 불가".</strong> 대상마다 담당자를 정합니다. 이 목록이 0이 돼야 조사가 끝납니다.</li>
 </ol>
+<p>이 순서를 <strong>계정과 리전마다</strong> 반복합니다. 2번과 3번 사이, 대답하지 않은 서버를 골라내는 명령은 이렇습니다. <a href="../assets/data/backdoored-package-locator/scripts/host/check-package.sh">check-package.sh</a>는 패키지 DB를 읽기만 합니다.</p>
+<pre><code class="language-bash"># 2번: 태그로 고른 서버에 묻기
+jq -Rs '{commands: [&quot;bash -s -- anacron &lt;&lt;'&quot;'EOF'&quot;'\n&quot; + . + &quot;\nEOF&quot;]}' check-package.sh &gt; params.json
+CID=$(aws ssm send-command --document-name AWS-RunShellScript \
+  --targets Key=tag:Env,Values=prod --parameters file://params.json \
+  --query Command.CommandId --output text)
+
+# 잠시 뒤: 답 읽기. version이 비어 있으면 설치되지 않은 것
+aws ssm list-command-invocations --command-id &quot;$CID&quot; --details --output json |
+  jq -r '.CommandInvocations[] | [.InstanceId, .Status, .CommandPlugins[0].Output] | @tsv'
+
+# 3번: EC2 목록에는 있는데 대답하지 않은 서버
+comm -23 \
+  &lt;(aws ec2 describe-instances --filters Name=instance-state-name,Values=pending,running,stopping,stopped \
+      --query 'Reservations[].Instances[].InstanceId' --output text | tr '\t' '\n' | sort) \
+  &lt;(aws ssm list-command-invocations --command-id &quot;$CID&quot; --output json |
+      jq -r '.CommandInvocations[] | select(.Status==&quot;Success&quot;) | .InstanceId' | sort)
+</code></pre>
 <p>찾았다면 수정판으로 올리거나 패키지를 지웁니다. 이미지는 다시 빌드해 배포해야 합니다. 백도어가 실제로 쓰였는지는 패키지 목록으로 알 수 없으니 따로 조사해야 합니다.</p>
 <p>평소에 준비할 것은 두 가지입니다. SSM Inventory 수집을 켜 두면 꺼진 서버의 마지막 목록이 남습니다. 이미지를 빌드할 때 SBOM을 만들어 digest와 함께 저장해 두면 사건이 난 날 다시 읽을 필요가 없습니다. 방법은 <a href="https://www.atomai.click/kubernetes-docs/ko/security/07-image-security">이미지 보안 문서</a>에 있습니다.</p>
 <div class="callout"><strong>확인 문제 3</strong>조사 결과가 "있음 3, 확인 불가 4, 없음 200"입니다. 있음 3대를 고쳤으니 끝났을까요?
@@ -387,8 +408,8 @@ S1  Ubuntu 26.10   INACTIVE  UNSUPPORTED_OS
 </tr>
 </tbody>
 </table>
-<p><strong>이름과 버전만 같은 빈 패키지로 실험했습니다.</strong> 패키지 DB를 읽는 방법에는 같은 조건이지만, 파일 내용을 보고 백도어를 찾는 도구를 시험한 것은 아닙니다. 실제 배포판에 없는 조합(예: Debian 13에 <code>2.3-53</code>)도 정답을 만들려고 넣었습니다.</p>
-<p>EC2는 t4g.micro 8대와 t4g.small 1대, EKS는 1.37에 t4g.medium 노드 2대(arm64), Syft는 1.58.0입니다. Inspector와 Inventory 수집은 계정에 이미 켜져 있던 설정을 그대로 썼습니다. 찾는 시간은 서울 리전 안의 작업 서버에서 쟀고, Syft는 이미지 4개씩 동시에 읽었습니다. 이미지가 크거나 멀리 있으면 더 걸립니다.</p>
+<p><strong>이름과 버전만 같은 빈 패키지로 실험했습니다.</strong> 패키지 DB를 읽는 방법에는 같은 조건이지만, 파일 내용을 보고 백도어를 찾는 도구를 시험한 것은 아닙니다.</p>
+<p>EC2는 t4g.micro 8대와 t4g.small 1대, EKS는 1.37에 t4g.medium 노드 2대(arm64), Syft는 1.58.0입니다(<a href="../assets/data/backdoored-package-locator/measured/versions-and-base-image.txt">버전과 기본 이미지 확인</a>). Inspector와 Inventory 수집은 계정에 이미 켜져 있던 설정을 그대로 썼습니다. 찾는 시간은 서울 리전 안의 작업 서버에서 쟀고, Syft는 이미지 4개씩 동시에 읽었습니다. 이미지가 크거나 멀리 있으면 더 걸립니다.</p>
 <p>모든 서버와 노드는 사설 서브넷에 두고 Session Manager로만 관리했습니다. 끝난 뒤 자원을 지우고 조회로 확인했습니다(<a href="../assets/data/backdoored-package-locator/measured/teardown.txt">teardown.txt</a>). KMS 키는 7일 뒤 삭제되도록 예약했습니다. 비용은 <strong>약 2달러</strong>로 추정합니다. 가장 큰 몫은 <a href="https://aws.amazon.com/inspector/pricing/">Inspector</a>의 이미지 첫 스캔(서울 리전, 이미지당 $0.11)입니다.</p>
 <h2 id="refs">10. 참고 자료</h2>
 

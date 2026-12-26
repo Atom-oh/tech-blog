@@ -40,7 +40,7 @@ def inventory(*entries, age=5):
     t = fp.datetime.datetime.now(fp.datetime.timezone.utc) - fp.datetime.timedelta(minutes=age)
     return {"CaptureTime": t.strftime("%Y-%m-%dT%H:%M:%SZ"), "Entries": [deb("5.2", "bash"), *entries]}
 def image(*pkgs, os_id=("debian", "13"), files=(), kind="deb"):
-    return {"distro": {"id": os_id[0], "versionID": os_id[1]}, "files": [{"location": {"path": p}} for p in files],
+    return {"distro": {"id": os_id[0], "versionID": os_id[1]}, "files": [{"location": {"path": p}, "metadata": m if isinstance(m, dict) else {"mode": m, "type": "RegularFile"}} for p, m in ((f, 755) if isinstance(f, str) else f for f in files)],
             "artifacts": [{"name": n, "version": v, "type": kind, "metadata": {"files": [{"path": p} for p in own]}} for n, v, own in pkgs]}
 BASH = ("bash", "5.2", ["/bin/bash"])
 
@@ -101,9 +101,10 @@ class FinderTests(unittest.TestCase):
 
     def test_program_file_without_a_package_is_unknown_only_when_asked(self):
         loose = image(BASH, files=["/usr/sbin/anacron"]); owned = image(BASH, ("cronie-anacron", "1.5.7", ["/usr/sbin/anacron"]), files=["/usr/sbin/anacron"], kind="rpm")
-        linked = image(("x", "1", ["/sbin/anacron"]), files=["/usr/sbin/anacron"]); doc = image(BASH, files=["/etc/cron.d/anacron", "/anacron"])
-        got, _, _ = self.images(*((k, "v2") for k in "abcd"), syft={"a": loose, "b": owned, "c": linked, "d": doc}, args=("--file", "anacron"))
-        self.assertEqual([got[D[k]] for k in "abcd"], ["확인 불가", "없음", "없음", "없음"])
+        linked = image(("x", "1", ["/sbin/anacron"]), files=["/usr/sbin/anacron"]); doc = image(BASH, files=[("/etc/cron.d/anacron", 644), ("/usr/share/doc/anacron", {"mode": 755, "type": "Directory"})])
+        app = image(BASH, files=["/opt/app/anacron"]); nomode = image(BASH, files=[("/usr/libexec/anacron", {})])
+        got, _, _ = self.images(*((k, "v2") for k in "abcdef"), syft={"a": loose, "b": owned, "c": linked, "d": doc, "e": app, "f": nomode}, args=("--file", "anacron"))
+        self.assertEqual([got[D[k]] for k in "abcdef"], ["확인 불가", "없음", "없음", "없음", "확인 불가", "확인 불가"])
         self.assertEqual(self.images(("a", "v2"), syft={"a": loose})[0][D["a"]], "없음")      # the limit the article states
 
     def test_index_takes_the_worst_platform(self):

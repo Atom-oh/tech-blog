@@ -15,8 +15,9 @@ python3 -I scripts/find-package.py --name anacron --range '>=2.3-46,<2.3-53.1' \
 `aws`와 [Syft](https://github.com/anchore/syft), `kubectl`이 필요합니다(이미지나 Pod를 보지 않으면 `aws`만). 필요 없는 대상은 옵션을 빼세요. 읽기만 합니다. 이미지를 읽으려고 레지스트리에서 내려받으므로 이미지가 많으면 `--repos 팀이름/`처럼 좁혀서 시작하세요.
 
 - 답은 **있음, 없음, 확인 불가** 셋입니다. 종료 코드는 있음 10, 있음은 없고 확인 불가가 있으면 30, 모두 없음 0입니다.
-- 서버는 SSM Inventory의 목록을 읽습니다. 수집이 꺼져 있으면 모두 확인 불가가 나옵니다. 방금 설치한 것까지 보려면 `scripts/host/check-package.sh <이름>`을 Run Command로 실행하세요.
-- `--file 이름`을 주면 이미지에서 패키지 기록 없이 들어간 실행 파일도 확인 불가로 알립니다. 이름을 바꾼 파일은 찾지 못합니다.
+- 서버는 SSM Inventory의 목록을 읽습니다. 수집이 꺼져 있으면 모두 확인 불가가 나옵니다. 방금 설치한 것까지 보려면 `scripts/host/check-package.sh <이름>`을 Run Command로 실행하세요. 여러 서버에 보내고 대답하지 않은 서버를 골라내는 명령은 본문 8장에 있습니다.
+- `--file 이름`을 주면 이미지에서 패키지 기록 없이 들어간 실행 파일도 확인 불가로 알립니다. 이름을 바꾸거나 실행 권한이 없는 파일은 찾지 못합니다.
+- **지금 자격 증명의 계정과 리전 하나만** 봅니다. 계정과 리전마다 다시 실행하세요. EKS 노드에 설치된 패키지는 `--servers`로 봅니다. `--kube-context`는 Pod의 이미지만 봅니다.
 - 필요한 권한: `ec2:DescribeInstances`, `ssm:DescribeInstanceInformation`, `ssm:ListInventoryEntries`, `ecr:DescribeRepositories`, `ecr:DescribeImages`, `ecr:BatchGetImage`, `ecr:GetDownloadUrlForLayer`, `ecr:GetAuthorizationToken`, Kubernetes의 Pod와 Node 읽기.
 
 ## 실험을 다시 하려면
@@ -54,7 +55,9 @@ python3 summarize.py "$OUT" > summary.json
 | `m/<방법>.jsonl` | 반복 한 번이 한 줄. 걸린 시간과 대상마다 본 목록 |
 | `summary.json` | 위 파일을 정답표와 견준 판정과 집계 |
 | `inventory-watch.jsonl`, `sbom-watch.jsonl` | 설치 뒤 목록에 나타날 때까지 되풀이한 조회 |
-| `install-s*.txt`, `stop-s*.txt` | 빈 패키지를 설치하고 서버를 끈 시각 |
+| `install-S*.txt`, `stop-S*.txt` | 빈 패키지를 설치하고 서버를 끈 시각 |
+| `amis.txt`, `eks-cluster.txt`, `pods.tsv` | 서버의 AMI, EKS 버전, Pod마다 실제로 쓰는 이미지의 digest |
+| `inspector-export-limits.txt`, `versions-and-base-image.txt` | 내보내기 제약의 오류 문구, Syft 버전과 Ubuntu 26.10 기본 이미지 확인 |
 | `images.tsv`, `image-coverage.jsonl` | 이미지를 올린 시각과 Inspector의 스캔 상태 |
 | `inspector-cve.txt`, `inspector-scan.txt`, `inspector-s9.txt` | CVE 항목과 finding 수, 서버의 스캐너 타이머, 에이전트 없는 서버의 스캔 시각 |
 | `finder-text.txt` | `find-package.py`의 출력 전체 |

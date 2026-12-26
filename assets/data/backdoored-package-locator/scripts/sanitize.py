@@ -33,4 +33,4 @@ if __name__ == "__main__":
     src, dst = map(pathlib.Path, sys.argv[1:3])
     for p in sorted(src.rglob("*")):
         if p.is_file() and p.stat().st_size:
-            q = dst / clean(str(p.relative_to(src))).replace("<", "").replace(">", "").lower(); q.parent.mkdir(parents=True, exist_ok=True); q.write_text(clean(p.read_text()))
+            q = dst / re.sub(r"<([^>]+)>", lambda m: m[1].lower(), clean(str(p.relative_to(src)))); q.parent.mkdir(parents=True, exist_ok=True); q.write_text(clean(p.read_text()))

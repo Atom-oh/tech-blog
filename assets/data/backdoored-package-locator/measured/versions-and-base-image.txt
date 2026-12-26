@@ -1,0 +1,7 @@
+# Syft
+Version:       1.58.0
+BuildDate:     2026-12-16T19:32:41Z
+# public.ecr.aws/docker/library/ubuntu:26.10 (sha256:29ac5e68db830ab61b7d77c1ffdb78c73f0631de88a5d77bf4399868f64f38dd)
+$ dpkg-query -W anacron
+dpkg-query: no packages found matching anacron
+exit=1

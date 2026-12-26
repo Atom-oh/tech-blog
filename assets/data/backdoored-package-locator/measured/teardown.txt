@@ -1,0 +1,23 @@
+2026-12-26T02:56:19Z delete nodegroup pkgfind-lab-nodes: DELETING
+2026-12-26T02:56:20Z terminate 9 servers
+2026-12-26T02:56:43Z KMS key: PendingDeletion	2027-01-02T02:56:43.089000+00:00
+2026-12-26T03:00:34Z nodegroup pkgfind-lab-nodes NOT_FOUND (ResourceNotFoundException)
+2026-12-26T03:00:35Z delete cluster: DELETING 
+2026-12-26T03:00:35Z instances (not terminated) none
+2026-12-26T03:02:11Z cluster NOT_FOUND (ResourceNotFoundException)
+2026-12-26T03:02:38Z volumes none
+2026-12-26T03:02:39Z snapshots none
+2026-12-26T03:02:39Z network-interfaces none
+2026-12-26T03:02:40Z node-interfaces none
+2026-12-26T03:02:41Z cluster-interfaces none
+2026-12-26T03:02:42Z security-groups none
+2026-12-26T03:02:42Z cluster-security-groups none
+2026-12-26T03:02:43Z repositories none
+2026-12-26T03:02:43Z log-groups none
+2026-12-26T03:02:44Z ssm-associations none
+2026-12-26T03:02:44Z bucket NOT_FOUND (Not Found)
+2026-12-26T03:02:45Z launch-template NOT_FOUND (InvalidLaunchTemplateName.NotFoundException)
+2026-12-26T03:02:46Z role pkgfind-lab-cluster NOT_FOUND (NoSuchEntity)
+2026-12-26T03:02:47Z role pkgfind-lab-node NOT_FOUND (NoSuchEntity)
+2026-12-26T03:02:48Z role pkgfind-lab-ec2 NOT_FOUND (NoSuchEntity)
+2026-12-26T03:02:49Z instance-profile NOT_FOUND (NoSuchEntity)
