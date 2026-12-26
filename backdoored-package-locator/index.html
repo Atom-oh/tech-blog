@@ -289,7 +289,7 @@ $ dpkg --compare-versions 2.3-50ubuntu1.1 lt 2.3-53.1 &amp;&amp; echo 예
 <li><strong>패키지 DB가 아예 없는 이미지(I11, busybox)</strong>: 목록이 비어 있으니 "확인 불가"라고 말할 수 있습니다. 그런데 Inspector는 이 이미지를 스캔 성공으로 표시하고 <strong>구성 요소가 0개인 SBOM</strong>을 줬습니다. "없음"으로 읽기 쉽습니다.</li>
 <li><strong>DB는 있는데 파일만 끼어든 이미지(I10, Debian)</strong>: 목록은 멀쩡하고 그 파일만 빠져 있습니다. 목록만 봐서는 이상을 알 수 없습니다.</li>
 </ul>
-<p>두 번째를 조금이라도 줄이려고 조회 스크립트에는 <code>--file anacron</code> 옵션을 넣었습니다. 이미지에 그 이름의 실행 권한이 있는 파일이 있는데 <strong>어느 패키지의 것인지 기록이 없으면</strong> "확인 불가"로 알립니다. 파일 이름을 바꿨다면 이것도 소용없습니다. 패키지에 없는 파일은 이 글의 방법으로 찾기 어렵습니다. 그런 파일이 자동으로 실행되는 경우는 다음 글에서 다룹니다.</p>
+<p>두 번째를 조금이라도 줄이려고 조회 스크립트에는 <code>--file anacron</code> 옵션을 넣었습니다. 이미지에 그 이름의 실행 권한이 있는 파일이 있는데 <strong>어느 패키지의 것인지 기록이 없으면</strong> "확인 불가"로 알립니다. 파일 이름을 바꿨다면 이것도 소용없습니다. 패키지에 없는 파일은 이 글의 방법으로 찾기 어렵습니다. 그런 파일이 자동으로 실행되는 경우는 다음 글에서 다룹니다. 찾는 방법은 <a href="../unpackaged-autostart-services/index.html">패키지에 없는 자동 실행 서비스의 정체</a>에 있습니다.</p>
 <h2 id="nocve">7. CVE 번호가 없을 때의 조회</h2>
 
 <p>제보부터 CVE 번호까지 약 14시간 반 동안 "CVE-2026-159651이 있는 서버"라는 질문은 할 수 없었습니다. 번호가 생긴 뒤에는 어떨까요?</p>
@@ -461,7 +461,7 @@ CID=$(aws ssm send-command --document-name AWS-RunShellScript \
 <li>앞 글: <a href="../running-kernel-after-patch/index.html">보안 패치 뒤에도 그대로인 실행 중 커널</a></li>
 <li>이 글의 <a href="../assets/data/backdoored-package-locator/README.md">스크립트와 원자료</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../unpackaged-autostart-services/index.html"><span>← 이전 글</span>패키지에 없는 자동 실행 서비스의 정체</a><span></span></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-kro-zonal-rollout/index.html"><span>← 이전 글</span>버전 한 줄로 끝내는 AZ 순차 배포와 되돌리기: kro로 묶은 앱</a><a href="../unpackaged-autostart-services/index.html"><span>다음 글 →</span>패키지에 없는 자동 실행 서비스의 정체</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">

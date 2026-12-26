@@ -414,7 +414,7 @@ sudo python3 -I check-autostart.py --root /mnt/evidence
 </tr>
 </tbody>
 </table>
-<p><strong>점검 스크립트가 보지 않는 곳</strong>도 있습니다. 셸 시작 파일(<code>.bashrc</code>, <code>/etc/profile.d</code>), udev 규칙, 커널 모듈, PAM, <code>ld.so.preload</code>, 컨테이너의 재시작 설정, 데스크톱 자동 시작, 유닛의 <code>EnvironmentFile</code>입니다. 스크립트가 다시 부르는 다른 스크립트도 따라가지 않습니다. 패키지로 설치된 악성 프로그램은 "패키지 소속"으로 나옵니다. "0개"라는 답은 <strong>이 스크립트가 보는 범위에서</strong> 없다는 뜻입니다.</p>
+<p><strong>점검 스크립트가 보지 않는 곳</strong>도 있습니다. 셸 시작 파일(<code>.bashrc</code>, <code>/etc/profile.d</code>), udev 규칙, 커널 모듈, PAM, <code>ld.so.preload</code>, 컨테이너의 재시작 설정, 데스크톱 자동 시작, 유닛의 <code>EnvironmentFile</code>입니다. 스크립트가 다시 부르는 다른 스크립트도 따라가지 않습니다. 패키지로 설치된 악성 프로그램은 "패키지 소속"으로 나옵니다. 백도어가 든 패키지가 어느 서버와 컨테이너에 있는지 찾는 방법은 <a href="../backdoored-package-locator/index.html">백도어 패키지가 설치된 서버와 컨테이너의 위치</a>에서 다뤘습니다. "0개"라는 답은 <strong>이 스크립트가 보는 범위에서</strong> 없다는 뜻입니다.</p>
 <p>서버는 모두 t4g.small(arm64)입니다. AL2023은 2023.12.20261219(systemd 252, rpm 4.16), Bottlerocket은 EKS 1.35용 1.72.0을 클러스터 없이 켰습니다. AL2023의 기본 AMI에는 cron이 없어서 <code>cronie</code>를 설치하고 시험했습니다. GuardDuty는 계정에 이미 켜져 있던 설정을 그대로 썼고 에이전트는 1.17.4입니다.</p>
 <p>모든 서버는 사설 서브넷에 두고 Session Manager로만 관리했습니다. 끝난 뒤 자원을 지우고 조회로 확인했습니다(<a href="../assets/data/unpackaged-autostart-services/measured/teardown.txt">teardown.txt</a>). 비용은 <strong>1달러 미만</strong>으로 추정합니다. 서버 시간(t4g.small 시간당 0.0208달러)에 디스크와 스냅샷을 더한 값이고, GuardDuty와 NAT 사용료는 따로 계산하지 않았습니다. 청구서로도 확인하지 않았습니다.</p>
 <h2 id="refs">11. 참고 자료</h2>
@@ -427,7 +427,7 @@ sudo python3 -I check-autostart.py --root /mnt/evidence
 <li>원리 문서: <a href="https://www.atomai.click/kubernetes-docs/ko/basics/01-linux-basics">Linux 기초</a> · <a href="https://www.atomai.click/kubernetes-docs/ko/security/08-runtime-security">런타임 보안</a></li>
 <li>이 글의 <a href="../assets/data/unpackaged-autostart-services/README.md">스크립트와 원자료</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-kro-zonal-rollout/index.html"><span>← 이전 글</span>버전 한 줄로 끝내는 AZ 순차 배포와 되돌리기: kro로 묶은 앱</a><a href="../backdoored-package-locator/index.html"><span>다음 글 →</span>백도어 패키지가 설치된 서버와 컨테이너의 위치</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../backdoored-package-locator/index.html"><span>← 이전 글</span>백도어 패키지가 설치된 서버와 컨테이너의 위치</a><span></span></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
