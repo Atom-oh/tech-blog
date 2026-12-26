@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 476" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>빈틈을 메우는 네 겹</title><desc>1. 다른 길 막기(보안 그룹): 53번과 DoH 서버로 나가는 길을 닫음. 조회가 모두 한곳을 지나게 함. 2. 허락 목록(DNS Firewall): 업무에 쓰는 도메인만 통과. 처음 보는 도메인을 막음. 3. 모양 탐지(DNS Firewall Advanced): ALERT로 오탐을 본 뒤 HIGH부터 BLOCK. 허락한 도메인 아래의 유출도 살핌. 4. 기록에서 찾기(Resolver 조회 기록): 한 도메인에 다른 이름을 몇 개 물었나. 탐지가 놓친 것을 사람이 확인.</desc><rect width="960" height="476" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">빈틈을 메우는 네 겹</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">한 겹이 놓친 것을 다음 겹에서 봅니다</text>
+<rect x="28.0" y="92.0" width="904.0" height="84.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<circle cx="68" cy="134" r="21" fill="#2f5f51"/>
+<text x="68.0" y="141.0" font-size="19" fill="#faf9f6" font-weight="bold" text-anchor="middle">1</text>
+<text x="106.0" y="129.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">다른 길 막기</text>
+<text x="106.0" y="155.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="start">보안 그룹</text>
+<text x="352.0" y="129.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">53번과 DoH 서버로 나가는 길을 닫음</text>
+<text x="352.0" y="155.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">조회가 모두 한곳을 지나게 함</text>
+<rect x="28.0" y="186.0" width="904.0" height="84.0" rx="10" fill="#f1efe9" stroke="#deded6" stroke-width="2"/>
+<circle cx="68" cy="228" r="21" fill="#2f5f51"/>
+<text x="68.0" y="235.0" font-size="19" fill="#faf9f6" font-weight="bold" text-anchor="middle">2</text>
+<text x="106.0" y="223.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">허락 목록</text>
+<text x="106.0" y="249.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="start">DNS Firewall</text>
+<text x="352.0" y="223.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">업무에 쓰는 도메인만 통과</text>
+<text x="352.0" y="249.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">처음 보는 도메인을 막음</text>
+<rect x="28.0" y="280.0" width="904.0" height="84.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<circle cx="68" cy="322" r="21" fill="#2f5f51"/>
+<text x="68.0" y="329.0" font-size="19" fill="#faf9f6" font-weight="bold" text-anchor="middle">3</text>
+<text x="106.0" y="317.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">모양 탐지</text>
+<text x="106.0" y="343.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="start">DNS Firewall Advanced</text>
+<text x="352.0" y="317.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">ALERT로 오탐을 본 뒤 HIGH부터 BLOCK</text>
+<text x="352.0" y="343.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">허락한 도메인 아래의 유출도 살핌</text>
+<rect x="28.0" y="374.0" width="904.0" height="84.0" rx="10" fill="#f1efe9" stroke="#deded6" stroke-width="2"/>
+<circle cx="68" cy="416" r="21" fill="#2f5f51"/>
+<text x="68.0" y="423.0" font-size="19" fill="#faf9f6" font-weight="bold" text-anchor="middle">4</text>
+<text x="106.0" y="411.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">기록에서 찾기</text>
+<text x="106.0" y="437.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="start">Resolver 조회 기록</text>
+<text x="352.0" y="411.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">한 도메인에 다른 이름을 몇 개 물었나</text>
+<text x="352.0" y="437.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">탐지가 놓친 것을 사람이 확인</text>
+</svg>

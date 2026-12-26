@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 644" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>모양을 보는 탐지의 결과</title><desc>숨긴 데이터 모양(여러 조건을 섞음): 평가 1080개, LOW 61%, MEDIUM 39%, HIGH 30%. 같은 모양, private zone(VPC 안에서 답함): 평가 180개, LOW 0%, MEDIUM 0%, HIGH 0%. 무작위 도메인(.test)(DGA 규칙): 평가 120개, LOW 93%, MEDIUM 91%, HIGH 87%. 실제 서비스 이름(웹, CDN, AWS): 평가 380개, LOW 0.3%, MEDIUM 0.3%, HIGH 0%. 정상 모양의 이름(길고 무작위로 보임): 평가 300개, LOW 40%, MEDIUM 4.7%, HIGH 0%.</desc><rect width="960" height="644" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">모양을 보는 탐지의 결과</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">신뢰도 단계별로 경고한 비율</text>
+<text x="28.0" y="110.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="start">잡아야 하는 것: 막대가 길수록 좋음</text>
+<text x="28.0" y="154.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">숨긴 데이터 모양</text>
+<text x="28.0" y="178.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">여러 조건을 섞음, 1,080개</text>
+<text x="402.0" y="143.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">LOW</text>
+<rect x="412.0" y="128.0" width="440.0" height="19.0" rx="3" fill="#deded6" stroke="none" stroke-width="2"/>
+<rect x="412" y="128" width="269.3" height="19" rx="3" fill="#2f5f51" opacity="0.42"/>
+<text x="864.0" y="144.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">61%</text>
+<text x="402.0" y="166.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">MEDIUM</text>
+<rect x="412.0" y="151.0" width="440.0" height="19.0" rx="3" fill="#deded6" stroke="none" stroke-width="2"/>
+<rect x="412" y="151" width="171.9" height="19" rx="3" fill="#2f5f51" opacity="0.68"/>
+<text x="864.0" y="167.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">39%</text>
+<text x="402.0" y="189.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">HIGH</text>
+<rect x="412.0" y="174.0" width="440.0" height="19.0" rx="3" fill="#deded6" stroke="none" stroke-width="2"/>
+<rect x="412" y="174" width="130.8" height="19" rx="3" fill="#2f5f51" opacity="1"/>
+<text x="864.0" y="190.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">30%</text>
+<text x="28.0" y="238.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">무작위 도메인(.test)</text>
+<text x="28.0" y="262.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">DGA 규칙, 120개</text>
+<text x="402.0" y="227.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">LOW</text>
+<rect x="412.0" y="212.0" width="440.0" height="19.0" rx="3" fill="#deded6" stroke="none" stroke-width="2"/>
+<rect x="412" y="212" width="410.7" height="19" rx="3" fill="#2f5f51" opacity="0.42"/>
+<text x="864.0" y="228.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">93%</text>
+<text x="402.0" y="250.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">MEDIUM</text>
+<rect x="412.0" y="235.0" width="440.0" height="19.0" rx="3" fill="#deded6" stroke="none" stroke-width="2"/>
+<rect x="412" y="235" width="399.7" height="19" rx="3" fill="#2f5f51" opacity="0.68"/>
+<text x="864.0" y="251.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">91%</text>
+<text x="402.0" y="273.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">HIGH</text>
+<rect x="412.0" y="258.0" width="440.0" height="19.0" rx="3" fill="#deded6" stroke="none" stroke-width="2"/>
+<rect x="412" y="258" width="381.3" height="19" rx="3" fill="#2f5f51" opacity="1"/>
+<text x="864.0" y="274.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">87%</text>
+<text x="28.0" y="320.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="start">정상인 것: 막대가 짧을수록 좋음</text>
+<text x="28.0" y="364.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">실제 서비스 이름</text>
+<text x="28.0" y="388.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">웹, CDN, AWS, 380개</text>
+<text x="402.0" y="353.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">LOW</text>
+<rect x="412.0" y="338.0" width="440.0" height="19.0" rx="3" fill="#deded6" stroke="none" stroke-width="2"/>
+<rect x="412" y="338" width="1.1" height="19" rx="3" fill="#a03c1c" opacity="0.42"/>
+<text x="864.0" y="354.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">0.3%</text>
+<text x="402.0" y="376.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">MEDIUM</text>
+<rect x="412.0" y="361.0" width="440.0" height="19.0" rx="3" fill="#deded6" stroke="none" stroke-width="2"/>
+<rect x="412" y="361" width="1.1" height="19" rx="3" fill="#a03c1c" opacity="0.68"/>
+<text x="864.0" y="377.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">0.3%</text>
+<text x="402.0" y="399.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">HIGH</text>
+<rect x="412.0" y="384.0" width="440.0" height="19.0" rx="3" fill="#deded6" stroke="none" stroke-width="2"/>
+<rect x="412" y="384" width="0.0" height="19" rx="3" fill="#a03c1c" opacity="1"/>
+<text x="864.0" y="400.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">0%</text>
+<text x="28.0" y="448.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">정상 모양의 이름</text>
+<text x="28.0" y="472.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">길고 무작위로 보임, 300개</text>
+<text x="402.0" y="437.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">LOW</text>
+<rect x="412.0" y="422.0" width="440.0" height="19.0" rx="3" fill="#deded6" stroke="none" stroke-width="2"/>
+<rect x="412" y="422" width="177.5" height="19" rx="3" fill="#a03c1c" opacity="0.42"/>
+<text x="864.0" y="438.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">40%</text>
+<text x="402.0" y="460.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">MEDIUM</text>
+<rect x="412.0" y="445.0" width="440.0" height="19.0" rx="3" fill="#deded6" stroke="none" stroke-width="2"/>
+<rect x="412" y="445" width="20.5" height="19" rx="3" fill="#a03c1c" opacity="0.68"/>
+<text x="864.0" y="461.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">4.7%</text>
+<text x="402.0" y="483.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">HIGH</text>
+<rect x="412.0" y="468.0" width="440.0" height="19.0" rx="3" fill="#deded6" stroke="none" stroke-width="2"/>
+<rect x="412" y="468" width="0.0" height="19" rx="3" fill="#a03c1c" opacity="1"/>
+<text x="864.0" y="484.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">0%</text>
+<text x="28.0" y="530.0" font-size="18" fill="#5f615a" font-weight="bold" text-anchor="start">참고: VPC 밖으로 나가지 않는 이름</text>
+<text x="28.0" y="574.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">같은 모양, private zone</text>
+<text x="28.0" y="598.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">VPC 안에서 답함, 180개</text>
+<text x="402.0" y="563.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">LOW</text>
+<rect x="412.0" y="548.0" width="440.0" height="19.0" rx="3" fill="#deded6" stroke="none" stroke-width="2"/>
+<rect x="412" y="548" width="0.0" height="19" rx="3" fill="#2f5f51" opacity="0.42"/>
+<text x="864.0" y="564.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">0%</text>
+<text x="402.0" y="586.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">MEDIUM</text>
+<rect x="412.0" y="571.0" width="440.0" height="19.0" rx="3" fill="#deded6" stroke="none" stroke-width="2"/>
+<rect x="412" y="571" width="0.0" height="19" rx="3" fill="#2f5f51" opacity="0.68"/>
+<text x="864.0" y="587.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">0%</text>
+<text x="402.0" y="609.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end">HIGH</text>
+<rect x="412.0" y="594.0" width="440.0" height="19.0" rx="3" fill="#deded6" stroke="none" stroke-width="2"/>
+<rect x="412" y="594" width="0.0" height="19" rx="3" fill="#2f5f51" opacity="1"/>
+<text x="864.0" y="610.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">0%</text>
+</svg>

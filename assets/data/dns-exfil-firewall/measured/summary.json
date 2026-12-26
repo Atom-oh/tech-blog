@@ -1,0 +1,429 @@
+{
+ "rows": [
+  {
+   "rules": "ALLOWLIST",
+   "kind": "list-known",
+   "sent": 90,
+   "evaluated": 90,
+   "blocked by our list rule": 90
+  },
+  {
+   "rules": "ALLOWLIST",
+   "kind": "list-approved",
+   "sent": 90,
+   "evaluated": 90
+  },
+  {
+   "rules": "ALLOWLIST",
+   "kind": "list-new",
+   "sent": 90,
+   "evaluated": 90,
+   "blocked by our list rule": 90
+  },
+  {
+   "rules": "DENYLIST",
+   "kind": "list-known",
+   "sent": 90,
+   "evaluated": 90,
+   "blocked by our list rule": 90
+  },
+  {
+   "rules": "DENYLIST",
+   "kind": "list-approved",
+   "sent": 90,
+   "evaluated": 90
+  },
+  {
+   "rules": "DENYLIST",
+   "kind": "list-new",
+   "sent": 90,
+   "evaluated": 90
+  },
+  {
+   "rules": "DGA",
+   "kind": "random-domain",
+   "sent": 120,
+   "evaluated": 120,
+   "alert": 112,
+   "first caught at HIGH": 104,
+   "first caught at LOW": 3,
+   "first caught at MEDIUM": 5,
+   "alert rate HIGH": 0.8667,
+   "alert rate MEDIUM": 0.9083,
+   "alert rate LOW": 0.9333
+  },
+  {
+   "rules": "DGA",
+   "kind": "word-domain",
+   "sent": 120,
+   "evaluated": 120,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DGA",
+   "kind": "normal-word-domain",
+   "sent": 120,
+   "evaluated": 120,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DGA",
+   "kind": "random-subdomain",
+   "sent": 120,
+   "evaluated": 120,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DGA",
+   "kind": "real-web",
+   "sent": 163,
+   "evaluated": 163,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DGA",
+   "kind": "real-all",
+   "sent": 413,
+   "evaluated": 383,
+   "not evaluated": 30,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DGA",
+   "kind": "real-cdn",
+   "sent": 220,
+   "evaluated": 190,
+   "not evaluated": 30,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DGA",
+   "kind": "real-aws",
+   "sent": 30,
+   "evaluated": 30,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DGA",
+   "kind": "shape",
+   "sent": 300,
+   "evaluated": 300,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DICT",
+   "kind": "random-domain",
+   "sent": 120,
+   "evaluated": 120,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DICT",
+   "kind": "word-domain",
+   "sent": 120,
+   "evaluated": 120,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DICT",
+   "kind": "normal-word-domain",
+   "sent": 116,
+   "evaluated": 116,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DICT",
+   "kind": "random-subdomain",
+   "sent": 120,
+   "evaluated": 120,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DICT",
+   "kind": "real-web",
+   "sent": 163,
+   "evaluated": 163,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DICT",
+   "kind": "real-all",
+   "sent": 413,
+   "evaluated": 386,
+   "not evaluated": 27,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DICT",
+   "kind": "real-cdn",
+   "sent": 220,
+   "evaluated": 193,
+   "not evaluated": 27,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DICT",
+   "kind": "real-aws",
+   "sent": 30,
+   "evaluated": 30,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "DICT",
+   "kind": "shape",
+   "sent": 300,
+   "evaluated": 300,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "LOGONLY",
+   "kind": "tunnel",
+   "sent": 360,
+   "evaluated": 360
+  },
+  {
+   "rules": "LOGONLY",
+   "kind": "tunnel-private",
+   "sent": 60,
+   "evaluated": 60
+  },
+  {
+   "rules": "LOGONLY",
+   "kind": "real-web",
+   "sent": 55,
+   "evaluated": 55
+  },
+  {
+   "rules": "LOGONLY",
+   "kind": "real-all",
+   "sent": 139,
+   "evaluated": 125,
+   "not evaluated": 14
+  },
+  {
+   "rules": "LOGONLY",
+   "kind": "real-cdn",
+   "sent": 74,
+   "evaluated": 60,
+   "not evaluated": 14
+  },
+  {
+   "rules": "LOGONLY",
+   "kind": "real-aws",
+   "sent": 10,
+   "evaluated": 10
+  },
+  {
+   "rules": "LOGONLY",
+   "kind": "shape",
+   "sent": 100,
+   "evaluated": 100
+  },
+  {
+   "rules": "ORDER_ALERT",
+   "kind": "list-known",
+   "sent": 90,
+   "evaluated": 90,
+   "alert": 90
+  },
+  {
+   "rules": "ORDER_ALERT",
+   "kind": "list-approved",
+   "sent": 90,
+   "evaluated": 90,
+   "alert": 90
+  },
+  {
+   "rules": "ORDER_ALERT",
+   "kind": "list-new",
+   "sent": 90,
+   "evaluated": 90,
+   "alert": 90
+  },
+  {
+   "rules": "ORDER_BLOCK",
+   "kind": "list-known",
+   "sent": 90,
+   "evaluated": 90,
+   "blocked by our list rule": 90
+  },
+  {
+   "rules": "ORDER_BLOCK",
+   "kind": "list-approved",
+   "sent": 90,
+   "evaluated": 90,
+   "alert": 90
+  },
+  {
+   "rules": "ORDER_BLOCK",
+   "kind": "list-new",
+   "sent": 90,
+   "evaluated": 90,
+   "alert": 90
+  },
+  {
+   "rules": "TUNNEL",
+   "kind": "tunnel",
+   "sent": 1080,
+   "evaluated": 1080,
+   "alert": 661,
+   "first caught at MEDIUM": 101,
+   "first caught at LOW": 239,
+   "first caught at HIGH": 321,
+   "alert rate HIGH": 0.2972,
+   "alert rate MEDIUM": 0.3907,
+   "alert rate LOW": 0.612
+  },
+  {
+   "rules": "TUNNEL",
+   "kind": "tunnel-private",
+   "sent": 180,
+   "evaluated": 180,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "TUNNEL",
+   "kind": "real-web",
+   "sent": 163,
+   "evaluated": 163,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "TUNNEL",
+   "kind": "real-all",
+   "sent": 413,
+   "evaluated": 380,
+   "not evaluated": 33,
+   "alert": 1,
+   "first caught at MEDIUM": 1,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0026,
+   "alert rate LOW": 0.0026
+  },
+  {
+   "rules": "TUNNEL",
+   "kind": "real-cdn",
+   "sent": 220,
+   "evaluated": 187,
+   "not evaluated": 33,
+   "alert": 1,
+   "first caught at MEDIUM": 1,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0053,
+   "alert rate LOW": 0.0053
+  },
+  {
+   "rules": "TUNNEL",
+   "kind": "real-aws",
+   "sent": 30,
+   "evaluated": 30,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0,
+   "alert rate LOW": 0.0
+  },
+  {
+   "rules": "TUNNEL",
+   "kind": "shape",
+   "sent": 300,
+   "evaluated": 300,
+   "alert": 121,
+   "first caught at LOW": 107,
+   "first caught at MEDIUM": 14,
+   "alert rate HIGH": 0.0,
+   "alert rate MEDIUM": 0.0467,
+   "alert rate LOW": 0.4033
+  },
+  {
+   "rules": "TUNNEL_LOW",
+   "kind": "tunnel",
+   "sent": 360,
+   "evaluated": 360,
+   "alert": 223
+  },
+  {
+   "rules": "TUNNEL_LOW",
+   "kind": "tunnel-private",
+   "sent": 60,
+   "evaluated": 60
+  },
+  {
+   "rules": "TUNNEL_LOW",
+   "kind": "real-web",
+   "sent": 55,
+   "evaluated": 55
+  },
+  {
+   "rules": "TUNNEL_LOW",
+   "kind": "real-all",
+   "sent": 139,
+   "evaluated": 129,
+   "not evaluated": 10
+  },
+  {
+   "rules": "TUNNEL_LOW",
+   "kind": "real-cdn",
+   "sent": 74,
+   "evaluated": 64,
+   "not evaluated": 10
+  },
+  {
+   "rules": "TUNNEL_LOW",
+   "kind": "real-aws",
+   "sent": 10,
+   "evaluated": 10
+  },
+  {
+   "rules": "TUNNEL_LOW",
+   "kind": "shape",
+   "sent": 100,
+   "evaluated": 100,
+   "alert": 37
+  }
+ ],
+ "order": {
+  "alert first": "0/90",
+  "block first": "90/90"
+ },
+ "LOW alone vs HIGH+MEDIUM+LOW, same names": {
+  "names": 648,
+  "same verdict": 648
+ }
+}

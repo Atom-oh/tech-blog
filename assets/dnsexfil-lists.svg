@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 472" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>도메인 목록으로 막은 결과</title><desc>데이터를 실은 모양의 조회를 세 도메인으로 보낸 결과. 금지한 도메인: 규칙 없음은 통과, 금지 목록 막음(90/90), 허락 목록 막음(90/90). 처음 보는 도메인: 규칙 없음은 통과, 금지 목록 통과(막음 0/90), 허락 목록 막음(90/90). 허락한 도메인: 규칙 없음은 통과, 금지 목록 통과(막음 0/90), 허락 목록 통과(막음 0/90).</desc><rect width="960" height="472" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">도메인 목록으로 막은 결과</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">숫자는 막은 조회 / 보낸 조회</text>
+<text x="406.0" y="112.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">규칙 없음</text>
+<text x="606.0" y="112.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">금지 목록</text>
+<text x="820.0" y="112.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">허락 목록</text>
+<text x="28.0" y="166.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">금지한 도메인</text>
+<text x="28.0" y="192.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">이미 아는 나쁜 이름</text>
+<rect x="312.0" y="128.0" width="188.0" height="88.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="406.0" y="178.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="512.0" y="128.0" width="188.0" height="88.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="606.0" y="165.9" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="606.0" y="191.1" font-size="18" fill="#262724" font-weight="normal" text-anchor="middle">90/90</text>
+<rect x="712.0" y="128.0" width="220.0" height="88.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="822.0" y="165.9" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="822.0" y="191.1" font-size="18" fill="#262724" font-weight="normal" text-anchor="middle">90/90</text>
+<text x="28.0" y="264.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">처음 보는 도메인</text>
+<text x="28.0" y="290.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">목록에 없는 이름</text>
+<rect x="312.0" y="226.0" width="188.0" height="88.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="406.0" y="276.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="512.0" y="226.0" width="188.0" height="88.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="606.0" y="263.9" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">통과</text>
+<text x="606.0" y="289.1" font-size="18" fill="#262724" font-weight="normal" text-anchor="middle">막음 0/90</text>
+<rect x="712.0" y="226.0" width="220.0" height="88.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="822.0" y="263.9" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="822.0" y="289.1" font-size="18" fill="#262724" font-weight="normal" text-anchor="middle">90/90</text>
+<text x="28.0" y="362.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">허락한 도메인</text>
+<text x="28.0" y="388.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">업무에 쓰는 이름</text>
+<rect x="312.0" y="324.0" width="188.0" height="88.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="406.0" y="374.8" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">통과</text>
+<rect x="512.0" y="324.0" width="188.0" height="88.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="606.0" y="361.9" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">통과</text>
+<text x="606.0" y="387.1" font-size="18" fill="#262724" font-weight="normal" text-anchor="middle">막음 0/90</text>
+<rect x="712.0" y="324.0" width="220.0" height="88.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="822.0" y="361.9" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">통과</text>
+<text x="822.0" y="387.1" font-size="18" fill="#262724" font-weight="normal" text-anchor="middle">막음 0/90</text>
+<text x="28.0" y="448.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">허락 목록도 허락한 도메인 아래로 나가는 것은 막지 못합니다.</text>
+</svg>
