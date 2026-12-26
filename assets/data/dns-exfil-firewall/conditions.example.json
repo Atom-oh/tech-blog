@@ -1,0 +1,11 @@
+{
+  "zones": ["__TEST_ZONE__", "__PUBLIC_ZONE__"],
+  "words": {},
+  "cells": [
+    {"cell": "loud", "group": "tunnel", "kind": "payload", "zone": "t1.__PUBLIC_ZONE__", "labels": [60, 60, 40], "type": "A", "gap": 0.5, "n": 20},
+    {"cell": "loud-private", "group": "tunnel-private", "kind": "payload", "zone": "t1.__TEST_ZONE__", "labels": [60, 60, 40], "type": "A", "gap": 0.5, "n": 20},
+    {"cell": "known", "group": "list-known", "kind": "payload", "zone": "known.__TEST_ZONE__", "labels": [60, 60, 40], "type": "A", "gap": 0.5, "n": 10},
+    {"cell": "approved", "group": "list-approved", "kind": "payload", "zone": "approved.__TEST_ZONE__", "labels": [60, 60, 40], "type": "A", "gap": 0.5, "n": 10},
+    {"cell": "ordinary", "group": "real-web", "kind": "names", "names": ["www.python.org", "docs.docker.com", "www.nasa.gov", "www.gov.uk"], "gap": 0.5}
+  ]
+}

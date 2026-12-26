@@ -1,0 +1,5 @@
+web https://example.com ok
+vpc-dns example.com ok
+other-dns-udp 1.1.1.1:53 ok
+other-dns-tcp 1.1.1.1:53 ok
+doh dns.google:443 ok

@@ -1,0 +1,11 @@
+$ curl -sS -m 5 https://example.com
+curl: (28) Connection timed out after 5001 milliseconds
+$ dig +short example.com
+104.20.23.154
+172.66.147.243
+$ dig @1.1.1.1 example.com +time=3 +tries=1
+;; communications error to 1.1.1.1#53: timed out
+;; global options: +cmd
+$ dig made-up-just-now-13858.lab.my-domain.example
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 11925
+my-domain.example.		900	IN	SOA	ns-0.awsdns-00.com. awsdns-hostmaster.amazon.com. 1 7200 900 1209600 86400

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>문이 잠긴 서버에서 이름표를 단 작은 쪽지들이 우편함 틈으로 빠져나가는 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#233a44" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#dce7e8"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#233a44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- the server as a locked house -->
+    <path d="M36 74h132v168H36z" fill="#fffdf4"/>
+    <path d="M36 112h132" />
+    <circle cx="56" cy="93" r="5" fill="#8fb8a6"/><path d="M76 93h70"/>
+    <!-- padlock -->
+    <path d="M72 158h56v44H72z" fill="#8fb8a6"/><path d="M82 158v-12a18 18 0 0 1 36 0v12"/><path d="M100 174v12" stroke-width="6"/>
+    <!-- mail slot left open -->
+    <path d="M146 218h22" stroke="#b44824" stroke-width="8"/>
+    <!-- slips with pieces -->
+    <path d="M186 196h46v28h-46zM196 210h26" fill="#f3dccb" stroke="#b44824"/>
+    <path d="M222 148h46v28h-46zM232 162h26" fill="#f3dccb" stroke="#b44824"/>
+    <path d="M250 98h46v28h-46zM260 112h26" fill="#f3dccb" stroke="#b44824"/>
+    <path d="M174 232q60 8 96-44" stroke-dasharray="3 9"/>
+  </g>
+</svg>

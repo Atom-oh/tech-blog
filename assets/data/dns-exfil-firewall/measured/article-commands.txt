@@ -1,0 +1,9 @@
+# 1. what is attached now
+(not kept: shared VPC)
+# 2. rule group with one tunneling rule, ALERT only
+RG_ARTICLE saved
+tunnel-low	ALERT	LOW
+# 3. attach it after everything that is already there
+COMPLETE
+DELETING
+detached
