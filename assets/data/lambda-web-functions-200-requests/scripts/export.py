@@ -2,6 +2,7 @@
 """$WORKDIR/raw의 원자료와 함수 쪽 로그를 공개용 CSV로 옮긴다. 요청 ID, 환경 ID, 리비전 ID는 순번으로 바꾼다.
 
   export.py a b c d e     measured/requests.csv.gz, environments.csv, event-reports.csv, canary-steps.csv
+  export.py --add f g         이미 있는 CSV 뒤에 새 스택을 덧붙인다
 """
 import csv
 import gzip
@@ -12,12 +13,17 @@ import sys
 import lib
 
 OUT = lib.HERE.parent / 'measured'
+ADD = '--add' in sys.argv
 
 
 def write(name, columns, rows):
     f = io.StringIO(newline='')
     w = csv.writer(f, lineterminator='\n')
-    w.writerow(columns)
+    if ADD:
+        old = (OUT / name).read_bytes()
+        f.write((gzip.decompress(old) if name.endswith('.gz') else old).decode())
+    else:
+        w.writerow(columns)
     w.writerows([row.get(c, '') if row.get(c) is not None else '' for c in columns] for row in rows)
     data = f.getvalue().encode()
     (OUT / name).write_bytes(gzip.compress(data, mtime=0) if name.endswith('.gz') else data)
@@ -25,9 +31,10 @@ def write(name, columns, rows):
 
 
 def phase_of(phases, stack, t, kinds):
-    """그 시각보다 먼저 시작한 마지막 구간."""
+    """그 시각보다 먼저 시작한 마지막 구간. 구간이 끝나고 1분 넘게 지난 것은 실험 밖의 요청이다."""
     found = [p for p in phases if p['stack'] == stack and p['phase'].startswith('event') == kinds and p['start_ms'] - 500 <= t]
-    return max(found, key=lambda p: p['start_ms']) if found else None
+    last = max(found, key=lambda p: p['start_ms']) if found else None
+    return last if last and t <= last['end_ms'] + 60000 else None
 
 
 def main(stacks):
@@ -83,4 +90,4 @@ def main(stacks):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    main([a for a in sys.argv[1:] if a != '--add'])

@@ -6,6 +6,8 @@
 
 같은 Express 앱을 Lambda Web Function과 이벤트 함수(Lambda Web Adapter)에 올리고, CloudFront 배포 하나로만 들어가게 합니다. Web Function 엔드포인트는 `IamAuth`, 함수 URL은 `AWS_IAM`이고, 두 리소스 정책 모두 그 배포의 ARN만 허용합니다. 앱도 서명된 토큰을 확인합니다. VPC와 로드 밸런서는 만들지 않습니다.
 
+**템플릿은 실험용입니다.** CloudFront가 GET과 HEAD만 받습니다. 내 앱에 쓰려면 `AllowedMethods`를 늘리고, 브라우저가 보내는 `Authorization` 헤더를 쓴다면 캐시 정책에 넣고, 시스템 로그 수준을 `DEBUG`에서 `INFO`로 바꾸세요.
+
 ## AWS 없이 전역 변수 버그만 보기
 
 ```bash
@@ -38,6 +40,8 @@ scripts/9-down.sh a        # 지우고, 없어졌는지 하나씩 확인
 ```bash
 python scripts/measure.py web a       # order1~4, burst, sse, cpu, pair
 python scripts/measure.py more a      # order5~7과 그 사이의 지속 부하
+python scripts/measure.py sse2 a      # 부하를 겪은 뒤의 긴 연결
+python scripts/measure.py first f     # 새 스택에서만: 갓 만든 함수의 전역 변수 섞임
 python scripts/measure.py event a     # 이벤트 함수. 스택을 여러 개 적으면 하나씩 돈다
 python scripts/canary.py a            # 10% 배포와 되돌리기
 python scripts/canary.py --one a      # 환경당 동시 요청을 1로 둔 리비전
@@ -58,4 +62,5 @@ python scripts/render.py measured/summary.json <출력 폴더>
 | `measured/environments.csv` | Web Function 환경마다 한 줄: 시작, CPU 시간, 유지 시간, 받은 요청, 최대 메모리 |
 | `measured/event-reports.csv` | 이벤트 함수 호출마다 한 줄: 청구 시간, 초기화 시간 |
 | `measured/canary-steps.csv` | 비율을 바꾼 시각과 완료까지 걸린 시간 |
+| `measured/checks.txt` | 인증 확인의 HTTP 상태와 500 응답의 본문 |
 | `measured/summary.json` | 집계 |
