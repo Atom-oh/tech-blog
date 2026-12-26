@@ -4,6 +4,7 @@
   measure.py web <스택>           Web Function: order1~4, burst, sse, pair, cpu (환경이 0개가 될 때까지 기다리므로 오래 걸린다)
   measure.py more <스택>          Web Function: order5, train1, order6, train2, order7
   measure.py sse2 <스택>          Web Function: 위 실험을 모두 겪은 뒤의 90초 연결 200개
+  measure.py first <스택>         갓 만든 Web Function: 1개 → 전역 변수 40명 → 200개 → 전역 변수 40명
   measure.py event <스택> ...     이벤트 함수: 스택을 하나씩 차례로 돌린다
 """
 import json
@@ -68,6 +69,19 @@ def sse2(stack):
     zero(stack)
 
 
+def first(stack):
+    site, tag = lib.outputs(stack)['Site'], f'{stack}-web-first'
+
+    def work():
+        for name, path, count, pause in (('one', '/work?ms=200', 1, 5), ('leaky', '/me/leaky?ms=200', 40, 15),
+                                         ('twohundred', '/work?ms=200', 200, 15), ('leakyafter', '/me/leaky?ms=200', 40, 0)):
+            one(site, f'{tag}-{name}', path, count)
+            time.sleep(pause)
+
+    phase(stack, 'first', work)
+    zero(stack)
+
+
 def web(stack):
     site = lib.outputs(stack)['Site']
 
@@ -106,4 +120,4 @@ def event(stack):
 if __name__ == '__main__':
     kind, *stacks = sys.argv[1:]
     for s in stacks:
-        {'web': web, 'more': more, 'sse2': sse2, 'event': event}[kind](s)
+        {'web': web, 'more': more, 'sse2': sse2, 'first': first, 'event': event}[kind](s)
