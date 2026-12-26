@@ -10,7 +10,7 @@ tags: lambda, serverless, nodejs
 
 <p class="lead">손님 200명이 한꺼번에 들어온 식당이 있습니다. 한 가게는 손님마다 요리사를 한 명씩 붙입니다. 옆 가게는 요리사 한 명이 냄비 여러 개를 함께 봅니다. 기본 Lambda 함수가 앞의 가게라면, 2026년 10월에 나온 <strong>Lambda Web Functions</strong>는 뒤의 가게입니다. 쓰던 웹 앱을 그대로 옮기면 요리사는 몇 명으로 줄고, 돈은 얼마나 줄고, 코드는 어디가 깨질까요? 같은 앱을 양쪽에 올려 서울 리전에서 재 봤습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 옮기기 전에 전역 변수부터 고치세요</strong>동시 요청 200개를 받은 실행 환경은 이벤트 함수가 191~198개, 갓 만든 Web Function이 64~71개, <strong>한동안 부하를 겪은 Web Function이 3개</strong>였습니다. 전역 변수에 사용자 값을 넣는 코드는 갓 만든 함수에서 <strong>40명 중 20~22명</strong>, 부하를 겪은 뒤에는 <strong>33~36명</strong>에게 남의 값을 보냈습니다. 그런데 환경이 140여 개 떠 있을 때 시험하면 <strong>0명</strong>이라 버그가 숨습니다. 요금은 오래 열린 연결에서는 크게 줄고, 가끔 몰리는 짧은 요청에서는 오히려 늘었습니다.</div>
+<div class="callout warn"><strong>먼저 결론: 옮기기 전에 전역 변수부터 고치세요</strong>동시 요청 200개를 받은 실행 환경은 이벤트 함수가 191~198개, 갓 만든 Web Function이 59~73개, <strong>한동안 부하를 겪은 Web Function이 3개</strong>였습니다. 전역 변수에 사용자 값을 넣는 코드는 갓 만든 함수에서 <strong>40명 중 20~22명</strong>, 부하를 겪은 뒤에는 <strong>33~36명</strong>에게 남의 값을 보냈습니다. 그런데 환경이 140여 개 떠 있을 때 시험하면 <strong>0명</strong>이라 버그가 숨습니다. 요금은 오래 열린 연결에서는 크게 줄고, 가끔 몰리는 짧은 요청에서는 오히려 늘었습니다.</div>
 
 <nav class="toc" markdown="1">
 
@@ -43,7 +43,7 @@ Lambda는 코드를 **실행 환경**이라는 작은 컴퓨터에 올려 돌립
 
 **Web Function**은 실행 환경 하나가 여러 요청을 함께 받습니다. Express 같은 일반 웹 서버를 그대로 올리고, 한 환경이 동시에 받을 수의 **상한**을 1~128 사이에서 정합니다. 기본값은 64입니다([확장 문서](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-scaling.html)). 환경은 2 vCPU([설정 문서](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-configuration.html)), 메모리 2 GB([모범 사례](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-best-practices.html))입니다.
 
-상한이 64라면 요청 200개에 환경 4개면 될 것 같습니다. re:Invent 2026 발표에서도 200개 요청을 환경 2개로 받거나([SVS350](https://youtu.be/bNfVk6LqLsg)), 긴 연결 200개를 약 6개로 받는([SVS348](https://youtu.be/mLa3OUcSWWA)) 모습을 보여 줬습니다(두 발표 모두 전사본으로 확인). 내 함수도 첫날부터 그럴까요?
+상한이 64라면 요청 200개에 환경 4개면 될 것 같습니다. re:Invent 2026 발표에서도 200개 요청을 환경 2개로 받거나([SVS350](https://youtu.be/bNfVk6LqLsg)), 긴 연결 200개를 약 6개로 받는([SVS348](https://youtu.be/mLa3OUcSWWA)) 모습을 보여 줬습니다(두 발표 모두 전사본으로 확인). 갓 만든 내 함수도 그럴까요?
 
 <h2 id="setup">2. 실험: 같은 앱을 두 곳에</h2>
 
@@ -60,7 +60,7 @@ app.listen(Number(port), host);
 
 보낸 요청은 두 가지입니다. **짧은 요청**은 DB를 기다리듯 0.2초 쉬었다가 답합니다. **긴 연결**은 90초 동안 열어 두고 2초마다 한 줄씩 받습니다(SSE, AI 채팅이 글자를 흘려보낼 때 쓰는 방식). 두 함수와 CloudFront를 한 벌로 묶은 **스택**을 5개 만들어 스택마다 같은 실험을 했고, 조건과 판정 기준은 [재기 전에 파일로 고정](/assets/data/lambda-web-functions-200-requests/plan.md)했습니다.
 
-<div class="callout warn"><strong>공개 엔드포인트를 만들지 마세요</strong><code>aws lambda-web deploy</code> 명령은 편하지만, 인증 방식을 따로 적지 않으면 누구나 부를 수 있는 <code>ApplicationManaged</code> 엔드포인트를 만듭니다. 이 글의 샘플은 <code>IamAuth</code> 엔드포인트 앞에 CloudFront를 두고, 그 배포의 요청만 받게 했습니다. 앱도 토큰을 한 번 더 확인합니다. CloudFront를 건너뛰고 직접 부르면 403, 토큰이 없으면 401이 나왔습니다. <a href="/assets/data/lambda-web-functions-200-requests/template.yaml">템플릿</a>은 실험용입니다. 내 앱에 쓰려면 <code>AllowedMethods</code>에 POST 등을 더하고, 브라우저가 보내는 <code>Authorization</code> 헤더를 쓴다면 캐시 정책에 넣고, 로그 수준을 <code>INFO</code>로 바꾸세요.</div>
+<div class="callout warn"><strong>공개 엔드포인트를 만들지 마세요</strong><code>aws lambda-web deploy</code> 명령은 편하지만, 인증 방식을 따로 적지 않으면 누구나 부를 수 있는 <code>ApplicationManaged</code> 엔드포인트를 만듭니다. 이 글의 샘플은 <code>IamAuth</code> 엔드포인트 앞에 CloudFront를 두고, 그 배포의 요청만 받게 했습니다. 앱도 토큰을 한 번 더 확인합니다. CloudFront를 건너뛰고 직접 부르면 403, 토큰이 없으면 401이 나왔습니다. <a href="/assets/data/lambda-web-functions-200-requests/template.yaml">템플릿</a>은 실험용입니다. 내 앱에 쓰려면 <code>AllowedMethods</code>에 POST 등을 더하고, 브라우저가 보내는 <code>Authorization</code> 헤더를 쓴다면 그 헤더를 넣은 캐시 정책을 새로 만들어 바꾸고(<a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-lambda-web.html">문서</a>, 이 글에서는 시험하지 않음), 로그 수준을 <code>INFO</code>로 바꾸세요.</div>
 
 <h2 id="envs">3. 환경의 수: 190여 개, 71개, 3개</h2>
 
@@ -71,13 +71,13 @@ app.listen(Number(port), host);
     <source media="(max-width: 820px)" srcset="../assets/webfn-burst-mobile.svg" width="360" height="407">
     <img class="webfn-figure" src="/assets/webfn-burst.svg" width="960" height="348" loading="lazy" alt="동시 요청 200개를 받은 환경. 이벤트 함수: 가운데값 193개(스택별 191~198), 한 환경이 동시에 받은 요청 최대 1개. Web Function, 처음: 가운데값 71개(스택별 64~71), 한 환경이 동시에 받은 요청 최대 2개. Web Function, 부하를 겪은 뒤: 가운데값 3개(스택별 3), 한 환경이 동시에 받은 요청 최대 64개.">
   </picture></a>
-  <figcaption>스택 5개의 최소~최대입니다. <a href="/assets/webfn-burst.svg">데스크톱 그림 확대</a> · <a href="/assets/webfn-burst-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>처음 스택 5개의 최소~최대입니다. 갓 만든 함수는 나중에 더한 스택 5개까지 합치면 59~73개였습니다. <a href="/assets/webfn-burst.svg">데스크톱 그림 확대</a> · <a href="/assets/webfn-burst-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 | 답한 환경 | 40개일 때 | 200개일 때 |
 |---|---|---|
 | 이벤트 함수 | 39~40개 | 191~198개 |
-| Web Function, 갓 만든 뒤 | 18개 | 64~71개 |
+| Web Function, 갓 만든 뒤 | 18개 | 59~73개 |
 | Web Function, 부하를 겪은 뒤 | **1개** | **3개** |
 
 표는 요청에 **답한** 환경입니다. Lambda가 여유분으로 켜 둔 환경은 따로 있습니다.
@@ -106,7 +106,7 @@ app.listen(Number(port), host);
 
 환경이 줄어든 대신 응답은 조금 느려졌습니다. 200개의 가운데 응답 시간은 1회차가 0.45~0.46초, 7회차가 0.48~0.52초였습니다. 이벤트 함수는 0.59~0.63초였습니다. 모두 0.2초보다 긴 것은 새 환경이 켜지거나 자리가 나기를 기다린 요청이 있어서입니다. 갓 만든 함수의 환경 하나가 켜지는 데는 약 0.3초가 걸렸습니다.
 
-켜진 환경의 누적 수는 로그로 셀 수 있습니다. 환경이 하나 켜질 때마다 시스템 로그에 한 줄이 남습니다. 최근 10분만 세면 이렇습니다. 아래 출력은 40개를 보낸 직후입니다.
+켜진 환경의 누적 수는 로그로 셀 수 있습니다. 환경이 하나 켜질 때마다 시스템 로그에 한 줄이 남습니다. 최근 10분만 세면 이렇습니다. 아래 출력은 환경이 하나도 없을 때 40개를 보낸 직후이고, 여유분까지 센 값입니다.
 
 ```bash
 aws logs filter-log-events --log-group-name /aws/lambda/web/re-23-a-web.local \
@@ -118,7 +118,7 @@ aws logs filter-log-events --log-group-name /aws/lambda/web/re-23-a-web.local \
 29
 ```
 
-지금 떠 있는 수는 `EndpointActiveEnvironments` 지표로 봅니다.
+요청이 들어오는 동안 떠 있는 수는 `EndpointActiveEnvironments` 지표로 봅니다.
 
 <h2 id="globals">4. 시험에서 숨는 전역 변수 버그</h2>
 
@@ -132,9 +132,9 @@ aws logs filter-log-events --log-group-name /aws/lambda/web/re-23-a-web.local \
   <figcaption>제인이 카를로스의 정보를 받습니다. <a href="/assets/webfn-leak.svg">데스크톱 그림 확대</a> · <a href="/assets/webfn-leak-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-서로 다른 사용자 40명이 동시에 자기 이름을 물었습니다. 남의 이름을 받은 사람 수입니다.
+서로 다른 사용자 40명이 동시에 자기 이름을 물었습니다. Web Function에서 남의 이름을 받은 사람 수입니다.
 
-| Web Function의 상태 | 답한 환경 | 전역 변수 | 고친 코드 |
+| 상태 | 답한 환경 | 전역 변수 | 고친 코드 |
 |---|---|---|---|
 | 갓 만든 뒤 | 18개 | **20~22명** | |
 | 200개를 보낸 직후 | 40개 | **0명** | 0명 |
@@ -146,7 +146,7 @@ aws logs filter-log-events --log-group-name /aws/lambda/web/re-23-a-web.local \
 
 저도 여기서 한 번 틀렸습니다. 처음에는 가운데 줄만 보고 "새 함수에서는 버그가 숨는다"고 썼습니다. 새 스택 5개로 다시 재고서야 첫째 줄을 알았습니다.
 
-동시에 온 사람이 적으면 더 안 보입니다. 환경이 5~6개로 줄어든 뒤에도 **두 명씩** 스무 번 보낸 시험에서는 다섯 스택 모두 한 번도 섞이지 않았습니다. 두 요청이 서로 다른 환경으로 갔기 때문입니다.
+동시에 온 사람이 적으면 더 안 보입니다. 답한 환경이 5~6개일 때도 **두 명씩** 스무 번 보낸 시험에서는 다섯 스택 모두 한 번도 섞이지 않았습니다. 두 요청이 서로 다른 환경으로 갔기 때문입니다.
 
 ### 고친 코드
 
@@ -188,7 +188,7 @@ scripts/local.sh
 당장 고치기 어렵다면 환경당 동시 요청의 상한(`maxConcurrencyPerEnvironment`)을 **1**로 두는 임시방편이 있습니다. 부하를 겪은 스택 3개에서 해 보니 섞인 답은 0명이었지만, 40명에 환경 40개를 쓰는 상태로 돌아갔습니다. 200개를 보내면 84~116개가 받았습니다. Web Functions로 옮긴 이유가 사라지니 고칠 때까지만 쓰세요.
 
 <div class="callout"><strong>확인 문제</strong>동료가 새 Web Function에 요청 200개를 한 번 몰아 보낸 뒤, 곧바로 서로 다른 사용자 40명으로 시험했습니다. 섞인 답이 하나도 없으니 전역 변수는 괜찮다고 합니다. 맞을까요?
-<details><summary>정답 보기</summary>아직 모릅니다. 환경이 많이 떠 있으면 요청이 흩어져 버그가 숨습니다. 답한 환경의 수를 함께 보고, 한 프로세스에 동시에 보내는 시험을 따로 해야 합니다.</details></div>
+<details><summary>정답 보기</summary>아직 모릅니다. 요청이 많은 환경으로 흩어지면 버그가 숨습니다. 답한 환경의 수를 함께 보고, 한 프로세스에 동시에 보내는 시험을 따로 해야 합니다.</details></div>
 
 <h2 id="cost">5. 요금: 기다림이 길수록 유리</h2>
 
@@ -199,7 +199,7 @@ scripts/local.sh
     <source media="(max-width: 820px)" srcset="../assets/webfn-cost-mobile.svg" width="360" height="462">
     <img class="webfn-figure" src="/assets/webfn-cost.svg" width="960" height="410" loading="lazy" alt="같은 일을 시켰을 때의 함수 요금. 짧은 요청 몰림, 한 번(0.2초 요청 401개를 1분 안에): 이벤트 함수 0.11센트, Web Function, 처음 3.49센트, Web Function, 겪은 뒤 0.14센트. 긴 연결 200개(90초 동안 열어 둠): 이벤트 함수 11.79센트, Web Function, 처음 1.50센트, Web Function, 겪은 뒤 0.16센트. ">
   </picture></a>
-  <figcaption>청구서가 아니라 함수 기록에 서울 단가를 곱한 추정입니다. 이벤트 함수는 메모리 512 MB입니다. 막대 길이는 같은 묶음 안에서만 비교하세요. 긴 연결의 "처음"에는 바로 뒤에 보낸 시험 요청 140개의 사용량이 섞여 있고, 빼면 약 1.4센트입니다. <a href="/assets/webfn-cost.svg">데스크톱 그림 확대</a> · <a href="/assets/webfn-cost-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>청구서가 아니라 함수 기록에 서울 단가를 곱한 추정입니다. 이벤트 함수는 메모리 512 MB입니다. 막대 길이는 같은 묶음 안에서만 비교하세요. 긴 연결의 "처음"에는 바로 뒤에 보낸 시험 요청 140개의 사용량이 섞여 있고, 빼고 어림하면 약 1.4센트입니다. <a href="/assets/webfn-cost.svg">데스크톱 그림 확대</a> · <a href="/assets/webfn-cost-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 **긴 연결은 Web Function이 유리합니다.** 이벤트 함수는 아무 일도 안 하는 90초를 200번 셌습니다. Web Function은 환경이 100개였던 처음에도 약 8분의 1이었고, 환경이 줄자 약 73분의 1이 됐습니다. 이벤트 함수의 메모리를 가장 작은 128 MB로 낮춘다고 계산해도 약 3센트로, Web Function보다 비쌉니다.
@@ -210,7 +210,7 @@ scripts/local.sh
 
 <h2 id="cpu">6. CPU를 오래 쓰는 요청</h2>
 
-요리사가 채소를 써느라 손을 못 떼면 다른 냄비가 넘칩니다. Node.js도 계산 하나가 길어지면 같은 환경의 다른 요청이 기다립니다. 암호 계산 요청 40개를 보내고 0.05초 뒤 가벼운 요청 10개를 보냈습니다. 환경은 5~6개였습니다.
+요리사가 채소를 써느라 손을 못 떼면 다른 냄비가 넘칩니다. Node.js도 계산 하나가 길어지면 같은 환경의 다른 요청이 기다립니다. 암호 계산 요청 40개를 보내고 0.05초 뒤 가벼운 요청 10개를 보냈습니다. 답한 환경은 5~6개였습니다.
 
 | 계산하는 코드 | 가벼운 요청의 응답 시간(스택별 가운데값) |
 |---|---|
@@ -276,7 +276,7 @@ aws lambda-web update-web-function-endpoint --function-name $FN --endpoint-name 
 
 | 구분 | 내용 |
 |---|---|
-| 직접 잰 것 | 2026년 12월 26일 18시 55분~20시 26분과 21시 1분~21시 3분(한국 시각), 서울 리전. 요청 62,865개. 독립된 스택 5개(상한 1은 그중 3개, 갓 만든 함수의 섞임은 새 스택 5개). Node.js 24, Express 5.3.0, AWS CLI 2.44.8, boto3 1.45.8. 부하는 서울의 EC2 한 대에서 CloudFront를 거쳐 보냈습니다. |
+| 직접 잰 것 | 2026년 12월 26일 18시 55분~20시 26분과 21시 1분~21시 2분(한국 시각), 서울 리전. 요청 62,865개. 독립된 스택 5개(상한 1은 그중 3개, 갓 만든 함수의 섞임은 새 스택 5개). Node.js 24, Express 5.3.0, AWS CLI 2.44.8, boto3 1.45.8. 부하는 서울의 EC2 한 대에서 CloudFront를 거쳐 보냈습니다. |
 | 실패 | 62,865개 중 2개. 한 스택에서 환경 0개일 때 200개를 바로 보낸 실험 중에 Lambda가 500(internal service error)을 돌려줬습니다. 앱 오류는 아니었고 원인은 모릅니다. 사용자 요청이라면 재시도를 준비하세요. |
 | 도중에 바꾼 것 | 3회차까지 환경 수가 줄지 않아 5~7회차를 더했습니다. 7회차와 배포 시험까지 본 뒤, 발표의 "약 6개"와 비교하려고 두 번째 긴 연결 실험을 더했습니다. 글의 초안을 검토하다 갓 만든 함수의 섞임을 새 스택 5개에서 쟀습니다. 이유와 시점은 [계획 파일](/assets/data/lambda-web-functions-200-requests/plan.md)에 있습니다. |
 | 문서로만 확인 | 동적 한도를 배우고 기억하는 방식, <code>deploy</code> 명령의 기본값, 리비전이 S3 원본을 읽는 방식 |
@@ -285,7 +285,7 @@ aws lambda-web update-web-function-endpoint --function-name $FN --endpoint-name 
 
 **서울 지원**: [10월 12일 출시 공지](https://aws.amazon.com/about-aws/whats-new/2026/10/aws-lambda-web-functions/)에 적힌 리전은 버지니아, 오하이오, 오레곤, 도쿄, 아일랜드이고 최신 목록은 리전별 기능 페이지를 보라고 합니다. AWS의 리전별 가용성 조회에서 Web Functions의 CloudFormation 자원은 서울에서 쓸 수 있다고 나오고, 서울 리전의 공개 가격표에도 요금이 있습니다. 이 글의 측정도 서울에서 했습니다. 서울에 추가됐다는 별도 공지는 찾지 못했습니다.
 
-이 글의 측정에 쓴 함수 요금은 약 2달러(추정)입니다. 사전 확인용 스택과 CloudFront, 로그 요금은 뺀 값입니다. 만든 자원은 모두 지우고 없어진 것을 확인했습니다.
+이 글의 측정에 쓴 함수 요금은 약 2달러(추정)입니다. 사전 확인용 스택과 CloudFront, 로그 요금, 종료 기록이 남지 않은 환경 1개는 뺀 값입니다. 만든 자원은 모두 지우고 없어진 것을 확인했습니다.
 
 <h2 id="refs">10. 참고 자료</h2>
 

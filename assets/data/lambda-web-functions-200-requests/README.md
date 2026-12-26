@@ -6,7 +6,7 @@
 
 같은 Express 앱을 Lambda Web Function과 이벤트 함수(Lambda Web Adapter)에 올리고, CloudFront 배포 하나로만 들어가게 합니다. Web Function 엔드포인트는 `IamAuth`, 함수 URL은 `AWS_IAM`이고, 두 리소스 정책 모두 그 배포의 ARN만 허용합니다. 앱도 서명된 토큰을 확인합니다. VPC와 로드 밸런서는 만들지 않습니다.
 
-**템플릿은 실험용입니다.** CloudFront가 GET과 HEAD만 받습니다. 내 앱에 쓰려면 `AllowedMethods`를 늘리고, 브라우저가 보내는 `Authorization` 헤더를 쓴다면 캐시 정책에 넣고, 시스템 로그 수준을 `DEBUG`에서 `INFO`로 바꾸세요.
+**템플릿은 실험용입니다.** CloudFront가 GET과 HEAD만 받습니다. 내 앱에 쓰려면 `AllowedMethods`를 늘리고, 브라우저가 보내는 `Authorization` 헤더를 쓴다면 그 헤더를 넣은 캐시 정책을 새로 만들어 바꾸고, 시스템 로그 수준을 `DEBUG`에서 `INFO`로 바꾸세요.
 
 ## AWS 없이 전역 변수 버그만 보기
 
