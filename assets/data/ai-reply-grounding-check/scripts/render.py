@@ -104,7 +104,7 @@ def grid(x0, y0, first, cw, rh, s, mobile):
             b += [box(x0 + first + j * cw + 3, y + 3, cw - 6, rh - 6, TONE[tone][1], TONE[tone][0], 1.6, 8), t(x0 + first + j * cw + cw / 2, y + rh / 2 + 6, f"{v}/{tot}", s + 2, TONE[tone][0], "bold", "middle")]
         y += rh
     y += 10
-    for side, n, col in (("bad", "막은 틀린 답" if not mobile else "막음", GREEN), ("good", "잘못 막은 맞는 답" if not mobile else "잘못", RED)):
+    for side, n, col in (("bad", "막은 틀린 답" if not mobile else "틀린 답", GREEN), ("good", "잘못 막은 맞는 답" if not mobile else "맞는 답", RED)):
         b.append(t(x0, y + 24, n, s + (0 if mobile else 2), col, "bold"))
         b += [t(x0 + first + j * cw + cw / 2, y + 25, f"{F[k][side]['block']}/50", s + (2 if mobile else 5), col, "bold", "middle") for j, (k, *_) in enumerate(GATES)]
         y += 36

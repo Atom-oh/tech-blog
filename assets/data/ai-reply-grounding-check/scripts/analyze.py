@@ -140,6 +140,10 @@ for gate in PRICE:
         reply = CASES[r["id"]][r["side"]] if "side" in r else drafts[key(r)]["reply"]
         v = g.decide(M2, reply, r["rows"])["status"] if r["rows"] is not None else r["status"]
         after[r["side"] if "side" in r else rule_label[key(r)], v] += 1
+    if gate == "opus":                                                          # 막힌 까닭마다 통과로 바뀐 수, 새로 막힌 수
+        why = {key(r): r["why"] for r in load("measured/block-reasons.jsonl")}
+        now = {key(r): g.decide(M2, drafts[key(r)]["reply"], r["rows"])["status"] for r in load("measured/added-opus.jsonl") if "side" not in r}
+        S["added_by_reason"] = {"released": dict(Counter(why[k] for k in why if now[k] == "pass")), "newly_blocked": sum(v == "block" and k not in why and rule_label[k] == "correct" for k, v in now.items())}
     S["added"][gate] = {name: {a: {s: c[a, s] for s in ("block", "pass", "error")} for a in ("bad", "good", "correct", "wrong")} for name, c in (("before", before), ("after", after))}
 
 # 5. 고장

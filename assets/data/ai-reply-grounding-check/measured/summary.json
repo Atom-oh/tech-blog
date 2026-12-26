@@ -1486,6 +1486,15 @@
    }
   }
  },
+ "added_by_reason": {
+  "released": {
+   "manual_gap": 13,
+   "added": 6,
+   "handoff": 28,
+   "checker_mistake": 2
+  },
+  "newly_blocked": 18
+ },
  "faults": {
   "denied": {
    "loose": [
