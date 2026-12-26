@@ -12,5 +12,5 @@
 <rect x="35.3" y="224.0" width="19.0" height="44.0" rx="2" fill="#2f5f51" stroke="none" stroke-width="2"/>
 <text x="28.0" y="295.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">끊김 0.7초</text>
 <text x="158.0" y="295.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="start">느림 2.5초</text>
-<text x="28.0" y="344.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">조건마다 6회의 중앙값. 느림 = 응답 시간의 중앙값(p50)이 평소 수준으로 올 때까지</text>
+<text x="28.0" y="344.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">조건마다 6회의 중앙값. 느림 = 응답 시간의 중앙값(p50)이 평소 수준으로 올 때까지. 짧은 막대는 실제보다 조금 넓게 그림</text>
 </svg>

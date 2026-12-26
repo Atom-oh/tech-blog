@@ -70,7 +70,7 @@ def split():
             b += [t(x0, yy - 12, n, head, INK, "bold"), box(x0, yy, w, bar, PANEL, rx=6), box(x0, yy, max(o * k, 5), bar, INK, rx=2), box(x0 + max(o * k, 5) + 2, yy, max(s * k, 5), bar, tone[0], rx=2)]
             b += [t(x0, yy + bar + small * 1.5, f"끊김 {o:.1f}초", small, INK, "bold"), t(x0 + lab, yy + bar + small * 1.5, f"느림 {sec(s)}", small, tone[0], "bold")]
         return b
-    foot = f"조건마다 {C['off']['n']}회의 중앙값. 느림 = 응답 시간의 중앙값(p50)이 평소 수준으로 올 때까지"
+    foot = f"조건마다 {C['off']['n']}회의 중앙값. 느림 = 응답 시간의 중앙값(p50)이 평소 수준으로 올 때까지. 짧은 막대는 실제보다 조금 넓게 그림"
     both("cold-cache-split", lambda: (draw(28, 904, 96, 128, 44, 19, 18, 130) + [t(28, 344, foot, 15, MUTED)], 364),
          lambda: (draw(16, 328, 82, 128, 40, 17, 17, 116) + [t(16, 326, foot.split(". ")[0], 15, MUTED), t(16, 348, "느림 = 응답 시간의 중앙값(p50)이", 15, MUTED), t(16, 370, "평소 수준으로 올 때까지", 15, MUTED), t(16, 392, "짧은 막대는 실제보다 넓게 그림", 15, MUTED)], 410), T, D)
 
@@ -161,7 +161,7 @@ def decide():
     T = "CCM을 켤지 정하는 순서"
     Q = [(("자주 읽는 데이터가", "캐시에 들어가나?"), ("아니요", "다 채우지 못함. 시험 환경에서 장애 조치해 보기")), (("지금 리더가", "같은 표를 읽나?"), ("예", "이미 차 있을 수 있음. 리더의 표 비율 확인")),
          (("몇 분 느린 것이", "문제가 되나?"), ("아니요", "끔. 느린 시간을 알림에 적어 둠")), (("같은 크기 리더를", "비워 둘 수 있나?"), ("아니요", "처음 충격만 줄어듦. 리더 CPU와 요금 보고 결정"))]
-    D = " ".join(f"{i + 1}. {' '.join(q)} {a}: {r}." for i, (q, (a, r)) in enumerate(Q)) + " 모두 지나면 켬. 두 서버의 크기를 맞추고 리더의 캐시를 직접 확인한다."
+    D = " ".join(f"{i + 1}. {' '.join(q)} {a}: {r}." for i, (q, (a, r)) in enumerate(Q)) + " 모두 지나면 켬. 두 서버의 shared_buffers를 맞추고 리더의 캐시를 직접 확인한다."
     last = ("CCM 켬", ("두 서버의 shared_buffers를 맞추고", "리더의 캐시를 직접 확인"))
     def wide():
         b = []
