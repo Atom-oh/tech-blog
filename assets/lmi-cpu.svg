@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 446" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>기다림은 겹치지만 계산은 줄을 선다</title><desc>vCPU 하나에서 요청 세 개를 함께 처리할 때, 기다리는 시간은 겹칠 수 있지만 계산은 차례로 한다. 측정: 사용률 목표 5%: 대기 위주 p50 214ms, 계산이 많은 요청 p50 204ms, p99 277ms, 실패 0.0%. 사용률 목표 13%: 대기 위주 p50 213ms, 계산이 많은 요청 p50 225ms, p99 372ms, 실패 0.0%. 사용률 목표 30%: 대기 위주 p50 213ms, 계산이 많은 요청 p50 585ms, p99 958ms, 실패 27.7%.</desc><rect width="960" height="446" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">기다림은 겹치지만 계산은 줄을 선다</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">vCPU 하나에 요청 셋이 동시에 왔을 때. 두 그림의 시간 눈금은 같다</text>
+<text x="28.0" y="104.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">대기 위주: 계산 4 ms + 대기 195 ms</text>
+<rect x="28.0" y="118.0" width="6.0" height="26.0" rx="4" fill="#262724" stroke="none" stroke-width="2"/>
+<rect x="34.0" y="118.0" width="294.6" height="26.0" rx="4" fill="#b9d2c6" stroke="none" stroke-width="2"/>
+<rect x="28.0" y="152" width="6.0" height="26" rx="4" fill="none" stroke="#a03c1c" stroke-width="1.6" stroke-dasharray="4 4"/>
+<rect x="34.0" y="152.0" width="6.0" height="26.0" rx="4" fill="#262724" stroke="none" stroke-width="2"/>
+<rect x="40.1" y="152.0" width="294.6" height="26.0" rx="4" fill="#b9d2c6" stroke="none" stroke-width="2"/>
+<rect x="28.0" y="186" width="12.1" height="26" rx="4" fill="none" stroke="#a03c1c" stroke-width="1.6" stroke-dasharray="4 4"/>
+<rect x="40.1" y="186.0" width="6.0" height="26.0" rx="4" fill="#262724" stroke="none" stroke-width="2"/>
+<rect x="46.1" y="186.0" width="294.6" height="26.0" rx="4" fill="#b9d2c6" stroke="none" stroke-width="2"/>
+<text x="512.0" y="104.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">계산 위주: 계산 46 ms + 대기 140 ms</text>
+<rect x="512.0" y="118.0" width="69.5" height="26.0" rx="4" fill="#262724" stroke="none" stroke-width="2"/>
+<rect x="581.5" y="118.0" width="211.5" height="26.0" rx="4" fill="#b9d2c6" stroke="none" stroke-width="2"/>
+<rect x="512.0" y="152" width="69.5" height="26" rx="4" fill="none" stroke="#a03c1c" stroke-width="1.6" stroke-dasharray="4 4"/>
+<rect x="581.5" y="152.0" width="69.5" height="26.0" rx="4" fill="#262724" stroke="none" stroke-width="2"/>
+<rect x="651.0" y="152.0" width="211.5" height="26.0" rx="4" fill="#b9d2c6" stroke="none" stroke-width="2"/>
+<rect x="512.0" y="186" width="139.0" height="26" rx="4" fill="none" stroke="#a03c1c" stroke-width="1.6" stroke-dasharray="4 4"/>
+<rect x="651.0" y="186.0" width="69.5" height="26.0" rx="4" fill="#262724" stroke="none" stroke-width="2"/>
+<rect x="720.5" y="186.0" width="211.5" height="26.0" rx="4" fill="#b9d2c6" stroke="none" stroke-width="2"/>
+<rect x="28" y="232" width="18" height="16" rx="3" fill="#262724" stroke="#262724" stroke-width="1.6"/>
+<text x="53.0" y="246.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">계산</text>
+<rect x="110" y="232" width="18" height="16" rx="3" fill="#b9d2c6" stroke="#b9d2c6" stroke-width="1.6"/>
+<text x="135.0" y="246.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">대기</text>
+<rect x="192" y="232" width="18" height="16" rx="3" fill="none" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="217.0" y="246.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">차례를 기다림</text>
+<path d="M28.0 266.0L932.0 266.0" stroke="#d8d5cb" stroke-width="1.5" fill="none"/>
+<text x="28.0" y="296.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">측정: Managed Instances의 응답 시간</text>
+<text x="330.0" y="326.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="middle">사용률 목표</text>
+<text x="520.0" y="326.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="middle">대기 위주 p50 / p99</text>
+<text x="730.0" y="326.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="middle">계산 위주 p50 / p99</text>
+<text x="888.0" y="326.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="middle">429</text>
+<text x="330.0" y="356.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">5%</text>
+<text x="520.0" y="356.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">214 / 229 ms</text>
+<text x="730.0" y="356.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">204 / 277 ms</text>
+<text x="888.0" y="356.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">0.0%</text>
+<text x="330.0" y="390.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">13%</text>
+<text x="520.0" y="390.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">213 / 227 ms</text>
+<text x="730.0" y="390.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">225 / 372 ms</text>
+<text x="888.0" y="390.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">0.0%</text>
+<text x="330.0" y="424.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="middle">30%</text>
+<text x="520.0" y="424.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">213 / 225 ms</text>
+<text x="730.0" y="424.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">585 / 958 ms</text>
+<text x="888.0" y="424.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">27.7%</text>
+</svg>

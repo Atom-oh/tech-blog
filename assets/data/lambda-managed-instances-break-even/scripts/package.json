@@ -1,0 +1,1 @@
+{ "name": "re-24-load", "private": true, "type": "module", "dependencies": { "@aws-sdk/client-lambda": "3.1197.0" } }

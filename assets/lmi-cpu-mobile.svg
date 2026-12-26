@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 530" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>기다림은 겹치지만 계산은 줄을 선다</title><desc>vCPU 하나에서 요청 세 개를 함께 처리할 때, 기다리는 시간은 겹칠 수 있지만 계산은 차례로 한다. 측정: 사용률 목표 5%: 대기 위주 p50 214ms, 계산이 많은 요청 p50 204ms, p99 277ms, 실패 0.0%. 사용률 목표 13%: 대기 위주 p50 213ms, 계산이 많은 요청 p50 225ms, p99 372ms, 실패 0.0%. 사용률 목표 30%: 대기 위주 p50 213ms, 계산이 많은 요청 p50 585ms, p99 958ms, 실패 27.7%.</desc><rect width="360" height="530" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">계산은 줄을 선다</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">vCPU 하나에 요청 셋이 왔을 때</text>
+<text x="16.0" y="86.0" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="start">대기 위주: 계산 4, 대기 195 ms</text>
+<rect x="16.0" y="96.0" width="4.7" height="26.0" rx="4" fill="#262724" stroke="none" stroke-width="2"/>
+<rect x="20.7" y="96.0" width="230.1" height="26.0" rx="4" fill="#b9d2c6" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="130" width="4.7" height="26" rx="4" fill="none" stroke="#a03c1c" stroke-width="1.6" stroke-dasharray="4 4"/>
+<rect x="20.7" y="130.0" width="4.7" height="26.0" rx="4" fill="#262724" stroke="none" stroke-width="2"/>
+<rect x="25.4" y="130.0" width="230.1" height="26.0" rx="4" fill="#b9d2c6" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="164" width="9.4" height="26" rx="4" fill="none" stroke="#a03c1c" stroke-width="1.6" stroke-dasharray="4 4"/>
+<rect x="25.4" y="164.0" width="4.7" height="26.0" rx="4" fill="#262724" stroke="none" stroke-width="2"/>
+<rect x="30.2" y="164.0" width="230.1" height="26.0" rx="4" fill="#b9d2c6" stroke="none" stroke-width="2"/>
+<text x="16.0" y="226.0" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="start">계산 위주: 계산 46, 대기 140 ms</text>
+<rect x="16.0" y="236.0" width="54.3" height="26.0" rx="4" fill="#262724" stroke="none" stroke-width="2"/>
+<rect x="70.3" y="236.0" width="165.2" height="26.0" rx="4" fill="#b9d2c6" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="270" width="54.3" height="26" rx="4" fill="none" stroke="#a03c1c" stroke-width="1.6" stroke-dasharray="4 4"/>
+<rect x="70.3" y="270.0" width="54.3" height="26.0" rx="4" fill="#262724" stroke="none" stroke-width="2"/>
+<rect x="124.5" y="270.0" width="165.2" height="26.0" rx="4" fill="#b9d2c6" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="304" width="108.5" height="26" rx="4" fill="none" stroke="#a03c1c" stroke-width="1.6" stroke-dasharray="4 4"/>
+<rect x="124.5" y="304.0" width="54.3" height="26.0" rx="4" fill="#262724" stroke="none" stroke-width="2"/>
+<rect x="178.8" y="304.0" width="165.2" height="26.0" rx="4" fill="#b9d2c6" stroke="none" stroke-width="2"/>
+<rect x="16" y="346" width="16" height="15" rx="3" fill="#262724" stroke="#262724" stroke-width="1.6"/>
+<text x="38.0" y="359.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">계산</text>
+<rect x="88" y="346" width="16" height="15" rx="3" fill="#b9d2c6" stroke="#b9d2c6" stroke-width="1.6"/>
+<text x="110.0" y="359.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">대기</text>
+<rect x="160" y="346" width="16" height="15" rx="3" fill="none" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="182.0" y="359.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">차례를 기다림</text>
+<text x="16.0" y="396.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">측정한 p50 / p99(ms)와 429</text>
+<text x="40.0" y="422.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">목표</text>
+<text x="130.0" y="422.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">대기 위주</text>
+<text x="228.0" y="422.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">계산 위주</text>
+<text x="316.0" y="422.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="middle">429</text>
+<text x="40.0" y="450.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">5%</text>
+<text x="130.0" y="450.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">214 / 229</text>
+<text x="228.0" y="450.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">204 / 277</text>
+<text x="316.0" y="450.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">0.0%</text>
+<text x="40.0" y="480.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">13%</text>
+<text x="130.0" y="480.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">213 / 227</text>
+<text x="228.0" y="480.0" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">225 / 372</text>
+<text x="316.0" y="480.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">0.0%</text>
+<text x="40.0" y="510.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">30%</text>
+<text x="130.0" y="510.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">213 / 225</text>
+<text x="228.0" y="510.0" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">585 / 958</text>
+<text x="316.0" y="510.0" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">27.7%</text>
+</svg>

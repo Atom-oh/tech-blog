@@ -1,0 +1,36 @@
+2026-12-26T11:10:31.134Z {"type":"window","mode":"matrix","level":60,"rep":1,"begin":1798283370921,"end":1798283430921,"planned":8689,"lagP99":6.5}
+2026-12-26T11:11:42.296Z {"type":"window","mode":"matrix","level":5,"rep":1,"begin":1798283442081,"end":1798283502081,"planned":719,"lagP99":6.1}
+2026-12-26T11:12:53.452Z {"type":"window","mode":"matrix","level":30,"rep":1,"begin":1798283513267,"end":1798283573267,"planned":4343,"lagP99":6}
+2026-12-26T11:14:04.573Z {"type":"window","mode":"matrix","level":13,"rep":1,"begin":1798283584405,"end":1798283644405,"planned":1834,"lagP99":6}
+2026-12-26T11:15:15.750Z {"type":"window","mode":"matrix","level":30,"rep":2,"begin":1798283655542,"end":1798283715542,"planned":4269,"lagP99":6}
+2026-12-26T11:16:26.911Z {"type":"window","mode":"matrix","level":13,"rep":2,"begin":1798283726700,"end":1798283786700,"planned":1835,"lagP99":6}
+2026-12-26T11:17:38.384Z {"type":"window","mode":"matrix","level":60,"rep":2,"begin":1798283798169,"end":1798283858169,"planned":8811,"lagP99":6.4}
+2026-12-26T11:18:49.306Z {"type":"window","mode":"matrix","level":5,"rep":2,"begin":1798283869325,"end":1798283929325,"planned":711,"lagP99":6}
+2026-12-26T11:20:00.485Z {"type":"window","mode":"matrix","level":30,"rep":3,"begin":1798283940280,"end":1798284000280,"planned":4438,"lagP99":6.3}
+2026-12-26T11:21:11.617Z {"type":"window","mode":"matrix","level":13,"rep":3,"begin":1798284011431,"end":1798284071431,"planned":1924,"lagP99":6}
+2026-12-26T11:22:22.589Z {"type":"window","mode":"matrix","level":5,"rep":3,"begin":1798284082564,"end":1798284142564,"planned":691,"lagP99":5.9}
+2026-12-26T11:23:33.776Z {"type":"window","mode":"matrix","level":60,"rep":3,"begin":1798284153562,"end":1798284213562,"planned":8671,"lagP99":6.1}
+2026-12-26T11:24:45.783Z {"type":"window","mode":"cpu","level":30,"rep":1,"begin":1798284225266,"end":1798284285266,"planned":4361,"lagP99":6.1}
+2026-12-26T11:25:57.333Z {"type":"window","mode":"cpu","level":13,"rep":1,"begin":1798284297007,"end":1798284357007,"planned":1849,"lagP99":5.9}
+2026-12-26T11:27:08.836Z {"type":"window","mode":"cpu","level":5,"rep":1,"begin":1798284368500,"end":1798284428500,"planned":723,"lagP99":6}
+2026-12-26T11:28:20.297Z {"type":"window","mode":"cpu","level":5,"rep":2,"begin":1798284440018,"end":1798284500018,"planned":731,"lagP99":5.9}
+2026-12-26T11:29:31.944Z {"type":"window","mode":"cpu","level":30,"rep":2,"begin":1798284511586,"end":1798284571586,"planned":4309,"lagP99":6.2}
+2026-12-26T11:30:43.477Z {"type":"window","mode":"cpu","level":13,"rep":2,"begin":1798284583154,"end":1798284643154,"planned":1914,"lagP99":5.9}
+2026-12-26T11:31:54.811Z {"type":"window","mode":"burst","policy":"standard-only","rep":1,"begin":1798284654600,"end":1798284714600,"planned":10921,"lagP99":6}
+2026-12-26T11:33:05.971Z {"type":"window","mode":"burst","policy":"retry0-spill","rep":1,"begin":1798284725770,"end":1798284785770,"planned":10926,"lagP99":5.9}
+2026-12-26T11:34:17.127Z {"type":"window","mode":"burst","policy":"retry3-fail","rep":1,"begin":1798284796919,"end":1798284856919,"planned":10918,"lagP99":6}
+2026-12-26T11:35:28.275Z {"type":"window","mode":"burst","policy":"retry3-spill","rep":1,"begin":1798284868074,"end":1798284928074,"planned":10904,"lagP99":5.9}
+2026-12-26T11:36:39.429Z {"type":"window","mode":"burst","policy":"retry3-spill","rep":2,"begin":1798284939219,"end":1798284999219,"planned":10847,"lagP99":6}
+2026-12-26T11:37:50.587Z {"type":"window","mode":"burst","policy":"retry0-spill","rep":2,"begin":1798285010377,"end":1798285070377,"planned":10827,"lagP99":5.9}
+2026-12-26T11:39:01.731Z {"type":"window","mode":"burst","policy":"retry3-fail","rep":2,"begin":1798285081543,"end":1798285141543,"planned":11014,"lagP99":6.1}
+2026-12-26T11:40:12.910Z {"type":"window","mode":"burst","policy":"standard-only","rep":2,"begin":1798285152702,"end":1798285212702,"planned":10696,"lagP99":5.9}
+2026-12-26T11:41:24.070Z {"type":"window","mode":"burst","policy":"retry3-spill","rep":3,"begin":1798285223876,"end":1798285283876,"planned":11000,"lagP99":6}
+2026-12-26T11:42:35.241Z {"type":"window","mode":"burst","policy":"standard-only","rep":3,"begin":1798285295046,"end":1798285355046,"planned":10995,"lagP99":5.9}
+2026-12-26T11:43:46.407Z {"type":"window","mode":"burst","policy":"retry0-spill","rep":3,"begin":1798285366200,"end":1798285426200,"planned":10894,"lagP99":6.4}
+2026-12-26T11:44:57.567Z {"type":"window","mode":"burst","policy":"retry3-fail","rep":3,"begin":1798285437356,"end":1798285497356,"planned":10854,"lagP99":6}
+2026-12-26T11:45:03Z 실행 환경 최소 3, 최대 12
+2026-12-26T11:55:03.948Z {"type":"window","mode":"steady","level":28.8,"begin":1798285503741,"end":1798286103741,"planned":86473,"lagP99":6}
+2026-12-26T11:55:04Z 실행 환경 최소 3, 최대 3
+2026-12-26T12:43:04Z 실행 환경 최소 3, 최대 16
+2026-12-26T12:53:05.717Z {"type":"window","mode":"steady","level":28.8,"begin":1798288985511,"end":1798289585511,"planned":86473,"lagP99":6.2}
+2026-12-26T13:08:06.519Z {"type":"window","mode":"steady","level":4,"begin":1798289586323,"end":1798290486323,"planned":18057,"lagP99":5.8}

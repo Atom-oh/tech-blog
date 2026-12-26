@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 548" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>내 함수에 맞는 쪽을 고르는 네 질문</title><desc>질문 1: 평균 동시 실행이 손익분기를 넘나? (계산기로 확인) 아니라면 일반 Lambda. 질문 2: 대부분 기다리는 일인가? (DB, API, 파일 읽기) 아니라면 일반 Lambda 먼저. 질문 3: 요청이 섞여도 안전한 코드인가? (전역 변수, /tmp, 연결) 아니라면 코드부터 고치기. 질문 4: 몰릴 때 429를 처리하나? (다시 시도, 넘기기) 아니라면 넘기는 코드 추가. 넷 다 그렇다면 Managed Instances로 옮길 후보다.</desc><rect width="960" height="548" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">내 함수에 맞는 쪽을 고르는 네 질문</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">위에서부터 하나씩. 아니라면 오른쪽으로</text>
+<rect x="28.0" y="90.0" width="500.0" height="70.0" rx="10" fill="#dfeaf0" stroke="#2b5c78" stroke-width="2"/>
+<text x="278.0" y="120.1" font-size="18" fill="#2b5c78" font-weight="bold" text-anchor="middle">1. 평균 동시 실행이 손익분기를 넘나?</text>
+<text x="278.0" y="142.5" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">계산기로 확인</text>
+<path d="M528 125L632 125" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M640 125l-10 -6v12z" fill="#a03c1c"/>
+<text x="582.0" y="115.0" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">아니오</text>
+<rect x="644.0" y="90.0" width="288.0" height="70.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="788.0" y="130.9" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">일반 Lambda</text>
+<path d="M278 160L278 172" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M278 180l-6 -10h12z" fill="#2f5f51"/>
+<text x="292.0" y="176.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">예</text>
+<rect x="28.0" y="182.0" width="500.0" height="70.0" rx="10" fill="#dfeaf0" stroke="#2b5c78" stroke-width="2"/>
+<text x="278.0" y="212.1" font-size="18" fill="#2b5c78" font-weight="bold" text-anchor="middle">2. 대부분 기다리는 일인가?</text>
+<text x="278.0" y="234.5" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">DB, API, 파일 읽기</text>
+<path d="M528 217L632 217" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M640 217l-10 -6v12z" fill="#a03c1c"/>
+<text x="582.0" y="207.0" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">아니오</text>
+<rect x="644.0" y="182.0" width="288.0" height="70.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="788.0" y="222.9" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">일반 Lambda 먼저</text>
+<path d="M278 252L278 264" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M278 272l-6 -10h12z" fill="#2f5f51"/>
+<text x="292.0" y="268.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">예</text>
+<rect x="28.0" y="274.0" width="500.0" height="70.0" rx="10" fill="#dfeaf0" stroke="#2b5c78" stroke-width="2"/>
+<text x="278.0" y="304.1" font-size="18" fill="#2b5c78" font-weight="bold" text-anchor="middle">3. 요청이 섞여도 안전한 코드인가?</text>
+<text x="278.0" y="326.5" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">전역 변수, /tmp, 연결</text>
+<path d="M528 309L632 309" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M640 309l-10 -6v12z" fill="#a03c1c"/>
+<text x="582.0" y="299.0" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">아니오</text>
+<rect x="644.0" y="274.0" width="288.0" height="70.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="788.0" y="314.9" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">코드부터 고치기</text>
+<path d="M278 344L278 356" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M278 364l-6 -10h12z" fill="#2f5f51"/>
+<text x="292.0" y="360.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">예</text>
+<rect x="28.0" y="366.0" width="500.0" height="70.0" rx="10" fill="#dfeaf0" stroke="#2b5c78" stroke-width="2"/>
+<text x="278.0" y="396.1" font-size="18" fill="#2b5c78" font-weight="bold" text-anchor="middle">4. 몰릴 때 429를 처리하나?</text>
+<text x="278.0" y="418.5" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">다시 시도, 넘기기</text>
+<path d="M528 401L632 401" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M640 401l-10 -6v12z" fill="#a03c1c"/>
+<text x="582.0" y="391.0" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">아니오</text>
+<rect x="644.0" y="366.0" width="288.0" height="70.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="788.0" y="406.9" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">넘기는 코드 추가</text>
+<path d="M278 436L278 448" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M278 456l-6 -10h12z" fill="#2f5f51"/>
+<text x="292.0" y="452.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">예</text>
+<rect x="28.0" y="458.0" width="500.0" height="66.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="278.0" y="486.1" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">Managed Instances로 옮길 후보</text>
+<text x="278.0" y="508.5" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">같은 부하로 시험한 뒤 결정</text>
+</svg>

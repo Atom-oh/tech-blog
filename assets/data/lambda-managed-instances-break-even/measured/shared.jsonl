@@ -1,0 +1,4 @@
+{"type":"shared","fn":"re-24-standard","mode":"leak","calls":200,"answered":200,"wrong":0}
+{"type":"shared","fn":"re-24-standard","mode":"safe","calls":200,"answered":200,"wrong":0}
+{"type":"shared","fn":"re-24-managed:$LATEST.PUBLISHED","mode":"leak","calls":200,"answered":200,"wrong":170,"example":{"asked":"user-0-0","got":"user-0-6"}}
+{"type":"shared","fn":"re-24-managed:$LATEST.PUBLISHED","mode":"safe","calls":200,"answered":200,"wrong":0}
