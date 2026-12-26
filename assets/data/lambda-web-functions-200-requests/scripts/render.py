@@ -90,22 +90,22 @@ def grid(x, y, w, n, c, cell):
 
 def burst():
     st = S['steps']
-    ro = [('이벤트 함수', '요청 하나에 환경 하나', st['event-order1-twohundred'], RED[0]),
-          ('Web Function, 처음', '갓 만들어 첫 부하를 받을 때', st['web-order1-twohundred'], YEL[0]),
-          ('Web Function, 부하를 겪은 뒤', '200개 동시 요청을 계속 받은 다음', st['web-order7-twohundred'], GREEN[0])]
+    ro = [('이벤트 함수', '한 번에 요청 하나씩', st['event-order1-twohundred'], RED[0], {'min': 1, 'max': 1}),
+          ('Web Function, 처음', '갓 만들어 첫 부하를 받을 때', st['web-order1-twohundred'], YEL[0], S['phases']['order1']['peak_concurrent']),
+          ('Web Function, 부하를 겪은 뒤', '분 단위로 이어진 부하 다음', st['web-order7-twohundred'], GREEN[0], S['phases']['order7']['peak_concurrent'])]
     title, sub = '동시 요청 200개를 받은 환경', '네모 하나 = 실행 환경 하나(가운데값만큼 그림)'
-    desc = title + '. ' + ' '.join(f'{a}: 가운데값 {d["environments"]["median"]:.0f}개(스택별 {between(d["environments"])}), 한 환경이 받은 가장 많은 요청 {between(d["busiest"])}개.' for a, _, d, _ in ro)
+    desc = title + '. ' + ' '.join(f'{a}: 가운데값 {d["environments"]["median"]:.0f}개(스택별 {between(d["environments"])}), 한 환경이 동시에 받은 요청 최대 {between(k)}개.' for a, _, d, _, k in ro)
     for mobile in (False, True):
         b, y = head(title, sub, mobile), 72 if mobile else 92
-        for a, n, d, c in ro:
+        for a, n, d, c, k in ro:
             v = d['environments']
             if mobile:
-                b += [t(16, y + 18, a, 16, c, 'bold'), t(344, y + 18, f'{between(v)}개', 18, INK, 'bold', 'end'), t(16, y + 39, f'{n} · 최대 {between(d["busiest"])}개씩', 13.5, MUTED)]
+                b += [t(16, y + 18, a, 16, c, 'bold'), t(344, y + 18, f'{between(v)}개', 18, INK, 'bold', 'end'), t(16, y + 39, f'{n} · 동시에 최대 {between(k)}개', 13.5, MUTED)]
                 g, lines = grid(16, y + 50, 330, v['median'], c, 11)
                 b += g
                 y += 50 + lines * 11 + 20
             else:
-                b += [t(28, y + 20, a, 17, c, 'bold'), t(28, y + 43, n, 15, MUTED), t(28, y + 65, f'한 환경에 최대 {between(d["busiest"])}개', 15, MUTED), t(932, y + 28, f'{between(v)}개', 21, INK, 'bold', 'end')]
+                b += [t(28, y + 20, a, 17, c, 'bold'), t(28, y + 43, n, 15, MUTED), t(28, y + 65, f'한 환경이 동시에 최대 {between(k)}개', 15, MUTED), t(932, y + 28, f'{between(v)}개', 21, INK, 'bold', 'end')]
                 g, lines = grid(330, y + 4, 480, v['median'], c, 12)
                 b += g
                 y += max(84, lines * 12 + 24)
@@ -144,14 +144,12 @@ def leak():
 # ---- 4. 요금
 def cost():
     web, ev = S['phases'], S['event_phases']
-    title, sub = '같은 일을 시켰을 때의 함수 요금', '공개 단가로 계산한 추정, 다섯 번의 가운데값'
+    title, sub = '같은 일을 시켰을 때의 함수 요금', '공개 단가로 계산한 추정(미국 센트), 다섯 번의 가운데값'
     groups = [('짧은 요청 몰림, 한 번', '0.2초 요청 401개를 1분 안에', ev['event-order'], web['order1'], web['order7']),
-              ('긴 연결 200개', '90초 동안 열어 둠', ev['event-sse'], web['sse'], None)]
+              ('긴 연결 200개', '90초 동안 열어 둠', ev['event-sse'], web['sse'], web['sse2'])]
     desc, data = title + '. ', []
     for g, note, a, w, w2 in groups:
-        ro = [('이벤트 함수', a['usd_total']['median'], RED[0]), ('Web Function' + (', 처음' if w2 else ''), w['usd_total']['median'], YEL[0] if w2 else GREEN[0])]
-        if w2:
-            ro.append(('Web Function, 겪은 뒤', w2['usd_total']['median'], GREEN[0]))
+        ro = [('이벤트 함수', a['usd_total']['median'], RED[0]), ('Web Function, 처음', w['usd_total']['median'], YEL[0]), ('Web Function, 겪은 뒤', w2['usd_total']['median'], GREEN[0])]
         data.append((g, note, ro))
         desc += f'{g}({note}): ' + ', '.join(f'{n} {v * 100:.2f}센트' for n, v, _ in ro) + '. '
     for mobile in (False, True):
@@ -173,7 +171,7 @@ def cost():
 
 # ---- 5. 10% 배포와 되돌리기
 def canary():
-    title, sub = '10% 배포와 되돌리기에 걸린 시간', '초당 10개 요청을 보내며 답한 버전을 기록, 스택 5개의 최소~최대'
+    title, sub = '10% 배포와 되돌리기에 걸린 시간', '초당 10개 요청을 보내며 답한 버전을 기록 (스택 5개의 최소~최대)'
     def sec(step, key):
         v = [c[step][key] / 1000 for c in S['canary'] if c[step][key] is not None]
         return f'{min(v):.1f}~{max(v):.1f}초'

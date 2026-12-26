@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 364" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>전역 변수 하나를 두 요청이 함께 쓰면</title><desc>1. 제인의 요청이 전역 변수 currentUser에 제인을 적는다. 2. 제인의 요청이 DB를 기다리는 동안 같은 환경이 다음 요청을 받는다. 3. 카를로스의 요청이 같은 변수에 카를로스를 덮어쓴다. 4. 기다림이 끝난 제인의 요청이 변수를 읽어 카를로스의 정보를 제인에게 보낸다. 고치려면 값을 요청 안의 변수에 둔다.</desc><rect width="960" height="364" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">전역 변수 하나를 두 요청이 함께 쓰면</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">같은 실행 환경에서 0.2초 사이에 일어나는 일</text>
+<rect x="28.0" y="92.0" width="208.0" height="92.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="132.0" y="132.2" font-size="16.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">1. 제인의 요청</text>
+<text x="132.0" y="155.7" font-size="15.0" fill="#262724" font-weight="normal" text-anchor="middle">currentUser = 제인</text>
+<path d="M132 184V208" stroke="#2f5f51" stroke-width="2.4"/><path d="M132 216l-6 -10h12z" fill="#2f5f51"/>
+<rect x="28.0" y="218.0" width="208.0" height="58.0" rx="10" fill="#ffffff" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="132.0" y="243.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">전역 변수에 든 값</text>
+<text x="132.0" y="265.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">제인</text>
+<path d="M238 138H251" stroke="#5f615a" stroke-width="2.4"/><path d="M259 138l-10 -6v12z" fill="#5f615a"/>
+<rect x="260.0" y="92.0" width="208.0" height="92.0" rx="10" fill="#f1efe9" stroke="#5f615a" stroke-width="2"/>
+<text x="364.0" y="132.2" font-size="16.5" fill="#5f615a" font-weight="bold" text-anchor="middle">2. 제인은 DB를 기다림</text>
+<text x="364.0" y="155.7" font-size="15.0" fill="#262724" font-weight="normal" text-anchor="middle">(그동안 다음 요청을 받음)</text>
+<path d="M364 184V208" stroke="#5f615a" stroke-width="2.4"/><path d="M364 216l-6 -10h12z" fill="#5f615a"/>
+<rect x="260.0" y="218.0" width="208.0" height="58.0" rx="10" fill="#ffffff" stroke="#5f615a" stroke-width="1.6"/>
+<text x="364.0" y="243.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">전역 변수에 든 값</text>
+<text x="364.0" y="265.0" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">제인</text>
+<path d="M470 138H483" stroke="#5f615a" stroke-width="2.4"/><path d="M491 138l-10 -6v12z" fill="#5f615a"/>
+<rect x="492.0" y="92.0" width="208.0" height="92.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="596.0" y="132.2" font-size="16.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">3. 카를로스의 요청</text>
+<text x="596.0" y="155.7" font-size="15.0" fill="#262724" font-weight="normal" text-anchor="middle">currentUser = 카를로스</text>
+<path d="M596 184V208" stroke="#7a5a00" stroke-width="2.4"/><path d="M596 216l-6 -10h12z" fill="#7a5a00"/>
+<rect x="492.0" y="218.0" width="208.0" height="58.0" rx="10" fill="#ffffff" stroke="#7a5a00" stroke-width="1.6"/>
+<text x="596.0" y="243.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">전역 변수에 든 값</text>
+<text x="596.0" y="265.0" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">카를로스</text>
+<path d="M702 138H715" stroke="#5f615a" stroke-width="2.4"/><path d="M723 138l-10 -6v12z" fill="#5f615a"/>
+<rect x="724.0" y="92.0" width="208.0" height="92.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="828.0" y="132.2" font-size="16.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">4. 제인에게 답함</text>
+<text x="828.0" y="155.7" font-size="15.0" fill="#262724" font-weight="normal" text-anchor="middle">currentUser를 읽어 보냄</text>
+<path d="M828 184V208" stroke="#a03c1c" stroke-width="2.4"/><path d="M828 216l-6 -10h12z" fill="#a03c1c"/>
+<rect x="724.0" y="218.0" width="208.0" height="58.0" rx="10" fill="#ffffff" stroke="#a03c1c" stroke-width="3"/>
+<text x="828.0" y="243.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">전역 변수에 든 값</text>
+<text x="828.0" y="265.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">카를로스</text>
+<rect x="28.0" y="296.0" width="904.0" height="48.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="480.0" y="326.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">고치기: 값을 요청 안의 변수(const user)에 두면 요청마다 따로 생겨 덮어쓰지 않는다</text>
+</svg>

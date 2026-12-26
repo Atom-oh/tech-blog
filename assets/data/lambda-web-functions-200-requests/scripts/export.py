@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """$WORKDIR/raw의 원자료와 함수 쪽 로그를 공개용 CSV로 옮긴다. 요청 ID, 환경 ID, 리비전 ID는 순번으로 바꾼다.
 
-  export.py a b c d e     measured/requests.csv, environments.csv, event-reports.csv, canary-steps.csv
+  export.py a b c d e     measured/requests.csv.gz, environments.csv, event-reports.csv, canary-steps.csv
 """
 import csv
+import gzip
+import io
 import json
 import sys
 
@@ -13,10 +15,12 @@ OUT = lib.HERE.parent / 'measured'
 
 
 def write(name, columns, rows):
-    with open(OUT / name, 'w', newline='') as f:
-        w = csv.writer(f, lineterminator='\n')
-        w.writerow(columns)
-        w.writerows([row.get(c, '') if row.get(c) is not None else '' for c in columns] for row in rows)
+    f = io.StringIO(newline='')
+    w = csv.writer(f, lineterminator='\n')
+    w.writerow(columns)
+    w.writerows([row.get(c, '') if row.get(c) is not None else '' for c in columns] for row in rows)
+    data = f.getvalue().encode()
+    (OUT / name).write_bytes(gzip.compress(data, mtime=0) if name.endswith('.gz') else data)
     print(name, len(rows))
 
 
@@ -70,7 +74,7 @@ def main(stacks):
             d = json.loads(found.read_text())
             steps += [{'stack': s, 'step': k, 'call_ms': round(d[k]['call_ms']), 'successful_ms': round(d[k]['successful_ms']),
                        'revision_active_ms': round(d['active_ms'])} for k in ('ten', 'full', 'back')]
-    write('requests.csv', ['stack', 'function', 'step', 'round', 'i', 'path', 'at_ms', 'sent_ms', 'first_ms', 'end_ms', 'status', 'env',
+    write('requests.csv.gz', ['stack', 'function', 'step', 'round', 'i', 'path', 'at_ms', 'sent_ms', 'first_ms', 'end_ms', 'status', 'env',
                            'version', 'nth', 'open', 'asked', 'answered', 'events', 'cut', 'error'], requests)
     write('environments.csv', ['stack', 'phase', 'instance', 'init_start_ms', 'init_after_ms', 'init_ms', 'init_cpu_ms', 'init_mb', 'active_ms',
                                'cpu_ms', 'requests', 'peak_concurrent', 'max_mb', 'down_ms', 'down_cpu_ms', 'end_ms'], environments)

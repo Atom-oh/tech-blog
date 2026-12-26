@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""measured/*.csv만 읽어 measured/summary.json을 만든다. AWS 자격 증명 없이 다시 계산할 수 있다."""
+"""measured의 CSV만 읽어 measured/summary.json을 만든다. AWS 자격 증명 없이 다시 계산할 수 있다."""
 import collections
 import csv
+import gzip
 import json
+import math
 import pathlib
 import statistics
 
@@ -18,15 +20,15 @@ def rows(name):
             return float(v) if '.' in v else int(v)
         except ValueError:
             return v
-    with open(DATA / name, newline='') as f:
+    with (gzip.open if name.endswith('.gz') else open)(DATA / name, 'rt', newline='') as f:
         return [{k: number(v) for k, v in r.items()} for r in csv.DictReader(f)]
 
 
 def rounded(x):
-    """파이썬 버전마다 합의 끝자리가 달라 소수 아홉째 자리에서 맞춘다."""
+    """읽기 쉽게 유효숫자 일곱 자리로 줄인다. 합은 파이썬 버전과 무관하게 같도록 fsum으로 구한다."""
     if isinstance(x, dict):
         return {k: rounded(v) for k, v in x.items()}
-    return [rounded(v) for v in x] if isinstance(x, list) else round(x, 9) if isinstance(x, float) else x
+    return [rounded(v) for v in x] if isinstance(x, list) else float(f'{x:.7g}') if isinstance(x, float) else x
 
 
 def spread(values):
@@ -50,21 +52,21 @@ def web_use(envs, requests):
     """한 구간의 사용량과 요금 추정. 종료 기록이 없는 환경이 있으면 세지 않는다."""
     if not envs or any(e['active_ms'] == '' or e['end_ms'] == '' for e in envs):
         return None
-    cpu = sum(e['cpu_ms'] + (e['init_cpu_ms'] or 0) + (e['down_cpu_ms'] or 0) for e in envs) / 1000
-    alive = sum(e['active_ms'] + (e['init_ms'] or 0) + (e['down_ms'] or 0) for e in envs) / 1000
-    gb_s = sum((e['active_ms'] + (e['init_ms'] or 0) + (e['down_ms'] or 0)) / 1000 * e['max_mb'] / 1024 for e in envs)
+    cpu = math.fsum(e['cpu_ms'] + (e['init_cpu_ms'] or 0) + (e['down_cpu_ms'] or 0) for e in envs) / 1000
+    alive = math.fsum(e['active_ms'] + (e['init_ms'] or 0) + (e['down_ms'] or 0) for e in envs) / 1000
+    gb_s = math.fsum((e['active_ms'] + (e['init_ms'] or 0) + (e['down_ms'] or 0)) / 1000 * e['max_mb'] / 1024 for e in envs)
     parts = {'requests': requests * WEB['request'], 'cpu': cpu * WEB['vcpu_s'], 'memory': gb_s * WEB['gb_s']}
-    return {'cpu_s': cpu, 'environment_s': alive, 'gb_s': gb_s, 'usd': parts, 'usd_total': sum(parts.values())}
+    return {'cpu_s': cpu, 'environment_s': alive, 'gb_s': gb_s, 'usd': parts, 'usd_total': math.fsum(parts.values())}
 
 
 def event_use(reports):
-    gb_s = sum(r['billed_ms'] / 1000 * r['memory_mb'] / 1024 for r in reports)
+    gb_s = math.fsum(r['billed_ms'] / 1000 * r['memory_mb'] / 1024 for r in reports)
     parts = {'requests': len(reports) * EVENT['request'], 'duration': gb_s * EVENT['gb_s']}
-    return {'billed_s': sum(r['billed_ms'] for r in reports) / 1000, 'gb_s': gb_s, 'usd': parts, 'usd_total': sum(parts.values())}
+    return {'billed_s': math.fsum(r['billed_ms'] for r in reports) / 1000, 'gb_s': gb_s, 'usd': parts, 'usd_total': math.fsum(parts.values())}
 
 
 def main():
-    req, env, rep, steps = rows('requests.csv'), rows('environments.csv'), rows('event-reports.csv'), rows('canary-steps.csv')
+    req, env, rep, steps = rows('requests.csv.gz'), rows('environments.csv'), rows('event-reports.csv'), rows('canary-steps.csv')
     stacks = sorted({r['stack'] for r in req})
     out = {'stacks': stacks, 'answered': len(req), 'not_200': sum(r['status'] != 200 for r in req), 'cut': sum(r['cut'] != '' for r in req),
            'price': {'web': WEB, 'event': EVENT}, 'steps': {}, 'phases': {}, 'event_phases': {}}
@@ -73,8 +75,8 @@ def main():
         if step == 'canary':
             continue
         by = group(items, 'stack')
-        d = {'requests': len(items) // len(by), 'environments': spread(len({r['env'] for r in v}) for v in by.values()),
-             'busiest': spread(max(collections.Counter(r['env'] for r in v).values()) for v in by.values()),
+        d = {'requests': len(items) // len(by), 'environments': spread(len({r['env'] for r in v} - {''}) for v in by.values()),
+             'busiest': spread(max(collections.Counter(r['env'] for r in v if r['env']).values()) for v in by.values()),
              'new_environments': spread(len({r['env'] for r in v if r['nth'] == 1}) for v in by.values()),
              'median_ms': spread(statistics.median(r['end_ms'] for r in v) for v in by.values()),
              'slowest_ms': spread(max(r['end_ms'] for r in v) for v in by.values()),

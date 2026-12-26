@@ -16,6 +16,7 @@ const plan = spec.split(',').flatMap(s => { const [, path, n, at] = s.match(/^(.
 if (plan.length > 200) throw new Error('동시 요청은 200개까지만 보냅니다');   // 계정의 다른 함수를 위한 상한
 const key = createPrivateKey(readFileSync(`${process.env.WORKDIR}/key.pem`)), users = Number(o.users ?? plan.length);
 const token = user => { const b = Buffer.from(JSON.stringify({ sub: user, exp: Math.floor(Date.now() / 1000) + 3600 })).toString('base64url'); return `${b}.${sign(null, Buffer.from(b), key).toString('base64url')}`; };
+process.stdout.on('error', e => { if (e.code === 'EPIPE') process.exit(0); throw e; });   // head로 앞부분만 볼 때
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const connect = () => new Promise((ok, no) => { const s = secure ? tls.connect({ host: u.hostname, port, servername: u.hostname, ALPNProtocols: ['http/1.1'] }) : net.connect(port, u.hostname); s.once(secure ? 'secureConnect' : 'connect', () => ok(s)); s.once('error', no); });
 
