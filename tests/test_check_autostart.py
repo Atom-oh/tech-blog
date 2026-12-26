@@ -1,6 +1,6 @@
 """check-autostart.py: an unreadable or unresolved thing must never be reported as normal, and "outside a package" must never be called malicious.
 A fake `rpm` and a small directory tree stand in for a server. Nothing on this machine is inspected."""
-import hashlib, json, os, subprocess, sys, tempfile, unittest
+import hashlib, json, os, subprocess, sys, tempfile, time, unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "assets/data/unpackaged-autostart-services/scripts/check-autostart.py"
@@ -56,6 +56,32 @@ class CheckAutostart(unittest.TestCase):
         for n, c in (("a", "/bin/bash -c 'some $THING'"), ("b", "$PROGRAM --now"), ("c", "/opt/gone"), ("d", "/bin/bash ${DIR}/x.sh")): self.put(f"/etc/systemd/system/{n}.service", UNIT.format(c))
         i = self.check()
         for n in "abcd": self.assertIn(UNK, self.origins(i[f"{n}.service"], "runs").values(), n)
+
+    def test_comments_do_not_hide_the_line_after_them(self):
+        for n in "abcde": self.put(f"/opt/{n}", n)
+        self.put("/etc/systemd/system/a.service", "[Service]\n# note \\\nExecStart=/opt/a\n"); self.put("/etc/systemd/system/b.service", "[Service]\n; note \\\nExecStart=/opt/b\n")
+        self.put("/etc/systemd/system/c.service", "[Service]\nExecStart=/bin/bash \\\n# note\n  ; note \\\n  /opt/c\nExecStop=/opt/d\n"); self.put("/etc/systemd/system/e.service", "[Service]\nDescription=x\\\\\nExecStart=/opt/e\n"); i = self.check()
+        for n, want in (("a", ["/opt/a"]), ("b", ["/opt/b"]), ("c", ["/bin/bash", "/opt/c", "/opt/d"]), ("e", ["/opt/e"])): self.assertEqual(sorted(self.origins(i[f"{n}.service"], "runs")), want)
+
+    def test_a_file_full_of_continuations_does_not_stall_the_report(self):
+        self.put("/etc/systemd/system/a.service", "[Service]\nExecStart=/opt/a \\\n" + "\\\n" * 520000 + "\nExecStop=/opt/b\n"); self.put("/opt/a", "a"); self.put("/opt/b", "b"); t = time.monotonic(); i = self.check()
+        self.assertEqual(sorted(self.origins(i["a.service"], "runs")), ["/opt/a", "/opt/b"]); self.assertLess(time.monotonic() - t, 20)
+
+    def test_an_endless_command_is_unknown_and_does_not_stall_the_report(self):
+        self.put("/etc/systemd/system/a.service", UNIT.format("/bin/bash " + "$" * 900000)); self.put("/etc/systemd/system/b.service", UNIT.format("/bin/bash " + "$" * 16000)); t = time.monotonic(); i = self.check()
+        for n in "ab": self.assertIn(UNK, self.origins(i[f"{n}.service"], "runs").values(), n)
+        self.assertLess(time.monotonic() - t, 20)
+
+    def test_every_generator_folder_is_listed(self):
+        paths = [f"{b}/{k}-{g}/x" for b in ("/etc/systemd", "/usr/lib/systemd") for k in ("system", "user") for g in ("generators", "environment-generators")]
+        for p in paths: self.put(p, "x")
+        i = self.check()
+        for p in paths: self.assertEqual((self.origins(i[p], "runs"), i[p]["starts"]), ({p: OUT}, "부팅 때" if "/system-" in p else "로그인할 때"))
+
+    def test_an_odd_home_folder_does_not_stop_the_report(self):
+        self.put("/etc/passwd", "root:x:0:0::/root:/bin/bash\nodd:x:1001:1001::/home/o\\1\\q:/bin/bash\nnul:x:1002:1002::/home/n\0:/bin/bash\n"); self.put("/home/o\\1\\q/.config/systemd/user/a.service", UNIT.format("%h/x ~/y $HOME/z")); self.put("/home/o\\1\\q/x", "x")
+        self.put("/etc/systemd/system/b.service", UNIT.format("/bin/bash /opt/%%x")); self.put("/etc/systemd/system/z.service", UNIT.format("/opt/z")); self.put("/opt/z", "z"); i = self.check()
+        self.assertIn(OUT, i["a.service"]["settings"][0]["origin"]); self.assertEqual(self.origins(i["z.service"], "runs"), {"/opt/z": OUT}); self.assertIn(UNK, self.origins(i["b.service"], "runs").values()); self.assertGreater(self.summary[UNK], 1)
 
     def test_user_units_and_linger(self):
         self.put("/home/ann/.config/systemd/user/u.service", UNIT.format("%h/.local/bin/u")); self.put("/home/ann/.local/bin/u", "x"); self.link("/home/ann/.config/systemd/user/default.target.wants/u.service", "../u.service")

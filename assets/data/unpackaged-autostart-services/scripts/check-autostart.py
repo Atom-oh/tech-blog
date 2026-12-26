@@ -123,15 +123,21 @@ class Check:
             self.done[path] = {"path": path, "origin": c, "note": note, "modified": when}
         return dict(self.done[path])
 
-    def unreadable(self, kind, path, e): self.items.append({"name": path, "kind": kind, "starts": "모름", "settings": [{"path": path, "origin": UNK, "note": f"읽지 못함({e.strerror})", "modified": ""}], "runs": []})
+    def unreadable(self, kind, path, e): self.items.append({"name": path, "kind": kind, "starts": "모름", "settings": [{"path": path, "origin": UNK, "note": f"읽지 못함({getattr(e, 'strerror', None) or e})", "modified": ""}], "runs": []})
     def ls(self, kind, path):
         try: return self.disk.ls(path)
-        except OSError as e: self.unreadable(kind, path, e); return []
+        except (OSError, ValueError) as e: self.unreadable(kind, path, e); return []
 
-    def command(self, text, home, trusted, shell=False):
+    def command(self, text, *args, **kw):
+        """One entry the parser stumbles over becomes "unknown"; it must not end the report."""
+        if len(text) > 16384: return [{"path": text.strip()[:120], "origin": UNK, "note": "명령이 너무 길어 해석하지 않음", "modified": ""}]
+        try: return self.parse(text, *args, **kw)
+        except Exception as e: return [{"path": text.strip()[:120], "origin": UNK, "note": f"명령을 해석하다 오류({type(e).__name__})", "modified": ""}]
+
+    def parse(self, text, home, trusted, shell=False):
         """Files one command line runs. `trusted`: the text itself comes from an unchanged package file."""
-        text = text.strip().replace("%%", "\0"); text = re.sub(r"%h", home or "/root", text)
-        if home: text = re.sub(r"(?<![\w/])~(?=/)|\$\{?HOME\}?", home, text)
+        text = text.strip().replace("%%", "\0"); text = text.replace("%h", home or "/root")
+        if home: text = re.sub(r"(?<![\w/])~(?=/)|\$\{?HOME\}?", lambda _: home, text)
         def unknown(note, path=""): return [{"path": path or text.replace("\0", "%")[:120], "origin": UNK, "note": note, "modified": ""}]
         at = False
         if not shell:
@@ -156,13 +162,20 @@ class Check:
             if trusted and o["note"] == "가리키는 파일이 없음": continue      # an optional program of the package that is not installed
             out.append(o)
         if runner and not trusted and not shell and len(found) < 2: out += unknown("스크립트나 셸 명령을 파일로 따라가지 못함", rest.replace("\0", "%")[:120] or exe)
-        if runner and not trusted and re.search(r"[$%`][\w({]*[^\s]*/|\$\(|`", rest): out += unknown("실행할 때 정해지는 경로가 섞여 있음", rest.replace("\0", "%")[:120])
+        if runner and not trusted and ("$(" in rest or "`" in rest or any("/" in w[m.start():] for w in rest.split() for m in [re.search("[$%]", w)] if m)): out += unknown("실행할 때 정해지는 경로가 섞여 있음", rest.replace("\0", "%")[:120])
         return out
 
-    def execs(self, path, home):
-        """Every Exec*= line in a unit file or drop-in, with continuation lines joined."""
-        text = re.sub(r"\\\r?\n[ \t]*", " ", self.disk.read(path).decode("utf-8", "replace"))
-        return [m[1] for m in re.finditer(r"(?m)^[ \t]*Exec\w+[ \t]*=[ \t]*(\S.*)$", text)]
+    def lines(self, path):
+        """Logical lines of a unit file, joined the way systemd does: a comment never continues, and one inside a continued line is dropped."""
+        out, held = [], []      # pieces are joined once per line, so many short continuations stay cheap
+        for l in re.split(r"\r\n|[\n\r\0]", self.disk.read(path).decode("utf-8", "replace")):
+            if l.lstrip(" \t")[:1] in ("#", ";"): continue
+            if (len(l) - len(l.rstrip("\\"))) % 2: held.append(l[:-1] + " "); continue
+            out.append("".join(held + [l]).strip()); held = []
+        return out + ["".join(held).strip()]
+
+    def values(self, path, key):
+        return [m[1] for m in (re.match(rf"(?:{key})[ \t]*=[ \t]*(\S.*)$", l) for l in self.lines(path)) if m]
 
     def units(self, dirs, kind, home=None, linger=None):
         main, drop, wanted, timers = {}, {}, set(), {}
@@ -185,16 +198,16 @@ class Check:
         wanted |= {template(n) for n in wanted}
         for n in real:
             if n.endswith((".timer", ".path", ".socket")) and n in wanted:
-                try: m = re.search(r"(?m)^[ \t]*(?:Unit|Service)[ \t]*=[ \t]*(\S+)", self.disk.read(real[n]).decode("utf-8", "replace"))
+                try: m = self.values(real[n], "Unit|Service")
                 except OSError: m = None
-                timers[m[1] if m else n.rsplit(".", 1)[0] + ".service"] = n
+                timers[m[-1] if m else n.rsplit(".", 1)[0] + ".service"] = n
         when = "부팅 때" if home is None and kind == "시스템" else "부팅 때(linger)" if linger else "로그인할 때"
         for n in sorted(set(real) | set(drop)):
             if real.get(n) == "/dev/null": continue
             settings, runs, trusted_all = [], [], True
             for p in ([real[n]] if n in real else []) + drop.get(n, []):
                 o = self.origin(p); settings.append(o); ok = o["origin"] == PKG; trusted_all &= ok
-                try: lines = self.execs(p, home)
+                try: lines = self.values(p, r"Exec\w+")
                 except OSError as e: settings.append({"path": p, "origin": UNK, "note": f"내용을 읽지 못함({e.strerror})", "modified": ""}); continue
                 for c in lines: runs += self.command(c, home, ok)
             if not settings: continue
@@ -209,7 +222,7 @@ class Check:
         o = self.origin(path); runs = []
         try: text = self.disk.read(path).decode("utf-8", "replace")
         except OSError as e: text = ""; runs.append({"path": path, "origin": UNK, "note": f"내용을 읽지 못함({e.strerror})", "modified": ""})
-        for line in text.splitlines():
+        for line in text.split("\n"):
             line = line.strip()
             if not line or line[0] == "#" or re.match(r"^[A-Za-z_]\w*\s*=", line): continue
             f = line.split(None, (1 if line[0] == "@" else skip) + user_column)
@@ -254,7 +267,7 @@ class Check:
         for d in ("/var/lib/cloud/scripts/per-boot", "/var/lib/cloud/instance/boothooks"):
             for n in self.ls("cloud-init", d): self.script("cloud-init", f"{d}/{n}", "부팅 때")
         for base in ("/run/systemd", "/etc/systemd", "/usr/local/lib/systemd", "/usr/lib/systemd"):
-            for g in ("system-generators", "user-generators"):
+            for g in ("system-generators", "user-generators", "system-environment-generators", "user-environment-generators"):
                 for n in self.ls("generator", f"{base}/{g}"): self.script("generator", f"{base}/{g}/{n}", "부팅 때" if g[0] == "s" else "로그인할 때")
         return self.items
 
