@@ -38,7 +38,7 @@ for m, rs in runs.items():
         v = {t: ("대상 아님" if SCOPE[m] and x["kind"] != SCOPE[m] else "대상 아님" if m.startswith("pods") and x["running"] != "yes" else judge(rs[0]["rows"].get(t, {}), x["present"] == "yes", rule)) for t, x in T.items()}
         out["verdicts"][m][rule] = v; out["counts"].setdefault(m, {})[rule] = dict(collections.Counter(v.values()))
         diff = [t for t in v if v[t] != "대상 아님" and len({judge(r["rows"].get(t, {}), T[t]["present"] == "yes", rule) for r in rs}) > 1]
-        if diff: out["changed_between_repetitions"].setdefault(m, {})[rule] = diff
+        if diff: out["changed_between_repetitions"].setdefault(m, {})[rule] = {t: [judge(r["rows"].get(t, {}), T[t]["present"] == "yes", rule) for r in rs] for t in diff}      # "verdicts" and "counts" hold repetition 1
 P = lambda x: datetime.datetime.fromisoformat(x.replace("Z", "+00:00"))
 inst = {f"S{n}": next((l.split()[1] for l in (R / f"install-S{n}.txt").read_text().splitlines() if l.startswith("installed_at")), None) for n in range(1, 9)}
 delay = {}; watch = [json.loads(l) for l in (R / "inventory-watch.jsonl").read_text().splitlines()]; exports = [json.loads(l) for l in (R / "sbom-watch.jsonl").read_text().splitlines()]

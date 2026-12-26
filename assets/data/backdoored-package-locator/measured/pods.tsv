@@ -1,0 +1,11 @@
+i1	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i1:1.0	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i1@sha256:1116f76c8cd752f669164849d0ac3385408776402f64260fc5017f57f5146c3b
+i10	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i10:1.0	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i10@sha256:c439a8ce6b11a84c7d7ae45b953261477295a02362847e469df3cbf41525565a
+i11	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i11:1.0	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i11@sha256:421675733d904b5b4a914ef2e8cc84f3c6750a0f9e6c58c9c113d5bf07e93687
+i13	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i13:1.0	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i13@sha256:ea4060a62b990a86a4af06b0b0dcf3b37f91228d5e6843544dee66ea488b04cb
+i2	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i2:1.0	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i2@sha256:8e03e2cabe34813d84cb4cf013af23cb9f105cf19717ea733129e908c9365ead
+i3	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i3:1.0	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i3@sha256:f69eec7bf94089fe5e78b004a11d13e67389a85ef8ec54e59f2435e42a0455ce
+i4	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i4:1.0	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i4@sha256:21c2b2f4be3b33b3fa5728b6934087ef17c11a564c4b836dce381738ac489e83
+i5	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i5:1.0	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/i5@sha256:4072e2fd9f2754bb1c6ef00210a17860d2c42c7388063382c20f4536e401bdf4
+i6	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/moved:stable	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/moved@sha256:e90320f8915f89f8db4ef6b6d8ace8155169cdf1b413d88f30e8c23b6c6609ba
+i8	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/sametag:1.0	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/sametag@sha256:c13b5a4ba5b386e4217815a5ac432cb89dc36e84795a1fa59e135060dde19f27
+i9	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/sametag:1.0	<ACCOUNT_ID>.dkr.ecr.ap-northeast-2.amazonaws.com/pkgfind-lab/sametag@sha256:41954f6108c646ff3b9e012479a93f240a937a2b749872a28b73d2746b37ee7d

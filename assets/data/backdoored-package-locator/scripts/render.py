@@ -56,10 +56,12 @@ IM = [("I1", "Debian sid, 영향 버전"), ("I2", "Ubuntu 26.10, 영향 버전")
       ("I8", "같은 태그, 영향 버전"), ("I9", "같은 태그, 패키지 없음"), ("I10", "파일만 복사, DB 있음"), ("I11", "파일만 복사, DB 없음"), ("I12", "ECR에만 있고 실행 안 함"), ("I13", "멀티 아키텍처, 영향 버전")]
 SM = [("run-command", "Run Command"), ("inventory", "Inventory"), ("sbom-export", "Inspector SBOM")]; IMM = [("sbom-export", "Inspector SBOM"), ("syft", "Syft"), ("pods", "Pod imageID")]
 VT = {"찾음": "ok", "없음 맞음": "gray", "놓침": "no", "잘못 찾음": "no", "볼 수 없음": "mid", "대상 아님": "none"}
-V = lambda m, x: S["verdicts"][m]["per_release"][x]
+def V(m, x):
+    c = S["changed_between_repetitions"].get(m, {}); c = c.get("per_release", {}).get(x) if isinstance(c, dict) else None
+    return f"{c.index('찾음') + 1}회째부터 찾음" if c else S["verdicts"][m]["per_release"][x]
 def vcell(x, y, w, h, v, size):
     if v == "대상 아님": return [t(x + w / 2, y + h / 2 + size * .36, "실행 안 함", size - 1, MUTED, anchor="middle")]
-    return cell(x, y, w, h, VT[v], [v], size)
+    return cell(x, y, w, h, VT.get(v, "mid"), [v], size - (v not in VT))
 D2 = " ".join(f"{k} {n}: " + ", ".join(f"{mn} {V(m, k) if V(m, k) != '대상 아님' else '실행 안 함'}" for m, mn in ms) + "." for rows, ms in ((SV, SM), (IM, IMM)) for k, n in rows)
 b = [t(28, 40, T2, 21, INK, "bold"), t(28, 66, "초록 = 찾음, 회색 = 없는 것을 없다고 답함, 빨강 = 놓침, 노랑 = 목록 자체를 볼 수 없음", 16, MUTED)]; y = 84
 for title, rows, ms in ((f"서버 {len(SV)}대", SV, SM), (f"이미지 {len(IM)}개", IM, IMM)):

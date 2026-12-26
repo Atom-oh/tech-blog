@@ -1,0 +1,3 @@
+installed_at 2026-12-26T02:03:32Z
+anacron	2.3-45ubuntu1	installed	pkgfind-lab <lab@example.invalid>
+	

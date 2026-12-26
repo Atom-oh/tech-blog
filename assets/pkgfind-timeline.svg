@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 336" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>제보부터 배포판 수정까지</title><desc>한국 시각. 12월 24일 16:59 제보 공개(보안 메일링 리스트). 12월 24일 23:33 Debian sid 수정판(2.3-53.1이 저장소에 보임), 제보 뒤 6시간 34분. 12월 25일 07:34 CVE 번호 공개(CVE-2026-159651), 제보 뒤 14시간 35분. 12월 25일 19:51 Ubuntu 26.10 수정판(2.3-50ubuntu1.1), 제보 뒤 26시간 52분. 제보부터 CVE 번호가 나올 때까지 14시간 35분은 CVE 번호로 찾을 수 없었음.</desc><rect width="960" height="336" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="40.0" font-size="21" fill="#262724" font-weight="bold" text-anchor="start">제보부터 배포판 수정까지</text>
+<text x="28.0" y="66.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">2026년, 한국 시각. 간격은 제보 시각부터</text>
+<rect x="90.0" y="88.0" width="412.4" height="34.0" rx="6" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="296.2" y="111.0" font-size="16.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">CVE 번호 없이 이름과 버전으로 찾아야 하는 14시간 35분</text>
+<path d="M90.0 146H850.0" stroke="#262724" stroke-width="3"/>
+<path d="M90.0 146L125 196" stroke="#a03c1c" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="90.0" cy="146" r="9" fill="#a03c1c" stroke="#faf9f6" stroke-width="3"/>
+<rect x="20.0" y="196.0" width="221.0" height="122.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="222.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">12월 24일 16:59</text>
+<text x="34.0" y="248.0" font-size="17.5" fill="#a03c1c" font-weight="bold" text-anchor="start">제보 공개</text>
+<text x="34.0" y="273.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">보안 메일링 리스트</text>
+<text x="34.0" y="301.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">시작</text>
+<path d="M275.8 146L358 196" stroke="#2f5f51" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="275.8" cy="146" r="9" fill="#2f5f51" stroke="#faf9f6" stroke-width="3"/>
+<rect x="253.0" y="196.0" width="221.0" height="122.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="267.0" y="222.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">12월 24일 23:33</text>
+<text x="267.0" y="248.0" font-size="17.5" fill="#2f5f51" font-weight="bold" text-anchor="start">Debian sid 수정판</text>
+<text x="267.0" y="273.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">2.3-53.1이 저장소에 보임</text>
+<text x="267.0" y="301.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">+6시간 34분</text>
+<path d="M502.4 146L591 196" stroke="#7a5a00" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="502.4" cy="146" r="9" fill="#7a5a00" stroke="#faf9f6" stroke-width="3"/>
+<rect x="486.0" y="196.0" width="221.0" height="122.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="500.0" y="222.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">12월 25일 07:34</text>
+<text x="500.0" y="248.0" font-size="17.5" fill="#7a5a00" font-weight="bold" text-anchor="start">CVE 번호 공개</text>
+<text x="500.0" y="273.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">CVE-2026-159651</text>
+<text x="500.0" y="301.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">+14시간 35분</text>
+<path d="M850.0 146L824 196" stroke="#2f5f51" stroke-width="2" stroke-dasharray="4 4"/>
+<circle cx="850.0" cy="146" r="9" fill="#2f5f51" stroke="#faf9f6" stroke-width="3"/>
+<rect x="719.0" y="196.0" width="221.0" height="122.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="733.0" y="222.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">12월 25일 19:51</text>
+<text x="733.0" y="248.0" font-size="17.5" fill="#2f5f51" font-weight="bold" text-anchor="start">Ubuntu 26.10 수정판</text>
+<text x="733.0" y="273.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">2.3-50ubuntu1.1</text>
+<text x="733.0" y="301.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">+26시간 52분</text>
+</svg>

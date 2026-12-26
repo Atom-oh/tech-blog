@@ -1,0 +1,48 @@
+있음      server <S7> (pkgfind-lab-S7)  anacron 2.3-50 · 2026-12-26T02:19:33Z 수집 · 지금 stopped
+있음      server <S3> (pkgfind-lab-S3)  anacron 2.3-46 · 2026-12-26T02:19:39Z 수집
+있음      server <S1> (pkgfind-lab-S1)  anacron 2.3-50ubuntu1 · 2026-12-26T02:19:33Z 수집
+있음      server <S4> (pkgfind-lab-S4)  anacron 2.3-53 · 2026-12-26T02:19:46Z 수집
+확인 불가 server <S9> (pkgfind-lab-S9)  SSM Inventory 목록이 없음, SSM에 등록되지 않은 서버
+확인 불가 server <S8> (pkgfind-lab-S8)  목록에 없음 · 2026-12-26T01:49:25Z 수집. 그 뒤 꺼져서 지금 상태를 모름
+없음      server <S2> (pkgfind-lab-S2)  anacron 2.3-50ubuntu1.1은 범위 밖 · 2026-12-26T02:20:01Z 수집
+없음      server <S6> (pkgfind-lab-S6)  목록에 없음 · 2026-12-26T02:28:40Z 수집
+없음      server <S5> (pkgfind-lab-S5)  anacron 2.3-45ubuntu1은 범위 밖 · 2026-12-26T02:24:19Z 수집
+있음      image  pkgfind-lab/i12@sha256:b8dc57928be6 [1.0]  anacron 2.3-50
+있음      image  pkgfind-lab/i13@sha256:27346884af1a [amd64]  anacron 2.3-53
+있음      image  pkgfind-lab/i13@sha256:c69528184928 [arm64]  anacron 2.3-53
+있음      image  pkgfind-lab/i13@sha256:ea4060a62b99 [1.0]  anacron 2.3-53 · 멀티 플랫폼 2개
+있음      image  pkgfind-lab/i1@sha256:1116f76c8cd7 [1.0]  anacron 2.3-53
+있음      image  pkgfind-lab/i2@sha256:8e03e2cabe34 [1.0]  anacron 2.3-50ubuntu1
+있음      image  pkgfind-lab/moved@sha256:e90320f8915f [태그 없음]  anacron 2.3-50
+있음      image  pkgfind-lab/sametag@sha256:c13b5a4ba5b3 [태그 없음]  anacron 2.3-50
+확인 불가 image  pkgfind-lab/i10@sha256:c439a8ce6b11 [1.0]  /usr/sbin/anacron 파일은 있지만 어느 패키지의 것인지 기록이 없음
+확인 불가 image  pkgfind-lab/i11@sha256:421675733d90 [1.0]  /usr/sbin/anacron 파일은 있지만 어느 패키지의 것인지 기록이 없음
+없음      image  pkgfind-lab/i3@sha256:f69eec7bf940 [1.0]  anacron 2.3-50ubuntu1.1은 범위 밖
+없음      image  pkgfind-lab/i4@sha256:21c2b2f4be3b [1.0]  anacron 2.3-43은 범위 밖
+없음      image  pkgfind-lab/i5@sha256:4072e2fd9f27 [1.0]  목록에 없음
+없음      image  pkgfind-lab/moved@sha256:86f0cd4a96f3 [stable]  목록에 없음
+없음      image  pkgfind-lab/sametag@sha256:41954f6108c6 [1.0]  목록에 없음
+있음      pod    pkgfind/i1/app  anacron 2.3-53
+있음      pod    pkgfind/i13/app  anacron 2.3-53 · 멀티 플랫폼 2개
+있음      pod    pkgfind/i2/app  anacron 2.3-50ubuntu1
+있음      pod    pkgfind/i6/app  anacron 2.3-50
+있음      pod    pkgfind/i8/app  anacron 2.3-50
+확인 불가 pod    pkgfind/i10/app  /usr/sbin/anacron 파일은 있지만 어느 패키지의 것인지 기록이 없음
+확인 불가 pod    pkgfind/i11/app  /usr/sbin/anacron 파일은 있지만 어느 패키지의 것인지 기록이 없음
+없음      pod    amazon-guardduty/aws-guardduty-agent-c5spp/aws-guardduty-agent  목록에 없음
+없음      pod    amazon-guardduty/aws-guardduty-agent-fr9sq/aws-guardduty-agent  목록에 없음
+없음      pod    kube-system/aws-node-42zkf/aws-eks-nodeagent  목록에 없음
+없음      pod    kube-system/aws-node-42zkf/aws-node  목록에 없음
+없음      pod    kube-system/aws-node-42zkf/aws-vpc-cni-init  목록에 없음
+없음      pod    kube-system/aws-node-f658b/aws-eks-nodeagent  목록에 없음
+없음      pod    kube-system/aws-node-f658b/aws-node  목록에 없음
+없음      pod    kube-system/aws-node-f658b/aws-vpc-cni-init  목록에 없음
+없음      pod    kube-system/kube-proxy-5z65b/kube-proxy  목록에 없음
+없음      pod    kube-system/kube-proxy-czd26/kube-proxy  목록에 없음
+없음      pod    pkgfind/i3/app  anacron 2.3-50ubuntu1.1은 범위 밖
+없음      pod    pkgfind/i4/app  anacron 2.3-43은 범위 밖
+없음      pod    pkgfind/i5/app  목록에 없음
+없음      pod    pkgfind/i9/app  목록에 없음
+
+있음 17 · 확인 불가 6 · 없음 22
+서버의 '없음'은 적힌 수집 시각의 상태입니다. 그 뒤에 설치한 것은 다음 수집 전까지 보이지 않습니다.

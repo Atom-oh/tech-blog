@@ -1,0 +1,5 @@
+2.3-50 pkgfind-lab <lab@example.invalid>
+2026-12-26 01:53:47 status half-installed anacron:all 2.3-50
+2026-12-26 01:53:47 status installed anacron:all 2.3-50
+Sat Dec 26 01:54:01 UTC 2026
+	

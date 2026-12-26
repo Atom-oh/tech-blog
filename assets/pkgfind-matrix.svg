@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1178" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>방법과 함정별 결과</title><desc>S1 Ubuntu 26.10, 영향 버전: Run Command 찾음, Inventory 찾음, Inspector SBOM 볼 수 없음. S2 Ubuntu 26.10, 수정판: Run Command 없음 맞음, Inventory 없음 맞음, Inspector SBOM 볼 수 없음. S3 Ubuntu 24.04, 첫 영향 버전: Run Command 찾음, Inventory 찾음, Inspector SBOM 찾음. S4 Debian 13, 끝 영향 버전: Run Command 찾음, Inventory 찾음, Inspector SBOM 찾음. S5 Ubuntu 26.04, 안전한 버전: Run Command 없음 맞음, Inventory 없음 맞음, Inspector SBOM 없음 맞음. S6 cronie-anacron, 이름만 비슷: Run Command 없음 맞음, Inventory 없음 맞음, Inspector SBOM 없음 맞음. S7 목록 수집 뒤 꺼진 서버: Run Command 볼 수 없음, Inventory 찾음, Inspector SBOM 볼 수 없음. S8 설치 직후 꺼진 서버: Run Command 볼 수 없음, Inventory 놓침, Inspector SBOM 볼 수 없음. S9 SSM Agent가 없는 서버: Run Command 볼 수 없음, Inventory 볼 수 없음, Inspector SBOM 4회째부터 찾음. I1 Debian sid, 영향 버전: Inspector SBOM 볼 수 없음, Syft 찾음, Pod imageID 찾음. I2 Ubuntu 26.10, 영향 버전: Inspector SBOM 볼 수 없음, Syft 찾음, Pod imageID 찾음. I3 Ubuntu 26.10, 수정판: Inspector SBOM 볼 수 없음, Syft 없음 맞음, Pod imageID 없음 맞음. I4 Debian 13, 안전한 버전: Inspector SBOM 없음 맞음, Syft 없음 맞음, Pod imageID 없음 맞음. I5 cronie-anacron, 이름만 비슷: Inspector SBOM 없음 맞음, Syft 없음 맞음, Pod imageID 없음 맞음. I6 실행 중, 태그가 옮겨 감: Inspector SBOM 찾음, Syft 찾음, Pod imageID 찾음. I7 I6의 태그를 물려받음: Inspector SBOM 없음 맞음, Syft 없음 맞음, Pod imageID 실행 안 함. I8 같은 태그, 영향 버전: Inspector SBOM 찾음, Syft 찾음, Pod imageID 찾음. I9 같은 태그, 패키지 없음: Inspector SBOM 없음 맞음, Syft 없음 맞음, Pod imageID 없음 맞음. I10 파일만 복사, DB 있음: Inspector SBOM 놓침, Syft 놓침, Pod imageID 놓침. I11 파일만 복사, DB 없음: Inspector SBOM 놓침, Syft 볼 수 없음, Pod imageID 볼 수 없음. I12 ECR에만 있고 실행 안 함: Inspector SBOM 찾음, Syft 찾음, Pod imageID 실행 안 함. I13 멀티 아키텍처, 영향 버전: Inspector SBOM 볼 수 없음, Syft 찾음, Pod imageID 찾음.</desc><rect width="960" height="1178" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="40.0" font-size="21" fill="#262724" font-weight="bold" text-anchor="start">방법과 함정별 결과</text>
+<text x="28.0" y="66.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">초록 = 찾음, 회색 = 없는 것을 없다고 답함, 빨강 = 놓침, 노랑 = 목록 자체를 볼 수 없음</text>
+<text x="28.0" y="110.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">서버 9대</text>
+<text x="488.0" y="110.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">Run Command</text>
+<text x="644.0" y="110.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">Inventory</text>
+<text x="800.0" y="110.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">Inspector SBOM</text>
+<rect x="20.0" y="122.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="148.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">S1</text>
+<text x="78.0" y="148.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">Ubuntu 26.10, 영향 버전</text>
+<rect x="415.0" y="126.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="488.0" y="147.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="571.0" y="126.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="644.0" y="147.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="727.0" y="126.0" width="146.0" height="32.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="800.0" y="147.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">볼 수 없음</text>
+<rect x="20.0" y="167.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="193.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">S2</text>
+<text x="78.0" y="193.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">Ubuntu 26.10, 수정판</text>
+<rect x="415.0" y="171.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="488.0" y="192.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="571.0" y="171.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="644.0" y="192.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="727.0" y="171.0" width="146.0" height="32.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="800.0" y="192.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">볼 수 없음</text>
+<rect x="20.0" y="212.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="238.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">S3</text>
+<text x="78.0" y="238.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">Ubuntu 24.04, 첫 영향 버전</text>
+<rect x="415.0" y="216.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="488.0" y="237.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="571.0" y="216.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="644.0" y="237.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="727.0" y="216.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="800.0" y="237.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="20.0" y="257.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="283.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">S4</text>
+<text x="78.0" y="283.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">Debian 13, 끝 영향 버전</text>
+<rect x="415.0" y="261.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="488.0" y="282.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="571.0" y="261.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="644.0" y="282.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="727.0" y="261.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="800.0" y="282.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="20.0" y="302.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="328.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">S5</text>
+<text x="78.0" y="328.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">Ubuntu 26.04, 안전한 버전</text>
+<rect x="415.0" y="306.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="488.0" y="327.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="571.0" y="306.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="644.0" y="327.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="727.0" y="306.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="800.0" y="327.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="20.0" y="347.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="373.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">S6</text>
+<text x="78.0" y="373.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">cronie-anacron, 이름만 비슷</text>
+<rect x="415.0" y="351.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="488.0" y="372.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="571.0" y="351.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="644.0" y="372.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="727.0" y="351.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="800.0" y="372.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="20.0" y="392.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="418.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">S7</text>
+<text x="78.0" y="418.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">목록 수집 뒤 꺼진 서버</text>
+<rect x="415.0" y="396.0" width="146.0" height="32.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="488.0" y="417.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">볼 수 없음</text>
+<rect x="571.0" y="396.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="644.0" y="417.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="727.0" y="396.0" width="146.0" height="32.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="800.0" y="417.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">볼 수 없음</text>
+<rect x="20.0" y="437.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="463.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">S8</text>
+<text x="78.0" y="463.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">설치 직후 꺼진 서버</text>
+<rect x="415.0" y="441.0" width="146.0" height="32.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="488.0" y="462.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">볼 수 없음</text>
+<rect x="571.0" y="441.0" width="146.0" height="32.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="644.0" y="462.8" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="727.0" y="441.0" width="146.0" height="32.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="800.0" y="462.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">볼 수 없음</text>
+<rect x="20.0" y="482.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="508.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">S9</text>
+<text x="78.0" y="508.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">SSM Agent가 없는 서버</text>
+<rect x="415.0" y="486.0" width="146.0" height="32.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="488.0" y="507.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">볼 수 없음</text>
+<rect x="571.0" y="486.0" width="146.0" height="32.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="644.0" y="507.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">볼 수 없음</text>
+<rect x="727.0" y="486.0" width="146.0" height="32.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="800.0" y="507.4" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="middle">4회째부터 찾음</text>
+<text x="28.0" y="565.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">이미지 13개</text>
+<text x="488.0" y="565.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">Inspector SBOM</text>
+<text x="644.0" y="565.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">Syft</text>
+<text x="800.0" y="565.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">Pod imageID</text>
+<rect x="20.0" y="577.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="603.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">I1</text>
+<text x="78.0" y="603.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">Debian sid, 영향 버전</text>
+<rect x="415.0" y="581.0" width="146.0" height="32.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="488.0" y="602.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">볼 수 없음</text>
+<rect x="571.0" y="581.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="644.0" y="602.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="727.0" y="581.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="800.0" y="602.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="20.0" y="622.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="648.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">I2</text>
+<text x="78.0" y="648.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">Ubuntu 26.10, 영향 버전</text>
+<rect x="415.0" y="626.0" width="146.0" height="32.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="488.0" y="647.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">볼 수 없음</text>
+<rect x="571.0" y="626.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="644.0" y="647.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="727.0" y="626.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="800.0" y="647.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="20.0" y="667.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="693.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">I3</text>
+<text x="78.0" y="693.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">Ubuntu 26.10, 수정판</text>
+<rect x="415.0" y="671.0" width="146.0" height="32.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="488.0" y="692.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">볼 수 없음</text>
+<rect x="571.0" y="671.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="644.0" y="692.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="727.0" y="671.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="800.0" y="692.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="20.0" y="712.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="738.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">I4</text>
+<text x="78.0" y="738.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">Debian 13, 안전한 버전</text>
+<rect x="415.0" y="716.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="488.0" y="737.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="571.0" y="716.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="644.0" y="737.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="727.0" y="716.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="800.0" y="737.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="20.0" y="757.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="783.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">I5</text>
+<text x="78.0" y="783.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">cronie-anacron, 이름만 비슷</text>
+<rect x="415.0" y="761.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="488.0" y="782.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="571.0" y="761.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="644.0" y="782.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="727.0" y="761.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="800.0" y="782.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="20.0" y="802.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="828.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">I6</text>
+<text x="78.0" y="828.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">실행 중, 태그가 옮겨 감</text>
+<rect x="415.0" y="806.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="488.0" y="827.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="571.0" y="806.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="644.0" y="827.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="727.0" y="806.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="800.0" y="827.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="20.0" y="847.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="873.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">I7</text>
+<text x="78.0" y="873.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">I6의 태그를 물려받음</text>
+<rect x="415.0" y="851.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="488.0" y="872.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="571.0" y="851.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="644.0" y="872.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<text x="800.0" y="872.8" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">실행 안 함</text>
+<rect x="20.0" y="892.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="918.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">I8</text>
+<text x="78.0" y="918.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">같은 태그, 영향 버전</text>
+<rect x="415.0" y="896.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="488.0" y="917.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="571.0" y="896.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="644.0" y="917.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="727.0" y="896.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="800.0" y="917.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="20.0" y="937.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="963.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">I9</text>
+<text x="78.0" y="963.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">같은 태그, 패키지 없음</text>
+<rect x="415.0" y="941.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="488.0" y="962.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="571.0" y="941.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="644.0" y="962.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="727.0" y="941.0" width="146.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="800.0" y="962.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">없음 맞음</text>
+<rect x="20.0" y="982.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="1008.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">I10</text>
+<text x="78.0" y="1008.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">파일만 복사, DB 있음</text>
+<rect x="415.0" y="986.0" width="146.0" height="32.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="488.0" y="1007.8" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="571.0" y="986.0" width="146.0" height="32.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="644.0" y="1007.8" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="727.0" y="986.0" width="146.0" height="32.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="800.0" y="1007.8" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="20.0" y="1027.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="1053.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">I11</text>
+<text x="78.0" y="1053.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">파일만 복사, DB 없음</text>
+<rect x="415.0" y="1031.0" width="146.0" height="32.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="488.0" y="1052.8" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">놓침</text>
+<rect x="571.0" y="1031.0" width="146.0" height="32.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="644.0" y="1052.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">볼 수 없음</text>
+<rect x="727.0" y="1031.0" width="146.0" height="32.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="800.0" y="1052.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">볼 수 없음</text>
+<rect x="20.0" y="1072.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="1098.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">I12</text>
+<text x="78.0" y="1098.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">ECR에만 있고 실행 안 함</text>
+<rect x="415.0" y="1076.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="488.0" y="1097.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="571.0" y="1076.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="644.0" y="1097.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<text x="800.0" y="1097.8" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">실행 안 함</text>
+<rect x="20.0" y="1117.0" width="920.0" height="40.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="1143.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">I13</text>
+<text x="78.0" y="1143.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">멀티 아키텍처, 영향 버전</text>
+<rect x="415.0" y="1121.0" width="146.0" height="32.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="488.0" y="1142.8" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">볼 수 없음</text>
+<rect x="571.0" y="1121.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="644.0" y="1142.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+<rect x="727.0" y="1121.0" width="146.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="800.0" y="1142.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">찾음</text>
+</svg>
