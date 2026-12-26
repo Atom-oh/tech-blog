@@ -2160,6 +2160,11 @@
  },
  "cost": {
   "haiku": {
+   "dept-breakeven-calls": 90,
+   "dept+all 10%": 0.24,
+   "dept+all 30%": 0.41,
+   "dept+search-20 10%": 0.18,
+   "dept+search-20 30%": 0.22,
    "all": 8.06,
    "dept": 1.63,
    "search-20": 0.18,
@@ -2169,6 +2174,11 @@
    "dept-cache": 0.16
   },
   "sonnet": {
+   "dept-breakeven-calls": 20,
+   "dept+all 10%": 2.44,
+   "dept+all 30%": 4.05,
+   "dept+search-20 10%": 2.0,
+   "dept+search-20 30%": 2.74,
    "all": 161.26,
    "dept": 32.62,
    "search-20": 3.68,

@@ -138,8 +138,15 @@ def model_result(rows, family, questions):
 
 def list_cost(model, cond):
     """질문 1,000개에 목록을 읽히는 입력 비용(달러). 답(출력)과 캐시를 처음 쓰는 비용은 뺀다."""
-    p = b.PRICES[model]
-    return {**{c: round(cond[c]["tokens"] * p[0] / 1000, 2) for c in ("all", "dept", "search-20", "search-5")},
+    p, t = b.PRICES[model], {c: cond[c]["tokens"] for c in ("all", "dept", "search-20")}
+    # 캐시를 한 번 쓰는 비용까지 넣어, 역할 목록이 검색 20개보다 싸지는 호출 수
+    calls = 1
+    while t["dept"] * (p[1] + (calls - 1) * p[2]) >= calls * t["search-20"] * p[0]:
+        calls += 1
+    # 역할 목록 뒤에 다른 부서 일의 비율(10%, 30%)만큼 한 번 더 물을 때. 캐시는 살아 있다고 본다
+    again = {f"dept+{c} {x}%": round((t["dept"] * p[2] + x / 100 * t[c] * r) / 1000, 2)
+             for c, r in (("all", p[2]), ("search-20", p[0])) for x in (10, 30)}
+    return {"dept-breakeven-calls": calls, **again, **{c: round(cond[c]["tokens"] * p[0] / 1000, 2) for c in ("all", "dept", "search-20", "search-5")},
             **{"dept-write": round(cond["dept"]["tokens"] * p[1] / 1e6, 5)},
             **{c + "-cache": round(cond[c]["tokens"] * p[2] / 1000, 2) for c in ("all", "dept")}}
 

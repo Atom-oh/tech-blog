@@ -1,4 +1,4 @@
-2026-12-26, assets/data/agent-skill-count에서 실행
+2026-12-26, assets/data/agent-skill-count에서 실행. 새로 복제한 폴더에서 돌렸고, 앞선 실행의 캐시가 남아 있어 처음보다 싸다
 
 $ python3 scripts/skillcheck.py --skills skills.jsonl --questions example-questions.tsv --dry-run
 스킬 1000개, 질문 20개(없음이 정답 4개), jp.anthropic.claude-haiku-5-5
