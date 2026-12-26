@@ -51,7 +51,7 @@ def shelf(x, y, w, h, n, full, tone, cols):
 
 def m(c, k, w="median"): return C[c][k][w] if C.get(c, {}).get(k) else None
 def ms(v): return f"{v / 1000:.1f}초" if v >= 1000 else f"{v:.0f}ms" if v >= 10 else f"{v:.1f}ms"
-def pct(v): return f"{100 * v:.0f}%" if v < .995 else f"{math.floor(1000 * v) / 10:g}%"
+def pct(v): return f"{100 * v:.0f}%" if v < .995 or v == 1 else f"{min(round(100 * v, 1), 99.9):g}%"
 def sec(v): return f"{v:.1f}초" if v < 10 and v % 1 else f"{v:.0f}초"
 def both(name, wide, narrow, T, D):
     b, h = wide(); save(f"{name}.svg", 960, h, T, D, [t(28, 42, T, 22, INK, "bold"), *b])
@@ -62,7 +62,7 @@ def both(name, wide, narrow, T, D):
 def split():
     rows = [("off", "CCM 끔", NO), ("on", "CCM 켬", OK)]; top = max(m(c, "outage") + m(c, "p50_slow_s") for c, *_ in rows)
     T = "DB가 돌아온 뒤에 남는 시간"
-    D = "장애 조치 뒤의 시간을 둘로 나눈 막대. " + " ".join(f"{n}: 쓰기가 끊긴 시간 {m(c, 'outage'):.1f}초, 쓰기가 돌아온 뒤 p50이 평소 수준이 될 때까지 {sec(m(c, 'back_p99'))}." for c, n, _ in rows) + f" 조건마다 {C['off']['n']}회의 중앙값."
+    D = "장애 조치 뒤의 시간을 둘로 나눈 막대. " + " ".join(f"{n}: 쓰기가 끊긴 시간 {m(c, 'outage'):.1f}초, 쓰기가 돌아온 뒤 p50이 평소 수준이 될 때까지 {sec(m(c, 'p50_slow_s'))}." for c, n, _ in rows) + f" 조건마다 {C['off']['n']}회의 중앙값."
     def draw(x0, w, y, gap, bar, head, small, lab):
         b = []; k = (w - 4) / top
         for i, (c, n, tone) in enumerate(rows):
@@ -77,7 +77,7 @@ def split():
 
 # ---- 2. CCM이 하는 일
 def ccm():
-    T, D = "CCM이 켜졌을 때 오가는 것", ("라이터의 캐시는 자주 쓰는 페이지로 차 있고 리더의 캐시는 비어 있다. 1. 리더가 이미 가진 페이지의 요약을 라이터에 보낸다. "
+    T, D = "CCM이 켜졌을 때 오가는 것", ("라이터의 캐시는 자주 쓰는 페이지로 차 있고 리더의 캐시는 절반쯤 차 있다. 1. 리더가 이미 가진 페이지의 요약을 라이터에 보낸다. "
         "2. 라이터가 리더에 없는 페이지 가운데 자주 쓴 것의 주소만 보낸다. 3. 리더가 그 페이지를 저장소에서 직접 읽어 캐시에 올린다. 이 일을 되풀이한다.")
     def wide():
         b = [box(24, 66, 270, 236, PANEL), box(666, 66, 270, 236, PANEL)]
