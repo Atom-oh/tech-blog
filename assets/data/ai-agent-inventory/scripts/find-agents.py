@@ -9,7 +9,7 @@ caller to a Lambda function or an AgentCore Runtime, and compares it with the re
 Does not see: calls through bedrock-mantle (data events), models outside AWS, agents that made no call in the window,
 other Regions and accounts. A caller is not proof of an agent, and no row is not proof that there is none.
 Needs boto3 1.45 or newer for --registry-id."""
-import argparse, collections, datetime, json, sys, time
+import argparse, collections, datetime, json, re, sys, time
 
 CALLS = ("Converse", "ConverseStream", "InvokeModel", "InvokeModelWithResponseStream")
 UTC = datetime.timezone.utc
@@ -36,6 +36,20 @@ def person(e):
     role, session = caller(e); return session or role.rsplit("/", 1)[-1]
 
 
+# Only the call that made the resource itself. CreateFunctionUrlConfig, CreateAgentRuntimeEndpoint and CreateGatewayTarget add to one that is already there.
+MADE = {":function:": r"CreateFunction(\d{8}(v\d+)?)?", ":runtime/": "CreateAgentRuntime", ":gateway/": "CreateGateway"}
+def creator(events, arn):
+    """Whoever made this resource last (a name can be used again after a delete), or "" when the record is gone."""
+    name = next((v for k, v in MADE.items() if k in arn), None)
+    made = [e for e in events if name and re.fullmatch(name, e["eventName"]) and not e.get("errorCode")]
+    return person(max(made, key=lambda e: e["eventTime"])) if made else ""
+
+
+def owner(arns, registry, tags):
+    """The owner written in the registry comes first, then the Owner tag of the resource. Both are {ARN: owner}."""
+    return next((d[a] for d in (registry, tags) for a in arns if d.get(a)), "")
+
+
 def left(made, arns, leavers):
     """None (unknown) unless the creator of every resource in the row was found."""
     if leavers & set(made.values()): return True
@@ -50,10 +64,17 @@ def group(events, prefix=""):
         if not role.startswith(prefix): continue          # dropped here, never stored or counted
         scope = e["userIdentity"].get("inScopeOf") or {}; function = scope.get("credentialsIssuedTo", "") if scope.get("issuerType") == "AWS::Lambda::Function" else ""
         issued = e["userIdentity"].get("sessionContext", {}).get("attributes", {}).get("creationDate", "")
-        g = out.setdefault((role, session, function, issued), {"role": role, "session": session, "function": function, "issued": issued, "calls": 0, "models": set(), "first": e["eventTime"], "last": e["eventTime"]})
+        g = out.setdefault((role, session, function, issued), {"role": role, "role_arn": e["userIdentity"].get("sessionContext", {}).get("sessionIssuer", {}).get("arn", ""), "session": session, "function": function, "issued": issued, "calls": 0, "models": set(), "first": e["eventTime"], "last": e["eventTime"]})
         g["calls"] += 1; g["models"].add((e.get("requestParameters") or {}).get("modelId", "?").rsplit("/", 1)[-1])
         g["first"], g["last"] = min(g["first"], e["eventTime"]), max(g["last"], e["eventTime"])
     return out
+
+
+def to_trace(callers, runtimes):
+    """{role: ARN} whose AssumeRole events are worth reading: roles of today's runtimes, and roles used by sessions named the way AgentCore
+    names them, whose runtime may be deleted. The name only picks what to read; the AssumeRole event decides."""
+    now = {r["role"] for r in runtimes}
+    return {g["role"]: g["role_arn"] for g in callers.values() if g["role_arn"] and not g["function"] and (g["role"] in now or g["session"].startswith("AgentCore-"))}
 
 
 def attach(callers, runtimes, runtime_sessions):
@@ -118,8 +139,8 @@ def main():
             role = ac.get_agent_runtime(agentRuntimeId=r["agentRuntimeId"])["roleArn"].rsplit("/", 1)[1]
             if role in roles: runtimes.append({"name": r["agentRuntimeName"], "arn": r["agentRuntimeArn"], "role": role})
     issued = set()
-    for role in {r["role"] for r in runtimes}:          # credentials last an hour, so look a little before the window too
-        for e in lookup(ct, "ResourceName", iam.get_role(RoleName=role)["Role"]["Arn"], start - datetime.timedelta(minutes=65), end):
+    for role, role_arn in to_trace(callers, runtimes).items():          # credentials last an hour, so look a little before the window too
+        for e in lookup(ct, "ResourceName", role_arn, start - datetime.timedelta(minutes=65), end):
             if e["eventName"] == "AssumeRole" and e["userIdentity"].get("invokedBy") == "bedrock-agentcore.amazonaws.com": issued.add((role, e["requestParameters"]["roleSessionName"], e["eventTime"]))
         time.sleep(.55)
     records, owners, by_hand = None, {}, set()
@@ -128,15 +149,16 @@ def main():
         records, owners, by_hand = sources(reg.get_registry_record(registryId=a.registry_id, recordId=r["recordId"]) for p in reg.get_paginator("list_registry_records").paginate(registryId=a.registry_id) for r in p["registryRecords"])
     rows = compare(attach(callers, runtimes, issued), records, by_hand); leavers = set(open(a.leavers).read().split()) if a.leavers else set()
     for r in rows:
-        r["owner"], made_by = "", {}
+        tagged, made_by = {}, {}
         for arn in r["arns"]:
             try: tags = fn.list_tags(Resource=arn)["Tags"] if ":function:" in arn else ac.list_tags_for_resource(resourceArn=arn)["tags"] if ":bedrock-agentcore:" in arn else {}
             except ClientError as e: tags = {}; print(f"태그를 읽지 못함: {r['name']} ({e.response['Error']['Code']})", file=sys.stderr)
-            r["owner"] = r["owner"] or ("" if arn in by_hand else owners.get(arn)) or tags.get("Owner", "") or owners.get(arn, "")
+            tagged[arn] = tags.get("Owner", "")
             key = arn.rsplit(":", 1)[1] if ":function:" in arn else arn
-            made = [e for e in lookup(ct, "ResourceName", key) if e["eventName"].startswith(("CreateFunction", "CreateAgentRuntime", "CreateGateway")) and not e.get("errorCode")]
-            if made: made_by[arn] = person(max(made, key=lambda e: e["eventTime"]))
+            who = creator(lookup(ct, "ResourceName", key), arn)
+            if who: made_by[arn] = who
             time.sleep(.55)
+        r["owner"] = owner(r["arns"], owners, tagged)
         if not r["arns"] and r["role"]:
             try: r["owner"] = {t["Key"]: t["Value"] for t in iam.list_role_tags(RoleName=r["role"])["Tags"]}.get("Owner", "")
             except ClientError: pass

@@ -1,4 +1,4 @@
 $ aws cloudtrail lookup-events --region ap-northeast-1 \
   --lookup-attributes AttributeKey=ResourceName,AttributeValue=re-09-minutes \
-  --query "Events[?starts_with(EventName, 'CreateFunction')].[EventTime, EventName, Username]" --output text
+  --query "Events[?contains(['CreateFunction', 'CreateFunction20150331'], EventName)].[EventTime, EventName, Username]" --output text
 2026-12-26T08:38:31+00:00	CreateFunction20150331	dev-choi

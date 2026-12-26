@@ -71,7 +71,7 @@ re:Invent 2026의 SEC398 발표도 앞부분에서 비슷한 예를 듭니다. �
 <figure class="diagram" id="fig-matrix">
   <a href="/assets/agent-inventory-matrix.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/agent-inventory-matrix-mobile.svg" width="360" height="1263">
-    <img class="agent-inventory-figure" src="/assets/agent-inventory-matrix.svg" width="960" height="745" loading="lazy" alt="주문 도우미(AgentCore Runtime): 등록 목록 에이전트로 실림, 호출 기록 보임, 겹친 답 둘 다 있음. 보고서 작성(AgentCore Runtime): 등록 목록 에이전트로 실림, 호출 기록 보임, 겹친 답 둘 다 있음. 감사 도우미(AgentCore Runtime, 호출 없음): 등록 목록 에이전트로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 문의 분류(Lambda): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 회의록 정리(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 환불 도우미(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 야간 보고(서버의 cron 작업): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 분기 결산(Lambda, 호출 없음): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 검색 도우미(Lambda, bedrock-mantle): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 외부 모델 사용(Lambda, 가짜 외부 모델): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 도구 서버(MCP 서버, Runtime): 등록 목록 에이전트로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 도구 창구(AgentCore Gateway): 등록 목록 Gateway로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 번역 함수(Lambda, 모델 한 번 호출): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음.">
+    <img class="agent-inventory-figure" src="/assets/agent-inventory-matrix.svg" width="960" height="745" loading="lazy" alt="주문 도우미(AgentCore Runtime): 등록 목록 에이전트로 실림, 호출 기록 보임, 겹친 답 둘 다 있음. 보고서 작성(AgentCore Runtime): 등록 목록 에이전트로 실림, 호출 기록 보임, 겹친 답 둘 다 있음. 감사 도우미(AgentCore Runtime, 호출 없음): 등록 목록 에이전트로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 문의 분류(Lambda): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 회의록 정리(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 환불 도우미(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 야간 보고(서버의 cron 작업): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 분기 결산(Lambda, 호출 없음): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 검색 도우미(Lambda, bedrock-mantle): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 외부 모델 사용(Lambda, 가짜 외부 모델): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 도구 서버(MCP 서버, Runtime, 호출 없음): 등록 목록 에이전트로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 도구 창구(AgentCore Gateway, 호출 없음): 등록 목록 Gateway로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 번역 함수(Lambda, 모델 한 번 호출): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음.">
   </picture></a>
   <figcaption>"겹친 답"은 두 목록만 보고 나온 답입니다. 에이전트가 아닌 3개도 섞이므로 사람이 한 번 더 봐야 합니다. <a href="/assets/agent-inventory-matrix.svg">데스크톱 그림 확대</a> · <a href="/assets/agent-inventory-matrix-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -87,6 +87,8 @@ re:Invent 2026의 SEC398 발표도 앞부분에서 비슷한 예를 듭니다. �
 도구 서버     recordType: AGENT   serverProtocol: MCP   ← 도구인지 먼저 물어볼 것
 ```
 
+이 도구 서버는 실험에서 한 번도 부르지 않았고, 불러도 스스로 모델을 부르지 않습니다. 그래서 호출 기록이 "없음"입니다.
+
 <div class="callout"><strong>확인 문제 1</strong>등록 목록에서 도구 서버를 빼니 에이전트가 3개입니다. 보안팀에 "우리 회사의 에이전트는 3개"라고 답해도 될까요?
 <details><summary>답 보기</summary>안 됩니다. "등록 목록이 보는 종류 가운데 3개"입니다. 이 실험에서는 Lambda와 서버에서 도는 에이전트 7개가 그 밖에 있었습니다.</details></div>
 
@@ -98,7 +100,7 @@ re:Invent 2026의 SEC398 발표도 앞부분에서 비슷한 예를 듭니다. �
 | Runtime을 지운 뒤 등록 목록에서 사라짐 | 93초 (23~134), 5회 |
 | 모델을 부른 뒤 호출 기록에 보임 | 85초 (30~110), 7개씩 3회 |
 
-예외가 하나 있었습니다. **자동 발견을 켜기 전부터 있던 자원 3개는 켠 지 22분이 지나서야 한꺼번에 나타났습니다.** 켠 직후 목록이 비어 있다고 "에이전트가 없다"고 결론 내리면 안 됩니다. 한 번 켜서 본 값이라 다른 계정에서는 다를 수 있습니다. 시간은 모두 10초 간격으로 조회해 쟀습니다.
+예외가 하나 있었습니다. **자동 발견을 켜기 전부터 있던 자원 3개는 켠 지 22분이 지나서야 한꺼번에 나타났습니다.** 켠 직후 목록이 비어 있다고 "에이전트가 없다"고 결론 내리면 안 됩니다. 한 번 켜서 본 값이라 다른 계정에서는 다를 수 있습니다. 시간은 모두 조회할 때마다 10초를 쉬며 쟀습니다. 그래서 실제 간격은 조회에 걸린 시간만큼 10초보다 조금 더 깁니다.
 
 <h2 id="trace">4. 기록 한 줄에서 만든 사람까지</h2>
 
@@ -130,7 +132,7 @@ jq '{eventTime, eventName,
 ```text
 $ aws cloudtrail lookup-events --region ap-northeast-1 \
   --lookup-attributes AttributeKey=ResourceName,AttributeValue=re-09-minutes \
-  --query "Events[?starts_with(EventName, 'CreateFunction')].[EventTime, EventName, Username]" --output text
+  --query "Events[?contains(['CreateFunction', 'CreateFunction20150331'], EventName)].[EventTime, EventName, Username]" --output text
 2026-12-26T08:38:31+00:00   CreateFunction20150331   dev-choi
 ```
 
@@ -297,12 +299,12 @@ aws agent-registry-control quarantine-registered-workload --region ap-northeast-
 <figure class="diagram" id="fig-stop">
   <a href="/assets/agent-inventory-stop.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/agent-inventory-stop-mobile.svg" width="360" height="560">
-    <img class="agent-inventory-figure" src="/assets/agent-inventory-stop.svg" width="960" height="426" loading="lazy" alt="답하던 중인 응답: 세션만 멈추기 10초 뒤 끊김, 격리 82초 뒤 끊김. 뒤에서 하던 일: 세션만 멈추기 9초 뒤 멈춤, 격리 83초 뒤 멈춤. 같은 세션을 다시 부르면: 세션만 멈추기 바로 다시 답함, 격리 7초 뒤부터 거절. 새로 부르면: 세션만 멈추기 바로 답함, 격리 7초 뒤부터 거절. 격리하지 않은 옆 에이전트는 계속 답했다. 두 방법 모두 역할의 권한은 그대로 남는다.">
+    <img class="agent-inventory-figure" src="/assets/agent-inventory-stop.svg" width="960" height="426" loading="lazy" alt="답하던 중인 응답: 세션만 멈추기 10초 뒤 끊김, 격리 82초 뒤 끊김. 뒤에서 하던 일: 세션만 멈추기 9초 뒤 멈춤, 격리 83초 뒤 멈춤. 같은 세션을 다시 부르면: 세션만 멈추기 바로 다시 답함, 격리 7초 안에 거절. 새로 부르면: 세션만 멈추기 바로 답함, 격리 7초 안에 거절. 격리하지 않은 옆 에이전트는 계속 답했다. 두 방법 모두 역할의 권한은 그대로 남는다.">
   </picture></a>
-  <figcaption>5초마다 다시 불러 잰 값이라 거절이 시작된 때는 이보다 몇 초 빠를 수 있습니다. <a href="/assets/agent-inventory-stop.svg">데스크톱 그림 확대</a> · <a href="/assets/agent-inventory-stop-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>격리는 약 7초(6.5~7.2초) 간격으로 다시 불러 쟀습니다. 명령 직후에는 답했고 다음 확인에서 거절됐으니, 거절은 그 사이에 시작됐습니다. <a href="/assets/agent-inventory-stop.svg">데스크톱 그림 확대</a> · <a href="/assets/agent-inventory-stop-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-직접 만든 에이전트를 3회 격리했습니다. **새로 부르는 것은 7초 만에 거절됐지만, 이미 하던 일은 80초 넘게 이어졌습니다.** 레코드의 상태가 "격리됨"(`QUARANTINED`)으로 바뀌는 데는 265초(263~266)가 걸렸습니다. 풀고 나서는 7~13초 안에 다시 답했습니다. 옆에 둔 다른 에이전트는 한 번도 실패하지 않았습니다. [문서](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-quarantining-records.html)는 모든 호출자에게 적용되기까지 5분 넘게 걸릴 수 있다고 하니, 급할 때도 "눌렀으니 멈췄다"고 여기지 말고 확인하세요.
+직접 만든 에이전트를 3회 격리했습니다. **새로 부르는 것은 약 7초 안에 거절됐지만, 이미 하던 일은 80초 넘게 이어졌습니다.** 레코드의 상태가 "격리됨"(`QUARANTINED`)으로 바뀌는 데는 265초(263~266)가 걸렸습니다. 풀고 나서는 7~13초 안에 다시 답했습니다. 옆에 둔 다른 에이전트는 한 번도 실패하지 않았습니다. [문서](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-quarantining-records.html)는 모든 호출자에게 적용되기까지 5분 넘게 걸릴 수 있다고 하니, 급할 때도 "눌렀으니 멈췄다"고 여기지 말고 확인하세요.
 
 세션만 멈추는 명령(`StopRuntimeSession`)은 하던 일을 더 빨리 끊었습니다. 하지만 **같은 세션을 다시 부르자 곧바로 답했습니다.** 막는 명령이 아니라 끝내는 명령이기 때문입니다.
 
@@ -327,7 +329,7 @@ aws agent-registry-control quarantine-registered-workload --region ap-northeast-
 
 도쿄에서 잰 이유는 Agent Registry의 [지원 리전](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html)에 서울이 없기 때문입니다. 호출 기록 대조는 서울에서도 같은 방법으로 할 수 있지만 시험은 도쿄에서만 했습니다. 에이전트의 모델은 Amazon Nova 2 Lite와 gpt-oss-20b이고, AWS CLI 2.44.8과 boto3 1.45.8을 썼습니다. 오래된 CLI에는 `agent-registry-control` 명령이 없습니다.
 
-`find-agents.py`는 이 실험에 맞춰 제가 만든 것이라, 다른 계정에서도 빠짐없이 찾는다는 뜻은 아닙니다. 양방향 스트리밍이나 비동기 호출처럼 [데이터 이벤트](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html)로만 남는 호출은 보지 못합니다.
+`find-agents.py`는 이 실험에 맞춰 제가 만든 것이라, 다른 계정에서도 빠짐없이 찾는다는 뜻은 아닙니다. 이미 지운 Runtime은 이름을 찾지 않고 역할마다 한 건으로 묶습니다. 같은 역할을 쓰는 Runtime이 남아 있으면 그쪽 호출로 합쳐집니다. 양방향 스트리밍이나 비동기 호출처럼 [데이터 이벤트](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html)로만 남는 호출은 보지 못합니다.
 
 모든 호출 주소는 IAM 인증을 켰고, 끝난 뒤 만든 자원을 모두 지우고 조회로 확인했습니다([조회 결과](/assets/data/ai-agent-inventory/measured/teardown-check.json)). 비용은 **1달러 안팎**으로 추정합니다. Registry는 무료 사용량 안이었고 함께 생긴 Config 기록기는 요금이 없는 종류라, Runtime이 돈 시간과 모델 토큰을 공개 단가로 어림한 값입니다. 청구서로는 확인하지 않았습니다.
 
