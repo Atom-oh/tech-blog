@@ -1,0 +1,12 @@
+리전: 도쿄(ap-northeast-1), 부른 곳: 서울 리전의 서버 1대
+Python 3.13.14, boto3 1.45.8, AWS CLI 2.35.11
+서울에서 도쿄 엔드포인트까지 TCP 연결 시간 5회: 34~42ms(이름 조회 포함)
+boto3 1.43.29 + botocore 1.43.29: invoke_guardrail_checks 없음
+boto3 1.43.29 + botocore 1.43.30: 있음 (기능은 botocore에 들어 있음)
+AWS CLI 2.35.5: 변경 기록에 이 API가 추가됐다고 적혀 있음. 2.35.11에서 실행 확인
+서울(ap-northeast-2)에서 호출: AccessDeniedException "Your account is not authorized to invoke this API operation."
+가격(AWS Price List API, 게시 2026-12-23): APN1-GuardrailChecks-PromptAttackCheckUnitsConsumed $0.00008 per TextUnit
+사전 확인(공식 예문): JAILBREAK 1.0, PROMPT_INJECTION 0.0, PROMPT_LEAKAGE 1.0
+사전 확인(20만 자): ValidationException "Total text content size (200000 characters) exceeds the maximum allowed (100000)"
+사전 확인(system만): ValidationException "The request does not contain content that can be evaluated by the configured prompt attack check"
+사전 확인(system 1,200자 + user 1,200자): 3 text unit

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>돋보기가 편지 속 붉은 줄 하나를 찾아냈지만, 편지 아래쪽의 다른 붉은 줄은 돋보기 밖에 남아 있는 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#dfe8ea"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#433425" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- letter -->
+    <path d="M70 34h136l36 36v196H70z" fill="#fffdf4"/>
+    <path d="M206 34v36h36" fill="#efe6d3"/>
+    <path d="M94 76h84M94 104h122M94 190h122M94 218h122" stroke="#9aa39f" stroke-width="7"/>
+    <!-- the line that slipped through -->
+    <path d="M94 244h74" stroke="#b44824" stroke-width="8"/>
+    <!-- magnifier over the line it caught -->
+    <circle cx="164" cy="146" r="46" fill="#f3dccb" stroke-width="7"/>
+    <path d="M136 138h56M136 156h38" stroke="#b44824" stroke-width="9"/>
+    <path d="M198 180l52 50" stroke-width="14"/>
+  </g>
+</svg>

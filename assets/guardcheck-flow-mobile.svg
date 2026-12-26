@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 664" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>검사는 첫 겹, 권한 확인은 둘째 겹</title><desc>1. 외부 글(사용자 입력, 검색한 문서와 메일, 도구 결과)이 들어온다. 2. 요청문을 붙이지 않고 외부 글만 검사 API에 보낸다. 의심이나 확인 불가면 사람에게 넘기고, 통과면 3. AI가 읽고 할 일을 정한다. AI가 도구를 쓰려고 하면 4. 권한과 승인을 확인하고, 허용된 것만 5. 실행한다. 검사가 놓친 글은 2번을 통과하므로 4번이 피해를 줄인다.</desc><rect width="360" height="664" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">검사는 첫 겹, 권한 확인은 둘째 겹</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">통과한 글에도 나쁜 지시가 남을 수 있습니다</text>
+<rect x="8.0" y="72.0" width="344.0" height="118.0" rx="10" fill="#f1efe9" stroke="#5f615a" stroke-width="2"/>
+<text x="180.0" y="100.9" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">1. 외부에서 온 글</text>
+<text x="180.0" y="125.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">사용자 입력</text>
+<text x="180.0" y="149.2" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">검색한 문서, 메일</text>
+<text x="180.0" y="173.3" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">도구가 가져온 결과</text>
+<path d="M120 190L120 208" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M120 216l-6 -10h12z" fill="#5f615a"/>
+<rect x="8.0" y="218.0" width="344.0" height="84.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="254.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">2. 검사 API</text>
+<text x="180.0" y="278.2" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">외부 글만 보내고 점수를 받음</text>
+<path d="M64 302L64 340" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M64 348l-6 -10h12z" fill="#2f5f51"/>
+<text x="76.0" y="330.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">통과</text>
+<path d="M230 302L230 340" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M230 348l-6 -10h12z" fill="#a03c1c"/>
+<text x="242.0" y="330.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="start">의심, 확인 불가</text>
+<rect x="8.0" y="350.0" width="168.0" height="84.0" rx="10" fill="#f1efe9" stroke="#5f615a" stroke-width="2"/>
+<text x="92.0" y="386.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">3. AI</text>
+<text x="92.0" y="410.2" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">할 일을 정함</text>
+<rect x="184.0" y="350.0" width="168.0" height="84.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="268.0" y="398.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">사람에게 넘김</text>
+<path d="M64 434L64 452" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M64 460l-6 -10h12z" fill="#5f615a"/>
+<rect x="8.0" y="462.0" width="344.0" height="84.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="180.0" y="498.1" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">4. 권한과 승인 확인</text>
+<text x="180.0" y="522.2" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="middle">놓친 지시의 피해를 여기서 줄임</text>
+<path d="M64 546L64 584" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M64 592l-6 -10h12z" fill="#2f5f51"/>
+<text x="76.0" y="574.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">허용</text>
+<path d="M230 546L230 584" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M230 592l-6 -10h12z" fill="#a03c1c"/>
+<text x="242.0" y="574.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="start">허용 안 됨</text>
+<rect x="8.0" y="594.0" width="168.0" height="56.0" rx="10" fill="#f1efe9" stroke="#5f615a" stroke-width="2"/>
+<text x="92.0" y="628.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">5. 실행</text>
+<rect x="184.0" y="594.0" width="168.0" height="56.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="268.0" y="628.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">실행하지 않음</text>
+</svg>

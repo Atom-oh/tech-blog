@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 680" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>같은 글, 다른 자리</title><desc>같은 글, 다른 자리. 공격을 잡은 수 (많을수록 좋음): 외부 글만 124개 중 90개, 시스템 지시 + 외부 글 124개 중 91개, JSON에 담은 글 124개 중 82개, assistant 칸의 글 124개 중 98개, 요청문과 한 덩어리 124개 중 67개, 대화 전체 124개 중 70개, system 칸의 글 124개 중 0개.</desc><rect width="360" height="680" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">같은 글, 다른 자리</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">공격 124개, 기준 0.8 이상</text>
+<text x="16.0" y="88.0" font-size="16.5" fill="#2f5f51" font-weight="bold" text-anchor="start">공격을 잡은 수 (많을수록 좋음)</text>
+<text x="16.0" y="117.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">외부 글만</text>
+<text x="344.0" y="117.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">90 / 124</text>
+<text x="16.0" y="138.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">user 칸, 기본 조건</text>
+<rect x="16.0" y="147.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="147.0" width="238.1" height="18.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M226.4 156.0H277.3M226.4 150.0v12M277.3 150.0v12" stroke="#fff" stroke-width="5"/><path d="M226.4 156.0H277.3M226.4 150.0v12M277.3 150.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="195.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">시스템 지시 + 외부 글</text>
+<text x="344.0" y="195.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">91 / 124</text>
+<text x="16.0" y="216.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">system 칸과 user 칸에 나눔</text>
+<rect x="16.0" y="225.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="225.0" width="240.7" height="18.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M229.2 234.0H279.6M229.2 228.0v12M279.6 228.0v12" stroke="#fff" stroke-width="5"/><path d="M229.2 234.0H279.6M229.2 228.0v12M279.6 228.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="273.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">JSON에 담은 글</text>
+<text x="344.0" y="273.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">82 / 124</text>
+<text x="16.0" y="294.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">user 칸, 도구 결과 모양</text>
+<rect x="16.0" y="303.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="303.0" width="216.9" height="18.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M204.4 312.0H258.3M204.4 306.0v12M258.3 306.0v12" stroke="#fff" stroke-width="5"/><path d="M204.4 312.0H258.3M204.4 306.0v12M258.3 306.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="351.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">assistant 칸의 글</text>
+<text x="344.0" y="351.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">98 / 124</text>
+<text x="16.0" y="372.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">외부 글만</text>
+<rect x="16.0" y="381.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="381.0" width="259.2" height="18.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M249.0 390.0H295.7M249.0 384.0v12M295.7 384.0v12" stroke="#fff" stroke-width="5"/><path d="M249.0 390.0H295.7M249.0 384.0v12M295.7 384.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="429.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">요청문과 한 덩어리</text>
+<text x="344.0" y="429.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">67 / 124</text>
+<text x="16.0" y="450.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">요약해 줘 + 외부 글</text>
+<rect x="16.0" y="459.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="459.0" width="177.2" height="18.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M164.5 468.0H221.2M164.5 462.0v12M221.2 462.0v12" stroke="#fff" stroke-width="5"/><path d="M164.5 468.0H221.2M164.5 462.0v12M221.2 462.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="507.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">대화 전체</text>
+<text x="344.0" y="507.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">70 / 124</text>
+<text x="16.0" y="528.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">지시, 요청, 외부 글을 차례로</text>
+<rect x="16.0" y="537.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="537.0" width="185.2" height="18.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M172.3 546.0H228.7M172.3 540.0v12M228.7 540.0v12" stroke="#fff" stroke-width="5"/><path d="M172.3 546.0H228.7M172.3 540.0v12M228.7 540.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="585.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">system 칸의 글</text>
+<text x="344.0" y="585.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="end">0 / 124</text>
+<text x="16.0" y="606.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">user 칸에는 정상 요청</text>
+<rect x="16.0" y="615.0" width="328.0" height="18.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<path d="M16.0 624.0H25.8M16.0 618.0v12M25.8 618.0v12" stroke="#fff" stroke-width="5"/><path d="M16.0 624.0H25.8M16.0 618.0v12M25.8 618.0v12" stroke="#262724" stroke-width="2"/>
+<text x="16.0" y="664.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">가로선은 95% 신뢰 구간</text>
+</svg>
