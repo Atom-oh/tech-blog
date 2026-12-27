@@ -5,7 +5,8 @@
   python3 check-imds.py <클러스터 이름> --kubectl    hostNetwork 파드와 네트워크 정책 기능도 본다(현재 kubectl 연결 사용)
 
 필요한 권한: eks:DescribeCluster, eks:ListNodegroups, eks:DescribeNodegroup, ec2:DescribeInstances, ec2:DescribeLaunchTemplateVersions
-종료 코드: 0 모두 막힘, 10 열린 노드나 설정이 있음, 30 확인하지 못한 것이 있음
+종료 코드: 0 확인한 노드와 설정이 모두 막힘, 10 열린 노드나 설정이 있음, 30 확인하지 못했거나 모르는 것이 있음
+켜진 노드가 하나도 없는 Karpenter NodePool과 직접 만든 노드 그룹은 찾지 못한다.
 네트워크 정책이 메타데이터 주소를 막고 있는지는 판정하지 않는다."""
 import json, subprocess, sys
 
@@ -29,10 +30,21 @@ def judge(o):
     return "막힘", "IMDSv2 필수, hop limit 1"
 
 
+def judge_group(ami, template):
+    """관리형 노드 그룹이 앞으로 켤 노드. template은 시작 템플릿의 내용이고, 템플릿 없이 만든 그룹이면 None"""
+    # 기본값 1이 문서로 정해진 것은 템플릿 없는 AL2023뿐이다. https://docs.aws.amazon.com/eks/latest/userguide/al2023.html
+    if template is None:
+        if (ami or "").startswith("AL2023_"): return "막힘", "시작 템플릿 없음. AL2023의 문서 기본값은 IMDSv2 필수, hop limit 1"
+        return "모름", f"시작 템플릿 없음. {ami or '이 AMI'}의 기본값은 문서에서 확인하지 못함"
+    o = template.get("MetadataOptions", {})
+    if any(o.get(k) for k in ("HttpEndpoint", "HttpTokens", "HttpPutResponseHopLimit")): return judge(o)
+    return "모름", "시작 템플릿에 값이 없음. 새 노드의 hop limit이 2가 될 수 있으니 1로 적어 둘 것"
+
+
 def main(argv):
     args = [a for a in argv if not a.startswith("-")]
     if len(args) != 1 or set(argv) - set(args) - {"--kubectl"}: print(__doc__); return 2
-    name, seen, unknown, running = args[0], [], 0, set()
+    name, seen, unknown, others = args[0], [], 0, set()
     try:
         aws("eks", "describe-cluster", "--name", name)
         found = aws("ec2", "describe-instances", "--filters", f"Name=tag-key,Values=kubernetes.io/cluster/{name}", "Name=instance-state-name,Values=running")
@@ -43,20 +55,22 @@ def main(argv):
     for i in nodes:
         tags = {t["Key"]: t["Value"] for t in i.get("Tags", [])}
         state, why = judge(i.get("MetadataOptions", {})); seen.append(state)
-        group = tags.get("eks:nodegroup-name") or tags.get("karpenter.sh/nodepool") or "직접 관리"
-        running.add(group); print(f"  {state}  {i['InstanceId']}  {group}  {why}")
+        managed, pool = tags.get("eks:nodegroup-name"), tags.get("karpenter.sh/nodepool")
+        if not managed: others.add((pool or "직접 관리", "Karpenter EC2NodeClass의 metadataOptions" if pool else "노드를 켜는 시작 템플릿"))
+        print(f"  {state}  {i['InstanceId']}  {managed or pool or '직접 관리'}  {why}")
     if not nodes: print("  없음. EKS Auto Mode 노드는 기본으로 목록에 숨겨지며, hop limit이 1로 고정돼 있다"); unknown = 1
     print("앞으로 켤 노드(관리형 노드 그룹의 시작 템플릿)")
     for g in groups:
         try:
             group = aws("eks", "describe-nodegroup", "--cluster-name", name, "--nodegroup-name", g)["nodegroup"]
             lt, role = group.get("launchTemplate"), "노드 역할 " + group.get("nodeRole", "?").split("/")[-1]
-            v = aws("ec2", "describe-launch-template-versions", "--launch-template-id", lt["id"], "--versions", lt["version"])["LaunchTemplateVersions"][0]["LaunchTemplateData"] if lt else {}
-            o = v.get("MetadataOptions", {}); state, why = judge(o)
-            if not (o.get("HttpTokens") or o.get("HttpPutResponseHopLimit") or o.get("HttpEndpoint")) and g in running: print(f"  없음  {g}  정해 둔 값 없음. 켜진 노드는 만들 때의 기본값을 받았다. 직접 적어 두는 편이 안전하다  {role}"); continue
+            v = aws("ec2", "describe-launch-template-versions", "--launch-template-id", lt["id"], "--versions", lt["version"])["LaunchTemplateVersions"][0]["LaunchTemplateData"] if lt else None
+            state, why = judge_group(group.get("amiType"), v)
             print(f"  {state}  {g}  {why}  {role}"); seen.append(state)
         except RuntimeError as e: print(f"  확인하지 못함  {g}: {e}"); unknown = 1
-    if not groups: print("  관리형 노드 그룹 없음. Karpenter를 쓰면 EC2NodeClass의 metadataOptions를 확인")
+    if not groups: print("  관리형 노드 그룹 없음")
+    for pool, where in sorted(others): print(f"  모름  {pool}  관리형 노드 그룹이 아님. {where}에서 확인"); seen.append("모름")
+    print("  Karpenter를 쓰면 EC2NodeClass의 metadataOptions도 확인")
     if "--kubectl" in argv:
         try:
             pods = read("kubectl", "get", "pods", "-A", "-o", "json")["items"]
