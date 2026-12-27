@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 725" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>행동 11가지의 결과</title><desc>행동마다 5회. 행동 뒤 180분까지의 결과. A1 버킷의 퍼블릭 액세스 차단 끄기: 예상 잡힘, 5/5 탐지, 새 알림 5번. A2 서버 액세스 로깅 끄기: 예상 잡힘, 5/5 탐지, 새 알림 1번. A3 검사를 켠 버킷에 EICAR 업로드: 예상 잡힘, 5/5 탐지, 새 알림 5번. B1 로깅을 켠 적 없는 버킷: 예상 안 잡힘, 0/5 탐지, 알림 없음. B2 검사를 켜지 않은 버킷에 EICAR 업로드: 예상 안 잡힘, 0/5 탐지, 알림 없음. B3 검사를 켜기 전에 올린 EICAR: 예상 안 잡힘, 0/5 탐지, 알림 없음. B4 검사를 켠 버킷에 정상 파일 업로드: 예상 안 잡힘, 0/5 탐지, 알림 없음. C1 새 역할이 객체 200개 읽기: 예상 모름, 0/5 탐지, 알림 없음. C2 같은 역할이 200개 지우기: 예상 모름, 0/5 탐지, 알림 없음. C3 Lambda가 시험용 C&amp;C 도메인 조회: 예상 모름, 0/5 탐지, 알림 없음. C4 Lambda가 내 위협 목록의 주소로 연결 시도: 예상 모름, 0/5 탐지, 알림 없음.</desc><rect width="960" height="725" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="40.0" font-size="21" fill="#262724" font-weight="bold" text-anchor="start">행동 11가지의 결과</text>
+<text x="28.0" y="66.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">5회 중 탐지에 반영된 횟수와 새로 온 알림. 행동 뒤 180분까지</text>
+<text x="28.0" y="110.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">잡힐 것으로 예상</text>
+<rect x="20.0" y="122.0" width="920.0" height="42.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="149.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">A1</text>
+<text x="76.0" y="149.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">버킷의 퍼블릭 액세스 차단 끄기</text>
+<rect x="610.0" y="127.0" width="154.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="687.0" y="148.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">5/5 탐지</text>
+<rect x="774.0" y="127.0" width="156.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="852.0" y="148.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">새 알림 5번</text>
+<rect x="20.0" y="169.0" width="920.0" height="42.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="196.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">A2</text>
+<text x="76.0" y="196.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">서버 액세스 로깅 끄기</text>
+<rect x="610.0" y="174.0" width="154.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="687.0" y="195.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">5/5 탐지</text>
+<rect x="774.0" y="174.0" width="156.0" height="32.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="852.0" y="195.8" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">새 알림 1번</text>
+<rect x="20.0" y="216.0" width="920.0" height="42.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="243.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">A3</text>
+<text x="76.0" y="243.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">검사를 켠 버킷에 EICAR 업로드</text>
+<rect x="610.0" y="221.0" width="154.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="687.0" y="242.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">5/5 탐지</text>
+<rect x="774.0" y="221.0" width="156.0" height="32.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="852.0" y="242.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">새 알림 5번</text>
+<text x="28.0" y="289.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">안 잡힐 것으로 예상(짝 비교와 정상 대조)</text>
+<rect x="20.0" y="301.0" width="920.0" height="42.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="328.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">B1</text>
+<text x="76.0" y="328.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">로깅을 켠 적 없는 버킷</text>
+<rect x="610.0" y="306.0" width="154.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="687.0" y="327.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">0/5 탐지</text>
+<rect x="774.0" y="306.0" width="156.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="852.0" y="327.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">알림 없음</text>
+<rect x="20.0" y="348.0" width="920.0" height="42.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="375.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">B2</text>
+<text x="76.0" y="375.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">검사를 켜지 않은 버킷에 EICAR 업로드</text>
+<rect x="610.0" y="353.0" width="154.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="687.0" y="374.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">0/5 탐지</text>
+<rect x="774.0" y="353.0" width="156.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="852.0" y="374.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">알림 없음</text>
+<rect x="20.0" y="395.0" width="920.0" height="42.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="422.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">B3</text>
+<text x="76.0" y="422.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">검사를 켜기 전에 올린 EICAR</text>
+<rect x="610.0" y="400.0" width="154.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="687.0" y="421.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">0/5 탐지</text>
+<rect x="774.0" y="400.0" width="156.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="852.0" y="421.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">알림 없음</text>
+<rect x="20.0" y="442.0" width="920.0" height="42.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="469.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">B4</text>
+<text x="76.0" y="469.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">검사를 켠 버킷에 정상 파일 업로드</text>
+<rect x="610.0" y="447.0" width="154.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="687.0" y="468.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">0/5 탐지</text>
+<rect x="774.0" y="447.0" width="156.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="852.0" y="468.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">알림 없음</text>
+<text x="28.0" y="515.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">모름</text>
+<rect x="20.0" y="527.0" width="920.0" height="42.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="554.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">C1</text>
+<text x="76.0" y="554.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">새 역할이 객체 200개 읽기</text>
+<rect x="610.0" y="532.0" width="154.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="687.0" y="553.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">0/5 탐지</text>
+<rect x="774.0" y="532.0" width="156.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="852.0" y="553.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">알림 없음</text>
+<rect x="20.0" y="574.0" width="920.0" height="42.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="601.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">C2</text>
+<text x="76.0" y="601.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">같은 역할이 200개 지우기</text>
+<rect x="610.0" y="579.0" width="154.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="687.0" y="600.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">0/5 탐지</text>
+<rect x="774.0" y="579.0" width="156.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="852.0" y="600.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">알림 없음</text>
+<rect x="20.0" y="621.0" width="920.0" height="42.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="648.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">C3</text>
+<text x="76.0" y="648.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">Lambda가 시험용 C&amp;C 도메인 조회</text>
+<rect x="610.0" y="626.0" width="154.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="687.0" y="647.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">0/5 탐지</text>
+<rect x="774.0" y="626.0" width="156.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="852.0" y="647.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">알림 없음</text>
+<rect x="20.0" y="668.0" width="920.0" height="42.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="695.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">C4</text>
+<text x="76.0" y="695.0" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="start">Lambda가 내 위협 목록의 주소로 연결 시도</text>
+<rect x="610.0" y="673.0" width="154.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="687.0" y="694.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">0/5 탐지</text>
+<rect x="774.0" y="673.0" width="156.0" height="32.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="852.0" y="694.8" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">알림 없음</text>
+</svg>

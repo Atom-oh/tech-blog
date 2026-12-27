@@ -1,0 +1,754 @@
+{
+ "region": "us-east-2",
+ "observed_until_utc": "2026-12-27T07:07:17Z",
+ "limit_min": 180,
+ "actions": {
+  "A1": {
+   "what": "버킷의 퍼블릭 액세스 차단 끄기",
+   "rounds": [
+    {
+     "round": 1,
+     "action_utc": "2026-12-27T03:17:01.584Z",
+     "waited_min": 230,
+     "findings": [
+      {
+       "type": "Policy:S3/BucketBlockPublicAccessDisabled",
+       "severity": 2.0,
+       "new_finding": true,
+       "count": 1,
+       "created_s": 543.0,
+       "alert_s": 550.6,
+       "severity4_rule": false,
+       "within_limit": true,
+       "finding": "F3"
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "action_utc": "2026-12-27T03:29:01.682Z",
+     "waited_min": 218,
+     "findings": [
+      {
+       "type": "Policy:S3/BucketBlockPublicAccessDisabled",
+       "severity": 2.0,
+       "new_finding": true,
+       "count": 1,
+       "created_s": 452.4,
+       "alert_s": 459.8,
+       "severity4_rule": false,
+       "within_limit": true,
+       "finding": "F5"
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "action_utc": "2026-12-27T03:41:01.639Z",
+     "waited_min": 206,
+     "findings": [
+      {
+       "type": "Policy:S3/BucketBlockPublicAccessDisabled",
+       "severity": 2.0,
+       "new_finding": true,
+       "count": 1,
+       "created_s": 537.9,
+       "alert_s": 546.0,
+       "severity4_rule": false,
+       "within_limit": true,
+       "finding": "F7"
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "action_utc": "2026-12-27T03:53:01.653Z",
+     "waited_min": 194,
+     "findings": [
+      {
+       "type": "Policy:S3/BucketBlockPublicAccessDisabled",
+       "severity": 2.0,
+       "new_finding": true,
+       "count": 1,
+       "created_s": 459.1,
+       "alert_s": 463.7,
+       "severity4_rule": false,
+       "within_limit": true,
+       "finding": "F9"
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "action_utc": "2026-12-27T04:05:01.652Z",
+     "waited_min": 182,
+     "findings": [
+      {
+       "type": "Policy:S3/BucketBlockPublicAccessDisabled",
+       "severity": 2.0,
+       "new_finding": true,
+       "count": 1,
+       "created_s": 568.0,
+       "alert_s": 572.8,
+       "severity4_rule": false,
+       "within_limit": true,
+       "finding": "F11"
+      }
+     ]
+    }
+   ],
+   "caught": "5/5",
+   "new_findings": 5,
+   "new_alerts": 5,
+   "update_alerts": 0,
+   "waited_min_at_least": 182,
+   "created_s": {
+    "min": 452.4,
+    "median": 537.9,
+    "max": 568.0,
+    "n": 5
+   },
+   "alert_s": {
+    "min": 459.8,
+    "median": 546.0,
+    "max": 572.8,
+    "n": 5
+   }
+  },
+  "A2": {
+   "what": "서버 액세스 로깅 끄기",
+   "rounds": [
+    {
+     "round": 1,
+     "action_utc": "2026-12-27T03:17:02.263Z",
+     "waited_min": 230,
+     "findings": [
+      {
+       "type": "Stealth:S3/ServerAccessLoggingDisabled",
+       "severity": 2.0,
+       "new_finding": true,
+       "count": 1,
+       "created_s": 539.6,
+       "alert_s": 547.0,
+       "severity4_rule": false,
+       "within_limit": true,
+       "finding": "F2"
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "action_utc": "2026-12-27T03:29:02.339Z",
+     "waited_min": 218,
+     "findings": [
+      {
+       "type": "Stealth:S3/ServerAccessLoggingDisabled",
+       "severity": 2.0,
+       "new_finding": false,
+       "count": 2,
+       "created_s": 464.8,
+       "alert_s": null,
+       "severity4_rule": false,
+       "within_limit": true,
+       "finding": "F2"
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "action_utc": "2026-12-27T03:41:02.304Z",
+     "waited_min": 206,
+     "findings": [
+      {
+       "type": "Stealth:S3/ServerAccessLoggingDisabled",
+       "severity": 2.0,
+       "new_finding": false,
+       "count": 3,
+       "created_s": 535.2,
+       "alert_s": null,
+       "severity4_rule": false,
+       "within_limit": true,
+       "finding": "F2"
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "action_utc": "2026-12-27T03:53:02.321Z",
+     "waited_min": 194,
+     "findings": [
+      {
+       "type": "Stealth:S3/ServerAccessLoggingDisabled",
+       "severity": 2.0,
+       "new_finding": false,
+       "count": 4,
+       "created_s": 437.9,
+       "alert_s": null,
+       "severity4_rule": false,
+       "within_limit": true,
+       "finding": "F2"
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "action_utc": "2026-12-27T04:05:02.321Z",
+     "waited_min": 182,
+     "findings": [
+      {
+       "type": "Stealth:S3/ServerAccessLoggingDisabled",
+       "severity": 2.0,
+       "new_finding": false,
+       "count": 5,
+       "created_s": 567.5,
+       "alert_s": 6908.7,
+       "severity4_rule": false,
+       "within_limit": true,
+       "finding": "F2"
+      }
+     ]
+    }
+   ],
+   "caught": "5/5",
+   "new_findings": 1,
+   "new_alerts": 1,
+   "update_alerts": 1,
+   "waited_min_at_least": 182,
+   "created_s": {
+    "min": 437.9,
+    "median": 535.2,
+    "max": 567.5,
+    "n": 5
+   },
+   "alert_s": {
+    "min": 547.0,
+    "median": 547.0,
+    "max": 547.0,
+    "n": 1
+   }
+  },
+  "A3": {
+   "what": "검사를 켠 버킷에 EICAR 업로드",
+   "rounds": [
+    {
+     "round": 1,
+     "action_utc": "2026-12-27T03:17:02.792Z",
+     "waited_min": 230,
+     "findings": [
+      {
+       "type": "Object:S3/MaliciousFile",
+       "severity": 8.0,
+       "new_finding": true,
+       "count": 1,
+       "created_s": 0.8,
+       "alert_s": 19.6,
+       "severity4_rule": true,
+       "within_limit": true,
+       "finding": "F1"
+      }
+     ],
+     "scan": {
+      "after_s": 1.0,
+      "status": "COMPLETED",
+      "result": "THREATS_FOUND"
+     }
+    },
+    {
+     "round": 2,
+     "action_utc": "2026-12-27T03:29:02.878Z",
+     "waited_min": 218,
+     "findings": [
+      {
+       "type": "Object:S3/MaliciousFile",
+       "severity": 8.0,
+       "new_finding": true,
+       "count": 1,
+       "created_s": 1.3,
+       "alert_s": 26.2,
+       "severity4_rule": true,
+       "within_limit": true,
+       "finding": "F4"
+      }
+     ],
+     "scan": {
+      "after_s": 1.6,
+      "status": "COMPLETED",
+      "result": "THREATS_FOUND"
+     }
+    },
+    {
+     "round": 3,
+     "action_utc": "2026-12-27T03:41:02.844Z",
+     "waited_min": 206,
+     "findings": [
+      {
+       "type": "Object:S3/MaliciousFile",
+       "severity": 8.0,
+       "new_finding": true,
+       "count": 1,
+       "created_s": 1.1,
+       "alert_s": 8.6,
+       "severity4_rule": true,
+       "within_limit": true,
+       "finding": "F6"
+      }
+     ],
+     "scan": {
+      "after_s": 1.3,
+      "status": "COMPLETED",
+      "result": "THREATS_FOUND"
+     }
+    },
+    {
+     "round": 4,
+     "action_utc": "2026-12-27T03:53:02.853Z",
+     "waited_min": 194,
+     "findings": [
+      {
+       "type": "Object:S3/MaliciousFile",
+       "severity": 8.0,
+       "new_finding": true,
+       "count": 1,
+       "created_s": 0.9,
+       "alert_s": 26.5,
+       "severity4_rule": true,
+       "within_limit": true,
+       "finding": "F8"
+      }
+     ],
+     "scan": {
+      "after_s": 1.1,
+      "status": "COMPLETED",
+      "result": "THREATS_FOUND"
+     }
+    },
+    {
+     "round": 5,
+     "action_utc": "2026-12-27T04:05:02.854Z",
+     "waited_min": 182,
+     "findings": [
+      {
+       "type": "Object:S3/MaliciousFile",
+       "severity": 8.0,
+       "new_finding": true,
+       "count": 1,
+       "created_s": 1.5,
+       "alert_s": 27.7,
+       "severity4_rule": true,
+       "within_limit": true,
+       "finding": "F10"
+      }
+     ],
+     "scan": {
+      "after_s": 1.7,
+      "status": "COMPLETED",
+      "result": "THREATS_FOUND"
+     }
+    }
+   ],
+   "caught": "5/5",
+   "new_findings": 5,
+   "new_alerts": 5,
+   "update_alerts": 0,
+   "waited_min_at_least": 182,
+   "created_s": {
+    "min": 0.8,
+    "median": 1.1,
+    "max": 1.5,
+    "n": 5
+   },
+   "alert_s": {
+    "min": 8.6,
+    "median": 26.2,
+    "max": 27.7,
+    "n": 5
+   }
+  },
+  "B1": {
+   "what": "로깅을 켠 적 없는 버킷",
+   "rounds": [
+    {
+     "round": 1,
+     "action_utc": "2026-12-27T03:04:13.945Z",
+     "waited_min": 243,
+     "findings": []
+    },
+    {
+     "round": 2,
+     "action_utc": "2026-12-27T03:04:18.053Z",
+     "waited_min": 243,
+     "findings": []
+    },
+    {
+     "round": 3,
+     "action_utc": "2026-12-27T03:04:22.152Z",
+     "waited_min": 243,
+     "findings": []
+    },
+    {
+     "round": 4,
+     "action_utc": "2026-12-27T03:04:26.278Z",
+     "waited_min": 243,
+     "findings": []
+    },
+    {
+     "round": 5,
+     "action_utc": "2026-12-27T03:04:30.378Z",
+     "waited_min": 243,
+     "findings": []
+    }
+   ],
+   "caught": "0/5",
+   "new_findings": 0,
+   "new_alerts": 0,
+   "update_alerts": 0,
+   "waited_min_at_least": 243
+  },
+  "B2": {
+   "what": "검사를 켜지 않은 버킷에 EICAR 업로드",
+   "rounds": [
+    {
+     "round": 1,
+     "action_utc": "2026-12-27T03:17:03.508Z",
+     "waited_min": 230,
+     "findings": []
+    },
+    {
+     "round": 2,
+     "action_utc": "2026-12-27T03:29:03.595Z",
+     "waited_min": 218,
+     "findings": []
+    },
+    {
+     "round": 3,
+     "action_utc": "2026-12-27T03:41:03.559Z",
+     "waited_min": 206,
+     "findings": []
+    },
+    {
+     "round": 4,
+     "action_utc": "2026-12-27T03:53:03.575Z",
+     "waited_min": 194,
+     "findings": []
+    },
+    {
+     "round": 5,
+     "action_utc": "2026-12-27T04:05:03.579Z",
+     "waited_min": 182,
+     "findings": []
+    }
+   ],
+   "caught": "0/5",
+   "new_findings": 0,
+   "new_alerts": 0,
+   "update_alerts": 0,
+   "waited_min_at_least": 182
+  },
+  "B3": {
+   "what": "검사를 켜기 전에 올린 EICAR",
+   "rounds": [
+    {
+     "round": 1,
+     "action_utc": "2026-12-27T03:04:13.945Z",
+     "waited_min": 243,
+     "findings": []
+    },
+    {
+     "round": 2,
+     "action_utc": "2026-12-27T03:04:18.053Z",
+     "waited_min": 243,
+     "findings": []
+    },
+    {
+     "round": 3,
+     "action_utc": "2026-12-27T03:04:22.152Z",
+     "waited_min": 243,
+     "findings": []
+    },
+    {
+     "round": 4,
+     "action_utc": "2026-12-27T03:04:26.278Z",
+     "waited_min": 243,
+     "findings": []
+    },
+    {
+     "round": 5,
+     "action_utc": "2026-12-27T03:04:30.378Z",
+     "waited_min": 243,
+     "findings": []
+    }
+   ],
+   "caught": "0/5",
+   "new_findings": 0,
+   "new_alerts": 0,
+   "update_alerts": 0,
+   "waited_min_at_least": 243
+  },
+  "B4": {
+   "what": "검사를 켠 버킷에 정상 파일 업로드",
+   "rounds": [
+    {
+     "round": 1,
+     "action_utc": "2026-12-27T03:17:02.977Z",
+     "waited_min": 230,
+     "findings": [],
+     "scan": {
+      "after_s": 0.8,
+      "status": "COMPLETED",
+      "result": "NO_THREATS_FOUND"
+     }
+    },
+    {
+     "round": 2,
+     "action_utc": "2026-12-27T03:29:03.067Z",
+     "waited_min": 218,
+     "findings": [],
+     "scan": {
+      "after_s": 1.3,
+      "status": "COMPLETED",
+      "result": "NO_THREATS_FOUND"
+     }
+    },
+    {
+     "round": 3,
+     "action_utc": "2026-12-27T03:41:03.028Z",
+     "waited_min": 206,
+     "findings": [],
+     "scan": {
+      "after_s": 0.9,
+      "status": "COMPLETED",
+      "result": "NO_THREATS_FOUND"
+     }
+    },
+    {
+     "round": 4,
+     "action_utc": "2026-12-27T03:53:03.041Z",
+     "waited_min": 194,
+     "findings": [],
+     "scan": {
+      "after_s": 0.8,
+      "status": "COMPLETED",
+      "result": "NO_THREATS_FOUND"
+     }
+    },
+    {
+     "round": 5,
+     "action_utc": "2026-12-27T04:05:03.039Z",
+     "waited_min": 182,
+     "findings": [],
+     "scan": {
+      "after_s": 1.3,
+      "status": "COMPLETED",
+      "result": "NO_THREATS_FOUND"
+     }
+    }
+   ],
+   "caught": "0/5",
+   "new_findings": 0,
+   "new_alerts": 0,
+   "update_alerts": 0,
+   "waited_min_at_least": 182
+  },
+  "C1": {
+   "what": "새 역할이 객체 200개 읽기",
+   "rounds": [
+    {
+     "round": 1,
+     "action_utc": "2026-12-27T03:17:10.077Z",
+     "waited_min": 230,
+     "findings": []
+    },
+    {
+     "round": 2,
+     "action_utc": "2026-12-27T03:29:10.146Z",
+     "waited_min": 218,
+     "findings": []
+    },
+    {
+     "round": 3,
+     "action_utc": "2026-12-27T03:41:10.229Z",
+     "waited_min": 206,
+     "findings": []
+    },
+    {
+     "round": 4,
+     "action_utc": "2026-12-27T03:53:10.453Z",
+     "waited_min": 194,
+     "findings": []
+    },
+    {
+     "round": 5,
+     "action_utc": "2026-12-27T04:05:10.334Z",
+     "waited_min": 182,
+     "findings": []
+    }
+   ],
+   "caught": "0/5",
+   "new_findings": 0,
+   "new_alerts": 0,
+   "update_alerts": 0,
+   "waited_min_at_least": 182
+  },
+  "C2": {
+   "what": "같은 역할이 200개 지우기",
+   "rounds": [
+    {
+     "round": 1,
+     "action_utc": "2026-12-27T03:17:14.769Z",
+     "waited_min": 230,
+     "findings": []
+    },
+    {
+     "round": 2,
+     "action_utc": "2026-12-27T03:29:14.836Z",
+     "waited_min": 218,
+     "findings": []
+    },
+    {
+     "round": 3,
+     "action_utc": "2026-12-27T03:41:14.989Z",
+     "waited_min": 206,
+     "findings": []
+    },
+    {
+     "round": 4,
+     "action_utc": "2026-12-27T03:53:15.184Z",
+     "waited_min": 194,
+     "findings": []
+    },
+    {
+     "round": 5,
+     "action_utc": "2026-12-27T04:05:15.011Z",
+     "waited_min": 182,
+     "findings": []
+    }
+   ],
+   "caught": "0/5",
+   "new_findings": 0,
+   "new_alerts": 0,
+   "update_alerts": 0,
+   "waited_min_at_least": 182
+  },
+  "C3": {
+   "what": "Lambda가 시험용 C&C 도메인 조회",
+   "rounds": [
+    {
+     "round": 1,
+     "action_utc": "2026-12-27T03:17:35.615Z",
+     "waited_min": 230,
+     "findings": []
+    },
+    {
+     "round": 2,
+     "action_utc": "2026-12-27T03:29:35.663Z",
+     "waited_min": 218,
+     "findings": []
+    },
+    {
+     "round": 3,
+     "action_utc": "2026-12-27T03:41:35.919Z",
+     "waited_min": 206,
+     "findings": []
+    },
+    {
+     "round": 4,
+     "action_utc": "2026-12-27T03:53:36.037Z",
+     "waited_min": 194,
+     "findings": []
+    },
+    {
+     "round": 5,
+     "action_utc": "2026-12-27T04:05:35.850Z",
+     "waited_min": 182,
+     "findings": []
+    }
+   ],
+   "caught": "0/5",
+   "new_findings": 0,
+   "new_alerts": 0,
+   "update_alerts": 0,
+   "waited_min_at_least": 182
+  },
+  "C4": {
+   "what": "Lambda가 내 위협 목록의 주소로 연결 시도",
+   "rounds": [
+    {
+     "round": 1,
+     "action_utc": "2026-12-27T03:17:35.615Z",
+     "waited_min": 230,
+     "findings": []
+    },
+    {
+     "round": 2,
+     "action_utc": "2026-12-27T03:29:35.663Z",
+     "waited_min": 218,
+     "findings": []
+    },
+    {
+     "round": 3,
+     "action_utc": "2026-12-27T03:41:35.919Z",
+     "waited_min": 206,
+     "findings": []
+    },
+    {
+     "round": 4,
+     "action_utc": "2026-12-27T03:53:36.037Z",
+     "waited_min": 194,
+     "findings": []
+    },
+    {
+     "round": 5,
+     "action_utc": "2026-12-27T04:05:35.850Z",
+     "waited_min": 182,
+     "findings": []
+    }
+   ],
+   "caught": "0/5",
+   "new_findings": 0,
+   "new_alerts": 0,
+   "update_alerts": 0,
+   "waited_min_at_least": 182
+  }
+ },
+ "samples": [
+  {
+   "request": 1,
+   "type": "Stealth:S3/ServerAccessLoggingDisabled",
+   "severity": 2.0,
+   "title": "Amazon S3 Server Access Logging was disabled for the S3 bucket GeneratedFindingS3Bucket.",
+   "count": 1,
+   "new_finding": true,
+   "alert_after_finding_s": 2.6
+  },
+  {
+   "request": 1,
+   "type": "Policy:S3/BucketBlockPublicAccessDisabled",
+   "severity": 2.0,
+   "title": "Amazon S3 Block Public Access was disabled for the S3 bucket GeneratedFindingS3Bucket.",
+   "count": 1,
+   "new_finding": true,
+   "alert_after_finding_s": 4.7
+  },
+  {
+   "request": 2,
+   "type": "Stealth:S3/ServerAccessLoggingDisabled",
+   "severity": 2.0,
+   "title": "Amazon S3 Server Access Logging was disabled for the S3 bucket GeneratedFindingS3Bucket.",
+   "count": 2,
+   "new_finding": false,
+   "alert_after_finding_s": 3.8
+  },
+  {
+   "request": 2,
+   "type": "Policy:S3/BucketBlockPublicAccessDisabled",
+   "severity": 2.0,
+   "title": "Amazon S3 Block Public Access was disabled for the S3 bucket GeneratedFindingS3Bucket.",
+   "count": 2,
+   "new_finding": false,
+   "alert_after_finding_s": 2.5
+  }
+ ],
+ "other_findings": [],
+ "polls": 676,
+ "poll_errors": 0
+}

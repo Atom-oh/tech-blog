@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>버킷 다섯 개의 변경이 탐지 하나로 합쳐지고 알림에는 처음과 마지막 버킷만 나오는 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#2b3350" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e2e4ef"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#2b3350" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- five buckets -->
+    <g fill="#fffdf4">
+      <path d="M22 44h46l-7 34H29z"/><path d="M80 44h46l-7 34H87z"/><path d="M138 44h46l-7 34h-32z"/><path d="M196 44h46l-7 34h-32z"/><path d="M254 44h46l-7 34h-32z"/>
+    </g>
+    <path d="M45 78v22M103 78v22M161 78v22M219 78v22M277 78v22M45 100h232M161 100v18"/>
+    <!-- one finding with a count -->
+    <path d="M84 120h154v66H84z" fill="#f3d58a"/>
+    <path d="M104 142h60M104 162h40"/>
+    <circle cx="208" cy="153" r="19" fill="#fffdf4"/><path d="M215 144h-12l-1 9q12-3 12 5t-13 5"/>
+    <path d="M161 186v12M45 208v-10h232v10"/>
+    <!-- alerts for the first and last bucket only -->
+    <path d="M23 254q8-8 8-24a14 14 0 0 1 28 0q0 16 8 24z" fill="#b44824"/><path d="M39 264q6 6 12 0"/><path d="M255 254q8-8 8-24a14 14 0 0 1 28 0q0 16 8 24z" fill="#b44824"/><path d="M271 264q6 6 12 0"/>
+    <g stroke-dasharray="3 8" opacity=".6">
+      <path d="M81 254q8-8 8-24a14 14 0 0 1 28 0q0 16 8 24z"/><path d="M197 254q8-8 8-24a14 14 0 0 1 28 0q0 16 8 24z"/><path d="M139 254q8-8 8-24a14 14 0 0 1 28 0q0 16 8 24z"/>
+    </g>
+  </g>
+</svg>

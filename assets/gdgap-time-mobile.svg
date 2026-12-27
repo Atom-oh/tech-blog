@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 489" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>행동부터 탐지, 알림까지 걸린 시간</title><desc>회차별 값. EICAR 업로드: 탐지 생성 중앙값 1.1초(0.8초~1.5초), 알림 도착 중앙값 26초, 알림이 온 회차 5번. 퍼블릭 액세스 차단 끄기: 탐지 생성 중앙값 8분 58초(7분 32초~9분 28초), 알림 도착 중앙값 9분 6초, 알림이 온 회차 5번. 로깅 끄기: 탐지 생성 중앙값 8분 55초(7분 18초~9분 28초), 알림 도착 9분 7초, 알림이 온 회차 1번.</desc><rect width="360" height="489" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="30.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">행동부터 탐지, 알림까지 걸린 시간</text>
+<text x="16.0" y="52.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">동그라미 = 탐지, 네모 = 새 알림. 숫자는 중앙값</text>
+<text x="16.0" y="98.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">EICAR 업로드</text>
+<text x="16.0" y="119.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">탐지 1.1초 · 알림 26초</text>
+<rect x="16.0" y="133.0" width="328.0" height="50.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<circle cx="16.4" cy="140" r="3" fill="#2f5f51"/>
+<path d="M16.4 140.0L25.7 140.0" stroke="#2b5278" stroke-width="1.5" fill="none"/>
+<rect x="23.2" y="137" width="6" height="6" fill="#2b5278"/>
+<circle cx="16.6" cy="149" r="3" fill="#2f5f51"/>
+<path d="M16.6 149.0L29.0 149.0" stroke="#2b5278" stroke-width="1.5" fill="none"/>
+<rect x="26.5" y="146" width="6" height="6" fill="#2b5278"/>
+<circle cx="16.5" cy="158" r="3" fill="#2f5f51"/>
+<path d="M16.5 158.0L20.3 158.0" stroke="#2b5278" stroke-width="1.5" fill="none"/>
+<rect x="17.8" y="155" width="6" height="6" fill="#2b5278"/>
+<circle cx="16.4" cy="167" r="3" fill="#2f5f51"/>
+<path d="M16.4 167.0L29.2 167.0" stroke="#2b5278" stroke-width="1.5" fill="none"/>
+<rect x="26.7" y="164" width="6" height="6" fill="#2b5278"/>
+<circle cx="16.7" cy="176" r="3" fill="#2f5f51"/>
+<path d="M16.7 176.0L29.8 176.0" stroke="#2b5278" stroke-width="1.5" fill="none"/>
+<rect x="27.3" y="173" width="6" height="6" fill="#2b5278"/>
+<text x="16.0" y="231.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">퍼블릭 액세스 차단 끄기</text>
+<text x="16.0" y="252.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">탐지 8분 58초 · 알림 9분 6초</text>
+<rect x="16.0" y="266.0" width="328.0" height="50.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<circle cx="285.9" cy="273" r="3" fill="#2f5f51"/>
+<path d="M285.9 273.0L289.6 273.0" stroke="#2b5278" stroke-width="1.5" fill="none"/>
+<rect x="287.1" y="270" width="6" height="6" fill="#2b5278"/>
+<circle cx="240.8" cy="282" r="3" fill="#2f5f51"/>
+<path d="M240.8 282.0L244.5 282.0" stroke="#2b5278" stroke-width="1.5" fill="none"/>
+<rect x="242.0" y="279" width="6" height="6" fill="#2b5278"/>
+<circle cx="283.3" cy="291" r="3" fill="#2f5f51"/>
+<path d="M283.3 291.0L287.3 291.0" stroke="#2b5278" stroke-width="1.5" fill="none"/>
+<rect x="284.8" y="288" width="6" height="6" fill="#2b5278"/>
+<circle cx="244.2" cy="300" r="3" fill="#2f5f51"/>
+<path d="M244.2 300.0L246.4 300.0" stroke="#2b5278" stroke-width="1.5" fill="none"/>
+<rect x="243.9" y="297" width="6" height="6" fill="#2b5278"/>
+<circle cx="298.3" cy="309" r="3" fill="#2f5f51"/>
+<path d="M298.3 309.0L300.7 309.0" stroke="#2b5278" stroke-width="1.5" fill="none"/>
+<rect x="298.2" y="306" width="6" height="6" fill="#2b5278"/>
+<text x="16.0" y="364.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">로깅 끄기</text>
+<text x="16.0" y="385.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">탐지 8분 55초 · 알림 9분 7초(1회차만)</text>
+<rect x="16.0" y="399.0" width="328.0" height="50.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<circle cx="284.2" cy="406" r="3" fill="#2f5f51"/>
+<path d="M284.2 406.0L287.8 406.0" stroke="#2b5278" stroke-width="1.5" fill="none"/>
+<rect x="285.3" y="403" width="6" height="6" fill="#2b5278"/>
+<circle cx="247.0" cy="415" r="3" fill="#2f5f51"/>
+<circle cx="282.0" cy="424" r="3" fill="#2f5f51"/>
+<circle cx="233.6" cy="433" r="3" fill="#2f5f51"/>
+<circle cx="298.0" cy="442" r="3" fill="#2f5f51"/>
+<path d="M16.0 453.0L16.0 461.0" stroke="#5f615a" stroke-width="1.5" fill="none"/>
+<text x="16.0" y="479.0" font-size="14.0" fill="#5f615a" font-weight="normal" text-anchor="start">0분</text>
+<path d="M105.5 453.0L105.5 461.0" stroke="#5f615a" stroke-width="1.5" fill="none"/>
+<text x="105.5" y="479.0" font-size="14.0" fill="#5f615a" font-weight="normal" text-anchor="middle">3분</text>
+<path d="M194.9 453.0L194.9 461.0" stroke="#5f615a" stroke-width="1.5" fill="none"/>
+<text x="194.9" y="479.0" font-size="14.0" fill="#5f615a" font-weight="normal" text-anchor="middle">6분</text>
+<path d="M284.4 453.0L284.4 461.0" stroke="#5f615a" stroke-width="1.5" fill="none"/>
+<text x="284.4" y="479.0" font-size="14.0" fill="#5f615a" font-weight="normal" text-anchor="middle">9분</text>
+</svg>
