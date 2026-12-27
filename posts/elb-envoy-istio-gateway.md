@@ -1,11 +1,12 @@
 ---
 title: "ELB for Envoy가 Istio Ingress Gateway를 대체할 수 있을까?"
 date: 2026-11-26
+updated: 2026-12-27
 description: "온프레미스 Pod 50개와 EKS 10~300개의 분배를 예로 들어, Gateway API로 Istio 인입 정책을 옮기고 Blue/Green 클러스터 사이에 요청을 단계적으로 이전하는 방법을 실측값과 함께 살펴봅니다."
 tags: envoy, istio, elb, eks, gateway-api
 ---
 
-**ELB for Envoy**를 쓰면 AWS가 Envoy 프록시의 패치와 확장을 맡고, 사용자는 리스너와 라우팅 규칙을 정의합니다. Istio Ingress Gateway의 역할을 어디까지 맡길 수 있을까요? 관리형 Envoy에 설정을 직접 넣으면 경로 재작성, 가중치 라우팅, 요청 제한을 별도 xDS 서버 없이 쓸 수 있습니다. 글의 수치는 도쿄 리전에서 직접 측정한 값입니다. [AWS 출시 공지](https://aws.amazon.com/ko/about-aws/whats-new/2026/11/elastic-load-balancing-for-envoy-generally-available/)
+**ELB for Envoy**를 쓰면 AWS가 Envoy 프록시의 패치와 확장을 맡고, 사용자는 리스너와 라우팅 규칙을 정의합니다. Istio Ingress Gateway의 역할을 어디까지 맡길 수 있을까요? 관리형 Envoy에 설정을 직접 넣으면 경로 재작성, 가중치 라우팅, 요청 제한을 별도 xDS 서버 없이 쓸 수 있습니다. 글의 수치는 대부분 도쿄 리전에서 직접 측정한 값입니다. 계산한 값과 로컬 Envoy에서 재현한 값도 있고, 그런 값에는 따로 표시했습니다. [AWS 출시 공지](https://aws.amazon.com/ko/about-aws/whats-new/2026/11/elastic-load-balancing-for-envoy-generally-available/)
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
@@ -472,7 +473,7 @@ spec:
 
 버킷 용량은 100개이고 설정한 보충률은 초당 100토큰입니다. 초기 버스트 동안에도 시간이 흐르면서 토큰을 다시 쓸 수 있습니다. 토큰을 얻지 못한 요청에 사이드카가 429를 반환합니다. 어떤 연속된 1초 구간에서도 반드시 100건 이하를 보장하는 슬라이딩 윈도와는 동작이 다릅니다. 같은 HTTP 필터 설정을 쓰는 Pod 3개에 부하가 고르게 분산되면 명목상 합계는 약 300요청/초입니다. 한 Pod로 트래픽이 몰리면 다른 Pod에 토큰이 남아 있어도 그 Pod에서는 429가 납니다. 같은 인바운드 HTTP 필터 인스턴스를 지나는 요청은 호출자가 달라도 버킷을 공유합니다. 평문과 mTLS가 서로 다른 필터 체인을 쓰는 배포라면 두 경로를 합친 한도도 따로 확인해야 합니다. 인입 ELB에만 로컬 필터를 두면 목적지 Pod를 선택하기 전에 **게이트웨이 프로세스**의 토큰을 소비하므로 Pod별 예산을 보장할 수 없습니다. 서비스 전체에 고정된 100요청/초가 필요하면 요청들이 같은 descriptor를 쓰도록 글로벌 RLS에 한도를 둡니다.
 
-<figure class="diagram"><a href="/assets/elb-envoy-ratelimit-placement.svg"><img src="/assets/elb-envoy-ratelimit-placement.svg" alt="요청 제한 세 가지가 토큰을 쓰는 위치. 인입 로컬 제한은 ELB for Envoy의 라우트별 버킷 2개로 EC2, ECS, EKS 목적지마다 16건 중 4건이 통과하고 12건이 429였으며, 버킷보다 많이 통과한 것은 Envoy 프로세스마다 버킷이 따로 있기 때문이다. 글로벌 제한은 세 목적지가 외부 RLS의 카운터 하나를 공유해 한 건씩 보낸 3건이 OK, 후속 12건이 모두 429였다. 사이드카 제한은 EKS Pod마다 istio-proxy가 버킷 100개를 갖고, 각 Pod IP로 140건을 보내자 Pod A는 107건, Pod B는 102건을 허용했다." loading="lazy"></a><figcaption>같은 “한도”라도 토큰을 쓰는 곳이 다릅니다. 세 칸 모두 측정값이며, 세 번째 칸은 인입 게이트웨이를 거치지 않고 Pod 인바운드로 직접 보낸 결과입니다.</figcaption></figure>
+<figure class="diagram"><a href="/assets/elb-envoy-ratelimit-placement.svg"><img src="/assets/elb-envoy-ratelimit-placement.svg" alt="요청 제한 세 가지가 토큰을 쓰는 위치. 인입 로컬 제한은 ELB for Envoy의 라우트마다 토큰 2개짜리 버킷으로 EC2, ECS, EKS 목적지마다 16건 중 4건이 통과하고 12건이 429였으며, 토큰 수보다 많이 통과한 것은 Envoy 프로세스마다 버킷이 따로 있기 때문이다. 글로벌 제한은 세 목적지가 외부 RLS의 카운터 하나를 공유해 한 건씩 보낸 3건이 OK, 후속 12건이 모두 429였다. 사이드카 제한은 EKS Pod마다 istio-proxy가 토큰 100개짜리 버킷을 갖고, 각 Pod IP로 140건을 보내자 Pod A는 107건, Pod B는 102건을 허용했다." loading="lazy"></a><figcaption>같은 “한도”라도 토큰을 쓰는 곳이 다릅니다. 세 칸 모두 측정값이며, 세 번째 칸은 인입 게이트웨이를 거치지 않고 Pod 인바운드로 직접 보낸 결과입니다.</figcaption></figure>
 
 아래는 `istio-proxy`와 `echo`가 함께 뜬 `2/2 Ready` Pod 두 개에, 사이드카가 없는 클라이언트가 각 Pod IP:8080으로 140건씩 보낸 결과입니다. 200 응답의 Pod 이름과 429의 `x-order-pod-limit: true`로 어느 Pod가 거부했는지 구분하고, 2초 넘게 쉰 뒤 한 번 더 보냈습니다.
 
