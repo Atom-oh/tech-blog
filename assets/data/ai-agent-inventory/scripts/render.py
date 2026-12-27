@@ -51,7 +51,7 @@ save("agent-inventory-lists-mobile.svg", 360, y + 4, T1, D1, b)
 G, V = S["registry"], S["cloudtrail"]["verdicts"]
 LABEL = {"A1": ("주문 도우미", "AgentCore Runtime"), "A2": ("보고서 작성", "AgentCore Runtime"), "A3": ("감사 도우미", "AgentCore Runtime, 호출 없음"), "L1": ("문의 분류", "Lambda"), "L2": ("회의록 정리", "Lambda, 역할을 같이 씀"), "L3": ("환불 도우미", "Lambda, 역할을 같이 씀"),
          "S1": ("야간 보고", "서버의 cron 작업"), "L4": ("분기 결산", "Lambda, 호출 없음"), "L5": ("검색 도우미", "Lambda, bedrock-mantle"), "X1": ("외부 모델 사용", "Lambda, 가짜 외부 모델"),
-         "M1": ("도구 서버", "MCP 서버, Runtime, 호출 없음"), "G1": ("도구 창구", "AgentCore Gateway, 호출 없음"), "L6": ("번역 함수", "Lambda, 모델 한 번 호출")}
+         "M1": ("도구 서버", "MCP 서버, Runtime, 호출 없음"), "G1": ("도구 게이트웨이", "AgentCore Gateway, 호출 없음"), "L6": ("번역 함수", "Lambda, 모델 한 번 호출")}
 def reg(i): return ("ok" if i[0] not in "MGL" else "mid", {"AGENT": "에이전트로 실림", "GATEWAY": "Gateway로 실림"}[G["type"][i]]) if G["found"][i] else ("gray", "없음")
 def trail(i): return {"찾음": ("ok", "보임"), "안 보임": ("gray", "없음"), "잘못 의심": ("mid", "보임")}[V[i]]
 def verdict(i):

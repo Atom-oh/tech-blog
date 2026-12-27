@@ -1,6 +1,7 @@
 ---
 title: "Graviton5 서버와 CPU 85% 확장 기준의 조건"
 date: 2026-12-26
+updated: 2026-12-27
 order: 25
 description: "새 Graviton으로 바꾸면 오토스케일링의 CPU 기준을 85%까지 올려도 될까요? m7g, m8g, m9g, m7i에 같은 PostgreSQL과 웹 부하를 걸어 처리량, 달러당 처리량, CPU별 지연을 서울 리전에서 재고, 내 부하로 기준을 정하는 방법을 정리했습니다."
 tags: aws, ec2, graviton, autoscaling, performance, reinvent
@@ -8,7 +9,7 @@ tags: aws, ec2, graviton, autoscaling, performance, reinvent
 
 # Graviton5 서버와 CPU 85% 확장 기준의 조건
 
-<p class="lead">계산대가 10개인 가게가 둘 있습니다. 한 가게는 5개가 차면 새 계산대를 엽니다. 다른 가게는 거의 다 찰 때까지 기다립니다. 앞의 가게는 줄이 없지만 절반이 놀고, 뒤의 가게는 알뜰하지만 조금만 늦으면 줄이 섭니다. <strong>서버를 늘리는 CPU 기준도 같은 문제입니다.</strong> re:Invent 2026에서 AWS는 Graviton이라면 85~90%까지 기다려도 된다고 했습니다. 정말 그런지 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
+<p class="lead">오토스케일링의 CPU 기준을 50%로 두면 서버마다 CPU의 절반쯤이 늘 비고, 85%로 두면 새 서버가 응답하기 전에 요청이 대기열에 쌓일 수 있습니다. <strong>어디까지 올려도 되는지는 사용률별 지연과 새 서버가 뜨는 시간이 정합니다.</strong> re:Invent 2026에서 AWS는 Graviton이라면 85~90%까지 기다려도 된다고 했습니다. 정말 그런지 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
 
 <div class="callout"><strong>먼저 결론: 기준은 85%가 아니라 재서 정하는 값입니다</strong>같은 크기에서 Graviton5(m9g)는 Graviton4(m8g)보다 웹 33%, PostgreSQL 읽기 35%를 더 처리했고, CPU 80%까지는 같은 사용률에서 m7i보다 지연도 낮았습니다. 그런데 CPU 85%에서 시작해 요청이 분당 5%씩 늘자 m9g의 p99(가장 느린 1%의 응답 시간)는 2분 안팎에 두 배가 되고 <b>4분쯤 100ms를 넘었습니다.</b> 1분 지표로는 새 서버가 답하기까지 약 5분이 걸렸으니 늦습니다. p99 한도를 10ms로 잡고 계산한 m9g의 기준은 <b>1분 지표면 65%, 10초 지표면 75%</b>였습니다. 내 서비스의 값은 <a href="#pick">7장</a>의 명령으로 구하세요.</div>
 
@@ -16,7 +17,7 @@ tags: aws, ec2, graviton, autoscaling, performance, reinvent
 
 **목차**
 
-1. [새 계산대를 여는 때](#shop)
+1. [CPU 기준과 새 서버의 시작 시간](#shop)
 2. [vCPU와 물리 코어](#core)
 3. [실험과 부하 생성기 점검](#setup)
 4. [결과: 처리량과 가격](#throughput)
@@ -29,12 +30,12 @@ tags: aws, ec2, graviton, autoscaling, performance, reinvent
 
 </nav>
 
-<h2 id="shop">1. 새 계산대를 여는 때</h2>
+<h2 id="shop">1. CPU 기준과 새 서버의 시작 시간</h2>
 
 <figure class="diagram" id="fig-shop">
   <a href="/assets/graviton-shop.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/graviton-shop-mobile.svg" width="360" height="744">
-    <img class="graviton-figure" src="/assets/graviton-shop.svg" width="960" height="462" loading="lazy" alt="계산대 10개인 가게. 왼쪽 가게는 5개가 찼을 때 새 계산대를 부른다. 줄은 없지만 절반이 논다. 오른쪽 가게는 9개가 찼을 때 부른다. 노는 계산대는 적지만 새 계산대가 열리기 전에 손님이 더 오면 줄이 선다. 정할 것은 두 가지다. 몇 개까지 차도 줄이 길어지지 않는가, 새 계산대가 열릴 때까지 손님이 얼마나 더 오는가.">
+    <img class="graviton-figure" src="/assets/graviton-shop.svg" width="960" height="462" loading="lazy" alt="서버의 CPU를 열 칸으로 나눈 개념도다. 왼쪽은 확장 기준이 50%라서 다섯 칸이 찼을 때 새 서버를 요청한다. 대기하는 요청은 없지만 CPU 절반이 늘 비어 있다. 오른쪽은 기준이 90%라서 아홉 칸이 찼을 때 요청한다. 비는 CPU는 적지만 새 서버가 응답하기 전에 부하가 더 늘면 요청이 대기열에 쌓인다. 정할 것은 두 가지다. CPU 사용률이 몇 %일 때까지 지연이 늘지 않는가, 새 서버가 응답할 때까지 부하가 얼마나 느는가.">
   </picture></a>
   <figcaption>이 글이 답할 두 질문입니다. <a href="/assets/graviton-shop.svg">데스크톱 그림 확대</a> · <a href="/assets/graviton-shop-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -43,7 +44,7 @@ tags: aws, ec2, graviton, autoscaling, performance, reinvent
 
 - **오토스케일링**: 바쁘면 서버를 늘리고 한가하면 줄이는 기능. AWS에서는 Auto Scaling 그룹이 맡습니다
 - **CPU 기준(목표값)**: "평균 CPU를 이 정도로 유지하라"는 숫자. 넘으면 서버를 늘립니다
-- **p50, p99**: 요청 100개를 빠른 순서로 세웠을 때 50번째와 99번째의 응답 시간. p99가 10ms면 100명 중 99명은 10ms 안에 답을 받습니다
+- **p50, p99**: 요청 100개를 빠른 순서로 세웠을 때 50번째와 99번째의 응답 시간. p99가 10ms면 요청 100개 중 99개는 10ms 안에 응답을 받습니다
 - **중앙값**: 여러 번 잰 값을 크기 순서로 세웠을 때 가운데 값
 
 CPU 기준이 낮으면 노는 서버에 돈을 내고, 높으면 새 서버가 뜨기 전에 느려집니다. 그래서 둘을 재야 합니다. **몇 %까지 차도 느려지지 않는가**, **새 서버가 답할 때까지 요청이 얼마나 느는가**입니다.
@@ -100,7 +101,7 @@ Thread(s) per core:  1        ← m9g.xlarge
   <figcaption>막대 그림은 원리를 그린 것이고, 아래 숫자는 m9g 3대의 중앙값입니다. <a href="/assets/graviton-openloop.svg">데스크톱 그림 확대</a> · <a href="/assets/graviton-openloop-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-답을 받아야 다음 요청을 보내는 도구로 재면, 서버가 느려질 때 요청도 함께 줄어 느린 순간이 가려집니다. 실제 손님은 앞사람을 기다려 주지 않습니다. 그래서 지연은 **정한 시각에 보내고, 보내기로 한 시각부터** 쟀습니다.
+답을 받아야 다음 요청을 보내는 도구로 재면, 서버가 느려질 때 요청도 함께 줄어 느린 순간이 가려집니다. 실제 사용자의 요청은 앞 요청의 응답과 상관없이 들어옵니다. 그래서 지연은 **정한 시각에 보내고, 보내기로 한 시각부터** 쟀습니다.
 
 ### 부하 생성기부터 의심하기
 
@@ -172,7 +173,7 @@ M9g는 AWS의 격리 엔진인 Nitro Isolation Engine을 처음 쓰는 인스턴
 미리 정해 둔 다른 잣대도 적어 둡니다. "자기 50% 때 p99의 2배까지"로 보면 웹에서 m9g는 60%, m7i는 60~70%로 **m9g가 더 높지 않습니다.** m9g는 출발점이 워낙 낮아 2배에도 빨리 닿기 때문입니다. 사용자가 느끼는 것은 배수가 아니라 밀리초이므로, 기준은 절대 한도로 정하세요.
 
 <div class="callout"><strong>확인 문제 2</strong>모니터링 화면에 p50이 1ms로 나옵니다. CPU 85%까지 올려도 될까요?
-<details><summary>답 보기</summary>p50만으로는 알 수 없습니다. m9g의 CPU 85%에서 p50은 1.0ms, 평균은 2ms 가까이였지만 p99는 11ms였습니다. 100명 중 1명은 절반의 사람보다 열 배 넘게 기다린 셈입니다. p99와 한도를 견줘야 합니다.</details></div>
+<details><summary>답 보기</summary>p50만으로는 알 수 없습니다. m9g의 CPU 85%에서 p50은 1.0ms, 평균은 2ms 가까이였지만 p99는 11ms였습니다. 요청 100개 중 가장 느린 1개는 중앙값의 열 배 넘게 걸린 셈입니다. p99와 한도를 견줘야 합니다.</details></div>
 
 <h2 id="wait">6. 새 서버를 기다리는 시간</h2>
 
@@ -181,12 +182,12 @@ M9g는 AWS의 격리 엔진인 Nitro Isolation Engine을 처음 쓰는 인스턴
 <figure class="diagram" id="fig-wait">
   <a href="/assets/graviton-wait.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/graviton-wait-mobile.svg" width="360" height="498">
-    <img class="graviton-figure" src="/assets/graviton-wait.svg" width="960" height="316" loading="lazy" alt="1분 지표: 부하 시작 4분 44초 뒤 경보, 5분 4초 뒤 새 서버의 첫 응답. 10초 지표: 부하 시작 58초 뒤 경보, 1분 12초 뒤 새 서버의 첫 응답. 요청이 분당 5%씩 5분 동안 늘 때 m9g의 p99: CPU 50%에서 시작하면 2.6ms에서 마지막 1분 최대 4.1ms, CPU 70%에서 시작하면 6.5ms에서 마지막 1분 최대 11.1ms, CPU 85%에서 시작하면 12.1ms에서 마지막 1분 최대 1.6초.">
+    <img class="graviton-figure" src="/assets/graviton-wait.svg" width="960" height="316" loading="lazy" alt="지표마다 3회 잰 중앙값. 1분 지표: 부하 시작 4분 44초 뒤 경보, 5분 4초 뒤 새 서버의 첫 응답. 10초 지표: 부하 시작 58초 뒤 경보, 1분 12초 뒤 새 서버의 첫 응답. 요청이 분당 5%씩 5분 동안 늘 때 m9g의 p99: CPU 50%에서 시작하면 2.6ms에서 마지막 1분 최대 4.1ms, CPU 70%에서 시작하면 6.5ms에서 마지막 1분 최대 11.1ms, CPU 85%에서 시작하면 12.1ms에서 마지막 1분 최대 1.6초.">
   </picture></a>
-  <figcaption>오른쪽은 처음 1분의 p99(중앙값)와 마지막 1분에서 가장 높은 10초의 p99입니다. m9g 3대의 중앙값입니다. <a href="/assets/graviton-wait.svg">데스크톱 그림 확대</a> · <a href="/assets/graviton-wait-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>왼쪽은 지표마다 3회 잰 시간의 중앙값입니다. 오른쪽은 처음 1분의 p99(중앙값)와 마지막 1분에서 가장 높은 10초의 p99입니다. m9g 3대의 중앙값입니다. <a href="/assets/graviton-wait.svg">데스크톱 그림 확대</a> · <a href="/assets/graviton-wait-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-기다린 시간의 대부분은 서버를 켜는 시간이 아니라 **알아채는 시간**이었습니다. 목표 추적 정책이 만든 경보는 1분 지표가 세 번 잇달아 기준을 넘어야 울립니다. 2026년 11월에 나온 [10초 CPU 지표](https://aws.amazon.com/about-aws/whats-new/2026/11/ec2-performance-status-checks/)로 바꾸자 세 번이 30초가 되어, 전체가 약 5분에서 **71~77초**로 줄었습니다.
+기다린 시간의 대부분은 서버를 켜는 시간이 아니라 **알아채는 시간**이었습니다. 목표 추적 정책이 만든 경보는 1분 지표가 세 번 잇달아 기준을 넘어야 울립니다. 2026년 11월에 나온 [10초 CPU 지표](https://aws.amazon.com/about-aws/whats-new/2026/11/ec2-performance-status-checks/)로 바꾸자 세 번이 30초가 되어, 첫 응답까지의 중앙값이 **5분 4초에서 1분 12초로** 줄었습니다(3회씩, 범위는 4분 42초~5분 11초와 71~77초).
 
 그동안 요청이 분당 5%씩 는다면 어떻게 될까요?
 
@@ -234,7 +235,7 @@ aws cloudwatch describe-alarms --alarm-name-prefix TargetTracking-my-asg \
 
 1. p99 한도를 정합니다. 예: 10ms
 2. CPU를 50%부터 95%까지 올리며 p99를 재고, 한도를 지킨 가장 높은 **요청 수**를 찾습니다
-3. 새 서버가 답할 때까지 늘어날 몫을 뺍니다. **요청 수 ÷ (1 + 분당 증가율 × 기다리는 분)**
+3. 새 서버가 답할 때까지 늘어날 비율로 나눕니다. **요청 수 ÷ (1 + 분당 증가율 × 기다리는 분)**
 4. 그 요청 수일 때의 CPU 사용률이 확장 기준입니다
 
 CPU가 아니라 요청 수로 나누는 이유는 2장에서 봤습니다. CPU 사용률과 실제로 쓴 힘이 꼭 비례하지 않기 때문입니다.
@@ -242,7 +243,7 @@ CPU가 아니라 요청 수로 나누는 이유는 2장에서 봤습니다. CPU 
 측정할 서버와 부하 생성기를 한 대씩 따로 준비하세요. 최대 처리량까지 밀어붙이므로 **운영 중인 서버에는 하지 마세요.** 준비 방법은 [README](/assets/data/graviton5-cpu-threshold/README.md)에 있습니다.
 
 ```bash
-# 측정할 서버: CPU 사용률을 알려 주는 창구. 9101 포트는 부하 생성기에만 연다
+# 측정할 서버: CPU 사용률을 HTTP로 돌려주는 엔드포인트. 9101 포트는 부하 생성기에만 연다
 ./loadlab/loadlab stat -addr :9101
 
 # 부하 생성기: 약 11분

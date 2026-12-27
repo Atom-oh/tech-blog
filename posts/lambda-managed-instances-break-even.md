@@ -1,14 +1,15 @@
 ---
 title: "Lambda Managed Instances의 손익분기"
 date: 2026-12-26
+updated: 2026-12-27
 order: 24
-description: "Lambda를 빌린 서버에서 돌리면 언제부터 싸질까요? 같은 코드를 일반 Lambda와 Managed Instances에 올려 네 가지 부하에서 비용과 응답 시간을 재고, 내 함수의 손익분기를 구하는 계산기를 만들었습니다."
+description: "Lambda를 내 계정의 EC2 인스턴스에서 돌리면 언제부터 싸질까요? 같은 코드를 일반 Lambda와 Managed Instances에 올려 네 가지 부하에서 비용과 응답 시간을 재고, 내 함수의 손익분기를 구하는 계산기를 만들었습니다."
 tags: serverless, lambda, cost
 ---
 
 # Lambda Managed Instances의 손익분기
 
-<p class="lead">택시는 탈 때마다 요금을 냅니다. 한 달 빌린 차는 타지 않는 날에도 같은 값을 냅니다. 가끔 타면 택시가, 매일 타면 빌린 차가 쌉니다. Lambda에도 이제 두 요금이 있습니다. <strong>내 함수가 얼마나 바빠야 빌린 쪽이 쌀까요?</strong> 같은 코드를 양쪽에 올려 쟀습니다. 숫자는 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
+<p class="lead">일반 Lambda는 실행 시간 × 메모리로 요금을 냅니다. Lambda Managed Instances는 내 계정에 뜬 EC2 인스턴스의 시간 요금과 관리비 15%를 냅니다. 호출이 없어도 최소 대수의 요금은 그대로입니다. <strong>평균 몇 개가 동시에 실행돼야 Managed Instances가 쌀까요?</strong> 같은 코드를 양쪽에 올려 쟀습니다. 숫자는 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
 
 <div class="callout warn"><strong>먼저 결론: 사용률이 아니라 "평균 몇 개가 동시에 실행 중인가"를 보세요</strong>서버 3대로 충분하다면, 2 GB 함수는 <strong>평균 4개쯤 늘 실행 중일 때 본전</strong>입니다(서울 공개 가격). 동시 14개일 때는 3.4배 쌌습니다. 지금 <strong>512 MB로 충분한 함수</strong>라면 본전이 16개로 멀어지고, <strong>평균보다 크게 몰리는 함수</strong>는 서버가 더 떠서 본전이 더 멀어지거나 아예 없어집니다. 계산이 많은 함수는 자리가 비어 있어도 느려졌습니다. 바로 계산하려면 <a href="#try">내 함수로 계산하기</a>로 가세요.</div>
 
@@ -16,7 +17,7 @@ tags: serverless, lambda, cost
 
 **목차**
 
-1. [택시와 한 달 빌린 차](#idea)
+1. [실행 시간 요금과 인스턴스 요금](#idea)
 2. [사용률을 세는 법](#slots)
 3. [실험: 네 가지 부하](#results)
 4. [Honeycomb의 13%와 다른 이유](#honeycomb)
@@ -30,11 +31,11 @@ tags: serverless, lambda, cost
 
 </nav>
 
-<h2 id="idea">1. 택시와 한 달 빌린 차</h2>
+<h2 id="idea">1. 실행 시간 요금과 인스턴스 요금</h2>
 
-**일반 Lambda**는 택시입니다. 실행한 시간만큼 냅니다. 부르지 않으면 0원입니다.
+**일반 Lambda**는 실행한 시간과 정해 둔 메모리를 곱한 만큼 냅니다. 부르지 않으면 0원입니다.
 
-**Lambda Managed Instances**는 한 달 빌린 차입니다. 내 계정에 EC2 인스턴스를 띄우고 그 위에서 Lambda 함수를 돌립니다. 서버를 고르고, 패치하고, 늘리는 일은 AWS가 합니다. 대신 EC2 요금과 관리비를 **떠 있는 시간만큼** 냅니다. 관리비는 EC2 온디맨드 가격의 15%입니다.
+**Lambda Managed Instances**는 내 계정에 EC2 인스턴스를 띄우고 그 위에서 Lambda 함수를 돌립니다. 서버를 고르고, 패치하고, 늘리는 일은 AWS가 합니다. 대신 EC2 요금과 관리비를 **떠 있는 시간만큼** 냅니다. 관리비는 EC2 온디맨드 가격의 15%입니다.
 
 | 구분 | 일반 Lambda | Managed Instances |
 |---|---|---|
@@ -65,7 +66,7 @@ tags: serverless, lambda, cost
 
 ```text
 한 시간 요금
-  빌린 서버 3대     $0.3807
+  인스턴스 3대      $0.3807
   일반 Lambda 1개   $0.0960
 손익분기
   0.3807 ÷ 0.0960 = 3.97개
@@ -77,7 +78,7 @@ tags: serverless, lambda, cost
 
 여기에는 함정이 하나 있습니다. Managed Instances의 함수는 **최소 메모리가 2 GB**입니다. 지금 512 MB로 충분한 함수라면 2 GB끼리 견주면 안 됩니다. 512 MB 요금과 견주면 손익분기가 **15.9개**로 네 배 멀어집니다. 몰릴 때 서버가 늘어나는 것까지 치면 더 멀어지거나 아예 없어집니다.
 
-<div class="callout"><strong>확인 문제 1</strong>100 ms 걸리는 512 MB 함수를 한 달에 500만 번 부릅니다. 옮기면 쌀까요?<details><summary>답 보기</summary>아닙니다. 평균 동시 실행이 0.19개입니다. 일반 Lambda는 한 달 4.33달러, 빌린 서버 3대는 278.88달러입니다. 가끔 타는 택시를 한 달 렌터카로 바꾸는 셈입니다.</details></div>
+<div class="callout"><strong>확인 문제 1</strong>100 ms 걸리는 512 MB 함수를 한 달에 500만 번 부릅니다. 옮기면 쌀까요?<details><summary>답 보기</summary>아닙니다. 평균 동시 실행이 0.19개입니다. 일반 Lambda는 한 달 4.33달러, 인스턴스 3대는 278.88달러입니다. 손익분기인 15.9개에 한참 못 미칩니다.</details></div>
 
 <h2 id="slots">2. 사용률을 세는 법</h2>
 

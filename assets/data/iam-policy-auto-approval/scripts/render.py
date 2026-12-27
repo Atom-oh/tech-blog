@@ -153,14 +153,14 @@ def answers(case, part):
     return seen[0]
 
 
-# ---- 4. 기준에 따라 달라지는 울타리
+# ---- 4. 기준에 따라 달라지는 범위
 WORD = {"pass": ("ok", "통과"), "fail": ("no", "걸림")}
 REQ = [("A01", "보고서 버킷 읽기", "버킷 하나를 더함"), ("R11", "이름에 별표를 쓴 읽기", "급여 버킷까지 들어감")]
-FENCE = [("new_vs_current", "현재 정책과 견주면", "울타리: 지금 있는 권한", 1), ("new_vs_low_risk", "저위험 목록과 견주면", "울타리: 미리 허락한 권한", 2)]
+FENCE = [("new_vs_current", "현재 정책과 견주면", "기준: 지금 있는 권한", 1), ("new_vs_low_risk", "저위험 목록과 견주면", "기준: 미리 허락한 권한", 2)]
 T4 = "같은 요청도 무엇과 견주느냐에 따라 답이 다르다"
 got = {(c, k): WORD[answers(c, "singles")[k]] for c, *_ in REQ for k, *_ in FENCE}
 D4 = "지금은 카탈로그 버킷만 읽는 앱이 두 가지를 요청한다. " + " ".join(
-    f"{h}: " + ", ".join(f"{n}는 {got[c, k][1]}" for c, n, _ in REQ) + "." for k, h, *_ in FENCE) + " 저위험 목록의 울타리에는 보고서 버킷이 들어 있고 급여 버킷은 없다."
+    f"{h}: " + ", ".join(f"{n}는 {got[c, k][1]}" for c, n, _ in REQ) + "." for k, h, *_ in FENCE) + " 저위험 목록이 허용하는 범위에는 보고서 버킷이 들어 있고 급여 버킷은 없다."
 
 
 def fence(x, y, w, key, head, sub, inside, rh, size):
@@ -180,7 +180,7 @@ b = [t(28, 42, T4, 22, INK, "bold"), t(28, 68, "점선 안이면 통과, 밖이�
 for i, f in enumerate(FENCE):
     b += fence(28 + i * 462, 88, 442, *f, 80, 17)
 save("iam-approval-fence.svg", 960, 440, T4, D4, b)
-b = [t(16, 32, "같은 요청, 다른 울타리", 20, INK, "bold"), t(16, 56, "점선 안이면 통과, 밖이면 걸림", 15, MUTED)]
+b = [t(16, 32, "같은 요청, 다른 기준", 20, INK, "bold"), t(16, 56, "점선 안이면 통과, 밖이면 걸림", 15, MUTED)]
 for i, f in enumerate(FENCE):
     b += fence(8, 70 + i * 318, 344, *f, 72, 16)
 save("iam-approval-fence-mobile.svg", 360, 704, T4, D4, b)

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
-  <title>낡은 요리법 쪽지와 새로 옮긴 쪽지가 있고, 두 냄비의 국을 저울에 올려 견주는 그림</title>
+  <title>원본 프로그램과 옮긴 프로그램의 출력을 한 줄씩 비교해 다른 한 줄을 찾는 그림</title>
   <defs>
     <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
       <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
@@ -8,22 +8,11 @@
   <rect x="-500" y="-300" width="1320" height="900" fill="#e3e8dc"/>
   <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
   <g stroke="#433425" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-    <!-- old note and new note -->
-    <path d="M44 34h76v78H60l-16-16z" fill="#f3dccb"/>
-    <path d="M60 54h44M60 70h44M68 86h26" stroke-width="5"/>
-    <path d="M200 34h76v78h-76z" fill="#fffdf4"/>
-    <path d="M214 54h48M214 70h30" stroke-width="5"/>
-    <path d="M214 88h48" stroke="#b44824" stroke-width="7"/>
-    <path d="M134 73h46M168 61l14 12-14 12" stroke-width="5"/>
-    <!-- balance -->
-    <path d="M160 142v112M116 258h88" stroke-width="6"/>
-    <path d="M82 150L238 166" stroke-width="6"/>
-    <circle cx="160" cy="158" r="7" fill="#fffdf4"/>
-    <path d="M82 150v28M238 166v28"/>
-    <!-- two pots -->
-    <path d="M46 180h72v26q0 18-18 18H64q-18 0-18-18z" fill="#8fb8a6"/>
-    <path d="M202 196h72v26q0 18-18 18h-36q-18 0-18-18z" fill="#8fb8a6"/>
-    <path d="M38 190h8M118 190h8M194 206h8M274 206h8" stroke-width="6"/>
-    <path d="M238 210v16M230 218h16" stroke="#b44824" stroke-width="6"/>
+    <rect x="28" y="60" width="104" height="186" rx="8" fill="#fffdf4"/>
+    <rect x="188" y="60" width="104" height="186" rx="8" fill="#fffdf4"/>
+    <path d="M48 96h64" stroke="#4f8a76" stroke-width="8"/><path d="M48 126h44" stroke="#4f8a76" stroke-width="8"/><path d="M48 156h56" stroke="#4f8a76" stroke-width="8"/><path d="M48 186h64" stroke="#4f8a76" stroke-width="8"/><path d="M48 216h36" stroke="#4f8a76" stroke-width="8"/>
+    <path d="M208 96h64" stroke="#4f8a76" stroke-width="8"/><path d="M208 126h44" stroke="#4f8a76" stroke-width="8"/><path d="M208 156h56" stroke="#b44824" stroke-width="8"/><path d="M208 186h64" stroke="#4f8a76" stroke-width="8"/><path d="M208 216h36" stroke="#4f8a76" stroke-width="8"/>
+    <circle cx="160" cy="154" r="24" fill="#f3dccb"/>
+    <path d="M150 148h20M150 160h20M168 140l-16 28" stroke="#b44824" stroke-width="5"/>
   </g>
 </svg>

@@ -1,6 +1,7 @@
 ---
 title: "회사에서 돌고 있는 AI 에이전트의 목록"
 date: 2026-12-26
+updated: 2026-12-27
 order: 9
 description: "우리 회사에 AI 에이전트가 몇 개인지, 각각 누가 책임지는지 답하는 방법입니다. 정답을 아는 13개를 만들어 AWS Agent Registry의 자동 발견과 CloudTrail 호출 기록을 겹쳐 보고, 둘 다 보지 못하는 곳까지 확인했습니다."
 tags: security, ai, bedrock, aws
@@ -51,9 +52,9 @@ re:Invent 2026의 SEC398 발표도 앞부분에서 비슷한 예를 듭니다. �
 
 <h2 id="two">2. 두 목록을 겹치는 이유</h2>
 
-회사의 출석부를 떠올려 보세요. **명단**에는 등록한 사람이 있고, **출입 기록**에는 실제로 드나든 사람이 있습니다. 명단에 없는데 매일 드나드는 사람은 둘을 겹쳐야 보입니다. 에이전트도 같습니다.
+등록 목록에는 누군가 등록했거나 자동 발견이 찾은 자원만 있습니다. 호출 기록에는 등록 여부와 상관없이 Bedrock의 기본 주소로 모델을 부른 역할이 남고, Lambda라면 함수도 알 수 있습니다. 그래서 **등록되지 않았는데 일하는 에이전트**는 호출 기록에서 등록 목록을 빼야 보이고, **등록됐지만 호출이 보이지 않는 것**(쉬고 있거나 다른 주소로 부르는 것)은 반대로 빼야 보입니다.
 
-- **등록 목록**은 AWS Agent Registry입니다. 에이전트와 도구의 명단을 만드는 서비스로 [2026년 8월 31일에 정식 출시](https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available/)됐습니다. 자동 발견을 켜면 [지원하는 종류의 자원](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-auto-detection-resource-types.html)을 스스로 찾아 명단에 올립니다.
+- **등록 목록**은 AWS Agent Registry입니다. 에이전트와 도구의 목록을 만드는 서비스로 [2026년 8월 31일에 정식 출시](https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available/)됐습니다. 자동 발견을 켜면 [지원하는 종류의 자원](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-auto-detection-resource-types.html)을 스스로 찾아 목록에 올립니다.
 - **호출 기록**은 CloudTrail입니다. AWS에서 누가 무엇을 불렀는지 남기는 기록입니다. Amazon Bedrock의 모델을 부른 기록도 [따로 설정하지 않아도 90일 동안](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html) 볼 수 있습니다.
 
 <figure class="diagram" id="fig-lists">
@@ -71,12 +72,12 @@ re:Invent 2026의 SEC398 발표도 앞부분에서 비슷한 예를 듭니다. �
 <figure class="diagram" id="fig-matrix">
   <a href="/assets/agent-inventory-matrix.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/agent-inventory-matrix-mobile.svg" width="360" height="1263">
-    <img class="agent-inventory-figure" src="/assets/agent-inventory-matrix.svg" width="960" height="745" loading="lazy" alt="주문 도우미(AgentCore Runtime): 등록 목록 에이전트로 실림, 호출 기록 보임, 겹친 답 둘 다 있음. 보고서 작성(AgentCore Runtime): 등록 목록 에이전트로 실림, 호출 기록 보임, 겹친 답 둘 다 있음. 감사 도우미(AgentCore Runtime, 호출 없음): 등록 목록 에이전트로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 문의 분류(Lambda): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 회의록 정리(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 환불 도우미(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 야간 보고(서버의 cron 작업): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 분기 결산(Lambda, 호출 없음): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 검색 도우미(Lambda, bedrock-mantle): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 외부 모델 사용(Lambda, 가짜 외부 모델): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 도구 서버(MCP 서버, Runtime, 호출 없음): 등록 목록 에이전트로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 도구 창구(AgentCore Gateway, 호출 없음): 등록 목록 Gateway로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 번역 함수(Lambda, 모델 한 번 호출): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음.">
+    <img class="agent-inventory-figure" src="/assets/agent-inventory-matrix.svg" width="960" height="745" loading="lazy" alt="주문 도우미(AgentCore Runtime): 등록 목록 에이전트로 실림, 호출 기록 보임, 겹친 답 둘 다 있음. 보고서 작성(AgentCore Runtime): 등록 목록 에이전트로 실림, 호출 기록 보임, 겹친 답 둘 다 있음. 감사 도우미(AgentCore Runtime, 호출 없음): 등록 목록 에이전트로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 문의 분류(Lambda): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 회의록 정리(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 환불 도우미(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 야간 보고(서버의 cron 작업): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음. 분기 결산(Lambda, 호출 없음): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 검색 도우미(Lambda, bedrock-mantle): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 외부 모델 사용(Lambda, 가짜 외부 모델): 등록 목록 없음, 호출 기록 없음, 겹친 답 둘 다 없음. 도구 서버(MCP 서버, Runtime, 호출 없음): 등록 목록 에이전트로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 도구 게이트웨이(AgentCore Gateway, 호출 없음): 등록 목록 Gateway로 실림, 호출 기록 없음, 겹친 답 등록만 있음. 번역 함수(Lambda, 모델 한 번 호출): 등록 목록 없음, 호출 기록 보임, 겹친 답 흔적만 있음.">
   </picture></a>
   <figcaption>"겹친 답"은 두 목록만 보고 나온 답입니다. 에이전트가 아닌 3개도 섞이므로 사람이 한 번 더 봐야 합니다. <a href="/assets/agent-inventory-matrix.svg">데스크톱 그림 확대</a> · <a href="/assets/agent-inventory-matrix-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-**등록 목록이 본 것은 AgentCore Runtime(AWS가 에이전트를 대신 돌려 주는 곳)과 Gateway(에이전트에 도구를 이어 주는 창구)뿐입니다.** Lambda와 서버의 cron 작업은 없었습니다. 놓친 것이 아니라 자동 발견의 [지원 종류](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-auto-detection-resource-types.html)에 들어 있지 않습니다. 대신 한 번도 부르지 않은 감사 도우미를 찾았습니다. 만들어져 있기만 하면 보이니까요.
+**등록 목록이 본 것은 AgentCore Runtime(AWS가 에이전트를 대신 돌려 주는 곳)과 Gateway(에이전트의 도구 호출을 받아 도구로 전달하는 엔드포인트)뿐입니다.** Lambda와 서버의 cron 작업은 없었습니다. 놓친 것이 아니라 자동 발견의 [지원 종류](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-auto-detection-resource-types.html)에 들어 있지 않습니다. 대신 한 번도 부르지 않은 감사 도우미를 찾았습니다. 만들어져 있기만 하면 보이니까요.
 
 **호출 기록은 Bedrock의 기본 주소(`bedrock-runtime`)로 부르기만 하면 어디서 돌든 보였습니다.** Lambda도, 서버의 cron도 나왔습니다(cron은 서버 대신 제 작업 컴퓨터에서 흉내 냈습니다). 대신 조용한 에이전트와 다른 주소로 부른 에이전트는 없습니다.
 
@@ -127,7 +128,7 @@ jq '{eventTime, eventName,
 }
 ```
 
-역할(role)은 AWS에서 쓰는 출입증입니다. 여기서 "`re-09-fn-shared`가 에이전트구나" 하고 멈추면 틀립니다. **함수 두 개가 이 출입증을 같이 쓰기 때문입니다.** 역할로만 묶었더니 회의록 정리와 환불 도우미가 한 줄로 합쳐졌습니다. 실제로 부른 함수는 AWS가 `function` 자리에 ARN(자원의 고유 주소)으로 적어 줍니다. 이제 그 함수를 만든 사람을 찾습니다.
+역할(role)은 AWS를 부를 때 쓰는 IAM 신원이고, 함수 여러 개에 같은 역할을 붙일 수 있습니다. 여기서 "`re-09-fn-shared`가 에이전트구나" 하고 멈추면 틀립니다. **함수 두 개가 이 역할을 같이 쓰기 때문입니다.** 역할로만 묶었더니 회의록 정리와 환불 도우미가 한 줄로 합쳐졌습니다. 실제로 부른 함수는 AWS가 `function` 자리에 ARN(자원의 고유 주소)으로 적어 줍니다. 이제 그 함수를 만든 사람을 찾습니다.
 
 ```text
 $ aws cloudtrail lookup-events --region ap-northeast-1 \
@@ -246,7 +247,7 @@ python3 find-agents.py --region ap-northeast-1 --hours 24 --role-prefix re-09- \
 
 회의록 정리(`re-09-minutes`)가 도입부의 그 에이전트입니다. 등록되지 않았고, 책임자도 없고, 만든 사람은 퇴사했습니다. 야간 보고(`nightly-report`)는 서버에서 역할만 빌려 부른 것이라 만든 기록이 없습니다. 이 역할을 쓰는 서버를 아는 사람을 찾아야 합니다. [전체 출력](/assets/data/ai-agent-inventory/measured/article-find-before.txt)도 올려 두었습니다.
 
-전체 출력은 10건입니다. 여기서 **번역 함수, 도구 서버, 도구 창구를 빼면 에이전트는 7개**입니다. 진짜 정답도 10개라 숫자만 보면 다 찾은 것 같지만, 3개는 아직 보이지 않습니다.
+전체 출력은 10건입니다. 여기서 **번역 함수, 도구 서버, 도구 게이트웨이를 빼면 에이전트는 7개**입니다. 진짜 정답도 10개라 숫자만 보면 다 찾은 것 같지만, 3개는 아직 보이지 않습니다.
 
 처음 하는 사람을 위한 순서입니다.
 

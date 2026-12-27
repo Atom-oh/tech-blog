@@ -1,58 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 744" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>새 계산대를 언제 열까</title><desc>계산대 10개인 가게. 왼쪽 가게는 5개가 찼을 때 새 계산대를 부른다. 줄은 없지만 절반이 논다. 오른쪽 가게는 9개가 찼을 때 부른다. 노는 계산대는 적지만 새 계산대가 열리기 전에 손님이 더 오면 줄이 선다. 정할 것은 두 가지다. 몇 개까지 차도 줄이 길어지지 않는가, 새 계산대가 열릴 때까지 손님이 얼마나 더 오는가.</desc><rect width="360" height="744" rx="16" fill="#faf9f6"/>
-<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">새 계산대를 언제 열까</text>
-<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">계산대는 CPU, 새 계산대는 새 서버</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 744" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>새 서버를 언제 요청할까</title><desc>서버의 CPU를 열 칸으로 나눈 개념도다. 왼쪽은 확장 기준이 50%라서 다섯 칸이 찼을 때 새 서버를 요청한다. 대기하는 요청은 없지만 CPU 절반이 늘 비어 있다. 오른쪽은 기준이 90%라서 아홉 칸이 찼을 때 요청한다. 비는 CPU는 적지만 새 서버가 응답하기 전에 부하가 더 늘면 요청이 대기열에 쌓인다. 정할 것은 두 가지다. CPU 사용률이 몇 %일 때까지 지연이 늘지 않는가, 새 서버가 응답할 때까지 부하가 얼마나 느는가.</desc><rect width="360" height="744" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">새 서버를 언제 요청할까</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">한 칸은 CPU의 10%. 개념도</text>
 <rect x="8.0" y="70.0" width="344.0" height="250.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
-<text x="26.0" y="102.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">절반 찼을 때 부르는 가게</text>
-<rect x="28.0" y="122.0" width="26.8" height="40.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
-<circle cx="41.4" cy="133.0" r="4.8" fill="#2f5f51"/><path d="M34.8 150.1a6.6 9.5 0 0 1 13.3 0z" fill="#2f5f51"/>
-<rect x="58.8" y="122.0" width="26.8" height="40.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
-<circle cx="72.2" cy="133.0" r="4.8" fill="#2f5f51"/><path d="M65.5 150.1a6.6 9.5 0 0 1 13.3 0z" fill="#2f5f51"/>
-<rect x="89.6" y="122.0" width="26.8" height="40.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
-<circle cx="103.0" cy="133.0" r="4.8" fill="#2f5f51"/><path d="M96.3 150.1a6.6 9.5 0 0 1 13.3 0z" fill="#2f5f51"/>
-<rect x="120.4" y="122.0" width="26.8" height="40.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
-<circle cx="133.8" cy="133.0" r="4.8" fill="#2f5f51"/><path d="M127.2 150.1a6.6 9.5 0 0 1 13.3 0z" fill="#2f5f51"/>
-<rect x="151.2" y="122.0" width="26.8" height="40.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
-<circle cx="164.6" cy="133.0" r="4.8" fill="#2f5f51"/><path d="M157.9 150.1a6.6 9.5 0 0 1 13.3 0z" fill="#2f5f51"/>
-<rect x="182.0" y="122.0" width="26.8" height="40.0" rx="5" fill="#fff" stroke="#deded6" stroke-width="1.6"/>
-<rect x="212.8" y="122.0" width="26.8" height="40.0" rx="5" fill="#fff" stroke="#deded6" stroke-width="1.6"/>
-<rect x="243.6" y="122.0" width="26.8" height="40.0" rx="5" fill="#fff" stroke="#deded6" stroke-width="1.6"/>
-<rect x="274.4" y="122.0" width="26.8" height="40.0" rx="5" fill="#fff" stroke="#deded6" stroke-width="1.6"/>
-<rect x="305.2" y="122.0" width="26.8" height="40.0" rx="5" fill="#fff" stroke="#deded6" stroke-width="1.6"/>
-<text x="26.0" y="202.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">기다리는 사람 없음</text>
-<text x="26.0" y="246.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">줄은 없다</text>
-<text x="26.0" y="273.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">계산대 절반이 늘 놀고 있다</text>
+<text x="26.0" y="102.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">기준 50%: 절반 찼을 때 요청</text>
+<rect x="28.0" y="122.0" width="26.8" height="40.0" rx="4" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.6"/>
+<rect x="58.8" y="122.0" width="26.8" height="40.0" rx="4" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.6"/>
+<rect x="89.6" y="122.0" width="26.8" height="40.0" rx="4" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.6"/>
+<rect x="120.4" y="122.0" width="26.8" height="40.0" rx="4" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.6"/>
+<rect x="151.2" y="122.0" width="26.8" height="40.0" rx="4" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.6"/>
+<rect x="182.0" y="122.0" width="26.8" height="40.0" rx="4" fill="#fff" stroke="#deded6" stroke-width="1.6"/>
+<rect x="212.8" y="122.0" width="26.8" height="40.0" rx="4" fill="#fff" stroke="#deded6" stroke-width="1.6"/>
+<rect x="243.6" y="122.0" width="26.8" height="40.0" rx="4" fill="#fff" stroke="#deded6" stroke-width="1.6"/>
+<rect x="274.4" y="122.0" width="26.8" height="40.0" rx="4" fill="#fff" stroke="#deded6" stroke-width="1.6"/>
+<rect x="305.2" y="122.0" width="26.8" height="40.0" rx="4" fill="#fff" stroke="#deded6" stroke-width="1.6"/>
+<text x="26.0" y="202.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">대기열의 요청 없음</text>
+<text x="26.0" y="246.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">대기 없이 처리한다</text>
+<text x="26.0" y="273.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">CPU 절반이 늘 비어 있다</text>
 <rect x="8.0" y="330.0" width="344.0" height="250.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
-<text x="26.0" y="362.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">거의 다 찼을 때 부르는 가게</text>
-<rect x="28.0" y="382.0" width="26.8" height="40.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
-<circle cx="41.4" cy="393.0" r="4.8" fill="#a03c1c"/><path d="M34.8 410.1a6.6 9.5 0 0 1 13.3 0z" fill="#a03c1c"/>
-<rect x="58.8" y="382.0" width="26.8" height="40.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
-<circle cx="72.2" cy="393.0" r="4.8" fill="#a03c1c"/><path d="M65.5 410.1a6.6 9.5 0 0 1 13.3 0z" fill="#a03c1c"/>
-<rect x="89.6" y="382.0" width="26.8" height="40.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
-<circle cx="103.0" cy="393.0" r="4.8" fill="#a03c1c"/><path d="M96.3 410.1a6.6 9.5 0 0 1 13.3 0z" fill="#a03c1c"/>
-<rect x="120.4" y="382.0" width="26.8" height="40.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
-<circle cx="133.8" cy="393.0" r="4.8" fill="#a03c1c"/><path d="M127.2 410.1a6.6 9.5 0 0 1 13.3 0z" fill="#a03c1c"/>
-<rect x="151.2" y="382.0" width="26.8" height="40.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
-<circle cx="164.6" cy="393.0" r="4.8" fill="#a03c1c"/><path d="M157.9 410.1a6.6 9.5 0 0 1 13.3 0z" fill="#a03c1c"/>
-<rect x="182.0" y="382.0" width="26.8" height="40.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
-<circle cx="195.4" cy="393.0" r="4.8" fill="#a03c1c"/><path d="M188.8 410.1a6.6 9.5 0 0 1 13.3 0z" fill="#a03c1c"/>
-<rect x="212.8" y="382.0" width="26.8" height="40.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
-<circle cx="226.2" cy="393.0" r="4.8" fill="#a03c1c"/><path d="M219.6 410.1a6.6 9.5 0 0 1 13.3 0z" fill="#a03c1c"/>
-<rect x="243.6" y="382.0" width="26.8" height="40.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
-<circle cx="257.0" cy="393.0" r="4.8" fill="#a03c1c"/><path d="M250.3 410.1a6.6 9.5 0 0 1 13.3 0z" fill="#a03c1c"/>
-<rect x="274.4" y="382.0" width="26.8" height="40.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
-<circle cx="287.8" cy="393.0" r="4.8" fill="#a03c1c"/><path d="M281.2 410.1a6.6 9.5 0 0 1 13.3 0z" fill="#a03c1c"/>
-<rect x="305.2" y="382.0" width="26.8" height="40.0" rx="5" fill="#fff" stroke="#deded6" stroke-width="1.6"/>
-<circle cx="42.0" cy="448.0" r="5.0" fill="#a03c1c"/><path d="M35.0 466.0a7.0 10.0 0 0 1 14.0 0z" fill="#a03c1c"/>
-<circle cx="66.0" cy="448.0" r="5.0" fill="#a03c1c"/><path d="M59.0 466.0a7.0 10.0 0 0 1 14.0 0z" fill="#a03c1c"/>
-<circle cx="90.0" cy="448.0" r="5.0" fill="#a03c1c"/><path d="M83.0 466.0a7.0 10.0 0 0 1 14.0 0z" fill="#a03c1c"/>
-<circle cx="114.0" cy="448.0" r="5.0" fill="#a03c1c"/><path d="M107.0 466.0a7.0 10.0 0 0 1 14.0 0z" fill="#a03c1c"/>
-<circle cx="138.0" cy="448.0" r="5.0" fill="#a03c1c"/><path d="M131.0 466.0a7.0 10.0 0 0 1 14.0 0z" fill="#a03c1c"/>
-<circle cx="162.0" cy="448.0" r="5.0" fill="#a03c1c"/><path d="M155.0 466.0a7.0 10.0 0 0 1 14.0 0z" fill="#a03c1c"/>
-<text x="26.0" y="506.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">노는 계산대가 적다</text>
-<text x="26.0" y="533.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">새 계산대가 늦으면 줄이 선다</text>
+<text x="26.0" y="362.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">기준 90%: 거의 다 찼을 때 요청</text>
+<rect x="28.0" y="382.0" width="26.8" height="40.0" rx="4" fill="#a03c1c" stroke="#a03c1c" stroke-width="1.6"/>
+<rect x="58.8" y="382.0" width="26.8" height="40.0" rx="4" fill="#a03c1c" stroke="#a03c1c" stroke-width="1.6"/>
+<rect x="89.6" y="382.0" width="26.8" height="40.0" rx="4" fill="#a03c1c" stroke="#a03c1c" stroke-width="1.6"/>
+<rect x="120.4" y="382.0" width="26.8" height="40.0" rx="4" fill="#a03c1c" stroke="#a03c1c" stroke-width="1.6"/>
+<rect x="151.2" y="382.0" width="26.8" height="40.0" rx="4" fill="#a03c1c" stroke="#a03c1c" stroke-width="1.6"/>
+<rect x="182.0" y="382.0" width="26.8" height="40.0" rx="4" fill="#a03c1c" stroke="#a03c1c" stroke-width="1.6"/>
+<rect x="212.8" y="382.0" width="26.8" height="40.0" rx="4" fill="#a03c1c" stroke="#a03c1c" stroke-width="1.6"/>
+<rect x="243.6" y="382.0" width="26.8" height="40.0" rx="4" fill="#a03c1c" stroke="#a03c1c" stroke-width="1.6"/>
+<rect x="274.4" y="382.0" width="26.8" height="40.0" rx="4" fill="#a03c1c" stroke="#a03c1c" stroke-width="1.6"/>
+<rect x="305.2" y="382.0" width="26.8" height="40.0" rx="4" fill="#fff" stroke="#deded6" stroke-width="1.6"/>
+<text x="26.0" y="462.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">대기열의 요청</text>
+<rect x="134.0" y="447.0" width="17.0" height="17.0" rx="3" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.8"/>
+<rect x="158.0" y="447.0" width="17.0" height="17.0" rx="3" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.8"/>
+<rect x="182.0" y="447.0" width="17.0" height="17.0" rx="3" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.8"/>
+<rect x="206.0" y="447.0" width="17.0" height="17.0" rx="3" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.8"/>
+<rect x="230.0" y="447.0" width="17.0" height="17.0" rx="3" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.8"/>
+<rect x="254.0" y="447.0" width="17.0" height="17.0" rx="3" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.8"/>
+<text x="26.0" y="506.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">비는 CPU가 적다</text>
+<text x="26.0" y="533.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">새 서버가 늦으면 요청이 쌓인다</text>
 <rect x="8.0" y="590.0" width="344.0" height="140.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
 <text x="22.0" y="618.0" font-size="16.5" fill="#7a5a00" font-weight="bold" text-anchor="start">재야 할 것</text>
-<text x="22.0" y="646.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">1. 몇 개까지 차도 줄이 안 길어지나</text>
-<text x="22.0" y="676.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">2. 새 계산대가 열릴 때까지</text>
-<text x="42.0" y="702.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">손님이 얼마나 더 오나</text>
+<text x="22.0" y="646.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">1. 몇 %까지 지연이 늘지 않나</text>
+<text x="22.0" y="676.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">2. 새 서버가 응답할 때까지</text>
+<text x="42.0" y="702.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">부하가 얼마나 느나</text>
 </svg>

@@ -7,7 +7,7 @@
   <title>수학으로 증명한 VM 격리의 보장과 빈틈</title>
   <meta name="description" content="AWS는 Nitro Isolation Engine의 VM 격리를 수학으로 증명했다고 말합니다. 그 말이 무엇을 보장하고 무엇을 보장하지 않는지, 작은 Rust 모형을 직접 증명하고 결함 10개와 통과하지만 새는 코드 3개를 만들어 구분했습니다.">
   <link rel="canonical" href="https://blog.atomai.click/verified-vm-isolation/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/verified-vm-isolation/#article","mainEntityOfPage":"https://blog.atomai.click/verified-vm-isolation/","url":"https://blog.atomai.click/verified-vm-isolation/","headline":"수학으로 증명한 VM 격리의 보장과 빈틈","description":"AWS는 Nitro Isolation Engine의 VM 격리를 수학으로 증명했다고 말합니다. 그 말이 무엇을 보장하고 무엇을 보장하지 않는지, 작은 Rust 모형을 직접 증명하고 결함 10개와 통과하지만 새는 코드 3개를 만들어 구분했습니다.","datePublished":"2026-12-27","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/verified-vm-isolation.svg"],"keywords":["aws","ec2","security","isolation","rust","reinvent"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/verified-vm-isolation/#article","mainEntityOfPage":"https://blog.atomai.click/verified-vm-isolation/","url":"https://blog.atomai.click/verified-vm-isolation/","headline":"수학으로 증명한 VM 격리의 보장과 빈틈","description":"AWS는 Nitro Isolation Engine의 VM 격리를 수학으로 증명했다고 말합니다. 그 말이 무엇을 보장하고 무엇을 보장하지 않는지, 작은 Rust 모형을 직접 증명하고 결함 10개와 통과하지만 새는 코드 3개를 만들어 구분했습니다.","datePublished":"2026-12-27","dateModified":"2026-12-27","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/verified-vm-isolation.svg"],"keywords":["aws","ec2","security","isolation","rust","reinvent"]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="수학으로 증명한 VM 격리의 보장과 빈틈">
   <meta property="og:description" content="AWS는 Nitro Isolation Engine의 VM 격리를 수학으로 증명했다고 말합니다. 그 말이 무엇을 보장하고 무엇을 보장하지 않는지, 작은 Rust 모형을 직접 증명하고 결함 10개와 통과하지만 새는 코드 3개를 만들어 구분했습니다.">
@@ -36,14 +36,14 @@
 <main id="main" class="wrap">
 <article>
 <header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>수학으로 증명한 VM 격리의 보장과 빈틈</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-27">2026.12.27</time></span></div><ul class="tags"><li><a href="../tags/index.html#aws">#aws</a></li><li><a href="../tags/index.html#ec2">#ec2</a></li><li><a href="../tags/index.html#security">#security</a></li><li><a href="../tags/index.html#isolation">#isolation</a></li><li><a href="../tags/index.html#rust">#rust</a></li><li><a href="../tags/index.html#reinvent">#reinvent</a></li></ul></header>
-<div class="prose"><p class="lead">아파트 열쇠를 만 번 돌려 보고 "옆집은 안 열린다"고 말하는 것과, 어떤 열쇠로도 열릴 수 없음을 설계도에서 보이는 것은 다릅니다. AWS는 VM 사이의 벽을 뒤의 방법, 곧 <strong>수학적 증명</strong>으로 확인했다고 말합니다. 그럼 이제 안심해도 될까요? 설계도가 실제 문과 다르거나, 창문이 설계도에 없다면요? 작은 모형을 직접 증명해 보고, 증명이 막는 것과 못 막는 것을 나눠 봤습니다.</p>
+<div class="prose"><p class="lead">무작위 시험은 실제로 실행한 입력만 확인합니다. <strong>형식 검증</strong>은 프로그램을 수학 모형으로 옮겨, 어떤 입력에서도 명세가 지켜지는지 증명합니다. AWS는 VM 사이의 격리를 이 방법으로 확인했다고 말합니다. 그럼 이제 안심해도 될까요? 모형이 실제 코드나 하드웨어와 다르거나, 처리 시간처럼 모형에 없는 통로로 정보가 샌다면요? 작은 모형을 직접 증명해 보고, 증명이 막는 것과 못 막는 것을 나눠 봤습니다.</p>
 
-<div class="callout"><strong>먼저 결론: 증명은 "적어 둔 약속"을 "그려 둔 모형" 안에서만 보장합니다</strong>일부러 심은 결함 10개를 증명 도구는 모두 거부했습니다. 무작위 시험 두 가지는 동작을 10억 번씩 시켜도 각각 3개와 1개를 놓쳤습니다. 그런데 <b>비밀이 새는 코드 3개도 같은 증명 도구를 통과했습니다.</b> 하나는 엄격한 옵션을 켜야 걸렸고, 둘은 그래도 통과했습니다. 약속을 빠뜨렸거나, 믿은 부품이 틀렸거나, 새는 길이 모형에 없었습니다. 그러니 "증명됐다"는 말을 들으면 <strong>무엇을, 무엇을 믿고, 어디까지</strong>인지 물어야 합니다. 물을 것은 <a href="#ask">8장</a>에 모았습니다.</div>
+<div class="callout"><strong>먼저 결론: 증명은 "적어 둔 명세"를 "정해 둔 모형" 안에서만 보장합니다</strong>일부러 심은 결함 10개를 증명 도구는 모두 거부했습니다. 무작위 시험 두 가지는 동작을 10억 번씩 시켜도 각각 3개와 1개를 놓쳤습니다. 그런데 <b>비밀이 새는 코드 3개도 같은 증명 도구를 통과했습니다.</b> 하나는 엄격한 옵션을 켜야 걸렸고, 둘은 그래도 통과했습니다. 약속을 빠뜨렸거나, 믿은 부품이 틀렸거나, 새는 길이 모형에 없었습니다. 그러니 "증명됐다"는 말을 들으면 <strong>무엇을, 무엇을 믿고, 어디까지</strong>인지 물어야 합니다. 물을 것은 <a href="#ask">8장</a>에 모았습니다.</div>
 
 <nav class="toc">
 <p><strong>목차</strong></p>
 <ol>
-<li><a href="#keys">열쇠를 돌려 보기와 설계도 보기</a></li>
+<li><a href="#keys">시험이 보는 입력과 증명이 다루는 입력</a></li>
 <li><a href="#engine">Nitro Isolation Engine이 하는 일</a></li>
 <li><a href="#model">페이지를 주고받는 작은 모형</a></li>
 <li><a href="#run">직접 돌려 보는 증명</a></li>
@@ -55,28 +55,28 @@
 <li><a href="#refs">참고 자료</a></li>
 </ol>
 </nav>
-<h2 id="keys">1. 열쇠를 돌려 보기와 설계도 보기</h2>
+<h2 id="keys">1. 시험이 보는 입력과 증명이 다루는 입력</h2>
 
 <figure class="diagram" id="fig-keys">
   <a href="../assets/proof-keys.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/proof-keys-mobile.svg" width="360" height="766">
-    <img class="proof-figure" src="../assets/proof-keys.svg" width="960" height="476" loading="lazy" alt="왼쪽은 시험이다. 열쇠를 여러 번 돌려 보고, 돌려 본 칸만 안전하다고 안다. 아직 안 돌려 본 칸 하나가 열려도 모를 수 있다. 오른쪽은 증명이다. 설계도에서 모든 칸을 한꺼번에 따진다. 그래도 설계도가 실제 문과 같은지, 창문이 설계도에 그려져 있는지는 남는 질문이다.">
+    <img class="proof-figure" src="../assets/proof-keys.svg" width="960" height="476" loading="lazy" alt="칸 하나가 입력 하나인 원리 그림. 왼쪽은 시험이다. 실행한 입력만 확인하므로, 실행하지 않은 입력 하나에 결함이 있어도 드러나지 않는다. 오른쪽은 증명이다. 모형 안의 모든 입력에서 명세가 성립함을 보이고, 하나라도 어기면 증명이 실패한다. 증명은 모형이 실제 코드, 하드웨어와 같다고 믿으며, 시간처럼 모형에 없는 통로는 다루지 않는다.">
   </picture></a>
-  <figcaption>시험은 돌려 본 칸만, 증명은 모든 칸을 다룹니다. 대신 증명은 설계도를 믿습니다. <a href="../assets/proof-keys.svg">데스크톱 그림 확대</a> · <a href="../assets/proof-keys-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>시험은 실행한 입력만, 증명은 모형 안의 모든 입력을 다룹니다. 대신 증명은 모형이 실제와 같다고 믿습니다. 원리를 그린 것이고 잰 결과가 아닙니다. <a href="../assets/proof-keys.svg">데스크톱 그림 확대</a> · <a href="../assets/proof-keys-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 <p>먼저 용어를 정리합니다.</p>
 <ul>
 <li><strong>시험(테스트)</strong>: 실제로 실행해 보고 답이 맞는지 보는 것. 실행한 경우만 확인됩니다</li>
 <li><strong>명세</strong>: 지켜야 할 약속을 정확하게 적은 것. "새 페이지는 모두 0이다"</li>
-<li><strong>모형</strong>: 실제 프로그램과 기계를 수학으로 옮겨 그린 것. 위 그림의 설계도입니다</li>
+<li><strong>모형</strong>: 실제 프로그램과 하드웨어의 상태와 동작을 수학으로 옮긴 것. 옮기지 않은 것(예: 걸린 시간)에 대해서는 아무것도 증명하지 못합니다</li>
 <li><strong>형식 검증(증명)</strong>: 모형이 명세를 어기는 경우가 하나도 없음을 논리로 보이고, 그 논리를 기계가 검사하는 것</li>
 </ul>
 <p>경우의 수가 왜 문제인지는 AWS 백서의 예가 잘 보여 줍니다. 64비트 숫자 3개를 받는 명령 하나의 입력은 2<sup>192</sup>가지입니다. 1초에 10억 번씩 시험하는 코어 10억 개로도 우주의 나이보다 오래 걸립니다. 증명은 값을 하나씩 넣지 않고 "어떤 값이든"을 한 번에 다룹니다.</p>
 <h2 id="engine">2. Nitro Isolation Engine이 하는 일</h2>
 
-<p>Nitro는 EC2 서버의 바탕이 되는 AWS의 가상화 시스템입니다. VM은 서버 한 대를 나눠 만든 가상 컴퓨터이고, 하이퍼바이저는 그 사이의 벽을 세우는 프로그램입니다. <a href="https://docs.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel">컨테이너</a>와 VM의 차이는 <a href="../ai-code-isolation-microvm-nitro/index.html">앞 글</a>에서 다뤘습니다.</p>
-<p><strong>Nitro Isolation Engine</strong>은 하이퍼바이저에서 벽을 세우는 부분만 떼어 낸 작은 Rust 프로그램입니다. 나머지 하이퍼바이저는 VM의 메모리를 직접 만지지 못하고 이 엔진에 부탁해야 합니다. 2025년 re:Invent(AWS의 연례 행사)에서 처음 공개됐고, 2026년 6월 11일부터 <a href="https://aws.amazon.com/blogs/compute/aws-nitro-isolation-engine-formally-verifying-the-hypervisor-in-the-aws-nitro-system/">모든 Graviton5 인스턴스에 정식 제공</a>됩니다. Graviton5는 AWS가 만든 Arm CPU입니다. Amazon Science 글에 따르면 <a href="https://www.amazon.science/blog/ec2s-formally-verified-isolation-engine-provides-mathematical-assurance-of-virtual-machine-isolation">늘 켜져 있는 기능</a>입니다. 작게 떼어 낸 까닭도 증명입니다. 백서는 원래 하이퍼바이저가 전부 증명하기에는 너무 크다고 설명합니다.</p>
+<p>Nitro는 EC2 서버의 바탕이 되는 AWS의 가상화 시스템입니다. VM은 서버 한 대를 나눠 만든 가상 컴퓨터이고, 하이퍼바이저는 VM에 CPU와 메모리를 나눠 주고 서로의 메모리에 접근하지 못하게 격리하는 프로그램입니다. <a href="https://docs.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel">컨테이너</a>와 VM의 차이는 <a href="../ai-code-isolation-microvm-nitro/index.html">앞 글</a>에서 다뤘습니다.</p>
+<p><strong>Nitro Isolation Engine</strong>은 하이퍼바이저에서 VM을 격리하는 부분만 떼어 낸 작은 Rust 프로그램입니다. Rust는 잘못된 메모리 접근을 컴파일할 때 대부분 걸러 내는 시스템 프로그래밍 언어입니다. 나머지 하이퍼바이저는 VM의 메모리에 직접 접근하지 못하고, 정해진 하이퍼콜(엔진을 부르는 API)로 엔진에 요청해야 합니다. 2025년 re:Invent(AWS의 연례 행사)에서 처음 공개됐고, 2026년 6월 11일부터 <a href="https://aws.amazon.com/blogs/compute/aws-nitro-isolation-engine-formally-verifying-the-hypervisor-in-the-aws-nitro-system/">모든 Graviton5 인스턴스에 정식 제공</a>됩니다. Graviton5는 AWS가 만든 Arm CPU입니다. Amazon Science 글에 따르면 <a href="https://www.amazon.science/blog/ec2s-formally-verified-isolation-engine-provides-mathematical-assurance-of-virtual-machine-isolation">늘 켜져 있는 기능</a>입니다. 작게 떼어 낸 까닭도 증명입니다. 백서는 원래 하이퍼바이저가 전부 증명하기에는 너무 크다고 설명합니다.</p>
 <p>증명의 크기는 자료마다 다릅니다. 시점이 다르기 때문입니다.</p>
 <table>
 <thead>
@@ -108,11 +108,11 @@
 <p><strong>이 글은 엔진을 시험하지 않습니다.</strong> 인스턴스 안에서 엔진을 들여다볼 방법은 찾지 못했습니다. 대신 백서가 밝힌 엔진의 약속 두 가지를 아주 작은 모형으로 옮겨, 증명이라는 방법 자체를 살펴봅니다. 아래 결과는 엔진이나 Nitro가 안전하다는 증거도, 위험하다는 증거도 아닙니다.</p>
 <h2 id="model">3. 페이지를 주고받는 작은 모형</h2>
 
-<p>컴퓨터는 메모리를 <strong>페이지</strong>라는 묶음으로 나눠 줍니다. 호텔 방처럼 손님이 나가면 치우고 다음 손님에게 줍니다.</p>
+<p>하이퍼바이저는 메모리를 <strong>페이지</strong>라는 고정 크기 묶음으로 VM에 나눠 줍니다. 모형에서 페이지 하나는 <code>u64</code> 배열이고, <code>owner[p]</code>가 0이면 빈 페이지, <code>vm + 1</code>이면 그 VM의 페이지입니다. 할당은 <code>owner[p]</code>가 0인 첫 페이지를 주고, 반납은 모든 칸을 0으로 채운 뒤 <code>owner[p]</code>를 0으로 되돌립니다.</p>
 <figure class="diagram" id="fig-model">
   <a href="../assets/proof-model.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/proof-model-mobile.svg" width="360" height="952">
-    <img class="proof-figure" src="../assets/proof-model.svg" width="960" height="380" loading="lazy" alt="페이지 한 장이 네 단계를 거친다. 1 받기: 창고의 페이지가 VM A의 것이 된다. 2 쓰기: VM A가 비밀을 적는다. 3 돌려주기: 0으로 지운 뒤 창고에 넣는다. 4 다시 받기: VM B가 받으면 0만 보인다. 증명할 약속은 둘이다. 한 페이지의 주인은 언제나 하나이고, 돌려준 페이지는 지워진 뒤에만 다른 VM에 간다.">
+    <img class="proof-figure" src="../assets/proof-model.svg" width="960" height="380" loading="lazy" alt="페이지 한 장이 네 단계를 거친다. 1 받기: 빈 페이지가 VM A의 것이 된다. 2 쓰기: VM A가 비밀을 적는다. 3 돌려주기: 0으로 지운 뒤 주인이 없는(owner = 0) 빈 페이지로 바꾼다. 4 다시 받기: VM B가 받으면 0만 보인다. 증명할 약속은 둘이다. 한 페이지의 주인은 언제나 하나이고, 돌려준 페이지는 지워진 뒤에만 다른 VM에 간다.">
   </picture></a>
   <figcaption>VM A가 쓰던 페이지가 VM B에게 가기까지. 3단계의 "0으로 지운 뒤"가 빠지면 비밀이 넘어갑니다. <a href="../assets/proof-model.svg">데스크톱 그림 확대</a> · <a href="../assets/proof-model-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -127,7 +127,7 @@
 </code></pre>
 <p><code>w</code>는 동작 전, <code>w2</code>는 동작 뒤에 모든 VM이 보는 내용입니다. 마지막 줄은 두 가지를 함께 말합니다. 새 페이지는 0이고, <strong>다른 VM이 보는 내용은 하나도 바뀌지 않는다</strong>는 것입니다.</p>
 <h3>도구를 고른 이유</h3>
-<p><a href="https://github.com/verus-lang/verus">Verus</a>를 썼습니다. Rust 코드 옆에 약속을 적으면 어기는 경우가 없는지 자동으로 따집니다. arm64와 x86용 실행 파일이 모두 있고, 정해진 버전의 Rust와 함께 Docker 이미지 하나에 담기 쉽습니다.</p>
+<p><a href="https://github.com/verus-lang/verus">Verus</a>를 썼습니다. Rust 코드 옆에 약속을 적으면 어기는 경우가 없는지 자동으로 따집니다. arm64와 x86용 실행 파일이 모두 있고, 정해진 버전의 Rust와 함께 Docker 이미지 하나에 담기 쉽습니다. Docker는 프로그램과 실행에 필요한 파일을 이미지로 묶어 컨테이너로 실행하는 도구입니다.</p>
 <p>엔진을 증명한 도구는 <strong>Isabelle/HOL</strong>입니다. 사람이 쓴 증명을 한 단계씩 검사하는 프로그램입니다. 둘은 이렇게 다릅니다.</p>
 <table>
 <thead>
@@ -186,7 +186,7 @@ error: postcondition not satisfied
 verification results:: 12 verified, 1 errors
 $ patch -R -p1 &lt; variants/01-bug.patch   # 되돌린다
 </code></pre>
-<p><code>postcondition</code>은 함수가 끝났을 때 지켜야 할 약속이고, <code>inv()</code>는 "창고의 페이지는 늘 지워져 있다"를 포함한 규칙입니다. <strong>프로그램을 실행하지 않았는데도</strong> 반납 동작이 규칙을 깬다고 짚었습니다.</p>
+<p><code>postcondition</code>은 함수가 끝났을 때 지켜야 할 약속이고, <code>inv()</code>는 "빈 페이지(<code>owner</code>가 0)의 칸은 늘 모두 0이다"를 포함해 모든 동작의 앞뒤에서 성립해야 하는 규칙(불변식)입니다. <strong>프로그램을 실행하지 않았는데도</strong> 반납 동작이 규칙을 깬다고 짚었습니다.</p>
 <p>같은 코드를 실제로 실행해 시험할 수도 있습니다. 증명한 파일을 그대로 컴파일해, 받고 쓰고 돌려주기를 무작위로 되풀이합니다. 동작마다 따로 만든 채점표와 모든 VM의 내용을 견줍니다.</p>
 <pre><code class="language-text">$ verus --no-cheating --compile src/main.rs -C opt-level=3 -o /tmp/ok
 $ /tmp/ok uniform 1 20000000
@@ -243,7 +243,7 @@ $ patch -R -p1 &lt; variants/09-bug.patch
 </figure>
 
 <h3>A. 약속을 빠뜨렸다</h3>
-<p>3장의 마지막 약속에서 "0으로 찬"을 빼고, 4장의 <code>inv()</code>에서 "창고의 페이지는 늘 지워져 있다"도 뺐습니다. 그런 다음 페이지를 지우는 코드를 지웠습니다. 약속이 "무언가가 든 페이지를 준다"로 바뀐 것입니다. <code>inv()</code>의 줄을 남겨 두면 4장처럼 거부됩니다.</p>
+<p>3장의 마지막 약속에서 "0으로 찬"을 빼고, 4장의 <code>inv()</code>에서 "빈 페이지의 칸은 늘 모두 0이다"도 뺐습니다. 그런 다음 페이지를 지우는 코드를 지웠습니다. 약속이 "무언가가 든 페이지를 준다"로 바뀐 것입니다. <code>inv()</code>의 줄을 남겨 두면 4장처럼 거부됩니다.</p>
 <pre><code class="language-text">$ patch -p1 &lt; variants/A-spec-gap.patch
 $ verus --compile src/main.rs -C opt-level=3 -o /tmp/A-spec-gap
 verification results:: 13 verified, 0 errors
@@ -285,13 +285,13 @@ $ patch -R -p1 &lt; variants/C-skip-clean.patch
 <figure class="diagram" id="fig-timing">
   <a href="../assets/proof-timing.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/proof-timing-mobile.svg" width="360" height="540">
-    <img class="proof-figure" src="../assets/proof-timing.svg" width="960" height="332" loading="lazy" alt="쓴 적 없는 페이지를 건너뛰는 코드는 비밀이 0일 때 0.7마이크로초, 1일 때 51.7마이크로초가 걸려, 시간만 보고 25,000번 중 24,999번 맞혔다. 늘 지우는 코드는 52.4와 52.4마이크로초로 거의 같아 51.3%였다. 동전 던지기는 50%다.">
+    <img class="proof-figure" src="../assets/proof-timing.svg" width="960" height="332" loading="lazy" alt="쓴 적 없는 페이지를 건너뛰는 코드는 비밀이 0일 때 0.7마이크로초, 1일 때 51.7마이크로초가 걸려, 시간만 보고 25,000번 중 24,999번 맞혔다. 늘 지우는 코드는 52.4와 52.4마이크로초로 거의 같아 51.3%였다. 무작위로 답하면 50%다.">
   </picture></a>
   <figcaption>256페이지(1MiB)를 정리하는 시간을 재고, 그 VM이 페이지마다 한 칸씩 썼는지, 하나도 안 썼는지 맞혔습니다. 코드마다 25,000번. <a href="../assets/proof-timing.svg">데스크톱 그림 확대</a> · <a href="../assets/proof-timing-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 <p>어떤 VM이 메모리에 썼는지 아닌지를, 내용을 한 글자도 읽지 않고 25,000번 중 24,999번 맞혔습니다. A와는 이유가 다릅니다. Verus는 Rust 코드를 "어떤 값이 어떤 값으로 바뀐다"는 수학으로 옮겨 따지는데, 이 모형에는 <strong>시간이 아예 없습니다.</strong> 그래서 약속에 적고 싶어도 그대로는 적을 말이 없습니다. 내용만 견주는 시험도 조용했습니다.</p>
-<p>실제 VM 사이가 아니라 한 프로그램 안에서 잰 결과이고, 원리를 보이는 실험입니다. 늘 지우는 코드는 51.3%로 동전 던지기에 가까웠지만 정확히 50%는 아니었습니다. 우연으로 보기에는 조금 큰 차이인데 원인은 확인하지 못했습니다.</p>
+<p>실제 VM 사이가 아니라 한 프로그램 안에서 잰 결과이고, 원리를 보이는 실험입니다. 늘 지우는 코드는 25,000번 중 12,824번(51.3%)을 맞혀, 무작위로 답할 때의 50%보다 조금 높았습니다. 25,000번이 서로 독립이라면 이 차이는 우연히 생기는 흔들림(표준오차)의 4.1배(z≈4.1)라 우연으로 보기 어렵습니다. 하지만 시드마다 맞힌 횟수가 1,000번 중 459~579번으로, 독립일 때보다 두 배쯤 넓게 흩어졌습니다(표준편차 30, 독립이면 16). 시드 25개를 단위로 다시 셈하면 2.1배(t≈2.1)입니다. 그래서 <strong>실제로 조금 치우쳤을 가능성이 크지만 강한 근거는 아닙니다.</strong> 원인은 확인하지 못했습니다.</p>
 <div class="callout"><strong>확인 문제 2</strong>이번에는 결함이 없는 정상 코드입니다. 페이지가 하나뿐일 때 VM 0이 그것을 쥐거나 놓고, VM 1은 "페이지가 없습니다"라는 답이 오는지만 봅니다. 서로의 내용은 읽지 못합니다. 그래도 새는 것이 있을까요?
 <details><summary>답 보기</summary>있습니다. 쥐면 1, 놓으면 0으로 정하면 글자를 보낼 수 있습니다. 실제로 돌리니 VM 0이 보낸 <code>KEY</code>를 VM 1이 그대로 받았습니다. 제 약속은 "빈 페이지가 없으면 거절한다"를 허용했고, 그 답이 정보를 나릅니다. 두 약속을 지키는 것과 "아무 정보도 새지 않는다"는 다른 말입니다. 백서에 따르면 엔진은 관찰자가 볼 수 있는 것과 넘겨도 되는 정보를 정해 두고, 그 밖의 비밀은 관찰자에게 드러나지 않는다는 성질(비간섭)을 증명했습니다. 자원이 남았는지로 신호를 보내는 이런 길까지 막는다는 설명은 백서에서 찾지 못했습니다. 이 문제의 명령은 <code>/tmp/ok stock KEY</code>입니다.</details></div>
 
@@ -301,7 +301,7 @@ $ patch -R -p1 &lt; variants/C-skip-clean.patch
 <figure class="diagram" id="fig-scope">
   <a href="../assets/proof-scope.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/proof-scope-mobile.svg" width="360" height="590">
-    <img class="proof-figure" src="../assets/proof-scope.svg" width="960" height="442" loading="lazy" alt="AWS 문서를 정리한 그림. 증명한 것: VM 만들기와 설정, vCPU 관리, 메모리 관리에서 기밀성과 무결성, 명세대로 동작, 실행 오류 없음, 메모리 안전. 믿는 것: Rust 컴파일러, CPU, 부트로더와 펌웨어, 증명 도구, 손으로 옮긴 모형과 줄여 그린 페이지 테이블이 실제와 같다는 것(시험으로 보완). 아직 증명하지 않은 것: 장치(I/O) 관리, 가상 인터럽트, 실행 중 업데이트와 이동, 중단 처리의 일부. 모형에 없는 것: 캐시, 분기 예측, 추측 실행의 통로(설계로 막는다), 여러 CPU의 동시 실행(잠금 규칙으로 보완하고 잠금 장치만 따로 증명).">
+    <img class="proof-figure" src="../assets/proof-scope.svg" width="960" height="442" loading="lazy" alt="AWS 문서를 정리한 그림. 증명한 것: 백서의 VM 만들기와 설정, vCPU 관리, 메모리 관리와 ITP 초록이 더 적은 VM 전원 관리와 여러 보조(유틸리티) 하이퍼콜. 성질은 기밀성과 무결성, 명세대로 동작, 실행 오류 없음, 메모리 안전. 믿는 것: Rust 컴파일러, CPU, 부트로더와 펌웨어, 증명 도구, 손으로 옮긴 모형과 줄여 그린 페이지 테이블이 실제와 같다는 것(시험으로 보완). 아직 증명하지 않은 것: 장치(I/O) 관리, 가상 인터럽트, 실행 중 업데이트와 이동, 중단 처리의 일부. 모형에 없는 것: 캐시, 분기 예측, 추측 실행의 통로(설계로 막는다), 여러 CPU의 동시 실행(잠금 규칙으로 보완하고 잠금 장치만 따로 증명).">
   </picture></a>
   <figcaption>백서가 "계속 고쳐 가는 문서"라고 밝힌 만큼 범위는 바뀔 수 있습니다. 2026년 12월 27일에 확인했습니다. <a href="../assets/proof-scope.svg">데스크톱 그림 확대</a> · <a href="../assets/proof-scope-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -332,16 +332,16 @@ $ patch -R -p1 &lt; variants/C-skip-clean.patch
 </tr>
 <tr>
 <td><strong>범위</strong></td>
-<td>VM 만들기와 설정, vCPU 관리, 메모리 관리까지. 메모리 접근 오류 같은 중단 처리는 일부만. 장치 관리, 가상 인터럽트(장치가 VM을 부르는 신호), 실행 중 업데이트와 이동은 아직. 여러 CPU의 동시 실행은 모형에 없음</td>
+<td>백서는 VM 만들기와 설정, vCPU 관리, 메모리 관리까지. ITP 초록은 VM 전원 관리와 여러 보조(유틸리티) 하이퍼콜도 적음. 메모리 접근 오류 같은 중단 처리는 일부만. 장치 관리, 가상 인터럽트(장치가 VM을 부르는 신호), 실행 중 업데이트와 이동은 아직. 여러 CPU의 동시 실행은 모형에 없음</td>
 <td>일반 시험. 동시 실행은 잠금 규칙으로 보완(동시에 돌아도 차례로 돈 것과 결과가 같게 함). 잠금 장치는 Iris와 Verus로 따로 증명. 다만 모형 밖 코드의 오류는 증명을 무효로 만들 수 있다고 백서가 밝힘</td>
 </tr>
 </tbody>
 </table>
 <p>표의 A, B, C는 이 글 6장의 구분이고, 백서의 Gap A, B, C와는 나누는 기준이 다릅니다.</p>
-<p>C의 대책은 캐시와 추측 실행을 겨냥한 것입니다. 6장의 C처럼 <strong>처리 시간 자체</strong>로 새는 경우를 어떻게 다루는지는 백서에서 찾지 못했습니다. 백서는 "다시 쓰기 전에 지우기가 언제나 수행된다"를 증명했다고 적었습니다. 하지만 증명한 약속이 "새 주인이 볼 때 내용이 0이다"뿐이라면 6장의 C도 통과합니다. 이미 0인 페이지를 건너뛰는 일이 없는지는 백서만으로 알 수 없습니다.</p>
+<p>C의 대책은 캐시와 추측 실행을 겨냥한 것입니다. 6장의 C처럼 <strong>처리 시간 자체</strong>로 새는 경우를 어떻게 다루는지는 백서에서 찾지 못했습니다. 백서는 다시 쓰기 전의 지우기(scrub-before-reuse)가 언제나 수행되고, 지우기가 끝나기 전에는 새 주인이 페이지를 볼 수 없음을 증명했다고 적었습니다. 글자 그대로면 이미 0인 페이지도 건너뛰지 않습니다. 여기부터는 제 해석입니다. 증명한 명세가 "지우는 동작이 일어난다"인지 "새 주인이 볼 때 내용이 0이다"인지는 이 문장만으로 가리지 못했습니다. 뒤쪽이라면 6장의 C처럼 건너뛰는 코드도 통과합니다.</p>
 <p>B를 메우는 방법이 눈에 띕니다. 약 33만 줄의 모형과 증명을 쓰고도 <strong>실제 실행 파일을 시험합니다.</strong> 증명은 모형을, 시험은 실물을 보기 때문입니다. AWS도 둘을 경쟁이 아니라 보완 관계라고 설명합니다.</p>
 <p>문서의 네 가지 성질(기밀성과 무결성, 명세대로 동작, 실행 오류 없음, 메모리 안전)에 <strong>가용성</strong>은 없습니다. 다룬 동작 하나하나가 끝나고, 잠금을 서로 기다리다 멈추지 않는다는 것까지는 증명했습니다. 하지만 이를 "서버가 멈추지 않는다"나 "옆 VM 때문에 느려지지 않는다"로 읽으면 안 됩니다. 내 VM 안의 취약한 프로그램이나 잘못 연 방화벽 규칙(보안 그룹)도 이 증명과 상관없습니다.</p>
-<div class="callout"><strong>확인 문제 3</strong>돌려준 페이지를 창고에 다시 넣지 않고 잃어버리는 코드가 있습니다. 3장의 약속을 모두 적은 채로 증명하면 통과할까요?
+<div class="callout"><strong>확인 문제 3</strong>돌려받은 페이지를 지운 뒤 <code>owner</code>를 0으로 되돌리지 않아, 그 페이지를 다시 할당하지 못하는 코드가 있습니다. 3장의 약속을 모두 적은 채로 증명하면 통과할까요?
 <details><summary>답 보기</summary>통과합니다. 실제로 <code>13 verified, 0 errors</code>였습니다. 비밀은 새지 않지만 페이지 2개로 받고 돌려주기를 네 번 하니 <code>[true, true, false, false]</code>, 세 번째부터 받지 못했습니다. "돌려준 페이지는 다시 쓸 수 있다"는 약속을 적지 않았기 때문입니다. 안전하지만 곧 멈추는 시스템도 증명을 통과합니다. 무작위 시험은 두 가지 모두 122번째 동작 안에 잡았습니다.</details></div>
 
 <h2 id="ask">8. "증명됐다"는 말에 물을 것</h2>
@@ -381,7 +381,7 @@ $ patch -R -p1 &lt; variants/C-skip-clean.patch
 </tr>
 <tr>
 <td>제 판단</td>
-<td>도구의 비교, 가용성과 "언제나 지운다"에 대한 해석, 8장의 질문 4~6번</td>
+<td>도구의 비교, 가용성과 "지우기가 언제나 수행된다"에 대한 해석, 8장의 질문 4~6번</td>
 </tr>
 <tr>
 <td>확인하지 못한 것</td>

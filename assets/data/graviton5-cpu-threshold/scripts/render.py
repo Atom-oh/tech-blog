@@ -21,26 +21,25 @@ def arrow(x1, y1, x2, y2, c=MUTED):
     d = 1 if y2 > y1 else -1; return line(x1, y1, x2, y2 - 8 * d, c, 2.4) + f'<path d="M{x2:.1f} {y2:.1f}l-6 {-10 * d}h12z" fill="{c}"/>'
 def save(name, W, H, title, desc, body):
     (out / name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:.0f}" font-family="{FONT}"><title>{e(title)}</title><desc>{e(desc)}</desc><rect width="{W}" height="{H:.0f}" rx="16" fill="{BG}"/>\n' + "\n".join(body) + "\n</svg>\n", encoding="utf-8")
-def person(x, y, c=MUTED, s=1): return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{5 * s:.1f}" fill="{c}"/><path d="M{x - 7 * s:.1f} {y + 18 * s:.1f}a{7 * s:.1f} {10 * s:.1f} 0 0 1 {14 * s:.1f} 0z" fill="{c}"/>'
 def eok(v): return f"{v / 100:.2f}억"
 def num(v): return f"{v:,.0f}"
 
 
-# ---- 1. the shop: when to open another till
-T1 = "새 계산대를 언제 열까"; D1 = "계산대 10개인 가게. 왼쪽 가게는 5개가 찼을 때 새 계산대를 부른다. 줄은 없지만 절반이 논다. 오른쪽 가게는 9개가 찼을 때 부른다. 노는 계산대는 적지만 새 계산대가 열리기 전에 손님이 더 오면 줄이 선다. 정할 것은 두 가지다. 몇 개까지 차도 줄이 길어지지 않는가, 새 계산대가 열릴 때까지 손님이 얼마나 더 오는가."
-def shop(x, y, w, full, queue, title, notes, c, cb, size=17):
+# ---- 1. scaling threshold: idle CPU versus queued requests
+T1 = "새 서버를 언제 요청할까"; D1 = "서버의 CPU를 열 칸으로 나눈 개념도다. 왼쪽은 확장 기준이 50%라서 다섯 칸이 찼을 때 새 서버를 요청한다. 대기하는 요청은 없지만 CPU 절반이 늘 비어 있다. 오른쪽은 기준이 90%라서 아홉 칸이 찼을 때 요청한다. 비는 CPU는 적지만 새 서버가 응답하기 전에 부하가 더 늘면 요청이 대기열에 쌓인다. 정할 것은 두 가지다. CPU 사용률이 몇 %일 때까지 지연이 늘지 않는가, 새 서버가 응답할 때까지 부하가 얼마나 느는가."
+def cpu(x, y, w, full, queue, title, notes, c, cb, size=17):
     b = [box(x, y, w, 250, PANEL), t(x + 18, y + 32, title, size, c, "bold")]; g = (w - 36) / 10
     for i in range(10):
-        on = i < full; b += [box(x + 18 + g * i + 2, y + 52, g - 4, 40, cb if on else "#fff", c if on else GRID, 5, 1.6)] + ([person(x + 18 + g * (i + .5), y + 63, c, .95)] if on else [])
-    for i in range(queue): b.append(person(x + 34 + i * 24, y + 118, X86, 1))
-    if not queue: b.append(t(x + 18, y + 132, "기다리는 사람 없음", size - 2, MUTED))
+        on = i < full; b.append(box(x + 18 + g * i + 2, y + 52, g - 4, 40, c if on else "#fff", c if on else GRID, 4, 1.6))
+    if queue: b += [t(x + 18, y + 132, "대기열의 요청", size - 2, MUTED)] + [box(x + 126 + i * 24, y + 117, 17, 17, cb, c, 3, 1.8) for i in range(queue)]
+    else: b.append(t(x + 18, y + 132, "대기열의 요청 없음", size - 2, MUTED))
     return b + [t(x + 18, y + 176 + 27 * i, n, size - 1.5, INK) for i, n in enumerate(notes)]
-A = ("절반 찼을 때 부르는 가게", ["줄은 없다", "계산대 절반이 늘 놀고 있다"]); B = ("거의 다 찼을 때 부르는 가게", ["노는 계산대가 적다", "새 계산대가 늦으면 줄이 선다"])
-b = [t(28, 42, T1, 22, INK, "bold"), t(28, 68, "계산대는 서버의 CPU, 새 계산대는 새 서버", 16, MUTED)] + shop(28, 88, 440, 5, 0, *A, ARM, ARMB) + shop(492, 88, 440, 9, 6, *B, X86, X86B)
-b += [box(28, 356, 904, 86, MIDB, MID), t(48, 388, "재야 할 것 1", 16, MID, "bold"), t(160, 388, "계산대가 몇 개까지 차도 줄이 길어지지 않나", 17), t(48, 422, "재야 할 것 2", 16, MID, "bold"), t(160, 422, "새 계산대가 열릴 때까지 손님이 얼마나 더 오나", 17)]
+A = ("기준 50%: 절반 찼을 때 요청", ["대기 없이 처리한다", "CPU 절반이 늘 비어 있다"]); B = ("기준 90%: 거의 다 찼을 때 요청", ["비는 CPU가 적다", "새 서버가 늦으면 요청이 쌓인다"])
+b = [t(28, 42, T1, 22, INK, "bold"), t(28, 68, "한 칸은 서버 CPU의 10%. 개념도이고 잰 값이 아님", 16, MUTED)] + cpu(28, 88, 440, 5, 0, *A, ARM, ARMB) + cpu(492, 88, 440, 9, 6, *B, X86, X86B)
+b += [box(28, 356, 904, 86, MIDB, MID), t(48, 388, "재야 할 것 1", 16, MID, "bold"), t(160, 388, "CPU 사용률이 몇 %일 때까지 지연이 늘지 않나", 17), t(48, 422, "재야 할 것 2", 16, MID, "bold"), t(160, 422, "새 서버가 응답할 때까지 부하가 얼마나 느나", 17)]
 save("graviton-shop.svg", 960, 462, T1, D1, b)
-b = [t(16, 32, T1, 20, INK, "bold"), t(16, 56, "계산대는 CPU, 새 계산대는 새 서버", 15, MUTED)] + shop(8, 70, 344, 5, 0, *A, ARM, ARMB) + shop(8, 330, 344, 9, 6, *B, X86, X86B)
-b += [box(8, 590, 344, 140, MIDB, MID), t(22, 618, "재야 할 것", 16.5, MID, "bold"), t(22, 646, "1. 몇 개까지 차도 줄이 안 길어지나", 16), t(22, 676, "2. 새 계산대가 열릴 때까지", 16), t(42, 702, "손님이 얼마나 더 오나", 16)]
+b = [t(16, 32, T1, 20, INK, "bold"), t(16, 56, "한 칸은 CPU의 10%. 개념도", 15, MUTED)] + cpu(8, 70, 344, 5, 0, *A, ARM, ARMB) + cpu(8, 330, 344, 9, 6, *B, X86, X86B)
+b += [box(8, 590, 344, 140, MIDB, MID), t(22, 618, "재야 할 것", 16.5, MID, "bold"), t(22, 646, "1. 몇 %까지 지연이 늘지 않나", 16), t(22, 676, "2. 새 서버가 응답할 때까지", 16), t(42, 702, "부하가 얼마나 느나", 16)]
 save("graviton-shop-mobile.svg", 360, 744, T1, D1, b)
 
 # ---- 2. one core for two vCPUs
@@ -77,7 +76,7 @@ def lane(x, y, w, opened):
     x0, u, ys = x + 16, (w - 32) / 12, y + 86; b += [t(x0, y + 60, "보냄", 14.5, MUTED)]; sends = range(0, 10, 2) if opened else (0, 2, 7); durs = {0: 1.8, 2: 4.8, 4: 7, 6: 6, 8: 4} if opened else {0: 1.8, 2: 4.8, 7: 4.8}
     for i, s in enumerate(sends): yy = ys + i * 19; b += [f'<circle cx="{x0 + s * u + 5:.1f}" cy="{y + 74}" r="4.5" fill="{c}"/>', box(x0 + s * u, yy, durs[s] * u, 13, cb, c, 3, 1.3)]
     if not opened: b += [box(x0 + 4 * u - 2, y + 64, 2.8 * u, 18, "#fff", X86, 5, 1.3, True), t(x0 + 5.4 * u, y + 78, "안 보냄", 13.5, X86, "bold", "middle")]
-    return b + [t(x + 16, y + 204, "서버가 느려져도 계속 온다" if opened else "서버가 느려지면 손님도 줄어든다", 15.5), t(x + 16, y + 226, "실제 사용자에 가깝다" if opened else "느린 순간이 기록에서 빠진다", 15.5)]
+    return b + [t(x + 16, y + 204, "서버가 느려져도 계속 온다" if opened else "서버가 느려지면 요청도 줄어든다", 15.5), t(x + 16, y + 226, "실제 사용자에 가깝다" if opened else "느린 순간이 기록에서 빠진다", 15.5)]
 def res3(x, y, w, opened):
     c, cb = (ARM, ARMB) if opened else (X86, X86B); v = ov["open_p99"] if opened else ov["closed_p99"]
     return [box(x, y, w, 78, cb, c), t(x + 16, y + 31, f"초당 {num(ov['open_offered'] if opened else ov['closed_rps'])}개", 16), t(x + 16, y + 57, "한계보다 10% 많이" if opened else "연결 64개, 한계", 15, MUTED), t(x + w - 16, y + 48, f"p99 {sec(v)}", 23, c, "bold", "end")]
@@ -127,7 +126,7 @@ save("graviton-latency-mobile.svg", 360, 732, T5, D5, b)
 T6 = "새 서버가 답하기까지"; SO = {m: {k: med([r[k] for r in S["scale_out"] if r["metric"] == n]) for k in ("alarm_s", "launch_s", "answer_s")} for m, n in (("1분 지표", "ASGAverageCPUUtilization"), ("10초 지표", "ASGAverageCPUUtilizationHighResolution"))}
 RAMP = [r for r in S["ramp"] if r["type"] == "m9g.xlarge"]; clock = lambda s: f"{round(s) // 60}분 {round(s) % 60}초" if round(s) >= 60 else f"{round(s)}초"
 def rp(f): v = [r for r in RAMP if r["from"] == f]; return med([r["base_p99"] for r in v]), med([r["last_minute_p99"] for r in v])
-D6 = " ".join(f"{m}: 부하 시작 {clock(v['alarm_s'])} 뒤 경보, {clock(v['answer_s'])} 뒤 새 서버의 첫 응답." for m, v in SO.items()) + " 요청이 분당 5%씩 5분 동안 늘 때 m9g의 p99: " + ", ".join(f"CPU {f}%에서 시작하면 {sec(rp(f)[0])}에서 마지막 1분 최대 {sec(rp(f)[1])}" for f in (50, 70, 85)) + "."
+D6 = "지표마다 3회 잰 중앙값. " + " ".join(f"{m}: 부하 시작 {clock(v['alarm_s'])} 뒤 경보, {clock(v['answer_s'])} 뒤 새 서버의 첫 응답." for m, v in SO.items()) + " 요청이 분당 5%씩 5분 동안 늘 때 m9g의 p99: " + ", ".join(f"CPU {f}%에서 시작하면 {sec(rp(f)[0])}에서 마지막 1분 최대 {sec(rp(f)[1])}" for f in (50, 70, 85)) + "."
 def wait(x, y, w):
     b = []; mx = max(v["answer_s"] for v in SO.values())
     for i, (m, v) in enumerate(SO.items()):

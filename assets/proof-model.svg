@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>페이지 한 장의 일생</title><desc>페이지 한 장이 네 단계를 거친다. 1 받기: 창고의 페이지가 VM A의 것이 된다. 2 쓰기: VM A가 비밀을 적는다. 3 돌려주기: 0으로 지운 뒤 창고에 넣는다. 4 다시 받기: VM B가 받으면 0만 보인다. 증명할 약속은 둘이다. 한 페이지의 주인은 언제나 하나이고, 돌려준 페이지는 지워진 뒤에만 다른 VM에 간다.</desc><rect width="960" height="380" rx="16" fill="#faf9f6"/>
-<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">페이지 한 장의 일생</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>페이지 한 장의 할당과 반납</title><desc>페이지 한 장이 네 단계를 거친다. 1 받기: 빈 페이지가 VM A의 것이 된다. 2 쓰기: VM A가 비밀을 적는다. 3 돌려주기: 0으로 지운 뒤 주인이 없는(owner = 0) 빈 페이지로 바꾼다. 4 다시 받기: VM B가 받으면 0만 보인다. 증명할 약속은 둘이다. 한 페이지의 주인은 언제나 하나이고, 돌려준 페이지는 지워진 뒤에만 다른 VM에 간다.</desc><rect width="960" height="380" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">페이지 한 장의 할당과 반납</text>
 <text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">VM이 메모리를 받고 돌려주는 작은 모형</text>
 <rect x="28.0" y="86.0" width="215.0" height="168.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <text x="42.0" y="115.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">1. 받기</text>
@@ -14,7 +14,7 @@
 <text x="158.9" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
 <rect x="187.2" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#a03c1c" stroke-width="1.4"/>
 <text x="205.6" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
-<text x="42.0" y="224.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">창고의 페이지가 VM</text>
+<text x="42.0" y="224.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">빈 페이지가 VM</text>
 <text x="42.0" y="244.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">A의 것이 된다</text>
 <rect x="257.6" y="86.0" width="215.0" height="168.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <text x="271.6" y="115.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">2. 쓰기</text>
@@ -35,7 +35,7 @@
 <text x="501.2" y="115.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">3. 돌려주기</text>
 <text x="688.2" y="115.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace">release</text>
 <rect x="501.2" y="130.0" width="187.0" height="72.0" rx="8" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
-<text x="594.7" y="150.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="middle">주인: 없음(창고)</text>
+<text x="594.7" y="150.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="middle">주인: 없음(owner = 0)</text>
 <rect x="506.2" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#7a5a00" stroke-width="1.4"/>
 <text x="524.6" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
 <rect x="553.0" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#7a5a00" stroke-width="1.4"/>
@@ -45,7 +45,7 @@
 <rect x="646.5" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#7a5a00" stroke-width="1.4"/>
 <text x="664.8" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
 <text x="501.2" y="224.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">0으로 지운 뒤</text>
-<text x="501.2" y="244.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">창고에 넣는다</text>
+<text x="501.2" y="244.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">빈 페이지로 바꾼다</text>
 <rect x="716.8" y="86.0" width="215.0" height="168.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <text x="730.8" y="115.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">4. 다시 받기</text>
 <text x="917.8" y="115.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace">alloc</text>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
-  <title>책이 가득한 큰 책장에는 붉은 책이 꽂혀 있고, 그 앞의 작은 책장에는 붉은 책이 있어야 할 자리가 비어 있는 그림</title>
+  <title>긴 목록에는 있는 붉은 항목이 짧게 줄인 목록에는 빠져 있는 그림</title>
   <defs>
     <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
       <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
@@ -8,19 +8,10 @@
   <rect x="-500" y="-300" width="1320" height="900" fill="#e4e6d6"/>
   <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
   <g stroke="#433425" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-    <!-- big shelf: everything -->
-    <path d="M34 28h252v176H34z" fill="#fffdf4"/>
-    <path d="M34 116h252"/>
-    <g fill="#9db3a6">
-      <path d="M46 52h16v64H46zM62 44h16v72H62zM78 58h16v58H78zM94 48h16v68H94zM110 54h16v62h-16zM126 44h16v72h-16zM142 56h16v60h-16zM158 48h16v68h-16zM174 58h16v58h-16zM206 52h16v64h-16zM222 46h16v70h-16zM238 58h16v58h-16zM254 50h16v66h-16z"/>
-      <path d="M46 140h16v64H46zM62 134h16v70H62zM78 146h16v58H78zM238 138h16v66h-16zM254 146h16v58h-16z"/>
-    </g>
-    <path d="M190 42h16v74h-16z" fill="#b44824"/>
-    <!-- small shelf: one department, with a gap -->
-    <path d="M88 160h140v112H88z" fill="#f3dccb" stroke-width="6"/>
-    <g fill="#d9b48f">
-      <path d="M102 188h18v80h-18zM120 180h18v88h-18zM138 192h18v76h-18zM178 184h18v84h-18zM196 192h18v76h-18z"/>
-    </g>
-    <path d="M160 190v74M174 190v74" stroke="#b44824" stroke-width="3" stroke-dasharray="5 8"/>
+    <rect x="32" y="36" width="120" height="228" rx="8" fill="#fffdf4"/>
+    <path d="M52 62h74" stroke="#8fb8a6" stroke-width="11"/><path d="M52 86h60" stroke="#8fb8a6" stroke-width="11"/><path d="M52 110h80" stroke="#8fb8a6" stroke-width="11"/><path d="M52 134h66" stroke="#8fb8a6" stroke-width="11"/><path d="M52 158h78" stroke="#8fb8a6" stroke-width="11"/><path d="M52 182h56" stroke="#b44824" stroke-width="11"/><path d="M52 206h72" stroke="#8fb8a6" stroke-width="11"/><path d="M52 230h64" stroke="#8fb8a6" stroke-width="11"/>
+    <rect x="186" y="84" width="104" height="132" rx="8" fill="#fffdf4"/>
+    <path d="M204 112h62M204 136h50M204 160h66" stroke="#8fb8a6" stroke-width="11"/>
+    <path d="M206 188h60" stroke="#b44824" stroke-width="6" stroke-dasharray="3 11"/>
   </g>
 </svg>

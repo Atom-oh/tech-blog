@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
-  <title>책장에서 초록색 책들을 돋보기로 찾았는데, 한 자리는 붉은 점선으로 비어 있는 그림</title>
+  <title>질문 벡터 주변의 가까운 점들을 찾았는데, 살핀 범위 밖의 점 하나를 놓친 그림</title>
   <defs>
     <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
       <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
@@ -8,20 +8,21 @@
   <rect x="-500" y="-300" width="1320" height="900" fill="#efe6d3"/>
   <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
   <g stroke="#433425" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-    <!-- top shelf -->
-    <path d="M44 54h26v76H44zM102 60h28v70h-28zM184 58h26v72h-26zM238 48h30v82h-30z" fill="#fffdf4"/>
-    <path d="M70 44h32v86H70zM210 66h28v64h-28z" fill="#8fb8a6"/>
-    <path d="M130 48h26v82h-26z" fill="#8fb8a6"/>
-    <path d="M156 54h28v76h-28z" fill="#fffdf4"/>
-    <path d="M26 132h268" stroke-width="8"/>
-    <!-- bottom shelf -->
-    <path d="M44 180h30v76H44zM104 172h26v84h-26zM240 176h28v80h-28z" fill="#fffdf4"/>
-    <path d="M74 186h30v70H74z" fill="#8fb8a6"/>
-    <path d="M130 178h28v78h-28z" stroke="#b44824" stroke-width="5" stroke-dasharray="9 9"/>
-    <path d="M26 258h268" stroke-width="8"/>
-    <!-- magnifier -->
-    <circle cx="204" cy="196" r="42" fill="#fffdf4" stroke-width="7"/>
-    <path d="M192 172h26v48h-26z" fill="#8fb8a6"/>
-    <path d="M235 227l38 42" stroke-width="13"/>
+    <!-- vector space split into cells; the searched cells are white -->
+    <rect x="36" y="36" width="248" height="228" rx="8" fill="#e2d6bd"/>
+    <path d="M36 112h166v152H44a8 8 0 0 1-8-8z" fill="#fffdf4"/>
+    <path d="M119 36v228M202 36v228M36 112h248M36 188h248" stroke-width="3" opacity=".45"/>
+    <!-- far vectors -->
+    <g fill="#cfc2a6" stroke-width="3">
+      <circle cx="70" cy="72" r="8"/><circle cx="152" cy="62" r="8"/><circle cx="246" cy="70" r="8"/><circle cx="256" cy="232" r="8"/><circle cx="62" cy="236" r="8"/>
+    </g>
+    <!-- found neighbours -->
+    <g fill="#8fb8a6">
+      <circle cx="130" cy="146" r="11"/><circle cx="184" cy="140" r="11"/><circle cx="138" cy="206" r="11"/><circle cx="178" cy="214" r="11"/><circle cx="92" cy="168" r="11"/>
+    </g>
+    <!-- missed neighbour outside the searched cells -->
+    <circle cx="224" cy="168" r="12" fill="#fffdf4" stroke="#b44824" stroke-width="5" stroke-dasharray="7 7"/>
+    <!-- query -->
+    <path d="M160 156l18 18-18 18-18-18z" fill="#d8b35e"/>
   </g>
 </svg>

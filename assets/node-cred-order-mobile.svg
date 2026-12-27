@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 546" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>사고 때의 순서</title><desc>1. 막는다: 켜진 노드와 템플릿을 hop limit 1로. 주의할 점: 먼저 끊으면 새 열쇠를 또 받아 감. 2. 끊는다: 노드 역할에 세션 끊기 정책. 주의할 점: 막기만 하면 가져간 열쇠가 통함. 3. 바꾼다: 노드를 새것으로 차례로 교체. 주의할 점: 두면 정상 노드가 오래 고장. 4. 좁힌다: 앱 권한을 노드 역할에서 파드 역할로. 주의할 점: 다음 사고의 피해가 그대로.</desc><rect width="360" height="546" rx="16" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 546" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>사고 때의 순서</title><desc>1. 막는다: 켜진 노드와 템플릿을 hop limit 1로. 주의할 점: 먼저 끊으면 새 자격 증명을 또 받아 감. 2. 끊는다: 노드 역할에 세션 끊기 정책. 주의할 점: 막기만 하면 가져간 자격 증명이 통함. 3. 바꾼다: 노드를 새것으로 차례로 교체. 주의할 점: 두면 정상 노드가 오래 고장. 4. 좁힌다: 앱 권한을 노드 역할에서 파드 역할로. 주의할 점: 다음 사고의 피해가 그대로.</desc><rect width="360" height="546" rx="16" fill="#faf9f6"/>
 <text x="16.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">사고 때의 순서</text>
 <text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">붉은 줄은 바꾸거나 빠뜨렸을 때 생기는 일</text>
 <rect x="8.0" y="70.0" width="344.0" height="98.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
 <text x="22.0" y="98.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="start">1. 막는다</text>
 <text x="22.0" y="123.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">켜진 노드와 템플릿을 hop limit 1로</text>
-<text x="22.0" y="149.0" font-size="15" fill="#a03c1c" font-weight="normal" text-anchor="start">먼저 끊으면 새 열쇠를 또 받아 감</text>
+<text x="22.0" y="149.0" font-size="15" fill="#a03c1c" font-weight="normal" text-anchor="start">먼저 끊으면 새 자격 증명을 또 받아 감</text>
 <path d="M180.0 169.0L180.0 182.0" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M180.0 191.0L185.3 181.3L174.7 181.3z" fill="#2f5f51"/>
 <rect x="8.0" y="192.0" width="344.0" height="98.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
 <text x="22.0" y="220.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="start">2. 끊는다</text>
 <text x="22.0" y="245.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">노드 역할에 세션 끊기 정책</text>
-<text x="22.0" y="271.0" font-size="15" fill="#a03c1c" font-weight="normal" text-anchor="start">막기만 하면 가져간 열쇠가 통함</text>
+<text x="22.0" y="271.0" font-size="15" fill="#a03c1c" font-weight="normal" text-anchor="start">막기만 하면 가져간 자격 증명이 통함</text>
 <path d="M180.0 291.0L180.0 304.0" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M180.0 313.0L185.3 303.3L174.7 303.3z" fill="#2f5f51"/>
 <rect x="8.0" y="314.0" width="344.0" height="98.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
 <text x="22.0" y="342.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="start">3. 바꾼다</text>

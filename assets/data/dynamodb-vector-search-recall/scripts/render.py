@@ -23,31 +23,47 @@ def both(name, title, desc, draw):
     for W, suf in ((960, ""), (360, "-mobile")): b, H = draw(W, W == 360); save(f"{name}{suf}.svg", W, H, title, desc, b)
 
 
-# ---- 1. 책장: 전부 보기, 일부만 보기, 채점
-NEAR = [7, 12, 18, 23, 31, 36, 41, 52, 58, 66]; MISSED, WRONG = 41, 44; LOST = "#fdf3ee"; DASH = f' stroke="{NO}" stroke-width="2" stroke-dasharray="4 3"'
-def shelf(x, y, w, seen, mark, rows=4, n=72):
-    per = n // rows; bw = w / per; o = []
-    for i in range(n):
-        r, c = divmod(i, per); hgt = 30 + (i * 7 % 5) * 2.6; X, Y = x + c * bw, y + r * 52 + 42 - hgt
-        fill, op = mark.get(i, ("#b9b4a5" if seen(i) else "#e7e3d8", 1)); o.append(f'<rect x="{X + 1:.1f}" y="{Y:.1f}" width="{bw - 2:.1f}" height="{hgt:.1f}" rx="1.5" fill="{fill}"{DASH if fill == LOST else ""}/>')
-        if fill == NO: o.append(f'<path d="M{X + 3:.1f} {Y + hgt / 2 - 4:.1f}l{bw - 6:.1f} 8m0 -8l-{bw - 6:.1f} 8" stroke="#fff" stroke-width="2.2"/>')
-    return o + [box(x - 4, y + r * 52 + 42, w + 8, 4, "#8c8472", rx=1) for r in range(rows)]
+# ---- 1. 전부 비교, 일부만 비교, 채점 (점은 원리를 보이는 예시. 서비스 내부 구조가 아니다)
+import random
+GX, GY, PW, PH = 4, 3, 256, 210
+def scatter():
+    """일부 칸만 살폈을 때 상위 10개 중 정확히 하나를 놓치는 배치를 찾는다."""
+    for seed in range(10000):
+        g = random.Random(seed); P = []
+        while len(P) < 60:
+            p = (g.uniform(8, PW - 8), g.uniform(8, PH - 8))
+            if all((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 > 260 for q in P + [(118, 98)]): P.append(p)
+        d = lambda i: (P[i][0] - 118) ** 2 + (P[i][1] - 98) ** 2
+        cell = lambda i: (int(P[i][0] // (PW / GX)), int(P[i][1] // (PH / GY)))
+        seen = [i for i in range(60) if cell(i) in SEEN]; true, got = sorted(range(60), key=d)[:10], sorted(seen, key=d)[:10]
+        if len(set(true) - set(got)) == 1: return P, set(seen), set(true), set(got)
+SEEN = {(1, 0), (1, 1), (2, 1), (0, 1), (1, 2)}
+P, LOOK, TRUE, GOT = scatter(); LOST = "#fdf3ee"; DASH = f' stroke="{NO}" stroke-width="2.4" stroke-dasharray="4 3"'
+def dots(x, y, k):
+    o = [box(x, y, PW, PH, "#ffffff", GRID, 6, 1.4)]
+    if k == 1: o += [box(x + c * PW / GX, y + r * PH / GY, PW / GX, PH / GY, DB, "#b7cde0", 0, 1) for c, r in sorted(SEEN)]
+    for i, (px, py) in enumerate(P):
+        X, Y = x + px, y + py; fill, rad = "#b9b4a5", 4.5
+        if k == 0 and i in TRUE: fill, rad = OK, 7
+        if k == 1: fill, rad = (D, 7) if i in GOT else ("#8f8a7c", 4.5) if i in LOOK else ("#dedacd", 4.5)
+        if k == 2:
+            fill, rad = (OK, 7) if i in TRUE & GOT else (NO, 7) if i in GOT else (LOST, 7) if i in TRUE else ("#dedacd", 4.5)
+        o.append(f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="{rad}" fill="{fill}"{DASH if fill == LOST else ""}/>')
+        if fill == NO: o.append(f'<path d="M{X - 3:.1f} {Y - 3:.1f}l6 6m0 -6l-6 6" stroke="#fff" stroke-width="2"/>')
+    return o + [f'<path d="M{x + 118} {y + 89}l9 9l-9 9l-9 -9z" fill="{INK}"/>']
 def f1(W, m):
-    sees = lambda i: any(abs(i - k) <= 1 for k in NEAR if k != MISSED) or i in (3, 27, 44, 47, 62)
-    st = [("1", "정답지", "모든 책을 펼쳐 비교", "진짜 가까운 10권", shelf, (lambda i: True, {k: (OK, 1) for k in NEAR})),
-          ("2", "빠른 검색", "일부만 펼쳐 비교", "받은 10권", shelf, (sees, {k: (D, 1) for k in NEAR if k != MISSED} | {WRONG: (D, 1)})),
-          ("3", "채점", "받은 책을 정답지와 대조", "10권 중 9권 = recall 90%", shelf, (lambda i: False, {k: (OK, 1) for k in NEAR if k != MISSED} | {WRONG: (NO, 1), MISSED: (LOST, 1)}))]
-    b = [t(16 if m else 28, 34 if m else 42, "빨리 찾은 10권을 정답지로 채점하기", 18 if m else 22, INK, "bold")]; pw = 328 if m else 292; y = 52 if m else 64
-    for i, (n, a, s, r, f, (seen, mark)) in enumerate(st):
+    st = [("정답", "저장한 벡터를 전부 비교", "가장 가까운 10개"), ("벡터 검색", "가까울 법한 구역만 비교", "받은 10개"), ("채점", "받은 10개를 정답과 대조", "10개 중 9개 = recall 90%")]
+    b = [t(16 if m else 28, 34 if m else 42, "전부 비교한 답으로 채점하기", 18 if m else 22, INK, "bold")]; pw = 328 if m else 292; y = 52 if m else 64
+    for i, (a, s, r) in enumerate(st):
         x = 16 if m else 28 + i * 306; h = 334
-        b += [box(x, y, pw, h, PANEL, rx=12), f'<circle cx="{x + 26}" cy="{y + 30}" r="15" fill="{INK}"/>', t(x + 26, y + 36, n, 17, "#fff", "bold", "middle"), t(x + 50, y + 37, a, 19, INK, "bold"), t(x + 16, y + 68, s, 16, MUTED)]
-        b += f(x + 18, y + 80, pw - 36, seen, mark) + [t(x + pw / 2, y + 318, r, 17, (OK, D, INK)[i], "bold", "middle")]
+        b += [box(x, y, pw, h, PANEL, rx=12), f'<circle cx="{x + 26}" cy="{y + 30}" r="15" fill="{INK}"/>', t(x + 26, y + 36, i + 1, 17, "#fff", "bold", "middle"), t(x + 50, y + 37, a, 19, INK, "bold"), t(x + 16, y + 68, s, 16, MUTED)]
+        b += dots(x + (pw - PW) / 2, y + 82, i) + [t(x + pw / 2, y + 318, r, 17, (OK, D, INK)[i], "bold", "middle")]
         if m: y += h + 10
     if not m: y += 346
-    k = [(OK, "맞힌 책"), (NO, "틀린 책"), (LOST, "놓친 책")]; x = 24 if m else 640; y += 12
-    for c, s in k: b += [box(x, y, 14, 18, c, rx=2) if c != LOST else f'<rect x="{x}" y="{y}" width="14" height="18" rx="2" fill="{LOST}"{DASH}/>', f'<path d="M{x + 2.5} {y + 5}l9 8m0 -8l-9 8" stroke="#fff" stroke-width="2.2"/>' if c == NO else "", t(x + 21, y + 15, s, 15)]; x += 100
+    y += 12; x = 24 if m else 560; b += [f'<path d="M{x + 7} {y}l9 9l-9 9l-9 -9z" fill="{INK}"/>', t(x + 21, y + 15, "질문", 15)]; x += 66 if m else 88
+    for c, s in ((OK, "맞힘"), (NO, "틀림"), (LOST, "놓침")): b += [f'<circle cx="{x + 7}" cy="{y + 9}" r="7" fill="{c}"{DASH if c == LOST else ""}/>', f'<path d="M{x + 4} {y + 6}l6 6m0 -6l-6 6" stroke="#fff" stroke-width="2"/>' if c == NO else "", t(x + 21, y + 15, s, 15)]; x += 72 if m else 88
     return b, y + 34
-both("vsearch-shelf", "빨리 찾은 10권을 정답지로 채점하기", "1. 정답지: 모든 책을 펼쳐 비교해 진짜 가까운 10권을 고른다. 2. 빠른 검색: 일부만 펼쳐 비교해 10권을 받는다. 3. 채점: 받은 책을 정답지와 대조한다. 10권 중 9권이 맞으면 recall 90%다. 한 권은 놓쳤고 그 자리에 다른 책이 들어왔다.", f1)
+both("vsearch-shelf", "전부 비교한 답으로 채점하기", "점 하나가 벡터 하나인 원리 그림. 1. 정답: 질문과 저장한 벡터를 전부 비교해 가장 가까운 10개를 고른다. 2. 벡터 검색: 가까울 법한 구역의 벡터만 비교해 10개를 받는다. 3. 채점: 받은 10개를 정답과 대조한다. 10개 중 9개가 맞으면 recall 90%다. 살피지 않은 구역에 있던 하나를 놓쳤고 그 자리에 더 먼 벡터가 들어왔다.", f1)
 
 # ---- 2. 실제 질문 하나
 EX = [("1", "동유럽 혁명과 장벽의 끝"), ("2", "1989년, 장벽이 무너지다"), ("3", "베를린 장벽이란"), ("4", "검문소로 몰려든 동독 시민"), ("5", "1987년 데이비드 보위의 공연"), ("6", "동독의 탄생"), ("7", "헝가리 국경의 소풍"), ("8", "레이건의 연설"), ("9", "1961년 베를린 위기 자료"), ("10", "장벽의 첫 희생자")]

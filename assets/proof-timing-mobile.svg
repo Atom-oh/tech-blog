@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>정리에 걸린 시간만 본 관찰자</title><desc>쓴 적 없는 페이지를 건너뛰는 코드는 비밀이 0일 때 0.7마이크로초, 1일 때 51.7마이크로초가 걸려, 시간만 보고 25,000번 중 24,999번 맞혔다. 늘 지우는 코드는 52.4와 52.4마이크로초로 거의 같아 51.3%였다. 동전 던지기는 50%다.</desc><rect width="360" height="540" rx="16" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>정리에 걸린 시간만 본 관찰자</title><desc>쓴 적 없는 페이지를 건너뛰는 코드는 비밀이 0일 때 0.7마이크로초, 1일 때 51.7마이크로초가 걸려, 시간만 보고 25,000번 중 24,999번 맞혔다. 늘 지우는 코드는 52.4와 52.4마이크로초로 거의 같아 51.3%였다. 무작위로 답하면 50%다.</desc><rect width="360" height="540" rx="16" fill="#faf9f6"/>
 <text x="16.0" y="32.0" font-size="19.5" fill="#262724" font-weight="bold" text-anchor="start">정리에 걸린 시간만 본 관찰자</text>
 <text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">256페이지를 정리하는 시간</text>
 <rect x="8.0" y="70.0" width="344.0" height="226.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
@@ -21,6 +21,6 @@
 <rect x="126.0" y="406.0" width="154.0" height="26.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
 <text x="288.0" y="425.0" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="start">52.4µs</text>
 <rect x="24.0" y="452.0" width="312.0" height="64.0" rx="8" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.8"/>
-<text x="38.0" y="491.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">맞힌 비율(동전은 50%)</text>
+<text x="38.0" y="491.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">맞힌 비율(무작위면 50%)</text>
 <text x="322.0" y="493.0" font-size="21" fill="#2f5f51" font-weight="bold" text-anchor="end">51.3%</text>
 </svg>
