@@ -27,7 +27,7 @@
 <text x="24.0" y="658.0" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="start">무작위 시험: 크기가 작아 놓침</text>
 <rect x="8.0" y="690.0" width="344.0" height="300.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <text x="24.0" y="722.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">C. 모형에 없다</text>
-<text x="24.0" y="748.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="start">시간은 그리지 않았다</text>
+<text x="24.0" y="748.0" font-size="15.5" fill="#5f615a" font-weight="normal" text-anchor="start">시간은 모형에 없다</text>
 <rect x="24.0" y="762.0" width="312.0" height="36.0" rx="7" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
 <circle cx="44" cy="780" r="11" fill="#2f5f51"/><path d="M39 780l4 4l7 -8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="62.0" y="786.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace">13 verified, 0 errors</text>

@@ -48,7 +48,7 @@ JOBS=4 ./fuzz-all.sh /tmp/v 200000000 5 01-bug 02-bug 03-bug 04-bug 05-bug 06-bu
 | `plan.md` | 결함, 횟수, 예상을 실행 전에 고정한 계획. 바꾼 점은 끝에 있음 |
 | `scripts/src/spec.rs` | 약속 |
 | `scripts/src/pages.rs` | 모형. 증명과 시험이 같은 파일을 쓴다 |
-| `scripts/src/main.rs` | 채점표, 무작위 시험, 재현 순서, 새는 경우. 증명 대상이 아님 |
+| `scripts/src/main.rs` | 기준 모형, 무작위 시험, 재현 순서, 새는 경우. 증명 대상이 아님 |
 | `scripts/variants/NN-bug.patch`, `NN-fixed.patch` | 결함과, 같은 약속을 가진 고친 짝 |
 | `scripts/variants/g*.patch` | 결함이 아닌 변경. `-reproved`는 힌트를 고친 것 |
 | `scripts/variants/A-*, B-*, C-*, E-*.patch` | 증명을 통과하지만 새거나(A, B, C) 곧 멈추는(E) 코드 |
