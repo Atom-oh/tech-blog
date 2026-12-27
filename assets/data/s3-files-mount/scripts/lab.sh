@@ -2,7 +2,7 @@
 # S3 Files 실험 자원을 만들고, 명령을 보내고, 지운다. 모든 자원에 Project=<스택 이름> 태그가 붙는다.
 #   VPC_NAME=<이름> SUBNET_A=<사설 서브넷 이름> SUBNET_B=<다른 AZ의 사설 서브넷 이름> ./lab.sh up
 #   ./lab.sh code                       Lambda 코드를 올린다
-#   ./lab.sh run writer|reader '<명령>'  scripts/host를 보내고 실행한다. 새 서버라면 폴더가 붙을 때까지 5분까지 기다린다. 끝까지 기다려 출력을 보여 준다
+#   ./lab.sh run writer|reader '<명령>'  scripts/host를 보내고 실행한다. 새 서버라면 폴더가 붙을 때까지 5분까지 기다리고, 그래도 안 붙으면 멈춘다. 끝까지 기다려 출력을 보여 준다
 #   ./lab.sh down
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -36,7 +36,7 @@ run() {
   local json; json=$(mktemp)
   tar cz -C host . | base64 | tr -d '\n' | python3 -c '
 import json, sys
-print(json.dumps({"commands": ["set -e; mkdir -p /opt/lab; cd /opt/lab; echo %s | base64 -d | tar xz; for i in $(seq 60); do mountpoint -q /mnt/s3files && [ -e /etc/lab.env ] && break; sleep 5; done; set -a; . /etc/lab.env; set +a" % sys.stdin.read(), sys.argv[1]], "executionTimeout": ["7200"]}))' "$2" > "$json"
+print(json.dumps({"commands": ["set -e; mkdir -p /opt/lab; cd /opt/lab; echo %s | base64 -d | tar xz; for i in $(seq 60); do mountpoint -q /mnt/s3files && [ -e /etc/lab.env ] && break; sleep 5; done; mountpoint -q /mnt/s3files && [ -e /etc/lab.env ] || { echo 5분을 기다려도 /mnt/s3files에 폴더가 붙지 않아 멈춥니다 >&2; exit 1; }; set -a; . /etc/lab.env; set +a" % sys.stdin.read(), sys.argv[1]], "executionTimeout": ["7200"]}))' "$2" > "$json"
   cid=$(aws ssm send-command --instance-ids "$id" --document-name AWS-RunShellScript --parameters "file://$json" --query Command.CommandId --output text); rm "$json"
   local miss=0 said
   while :; do
@@ -124,4 +124,4 @@ down() {
   gone "이 버킷을 보던 EventBridge 규칙" 'a^' aws events list-rules --name-prefix DO-NOT-DELETE-S3-Files --query "Rules[?contains(EventPattern||'','$bucket')].Name" --output text || left=1
   return $left
 }
-case "${1:-}" in up|code|run|down) c=$1; shift; "$c" "$@" ;; *) sed -n 2,7p "$0"; exit 2 ;; esac
+case "${1:-}" in up|code|run|down) c=$1; shift; "$c" "$@" ;; *) sed -n 2,6p "$0"; exit 2 ;; esac
