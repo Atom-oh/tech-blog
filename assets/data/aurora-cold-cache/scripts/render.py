@@ -141,10 +141,10 @@ def silent():
 # ---- 5. 리더가 무엇을 하고 있었나
 def reader():
     rows = [("off", "끔 · 노는 리더"), ("off+same", "끔 · 같은 표를 읽던 리더"), ("on", "켬 · 노는 리더"), ("on+other", "켬 · 다른 표를 읽던 리더")]
-    rows = [(c, n) for c, n in rows if c in C]; tone = lambda c: NO if (m(c, "reader_held") or 0) < .5 else OK if m(c, "reader_held") > .95 else MID
+    rows = [(c, f"{n}({C[c]['n']}회)") for c, n in rows if c in C]; tone = lambda c: NO if (m(c, "reader_held") or 0) < .5 else OK if m(c, "reader_held") > .95 else MID
     T = "리더의 캐시는 무엇으로 차 있었나"
     back = lambda c: sec(m(c, "p50_slow_s")) if m(c, "p50_slow_s") is not None else "못 돌아옴"
-    D = " ".join(f"{n.replace(' · ', ', ')}: 장애 조치 직전 표가 {pct(m(c, 'reader_held'))} 차 있었고 p50이 평소로 돌아오는 데 {back(c)}." for c, n in rows)
+    D = " ".join(f"{n.replace(' · ', ', ')}: 장애 조치 직전 표가 {pct(m(c, 'reader_held'))} 차 있었고 p50이 평소로 돌아오는 데 {back(c)}." for c, n in rows) + " 값은 모두 중앙값이다."
     def draw(x, w, y, gap, fs, bh, right):
         b = []
         for i, (c, n) in enumerate(rows):
@@ -152,29 +152,31 @@ def reader():
             b += [t(x, yy, n, fs, INK, "bold"), t(x + w, yy, f"느림 {back(c)}", fs, q_, "bold", "end"), box(x, yy + 12, w, bh, "#ffffff", LINE, 1.5, 5), box(x, yy + 12, max(w * h, 4), bh, q_, rx=5)]
             b.append(t(x + 10 if h > .3 else x + max(w * h, 4) + 8, yy + 12 + bh / 2 + 5.5, f"표 {pct(h)}", 15, "#ffffff" if h > .3 else INK, "bold"))
         return b
-    n = len(rows)
-    both("cold-cache-reader", lambda: (draw(28, 904, 86, 78, 18, 34, 0), 86 + 78 * n - 10), lambda: (draw(16, 328, 72, 80, 15.5, 34, 0), 72 + 80 * n - 12), T, D)
+    n = len(rows); foot = "괄호는 잰 횟수, 값은 모두 중앙값"
+    both("cold-cache-reader", lambda: (draw(28, 904, 86, 78, 18, 34, 0) + [t(28, 86 + 78 * n, foot, 15, MUTED)], 86 + 78 * n + 20),
+         lambda: (draw(16, 328, 72, 80, 14.5, 34, 0) + [t(16, 72 + 80 * n, foot, 14, MUTED)], 72 + 80 * n + 18), T, D)
 
 
 # ---- 6. 켤지 판단하기
 def decide():
     T = "CCM을 켤지 정하는 순서"
-    Q = [(("자주 읽는 데이터가", "캐시에 들어가나?"), ("아니요", "다 채우지 못함. 시험 환경에서 장애 조치해 보기")), (("지금 리더가", "같은 표를 읽나?"), ("예", "이미 차 있을 수 있음. 리더의 표 비율 확인")),
-         (("몇 분 느린 것이", "문제가 되나?"), ("아니요", "끔. 느린 시간을 알림에 적어 둠")), (("같은 크기 리더를", "비워 둘 수 있나?"), ("아니요", "처음 충격만 줄어들 수 있음. 리더 CPU와 요금 보고 결정"))]
-    D = " ".join(f"{i + 1}. {' '.join(q)} {a}: {r}." for i, (q, (a, r)) in enumerate(Q)) + " 모두 지나면 켬. 두 서버의 shared_buffers를 맞추고 리더의 캐시를 직접 확인한다."
+    Q = [(("자주 읽는 데이터가", "캐시에 들어가나?"), ("아니요", ("다 채우지 못함", "시험 환경에서 장애 조치해 보기", "빨라지면 2번으로, 그대로면 끔"))), (("지금 리더가", "같은 표를 읽나?"), ("예", ("이미 차 있을 수 있음", "리더에 찬 표의 비율을 확인", "높으면 그대로 두고, 낮으면 3번으로"))),
+         (("몇 분 느린 것이", "문제가 되나?"), ("아니요", ("끔", "느린 시간을 알림에 적어 둠"))), (("같은 크기 리더를", "비워 둘 수 있나?"), ("아니요", ("처음 충격만 줄어들 수 있음", "리더 CPU와 요금 보고 결정")))]
+    D = " ".join(f"{i + 1}. {' '.join(q)} {a}: {'. '.join(r)}." for i, (q, (a, r)) in enumerate(Q)) + " 모두 지나면 켬. 두 서버의 shared_buffers를 맞추고 리더의 캐시를 직접 확인한다."
     last = ("CCM 켬", ("두 서버의 shared_buffers를 맞추고", "리더의 캐시를 직접 확인"))
     def wide():
         b = []
         for i, (q, (a, r)) in enumerate(Q):
             y = 64 + i * 84; b += [box(28, y, 390, 60, PANEL, INK, 1.8), t(223, y + 37, f"{i + 1}. {' '.join(q)}", 18, INK, "bold", "middle"), arrow(420, y + 30, 494, y + 30), t(456, y + 21, a, 16, MUTED, "bold", "middle")]
-            b += [box(500, y, 432, 60, GRAY[1], LINE, 1.5), t(520, y + 37, r, 16.5, INK), arrow(223, y + 62, 223, y + 82), t(236, y + 78, "예" if a == "아니요" else "아니요", 15, MUTED, "bold")]
+            b += [box(500, y, 432, 60, GRAY[1], LINE, 1.5), *([t(520, y + 25, ". ".join(r[:2]), 16.5, INK), t(520, y + 48, r[2], 16.5, INK)] if len(r) > 2 else [t(520, y + 37, ". ".join(r), 16.5, INK)]), arrow(223, y + 62, 223, y + 82), t(236, y + 78, "예" if a == "아니요" else "아니요", 15, MUTED, "bold")]
         y = 64 + 84 * 4; return b + [box(28, y, 904, 60, OK[1], OK[0]), t(223, y + 38, last[0], 21, OK[0], "bold", "middle"), t(432, y + 37, " ".join(last[1]), 16.5, INK)], y + 80
     def narrow():
-        b = []
+        b, y = [], 50
         for i, (q, (a, r)) in enumerate(Q):
-            y = 50 + i * 142; w1, w2 = (r.split(". ") + [""])[:2]
-            b += [box(12, y, 336, 42, PANEL, INK, 1.8), t(180, y + 27, f"{i + 1}. {' '.join(q)}", 16.5, INK, "bold", "middle"), box(76, y + 52, 272, 58, GRAY[1], LINE, 1.5), t(88, y + 76, f"{a}: {w1}" + ("." if w2 else ""), 15, INK, "bold"), t(88, y + 98, w2, 15, INK), arrow(60, y + 44, 60, y + 138), t(12, y + 132, "예" if a == "아니요" else "아니요", 14, MUTED, "bold")]
-        y = 50 + 142 * 4; return b + [box(12, y, 336, 92, OK[1], OK[0]), t(180, y + 28, last[0], 19, OK[0], "bold", "middle"), t(180, y + 53, last[1][0], 15, INK, "normal", "middle"), t(180, y + 75, last[1][1], 15, INK, "normal", "middle")], y + 108
+            h = 14 + 22 * len(r); tail = y + 52 + h + 28
+            b += [box(12, y, 336, 42, PANEL, INK, 1.8), t(180, y + 27, f"{i + 1}. {' '.join(q)}", 16.5, INK, "bold", "middle"), box(76, y + 52, 272, h, GRAY[1], LINE, 1.5), t(88, y + 76, f"{a}: {r[0]}", 15, INK, "bold"), *(t(88, y + 98 + 22 * j, x, 15, INK) for j, x in enumerate(r[1:])), arrow(60, y + 44, 60, tail), t(12, tail - 6, "예" if a == "아니요" else "아니요", 14, MUTED, "bold")]
+            y = tail + 4
+        return b + [box(12, y, 336, 92, OK[1], OK[0]), t(180, y + 28, last[0], 19, OK[0], "bold", "middle"), t(180, y + 53, last[1][0], 15, INK, "normal", "middle"), t(180, y + 75, last[1][1], 15, INK, "normal", "middle")], y + 108
     both("cold-cache-decide", wide, narrow, T, D)
 
 
