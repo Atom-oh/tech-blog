@@ -118,6 +118,63 @@ class Judge(unittest.TestCase):
         self.assertEqual(m.judge(ON, {"g": allow("AWS_ROUTE_53_RESOLVED_DOMAIN")}, True)[0], 10)
         self.assertEqual(m.judge(ON, {"g": allow("AWS_ROUTE_53_RESOLVED_DOMAIN", kind="DENYLIST")}, True)[0], 0)
 
+    def test_resolved_ip_without_name_on_other_ports(self):
+        """TLS와 HTTP에는 포트와 상관없이 이름이 있다. 웹 포트가 아니면 모름"""
+        dom = 'aws_route_53_resolved_domain:"a.example"; sid:1;'
+        for proto in ("tls", "http", "http2", "quic"):
+            for head in (f"{proto} any any -> any 8443", f"{proto} any any -> $EXTERNAL_NET 22"):
+                self.assertEqual(m.judge(ON, {"g": text(f"pass {head} ({dom})")}, True)[0], 30, head)
+            self.assertEqual(m.judge(ON, {"g": text(f"pass {proto} any any -> 203.0.113.10 8443 ({dom})")}, True)[0], 0, proto)
+        self.assertEqual(m.judge(ON, {"g": std(("aws_route_53_resolved_domain", '"a.example"'), Protocol="TLS", DestinationPort="8443")}, True)[0], 30)
+        self.assertEqual(m.judge(ON, {"g": text(f"pass tcp any any -> any 8443 ({dom})")}, True)[0], 0)   # TCP 규칙은 세지 않음(README에 적음)
+
+    def test_negated_name_is_not_a_condition(self):
+        dom = 'aws_route_53_resolved_domain:"a.example"; '
+        for name in ('tls.sni; content:!"bad.example"; ', 'tls_sni; content: !"bad.example"; nocase; ', 'http.host; content:!"bad.example"; ', 'content:!"bad.example"; http_host; ',
+                     'tls.sni; pcre:!"/bad/i"; ', 'tls.sni; content:!"a.example"; content:!"b.example"; '):
+            proto = "http" if "http" in name else "tls"
+            for extra, port, code in ((dom, 443, 10), (dom, 8443, 30), ("", 443, 10)):
+                g = text(f"pass {proto} any any -> any {port} ({name}{extra}sid:1;)")
+                self.assertEqual(m.weak_rules(g), [], name); self.assertEqual(m.judge(ON, {"g": g}, True)[0], code, (name, extra, port))
+                self.assertEqual(len(m.judge(ON, {"g": g}, True)[1]), 2, name)
+        for value in ('!"bad.example"', ' ! "bad.example"'):
+            g = std(("tls.sni",), ("content", value), ("aws_route_53_resolved_domain", '"a.example"'), Protocol="TLS")
+            self.assertEqual(m.judge(ON, {"g": g}, True)[0], 10, value)
+
+    def test_old_buffer_names_end_the_name_buffer(self):
+        for other in ("ja3_hash", "tls_cert_serial", "tls_cert_fingerprint", "ja4_hash", "http_referer", "http_accept", "http_request_line"):
+            proto, name = ("http", "http.host") if other.startswith("http_") else ("tls", "tls.sni")
+            g = text(f'pass {proto} any any -> any 443 ({name}; content:!"bad.example"; {other}; content:"x"; aws_route_53_resolved_domain:"a.example"; sid:1;)')
+            self.assertEqual(m.judge(ON, {"g": g}, True)[0], 10, other)
+
+    def test_flag_keyword_does_not_end_the_name_buffer(self):
+        for name, code in (('tls.sni; content:!"bad"; tls_cert_valid; content:".example.com"; ', 0), ('tls.sni; tls_cert_expired; content:!"bad"; ', 10)):
+            g = text(f'pass tls any any -> any 443 ({name}aws_route_53_resolved_domain:"a.example"; sid:1;)')
+            self.assertEqual(m.judge(ON, {"g": g}, True)[0], code, name)
+
+    def test_positive_name_with_exception_is_still_a_condition(self):
+        for name in ('tls.sni; content:!"bad"; content:".example.com"; ', 'tls.sni; content:".example.com"; content:!"bad"; ', 'content:"a.example"; http_host; content:!"x"; http_uri; '):
+            proto = "http" if "http" in name else "tls"
+            self.assertEqual(len(m.weak_rules(text(f"pass {proto} any any -> any 443 ({name}sid:1;)"))), 1, name)
+            self.assertEqual(m.judge(ON, {"g": text(f'pass {proto} any any -> any 443 ({name}aws_route_53_resolved_domain:"a.example"; sid:1;)')}, True)[0], 0, name)
+
+    def test_wide_range_in_list_with_unreadable_item(self):
+        for dst in ("[0.0.0.0/0,@L]", "[0.0.0.0/1,@L]", "[@L,::/0]", "[0.0.0.0/0,999.1.1.1]"):
+            self.assertEqual(m.judge(ON, {"g": text(f"pass tcp any any -> {dst} 443 (sid:1;)")}, True)[0], 10, dst)
+
+    def test_both_directions(self):
+        """Direction ANY(<>)는 출발과 목적지를 바꾼 연결도 통과시킨다"""
+        for rule, code in (("pass tcp any any <> 10.0.0.0/8 any", 10), ("pass tcp any 443 <> 10.0.0.0/8 any", 10), ("pass tcp any 22 <> 10.0.0.0/8 any", 30),
+                           ("pass tcp $HOME_NET any <> 203.0.113.10 443", 0), ("pass tcp any 443 <> 203.0.113.10 1234", 0), ("pass tcp [$HOME_NET] any <> 10.0.0.0/8 443", 0),
+                           ("pass tcp $HOME_NET any <> $EXTERNAL_NET 443", 10), ("pass tcp 203.0.113.10 443 <> 10.0.0.0/8 any", 0),
+                           ("pass tcp [$HOME_NET,10.1.0.0/16] any <> 10.0.0.0/8 443", 0), ("pass tcp [$HOME_NET,203.0.113.10] 443 <> 10.0.0.0/8 any", 10)):
+            self.assertEqual(m.judge(ON, {"g": text(f"{rule} (sid:1;)")}, True)[0], code, rule)
+        for header, code in (({"Destination": "10.0.0.0/8", "DestinationPort": "ANY"}, 10), ({"Source": "$HOME_NET", "Destination": "203.0.113.10/32"}, 0)):
+            self.assertEqual(m.judge(ON, {"g": std(Direction="ANY", **header)}, True)[0], code, header)
+            self.assertEqual(m.judge(ON, {"g": std(Direction="FORWARD", **header)}, True)[0], 0, header)
+        lines = m.judge(ON, {"g": std(Direction="ANY", Destination="10.0.0.0/8", DestinationPort="ANY")}, True)[1]
+        self.assertIn("틈    g · 표준 규칙 (TCP → ANY ANY, 반대 방향): 이름을 보지 않고 통과", lines)
+
     def test_article_output(self):
         g = allow("TLS_SNI"); g["RulesSource"]["RulesSourceList"]["Targets"] = ["example.com", "s3.ca-central-1.amazonaws.com"]; before = m.judge(BASE, {"re-14-allow": g}, None)
         post = (Path(__file__).resolve().parents[1] / "posts/sni-spoofing-egress.md").read_text(encoding="utf-8"); self.assertEqual(before[0], 10); self.assertIn("\n".join(before[1]), post)
