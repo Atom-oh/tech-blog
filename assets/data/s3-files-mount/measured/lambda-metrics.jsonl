@@ -1,0 +1,3 @@
+{"run": "without-listbucket", "start": "2026-12-26T13:51:00Z", "end": "2026-12-26T14:06:00Z", "DataReadBytes": 65690025648, "operations": 100807}
+{"run": "with-listbucket", "start": "2026-12-26T14:41:00Z", "end": "2026-12-26T14:59:00Z", "DataReadBytes": 9437184, "operations": 288}
+{"run": "with-listbucket-512", "start": "2026-12-26T15:00:00Z", "end": "2026-12-26T15:14:00Z", "DataReadBytes": 0, "operations": 0}

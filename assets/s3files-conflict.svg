@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>둘이 함께 고친 파일의 결말</title><desc>폴더와 S3에서 같은 파일을 1분 안에 고치면 S3의 것이 남고 폴더의 것은 분실물 보관함(lost+found)으로 간다. 10번 중 10번. 폴더를 마운트한 서버 두 대가 2초 간격으로 고치면 나중 것만 남고 먼저 것은 폴더, S3의 옛 버전, 분실물 보관함 어디에도 없다. 10번 중 10번.</desc><rect width="960" height="440" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">둘이 함께 고친 파일의 결말</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">왼쪽부터 고친 순서, 남은 것, 밀려난 것. 10번씩 모두 같은 결과</text>
+<rect x="24.0" y="88.0" width="912.0" height="154.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="42.0" y="118.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">폴더와 S3에서</text>
+<rect x="42.0" y="134.0" width="210.0" height="42.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="147.0" y="160.6" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">폴더에서 고침</text>
+<rect x="42.0" y="186.0" width="210.0" height="42.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="147.0" y="212.6" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">S3에서 고침</text>
+<path d="M252.0 181.0L327.0 181.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M336.0 181.0L326.3 175.7L326.3 186.3z" fill="#5f615a"/>
+<rect x="340.0" y="140.0" width="220.0" height="82.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="450.0" y="176.1" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">S3의 것</text>
+<text x="450.0" y="199.2" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">폴더와 S3에 남음</text>
+<rect x="664.0" y="140.0" width="250.0" height="82.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="789.0" y="176.1" font-size="19" fill="#7a5a00" font-weight="bold" text-anchor="middle">분실물 보관함</text>
+<text x="789.0" y="199.2" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">폴더의 것</text>
+<path d="M560.0 181.0L651.0 181.0" stroke="#7a5a00" stroke-width="2.4" fill="none"/><path d="M660.0 181.0L650.3 175.7L650.3 186.3z" fill="#7a5a00"/>
+<text x="610.0" y="168.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">밀려남</text>
+<rect x="24.0" y="256.0" width="912.0" height="154.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="42.0" y="286.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">서버 두 대의 폴더에서</text>
+<rect x="42.0" y="302.0" width="210.0" height="42.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="147.0" y="328.6" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">서버 1이 고침</text>
+<rect x="42.0" y="354.0" width="210.0" height="42.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="147.0" y="380.6" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">2초 뒤 서버 2가 고침</text>
+<path d="M252.0 349.0L327.0 349.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M336.0 349.0L326.3 343.7L326.3 354.3z" fill="#5f615a"/>
+<rect x="340.0" y="308.0" width="220.0" height="82.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="450.0" y="344.0" font-size="19" fill="#2f5f51" font-weight="bold" text-anchor="middle">서버 2의 것</text>
+<text x="450.0" y="367.2" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">폴더와 S3에 남음</text>
+<rect x="664.0" y="308.0" width="250.0" height="82.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="789.0" y="344.0" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">어디에도 없음</text>
+<text x="789.0" y="367.2" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">서버 1의 것</text>
+<path d="M560.0 349.0L651.0 349.0" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M660.0 349.0L650.3 343.7L650.3 354.3z" fill="#a03c1c"/>
+<text x="610.0" y="336.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">밀려남</text>
+</svg>

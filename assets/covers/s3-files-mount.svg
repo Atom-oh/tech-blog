@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>물건이 놓인 가게 진열대와 창고 사이에 1분을 가리키는 시계가 있는 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e8e2d2"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#433425" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- shop shelf with small goods -->
+    <path d="M28 92h104v164H28z" fill="#fffdf4"/>
+    <path d="M28 146h104M28 200h104" stroke-width="5"/>
+    <path d="M40 120h20v26H40zM70 126h20v20H70zM100 116h20v30h-20z" fill="#8fb8a6"/>
+    <path d="M40 176h20v24H40z" fill="#8fb8a6"/>
+    <path d="M78 170h30v30H78z" fill="#f3dccb" stroke="#b44824" stroke-width="5"/>
+    <path d="M44 228h28v28H44zM84 234h24v22H84z" fill="#8fb8a6"/>
+    <!-- warehouse -->
+    <path d="M196 140l50-40 50 40v116H196z" fill="#d9b978"/>
+    <path d="M216 172h60v84h-60z" fill="#fffdf4"/>
+    <path d="M224 228h22v28h-22zM248 228h22v28h-22zM236 200h22v28h-22z" fill="#d9b978"/>
+    <!-- the waiting minute -->
+    <circle cx="164" cy="66" r="34" fill="#fffdf4"/>
+    <path d="M164 66V42M164 66h14" stroke="#b44824" stroke-width="6"/>
+    <path d="M140 185h38M168 175l10 10-10 10" stroke="#b44824" stroke-width="5"/>
+  </g>
+</svg>

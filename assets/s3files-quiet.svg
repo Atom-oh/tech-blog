@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>60초를 쉬어야 창고로 떠나는 파일</title><desc>5분 동안 같은 파일을 고친 결과. 10초마다 30번 고치면 S3 버전 1개. 30초마다 10번 고치면 S3 버전 1개. 50초마다 6번 고치면 S3 버전 1개. 70초마다 5번 고치면 S3 버전 5개. 90초마다 4번 고치면 S3 버전 4개. 50초 이하 간격에서는 5분 내내 S3에 파일이 없었고, 고치기를 멈추고 약 1분 뒤 마지막 내용만 나타났다.</desc><rect width="960" height="400" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">60초를 쉬어야 창고로 떠나는 파일</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">5분 동안 같은 파일을 고침. 작은 막대는 고친 때, 동그라미는 S3에 새 버전이 생긴 때(마지막 막대에서 약 1분 뒤)</text>
+<text x="28.0" y="122.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">10초마다</text>
+<path d="M128 116H738" stroke="#cfcdc4" stroke-width="2"/>
+<path d="M128.0 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M144.1 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M160.1 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M176.2 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M192.2 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M208.3 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M224.3 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M240.4 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M256.4 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M272.5 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M288.5 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M304.6 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M320.6 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M336.7 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M352.7 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M368.8 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M384.8 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M400.9 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M416.9 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M433.0 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M449.1 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M465.1 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M481.2 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M497.2 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M513.3 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M529.3 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M545.4 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M561.4 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M577.5 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M593.5 105v22" stroke="#5f615a" stroke-width="2.4"/>
+<circle cx="694.7" cy="116" r="9" fill="#a03c1c"/>
+<text x="932.0" y="122.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="end">30번 → 버전 1개</text>
+<text x="28.0" y="178.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">30초마다</text>
+<path d="M128 172H738" stroke="#cfcdc4" stroke-width="2"/>
+<path d="M128.0 161v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M176.2 161v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M224.3 161v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M272.5 161v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M320.6 161v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M368.8 161v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M416.9 161v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M465.1 161v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M513.3 161v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M561.4 161v22" stroke="#5f615a" stroke-width="2.4"/>
+<circle cx="662.6" cy="172" r="9" fill="#a03c1c"/>
+<text x="932.0" y="178.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="end">10번 → 버전 1개</text>
+<text x="28.0" y="234.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">50초마다</text>
+<path d="M128 228H738" stroke="#cfcdc4" stroke-width="2"/>
+<path d="M128.0 217v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M208.3 217v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M288.5 217v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M368.8 217v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M449.1 217v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M529.3 217v22" stroke="#5f615a" stroke-width="2.4"/>
+<circle cx="633.7" cy="228" r="9" fill="#a03c1c"/>
+<text x="932.0" y="234.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="end">6번 → 버전 1개</text>
+<text x="28.0" y="290.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">70초마다</text>
+<path d="M128 284H738" stroke="#cfcdc4" stroke-width="2"/>
+<path d="M128.0 273v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M240.4 273v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M352.7 273v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M465.1 273v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M577.5 273v22" stroke="#5f615a" stroke-width="2.4"/>
+<circle cx="230.7" cy="284" r="9" fill="#2f5f51"/>
+<circle cx="343.1" cy="284" r="9" fill="#2f5f51"/>
+<circle cx="455.5" cy="284" r="9" fill="#2f5f51"/>
+<circle cx="567.8" cy="284" r="9" fill="#2f5f51"/>
+<circle cx="680.2" cy="284" r="9" fill="#2f5f51"/>
+<text x="932.0" y="290.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="end">5번 → 버전 5개</text>
+<text x="28.0" y="346.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">90초마다</text>
+<path d="M128 340H738" stroke="#cfcdc4" stroke-width="2"/>
+<path d="M128.0 329v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M272.5 329v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M416.9 329v22" stroke="#5f615a" stroke-width="2.4"/>
+<path d="M561.4 329v22" stroke="#5f615a" stroke-width="2.4"/>
+<circle cx="229.1" cy="340" r="9" fill="#2f5f51"/>
+<circle cx="375.2" cy="340" r="9" fill="#2f5f51"/>
+<circle cx="519.7" cy="340" r="9" fill="#2f5f51"/>
+<circle cx="664.2" cy="340" r="9" fill="#2f5f51"/>
+<text x="932.0" y="346.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="end">4번 → 버전 4개</text>
+<path d="M609.6 92V356" stroke="#262724" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="128.0" y="380.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="middle">0분</text>
+<text x="609.6" y="380.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">5분</text>
+</svg>

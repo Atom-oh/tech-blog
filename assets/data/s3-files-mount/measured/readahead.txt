@@ -1,0 +1,21 @@
+기본 read_ahead_kb=15360
+read_ahead_kb=15360 bytes=104857600 sec=0.265
+read_ahead_kb=15360 bytes=104857600 sec=0.228
+read_ahead_kb=15360 bytes=104857600 sec=0.233
+read_ahead_kb=15360 bytes=104857600 sec=0.217
+read_ahead_kb=15360 bytes=104857600 sec=0.233
+read_ahead_kb=128 bytes=104857600 sec=1.694
+read_ahead_kb=128 bytes=104857600 sec=0.219
+read_ahead_kb=128 bytes=104857600 sec=0.434
+read_ahead_kb=128 bytes=104857600 sec=0.215
+read_ahead_kb=128 bytes=104857600 sec=0.215
+read_ahead_kb=15360 bytes=104857600 sec=0.222
+read_ahead_kb=15360 bytes=104857600 sec=0.205
+read_ahead_kb=15360 bytes=104857600 sec=0.217
+read_ahead_kb=15360 bytes=104857600 sec=0.213
+read_ahead_kb=15360 bytes=104857600 sec=0.212
+read_ahead_kb=128 bytes=104857600 sec=1.770
+read_ahead_kb=128 bytes=104857600 sec=0.231
+read_ahead_kb=128 bytes=104857600 sec=0.238
+read_ahead_kb=128 bytes=104857600 sec=0.228
+read_ahead_kb=128 bytes=104857600 sec=0.278

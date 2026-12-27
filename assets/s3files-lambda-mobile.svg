@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 526" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>Lambda가 1GiB 파일을 읽는 방법</title><desc>메모리 1,769MB, 10회 중앙값, 괄호는 1,000번 실행의 Lambda 요금. 전체 읽기: /tmp로 내려받기 15.2초(0.35달러), S3에서 바로 읽기 14.5초(0.33달러), 폴더, 순서대로 31.4초(0.72달러), 폴더, 8개로 나눠 14.3초(0.33달러). 1MiB만 읽기: /tmp로 내려받기 13.1초(0.30달러), S3에서 그 부분만 0.10초(0.0025달러), 폴더에서 그 부분만 0.09초(0.0023달러).</desc><rect width="360" height="526" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">Lambda가 1GiB 파일을 읽는 방법</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">1,769MB. 오른쪽은 1,000번의 Lambda 요금</text>
+<rect x="8.0" y="72.0" width="344.0" height="240.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="99.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">파일 전체 1GiB</text>
+<text x="20.0" y="125.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">/tmp로 내려받기</text>
+<text x="340.0" y="125.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">0.35달러</text>
+<rect x="20.0" y="131.0" width="96.5" height="20.0" rx="3" fill="#5f615a" stroke="none" stroke-width="2"/>
+<text x="124.5" y="147.0" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="start">15.2초</text>
+<text x="20.0" y="175.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">S3에서 바로 읽기</text>
+<text x="340.0" y="175.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">0.33달러</text>
+<rect x="20.0" y="181.0" width="92.2" height="20.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="120.2" y="197.0" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="start">14.5초</text>
+<text x="20.0" y="225.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">폴더, 순서대로</text>
+<text x="340.0" y="225.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">0.72달러</text>
+<rect x="20.0" y="231.0" width="200.1" height="20.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="228.1" y="247.0" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="start">31.4초</text>
+<text x="20.0" y="275.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">폴더, 8개로 나눠</text>
+<text x="340.0" y="275.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">0.33달러</text>
+<rect x="20.0" y="281.0" width="90.9" height="20.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="118.9" y="297.0" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="start">14.3초</text>
+<rect x="8.0" y="322.0" width="344.0" height="190.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="349.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">그중 1MiB만</text>
+<text x="20.0" y="375.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">/tmp로 내려받기</text>
+<text x="340.0" y="375.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">0.30달러</text>
+<rect x="20.0" y="381.0" width="83.3" height="20.0" rx="3" fill="#5f615a" stroke="none" stroke-width="2"/>
+<text x="111.3" y="397.0" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="start">13.1초</text>
+<text x="20.0" y="425.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">S3에서 그 부분만</text>
+<text x="340.0" y="425.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">0.0025달러</text>
+<rect x="20.0" y="431.0" width="3.0" height="20.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="31.0" y="447.0" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="start">0.10초</text>
+<text x="20.0" y="475.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">폴더에서 그 부분만</text>
+<text x="340.0" y="475.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end">0.0023달러</text>
+<rect x="20.0" y="481.0" width="3.0" height="20.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="31.0" y="497.0" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="start">0.09초</text>
+</svg>

@@ -1,0 +1,1160 @@
+{"run": "main", "cond": "listed", "size": 131072, "i": 6, "read": "first", "at": 1798293437.751, "sec": 0.016358796000076836, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 19, "read": "first", "at": 1798293438.938, "sec": 1.0874618670000018, "bytes": 104857600, "from_nfs": 51092, "from_s3": 105876816}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 11, "read": "first", "at": 1798293439.511, "sec": 0.472612550000008, "bytes": 104857600, "from_nfs": 49538, "from_s3": 105663854}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 11, "read": "again-ram", "sec": 0.009390601000063725, "bytes": 104857600, "from_nfs": 958, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 19, "read": "first", "at": 1798293439.857, "sec": 0.22061992800001917, "bytes": 131071, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 19, "read": "again-ram", "sec": 0.0019480680000469874, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 0, "read": "first", "at": 1798293440.576, "sec": 0.6017019720000008, "bytes": 104857600, "from_nfs": 50746, "from_s3": 105661942}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 15, "read": "first", "at": 1798293440.761, "sec": 0.08380192399999942, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1007408}
+{"run": "main", "cond": "listed", "size": 65536, "i": 15, "read": "first", "at": 1798293440.872, "sec": 0.01236932999995588, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 10, "read": "first", "at": 1798293441.188, "sec": 0.21734885199998644, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 10, "read": "again-ram", "sec": 0.0019351779999396967, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 6, "read": "first", "at": 1798293441.481, "sec": 0.17083671099999265, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1055255}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 6, "read": "again-ram", "sec": 0.002462997000066025, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 7, "read": "first", "at": 1798293441.621, "sec": 0.019661023000026034, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 17, "read": "first", "at": 1798293441.909, "sec": 0.18452628000000004, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1006472}
+{"run": "main", "cond": "listed", "size": 131071, "i": 9, "read": "first", "at": 1798293442.026, "sec": 0.01693619500008481, "bytes": 131071, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 18, "read": "first", "at": 1798293442.312, "sec": 0.18694602000005034, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1055069}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 2, "read": "first", "at": 1798293442.617, "sec": 0.20788834100005715, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1007668}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 2, "read": "again-ram", "sec": 0.0025178739999773825, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 18, "read": "first", "at": 1798293443.135, "sec": 0.39271240000005037, "bytes": 104857600, "from_nfs": 50058, "from_s3": 105631506}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 2, "read": "first", "at": 1798293443.398, "sec": 0.16354991100001826, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1054393}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 2, "read": "again-ram", "sec": 0.0023835609999878216, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 11, "read": "first", "at": 1798293443.707, "sec": 0.18728671899998517, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1006108}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 5, "read": "first", "at": 1798293443.882, "sec": 0.07350623599995743, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1006940}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 7, "read": "first", "at": 1798293444.594, "sec": 0.6115832230000251, "bytes": 104857600, "from_nfs": 50278, "from_s3": 105626420}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 15, "read": "first", "at": 1798293444.866, "sec": 0.17097030799993718, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1054835}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 15, "read": "again-ram", "sec": 0.002406782999969437, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 16, "read": "first", "at": 1798293445.206, "sec": 0.22040536700001212, "bytes": 131071, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 16, "read": "again-ram", "sec": 0.0019514780000235987, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 6, "read": "first", "at": 1798293445.523, "sec": 0.19575670899996567, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1054871}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 19, "read": "first", "at": 1798293445.805, "sec": 0.18100152699992123, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1054773}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 19, "read": "again-ram", "sec": 0.0027741119999973307, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 18, "read": "first", "at": 1798293445.942, "sec": 0.014998463999972955, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 18, "read": "first", "at": 1798293446.528, "sec": 0.4868521050000254, "bytes": 104857600, "from_nfs": 49590, "from_s3": 105637924}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 18, "read": "again-ram", "sec": 0.00860265200003596, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 12, "read": "first", "at": 1798293446.885, "sec": 0.2306224320000183, "bytes": 131071, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 12, "read": "again-ram", "sec": 0.004669368999998369, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 13, "read": "first", "at": 1798293447.067, "sec": 0.06177928099998553, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1057365}
+{"run": "main", "cond": "plain", "size": 131071, "i": 10, "read": "first", "at": 1798293447.392, "sec": 0.22493100899998808, "bytes": 131071, "from_nfs": 135420, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 10, "read": "again-ram", "sec": 0.001958202000082565, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 3, "read": "first", "at": 1798293447.713, "sec": 0.19392730200002006, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1055857}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 16, "read": "first", "at": 1798293448.355, "sec": 0.5433501819999265, "bytes": 104857600, "from_nfs": 50006, "from_s3": 105564218}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 16, "read": "again-ram", "sec": 0.008652903999973205, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 16, "read": "first", "at": 1798293448.496, "sec": 0.013220729000067877, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 15, "read": "first", "at": 1798293448.975, "sec": 0.38099952300001405, "bytes": 104857600, "from_nfs": 49330, "from_s3": 105605944}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 6, "read": "first", "at": 1798293449.722, "sec": 0.6476077259999329, "bytes": 104857600, "from_nfs": 50382, "from_s3": 105621138}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 1, "read": "first", "at": 1798293450.026, "sec": 0.2041739989999769, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1005536}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 11, "read": "first", "at": 1798293450.291, "sec": 0.16503602299997056, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1054401}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 11, "read": "again-ram", "sec": 0.002260061000015412, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 12, "read": "first", "at": 1798293450.894, "sec": 0.48638641200000166, "bytes": 104857600, "from_nfs": 49538, "from_s3": 105607292}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 12, "read": "again-ram", "sec": 0.009015279999971426, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 7, "read": "first", "at": 1798293451.219, "sec": 0.19485874000008607, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1009926}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 1, "read": "first", "at": 1798293452.05, "sec": 0.7307327190000024, "bytes": 104857600, "from_nfs": 51110, "from_s3": 105648682}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 1, "read": "first", "at": 1798293452.633, "sec": 0.48285994499997287, "bytes": 104857600, "from_nfs": 50058, "from_s3": 105635176}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 1, "read": "again-ram", "sec": 0.009072012000046925, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 1, "read": "first", "at": 1798293452.78, "sec": 0.014903666000009252, "bytes": 131072, "from_nfs": 135316, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 8, "read": "first", "at": 1798293453.106, "sec": 0.2188954380000041, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 8, "read": "again-ram", "sec": 0.002935882000087986, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 11, "read": "first", "at": 1798293453.304, "sec": 0.07874647999994977, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1054489}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 8, "read": "first", "at": 1798293454.067, "sec": 0.6629420799999934, "bytes": 104857600, "from_nfs": 51266, "from_s3": 105632590}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 9, "read": "first", "at": 1798293454.803, "sec": 0.6338737979999678, "bytes": 104857600, "from_nfs": 50694, "from_s3": 105640396}
+{"run": "main", "cond": "plain", "size": 131071, "i": 0, "read": "first", "at": 1798293455.129, "sec": 0.22195544299995618, "bytes": 131071, "from_nfs": 135316, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 0, "read": "again-ram", "sec": 0.0022784340000043812, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 18, "read": "first", "at": 1798293455.466, "sec": 0.21929877599995962, "bytes": 65536, "from_nfs": 69524, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 18, "read": "again-ram", "sec": 0.0017209779999802777, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 3, "read": "first", "at": 1798293456.25, "sec": 0.6622228720000294, "bytes": 104857600, "from_nfs": 51058, "from_s3": 105671132}
+{"run": "main", "cond": "plain", "size": 131072, "i": 0, "read": "first", "at": 1798293456.581, "sec": 0.22829693300002418, "bytes": 131072, "from_nfs": 135316, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 0, "read": "again-ram", "sec": 0.0017746539999734523, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 16, "read": "first", "at": 1798293456.784, "sec": 0.0823291460000064, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1054351}
+{"run": "main", "cond": "plain", "size": 131072, "i": 7, "read": "first", "at": 1798293457.107, "sec": 0.22047775400005776, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 7, "read": "again-ram", "sec": 0.001920938000012029, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 13, "read": "first", "at": 1798293457.445, "sec": 0.21883268999999927, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 13, "read": "again-ram", "sec": 0.0018504590000247845, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 17, "read": "first", "at": 1798293457.627, "sec": 0.07057704299995748, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1006460}
+{"run": "main", "cond": "listed", "size": 131072, "i": 3, "read": "first", "at": 1798293457.748, "sec": 0.017481664999991153, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 4, "read": "first", "at": 1798293457.867, "sec": 0.017462747999957173, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 5, "read": "first", "at": 1798293458.163, "sec": 0.19386763099998916, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1005900}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 5, "read": "again-ram", "sec": 0.0023819069999717613, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 0, "read": "first", "at": 1798293458.5, "sec": 0.21811848400000144, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 0, "read": "again-ram", "sec": 0.001815788999920187, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 18, "read": "first", "at": 1798293458.813, "sec": 0.19072074400003203, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1006122}
+{"run": "main", "cond": "listed", "size": 131072, "i": 10, "read": "first", "at": 1798293458.933, "sec": 0.015337001000034434, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 12, "read": "first", "at": 1798293459.261, "sec": 0.22389138799997, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 12, "read": "again-ram", "sec": 0.0018857119999893257, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 9, "read": "first", "at": 1798293459.867, "sec": 0.48409137299995564, "bytes": 104857600, "from_nfs": 49798, "from_s3": 105591166}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 9, "read": "again-ram", "sec": 0.009359734999975444, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 17, "read": "first", "at": 1798293460.017, "sec": 0.015175868000028458, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 7, "read": "first", "at": 1798293460.203, "sec": 0.08492224299993723, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1056741}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 14, "read": "first", "at": 1798293460.399, "sec": 0.095466379999948, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1008076}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 8, "read": "first", "at": 1798293460.584, "sec": 0.08222957599991787, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1056377}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 8, "read": "first", "at": 1798293460.884, "sec": 0.1990772650000281, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1058613}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 8, "read": "again-ram", "sec": 0.002392815000007431, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 5, "read": "first", "at": 1798293461.016, "sec": 0.011921615000005659, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 5, "read": "first", "at": 1798293461.133, "sec": 0.014651666999952795, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 14, "read": "first", "at": 1798293461.428, "sec": 0.19112423699993997, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1006494}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 14, "read": "again-ram", "sec": 0.0024309799999855386, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 19, "read": "first", "at": 1798293461.562, "sec": 0.014593118999982835, "bytes": 131071, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 0, "read": "first", "at": 1798293461.751, "sec": 0.08789802500007227, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1007668}
+{"run": "main", "cond": "plain", "size": 65536, "i": 15, "read": "first", "at": 1798293462.072, "sec": 0.2192145320000236, "bytes": 65536, "from_nfs": 69524, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 15, "read": "again-ram", "sec": 0.0018507940000063172, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 11, "read": "first", "at": 1798293462.415, "sec": 0.22082178200003, "bytes": 131072, "from_nfs": 135316, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 11, "read": "again-ram", "sec": 0.0019000839999989694, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 16, "read": "first", "at": 1798293462.721, "sec": 0.1802104009999539, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1008262}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 16, "read": "again-ram", "sec": 0.0023396469999852343, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 5, "read": "first", "at": 1798293463.026, "sec": 0.17987444700008837, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1058613}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 2, "read": "first", "at": 1798293463.586, "sec": 0.45573583999998846, "bytes": 104857600, "from_nfs": 50006, "from_s3": 105605394}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 2, "read": "again-ram", "sec": 0.009487782000064726, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 0, "read": "first", "at": 1798293464.074, "sec": 0.3535100940000575, "bytes": 104857600, "from_nfs": 49486, "from_s3": 105594622}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 3, "read": "first", "at": 1798293464.352, "sec": 0.17663669800003845, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1054297}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 3, "read": "again-ram", "sec": 0.0022602860000233704, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 7, "read": "first", "at": 1798293464.673, "sec": 0.1969337309999446, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1054267}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 7, "read": "again-ram", "sec": 0.0041959800000768155, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 0, "read": "first", "at": 1798293464.974, "sec": 0.18032136900001206, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1054163}
+{"run": "main", "cond": "listed", "size": 131072, "i": 17, "read": "first", "at": 1798293465.086, "sec": 0.013675751000050695, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 0, "read": "first", "at": 1798293465.199, "sec": 0.013837508000051457, "bytes": 131071, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 8, "read": "first", "at": 1798293465.368, "sec": 0.06700636999994458, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1005796}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 3, "read": "first", "at": 1798293465.675, "sec": 0.20796427100003712, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1005432}
+{"run": "main", "cond": "plain", "size": 65536, "i": 3, "read": "first", "at": 1798293465.997, "sec": 0.2204903459999059, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 3, "read": "again-ram", "sec": 0.00181066099992222, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 8, "read": "first", "at": 1798293466.133, "sec": 0.01269695199994203, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 17, "read": "first", "at": 1798293466.323, "sec": 0.08639217999996163, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1054505}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 15, "read": "first", "at": 1798293466.904, "sec": 0.47999458599997524, "bytes": 104857600, "from_nfs": 49486, "from_s3": 105624242}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 15, "read": "again-ram", "sec": 0.011188888999981828, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 16, "read": "first", "at": 1798293467.406, "sec": 0.3661629540000604, "bytes": 104857600, "from_nfs": 49850, "from_s3": 105629122}
+{"run": "main", "cond": "plain", "size": 131071, "i": 14, "read": "first", "at": 1798293467.729, "sec": 0.22020183699999052, "bytes": 131071, "from_nfs": 135316, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 14, "read": "again-ram", "sec": 0.0020579870000574374, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 6, "read": "first", "at": 1798293468.073, "sec": 0.2177706520000129, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 6, "read": "again-ram", "sec": 0.0025941150000790003, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 6, "read": "first", "at": 1798293468.206, "sec": 0.012860164000016994, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 2, "read": "first", "at": 1798293468.527, "sec": 0.22117515499996898, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 2, "read": "again-ram", "sec": 0.0019170110000459317, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 11, "read": "first", "at": 1798293468.66, "sec": 0.011977199999932964, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 6, "read": "first", "at": 1798293469.255, "sec": 0.4997399090000272, "bytes": 104857600, "from_nfs": 49486, "from_s3": 105627102}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 6, "read": "again-ram", "sec": 0.010440502999927048, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 18, "read": "first", "at": 1798293469.561, "sec": 0.17633460199999718, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1057157}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 18, "read": "again-ram", "sec": 0.0024701150000510097, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 11, "read": "first", "at": 1798293469.706, "sec": 0.015441876999943815, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 11, "read": "first", "at": 1798293470.182, "sec": 0.37350497800002813, "bytes": 104857600, "from_nfs": 49850, "from_s3": 105693292}
+{"run": "main", "cond": "plain", "size": 131071, "i": 17, "read": "first", "at": 1798293470.505, "sec": 0.22082263899994814, "bytes": 131071, "from_nfs": 135368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 17, "read": "again-ram", "sec": 0.0018399430000499706, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 14, "read": "first", "at": 1798293471.098, "sec": 0.4735146759999225, "bytes": 104857600, "from_nfs": 49798, "from_s3": 105701810}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 14, "read": "again-ram", "sec": 0.008702536999976473, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 5, "read": "first", "at": 1798293471.703, "sec": 0.47443348000001606, "bytes": 104857600, "from_nfs": 49642, "from_s3": 105601276}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 5, "read": "again-ram", "sec": 0.010220116000027701, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 0, "read": "first", "at": 1798293472.019, "sec": 0.1863112280000223, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1005780}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 0, "read": "again-ram", "sec": 0.002548834999970495, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 10, "read": "first", "at": 1798293472.613, "sec": 0.46988437499999236, "bytes": 104857600, "from_nfs": 49694, "from_s3": 105662975}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 10, "read": "again-ram", "sec": 0.008782907999943745, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 8, "read": "first", "at": 1798293472.937, "sec": 0.19581796599993595, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1055463}
+{"run": "main", "cond": "plain", "size": 65536, "i": 17, "read": "first", "at": 1798293473.254, "sec": 0.2175499499999205, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 17, "read": "again-ram", "sec": 0.001850910000030126, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 15, "read": "first", "at": 1798293473.573, "sec": 0.19805256400002236, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1057603}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 4, "read": "first", "at": 1798293473.883, "sec": 0.21012601699999323, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1057521}
+{"run": "main", "cond": "listed", "size": 65536, "i": 10, "read": "first", "at": 1798293473.999, "sec": 0.012015851999990446, "bytes": 65536, "from_nfs": 69420, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 0, "read": "first", "at": 1798293474.112, "sec": 0.011887006999927507, "bytes": 65536, "from_nfs": 69576, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 2, "read": "first", "at": 1798293474.434, "sec": 0.22202161500001694, "bytes": 131071, "from_nfs": 135316, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 2, "read": "again-ram", "sec": 0.001976248999994823, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 17, "read": "first", "at": 1798293474.731, "sec": 0.17387027400002353, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1055567}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 17, "read": "again-ram", "sec": 0.002301065000096969, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 19, "read": "first", "at": 1798293475.411, "sec": 0.560996087000035, "bytes": 104857600, "from_nfs": 49902, "from_s3": 105627538}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 10, "read": "first", "at": 1798293475.803, "sec": 0.2903998940000747, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1054297}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 10, "read": "again-ram", "sec": 0.0025297839999893768, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 13, "read": "first", "at": 1798293476.104, "sec": 0.17964623500006383, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1005514}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 13, "read": "again-ram", "sec": 0.0024022059999424528, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 14, "read": "first", "at": 1798293476.424, "sec": 0.197495430999993, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1005744}
+{"run": "main", "cond": "plain", "size": 65536, "i": 1, "read": "first", "at": 1798293476.746, "sec": 0.21905988700007129, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 1, "read": "again-ram", "sec": 0.0020412290000422217, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 3, "read": "first", "at": 1798293476.887, "sec": 0.014082064999911381, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 13, "read": "first", "at": 1798293477.002, "sec": 0.012769388000037907, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 2, "read": "first", "at": 1798293477.191, "sec": 0.08836262900001657, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1054505}
+{"run": "main", "cond": "plain", "size": 65536, "i": 11, "read": "first", "at": 1798293477.508, "sec": 0.2166933019999533, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 11, "read": "again-ram", "sec": 0.0019765090000873897, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 17, "read": "first", "at": 1798293478.274, "sec": 0.6438700469999503, "bytes": 104857600, "from_nfs": 50954, "from_s3": 105615514}
+{"run": "main", "cond": "listed", "size": 131072, "i": 0, "read": "first", "at": 1798293478.393, "sec": 0.016993298999977924, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 5, "read": "first", "at": 1798293478.72, "sec": 0.22311304400000154, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 5, "read": "again-ram", "sec": 0.0020057479999877614, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 14, "read": "first", "at": 1798293479.259, "sec": 0.4171690389999867, "bytes": 104857600, "from_nfs": 49798, "from_s3": 105633775}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 19, "read": "first", "at": 1798293479.449, "sec": 0.0893271239999649, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1005846}
+{"run": "main", "cond": "plain", "size": 131071, "i": 7, "read": "first", "at": 1798293479.772, "sec": 0.224086337000017, "bytes": 131071, "from_nfs": 135368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 7, "read": "again-ram", "sec": 0.001893889000029958, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 16, "read": "first", "at": 1798293480.082, "sec": 0.18961491499999283, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1055351}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 16, "read": "again-ram", "sec": 0.0025275619999547416, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 12, "read": "first", "at": 1798293480.217, "sec": 0.015331353999954445, "bytes": 131071, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 4, "read": "first", "at": 1798293480.535, "sec": 0.218983549000086, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 4, "read": "again-ram", "sec": 0.002009289999932662, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 14, "read": "first", "at": 1798293480.837, "sec": 0.18122551899989503, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1054831}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 14, "read": "again-ram", "sec": 0.003558372000043164, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 13, "read": "first", "at": 1798293481.034, "sec": 0.07304178399999728, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1005664}
+{"run": "main", "cond": "plain", "size": 131072, "i": 19, "read": "first", "at": 1798293481.355, "sec": 0.22088557399990805, "bytes": 131072, "from_nfs": 135420, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 19, "read": "again-ram", "sec": 0.0017695810000759593, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 4, "read": "first", "at": 1798293481.89, "sec": 0.4174453830000857, "bytes": 104857600, "from_nfs": 49798, "from_s3": 105598217}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 4, "read": "first", "at": 1798293482.187, "sec": 0.19704187799993633, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1055619}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 4, "read": "again-ram", "sec": 0.002619572999947195, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 6, "read": "first", "at": 1798293482.398, "sec": 0.08876137200002177, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1057053}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 8, "read": "first", "at": 1798293483.036, "sec": 0.5349772470000289, "bytes": 104857600, "from_nfs": 49954, "from_s3": 105691854}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 8, "read": "again-ram", "sec": 0.009953225999993265, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 6, "read": "first", "at": 1798293483.183, "sec": 0.014703919999988102, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 7, "read": "first", "at": 1798293483.501, "sec": 0.21727748999990126, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 7, "read": "again-ram", "sec": 0.0018740560000196638, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 13, "read": "first", "at": 1798293483.793, "sec": 0.17496994800001175, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1055701}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 13, "read": "again-ram", "sec": 0.0024965499999325402, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 8, "read": "first", "at": 1798293484.133, "sec": 0.21920819299998584, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 8, "read": "again-ram", "sec": 0.0018717259999903035, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 5, "read": "first", "at": 1798293484.663, "sec": 0.4114676110000346, "bytes": 104857600, "from_nfs": 49590, "from_s3": 105662101}
+{"run": "main", "cond": "listed", "size": 65536, "i": 3, "read": "first", "at": 1798293484.775, "sec": 0.012610977000008461, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 18, "read": "first", "at": 1798293485.094, "sec": 0.22001633100001072, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 18, "read": "again-ram", "sec": 0.001838922000047205, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 15, "read": "first", "at": 1798293485.432, "sec": 0.22147138500008623, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 15, "read": "again-ram", "sec": 0.0019989119999763716, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 17, "read": "first", "at": 1798293486.173, "sec": 0.6231527080000205, "bytes": 104857600, "from_nfs": 49746, "from_s3": 105633546}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 17, "read": "again-ram", "sec": 0.008486301999937496, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 5, "read": "first", "at": 1798293486.317, "sec": 0.01467739499992149, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 13, "read": "first", "at": 1798293486.942, "sec": 0.5236546959999941, "bytes": 104857600, "from_nfs": 49694, "from_s3": 105613673}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 13, "read": "again-ram", "sec": 0.009244932000001427, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 12, "read": "first", "at": 1798293487.084, "sec": 0.012673418000076708, "bytes": 65536, "from_nfs": 69420, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 4, "read": "first", "at": 1798293487.735, "sec": 0.550085594000052, "bytes": 104857600, "from_nfs": 49902, "from_s3": 105615882}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 4, "read": "again-ram", "sec": 0.008588074000044799, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 12, "read": "first", "at": 1798293488.295, "sec": 0.43145068899991657, "bytes": 104857600, "from_nfs": 49746, "from_s3": 105629907}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 11, "read": "first", "at": 1798293489.332, "sec": 0.9281410510000114, "bytes": 104857600, "from_nfs": 50798, "from_s3": 105614584}
+{"run": "main", "cond": "listed", "size": 131071, "i": 13, "read": "first", "at": 1798293489.447, "sec": 0.015819201999988763, "bytes": 131071, "from_nfs": 135420, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 9, "read": "first", "at": 1798293489.63, "sec": 0.0831253909999532, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1010962}
+{"run": "main", "cond": "listed", "size": 131071, "i": 10, "read": "first", "at": 1798293489.748, "sec": 0.01841789599995991, "bytes": 131071, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 10, "read": "first", "at": 1798293489.944, "sec": 0.09717520299989246, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1060631}
+{"run": "main", "cond": "listed", "size": 131072, "i": 14, "read": "first", "at": 1798293490.065, "sec": 0.019057390999932977, "bytes": 131072, "from_nfs": 135316, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 15, "read": "first", "at": 1798293490.357, "sec": 0.18876805600007174, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1008740}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 15, "read": "again-ram", "sec": 0.0025284499999997934, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 2, "read": "first", "at": 1798293490.547, "sec": 0.07128611399991769, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1008780}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 2, "read": "first", "at": 1798293490.845, "sec": 0.19749485099998765, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1059409}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 7, "read": "first", "at": 1798293491.127, "sec": 0.18082975899994835, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1010220}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 7, "read": "again-ram", "sec": 0.003442863999907786, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 13, "read": "first", "at": 1798293491.634, "sec": 0.3871327089999568, "bytes": 104857600, "from_nfs": 49226, "from_s3": 105652802}
+{"run": "main", "cond": "plain", "size": 131072, "i": 17, "read": "first", "at": 1798293491.957, "sec": 0.217610028000081, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 17, "read": "again-ram", "sec": 0.0019288229999574469, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 12, "read": "first", "at": 1798293492.273, "sec": 0.19588087600004656, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1007118}
+{"run": "main", "cond": "listed", "size": 65536, "i": 19, "read": "first", "at": 1798293492.391, "sec": 0.01927303499996924, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 1, "read": "first", "at": 1798293492.712, "sec": 0.2226750479999282, "bytes": 131071, "from_nfs": 135420, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 1, "read": "again-ram", "sec": 0.0018777640000280371, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 18, "read": "first", "at": 1798293492.853, "sec": 0.0212067269999352, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 0, "read": "first", "at": 1798293493.153, "sec": 0.1993500359999416, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1006836}
+{"run": "main", "cond": "listed", "size": 65536, "i": 2, "read": "first", "at": 1798293493.268, "sec": 0.01183336799999779, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 19, "read": "first", "at": 1798293493.438, "sec": 0.06962851700006922, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1055493}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 8, "read": "first", "at": 1798293493.906, "sec": 0.3677162210000233, "bytes": 104857600, "from_nfs": 50162, "from_s3": 105589986}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 4, "read": "first", "at": 1798293494.105, "sec": 0.09891222999999627, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1008626}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 3, "read": "first", "at": 1798293494.267, "sec": 0.06393775900005494, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1056733}
+{"run": "main", "cond": "plain", "size": 131071, "i": 3, "read": "first", "at": 1798293494.588, "sec": 0.22056946200007133, "bytes": 131071, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 3, "read": "again-ram", "sec": 0.005333254999982273, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 13, "read": "first", "at": 1798293495.316, "sec": 0.6056002889999945, "bytes": 104857600, "from_nfs": 51110, "from_s3": 105622638}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 10, "read": "first", "at": 1798293495.706, "sec": 0.2866200469999285, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1058353}
+{"run": "main", "cond": "listed", "size": 131072, "i": 19, "read": "first", "at": 1798293495.825, "sec": 0.016826300000047922, "bytes": 131072, "from_nfs": 135316, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 16, "read": "first", "at": 1798293495.941, "sec": 0.013746705000016846, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 0, "read": "first", "at": 1798293496.223, "sec": 0.1829536850000295, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1056451}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 0, "read": "again-ram", "sec": 0.0023233289999780027, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 7, "read": "first", "at": 1798293496.783, "sec": 0.43716346199994405, "bytes": 104857600, "from_nfs": 49642, "from_s3": 105627778}
+{"run": "main", "cond": "listed", "size": 65536, "i": 17, "read": "first", "at": 1798293496.9, "sec": 0.015172381999946083, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 15, "read": "first", "at": 1798293497.081, "sec": 0.07859786400001667, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1058843}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 9, "read": "first", "at": 1798293497.393, "sec": 0.20991336600002342, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1008032}
+{"run": "main", "cond": "plain", "size": 131071, "i": 8, "read": "first", "at": 1798293497.714, "sec": 0.21999974600009864, "bytes": 131071, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 8, "read": "again-ram", "sec": 0.0018704510000588925, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 13, "read": "first", "at": 1798293497.846, "sec": 0.013726345999998557, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 18, "read": "first", "at": 1798293498.17, "sec": 0.22135402100002466, "bytes": 131071, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 18, "read": "again-ram", "sec": 0.0018743450000329176, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 9, "read": "first", "at": 1798293498.654, "sec": 0.37205588799997713, "bytes": 104857600, "from_nfs": 49746, "from_s3": 105641148}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 4, "read": "first", "at": 1798293498.847, "sec": 0.09108970099998714, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1056607}
+{"run": "main", "cond": "plain", "size": 131072, "i": 6, "read": "first", "at": 1798293499.169, "sec": 0.21983482199993887, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 6, "read": "again-ram", "sec": 0.001904835000004823, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 19, "read": "first", "at": 1798293499.481, "sec": 0.19241066899996895, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1055255}
+{"run": "main", "cond": "listed", "size": 131071, "i": 11, "read": "first", "at": 1798293499.593, "sec": 0.013375995000046714, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 16, "read": "first", "at": 1798293500.351, "sec": 0.6574366690000488, "bytes": 104857600, "from_nfs": 50746, "from_s3": 105689452}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 18, "read": "first", "at": 1798293500.546, "sec": 0.09267552799997247, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1010740}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 13, "read": "first", "at": 1798293500.828, "sec": 0.1803912230000151, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1009824}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 13, "read": "first", "at": 1798293501.13, "sec": 0.2009237419999863, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1058969}
+{"run": "main", "cond": "listed", "size": 131072, "i": 15, "read": "first", "at": 1798293501.245, "sec": 0.014264163000007102, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 6, "read": "first", "at": 1798293501.558, "sec": 0.2150714130000324, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1009860}
+{"run": "main", "cond": "listed", "size": 131071, "i": 4, "read": "first", "at": 1798293501.673, "sec": 0.014499279999995451, "bytes": 131071, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 17, "read": "first", "at": 1798293501.954, "sec": 0.17909226599999784, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1060289}
+{"run": "main", "cond": "plain", "size": 65536, "i": 5, "read": "first", "at": 1798293502.277, "sec": 0.2173526500000662, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 5, "read": "again-ram", "sec": 0.002154908999955296, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 4, "read": "first", "at": 1798293502.413, "sec": 0.011849583999946844, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 3, "read": "first", "at": 1798293502.611, "sec": 0.09757820699996955, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1011060}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 17, "read": "first", "at": 1798293503.086, "sec": 0.37582038799996553, "bytes": 104857600, "from_nfs": 49434, "from_s3": 105607040}
+{"run": "main", "cond": "plain", "size": 65536, "i": 19, "read": "first", "at": 1798293503.407, "sec": 0.219044760000088, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 19, "read": "again-ram", "sec": 0.0019616170000062993, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 6, "read": "first", "at": 1798293503.727, "sec": 0.19759325899997293, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1008396}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 6, "read": "again-ram", "sec": 0.002283065000028728, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 19, "read": "first", "at": 1798293504.047, "sec": 0.19893860100000893, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1008938}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 19, "read": "again-ram", "sec": 0.002381733999982316, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 10, "read": "first", "at": 1798293504.388, "sec": 0.2182272439999906, "bytes": 131072, "from_nfs": 135368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 10, "read": "again-ram", "sec": 0.0017981820000159132, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 6, "read": "first", "at": 1798293504.581, "sec": 0.07479287099999965, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1007512}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 10, "read": "first", "at": 1798293505.288, "sec": 0.6057699819999698, "bytes": 104857600, "from_nfs": 50694, "from_s3": 105649716}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 4, "read": "first", "at": 1798293506.009, "sec": 0.6183418340000344, "bytes": 104857600, "from_nfs": 50954, "from_s3": 105614572}
+{"run": "main", "cond": "listed", "size": 65536, "i": 1, "read": "first", "at": 1798293506.124, "sec": 0.013810066000019106, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 18, "read": "first", "at": 1798293506.322, "sec": 0.0945588529999668, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1056273}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 1, "read": "first", "at": 1798293506.605, "sec": 0.18357013299998926, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1056451}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 19, "read": "first", "at": 1798293507.203, "sec": 0.4997029470000598, "bytes": 104857600, "from_nfs": 50474, "from_s3": 105583366}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 19, "read": "again-ram", "sec": 0.008510970000088491, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 4, "read": "first", "at": 1798293507.545, "sec": 0.21619730700001583, "bytes": 65536, "from_nfs": 69524, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 4, "read": "again-ram", "sec": 0.0017246600000362378, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 6, "read": "first", "at": 1798293508.033, "sec": 0.37027137099994434, "bytes": 104857600, "from_nfs": 49590, "from_s3": 105591010}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 12, "read": "first", "at": 1798293508.218, "sec": 0.08313327300004403, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1008322}
+{"run": "main", "cond": "plain", "size": 65536, "i": 12, "read": "first", "at": 1798293508.534, "sec": 0.21589374500001668, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 12, "read": "again-ram", "sec": 0.0019101369999816598, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 15, "read": "first", "at": 1798293508.864, "sec": 0.20856858100000863, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1006620}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 3, "read": "first", "at": 1798293509.304, "sec": 0.337318153999945, "bytes": 104857600, "from_nfs": 49798, "from_s3": 105610988}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 9, "read": "first", "at": 1798293509.586, "sec": 0.1798701150000852, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1006234}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 9, "read": "again-ram", "sec": 0.0022825900000498223, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 0, "read": "first", "at": 1798293509.786, "sec": 0.08052275700003975, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1057833}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 15, "read": "first", "at": 1798293510.515, "sec": 0.6293511540000054, "bytes": 104857600, "from_nfs": 51006, "from_s3": 105605766}
+{"run": "main", "cond": "listed", "size": 131071, "i": 7, "read": "first", "at": 1798293510.637, "sec": 0.015860212000006868, "bytes": 131071, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 4, "read": "first", "at": 1798293510.961, "sec": 0.2203614820000439, "bytes": 131071, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 4, "read": "again-ram", "sec": 0.0018015819999845917, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 5, "read": "first", "at": 1798293511.266, "sec": 0.18573224099998242, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1056845}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 5, "read": "again-ram", "sec": 0.002540638000027684, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 3, "read": "first", "at": 1798293511.608, "sec": 0.21892979200003992, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 3, "read": "again-ram", "sec": 0.0018573950000018158, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 1, "read": "first", "at": 1798293511.915, "sec": 0.18756030199995166, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1057053}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 1, "read": "again-ram", "sec": 0.0024303120000013223, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 14, "read": "first", "at": 1798293512.798, "sec": 0.7648313210000879, "bytes": 104857600, "from_nfs": 50798, "from_s3": 105627934}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 18, "read": "first", "at": 1798293513.089, "sec": 0.1913937829999668, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1006212}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 18, "read": "again-ram", "sec": 0.0022830780000049344, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 8, "read": "first", "at": 1798293513.221, "sec": 0.013526020999961474, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 4, "read": "first", "at": 1798293513.613, "sec": 0.2938615440000376, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1005974}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 4, "read": "again-ram", "sec": 0.002335366000011163, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 13, "read": "first", "at": 1798293513.953, "sec": 0.2191326060000165, "bytes": 131071, "from_nfs": 135368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 13, "read": "again-ram", "sec": 0.001885016000073847, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 10, "read": "first", "at": 1798293514.491, "sec": 0.4176116239999601, "bytes": 104857600, "from_nfs": 49590, "from_s3": 105532096}
+{"run": "main", "cond": "listed", "size": 131071, "i": 1, "read": "first", "at": 1798293514.599, "sec": 0.014399599000057606, "bytes": 131071, "from_nfs": 135368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 16, "read": "first", "at": 1798293514.71, "sec": 0.012100653999937094, "bytes": 65536, "from_nfs": 69420, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 10, "read": "first", "at": 1798293515.014, "sec": 0.2034243600000991, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1006680}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 18, "read": "first", "at": 1798293515.75, "sec": 0.6372804519999136, "bytes": 104857600, "from_nfs": 51266, "from_s3": 105578688}
+{"run": "main", "cond": "listed", "size": 131071, "i": 14, "read": "first", "at": 1798293515.866, "sec": 0.014350032000038482, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 5, "read": "first", "at": 1798293516.639, "sec": 0.6730333670000164, "bytes": 104857600, "from_nfs": 50798, "from_s3": 105663970}
+{"run": "main", "cond": "plain", "size": 131072, "i": 9, "read": "first", "at": 1798293516.957, "sec": 0.21914845499998137, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 9, "read": "again-ram", "sec": 0.0019447470000386602, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 2, "read": "first", "at": 1798293517.935, "sec": 0.8551104489999943, "bytes": 104857600, "from_nfs": 50850, "from_s3": 105606264}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 1, "read": "first", "at": 1798293518.119, "sec": 0.0794587009999077, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1054795}
+{"run": "main", "cond": "plain", "size": 65536, "i": 16, "read": "first", "at": 1798293518.438, "sec": 0.21627418100001705, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 16, "read": "again-ram", "sec": 0.002047570999934578, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 8, "read": "first", "at": 1798293518.867, "sec": 0.30319902799999454, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1006144}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 8, "read": "again-ram", "sec": 0.0023968089999470976, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 14, "read": "first", "at": 1798293519.206, "sec": 0.21816063699998267, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 14, "read": "again-ram", "sec": 0.0018698650000033012, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 12, "read": "first", "at": 1798293519.537, "sec": 0.20715670200002023, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1054809}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 12, "read": "again-ram", "sec": 0.0022821640000074694, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 8, "read": "first", "at": 1798293519.85, "sec": 0.19752819400002863, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1005925}
+{"run": "main", "cond": "listed", "size": 65536, "i": 14, "read": "first", "at": 1798293519.961, "sec": 0.012319050000087373, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 14, "read": "first", "at": 1798293520.273, "sec": 0.21354628200003845, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1054951}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 5, "read": "first", "at": 1798293520.579, "sec": 0.20676665400003458, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1006562}
+{"run": "main", "cond": "plain", "size": 131072, "i": 14, "read": "first", "at": 1798293520.898, "sec": 0.22209422000003087, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 14, "read": "again-ram", "sec": 0.0020274639999797728, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 12, "read": "first", "at": 1798293521.622, "sec": 0.5980848689999902, "bytes": 104857600, "from_nfs": 51110, "from_s3": 105574195}
+{"run": "main", "cond": "plain", "size": 131071, "i": 9, "read": "first", "at": 1798293521.935, "sec": 0.21862936299999092, "bytes": 131071, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 9, "read": "again-ram", "sec": 0.0019464979999384013, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 1, "read": "first", "at": 1798293522.242, "sec": 0.17840661399998226, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1008418}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 1, "read": "again-ram", "sec": 0.0028305289999934757, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 3, "read": "first", "at": 1798293522.848, "sec": 0.476055884999937, "bytes": 104857600, "from_nfs": 49850, "from_s3": 105628229}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 3, "read": "again-ram", "sec": 0.01013244399996438, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 2, "read": "first", "at": 1798293523.346, "sec": 0.3693747129999565, "bytes": 104857600, "from_nfs": 49486, "from_s3": 105651574}
+{"run": "main", "cond": "plain", "size": 65536, "i": 2, "read": "first", "at": 1798293523.665, "sec": 0.2195399820000148, "bytes": 65536, "from_nfs": 69524, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 2, "read": "again-ram", "sec": 0.0032478869999295057, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 11, "read": "first", "at": 1798293523.882, "sec": 0.09633823299998312, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1006242}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 4, "read": "first", "at": 1798293524.165, "sec": 0.18369176399994558, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1006494}
+{"run": "main", "cond": "plain", "size": 131071, "i": 5, "read": "first", "at": 1798293524.483, "sec": 0.21908722700004546, "bytes": 131071, "from_nfs": 135420, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 5, "read": "again-ram", "sec": 0.0018839820000948748, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 1, "read": "first", "at": 1798293524.69, "sec": 0.08968182199998864, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1006108}
+{"run": "main", "cond": "plain", "size": 131071, "i": 6, "read": "first", "at": 1798293525.007, "sec": 0.21967564600004152, "bytes": 131071, "from_nfs": 135316, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 6, "read": "again-ram", "sec": 0.0018825189999915892, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 10, "read": "first", "at": 1798293525.203, "sec": 0.07825119099993572, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1006316}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 1, "read": "first", "at": 1798293525.719, "sec": 0.4155849200000148, "bytes": 104857600, "from_nfs": 49590, "from_s3": 105566511}
+{"run": "main", "cond": "plain", "size": 65536, "i": 9, "read": "first", "at": 1798293526.04, "sec": 0.2200205949999372, "bytes": 65536, "from_nfs": 69472, "from_s3": 52}
+{"run": "main", "cond": "plain", "size": 65536, "i": 9, "read": "again-ram", "sec": 0.0018273459999136321, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 12, "read": "first", "at": 1798293526.177, "sec": 0.013782322999986718, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 9, "read": "first", "at": 1798293526.462, "sec": 0.18588561899991873, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1057751}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 11, "read": "first", "at": 1798293526.868, "sec": 0.30648612799996044, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1054817}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 12, "read": "first", "at": 1798293527.268, "sec": 0.3003452609999613, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1007054}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 12, "read": "again-ram", "sec": 0.00245663299995158, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 2, "read": "first", "at": 1798293527.676, "sec": 0.2897687270000233, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1007824}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 19, "read": "first", "at": 1798293527.963, "sec": 0.18775868599993828, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1006420}
+{"run": "main", "cond": "plain", "size": 131072, "i": 1, "read": "first", "at": 1798293528.283, "sec": 0.21889372500004356, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 1, "read": "again-ram", "sec": 0.0018402770000420787, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 9, "read": "first", "at": 1798293528.47, "sec": 0.06853595500001575, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1057088}
+{"run": "main", "cond": "listed", "size": 131071, "i": 18, "read": "first", "at": 1798293528.587, "sec": 0.014412870999990446, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 15, "read": "first", "at": 1798293528.906, "sec": 0.21854513000005227, "bytes": 131071, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 15, "read": "again-ram", "sec": 0.0020045239999717523, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 3, "read": "first", "at": 1798293529.214, "sec": 0.19114188100002139, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1006390}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 3, "read": "again-ram", "sec": 0.0023772910000161573, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 9, "read": "first", "at": 1798293529.35, "sec": 0.016384634000019105, "bytes": 131072, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 7, "read": "first", "at": 1798293529.956, "sec": 0.5064468570000145, "bytes": 104857600, "from_nfs": 49538, "from_s3": 105684595}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 7, "read": "again-ram", "sec": 0.009331730999974752, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 12, "read": "first", "at": 1798293530.294, "sec": 0.205573331000096, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1057261}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 17, "read": "first", "at": 1798293530.593, "sec": 0.20067473799997515, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1006992}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 17, "read": "again-ram", "sec": 0.002442543999904956, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 0, "read": "first", "at": 1798293531.196, "sec": 0.48395475000006627, "bytes": 104857600, "from_nfs": 50214, "from_s3": 105644025}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 0, "read": "again-ram", "sec": 0.00866874899998038, "bytes": 104857600, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 11, "read": "first", "at": 1798293531.548, "sec": 0.22392251899998428, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1006922}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 11, "read": "again-ram", "sec": 0.0025692499999649954, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 11, "read": "first", "at": 1798293531.895, "sec": 0.22224534999998014, "bytes": 131071, "from_nfs": 135420, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 11, "read": "again-ram", "sec": 0.0018005740000717196, "bytes": 131071, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 10, "read": "first", "at": 1798293532.199, "sec": 0.18553300700000364, "bytes": 1000000, "from_nfs": 3976, "from_s3": 1005540}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 10, "read": "again-ram", "sec": 0.002432677000001604, "bytes": 1000000, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 5, "read": "first", "at": 1798293532.395, "sec": 0.07693604899998263, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1061213}
+{"run": "main", "cond": "listed", "size": 131072, "i": 2, "read": "first", "at": 1798293532.512, "sec": 0.015854063000006136, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 16, "read": "first", "at": 1798293532.817, "sec": 0.20607843300001605, "bytes": 1000000, "from_nfs": 4740, "from_s3": 1010162}
+{"run": "main", "cond": "listed", "size": 65536, "i": 9, "read": "first", "at": 1798293532.919, "sec": 0.012348957999961385, "bytes": 65536, "from_nfs": 69420, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 14, "read": "first", "at": 1798293533.094, "sec": 0.07682399300006182, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1056693}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 16, "read": "first", "at": 1798293533.27, "sec": 0.07733348799990836, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1007846}
+{"run": "main", "cond": "listed", "size": 65536, "i": 7, "read": "first", "at": 1798293533.382, "sec": 0.013696659999936855, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 13, "read": "first", "at": 1798293533.698, "sec": 0.21726664999994227, "bytes": 65536, "from_nfs": 69524, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 13, "read": "again-ram", "sec": 0.0017675840000492826, "bytes": 65536, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 16, "read": "first", "at": 1798293534.14, "sec": 0.32357765899996593, "bytes": 131072, "from_nfs": 135420, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 16, "read": "again-ram", "sec": 0.0021467279999569655, "bytes": 131072, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 2, "read": "first", "at": 1798293534.278, "sec": 0.015372329000001628, "bytes": 131071, "from_nfs": 135368, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 16, "read": "first", "at": 1798293534.576, "sec": 0.197564414999988, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1058831}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 9, "read": "first", "at": 1798293534.989, "sec": 0.3131773329999987, "bytes": 1048576, "from_nfs": 3976, "from_s3": 1060529}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 9, "read": "again-ram", "sec": 0.0024555589999408767, "bytes": 1048576, "from_nfs": 696, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 8, "read": "first", "at": 1798293535.124, "sec": 0.014395511999964583, "bytes": 131071, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 7, "read": "first", "at": 1798293535.303, "sec": 0.07802429499997743, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1013082}
+{"run": "main", "cond": "listed", "size": 131071, "i": 15, "read": "first", "at": 1798293535.416, "sec": 0.013374806999991051, "bytes": 131071, "from_nfs": 135316, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 12, "read": "first", "at": 1798293535.591, "sec": 0.07588710899995021, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1060413}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 7, "read": "first", "at": 1798293535.893, "sec": 0.20197800999994797, "bytes": 1048576, "from_nfs": 4740, "from_s3": 1061129}
+{"run": "main", "cond": "listed", "size": 65536, "i": 3, "read": "second", "gap": 81.1, "sec": 0.00977058599994507, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 3, "read": "second-path-known", "sec": 0.002874655000027815, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 19, "read": "second", "gap": 62.6, "sec": 0.012564645999987079, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 19, "read": "second-path-known", "sec": 0.0030797230000416675, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 19, "read": "s3-get", "sec": 0.038077866999969956, "bytes": 65536, "from_nfs": 0, "from_s3": 66956}
+{"run": "main", "cond": "listed", "size": 131071, "i": 1, "read": "second", "gap": 51.7, "sec": 0.011902924999958486, "bytes": 131071, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 1, "read": "second-path-known", "sec": 0.003444549999926494, "bytes": 131071, "from_nfs": 132594, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 17, "read": "second", "gap": 91.7, "sec": 0.10358397400000285, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1061675}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 17, "read": "second-path-known", "sec": 0.03657035700007327, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1058211}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 17, "read": "s3-get", "sec": 0.03893013099991549, "bytes": 1048576, "from_nfs": 0, "from_s3": 1058644}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 17, "read": "second", "gap": 109.2, "sec": 0.08819896099998914, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1008982}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 17, "read": "second-path-known", "sec": 0.03428788700000496, "bytes": 1000000, "from_nfs": 1206, "from_s3": 1008158}
+{"run": "main", "cond": "plain", "size": 65536, "i": 12, "read": "second", "gap": 58.5, "sec": 0.013053775999992467, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 12, "read": "second-path-known", "sec": 0.0029499749999786218, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 12, "read": "s3-get", "sec": 0.024661160000050586, "bytes": 65536, "from_nfs": 0, "from_s3": 66436}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 5, "read": "second", "gap": 46.6, "sec": 0.023067020999974375, "bytes": 1000000, "from_nfs": 1009562, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 5, "read": "second-path-known", "sec": 0.011750740000024962, "bytes": 1000000, "from_nfs": 1004628, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 6, "read": "second", "gap": 98.1, "sec": 0.40866328599997814, "bytes": 104857600, "from_nfs": 49798, "from_s3": 105859690}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 6, "read": "second-path-known", "sec": 0.4296169029998964, "bytes": 104857600, "from_nfs": 47180, "from_s3": 105713396}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 6, "read": "s3-get", "sec": 1.0535546339999655, "bytes": 104857600, "from_nfs": 0, "from_s3": 105515990}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 6, "read": "s3-parallel", "sec": 0.36778337099997316, "bytes": 100663296, "from_nfs": 0, "from_s3": 105421848}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 19, "read": "second", "gap": 94.4, "sec": 0.3971142300000565, "bytes": 104857600, "from_nfs": 49486, "from_s3": 105556888}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 19, "read": "second-path-known", "sec": 0.2545148149999932, "bytes": 104857600, "from_nfs": 47024, "from_s3": 105643402}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 12, "read": "second", "gap": 43.3, "sec": 0.05583825700000489, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1008780}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 12, "read": "second-path-known", "sec": 0.035297029000048497, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005562}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 12, "read": "s3-get", "sec": 0.04200556199998573, "bytes": 1000000, "from_nfs": 0, "from_s3": 1007422}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 4, "read": "second", "gap": 72.0, "sec": 0.07253081099997871, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1055009}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 4, "read": "second-path-known", "sec": 0.037858362999941164, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1054289}
+{"run": "main", "cond": "plain", "size": 131071, "i": 9, "read": "second", "gap": 49.2, "sec": 0.013012503000027209, "bytes": 131071, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 9, "read": "second-path-known", "sec": 0.0035884579999674315, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 9, "read": "s3-get", "sec": 0.03257834599992293, "bytes": 131071, "from_nfs": 0, "from_s3": 132518}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 0, "read": "second", "gap": 61.5, "sec": 0.09014802100000452, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1054857}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 0, "read": "second-path-known", "sec": 0.03750284799991732, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1054391}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 12, "read": "second", "gap": 120.7, "sec": 0.3572712960000217, "bytes": 104857600, "from_nfs": 49382, "from_s3": 105605292}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 12, "read": "second-path-known", "sec": 0.21055441800001518, "bytes": 104857600, "from_nfs": 46972, "from_s3": 105551632}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 12, "read": "s3-get", "sec": 1.0531768700000157, "bytes": 104857600, "from_nfs": 0, "from_s3": 105538512}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 12, "read": "s3-parallel", "sec": 0.3054109499998958, "bytes": 100663296, "from_nfs": 0, "from_s3": 105412015}
+{"run": "main", "cond": "listed", "size": 65536, "i": 0, "read": "second", "gap": 99.6, "sec": 0.009661226000048373, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 0, "read": "second-path-known", "sec": 0.0032572479999544157, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 2, "read": "second", "gap": 55.9, "sec": 0.2809769010000309, "bytes": 104857600, "from_nfs": 50954, "from_s3": 105580024}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 2, "read": "second-path-known", "sec": 0.2174182059999339, "bytes": 104857600, "from_nfs": 47528, "from_s3": 105554244}
+{"run": "main", "cond": "plain", "size": 65536, "i": 1, "read": "second", "gap": 97.7, "sec": 0.015616847000046619, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 1, "read": "second-path-known", "sec": 0.0038585989999546655, "bytes": 65536, "from_nfs": 66750, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 1, "read": "s3-get", "sec": 0.03544803099998717, "bytes": 65536, "from_nfs": 0, "from_s3": 66620}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 17, "read": "second", "gap": 88.5, "sec": 0.3852221470000359, "bytes": 104857600, "from_nfs": 49642, "from_s3": 105537740}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 17, "read": "second-path-known", "sec": 0.2046209129999852, "bytes": 104857600, "from_nfs": 46868, "from_s3": 105533100}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 17, "read": "s3-get", "sec": 1.0537050640000416, "bytes": 104857600, "from_nfs": 0, "from_s3": 105556474}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 17, "read": "s3-parallel", "sec": 0.2877413129999695, "bytes": 100663296, "from_nfs": 0, "from_s3": 105391133}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 4, "read": "second", "gap": 102.9, "sec": 0.09146065499999168, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1055025}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 4, "read": "second-path-known", "sec": 0.03704265700002907, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1055077}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 5, "read": "second", "gap": 60.4, "sec": 0.3348239360000207, "bytes": 104857600, "from_nfs": 50798, "from_s3": 105626684}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 5, "read": "second-path-known", "sec": 0.22223553599997103, "bytes": 104857600, "from_nfs": 47476, "from_s3": 105603992}
+{"run": "main", "cond": "listed", "size": 131071, "i": 16, "read": "second", "gap": 129.3, "sec": 0.011154079999982969, "bytes": 131071, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 16, "read": "second-path-known", "sec": 0.0033903540000892463, "bytes": 131071, "from_nfs": 132490, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 18, "read": "second", "gap": 132.0, "sec": 0.010654995999971106, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 18, "read": "second-path-known", "sec": 0.0031706240000630714, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 5, "read": "second", "gap": 106.3, "sec": 0.4174552680000261, "bytes": 104857600, "from_nfs": 49850, "from_s3": 105631328}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 5, "read": "second-path-known", "sec": 0.23240323000004537, "bytes": 104857600, "from_nfs": 46816, "from_s3": 105601520}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 5, "read": "s3-get", "sec": 1.0531910999999354, "bytes": 104857600, "from_nfs": 0, "from_s3": 105515704}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 5, "read": "s3-parallel", "sec": 0.291719278999949, "bytes": 100663296, "from_nfs": 0, "from_s3": 105373127}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 17, "read": "second", "gap": 49.6, "sec": 0.05201230000000123, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1006002}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 17, "read": "second-path-known", "sec": 0.03502617100002681, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005740}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 17, "read": "s3-get", "sec": 0.03707295599997451, "bytes": 1000000, "from_nfs": 0, "from_s3": 1006910}
+{"run": "main", "cond": "listed", "size": 131071, "i": 6, "read": "second", "gap": 97.3, "sec": 0.011371378000035293, "bytes": 131071, "from_nfs": 135316, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 6, "read": "second-path-known", "sec": 0.0034240239999689948, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 6, "read": "second", "gap": 135.1, "sec": 0.08541811600002802, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1054449}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 6, "read": "second-path-known", "sec": 0.04532296399997904, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1055035}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 10, "read": "second", "gap": 91.0, "sec": 0.10031299000002036, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1059155}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 10, "read": "second-path-known", "sec": 0.03965477999997802, "bytes": 1048576, "from_nfs": 1206, "from_s3": 1057431}
+{"run": "main", "cond": "plain", "size": 131071, "i": 14, "read": "second", "gap": 113.4, "sec": 0.014952837000009822, "bytes": 131071, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 14, "read": "second-path-known", "sec": 0.00484403099994779, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 14, "read": "s3-get", "sec": 0.02944214900003317, "bytes": 131071, "from_nfs": 0, "from_s3": 132458}
+{"run": "main", "cond": "plain", "size": 131072, "i": 14, "read": "second", "gap": 60.5, "sec": 0.016025006000063513, "bytes": 131072, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 14, "read": "second-path-known", "sec": 0.0036392900000237205, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 14, "read": "s3-get", "sec": 0.026268629000014698, "bytes": 131072, "from_nfs": 0, "from_s3": 132779}
+{"run": "main", "cond": "listed", "size": 131071, "i": 13, "read": "second", "gap": 92.1, "sec": 0.011779406000073323, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 13, "read": "second-path-known", "sec": 0.0033296679999921253, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 11, "read": "second", "gap": 138.0, "sec": 0.025168952999933936, "bytes": 1000000, "from_nfs": 1008002, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 11, "read": "second-path-known", "sec": 0.0143701910000118, "bytes": 1000000, "from_nfs": 1004420, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 17, "read": "second", "gap": 78.8, "sec": 0.3770105019999619, "bytes": 104857600, "from_nfs": 49954, "from_s3": 105545870}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 17, "read": "second-path-known", "sec": 0.23373035500003425, "bytes": 104857600, "from_nfs": 46920, "from_s3": 105607212}
+{"run": "main", "cond": "listed", "size": 131072, "i": 16, "read": "second", "gap": 86.7, "sec": 0.01059747600004357, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 16, "read": "second-path-known", "sec": 0.004026992000035534, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 18, "read": "second", "gap": 136.2, "sec": 0.3440323319999834, "bytes": 104857600, "from_nfs": 49642, "from_s3": 105590854}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 18, "read": "second-path-known", "sec": 0.23295504700001857, "bytes": 104857600, "from_nfs": 47232, "from_s3": 105566448}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 18, "read": "s3-get", "sec": 1.0529945670000416, "bytes": 104857600, "from_nfs": 0, "from_s3": 105606344}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 18, "read": "s3-parallel", "sec": 0.33847752400004083, "bytes": 100663296, "from_nfs": 0, "from_s3": 105385931}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 12, "read": "second", "gap": 54.6, "sec": 0.05732207999994898, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1054671}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 12, "read": "second-path-known", "sec": 0.04252753700006906, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1058955}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 2, "read": "second", "gap": 107.9, "sec": 0.09468692500001907, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1056827}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 2, "read": "second-path-known", "sec": 0.042744782999989184, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1054929}
+{"run": "main", "cond": "listed", "size": 131072, "i": 2, "read": "second", "gap": 52.9, "sec": 0.012353039999993598, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 2, "read": "second-path-known", "sec": 0.0033896520000098462, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 3, "read": "second", "gap": 82.9, "sec": 0.07604984800002512, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1006518}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 3, "read": "second-path-known", "sec": 0.035137625000061234, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005584}
+{"run": "main", "cond": "listed", "size": 65536, "i": 7, "read": "second", "gap": 52.4, "sec": 0.009512231000030624, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 7, "read": "second-path-known", "sec": 0.003034542000023066, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 2, "read": "second", "gap": 58.2, "sec": 0.02355588499995065, "bytes": 1000000, "from_nfs": 1008002, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 2, "read": "second-path-known", "sec": 0.013973523000004207, "bytes": 1000000, "from_nfs": 1004576, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 18, "read": "second", "gap": 130.6, "sec": 0.012319160999936685, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 18, "read": "second-path-known", "sec": 0.0036072309999326535, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 18, "read": "s3-get", "sec": 0.0334220769999547, "bytes": 65536, "from_nfs": 0, "from_s3": 66694}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 3, "read": "second", "gap": 77.0, "sec": 0.3568989640000382, "bytes": 104857600, "from_nfs": 49486, "from_s3": 105608104}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 3, "read": "second-path-known", "sec": 0.22159127399993395, "bytes": 104857600, "from_nfs": 47128, "from_s3": 105523042}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 10, "read": "second", "gap": 72.5, "sec": 0.44224946999997883, "bytes": 104857600, "from_nfs": 50634, "from_s3": 105530780}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 10, "read": "second-path-known", "sec": 0.22972049300005892, "bytes": 104857600, "from_nfs": 47180, "from_s3": 105660220}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 9, "read": "second", "gap": 133.0, "sec": 0.4198284789999889, "bytes": 104857600, "from_nfs": 50954, "from_s3": 105560782}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 9, "read": "second-path-known", "sec": 0.20384991100002026, "bytes": 104857600, "from_nfs": 47424, "from_s3": 105511873}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 0, "read": "second", "gap": 147.9, "sec": 0.3860007339999356, "bytes": 104857600, "from_nfs": 50850, "from_s3": 105644246}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 0, "read": "second-path-known", "sec": 0.20595094700001937, "bytes": 104857600, "from_nfs": 47684, "from_s3": 105526758}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 12, "read": "second", "gap": 100.9, "sec": 0.37161145100003523, "bytes": 104857600, "from_nfs": 49694, "from_s3": 105603757}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 12, "read": "second-path-known", "sec": 0.2083018580000271, "bytes": 104857600, "from_nfs": 47076, "from_s3": 105610633}
+{"run": "main", "cond": "plain", "size": 65536, "i": 2, "read": "second", "gap": 66.3, "sec": 0.01257868300001519, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 2, "read": "second-path-known", "sec": 0.0033437590000175987, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 2, "read": "s3-get", "sec": 0.031922518999977, "bytes": 65536, "from_nfs": 0, "from_s3": 66516}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 19, "read": "second", "gap": 90.7, "sec": 0.06375183399995876, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1055075}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 19, "read": "second-path-known", "sec": 0.031089678999933312, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1055057}
+{"run": "main", "cond": "listed", "size": 131071, "i": 7, "read": "second", "gap": 79.7, "sec": 0.011615770000048542, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 7, "read": "second-path-known", "sec": 0.005283890999976393, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 8, "read": "second", "gap": 107.5, "sec": 0.38933338899994396, "bytes": 104857600, "from_nfs": 49902, "from_s3": 105657721}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 8, "read": "second-path-known", "sec": 0.2031650000000127, "bytes": 104857600, "from_nfs": 46920, "from_s3": 105543160}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 8, "read": "s3-get", "sec": 1.0537094279999337, "bytes": 104857600, "from_nfs": 0, "from_s3": 105400716}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 8, "read": "s3-parallel", "sec": 0.36471112799995353, "bytes": 100663296, "from_nfs": 0, "from_s3": 105503746}
+{"run": "main", "cond": "listed", "size": 65536, "i": 12, "read": "second", "gap": 105.6, "sec": 0.009930796999924496, "bytes": 65536, "from_nfs": 69420, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 12, "read": "second-path-known", "sec": 0.003109520000066368, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 7, "read": "second", "gap": 57.0, "sec": 0.04947280099997897, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1056265}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 7, "read": "second-path-known", "sec": 0.033237917000064954, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1058085}
+{"run": "main", "cond": "plain", "size": 65536, "i": 11, "read": "second", "gap": 115.6, "sec": 0.011540810000042256, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 11, "read": "second-path-known", "sec": 0.0032251620000351977, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 11, "read": "s3-get", "sec": 0.02786689699996714, "bytes": 65536, "from_nfs": 0, "from_s3": 66798}
+{"run": "main", "cond": "listed", "size": 131072, "i": 13, "read": "second", "gap": 95.4, "sec": 0.01243486999999277, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 13, "read": "second-path-known", "sec": 0.005062378000047829, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 8, "read": "second", "gap": 127.3, "sec": 0.010559559000057561, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 8, "read": "second-path-known", "sec": 0.0029625160000250617, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 8, "read": "second", "gap": 109.4, "sec": 0.013550027000064802, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 8, "read": "second-path-known", "sec": 0.0033885740000414444, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 8, "read": "s3-get", "sec": 0.03472535399998833, "bytes": 131072, "from_nfs": 0, "from_s3": 132593}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 9, "read": "second", "gap": 67.3, "sec": 0.04714630399996622, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1058947}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 9, "read": "second-path-known", "sec": 0.03411979100008011, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1057409}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 6, "read": "second", "gap": 111.6, "sec": 0.08454559000006157, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1057721}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 6, "read": "second-path-known", "sec": 0.02910152200001903, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1056733}
+{"run": "main", "cond": "plain", "size": 131072, "i": 3, "read": "second", "gap": 82.6, "sec": 0.013832215999968867, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 3, "read": "second-path-known", "sec": 0.0033885020000070654, "bytes": 131072, "from_nfs": 132594, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 3, "read": "s3-get", "sec": 0.024885274999974172, "bytes": 131072, "from_nfs": 0, "from_s3": 132489}
+{"run": "main", "cond": "listed", "size": 131071, "i": 19, "read": "second", "gap": 132.9, "sec": 0.012710235999975339, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 19, "read": "second-path-known", "sec": 0.003469604999963849, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 12, "read": "second", "gap": 102.3, "sec": 0.021395443999949748, "bytes": 1000000, "from_nfs": 1008002, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 12, "read": "second-path-known", "sec": 0.011920850000024075, "bytes": 1000000, "from_nfs": 1004368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 16, "read": "second", "gap": 146.4, "sec": 0.42221003600002405, "bytes": 104857600, "from_nfs": 49642, "from_s3": 105668533}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 16, "read": "second-path-known", "sec": 0.41139020499997514, "bytes": 104857600, "from_nfs": 47128, "from_s3": 105704257}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 16, "read": "s3-get", "sec": 1.0534896890000027, "bytes": 104857600, "from_nfs": 0, "from_s3": 105617140}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 16, "read": "s3-parallel", "sec": 0.3315558620000729, "bytes": 100663296, "from_nfs": 0, "from_s3": 105418249}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 17, "read": "second", "gap": 118.8, "sec": 0.37470575899999403, "bytes": 104857600, "from_nfs": 50954, "from_s3": 105644543}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 17, "read": "second-path-known", "sec": 0.21751574500001425, "bytes": 104857600, "from_nfs": 47164, "from_s3": 105612945}
+{"run": "main", "cond": "plain", "size": 131071, "i": 5, "read": "second", "gap": 73.4, "sec": 0.013314309000065805, "bytes": 131071, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 5, "read": "second-path-known", "sec": 0.005294076000041059, "bytes": 131071, "from_nfs": 132490, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 5, "read": "s3-get", "sec": 0.03621521900004154, "bytes": 131071, "from_nfs": 0, "from_s3": 133008}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 10, "read": "second", "gap": 92.8, "sec": 0.3675712010000325, "bytes": 104857600, "from_nfs": 50850, "from_s3": 105674166}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 10, "read": "second-path-known", "sec": 0.4098072440000351, "bytes": 104857600, "from_nfs": 47424, "from_s3": 105656364}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 8, "read": "second", "gap": 133.6, "sec": 0.08992653400002837, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1007794}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 8, "read": "second-path-known", "sec": 0.03521999399993092, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1006672}
+{"run": "main", "cond": "listed", "size": 131072, "i": 11, "read": "second", "gap": 129.5, "sec": 0.01364360000002307, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 11, "read": "second-path-known", "sec": 0.0034919000000854794, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 6, "read": "second", "gap": 161.6, "sec": 0.011185276999981397, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 6, "read": "second-path-known", "sec": 0.003352218000031826, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 7, "read": "second", "gap": 142.4, "sec": 0.014253585999995266, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 7, "read": "second-path-known", "sec": 0.0034826520000024175, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 7, "read": "s3-get", "sec": 0.03557853300003444, "bytes": 131072, "from_nfs": 0, "from_s3": 132727}
+{"run": "main", "cond": "listed", "size": 131071, "i": 9, "read": "second", "gap": 157.7, "sec": 0.011092364999967685, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 9, "read": "second-path-known", "sec": 0.003337036000061744, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 16, "read": "second", "gap": 81.4, "sec": 0.012086192999959167, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 16, "read": "second-path-known", "sec": 0.002973559999986719, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 16, "read": "s3-get", "sec": 0.024542677999988882, "bytes": 65536, "from_nfs": 0, "from_s3": 66746}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 18, "read": "second", "gap": 84.3, "sec": 0.3258413979999659, "bytes": 104857600, "from_nfs": 50954, "from_s3": 105578318}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 18, "read": "second-path-known", "sec": 0.21429778399999577, "bytes": 104857600, "from_nfs": 47216, "from_s3": 105624860}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 19, "read": "second", "gap": 72.8, "sec": 0.02508811000006972, "bytes": 1000000, "from_nfs": 1008210, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 19, "read": "second-path-known", "sec": 0.014029808000032062, "bytes": 1000000, "from_nfs": 1005720, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 13, "read": "second", "gap": 100.1, "sec": 0.024550895000061246, "bytes": 1000000, "from_nfs": 1008626, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 13, "read": "second-path-known", "sec": 0.01186292499994579, "bytes": 1000000, "from_nfs": 1004524, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 3, "read": "second", "gap": 135.4, "sec": 0.02392743200005043, "bytes": 1000000, "from_nfs": 1008054, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 3, "read": "second-path-known", "sec": 0.014315616999965641, "bytes": 1000000, "from_nfs": 1004420, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 1, "read": "second", "gap": 148.6, "sec": 0.380652165000015, "bytes": 104857600, "from_nfs": 49070, "from_s3": 105678440}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 1, "read": "second-path-known", "sec": 0.2099486210000805, "bytes": 104857600, "from_nfs": 46712, "from_s3": 105607762}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 1, "read": "s3-get", "sec": 1.0533486049999965, "bytes": 104857600, "from_nfs": 0, "from_s3": 105562562}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 1, "read": "s3-parallel", "sec": 0.34188992499991855, "bytes": 104857600, "from_nfs": 0, "from_s3": 105464237}
+{"run": "main", "cond": "listed", "size": 131072, "i": 9, "read": "second", "gap": 74.0, "sec": 0.012106121999977404, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 9, "read": "second-path-known", "sec": 0.0034855090000291966, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 7, "read": "second", "gap": 106.7, "sec": 0.4086994980000327, "bytes": 104857600, "from_nfs": 49642, "from_s3": 105615478}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 7, "read": "second-path-known", "sec": 0.21626518700009, "bytes": 104857600, "from_nfs": 47076, "from_s3": 105681956}
+{"run": "main", "cond": "listed", "size": 65536, "i": 17, "read": "second", "gap": 107.4, "sec": 0.010224140999980591, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 17, "read": "second-path-known", "sec": 0.0031637109999564927, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 5, "read": "second", "gap": 160.5, "sec": 0.07134171400002742, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1007876}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 5, "read": "second-path-known", "sec": 0.04468210100003489, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1008344}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 18, "read": "second", "gap": 162.3, "sec": 0.08634511100001419, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1058999}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 18, "read": "second-path-known", "sec": 0.037347318000001906, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1057201}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 14, "read": "second", "gap": 125.7, "sec": 0.4469297310000684, "bytes": 104857600, "from_nfs": 49382, "from_s3": 105561076}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 14, "read": "second-path-known", "sec": 0.20322290699994028, "bytes": 104857600, "from_nfs": 46868, "from_s3": 105691374}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 13, "read": "second", "gap": 124.7, "sec": 0.07908975800000917, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1006282}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 13, "read": "second-path-known", "sec": 0.04038670399995681, "bytes": 1000000, "from_nfs": 1206, "from_s3": 1006522}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 1, "read": "second", "gap": 80.2, "sec": 0.34395820800000365, "bytes": 104857600, "from_nfs": 49954, "from_s3": 105674776}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 1, "read": "second-path-known", "sec": 0.27412149600002067, "bytes": 104857600, "from_nfs": 47180, "from_s3": 105669022}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 11, "read": "second", "gap": 156.4, "sec": 0.0831893139999238, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1054271}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 11, "read": "second-path-known", "sec": 0.04181987100002971, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1054245}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 11, "read": "s3-get", "sec": 0.04265200299994376, "bytes": 1048576, "from_nfs": 0, "from_s3": 1058426}
+{"run": "main", "cond": "listed", "size": 65536, "i": 15, "read": "second", "gap": 166.1, "sec": 0.010137315999941166, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 15, "read": "second-path-known", "sec": 0.002993682000010267, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 18, "read": "second", "gap": 148.3, "sec": 0.022823057999971752, "bytes": 1000000, "from_nfs": 1007846, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 18, "read": "second-path-known", "sec": 0.01361073199996099, "bytes": 1000000, "from_nfs": 1004472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 19, "read": "second", "gap": 126.0, "sec": 0.013529858999959288, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 19, "read": "second-path-known", "sec": 0.0032677460000059, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 19, "read": "s3-get", "sec": 0.03275392400007604, "bytes": 131072, "from_nfs": 0, "from_s3": 132801}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 13, "read": "second", "gap": 115.9, "sec": 0.3910223269999733, "bytes": 104857600, "from_nfs": 49590, "from_s3": 105606756}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 13, "read": "second-path-known", "sec": 0.21083111799998733, "bytes": 104857600, "from_nfs": 47024, "from_s3": 105653052}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 4, "read": "second", "gap": 114.1, "sec": 0.09423796500004755, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1009384}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 4, "read": "second-path-known", "sec": 0.03277800900002603, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1007816}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 13, "read": "second", "gap": 124.7, "sec": 0.08122551500002828, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1056243}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 13, "read": "second-path-known", "sec": 0.038765810000086276, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1056399}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 13, "read": "s3-get", "sec": 0.031756801000028645, "bytes": 1048576, "from_nfs": 0, "from_s3": 1059020}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 9, "read": "second", "gap": 149.0, "sec": 0.3769494719999784, "bytes": 104857600, "from_nfs": 49902, "from_s3": 105698530}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 9, "read": "second-path-known", "sec": 0.23737680799990812, "bytes": 104857600, "from_nfs": 46972, "from_s3": 105669922}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 9, "read": "s3-get", "sec": 1.0532570789999909, "bytes": 104857600, "from_nfs": 0, "from_s3": 105579772}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 9, "read": "s3-parallel", "sec": 0.37137981000000764, "bytes": 100663296, "from_nfs": 0, "from_s3": 105496056}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 7, "read": "second", "gap": 75.8, "sec": 0.08407307000004494, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1008980}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 7, "read": "second-path-known", "sec": 0.04218658599995706, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1013322}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 6, "read": "second", "gap": 103.3, "sec": 0.42735546800008706, "bytes": 104857600, "from_nfs": 49434, "from_s3": 105652932}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 6, "read": "second-path-known", "sec": 0.2143436379999457, "bytes": 104857600, "from_nfs": 47232, "from_s3": 105660704}
+{"run": "main", "cond": "listed", "size": 131071, "i": 10, "read": "second", "gap": 122.3, "sec": 0.011199309000062385, "bytes": 131071, "from_nfs": 135420, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 10, "read": "second-path-known", "sec": 0.0032164970000394533, "bytes": 131071, "from_nfs": 132594, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 2, "read": "second", "gap": 143.7, "sec": 0.013882683000019824, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 2, "read": "second-path-known", "sec": 0.003347652000002199, "bytes": 131072, "from_nfs": 132594, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 2, "read": "s3-get", "sec": 0.03525882300004923, "bytes": 131072, "from_nfs": 0, "from_s3": 132459}
+{"run": "main", "cond": "listed", "size": 65536, "i": 14, "read": "second", "gap": 92.5, "sec": 0.009356026999967071, "bytes": 65536, "from_nfs": 69420, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 14, "read": "second-path-known", "sec": 0.0030215190000717485, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 17, "read": "second", "gap": 170.7, "sec": 0.02509433500006253, "bytes": 1000000, "from_nfs": 1009874, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 17, "read": "second-path-known", "sec": 0.013384827000095356, "bytes": 1000000, "from_nfs": 1006084, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 11, "read": "second", "gap": 150.3, "sec": 0.013911427000039112, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 11, "read": "second-path-known", "sec": 0.003508759999931499, "bytes": 131072, "from_nfs": 132542, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 11, "read": "s3-get", "sec": 0.025615324000000328, "bytes": 131072, "from_nfs": 0, "from_s3": 132459}
+{"run": "main", "cond": "plain", "size": 131071, "i": 13, "read": "second", "gap": 99.0, "sec": 0.015369102999898132, "bytes": 131071, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 13, "read": "second-path-known", "sec": 0.003308892000063679, "bytes": 131071, "from_nfs": 132646, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 13, "read": "s3-get", "sec": 0.034977874999981395, "bytes": 131071, "from_nfs": 0, "from_s3": 132674}
+{"run": "main", "cond": "plain", "size": 131072, "i": 10, "read": "second", "gap": 108.8, "sec": 0.014239502999998876, "bytes": 131072, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 10, "read": "second-path-known", "sec": 0.003534005000005891, "bytes": 131072, "from_nfs": 132542, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 10, "read": "s3-get", "sec": 0.025779511999985516, "bytes": 131072, "from_nfs": 0, "from_s3": 132935}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 6, "read": "second", "gap": 109.6, "sec": 0.1029960299999857, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1006642}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 6, "read": "second-path-known", "sec": 0.03398315799995544, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1009384}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 6, "read": "s3-get", "sec": 0.03210872600004677, "bytes": 1000000, "from_nfs": 0, "from_s3": 1007400}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 15, "read": "second", "gap": 168.8, "sec": 0.08728333599992766, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1056275}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 15, "read": "second-path-known", "sec": 0.04023327300001256, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1054653}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 15, "read": "s3-get", "sec": 0.02919020299998465, "bytes": 1048576, "from_nfs": 0, "from_s3": 1057772}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 1, "read": "second", "gap": 107.4, "sec": 0.09171629700006179, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1057435}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 1, "read": "second-path-known", "sec": 0.03674564000004921, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1058551}
+{"run": "main", "cond": "plain", "size": 131072, "i": 18, "read": "second", "gap": 129.2, "sec": 0.016692616999989696, "bytes": 131072, "from_nfs": 135316, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 18, "read": "second-path-known", "sec": 0.0035766070000136096, "bytes": 131072, "from_nfs": 132594, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 18, "read": "s3-get", "sec": 0.031194622000043637, "bytes": 131072, "from_nfs": 0, "from_s3": 132489}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 15, "read": "second", "gap": 105.6, "sec": 0.022827452000001358, "bytes": 1000000, "from_nfs": 1009406, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 15, "read": "second-path-known", "sec": 0.01286906200004978, "bytes": 1000000, "from_nfs": 1004420, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 4, "read": "second", "gap": 132.8, "sec": 0.6103394650000382, "bytes": 104857600, "from_nfs": 49434, "from_s3": 105649389}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 4, "read": "second-path-known", "sec": 0.22679259100004856, "bytes": 104857600, "from_nfs": 47180, "from_s3": 105590562}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 10, "read": "second", "gap": 143.0, "sec": 0.3886896889999889, "bytes": 104857600, "from_nfs": 50266, "from_s3": 105637406}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 10, "read": "second-path-known", "sec": 0.20840438799996264, "bytes": 104857600, "from_nfs": 47700, "from_s3": 105653843}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 10, "read": "s3-get", "sec": 1.0527847049999082, "bytes": 104857600, "from_nfs": 0, "from_s3": 105569180}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 10, "read": "s3-parallel", "sec": 0.3785635330000332, "bytes": 100663296, "from_nfs": 0, "from_s3": 105465945}
+{"run": "main", "cond": "listed", "size": 131071, "i": 18, "read": "second", "gap": 89.3, "sec": 0.012424099999975624, "bytes": 131071, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 18, "read": "second-path-known", "sec": 0.0038129600000047503, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 6, "read": "second", "gap": 93.0, "sec": 0.015445460000023559, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 6, "read": "second-path-known", "sec": 0.003438168000002406, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 6, "read": "s3-get", "sec": 0.04391171300005681, "bytes": 131071, "from_nfs": 0, "from_s3": 132458}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 19, "read": "second", "gap": 179.3, "sec": 0.5498111929999823, "bytes": 104857600, "from_nfs": 51058, "from_s3": 105652834}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 19, "read": "second-path-known", "sec": 0.21072865299993282, "bytes": 104857600, "from_nfs": 47840, "from_s3": 105642829}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 3, "read": "second", "gap": 171.4, "sec": 0.07697939899992434, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1055389}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 3, "read": "second-path-known", "sec": 0.038128103999952145, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1055381}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 3, "read": "second", "gap": 163.1, "sec": 0.613245529999972, "bytes": 104857600, "from_nfs": 50798, "from_s3": 105664580}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 3, "read": "second-path-known", "sec": 0.2177214629999753, "bytes": 104857600, "from_nfs": 47528, "from_s3": 105649333}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 8, "read": "second", "gap": 159.7, "sec": 0.08053495199999361, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1058591}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 8, "read": "second-path-known", "sec": 0.03899658500006353, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1057275}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 12, "read": "second", "gap": 99.0, "sec": 0.4009120810000013, "bytes": 104857600, "from_nfs": 50954, "from_s3": 105679530}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 12, "read": "second-path-known", "sec": 0.4159798480000063, "bytes": 104857600, "from_nfs": 47320, "from_s3": 105705097}
+{"run": "main", "cond": "listed", "size": 131072, "i": 19, "read": "second", "gap": 125.7, "sec": 0.012716777000036927, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 19, "read": "second-path-known", "sec": 0.003687943999921117, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 8, "read": "second", "gap": 167.6, "sec": 0.40117513799998505, "bytes": 104857600, "from_nfs": 50798, "from_s3": 105687746}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 8, "read": "second-path-known", "sec": 0.5587253109999892, "bytes": 104857600, "from_nfs": 47268, "from_s3": 105635022}
+{"run": "main", "cond": "listed", "size": 131072, "i": 10, "read": "second", "gap": 163.8, "sec": 0.011321930999997676, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 10, "read": "second-path-known", "sec": 0.0034621020000713543, "bytes": 131072, "from_nfs": 132594, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 3, "read": "second", "gap": 128.7, "sec": 0.07524963000003027, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1054817}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 3, "read": "second-path-known", "sec": 0.035686589999954776, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1055411}
+{"run": "main", "cond": "listed", "size": 131072, "i": 14, "read": "second", "gap": 133.1, "sec": 0.01211653000007118, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 14, "read": "second-path-known", "sec": 0.003643224000029477, "bytes": 131072, "from_nfs": 132594, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 7, "read": "second", "gap": 132.2, "sec": 0.08303794200003267, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1006108}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 7, "read": "second-path-known", "sec": 0.03510348200006774, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1006880}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 7, "read": "s3-get", "sec": 0.03948257000001831, "bytes": 1000000, "from_nfs": 0, "from_s3": 1007712}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 15, "read": "second", "gap": 182.9, "sec": 0.09071370399999523, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1007160}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 15, "read": "second-path-known", "sec": 0.03836388699994586, "bytes": 1000000, "from_nfs": 1206, "from_s3": 1007482}
+{"run": "main", "cond": "listed", "size": 131072, "i": 5, "read": "second", "gap": 137.6, "sec": 0.012369411000008768, "bytes": 131072, "from_nfs": 135316, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 5, "read": "second-path-known", "sec": 0.0037693640000497908, "bytes": 131072, "from_nfs": 132490, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 8, "read": "second", "gap": 163.2, "sec": 0.08540645400000813, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1056087}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 8, "read": "second-path-known", "sec": 0.03510140399998818, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1055901}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 8, "read": "s3-get", "sec": 0.03570256900002278, "bytes": 1048576, "from_nfs": 0, "from_s3": 1055536}
+{"run": "main", "cond": "listed", "size": 131071, "i": 2, "read": "second", "gap": 90.1, "sec": 0.014667411999994329, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 2, "read": "second-path-known", "sec": 0.004986311000038768, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 10, "read": "second", "gap": 177.1, "sec": 0.014445642000055159, "bytes": 131071, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 10, "read": "second-path-known", "sec": 0.0035213450000810553, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 10, "read": "s3-get", "sec": 0.030851262000055613, "bytes": 131071, "from_nfs": 0, "from_s3": 132696}
+{"run": "main", "cond": "plain", "size": 131071, "i": 1, "read": "second", "gap": 132.1, "sec": 0.014958185000068625, "bytes": 131071, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 1, "read": "second-path-known", "sec": 0.0036154250000208776, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 1, "read": "s3-get", "sec": 0.023987879000060275, "bytes": 131071, "from_nfs": 0, "from_s3": 132696}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 14, "read": "second", "gap": 104.7, "sec": 0.07029345199998716, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1054973}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 14, "read": "second-path-known", "sec": 0.028024433999917164, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1055143}
+{"run": "main", "cond": "plain", "size": 65536, "i": 6, "read": "second", "gap": 157.1, "sec": 0.014259398000035617, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 6, "read": "second-path-known", "sec": 0.0033208309999963603, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 6, "read": "s3-get", "sec": 0.02453303100003268, "bytes": 65536, "from_nfs": 0, "from_s3": 66538}
+{"run": "main", "cond": "plain", "size": 131072, "i": 15, "read": "second", "gap": 140.0, "sec": 0.015211398000019472, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 15, "read": "second-path-known", "sec": 0.0037235649999729503, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 15, "read": "s3-get", "sec": 0.028017374000000927, "bytes": 131072, "from_nfs": 0, "from_s3": 132385}
+{"run": "main", "cond": "plain", "size": 65536, "i": 15, "read": "second", "gap": 163.6, "sec": 0.012457261999998082, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 15, "read": "second-path-known", "sec": 0.0030884270000797187, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 15, "read": "s3-get", "sec": 0.028548662000048353, "bytes": 65536, "from_nfs": 0, "from_s3": 66590}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 18, "read": "second", "gap": 182.7, "sec": 0.41837825000004614, "bytes": 104857600, "from_nfs": 49902, "from_s3": 105560901}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 18, "read": "second-path-known", "sec": 0.21434541200005697, "bytes": 104857600, "from_nfs": 46816, "from_s3": 105581760}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 6, "read": "second", "gap": 122.0, "sec": 0.0770820330000106, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1005320}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 6, "read": "second-path-known", "sec": 0.039181586000040625, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005342}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 16, "read": "second", "gap": 164.2, "sec": 0.08101668199992673, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1005558}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 16, "read": "second-path-known", "sec": 0.03895010599990201, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005186}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 16, "read": "s3-get", "sec": 0.030604920999962815, "bytes": 1000000, "from_nfs": 0, "from_s3": 1006270}
+{"run": "main", "cond": "plain", "size": 65536, "i": 4, "read": "second", "gap": 119.7, "sec": 0.012786148000031972, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 4, "read": "second-path-known", "sec": 0.0031015819999993255, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 4, "read": "s3-get", "sec": 0.028178875999969932, "bytes": 65536, "from_nfs": 0, "from_s3": 66590}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 6, "read": "second", "gap": 185.9, "sec": 0.07851621899999373, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1053933}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 6, "read": "second-path-known", "sec": 0.045646917999988545, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1054437}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 6, "read": "s3-get", "sec": 0.03420187000006081, "bytes": 1048576, "from_nfs": 0, "from_s3": 1056970}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 15, "read": "second", "gap": 137.4, "sec": 0.10162304700008917, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1005744}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 15, "read": "second-path-known", "sec": 0.030096599999978935, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005320}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 15, "read": "s3-get", "sec": 0.029714173999991544, "bytes": 1000000, "from_nfs": 0, "from_s3": 1007846}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 4, "read": "second", "gap": 145.9, "sec": 0.08247804999996333, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1054393}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 4, "read": "second-path-known", "sec": 0.038449265999929594, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1054393}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 4, "read": "s3-get", "sec": 0.030248567999933584, "bytes": 1048576, "from_nfs": 0, "from_s3": 1058656}
+{"run": "main", "cond": "listed", "size": 131072, "i": 12, "read": "second", "gap": 102.2, "sec": 0.011978336999959538, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 12, "read": "second-path-known", "sec": 0.0045208520000414865, "bytes": 131072, "from_nfs": 132594, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 17, "read": "second", "gap": 163.5, "sec": 0.011747199999945224, "bytes": 131072, "from_nfs": 135576, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 17, "read": "second-path-known", "sec": 0.003306308999981411, "bytes": 131072, "from_nfs": 132698, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 1, "read": "second", "gap": 104.0, "sec": 0.0667274269999325, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1005536}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 1, "read": "second-path-known", "sec": 0.046940403999997216, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005312}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 19, "read": "second", "gap": 121.7, "sec": 0.36057741399997667, "bytes": 104857600, "from_nfs": 49850, "from_s3": 105617368}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 19, "read": "second-path-known", "sec": 0.21115715200005525, "bytes": 104857600, "from_nfs": 47544, "from_s3": 105635674}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 19, "read": "s3-get", "sec": 1.0539565400000583, "bytes": 104857600, "from_nfs": 0, "from_s3": 105334684}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 19, "read": "s3-parallel", "sec": 0.3766484320000245, "bytes": 100663296, "from_nfs": 0, "from_s3": 105487906}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 0, "read": "second", "gap": 167.1, "sec": 0.3765981000000238, "bytes": 104857600, "from_nfs": 49850, "from_s3": 105610616}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 0, "read": "second-path-known", "sec": 0.22377195100000336, "bytes": 104857600, "from_nfs": 47232, "from_s3": 105546696}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 9, "read": "second", "gap": 134.5, "sec": 0.0238062240000545, "bytes": 1000000, "from_nfs": 1010550, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 9, "read": "second-path-known", "sec": 0.012652493000018694, "bytes": 1000000, "from_nfs": 1006500, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 2, "read": "second", "gap": 189.4, "sec": 0.07698528800005988, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1005848}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 2, "read": "second-path-known", "sec": 0.031125805999977274, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005098}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 2, "read": "s3-get", "sec": 0.03940891100000954, "bytes": 1000000, "from_nfs": 0, "from_s3": 1008596}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 13, "read": "second", "gap": 156.3, "sec": 0.10214453799994772, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1005454}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 13, "read": "second-path-known", "sec": 0.042011720999994395, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005558}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 13, "read": "s3-get", "sec": 0.033698060999995505, "bytes": 1000000, "from_nfs": 0, "from_s3": 1008262}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 2, "read": "second", "gap": 169.1, "sec": 0.5575497889999497, "bytes": 104857600, "from_nfs": 49694, "from_s3": 105646194}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 2, "read": "second-path-known", "sec": 0.2237721030001012, "bytes": 104857600, "from_nfs": 47076, "from_s3": 105593372}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 2, "read": "s3-get", "sec": 1.0529366460000347, "bytes": 104857600, "from_nfs": 0, "from_s3": 105568954}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 2, "read": "s3-parallel", "sec": 0.32865039400007845, "bytes": 100663296, "from_nfs": 0, "from_s3": 105445635}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 15, "read": "second", "gap": 186.1, "sec": 0.4448021919999974, "bytes": 104857600, "from_nfs": 49382, "from_s3": 105612446}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 15, "read": "second-path-known", "sec": 0.2149369610000349, "bytes": 104857600, "from_nfs": 46972, "from_s3": 105611952}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 5, "read": "second", "gap": 124.6, "sec": 0.06913402800000767, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1057053}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 5, "read": "second-path-known", "sec": 0.026007501999970373, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1056503}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 5, "read": "s3-get", "sec": 0.03905355300003066, "bytes": 1048576, "from_nfs": 0, "from_s3": 1054542}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 11, "read": "second", "gap": 109.3, "sec": 0.0864124479999191, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1057053}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 11, "read": "second-path-known", "sec": 0.03738459800001692, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1054965}
+{"run": "main", "cond": "plain", "size": 65536, "i": 14, "read": "second", "gap": 117.2, "sec": 0.011580299000002015, "bytes": 65536, "from_nfs": 69420, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 14, "read": "second-path-known", "sec": 0.002990963999991436, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 14, "read": "s3-get", "sec": 0.033276223999905596, "bytes": 65536, "from_nfs": 0, "from_s3": 66636}
+{"run": "main", "cond": "plain", "size": 65536, "i": 8, "read": "second", "gap": 183.5, "sec": 0.01205496399995809, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 8, "read": "second-path-known", "sec": 0.003188871000020299, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 8, "read": "s3-get", "sec": 0.02361887899996873, "bytes": 65536, "from_nfs": 0, "from_s3": 66538}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 16, "read": "second", "gap": 136.5, "sec": 0.3636032559999194, "bytes": 104857600, "from_nfs": 50694, "from_s3": 105567854}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 16, "read": "second-path-known", "sec": 0.22015632300008292, "bytes": 104857600, "from_nfs": 47268, "from_s3": 105647150}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 15, "read": "second", "gap": 140.5, "sec": 0.09738810800001829, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1054791}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 15, "read": "second-path-known", "sec": 0.03875484699995013, "bytes": 1048576, "from_nfs": 1206, "from_s3": 1056173}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 9, "read": "second", "gap": 102.8, "sec": 0.08038949199999479, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1058191}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 9, "read": "second-path-known", "sec": 0.02930327399997168, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1057213}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 9, "read": "s3-get", "sec": 0.03141667400007009, "bytes": 1048576, "from_nfs": 0, "from_s3": 1060080}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 14, "read": "second", "gap": 176.7, "sec": 0.07669650000002548, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1007380}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 14, "read": "second-path-known", "sec": 0.037468342000011035, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005624}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 14, "read": "s3-get", "sec": 0.029675138000015977, "bytes": 1000000, "from_nfs": 0, "from_s3": 1008790}
+{"run": "main", "cond": "plain", "size": 65536, "i": 10, "read": "second", "gap": 197.3, "sec": 0.012348170999985086, "bytes": 65536, "from_nfs": 69472, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 10, "read": "second-path-known", "sec": 0.0030969059999961246, "bytes": 65536, "from_nfs": 66750, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 10, "read": "s3-get", "sec": 0.028140261999965333, "bytes": 65536, "from_nfs": 0, "from_s3": 66898}
+{"run": "main", "cond": "plain", "size": 131072, "i": 4, "read": "second", "gap": 158.1, "sec": 0.013143725999952949, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 4, "read": "second-path-known", "sec": 0.003644364000024325, "bytes": 131072, "from_nfs": 132646, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 4, "read": "s3-get", "sec": 0.028220756999985497, "bytes": 131072, "from_nfs": 0, "from_s3": 133429}
+{"run": "main", "cond": "plain", "size": 131072, "i": 0, "read": "second", "gap": 182.3, "sec": 0.013895312999920861, "bytes": 131072, "from_nfs": 135264, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 0, "read": "second-path-known", "sec": 0.0032838599998967766, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 0, "read": "s3-get", "sec": 0.024451777999956903, "bytes": 131072, "from_nfs": 0, "from_s3": 133371}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 6, "read": "second", "gap": 137.5, "sec": 0.02227714000002834, "bytes": 1000000, "from_nfs": 1008262, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 6, "read": "second-path-known", "sec": 0.013123473000064223, "bytes": 1000000, "from_nfs": 1004420, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 18, "read": "second", "gap": 141.1, "sec": 0.013542867999944974, "bytes": 131071, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 18, "read": "second-path-known", "sec": 0.0033367889999453837, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 18, "read": "s3-get", "sec": 0.026464180999937525, "bytes": 131071, "from_nfs": 0, "from_s3": 132828}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 15, "read": "second", "gap": 165.9, "sec": 0.09382610800003022, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1055169}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 15, "read": "second-path-known", "sec": 0.04174786099997618, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1054889}
+{"run": "main", "cond": "plain", "size": 131071, "i": 12, "read": "second", "gap": 192.9, "sec": 0.013838462000080654, "bytes": 131071, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 12, "read": "second-path-known", "sec": 0.00417971399997441, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 12, "read": "s3-get", "sec": 0.037879086000089046, "bytes": 131071, "from_nfs": 0, "from_s3": 132908}
+{"run": "main", "cond": "plain", "size": 131072, "i": 5, "read": "second", "gap": 161.2, "sec": 0.014155728999980965, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 5, "read": "second-path-known", "sec": 0.003396719000079429, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 5, "read": "s3-get", "sec": 0.028048306000073353, "bytes": 131072, "from_nfs": 0, "from_s3": 133207}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 11, "read": "second", "gap": 200.7, "sec": 0.38261146199999985, "bytes": 104857600, "from_nfs": 49434, "from_s3": 105562404}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 11, "read": "second-path-known", "sec": 0.21098423099999764, "bytes": 104857600, "from_nfs": 47024, "from_s3": 105665454}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 11, "read": "s3-get", "sec": 1.0541655270000092, "bytes": 104857600, "from_nfs": 0, "from_s3": 105544002}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 11, "read": "s3-parallel", "sec": 0.37376788400001715, "bytes": 100663296, "from_nfs": 0, "from_s3": 105449412}
+{"run": "main", "cond": "listed", "size": 131071, "i": 12, "read": "second", "gap": 162.2, "sec": 0.013825158000031479, "bytes": 131071, "from_nfs": 135316, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 12, "read": "second-path-known", "sec": 0.0049827689999801805, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 15, "read": "second", "gap": 113.6, "sec": 0.02006360699999732, "bytes": 131071, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 15, "read": "second-path-known", "sec": 0.00375121100000797, "bytes": 131071, "from_nfs": 132698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 15, "read": "s3-get", "sec": 0.035740019000058965, "bytes": 131071, "from_nfs": 0, "from_s3": 132458}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 12, "read": "second", "gap": 123.2, "sec": 0.08704033699996216, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1055471}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 12, "read": "second-path-known", "sec": 0.04530625899997176, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1053955}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 12, "read": "s3-get", "sec": 0.04083209899999929, "bytes": 1048576, "from_nfs": 0, "from_s3": 1054430}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 14, "read": "second", "gap": 172.0, "sec": 0.3467730079999001, "bytes": 104857600, "from_nfs": 49642, "from_s3": 105646298}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 14, "read": "second-path-known", "sec": 0.20526391199996397, "bytes": 104857600, "from_nfs": 46608, "from_s3": 105603526}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 14, "read": "s3-get", "sec": 1.0537690590000466, "bytes": 104857600, "from_nfs": 0, "from_s3": 105281114}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 14, "read": "s3-parallel", "sec": 0.28743272600002, "bytes": 100663296, "from_nfs": 0, "from_s3": 105353219}
+{"run": "main", "cond": "plain", "size": 65536, "i": 3, "read": "second", "gap": 179.2, "sec": 0.012507891000041127, "bytes": 65536, "from_nfs": 69524, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 3, "read": "second-path-known", "sec": 0.003115343999979814, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 3, "read": "s3-get", "sec": 0.027061946000003445, "bytes": 65536, "from_nfs": 0, "from_s3": 66556}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 7, "read": "second", "gap": 185.2, "sec": 0.06024888900003589, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1056117}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 7, "read": "second-path-known", "sec": 0.028552784000112297, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1057001}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 17, "read": "second", "gap": 179.3, "sec": 0.07113330300001053, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1058665}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 17, "read": "second-path-known", "sec": 0.03815071600001829, "bytes": 1048576, "from_nfs": 1206, "from_s3": 1055693}
+{"run": "main", "cond": "plain", "size": 131072, "i": 1, "read": "second", "gap": 117.6, "sec": 0.013016697000011845, "bytes": 131072, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 1, "read": "second-path-known", "sec": 0.0033232739999675687, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 1, "read": "s3-get", "sec": 0.02801473400006671, "bytes": 131072, "from_nfs": 0, "from_s3": 132589}
+{"run": "main", "cond": "listed", "size": 65536, "i": 16, "read": "second", "gap": 131.4, "sec": 0.010595604999934949, "bytes": 65536, "from_nfs": 69420, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 16, "read": "second-path-known", "sec": 0.003156730000000607, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 8, "read": "second", "gap": 173.3, "sec": 0.07866049000006115, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1056949}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 8, "read": "second-path-known", "sec": 0.035562235000043074, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1057379}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 10, "read": "second", "gap": 114.3, "sec": 0.07862259799992444, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1007638}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 10, "read": "second-path-known", "sec": 0.03401981499996509, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1008708}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 10, "read": "s3-get", "sec": 0.029782994000015606, "bytes": 1000000, "from_nfs": 0, "from_s3": 1005510}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 0, "read": "second", "gap": 174.8, "sec": 0.07658261999995375, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1010112}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 0, "read": "second-path-known", "sec": 0.035118238999984897, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1008336}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 0, "read": "s3-get", "sec": 0.033639125000036074, "bytes": 1000000, "from_nfs": 0, "from_s3": 1006590}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 10, "read": "second", "gap": 132.1, "sec": 0.0220824849999417, "bytes": 1000000, "from_nfs": 1008210, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 10, "read": "second-path-known", "sec": 0.012506473000030383, "bytes": 1000000, "from_nfs": 1004524, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 13, "read": "second", "gap": 113.6, "sec": 0.011574063000011847, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 13, "read": "second-path-known", "sec": 0.0033054320000474036, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 13, "read": "s3-get", "sec": 0.027659608000021763, "bytes": 65536, "from_nfs": 0, "from_s3": 66538}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 12, "read": "second", "gap": 111.9, "sec": 0.07334594100007052, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1057261}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 12, "read": "second-path-known", "sec": 0.03364354699999694, "bytes": 1048576, "from_nfs": 1206, "from_s3": 1055515}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 19, "read": "second", "gap": 201.9, "sec": 0.0858174360000703, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1057595}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 19, "read": "second-path-known", "sec": 0.03176406000000043, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1057899}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 19, "read": "s3-get", "sec": 0.040711597000040456, "bytes": 1048576, "from_nfs": 0, "from_s3": 1056022}
+{"run": "main", "cond": "listed", "size": 131072, "i": 8, "read": "second", "gap": 134.8, "sec": 0.010822176000033323, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 8, "read": "second-path-known", "sec": 0.003346875999909571, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 14, "read": "second", "gap": 171.8, "sec": 0.022402489999990394, "bytes": 1000000, "from_nfs": 1008054, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 14, "read": "second-path-known", "sec": 0.014024208000023464, "bytes": 1000000, "from_nfs": 1004576, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 19, "read": "second", "gap": 168.9, "sec": 0.08394684799998231, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1010104}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 19, "read": "second-path-known", "sec": 0.040173152999955164, "bytes": 1000000, "from_nfs": 1206, "from_s3": 1006932}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 3, "read": "second", "gap": 119.4, "sec": 0.07818035299999337, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1009948}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 3, "read": "second-path-known", "sec": 0.03402071700008946, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1009844}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 3, "read": "s3-get", "sec": 0.04068258200004493, "bytes": 1000000, "from_nfs": 0, "from_s3": 1006106}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 6, "read": "second", "gap": 199.2, "sec": 0.4343178410000519, "bytes": 104857600, "from_nfs": 51058, "from_s3": 105620578}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 6, "read": "second-path-known", "sec": 0.43666885200002525, "bytes": 104857600, "from_nfs": 47372, "from_s3": 105614560}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 5, "read": "second", "gap": 117.5, "sec": 0.0938928580000038, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1054253}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 5, "read": "second-path-known", "sec": 0.041363013000022875, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1054413}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 9, "read": "second", "gap": 151.6, "sec": 0.43744560999994064, "bytes": 104857600, "from_nfs": 49798, "from_s3": 105568181}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 9, "read": "second-path-known", "sec": 0.21711542599996392, "bytes": 104857600, "from_nfs": 46712, "from_s3": 105630072}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 16, "read": "second", "gap": 116.4, "sec": 0.07504034999999476, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1056341}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 16, "read": "second-path-known", "sec": 0.033755983999981254, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1054453}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 4, "read": "second", "gap": 145.2, "sec": 0.3811775800000987, "bytes": 104857600, "from_nfs": 50798, "from_s3": 105574429}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 4, "read": "second-path-known", "sec": 0.22990984499995193, "bytes": 104857600, "from_nfs": 47424, "from_s3": 105626865}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 8, "read": "second", "gap": 158.1, "sec": 0.4027754439999853, "bytes": 104857600, "from_nfs": 49642, "from_s3": 105657423}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 8, "read": "second-path-known", "sec": 0.22552282200001628, "bytes": 104857600, "from_nfs": 46556, "from_s3": 105630290}
+{"run": "main", "cond": "listed", "size": 65536, "i": 13, "read": "second", "gap": 175.7, "sec": 0.011131586999908905, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 13, "read": "second-path-known", "sec": 0.0031766379998998673, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 7, "read": "second", "gap": 208.3, "sec": 0.39049994900005913, "bytes": 104857600, "from_nfs": 50850, "from_s3": 105650603}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 7, "read": "second-path-known", "sec": 0.23029102700002113, "bytes": 104857600, "from_nfs": 47476, "from_s3": 105605457}
+{"run": "main", "cond": "plain", "size": 131071, "i": 11, "read": "second", "gap": 121.8, "sec": 0.025103546000082133, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 11, "read": "second-path-known", "sec": 0.0036980359999461143, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 11, "read": "s3-get", "sec": 0.023716163000017332, "bytes": 131071, "from_nfs": 0, "from_s3": 132406}
+{"run": "main", "cond": "listed", "size": 65536, "i": 19, "read": "second", "gap": 161.5, "sec": 0.009815273000072011, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 19, "read": "second-path-known", "sec": 0.0029455689999622336, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 4, "read": "second", "gap": 152.3, "sec": 0.011646317999975508, "bytes": 131071, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 4, "read": "second-path-known", "sec": 0.0033390959999906045, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 12, "read": "second", "gap": 194.9, "sec": 0.017286428000033993, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 12, "read": "second-path-known", "sec": 0.003591641000070922, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 12, "read": "s3-get", "sec": 0.02900440999997045, "bytes": 131072, "from_nfs": 0, "from_s3": 132531}
+{"run": "main", "cond": "plain", "size": 131072, "i": 13, "read": "second", "gap": 196.9, "sec": 0.021109504000037305, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 13, "read": "second-path-known", "sec": 0.003916327999945679, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 13, "read": "s3-get", "sec": 0.028186298000036913, "bytes": 131072, "from_nfs": 0, "from_s3": 132407}
+{"run": "main", "cond": "plain", "size": 131071, "i": 8, "read": "second", "gap": 156.9, "sec": 0.013987121000013758, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 8, "read": "second-path-known", "sec": 0.0034762849999196987, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 8, "read": "s3-get", "sec": 0.02425679099997069, "bytes": 131071, "from_nfs": 0, "from_s3": 132606}
+{"run": "main", "cond": "listed", "size": 131071, "i": 11, "read": "second", "gap": 155.2, "sec": 0.01075862999994115, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 11, "read": "second-path-known", "sec": 0.0037774510000190276, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 11, "read": "second", "gap": 186.3, "sec": 0.009300849999931415, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 11, "read": "second-path-known", "sec": 0.0031572920000826343, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 4, "read": "second", "gap": 197.2, "sec": 0.01188497499992991, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 4, "read": "second-path-known", "sec": 0.003404842000009012, "bytes": 131072, "from_nfs": 132490, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 16, "read": "second", "gap": 198.5, "sec": 0.07410124700004417, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1054735}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 16, "read": "second-path-known", "sec": 0.04157785600000352, "bytes": 1048576, "from_nfs": 1206, "from_s3": 1054861}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 1, "read": "second", "gap": 137.4, "sec": 0.10108822600000167, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1055723}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 1, "read": "second-path-known", "sec": 0.03658693800002766, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1057357}
+{"run": "main", "cond": "listed", "size": 65536, "i": 10, "read": "second", "gap": 181.8, "sec": 0.010265011000001323, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 10, "read": "second-path-known", "sec": 0.0031593969999903493, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 13, "read": "second", "gap": 154.8, "sec": 0.09917066100001648, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1055151}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 13, "read": "second-path-known", "sec": 0.0374083660000224, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1055298}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 11, "read": "second", "gap": 202.9, "sec": 0.09751171799996428, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1055391}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 11, "read": "second-path-known", "sec": 0.03860987200005184, "bytes": 1048576, "from_nfs": 1206, "from_s3": 1055209}
+{"run": "main", "cond": "plain", "size": 65536, "i": 5, "read": "second", "gap": 154.2, "sec": 0.012318359999994755, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 5, "read": "second-path-known", "sec": 0.003227754000022287, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 5, "read": "s3-get", "sec": 0.031266837000089254, "bytes": 65536, "from_nfs": 0, "from_s3": 66538}
+{"run": "main", "cond": "listed", "size": 131071, "i": 3, "read": "second", "gap": 179.8, "sec": 0.010707773000035559, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 3, "read": "second-path-known", "sec": 0.003932050999992498, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 8, "read": "second", "gap": 121.7, "sec": 0.011922036999976626, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 8, "read": "second-path-known", "sec": 0.0036873110000215092, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 0, "read": "second", "gap": 160.7, "sec": 0.07993479399999615, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1056151}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 0, "read": "second-path-known", "sec": 0.03784870699996645, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1054969}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 0, "read": "s3-get", "sec": 0.03866059100005259, "bytes": 1048576, "from_nfs": 0, "from_s3": 1056418}
+{"run": "main", "cond": "listed", "size": 131071, "i": 5, "read": "second", "gap": 196.2, "sec": 0.01677357000005486, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 5, "read": "second-path-known", "sec": 0.003424956999992901, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 2, "read": "second", "gap": 166.9, "sec": 0.07742276800001946, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1006242}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 2, "read": "second-path-known", "sec": 0.03552597600003082, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1012682}
+{"run": "main", "cond": "plain", "size": 131071, "i": 2, "read": "second", "gap": 183.2, "sec": 0.013418385000022681, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 2, "read": "second-path-known", "sec": 0.003641877000063687, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 2, "read": "s3-get", "sec": 0.031155666000017845, "bytes": 131071, "from_nfs": 0, "from_s3": 132588}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 8, "read": "second", "gap": 138.1, "sec": 0.027841082999998434, "bytes": 1000000, "from_nfs": 1007950, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 8, "read": "second-path-known", "sec": 0.013864925000007133, "bytes": 1000000, "from_nfs": 1004420, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 16, "read": "second", "gap": 178.0, "sec": 0.10016163099999176, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1059733}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 16, "read": "second-path-known", "sec": 0.04453429000000142, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1061289}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 16, "read": "s3-get", "sec": 0.03675716600002943, "bytes": 1048576, "from_nfs": 0, "from_s3": 1056240}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 16, "read": "second", "gap": 125.2, "sec": 0.0989989989999458, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1012900}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 16, "read": "second-path-known", "sec": 0.03631885799995871, "bytes": 1000000, "from_nfs": 1206, "from_s3": 1012522}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 13, "read": "second", "gap": 163.4, "sec": 0.4035565689999885, "bytes": 104857600, "from_nfs": 50694, "from_s3": 105616314}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 13, "read": "second-path-known", "sec": 0.26828595300003144, "bytes": 104857600, "from_nfs": 47372, "from_s3": 105711432}
+{"run": "main", "cond": "listed", "size": 65536, "i": 6, "read": "second", "gap": 191.3, "sec": 0.01728340300007858, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 6, "read": "second-path-known", "sec": 0.0031653180000148495, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 2, "read": "second", "gap": 216.3, "sec": 0.09050847399998929, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1061413}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 2, "read": "second-path-known", "sec": 0.05462401799991312, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1057831}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 2, "read": "s3-get", "sec": 0.04007805499998085, "bytes": 1048576, "from_nfs": 0, "from_s3": 1057582}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 11, "read": "second", "gap": 170.7, "sec": 0.42385079199993925, "bytes": 104857600, "from_nfs": 50590, "from_s3": 105686710}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 11, "read": "second-path-known", "sec": 0.2433459930000481, "bytes": 104857600, "from_nfs": 47476, "from_s3": 105676164}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 13, "read": "second", "gap": 173.9, "sec": 0.37372655299998314, "bytes": 104857600, "from_nfs": 49382, "from_s3": 105649072}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 13, "read": "second-path-known", "sec": 0.2223979610000697, "bytes": 104857600, "from_nfs": 46712, "from_s3": 105612335}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 13, "read": "s3-get", "sec": 1.053988077000099, "bytes": 104857600, "from_nfs": 0, "from_s3": 105529726}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 13, "read": "s3-parallel", "sec": 0.372725800000012, "bytes": 104857600, "from_nfs": 0, "from_s3": 105521456}
+{"run": "main", "cond": "plain", "size": 131072, "i": 9, "read": "second", "gap": 146.1, "sec": 0.014491556000052697, "bytes": 131072, "from_nfs": 135576, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 9, "read": "second-path-known", "sec": 0.0035307780000266575, "bytes": 131072, "from_nfs": 132594, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 9, "read": "s3-get", "sec": 0.02783016300008967, "bytes": 131072, "from_nfs": 0, "from_s3": 132593}
+{"run": "main", "cond": "listed", "size": 131072, "i": 7, "read": "second", "gap": 221.6, "sec": 0.011112223999930393, "bytes": 131072, "from_nfs": 135420, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 7, "read": "second-path-known", "sec": 0.003422207000085109, "bytes": 131072, "from_nfs": 132594, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 0, "read": "second", "gap": 132.2, "sec": 0.4388783480000029, "bytes": 104857600, "from_nfs": 49382, "from_s3": 105609822}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 0, "read": "second-path-known", "sec": 0.2197567649999428, "bytes": 104857600, "from_nfs": 47284, "from_s3": 105679660}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 0, "read": "s3-get", "sec": 1.053477627999996, "bytes": 104857600, "from_nfs": 0, "from_s3": 105582136}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 0, "read": "s3-parallel", "sec": 0.2957887689999552, "bytes": 104857600, "from_nfs": 0, "from_s3": 105462619}
+{"run": "main", "cond": "listed", "size": 131071, "i": 0, "read": "second", "gap": 200.4, "sec": 0.013728360000072826, "bytes": 131071, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 0, "read": "second-path-known", "sec": 0.0034153950000472832, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 1, "read": "second", "gap": 153.8, "sec": 0.08280200100000457, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1055275}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 1, "read": "second-path-known", "sec": 0.04163972100002411, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1057969}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 1, "read": "s3-get", "sec": 0.04201432399997884, "bytes": 1048576, "from_nfs": 0, "from_s3": 1060996}
+{"run": "main", "cond": "listed", "size": 131072, "i": 3, "read": "second", "gap": 208.3, "sec": 0.013307415999975092, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 3, "read": "second-path-known", "sec": 0.003577595000024303, "bytes": 131072, "from_nfs": 132542, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 0, "read": "second", "gap": 173.1, "sec": 0.022461270999997396, "bytes": 1000000, "from_nfs": 1010030, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 0, "read": "second-path-known", "sec": 0.01403219100006936, "bytes": 1000000, "from_nfs": 1004940, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 17, "read": "second", "gap": 193.2, "sec": 0.012644933000046876, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 17, "read": "second-path-known", "sec": 0.003057904000002054, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 17, "read": "s3-get", "sec": 0.02603413899998941, "bytes": 65536, "from_nfs": 0, "from_s3": 66618}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 0, "read": "second", "gap": 201.6, "sec": 0.08596016600006351, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1061009}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 0, "read": "second-path-known", "sec": 0.06418050299998868, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1058169}
+{"run": "main", "cond": "plain", "size": 131071, "i": 16, "read": "second", "gap": 221.7, "sec": 0.013507446000062373, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 16, "read": "second-path-known", "sec": 0.003300192999972751, "bytes": 131071, "from_nfs": 132646, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 16, "read": "s3-get", "sec": 0.029958153999928072, "bytes": 131071, "from_nfs": 0, "from_s3": 132988}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 0, "read": "second", "gap": 205.4, "sec": 0.09809023499997238, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1011202}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 0, "read": "second-path-known", "sec": 0.03786136999997325, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1009602}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 11, "read": "second", "gap": 197.2, "sec": 0.405496679999942, "bytes": 104857600, "from_nfs": 49330, "from_s3": 105601134}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 11, "read": "second-path-known", "sec": 0.2292326829999638, "bytes": 104857600, "from_nfs": 46972, "from_s3": 105626074}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 2, "read": "second", "gap": 144.8, "sec": 0.3170721799999683, "bytes": 104857600, "from_nfs": 49694, "from_s3": 105618158}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 2, "read": "second-path-known", "sec": 0.24656683399996382, "bytes": 104857600, "from_nfs": 46660, "from_s3": 105590252}
+{"run": "main", "cond": "plain", "size": 131072, "i": 6, "read": "second", "gap": 169.7, "sec": 0.014267895999978464, "bytes": 131072, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 6, "read": "second-path-known", "sec": 0.003485288999968361, "bytes": 131072, "from_nfs": 132490, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 6, "read": "s3-get", "sec": 0.026308736999908433, "bytes": 131072, "from_nfs": 0, "from_s3": 132971}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 12, "read": "second", "gap": 160.9, "sec": 0.09014140500005396, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1006562}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 12, "read": "second-path-known", "sec": 0.031316750999963006, "bytes": 1000000, "from_nfs": 1206, "from_s3": 1006802}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 18, "read": "second", "gap": 199.8, "sec": 0.09697903099993255, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1055751}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 18, "read": "second-path-known", "sec": 0.04020520000005945, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1054613}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 18, "read": "s3-get", "sec": 0.036707572999944205, "bytes": 1048576, "from_nfs": 0, "from_s3": 1056640}
+{"run": "main", "cond": "plain", "size": 131071, "i": 4, "read": "second", "gap": 158.7, "sec": 0.014149648999932651, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 4, "read": "second-path-known", "sec": 0.0035249219999968773, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 4, "read": "s3-get", "sec": 0.02716736700006095, "bytes": 131071, "from_nfs": 0, "from_s3": 132628}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 5, "read": "second", "gap": 185.2, "sec": 0.40183089599997857, "bytes": 104857600, "from_nfs": 49642, "from_s3": 105558248}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 5, "read": "second-path-known", "sec": 0.23443057600002248, "bytes": 104857600, "from_nfs": 46868, "from_s3": 105646912}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 5, "read": "second", "gap": 212.5, "sec": 0.09439001999999164, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1005802}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 5, "read": "second-path-known", "sec": 0.04439944800003559, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005722}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 5, "read": "s3-get", "sec": 0.0345752650000577, "bytes": 1000000, "from_nfs": 0, "from_s3": 1007492}
+{"run": "main", "cond": "plain", "size": 65536, "i": 0, "read": "second", "gap": 212.5, "sec": 0.018546014999969884, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 0, "read": "second-path-known", "sec": 0.003261156000007759, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 0, "read": "s3-get", "sec": 0.0337739800000918, "bytes": 65536, "from_nfs": 0, "from_s3": 66498}
+{"run": "main", "cond": "listed", "size": 131071, "i": 17, "read": "second", "gap": 211.2, "sec": 0.011221779000038623, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 17, "read": "second-path-known", "sec": 0.0036237829999663518, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 14, "read": "second", "gap": 138.3, "sec": 0.08821450899995398, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1055559}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 14, "read": "second-path-known", "sec": 0.04189988500002073, "bytes": 1048576, "from_nfs": 1206, "from_s3": 1054913}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 19, "read": "second", "gap": 167.6, "sec": 0.10108058599996639, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1006184}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 19, "read": "second-path-known", "sec": 0.04271495000000414, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005344}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 19, "read": "s3-get", "sec": 0.033025462999944466, "bytes": 1000000, "from_nfs": 0, "from_s3": 1008030}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 4, "read": "second", "gap": 158.4, "sec": 0.07079552399989097, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1006220}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 4, "read": "second-path-known", "sec": 0.03962947299999087, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005282}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 4, "read": "s3-get", "sec": 0.03185301899998194, "bytes": 1000000, "from_nfs": 0, "from_s3": 1008212}
+{"run": "main", "cond": "listed", "size": 65536, "i": 4, "read": "second", "gap": 169.9, "sec": 0.009483094999950481, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 4, "read": "second-path-known", "sec": 0.005630770999914603, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 17, "read": "second", "gap": 180.5, "sec": 0.013895711000031952, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 17, "read": "second-path-known", "sec": 0.0034458830000403395, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 17, "read": "s3-get", "sec": 0.02644592100000409, "bytes": 131072, "from_nfs": 0, "from_s3": 132367}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 19, "read": "second", "gap": 179.2, "sec": 0.10401125999987926, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1054431}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 19, "read": "second-path-known", "sec": 0.04084841899998537, "bytes": 1048576, "from_nfs": 1206, "from_s3": 1054511}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 18, "read": "second", "gap": 159.9, "sec": 0.07731824500001494, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1005882}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 18, "read": "second-path-known", "sec": 0.06556201799980954, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005460}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 18, "read": "s3-get", "sec": 0.03792095300013898, "bytes": 1000000, "from_nfs": 0, "from_s3": 1007110}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 9, "read": "second", "gap": 144.8, "sec": 0.09220525499995347, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1054933}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 9, "read": "second-path-known", "sec": 0.035323205999929996, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1054711}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 18, "read": "second", "gap": 167.3, "sec": 0.08925023500000862, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1054511}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 18, "read": "second-path-known", "sec": 0.03479959199989935, "bytes": 1048576, "from_nfs": 1206, "from_s3": 1054289}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 8, "read": "second", "gap": 155.0, "sec": 0.09184558100014328, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1005482}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 8, "read": "second-path-known", "sec": 0.04015263200017216, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005442}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 8, "read": "s3-get", "sec": 0.0441086670000459, "bytes": 1000000, "from_nfs": 0, "from_s3": 1005932}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 13, "read": "second", "gap": 227.1, "sec": 0.07832484699997622, "bytes": 1048576, "from_nfs": 3876, "from_s3": 1054729}
+{"run": "main", "cond": "listed", "size": 1048576, "i": 13, "read": "second-path-known", "sec": 0.045911121000017374, "bytes": 1048576, "from_nfs": 1206, "from_s3": 1054191}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 10, "read": "second", "gap": 198.6, "sec": 0.08289666199993917, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1054151}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 10, "read": "second-path-known", "sec": 0.03907357299999603, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1054409}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 10, "read": "s3-get", "sec": 0.03576177899981303, "bytes": 1048576, "from_nfs": 0, "from_s3": 1057040}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 5, "read": "second", "gap": 211.8, "sec": 0.09073058500007392, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1055387}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 5, "read": "second-path-known", "sec": 0.033337166000137586, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1054333}
+{"run": "main", "cond": "listed", "size": 65536, "i": 2, "read": "second", "gap": 181.8, "sec": 0.010617479000075036, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 2, "read": "second-path-known", "sec": 0.0032408059998942917, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 17, "read": "second", "gap": 173.2, "sec": 0.07870640099986304, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1055115}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 17, "read": "second-path-known", "sec": 0.037481425000123636, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1055351}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 2, "read": "second", "gap": 184.6, "sec": 0.08220308499994644, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1054889}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 2, "read": "second-path-known", "sec": 0.03485541899999589, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1054591}
+{"run": "main", "cond": "plain", "size": 65536, "i": 7, "read": "second", "gap": 192.2, "sec": 0.012772885000003953, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 7, "read": "second-path-known", "sec": 0.0032712449999507953, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 7, "read": "s3-get", "sec": 0.023902404999944338, "bytes": 65536, "from_nfs": 0, "from_s3": 66476}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 10, "read": "second", "gap": 150.7, "sec": 0.07898915000009765, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1006362}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 10, "read": "second-path-known", "sec": 0.03881396500014489, "bytes": 1000000, "from_nfs": 1206, "from_s3": 1005362}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 3, "read": "second", "gap": 211.8, "sec": 0.08528460299999097, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1055111}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 3, "read": "second-path-known", "sec": 0.041839986000013596, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1054453}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 3, "read": "s3-get", "sec": 0.02874832099996638, "bytes": 1048576, "from_nfs": 0, "from_s3": 1054840}
+{"run": "main", "cond": "plain", "size": 131072, "i": 16, "read": "second", "gap": 142.3, "sec": 0.015573924999898736, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131072, "i": 16, "read": "second-path-known", "sec": 0.009966538000071523, "bytes": 131072, "from_nfs": 132438, "from_s3": 144}
+{"run": "main", "cond": "plain", "size": 131072, "i": 16, "read": "s3-get", "sec": 0.030874649999987014, "bytes": 131072, "from_nfs": 0, "from_s3": 134255}
+{"run": "main", "cond": "listed", "size": 131071, "i": 14, "read": "second", "gap": 160.8, "sec": 0.018634245999919585, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 14, "read": "second-path-known", "sec": 0.0034400140000343526, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 10, "read": "second", "gap": 181.1, "sec": 0.10055108200003815, "bytes": 1048576, "from_nfs": 4636, "from_s3": 1055253}
+{"run": "main", "cond": "tuned", "size": 1048576, "i": 10, "read": "second-path-known", "sec": 0.03540502600003492, "bytes": 1048576, "from_nfs": 1210, "from_s3": 1055471}
+{"run": "main", "cond": "listed", "size": 65536, "i": 9, "read": "second", "gap": 144.2, "sec": 0.009457111000074292, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 9, "read": "second-path-known", "sec": 0.00350538299994696, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 1, "read": "second", "gap": 225.2, "sec": 0.4029573339998933, "bytes": 104857600, "from_nfs": 50850, "from_s3": 105807626}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 1, "read": "second-path-known", "sec": 0.2228542309999284, "bytes": 104857600, "from_nfs": 47372, "from_s3": 105598186}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 9, "read": "second", "gap": 188.4, "sec": 0.072428569000067, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1009896}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 9, "read": "second-path-known", "sec": 0.0336114849999376, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1008566}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 7, "read": "second", "gap": 227.0, "sec": 0.026495653999973, "bytes": 1000000, "from_nfs": 1007846, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 7, "read": "second-path-known", "sec": 0.012686127000051783, "bytes": 1000000, "from_nfs": 1004368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 16, "read": "second", "gap": 211.0, "sec": 0.37376986100002796, "bytes": 104857600, "from_nfs": 50006, "from_s3": 105600708}
+{"run": "main", "cond": "listed", "size": 104857600, "i": 16, "read": "second-path-known", "sec": 0.2761271480001142, "bytes": 104857600, "from_nfs": 47180, "from_s3": 105666124}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 16, "read": "second", "gap": 146.4, "sec": 0.03177827500007879, "bytes": 1000000, "from_nfs": 1007950, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 16, "read": "second-path-known", "sec": 0.013294247999965592, "bytes": 1000000, "from_nfs": 1004420, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 15, "read": "second", "gap": 178.1, "sec": 0.013494263999973555, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 15, "read": "second-path-known", "sec": 0.003491318999977011, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 9, "read": "second", "gap": 153.5, "sec": 0.012146382000082667, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 9, "read": "second-path-known", "sec": 0.003294946000096388, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 65536, "i": 9, "read": "s3-get", "sec": 0.03617316700001538, "bytes": 65536, "from_nfs": 0, "from_s3": 66578}
+{"run": "main", "cond": "plain", "size": 131071, "i": 0, "read": "second", "gap": 224.6, "sec": 0.021690037000098528, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 0, "read": "second-path-known", "sec": 0.00438331800000924, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 0, "read": "s3-get", "sec": 0.03302707700004248, "bytes": 131071, "from_nfs": 0, "from_s3": 132446}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 15, "read": "second", "gap": 169.5, "sec": 0.3788795680000021, "bytes": 104857600, "from_nfs": 50902, "from_s3": 105657224}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 15, "read": "second-path-known", "sec": 0.2153070290000869, "bytes": 104857600, "from_nfs": 47788, "from_s3": 105604058}
+{"run": "main", "cond": "listed", "size": 131072, "i": 1, "read": "second", "gap": 228.0, "sec": 0.014459000999977434, "bytes": 131072, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 1, "read": "second-path-known", "sec": 0.004035294999994221, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 1, "read": "second", "gap": 158.7, "sec": 0.08277761900012592, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1005668}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 1, "read": "second-path-known", "sec": 0.03723643600005744, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1005142}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 1, "read": "s3-get", "sec": 0.02671301800000947, "bytes": 1000000, "from_nfs": 0, "from_s3": 1008416}
+{"run": "main", "cond": "plain", "size": 131071, "i": 3, "read": "second", "gap": 186.6, "sec": 0.015022901999827809, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 3, "read": "second-path-known", "sec": 0.0035573340001064935, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 3, "read": "s3-get", "sec": 0.02660660900005496, "bytes": 131071, "from_nfs": 0, "from_s3": 132788}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 14, "read": "second", "gap": 221.0, "sec": 0.09778809800013732, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1006152}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 14, "read": "second-path-known", "sec": 0.04920269000012922, "bytes": 1000000, "from_nfs": 1206, "from_s3": 1006672}
+{"run": "main", "cond": "plain", "size": 131071, "i": 19, "read": "second", "gap": 241.9, "sec": 0.01417445700008102, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 19, "read": "second-path-known", "sec": 0.003369761999920229, "bytes": 131071, "from_nfs": 132490, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 19, "read": "s3-get", "sec": 0.027236648999860336, "bytes": 131071, "from_nfs": 0, "from_s3": 132446}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 18, "read": "second", "gap": 181.4, "sec": 0.09154813700001796, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1006226}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 18, "read": "second-path-known", "sec": 0.03378153100015879, "bytes": 1000000, "from_nfs": 1206, "from_s3": 1006004}
+{"run": "main", "cond": "plain", "size": 131071, "i": 17, "read": "second", "gap": 211.7, "sec": 0.014452045000098224, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 17, "read": "second-path-known", "sec": 0.0040833000000475295, "bytes": 131071, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 17, "read": "s3-get", "sec": 0.023852163999890763, "bytes": 131071, "from_nfs": 0, "from_s3": 132330}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 4, "read": "second", "gap": 158.2, "sec": 0.022455301000036343, "bytes": 1000000, "from_nfs": 1007950, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 4, "read": "second-path-known", "sec": 0.011872838000044794, "bytes": 1000000, "from_nfs": 1004420, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 14, "read": "second", "gap": 201.7, "sec": 0.0860436129999016, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1054497}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 14, "read": "second-path-known", "sec": 0.03586143800021091, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1055545}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 14, "read": "s3-get", "sec": 0.03585372199995618, "bytes": 1048576, "from_nfs": 0, "from_s3": 1055680}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 3, "read": "second", "gap": 160.1, "sec": 0.3902311899998949, "bytes": 104857600, "from_nfs": 49694, "from_s3": 105588624}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 3, "read": "second-path-known", "sec": 0.21899287699989145, "bytes": 104857600, "from_nfs": 46920, "from_s3": 105647028}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 3, "read": "s3-get", "sec": 1.0546981150000647, "bytes": 104857600, "from_nfs": 0, "from_s3": 105510604}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 3, "read": "s3-parallel", "sec": 0.40705662200002735, "bytes": 104857600, "from_nfs": 0, "from_s3": 105557304}
+{"run": "main", "cond": "plain", "size": 131071, "i": 7, "read": "second", "gap": 205.4, "sec": 0.015085485999861703, "bytes": 131071, "from_nfs": 135160, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 7, "read": "second-path-known", "sec": 0.003710274000013669, "bytes": 131071, "from_nfs": 132542, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 131071, "i": 7, "read": "s3-get", "sec": 0.04178520799996477, "bytes": 131071, "from_nfs": 0, "from_s3": 132696}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 4, "read": "second", "gap": 197.7, "sec": 0.4464170199998989, "bytes": 104857600, "from_nfs": 49642, "from_s3": 105577615}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 4, "read": "second-path-known", "sec": 0.46166589300014493, "bytes": 104857600, "from_nfs": 47180, "from_s3": 105613774}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 4, "read": "s3-get", "sec": 1.0548541810001097, "bytes": 104857600, "from_nfs": 0, "from_s3": 105540030}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 4, "read": "s3-parallel", "sec": 0.33036427599995477, "bytes": 104857600, "from_nfs": 0, "from_s3": 105477940}
+{"run": "main", "cond": "listed", "size": 65536, "i": 5, "read": "second", "gap": 226.9, "sec": 0.009479355999928885, "bytes": 65536, "from_nfs": 69420, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 5, "read": "second-path-known", "sec": 0.004016358000171749, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 11, "read": "second", "gap": 164.2, "sec": 0.07113237999988087, "bytes": 1000000, "from_nfs": 3876, "from_s3": 1008864}
+{"run": "main", "cond": "listed", "size": 1000000, "i": 11, "read": "second-path-known", "sec": 0.041060619999825576, "bytes": 1000000, "from_nfs": 1206, "from_s3": 1006680}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 14, "read": "second", "gap": 175.5, "sec": 0.4108956999998554, "bytes": 104857600, "from_nfs": 50642, "from_s3": 105601438}
+{"run": "main", "cond": "tuned", "size": 104857600, "i": 14, "read": "second-path-known", "sec": 0.21882735000008324, "bytes": 104857600, "from_nfs": 47424, "from_s3": 105685658}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 7, "read": "second", "gap": 159.1, "sec": 0.37293548600018767, "bytes": 104857600, "from_nfs": 49954, "from_s3": 105615848}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 7, "read": "second-path-known", "sec": 0.21661834600013208, "bytes": 104857600, "from_nfs": 47076, "from_s3": 105695784}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 7, "read": "s3-get", "sec": 1.0544259490000059, "bytes": 104857600, "from_nfs": 0, "from_s3": 105503806}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 7, "read": "s3-parallel", "sec": 0.3119381940000494, "bytes": 100663296, "from_nfs": 0, "from_s3": 105426372}
+{"run": "main", "cond": "listed", "size": 65536, "i": 18, "read": "second", "gap": 198.4, "sec": 0.009817658999963896, "bytes": 65536, "from_nfs": 69420, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 18, "read": "second-path-known", "sec": 0.003235718000041743, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 11, "read": "second", "gap": 159.9, "sec": 0.10035842100000991, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1006628}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 11, "read": "second-path-known", "sec": 0.04393892899997809, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1006100}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 11, "read": "s3-get", "sec": 0.04209748900007071, "bytes": 1000000, "from_nfs": 0, "from_s3": 1007222}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 9, "read": "second", "gap": 182.2, "sec": 0.08833604699998432, "bytes": 1000000, "from_nfs": 3872, "from_s3": 1006264}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 9, "read": "second-path-known", "sec": 0.039792946000034135, "bytes": 1000000, "from_nfs": 1202, "from_s3": 1007720}
+{"run": "main", "cond": "plain", "size": 1000000, "i": 9, "read": "s3-get", "sec": 0.04107118000001719, "bytes": 1000000, "from_nfs": 0, "from_s3": 1007452}
+{"run": "main", "cond": "listed", "size": 131071, "i": 15, "read": "second", "gap": 156.7, "sec": 0.010934998000038831, "bytes": 131071, "from_nfs": 135108, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131071, "i": 15, "read": "second-path-known", "sec": 0.0033322090000638127, "bytes": 131071, "from_nfs": 132490, "from_s3": 0}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 7, "read": "second", "gap": 227.6, "sec": 0.07676031400001193, "bytes": 1048576, "from_nfs": 3872, "from_s3": 1056139}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 7, "read": "second-path-known", "sec": 0.03555047999998351, "bytes": 1048576, "from_nfs": 1202, "from_s3": 1056399}
+{"run": "main", "cond": "plain", "size": 1048576, "i": 7, "read": "s3-get", "sec": 0.030461066000043502, "bytes": 1048576, "from_nfs": 0, "from_s3": 1057178}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 15, "read": "second", "gap": 225.7, "sec": 0.4252040040000793, "bytes": 104857600, "from_nfs": 49746, "from_s3": 105603864}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 15, "read": "second-path-known", "sec": 0.4637147129999448, "bytes": 104857600, "from_nfs": 46816, "from_s3": 105610734}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 15, "read": "s3-get", "sec": 1.0538812120000784, "bytes": 104857600, "from_nfs": 0, "from_s3": 105603962}
+{"run": "main", "cond": "plain", "size": 104857600, "i": 15, "read": "s3-parallel", "sec": 0.3283966269998473, "bytes": 100663296, "from_nfs": 0, "from_s3": 105478075}
+{"run": "main", "cond": "listed", "size": 131072, "i": 0, "read": "second", "gap": 216.6, "sec": 0.012122986000122182, "bytes": 131072, "from_nfs": 135212, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 131072, "i": 0, "read": "second-path-known", "sec": 0.004853460000049381, "bytes": 131072, "from_nfs": 132438, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 1, "read": "second", "gap": 245.2, "sec": 0.022521532999917326, "bytes": 1000000, "from_nfs": 1007898, "from_s3": 0}
+{"run": "main", "cond": "tuned", "size": 1000000, "i": 1, "read": "second-path-known", "sec": 0.01319659099999626, "bytes": 1000000, "from_nfs": 1004472, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 1, "read": "second", "gap": 189.2, "sec": 0.010900784000114072, "bytes": 65536, "from_nfs": 69368, "from_s3": 0}
+{"run": "main", "cond": "listed", "size": 65536, "i": 1, "read": "second-path-known", "sec": 0.0030817439999282215, "bytes": 65536, "from_nfs": 66698, "from_s3": 0}

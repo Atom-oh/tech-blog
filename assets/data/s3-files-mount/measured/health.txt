@@ -1,0 +1,52 @@
+측정 뒤의 상태(health.sh). 서버 역할에는 스택이 붙인 AmazonSSMManagedInstanceCore 말고도 계정의 자동화가 붙인 CloudWatchNetworkFlowMonitorAgentPublishPolicy가 있었다.
+
+== 쓰는 서버(m7g.xlarge)
+2026-12-26T15:03:23Z
+6.18.65-135.196.amzn2023.aarch64
+amazon-efs-utils-4.0.2-1.amzn2023.aarch64
+python3-boto3-1.40.31-1.amzn2023.0.1.noarch
+ 15:03:23 up  1:19,  0 users,  load average: 0.01, 0.02, 0.03
+/mnt/s3files from 127.0.0.1:/
+ Flags:	rw,relatime,vers=4.2,rsize=1048576,wsize=1048576,namlen=255,hard,noresvport,fatal_neterrors=none,proto=tcp,port=20771,timeo=600,retrans=2,sec=sys,clientaddr=127.0.0.1,local_lock=none,addr=127.0.0.1
+
+Reference ID    : A9FEA97B (링크 로컬 주소)
+Ref time (UTC)  : Sat Dec 26 15:03:07 2026
+System time     : 0.000000289 seconds slow of NTP time
+Last offset     : -0.000000062 seconds
+-- 에이전트
+efs-proxy        1.0 83012
+amazon-guarddut  0.4 56776
+amazon-efs-moun  0.2 27992
+amazon-ssm-agen  0.0 16392
+ssm-agent-worke  0.0 30092
+network-flow-mo  0.0  3488
+network-flow-mo  0.0 15024
+ssm-document-wo  0.0 22920
+ssm-document-wo  0.0 22804
+
+== 다른 서버(t4g.small)
+2026-12-26T15:03:23Z
+6.18.65-135.196.amzn2023.aarch64
+amazon-efs-utils-4.0.2-1.amzn2023.aarch64
+python3-boto3-1.40.31-1.amzn2023.0.1.noarch
+ 15:03:23 up  1:19,  0 users,  load average: 0.00, 0.00, 0.00
+/mnt/s3files from 127.0.0.1:/
+ Flags:	rw,relatime,vers=4.2,rsize=1048576,wsize=1048576,namlen=255,hard,noresvport,fatal_neterrors=none,proto=tcp,port=20585,timeo=600,retrans=2,sec=sys,clientaddr=127.0.0.1,local_lock=none,addr=127.0.0.1
+
+/mnt/nocache from 127.0.0.1:/
+ Flags:	rw,sync,relatime,vers=4.2,rsize=1048576,wsize=1048576,namlen=255,acregmin=0,acregmax=0,acdirmin=0,acdirmax=0,hard,noac,noresvport,fatal_neterrors=none,proto=tcp,port=20634,timeo=600,retrans=2,sec=sys,clientaddr=127.0.0.1,lookupcache=none,local_lock=none,addr=127.0.0.1
+
+Reference ID    : A9FEA97B (링크 로컬 주소)
+Ref time (UTC)  : Sat Dec 26 15:03:19 2026
+System time     : 0.000000401 seconds slow of NTP time
+Last offset     : -0.000000292 seconds
+-- 에이전트
+amazon-guarddut  0.8 56040
+amazon-efs-moun  0.5 28428
+amazon-ssm-agen  0.0 15236
+ssm-agent-worke  0.0 28544
+efs-proxy        0.0 30652
+efs-proxy        0.0 26868
+network-flow-mo  0.0  3500
+network-flow-mo  0.0 15232
+ssm-document-wo  0.0 22644

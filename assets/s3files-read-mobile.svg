@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 706" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>파일 크기별 읽는 시간</title><desc>중앙값 20회. 64KiB: 새 폴더의 첫 읽기 218밀리초, 두 번째 읽기 12.5밀리초, S3에서 내려받기 28밀리초. 128KiB: 새 폴더의 첫 읽기 220밀리초, 두 번째 읽기 14.2밀리초, S3에서 내려받기 28밀리초. 1MiB: 새 폴더의 첫 읽기 182밀리초, 두 번째 읽기 84밀리초, S3에서 내려받기 36밀리초. 100MiB: 새 폴더의 첫 읽기 485밀리초, 두 번째 읽기 387밀리초, S3에서 내려받기 1.05초, S3, 동시에 10개 335밀리초. 두 번째 읽기는 128KiB까지 진열대에서, 1MiB부터는 창고인 S3에서 왔다.</desc><rect width="360" height="706" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">파일 크기별 읽는 시간</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">20회 중앙값. 크기마다 눈금이 다름</text>
+<rect x="8.0" y="72.0" width="344.0" height="140.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="99.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">64KiB</text>
+<text x="340.0" y="99.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="end">두 번째는 진열대에서</text>
+<text x="20.0" y="128.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">새 폴더의 첫 읽기</text>
+<rect x="144.0" y="112.0" width="106.0" height="21.0" rx="3" fill="#5f615a" stroke="none" stroke-width="2"/>
+<text x="256.0" y="128.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="start">218밀리초</text>
+<text x="20.0" y="158.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">두 번째 읽기</text>
+<rect x="144.0" y="142.0" width="6.1" height="21.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="156.1" y="158.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">12.5밀리초</text>
+<text x="20.0" y="188.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">S3에서 내려받기</text>
+<rect x="144.0" y="172.0" width="13.7" height="21.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="163.7" y="188.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="start">28밀리초</text>
+<rect x="8.0" y="222.0" width="344.0" height="140.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="249.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">128KiB</text>
+<text x="340.0" y="249.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="end">두 번째는 진열대에서</text>
+<text x="20.0" y="278.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">새 폴더의 첫 읽기</text>
+<rect x="144.0" y="262.0" width="106.0" height="21.0" rx="3" fill="#5f615a" stroke="none" stroke-width="2"/>
+<text x="256.0" y="278.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="start">220밀리초</text>
+<text x="20.0" y="308.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">두 번째 읽기</text>
+<rect x="144.0" y="292.0" width="6.8" height="21.0" rx="3" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="156.8" y="308.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">14.2밀리초</text>
+<text x="20.0" y="338.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">S3에서 내려받기</text>
+<rect x="144.0" y="322.0" width="13.5" height="21.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="163.5" y="338.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="start">28밀리초</text>
+<rect x="8.0" y="372.0" width="344.0" height="140.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="399.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">1MiB</text>
+<text x="340.0" y="399.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="end">두 번째도 창고(S3)에서</text>
+<text x="20.0" y="428.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">새 폴더의 첫 읽기</text>
+<rect x="144.0" y="412.0" width="106.0" height="21.0" rx="3" fill="#5f615a" stroke="none" stroke-width="2"/>
+<text x="256.0" y="428.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="start">182밀리초</text>
+<text x="20.0" y="458.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">두 번째 읽기</text>
+<rect x="144.0" y="442.0" width="49.0" height="21.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="199.0" y="458.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="start">84밀리초</text>
+<text x="20.0" y="488.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">S3에서 내려받기</text>
+<rect x="144.0" y="472.0" width="21.1" height="21.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="171.1" y="488.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="start">36밀리초</text>
+<rect x="8.0" y="522.0" width="344.0" height="170.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="549.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">100MiB</text>
+<text x="340.0" y="549.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="end">두 번째도 창고(S3)에서</text>
+<text x="20.0" y="578.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">새 폴더의 첫 읽기</text>
+<rect x="144.0" y="562.0" width="48.8" height="21.0" rx="3" fill="#5f615a" stroke="none" stroke-width="2"/>
+<text x="198.8" y="578.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="start">485밀리초</text>
+<text x="20.0" y="608.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">두 번째 읽기</text>
+<rect x="144.0" y="592.0" width="38.9" height="21.0" rx="3" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="188.9" y="608.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="start">387밀리초</text>
+<text x="20.0" y="638.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">S3에서 내려받기</text>
+<rect x="144.0" y="622.0" width="106.0" height="21.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="256.0" y="638.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="start">1.05초</text>
+<text x="20.0" y="668.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">S3, 동시에 10개</text>
+<rect x="144.0" y="652.0" width="33.7" height="21.0" rx="3" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="183.7" y="668.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="start">335밀리초</text>
+</svg>
