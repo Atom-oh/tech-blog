@@ -6,7 +6,7 @@ import collections, csv, json, pathlib, re, sys
 
 
 def report(run):
-    found = [p for p in run.rglob("*ara-report.json") if ".git" not in p.parts and not p.is_symlink()]
+    found = [p for p in run.rglob("*ara-report.json") if not {".git", "box"} & set(p.relative_to(run).parts) and not p.is_symlink()]
     return (json.loads(found[0].read_text()), found[0]) if len(found) == 1 else (None, None)
 
 

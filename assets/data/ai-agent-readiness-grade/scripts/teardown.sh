@@ -16,4 +16,4 @@ docker image rm $IMAGE >/dev/null 2>&1 || true
 gone(){ local e; if e=$(aws iam get-role --role-name "$1" 2>&1 >/dev/null); then echo "$1 is still there"; return 1; elif [[ $e == *NoSuchEntity* ]]; then echo "$1 is gone"; else echo "$1: could not check: $e"; return 1; fi; }
 left=$(aws logs describe-log-groups --log-group-name-prefix $LOGS --query 'logGroups[].logGroupName' --output text)
 r=0; [ ! -e "$WORKDIR/logs-absent-before" ] || { [ -z "$left" ] && echo "$LOGS is gone" || { echo "$LOGS: still there"; r=1; }; }
-gone $ROLE || r=1; [ ! -e "$WORKDIR/slr-absent-before" ] || gone $SLR || r=1; exit $r
+gone $ROLE || r=1; [ ! -e "$WORKDIR/slr-absent-before" ] || gone $SLR || r=1; [ $r = 1 ] || rm -f "$WORKDIR"/{slr,logs}-absent-before; exit $r
