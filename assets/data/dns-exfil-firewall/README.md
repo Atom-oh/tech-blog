@@ -30,7 +30,7 @@ python3 summarize.py "$WORKDIR/out/rounds" demo-
 - 여러 팀이 쓰는 VPC라면 먼저 주인에게 알리세요. 조회 기록을 켜면 **그 VPC의 모든 조회가 로그 그룹에 들어갑니다.** `fetch.py`와 `hunt.sh`는 시험 서버의 조회만 읽습니다. 로그 그룹의 보존 기간은 하루입니다.
 - `attach.sh`는 이미 붙은 규칙 그룹보다 뒤 번호로만 붙습니다. ALERT도 일치하면 검사가 끝나므로, 앞에 붙이면 기존 차단이 풀릴 수 있습니다. 기본 번호는 9000이고 `PRIORITY`로 바꿉니다.
 - BLOCK은 `TEST_ZONE`의 하위 이름에만 걸립니다. 탐지 규칙은 모두 ALERT입니다.
-- `detach.sh`, `teardown.sh`, `article-commands.sh`는 조회에 실패하면 지우지 않고 멈춥니다. 로그인을 확인한 뒤 다시 실행하세요. 측정이 끝난 뒤에 고친 부분이라 가짜 AWS CLI로만 시험했고 AWS에서 다시 돌리지는 않았습니다.
+- 붙인 것을 떼는 동안 조회에 실패하면 `detach.sh`와 `teardown.sh`는 아무것도 지우지 않고 멈춥니다. 로그인을 확인한 뒤 다시 실행하세요. `article-commands.sh`도 멈추지만, 다시 실행하면 규칙 그룹이 하나 더 생기니 `teardown.sh`로 정리하세요. 측정이 끝난 뒤에 고친 부분이라 가짜 AWS CLI로만 시험했고 AWS에서 다시 돌리지는 않았습니다.
 - 비용은 Advanced 규칙 그룹 하나를 붙인 시간당 0.16달러가 대부분입니다. `TUNNEL`은 신뢰도를 구분하려고 그룹 3개를 붙입니다.
 
 ## 파일

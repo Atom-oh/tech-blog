@@ -105,8 +105,11 @@ class DnsLabTests(unittest.TestCase):
     def test_article_commands_report_detached_only_when_not_found(self):
         args = dict(state=self.LIVE); get = "get-firewall-rule-group-association --firewall-rule-group-association-id as-1"
         r, _ = self.run_script("article-commands.sh", fail="", **args); self.assertEqual(r.returncode, 0, r.stdout + r.stderr); self.assertIn("detached", r.stdout)
-        r, _ = self.run_script("article-commands.sh", fail=get, ok=1, **args)
-        self.assertEqual(r.returncode, 1, r.stdout + r.stderr); self.assertNotIn("detached", r.stdout); self.assertIn("lookup failed", r.stderr)
+        for ok in (0, 1):   # waiting to be attached, waiting to be detached
+            with self.subTest(ok=ok):
+                r, changed = self.run_script("article-commands.sh", fail=get, ok=ok, **args)
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr); self.assertNotIn("detached", r.stdout); self.assertIn("run teardown.sh", r.stderr)
+                self.assertEqual([c for c in changed if "delete" in c], [])
 
     def plan(self, conf):
         with tempfile.NamedTemporaryFile("w", suffix=".json") as f: json.dump(conf, f); f.flush(); return subprocess.run([sys.executable, str(S / "dnsq.py"), "plan", f.name, "1"], capture_output=True, text=True)
