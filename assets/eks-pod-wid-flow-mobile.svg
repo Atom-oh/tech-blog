@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 718" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif">
-<title>같은 IAM 역할을 쓰는 Pod가 서로 다른 워크로드 ID를 받는 흐름</title><desc>EKS가 Pod의 사실을 확인해 보고하면 STS가 attestation 정책을 평가하고 template으로 만든 이름을 역할 세션에 싣는다. S3 버킷 정책은 Subject와 Issuer를 확인하고 CloudTrail은 onBehalfOf에 이름을 남기며 AWS 밖의 서비스는 공개 키로 토큰이나 인증서를 검증한다.</desc>
+<title>같은 IAM 역할을 쓰는 Pod가 서로 다른 워크로드 ID를 받는 흐름</title><desc>EKS가 Pod의 사실을 확인해 보고하면 STS가 attestation 정책을 평가하고 template으로 만든 이름을 역할 세션에 넣는다. S3 버킷 정책은 Subject와 Issuer를 확인하고 CloudTrail은 onBehalfOf에 이름을 남기며 AWS 밖의 서비스는 공개 키로 토큰이나 인증서를 검증한다.</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686a63"/></marker></defs>
 <rect width="360" height="718" rx="16" fill="#faf9f6"/>
 <rect x="12" y="16" width="328" height="220" rx="12" fill="#edf2ef" stroke="#3f6b5f" stroke-width="1.5"/>

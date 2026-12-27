@@ -9,6 +9,11 @@ import ipaddress, json, os, re, subprocess, sys
 
 NAME_KEYS = ("tls.sni", "tls_sni", "http.host", "http_host", "http.host.raw", "http_raw_host")   # 클라이언트가 마음대로 적는 이름
 
+# 점(.)이 없는 옛 버퍼 이름. 뒤의 content가 이 버퍼를 본다. tls_cert_valid 같은 값 없는 조건은 버퍼가 아니라 여기 넣지 않는다
+OLD_BUFFERS = {"tls_cert_issuer", "tls_cert_subject", "tls_cert_serial", "tls_cert_fingerprint", "ja3_hash", "ja3_string", "ja4_hash", "ssh_proto", "ssh_software",
+               "http_accept", "http_accept_enc", "http_accept_lang", "http_referer", "http_connection", "http_content_len", "http_content_type",
+               "http_protocol", "http_start", "http_request_line", "http_response_line", "http_header_names"}
+
 
 def split_rules(text):
     """Suricata 규칙 문자열을 한 줄에 하나씩. 주석과 빈 줄은 뺀다"""
@@ -33,13 +38,26 @@ def pass_rules(group):
         if b.split()[0].lower() == "pass": out.append((f"sid {sid.group(1) if sid else '?'}", r, b))
     for x in src.get("StatefulRules", []):
         if x.get("Action") != "PASS": continue
-        h = x.get("Header", {}); f = lambda k: h.get(k, "any")
+        h = x.get("Header", {}); f = lambda k: h.get(k, "forward" if k == "Direction" else "any")
         opts = "".join(f" {o['Keyword'].lower()}{':' if o.get('Settings') else ''}{','.join(o.get('Settings') or [])};" for o in x.get("RuleOptions", []))
-        r = f"pass {f('Protocol')} {f('Source')} {f('SourcePort')} -> {f('Destination')} {f('DestinationPort')} ({opts})"; out.append(("표준 규칙", r, bare(r)))
+        arrow = "<>" if f("Direction").upper() == "ANY" else "->"   # 표준 규칙의 ANY는 Suricata의 <>
+        r = f"pass {f('Protocol')} {f('Source')} {f('SourcePort')} {arrow} {f('Destination')} {f('DestinationPort')} ({opts})"; out.append(("표준 규칙", r, bare(r)))
     return out
 
 
-def has_name(b): return any(re.search(rf"[(;]\s*{re.escape(k)}\s*;", b) for k in NAME_KEYS)
+def has_name(b):
+    """이름 조건이 있나. 그 이름의 content/pcre가 전부 부정(!)이면 "그 이름만 아니면 통과"라 조건으로 치지 않는다. b는 bare()를 거친 규칙"""
+    opts = [(k.strip(), v.strip()) for k, _, v in (x.partition(":") for x in b[b.find("(") + 1:].rstrip().rstrip(")").split(";"))]
+    for i, (key, value) in enumerate(opts):
+        if value or key not in NAME_KEYS: continue
+        if key in ("http_host", "http_raw_host"): found = [v for k, v in opts[:i] if k in ("content", "pcre")][-1:]   # 앞의 content를 꾸미는 옛 표기
+        else:
+            found = []
+            for k, v in opts[i + 1:]:
+                if not v and ("." in k or k in NAME_KEYS or k in OLD_BUFFERS or k in ("pkt_data", "file_data", "dns_query")): break   # 여기부터는 다른 값을 봄
+                if k in ("content", "pcre"): found.append(v)
+        if not found or not all(v.startswith("!") for v in found): return True
+    return False
 
 
 PRIVATE = [ipaddress.ip_network(x) for x in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10", "169.254.0.0/16", "127.0.0.0/8", "fc00::/7", "fe80::/10")]
@@ -51,13 +69,36 @@ def is_open(dst):
     if "!" in dst or "$" in dst: return True
     parts = [x for x in re.split(r"[\[\],\s]+", dst.lower()) if x]
     if "any" in parts: return True
-    try: nets = [ipaddress.ip_network(x, strict=False) for x in parts]
-    except ValueError: nets = None
-    if not nets: return None
+    nets, unread = [], not parts
+    for x in parts:
+        try: nets.append(ipaddress.ip_network(x, strict=False))
+        except ValueError: unread = True   # @참조나 잘못 적은 값
     public = [n for n in nets if not any(n.version == p.version and n.subnet_of(p) for p in PRIVATE)]
     for v, wide in WIDE.items():   # 잘게 나눠 적은 대역도 합쳐서 센다
         if sum(n.num_addresses for n in ipaddress.collapse_addresses(n for n in public if n.version == v)) >= wide: return True
-    return None if any(n.num_addresses > 1 for n in public) else False
+    return None if unread or any(n.num_addresses > 1 for n in public) else False
+
+
+def can_start_inside(origin):
+    """이 주소에서 VPC 안의 연결이 시작될 수 있나. 공인 주소와 $EXTERNAL_NET만 있으면 아니다"""
+    if "!" in origin: return True
+    for x in filter(None, re.split(r"[\[\],\s]+", origin.lower())):
+        if x == "any" or (x.startswith("$") and x != "$external_net"): return True
+        if x.startswith("$"): continue
+        try: n = ipaddress.ip_network(x, strict=False)
+        except ValueError: return True
+        if any(n.version == p.version and n.overlaps(p) for p in PRIVATE): return True
+    return False
+
+
+def only_internal(addresses):
+    """$HOME_NET과 사설 대역만 적혀 있나. 반대 방향의 도착지가 이러면 밖으로 나가지 않는다"""
+    def inside(x):
+        if x == "$home_net": return True
+        try: n = ipaddress.ip_network(x, strict=False)
+        except ValueError: return False
+        return any(n.version == p.version and n.subnet_of(p) for p in PRIVATE)
+    return all(inside(x) for x in re.split(r"[\[\],\s]+", addresses.lower()) if x)
 
 
 def broad_rules(group):
@@ -66,15 +107,22 @@ def broad_rules(group):
     if l.get("GeneratedRulesType") == "ALLOWLIST" and l.get("TargetTypes") == ["AWS_ROUTE_53_RESOLVED_DOMAIN"]: web.append("도메인 목록 (조회한 IP만 확인)")
     for tag, _, b in pass_rules(group):
         if has_name(b): continue
-        h = re.match(r"pass\s+(\S+)\s+(\[.*?\]|\S+)\s+(\[.*?\]|\S+)\s+(?:->|<>)\s+(\[.*?\]|\S+)\s+(\[.*?\]|[^\s(]+)", b, re.I)
+        h = re.match(r"pass\s+(\S+)\s+(\[.*?\]|\S+)\s+(\[.*?\]|\S+)\s+(->|<>)\s+(\[.*?\]|\S+)\s+(\[.*?\]|[^\s(]+)", b, re.I)
         if not h: other.append(f"{tag} (읽지 못한 형식)"); continue
-        proto, dst, port = h[1], h[4], h[5]; opened, domain = is_open(dst), has_domain(b)
-        if opened is False: continue
-        nums = [int(x) for x in re.findall(r"\d+", port)]; ranges = [(int(a), int(z or 65535)) for a, z in re.findall(r"(\d+)\s*:\s*(\d*)", port)]
-        hit = port.lower() == "any" or "$" in port or "!" in port or {80, 443} & set(nums) or any(a <= x <= z for a, z in ranges for x in (80, 443)) or re.search(r"(?<!\d)\s*:\s*\d", port)
-        hit = hit and not proto.lower().startswith("icmp")
-        if domain and not (hit and proto.lower() in ("ip", "tcp", "udp", "tls", "http", "http2", "quic")): continue   # 이름이 없는 연결은 조회한 IP가 볼 수 있는 전부다
-        (web if hit and opened else other).append(f"{tag} ({proto} → {dst} {port}{', 조회한 IP만 확인' if domain else ''})")
+        proto, source, source_port, arrow, destination, destination_port = h.groups()
+        ends = [(destination, destination_port, "")]
+        # <>는 출발과 목적지를 바꾼 연결도 통과시킨다. 안에서 시작해 밖으로 나갈 수 있을 때만 본다
+        if arrow == "<>" and can_start_inside(destination) and not only_internal(source): ends.append((source, source_port, ", 반대 방향"))
+        for dst, port, back in ends:
+            opened, domain = is_open(dst), has_domain(b)
+            if opened is False: continue
+            nums = [int(x) for x in re.findall(r"\d+", port)]; ranges = [(int(a), int(z or 65535)) for a, z in re.findall(r"(\d+)\s*:\s*(\d*)", port)]
+            hit = port.lower() == "any" or "$" in port or "!" in port or {80, 443} & set(nums) or any(a <= x <= z for a, z in ranges for x in (80, 443)) or re.search(r"(?<!\d)\s*:\s*\d", port)
+            hit = hit and not proto.lower().startswith("icmp")
+            named = proto.lower() in ("tls", "http", "http2", "quic")   # 포트와 상관없이 이름이 있는 연결
+            if domain and not (named or (hit and proto.lower() in ("ip", "tcp", "udp"))): continue   # 이름이 없는 연결은 조회한 IP가 볼 수 있는 전부다
+            (web if hit and opened else other).append(f"{tag} ({proto} → {dst} {port}{', 조회한 IP만 확인' if domain else ''}{back})")
+            if hit and opened: break
     return web, other
 
 
