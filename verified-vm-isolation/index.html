@@ -246,7 +246,7 @@ uniform seed=1 통과 20000000번
 done += 1;
 if let Err(e) = judge.step(&amp;mut real, op) { return Some((done, e)); }
 </code></pre>
-<p><code>judge</code>는 <code>spec.rs</code>를 보지 않고 따로 쓴 단순한 모형으로, VM마다 자기 내용의 사본을 들고 있습니다. <code>step</code>은 같은 동작을 양쪽에 시키고 <strong>동작마다</strong> 답, 모든 VM의 모든 칸, 한 페이지의 주인이 둘이 아닌지를 견줍니다. 마지막에 한 번만 보는 시험이 아닙니다.</p>
+<p><code>judge</code>는 <code>spec.rs</code>를 보지 않고 따로 쓴 단순한 모형으로, VM마다 자기 내용의 사본을 보관합니다. <code>step</code>은 같은 동작을 양쪽에 시키고 <strong>동작마다</strong> 답, 모든 VM의 모든 칸, 한 페이지의 주인이 둘이 아닌지를 견줍니다. 마지막에 한 번만 보는 시험이 아닙니다.</p>
 <table>
 <thead>
 <tr>
@@ -385,9 +385,9 @@ error: `external_body`/`assume_specification` not allowed with `--no-cheating`
 $ patch -R -p1 &lt; variants/B-wrong-trust.patch
 </code></pre>
 <p>모든 증명에는 확인 없이 맞다고 가정하는 부분이 있습니다. 컴파일러와 CPU가 대표적입니다. <code>--no-cheating</code>은 코드 안의 믿는 곳을 찾아 주지만, Verus 자체나 CPU가 올바르게 동작하는지는 확인하지 않습니다.</p>
-<p><strong>여기서 제 예상이 틀렸습니다.</strong> 실제로 실행하는 무작위 시험이라면 B를 잡을 줄 알았는데 두 가지 모두 10억 번을 통과했습니다. 시험의 페이지가 8칸 이하라 16칸짜리 명령을 한 번도 부르지 않은 것입니다. <code>uniform</code> 방식 그대로 페이지만 32칸으로 키우자(<code>edge</code>는 이렇게 돌리지 않았습니다) 시드 5개 모두 141번째 동작 안에 잡았습니다. 시험은 증명이 검사 없이 가정한 부분을 보완하지만, <strong>그 부분이 실제로 호출되도록 돌릴 때만</strong> 그렇습니다.</p>
+<p><strong>여기서 제 예상이 틀렸습니다.</strong> 실제로 실행하는 무작위 시험이라면 B를 잡을 줄 알았는데 두 가지 모두 10억 번을 통과했습니다. 시험의 페이지가 8칸 이하라 16칸짜리 명령을 한 번도 호출하지 않은 것입니다. <code>uniform</code> 방식 그대로 페이지만 32칸으로 키우자(<code>edge</code>는 이렇게 돌리지 않았습니다) 시드 5개 모두 141번째 동작 안에 잡았습니다. 시험은 증명이 검사 없이 가정한 부분을 보완하지만, <strong>그 부분이 실제로 호출되도록 돌릴 때만</strong> 그렇습니다.</p>
 <h3>C. 새는 통로가 모형에 없다</h3>
-<p>쓴 적 없는 페이지는 어차피 0이니 지우기를 건너뜁니다. 9번 결함과 달리 횟수가 아니라 "썼다/안 썼다"만 기억하므로 정확합니다. <code>--no-cheating</code>을 켜도, 무작위 시험 10억 번에도 통과합니다. 읽히는 내용도 모두 0입니다.</p>
+<p>쓴 적 없는 페이지는 어차피 0이니 지우기를 건너뜁니다. 9번 결함과 달리 횟수가 아니라 "썼다/안 썼다"만 기록하므로 정확합니다. <code>--no-cheating</code>을 켜도, 무작위 시험 10억 번에도 통과합니다. 읽히는 내용도 모두 0입니다.</p>
 <p>약속을 줄인 것도 아닙니다. 오히려 "쓴 적 없다고 적힌 페이지는 모두 0이다"를 불변식에 더해, 건너뛰어도 되는 까닭까지 증명했습니다(한국어 주석은 덧붙임).</p>
 <pre><code class="language-rust">&amp;&amp;&amp; forall|p: int| 0 &lt;= p &lt; self.mem@.len() &amp;&amp; !#[trigger] self.dirty@[p] ==&gt; self.mem@[p]@ =~= zeros(self.words as nat)
 …
