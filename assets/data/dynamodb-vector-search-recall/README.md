@@ -70,7 +70,7 @@ python teardown.py                  # Project=tech-blog-re-20 태그가 붙은 �
 | `measured/partition-bytes.txt` | `partition_bytes.py`의 출력. 같은 설정으로 두 번 만든 파티션 키 인덱스의 처리 바이트. 문단 5개짜리 칸만 크게 다름(25,150과 9,903) |
 | `measured/teardown.txt` | 자원 삭제와 확인 기록. 마지막 줄은 `teardown.py`와 별도로 목록을 조회한 결과 |
 
-`tag`는 `ddb`, `s3`(필터 없음), `inline-*`(인라인 필터), `hash-*`(파티션 키), `s3-*`(S3 필터), `late-*`(10만 개를 넣은 뒤 만든 인덱스), `k100-*`(topK 100)입니다. S3 Vectors의 응답에는 사용량이 없어서 비용은 계산한 값입니다.
+`tag`는 `ddb`, `s3`(필터 없음), `inline-*`(인라인 필터), `hash-*`(파티션 키), `s3-*`(S3 필터), `late-*`(10만 개를 넣은 뒤 만든 인덱스), `k100-*`(1만 개일 때 만든 `all` 인덱스에 topK 100)입니다. S3 Vectors의 응답에는 사용량이 없어서 비용은 계산한 값입니다.
 
 집계를 다시 하려면 `measured/*.jsonl.gz`를 `$WORKDIR/out`에 풀고(`gunzip`), `blocks.jsonl`과 `setup.jsonl`도 옮긴 뒤 `analyze.py`를 실행합니다. 정답 파일은 위 순서의 `prepare.py`로 만들어야 합니다. 사람 질문의 임베딩은 CPU와 라이브러리 버전에 따라 끝자리가 달라 해시가 다를 수 있습니다.
 
