@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 770" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>CCM을 켤지 정하는 순서</title><desc>1. 자주 읽는 데이터가 캐시에 들어가나? 아니요: 다 채우지 못함. 시험 환경에서 장애 조치해 보기. 빨라지면 2번으로, 그대로면 끔. 2. 지금 리더가 같은 표를 읽나? 예: 이미 차 있을 수 있음. 리더에 찬 표의 비율을 확인. 높으면 그대로 두고, 낮으면 3번으로. 3. 몇 분 느린 것이 문제가 되나? 아니요: 끔. 느린 시간을 알림에 적어 둠. 4. 같은 크기 리더를 비워 둘 수 있나? 아니요: 처음 충격만 줄어들 수 있음. 리더 CPU와 요금 보고 결정. 모두 지나면 켬. 두 서버의 shared_buffers를 맞추고 리더의 캐시를 직접 확인한다.</desc><rect width="360" height="770" rx="16" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 770" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>CCM을 켤지 정하는 순서</title><desc>1. 자주 읽는 데이터가 캐시에 들어가나? 아니요: 다 채우지 못함. 시험 환경에서 켜고 장애 조치해 보기. 빨라지면 2번으로, 그대로면 끔. 2. 지금 리더가 같은 표를 읽나? 예: 이미 차 있을 수 있음. 리더에 찬 표의 비율을 확인. 97%쯤이면 그대로, 낮으면 3번으로. 3. 몇 분 느린 것이 문제가 되나? 아니요: 끔. 느린 시간을 알림에 적어 둠. 4. 같은 크기 리더를 비워 둘 수 있나? 아니요: 처음 충격만 줄어들 수 있음. 리더 CPU와 요금 보고 결정. 모두 지나면 켬. 두 서버의 shared_buffers를 맞추고 리더의 캐시를 직접 확인한다.</desc><rect width="360" height="770" rx="16" fill="#faf9f6"/>
 <text x="16.0" y="32.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">CCM을 켤지 정하는 순서</text>
 <rect x="12.0" y="50.0" width="336.0" height="42.0" rx="10" fill="#f1efe9" stroke="#262724" stroke-width="1.8"/>
 <text x="180.0" y="77.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="middle">1. 자주 읽는 데이터가 캐시에 들어가나?</text>
 <rect x="76.0" y="102.0" width="272.0" height="80.0" rx="10" fill="#eceae3" stroke="#cfcdc4" stroke-width="1.5"/>
 <text x="88.0" y="126.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">아니요: 다 채우지 못함</text>
-<text x="88.0" y="148.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">시험 환경에서 장애 조치해 보기</text>
+<text x="88.0" y="148.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">시험 환경에서 켜고 장애 조치해 보기</text>
 <text x="88.0" y="170.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">빨라지면 2번으로, 그대로면 끔</text>
 <path d="M60.0 94.0L60.0 201.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M60.0 210.0L65.3 200.3L54.7 200.3z" fill="#5f615a"/>
 <text x="12.0" y="204.0" font-size="14" fill="#5f615a" font-weight="bold" text-anchor="start">예</text>
@@ -13,7 +13,7 @@
 <rect x="76.0" y="266.0" width="272.0" height="80.0" rx="10" fill="#eceae3" stroke="#cfcdc4" stroke-width="1.5"/>
 <text x="88.0" y="290.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">예: 이미 차 있을 수 있음</text>
 <text x="88.0" y="312.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">리더에 찬 표의 비율을 확인</text>
-<text x="88.0" y="334.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">높으면 그대로 두고, 낮으면 3번으로</text>
+<text x="88.0" y="334.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">97%쯤이면 그대로, 낮으면 3번으로</text>
 <path d="M60.0 258.0L60.0 365.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M60.0 374.0L65.3 364.3L54.7 364.3z" fill="#5f615a"/>
 <text x="12.0" y="368.0" font-size="14" fill="#5f615a" font-weight="bold" text-anchor="start">아니요</text>
 <rect x="12.0" y="378.0" width="336.0" height="42.0" rx="10" fill="#f1efe9" stroke="#262724" stroke-width="1.8"/>

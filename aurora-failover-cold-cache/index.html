@@ -260,7 +260,7 @@ shared_buffers |   pages | filled_pages
 <figure class="diagram" id="fig-decide">
   <a href="../assets/cold-cache-decide.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/cold-cache-decide-mobile.svg" width="360" height="770">
-    <img class="cold-cache-figure" src="../assets/cold-cache-decide.svg" width="960" height="480" loading="lazy" alt="1. 자주 읽는 데이터가 캐시에 들어가나? 아니요: 다 채우지 못함. 시험 환경에서 장애 조치해 보기. 빨라지면 2번으로, 그대로면 끔. 2. 지금 리더가 같은 표를 읽나? 예: 이미 차 있을 수 있음. 리더에 찬 표의 비율을 확인. 높으면 그대로 두고, 낮으면 3번으로. 3. 몇 분 느린 것이 문제가 되나? 아니요: 끔. 느린 시간을 알림에 적어 둠. 4. 같은 크기 리더를 비워 둘 수 있나? 아니요: 처음 충격만 줄어들 수 있음. 리더 CPU와 요금 보고 결정. 모두 지나면 켬. 두 서버의 shared_buffers를 맞추고 리더의 캐시를 직접 확인한다.">
+    <img class="cold-cache-figure" src="../assets/cold-cache-decide.svg" width="960" height="480" loading="lazy" alt="1. 자주 읽는 데이터가 캐시에 들어가나? 아니요: 다 채우지 못함. 시험 환경에서 켜고 장애 조치해 보기. 빨라지면 2번으로, 그대로면 끔. 2. 지금 리더가 같은 표를 읽나? 예: 이미 차 있을 수 있음. 리더에 찬 표의 비율을 확인. 97%쯤이면 그대로, 낮으면 3번으로. 3. 몇 분 느린 것이 문제가 되나? 아니요: 끔. 느린 시간을 알림에 적어 둠. 4. 같은 크기 리더를 비워 둘 수 있나? 아니요: 처음 충격만 줄어들 수 있음. 리더 CPU와 요금 보고 결정. 모두 지나면 켬. 두 서버의 shared_buffers를 맞추고 리더의 캐시를 직접 확인한다.">
   </picture></a>
   <figcaption style="font-size:14px">이 실험의 결과로 정리한 제 판단입니다. <a href="../assets/cold-cache-decide.svg">데스크톱 그림 확대</a> · <a href="../assets/cold-cache-decide-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
