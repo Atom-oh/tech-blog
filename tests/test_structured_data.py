@@ -50,6 +50,17 @@ class FrontMatterTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.parse("date: 2026-12-05\nupdated: 2026-12-01")
 
+    def test_malformed_updated_is_rejected(self):
+        for bad in ("2026-13-01", "2026/12/05", "soon"):
+            with self.subTest(bad), self.assertRaises(SystemExit) as error:
+                self.parse(f"date: 2026-12-01\nupdated: {bad}")
+            self.assertIn("updated must be YYYY-MM-DD", str(error.exception))
+
+    def test_last_modified_is_updated_or_else_date(self):
+        for front, day in (("date: 2026-12-01\nupdated: 2026-12-05", 5), ("date: 2026-12-01", 1), ("date: 2026-12-01\nupdated:", 1)):
+            with self.subTest(front):
+                self.assertEqual(build.last_modified(self.parse(front)), build.datetime(2026, 12, day, tzinfo=build.timezone.utc))
+
     def test_order_defaults_to_zero_and_must_be_an_integer(self):
         self.assertEqual(self.parse("date: 2026-12-01")["order"], 0)
         self.assertEqual(self.parse("date: 2026-12-01\norder: 5")["order"], 5)
@@ -231,6 +242,13 @@ class GeneratedPagesTest(unittest.TestCase):
                         self.assertTrue(self.local(thumb).is_file(), thumb)
                     self.assertRegex(video["uploadDate"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$")
                     self.assertRegex(video["duration"], r"^PT(\d+H)?(\d+M)?\d+(\.\d)?S$")
+
+    def test_sitemap_has_each_post_with_its_last_modified_date(self):
+        found = dict(re.findall(r"<url><loc>(.*?)</loc><lastmod>(.*?)</lastmod></url>", (ROOT / "sitemap.xml").read_text(encoding="utf-8")))
+        posts = [build.parse(md) for md in build.POSTS.glob("*.md")]
+        self.assertTrue(any(p["updated"] and p["updated"] > p["date"] for p in posts))
+        self.assertEqual({u: d for u, d in found.items() if u not in (f"{build.SITE_URL}/", f"{build.SITE_URL}/tags/")},
+                         {p["url"]: f'{p["updated"] or p["date"]:%Y-%m-%d}' for p in posts})
 
     def test_linux_file_read_links_the_20_second_video(self):
         [data] = blocks((ROOT / "linux-file-read/index.html").read_text(encoding="utf-8"))
