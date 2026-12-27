@@ -1,0 +1,35 @@
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+  --> src/pages.rs:66:5
+   |
+66 |     pub fn alloc(&mut self, vm: usize, slot: usize) -> (ok: bool)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: decreases not satisfied at end of loop
+  --> src/pages.rs:75:9
+   |
+75 |         while p > 0
+   |         ^^^^^^^^^^^
+
+error: invariant not satisfied before loop
+  --> src/pages.rs:78:17
+   |
+78 |                 forall|q: int| 0 <= q < p ==> self.owner@[q] != 0,
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: postcondition not satisfied
+  --> src/pages.rs:69:13
+   |
+69 |               alloc_ok(old(self).world(), final(self).world(), vm, slot, old(self).words as nat, old(self).any_free(), ok),
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+70 | /     {
+71 | |         if vm >= self.table.len() || slot >= self.slots { return false; }
+72 | |         if self.table[vm][slot].is_some() { return false; }
+73 | |         let me = vm + 1;
+...  |
+88 | |         false
+89 | |     }
+   | |_____- at the end of the function body
+
+verification results:: 11 verified, 2 errors
+error: aborting due to 3 previous errors
+

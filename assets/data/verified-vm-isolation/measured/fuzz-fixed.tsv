@@ -1,0 +1,12 @@
+05-fixed	edge seed=1 통과 200000000번
+05-fixed	uniform seed=1 통과 200000000번
+06-fixed	edge seed=1 통과 200000000번
+06-fixed	uniform seed=1 통과 200000000번
+07-fixed	edge seed=1 통과 200000000번
+07-fixed	uniform seed=1 통과 200000000번
+09-fixed	edge seed=1 통과 200000000번
+09-fixed	uniform seed=1 통과 200000000번
+g1-reproved	edge seed=1 통과 200000000번
+g1-reproved	uniform seed=1 통과 200000000번
+g2-reproved	edge seed=1 통과 200000000번
+g2-reproved	uniform seed=1 통과 200000000번

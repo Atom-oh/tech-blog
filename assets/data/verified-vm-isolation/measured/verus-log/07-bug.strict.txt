@@ -1,0 +1,15 @@
+error: invariant not satisfied at end of loop body
+  --> src/pages.rs:99:17
+   |
+99 |                 forall|j: int| 0 <= j < i ==> self.mem@[p as int]@[j] == 0,
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: recommendation not met: value may be out of range of the target type (use `#[verifier::truncate]` on the cast to silence this warning)
+   --> src/pages.rs:102:16
+    |
+102 |             if self.mem[p][i] as u32 != 0 { return true; }
+    |                ^^^^^^^^^^^^^^
+
+verification results:: 14 verified, 1 errors
+error: aborting due to 1 previous error
+

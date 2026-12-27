@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>설계도 위에 그린 잠긴 두 방과, 설계도 밖으로 난 작은 창문 그림</title>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0v20" stroke="#263d38" stroke-width="1" opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#d6e4ea"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#grid)"/>
+  <g stroke="#263d38" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- two rooms on the blueprint -->
+    <path d="M44 66h232v168H44z" fill="#fffdf4"/>
+    <path d="M160 66v168" stroke-width="7"/>
+    <!-- lock on the wall -->
+    <path d="M144 142v-14a16 16 0 0 1 32 0v14" stroke-width="6"/>
+    <rect x="134" y="140" width="52" height="42" rx="6" fill="#8fb8a6"/>
+    <path d="M149 160l8 8 15-16" stroke-width="5"/>
+    <!-- pages in each room -->
+    <path d="M68 100h44v56H68zM80 118h20M80 132h20" fill="#f3d9c9"/>
+    <path d="M208 100h44v56h-44z" fill="#fffdf4" stroke-dasharray="7 7"/>
+    <!-- window left out of the drawing -->
+    <path d="M206 218h46v32h-46zM229 218v32" fill="#f7edcf" stroke="#c4552d"/>
+  </g>
+</svg>

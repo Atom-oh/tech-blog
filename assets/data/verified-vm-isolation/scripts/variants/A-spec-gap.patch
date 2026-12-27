@@ -1,0 +1,32 @@
+--- a/src/pages.rs
++++ b/src/pages.rs
+@@ -28,9 +28,6 @@
+                     let p = self.table@[v]@[s]->0 as int;
+                     p < self.mem@.len() && self.owner@[p] == v + 1 }
+         &&& one_owner(self.table@)
+-        // 창고에 있는 페이지는 이미 지워져 있다
+-        &&& forall|p: int| 0 <= p < self.mem@.len() && self.owner@[p] == 0
+-                ==> (#[trigger] self.mem@[p])@ =~= zeros(self.words as nat)
+     }
+ 
+     pub fn new(vms: usize, slots: usize, pages: usize, words: usize) -> (r: Self)
+@@ -117,7 +114,6 @@
+         match self.lookup(vm, slot) {
+             None => false,
+             Some(p) => {
+-                self.scrub(p);
+                 self.table[vm][slot] = None;
+                 self.owner[p] = 0;
+                 true
+--- a/src/spec.rs
++++ b/src/spec.rs
+@@ -28,7 +28,8 @@
+     if ok {
+         &&& valid(w, vm, slot)
+         &&& !mapped(w, vm, slot)
+-        &&& w2 =~~= put(w, vm, slot, Some(zeros(words)))
++        &&& mapped(w2, vm, slot)
++        &&& w2 =~~= put(w, vm, slot, w2[vm as int][slot as int])
+     } else {
+         &&& w2 =~~= w
+         &&& !valid(w, vm, slot) || mapped(w, vm, slot) || !any_free

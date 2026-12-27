@@ -1,0 +1,8 @@
+error: `external_body`/`assume_specification` not allowed with `--no-cheating`
+  --> src/pages.rs:93:5
+   |
+93 |     fn clear16(page: &mut Vec<u64>, i: usize)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+

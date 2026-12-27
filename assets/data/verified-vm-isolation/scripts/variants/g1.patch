@@ -1,0 +1,22 @@
+--- a/src/pages.rs
++++ b/src/pages.rs
+@@ -96,16 +96,16 @@
+             final(self).mem@[p as int]@ =~= zeros(old(self).words as nat),
+             forall|q: int| 0 <= q < old(self).mem@.len() && q != p ==> final(self).mem@[q] == old(self).mem@[q],
+     {
+-        let mut i = 0;
+-        while i < self.words
++        let mut i = self.words;
++        while i > 0
+             invariant i <= self.words, p < self.mem@.len(), self.mem@[p as int]@.len() == self.words,
+                 *self == (Pages { mem: self.mem, ..*old(self) }), self.mem@.len() == old(self).mem@.len(),
+                 forall|j: int| 0 <= j < i ==> self.mem@[p as int]@[j] == 0,
+                 forall|q: int| 0 <= q < self.mem@.len() && q != p ==> self.mem@[q] == old(self).mem@[q],
+             decreases self.words - i,
+         {
++            i -= 1;
+             self.mem[p][i] = 0;
+-            i += 1;
+         }
+     }
+ 

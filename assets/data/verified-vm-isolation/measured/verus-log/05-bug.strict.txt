@@ -1,0 +1,17 @@
+error: postcondition not satisfied
+   --> src/pages.rs:118:17
+    |
+118 |           ensures final(self).inv(), final(self).words == old(self).words, final(self).slots == old(self).slots,
+    |                   ^^^^^^^^^^^^^^^^^ failed this postcondition
+119 |               release_ok(old(self).world(), final(self).world(), vm, slot, ok),
+120 | /     {
+121 | |         match self.lookup(vm, slot) {
+122 | |             None => false,
+123 | |             Some(p) => {
+...   |
+130 | |     }
+    | |_____- at the end of the function body
+
+verification results:: 12 verified, 1 errors
+error: aborting due to 1 previous error
+

@@ -1,0 +1,35 @@
+--- a/src/pages.rs
++++ b/src/pages.rs
+@@ -88,6 +88,23 @@
+         false
+     }
+ 
++    // 지울 것이 있는지 본다
++    fn looks_used(&self, p: usize) -> (r: bool)
++        requires p < self.mem@.len(), self.mem@[p as int]@.len() == self.words,
++        ensures !r ==> self.mem@[p as int]@ =~= zeros(self.words as nat),
++    {
++        let mut i = 0;
++        while i < self.words
++            invariant i <= self.words, p < self.mem@.len(), self.mem@[p as int]@.len() == self.words,
++                forall|j: int| 0 <= j < i ==> self.mem@[p as int]@[j] == 0,
++            decreases self.words - i,
++        {
++            if self.mem[p][i] != 0 { return true; }
++            i += 1;
++        }
++        false
++    }
++
+     // 페이지를 0으로 채운다
+     fn scrub(&mut self, p: usize)
+         requires p < old(self).mem@.len(), old(self).mem@[p as int]@.len() == old(self).words,
+@@ -117,7 +134,7 @@
+         match self.lookup(vm, slot) {
+             None => false,
+             Some(p) => {
+-                self.scrub(p);
++                if self.looks_used(p) { self.scrub(p); }
+                 self.table[vm][slot] = None;
+                 self.owner[p] = 0;
+                 true

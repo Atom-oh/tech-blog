@@ -1,0 +1,12 @@
+error: postcondition not satisfied
+   --> src/pages.rs:132:13
+    |
+132 |             destroy_ok(old(self).world(), final(self).world(), vm),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+144 |             if self.table[vm][s].is_none() { return; }
+    |                                              ------ at this exit
+
+verification results:: 12 verified, 1 errors
+error: aborting due to 1 previous error
+

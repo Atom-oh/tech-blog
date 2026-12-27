@@ -1,0 +1,12 @@
+--- a/src/pages.rs
++++ b/src/pages.rs
+@@ -118,8 +118,8 @@
+             None => false,
+             Some(p) => {
+                 self.scrub(p);
+-                self.table[vm][slot] = None;
+                 self.owner[p] = 0;
++                self.table[vm][slot] = None;
+                 true
+             }
+         }

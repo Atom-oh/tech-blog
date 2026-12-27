@@ -1,0 +1,17 @@
+error: postcondition not satisfied
+   --> src/pages.rs:155:17
+    |
+155 |           ensures final(self).inv(), final(self).words == old(self).words,
+    |                   ^^^^^^^^^^^^^^^^^ failed this postcondition
+156 |               write_ok(old(self).world(), final(self).world(), vm, slot, off, x, ok),
+157 | /     {
+158 | |         match self.lookup(vm, slot) {
+159 | |             Some(p) if off < self.words => {
+160 | |                 self.mem[p][off] = x;
+...   |
+166 | |     }
+    | |_____- at the end of the function body
+
+verification results:: 12 verified, 1 errors
+error: aborting due to 1 previous error
+
