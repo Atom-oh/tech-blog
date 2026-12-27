@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 376" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>행동이 알림이 되기까지</title><desc>네 가지 입력이 리전의 GuardDuty detector로 들어간다. CloudTrail 관리 이벤트(버킷 설정 변경, 항상 봄), CloudTrail S3 데이터 이벤트(객체 읽기·쓰기·삭제, S3 보호를 켜야), Lambda 네트워크 로그(함수의 연결, Lambda 보호를 켜야), 새 객체의 내용 검사(파일 속 악성 코드, 버킷마다 플랜을 켜야). detector가 탐지(finding)를 만들고, EventBridge 규칙의 조건에 맞으면 SQS, SNS, Lambda로 간다. 잰 시각은 세 개다. ① 행동의 API 응답, ② 탐지의 CreatedAt, ③ 큐 도착.</desc><rect width="960" height="376" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="40.0" font-size="21" fill="#262724" font-weight="bold" text-anchor="start">행동이 알림이 되기까지</text>
+<text x="28.0" y="66.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">초록은 GuardDuty를 켜면 항상, 노랑은 따로 켜야 보는 입력</text>
+<text x="28.0" y="104.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">① 행동: API 응답을 받은 시각</text>
+<rect x="28.0" y="118.0" width="217.0" height="88.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="136.5" y="145.4" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">CloudTrail 관리 이벤트</text>
+<text x="136.5" y="167.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">버킷 설정 변경</text>
+<text x="136.5" y="190.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">항상 봄</text>
+<path d="M136.0 206.0L136.0 228.0" stroke="#5f615a" stroke-width="2.4" fill="none"/>
+<rect x="257.0" y="118.0" width="217.0" height="88.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="365.5" y="145.4" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">S3 데이터 이벤트</text>
+<text x="365.5" y="167.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">객체 읽기·쓰기·삭제</text>
+<text x="365.5" y="190.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">S3 보호를 켜야</text>
+<path d="M365.0 206.0L365.0 228.0" stroke="#5f615a" stroke-width="2.4" fill="none"/>
+<rect x="486.0" y="118.0" width="217.0" height="88.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="594.5" y="145.4" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">Lambda 네트워크 로그</text>
+<text x="594.5" y="167.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">함수의 연결</text>
+<text x="594.5" y="190.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">Lambda 보호를 켜야</text>
+<path d="M594.0 206.0L594.0 228.0" stroke="#5f615a" stroke-width="2.4" fill="none"/>
+<rect x="715.0" y="118.0" width="217.0" height="88.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="823.5" y="145.4" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">새 객체의 내용 검사</text>
+<text x="823.5" y="167.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">파일 속 악성 코드</text>
+<text x="823.5" y="190.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">버킷마다 플랜을 켜야</text>
+<path d="M823.0 206.0L823.0 228.0" stroke="#5f615a" stroke-width="2.4" fill="none"/>
+<path d="M136.0 228.0L823.0 228.0" stroke="#5f615a" stroke-width="2.4" fill="none"/>
+<path d="M136.0 228.0L136.0 244.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M136 252l-6 -10h12z" fill="#5f615a"/>
+<rect x="28.0" y="254.0" width="217.0" height="74.0" rx="10" fill="#dfe9f2" stroke="#2b5278" stroke-width="2"/>
+<text x="136.5" y="285.6" font-size="16" fill="#2b5278" font-weight="bold" text-anchor="middle">GuardDuty detector</text>
+<text x="136.5" y="308.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">리전마다 하나</text>
+<path d="M245.0 291.0L249.0 291.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M257 291l-10 -6v12z" fill="#5f615a"/>
+<rect x="257.0" y="254.0" width="217.0" height="74.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="365.5" y="285.6" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">탐지(finding)</text>
+<text x="365.5" y="308.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">CreatedAt</text>
+<path d="M474.0 291.0L478.0 291.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M486 291l-10 -6v12z" fill="#5f615a"/>
+<rect x="486.0" y="254.0" width="217.0" height="74.0" rx="10" fill="#dfe9f2" stroke="#2b5278" stroke-width="2"/>
+<text x="594.5" y="285.6" font-size="16" fill="#2b5278" font-weight="bold" text-anchor="middle">EventBridge 규칙</text>
+<text x="594.5" y="308.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">조건에 맞으면</text>
+<path d="M703.0 291.0L707.0 291.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M715 291l-10 -6v12z" fill="#5f615a"/>
+<rect x="715.0" y="254.0" width="217.0" height="74.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="823.5" y="285.6" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">SQS · SNS · Lambda</text>
+<text x="823.5" y="308.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">사람이나 자동화</text>
+<text x="365.0" y="354.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">② 탐지 생성: CreatedAt</text>
+<text x="823.0" y="354.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">③ 알림 도착: 큐에 들어온 시각</text>
+</svg>

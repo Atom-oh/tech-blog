@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 564" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>버킷 5개의 변경과 알림에 적힌 버킷</title><desc>같은 역할이 서로 다른 버킷 5개에서 같은 행동을 한 번씩 했다. 퍼블릭 액세스 차단 끄기: 탐지 5개, 새 알림 5번, 갱신 알림 0번. 서버 액세스 로깅 끄기: 탐지 1개, 새 알림 1번, 갱신 알림 1번. 로깅 끄기는 첫 탐지의 Count가 5까지 늘고 표시되는 버킷은 마지막 것으로 바뀐다. 갱신 알림은 06:00 UTC에 왔고 버킷 5만 적혀 있다. 버킷 2, 3, 4는 어느 알림에도 나오지 않았다.</desc><rect width="960" height="564" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="40.0" font-size="21" fill="#262724" font-weight="bold" text-anchor="start">버킷 5개의 변경과 알림에 적힌 버킷</text>
+<text x="28.0" y="66.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">같은 역할이 서로 다른 버킷에서 12분 간격으로 한 번씩</text>
+<text x="28.0" y="110.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">퍼블릭 액세스 차단 끄기</text>
+<text x="932.0" y="110.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="end">Policy:S3/BucketBlockPublicAccessDisabled</text>
+<rect x="28.0" y="122.0" width="168.0" height="38.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="112.0" y="146.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">버킷 1</text>
+<path d="M112.0 160.0L112.0 174.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M112 182l-6 -10h12z" fill="#5f615a"/>
+<rect x="28.0" y="184.0" width="168.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="112.0" y="207.7" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">탐지 1</text>
+<text x="112.0" y="229.4" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="middle">Count 1</text>
+<path d="M112.0 242.0L112.0 256.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M112 264l-6 -10h12z" fill="#5f615a"/>
+<rect x="28.0" y="266.0" width="168.0" height="36.0" rx="10" fill="#dfe9f2" stroke="#2b5278" stroke-width="2"/>
+<text x="112.0" y="289.6" font-size="15.5" fill="#2b5278" font-weight="bold" text-anchor="middle">새 알림</text>
+<rect x="212.0" y="122.0" width="168.0" height="38.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="296.0" y="146.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">버킷 2</text>
+<path d="M296.0 160.0L296.0 174.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M296 182l-6 -10h12z" fill="#5f615a"/>
+<rect x="212.0" y="184.0" width="168.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="296.0" y="207.7" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">탐지 2</text>
+<text x="296.0" y="229.4" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="middle">Count 1</text>
+<path d="M296.0 242.0L296.0 256.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M296 264l-6 -10h12z" fill="#5f615a"/>
+<rect x="212.0" y="266.0" width="168.0" height="36.0" rx="10" fill="#dfe9f2" stroke="#2b5278" stroke-width="2"/>
+<text x="296.0" y="289.6" font-size="15.5" fill="#2b5278" font-weight="bold" text-anchor="middle">새 알림</text>
+<rect x="396.0" y="122.0" width="168.0" height="38.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="480.0" y="146.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">버킷 3</text>
+<path d="M480.0 160.0L480.0 174.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M480 182l-6 -10h12z" fill="#5f615a"/>
+<rect x="396.0" y="184.0" width="168.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="480.0" y="207.7" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">탐지 3</text>
+<text x="480.0" y="229.4" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="middle">Count 1</text>
+<path d="M480.0 242.0L480.0 256.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M480 264l-6 -10h12z" fill="#5f615a"/>
+<rect x="396.0" y="266.0" width="168.0" height="36.0" rx="10" fill="#dfe9f2" stroke="#2b5278" stroke-width="2"/>
+<text x="480.0" y="289.6" font-size="15.5" fill="#2b5278" font-weight="bold" text-anchor="middle">새 알림</text>
+<rect x="580.0" y="122.0" width="168.0" height="38.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="664.0" y="146.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">버킷 4</text>
+<path d="M664.0 160.0L664.0 174.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M664 182l-6 -10h12z" fill="#5f615a"/>
+<rect x="580.0" y="184.0" width="168.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="664.0" y="207.7" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">탐지 4</text>
+<text x="664.0" y="229.4" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="middle">Count 1</text>
+<path d="M664.0 242.0L664.0 256.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M664 264l-6 -10h12z" fill="#5f615a"/>
+<rect x="580.0" y="266.0" width="168.0" height="36.0" rx="10" fill="#dfe9f2" stroke="#2b5278" stroke-width="2"/>
+<text x="664.0" y="289.6" font-size="15.5" fill="#2b5278" font-weight="bold" text-anchor="middle">새 알림</text>
+<rect x="764.0" y="122.0" width="168.0" height="38.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="848.0" y="146.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">버킷 5</text>
+<path d="M848.0 160.0L848.0 174.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M848 182l-6 -10h12z" fill="#5f615a"/>
+<rect x="764.0" y="184.0" width="168.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="848.0" y="207.7" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">탐지 5</text>
+<text x="848.0" y="229.4" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="middle">Count 1</text>
+<path d="M848.0 242.0L848.0 256.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M848 264l-6 -10h12z" fill="#5f615a"/>
+<rect x="764.0" y="266.0" width="168.0" height="36.0" rx="10" fill="#dfe9f2" stroke="#2b5278" stroke-width="2"/>
+<text x="848.0" y="289.6" font-size="15.5" fill="#2b5278" font-weight="bold" text-anchor="middle">새 알림</text>
+<text x="28.0" y="348.0" font-size="17.5" fill="#262724" font-weight="bold" text-anchor="start">서버 액세스 로깅 끄기</text>
+<text x="932.0" y="348.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="end">Stealth:S3/ServerAccessLoggingDisabled</text>
+<rect x="28.0" y="360.0" width="168.0" height="38.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="112.0" y="384.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">버킷 1</text>
+<path d="M112.0 398.0L112.0 412.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M112 420l-6 -10h12z" fill="#5f615a"/>
+<path d="M112.0 480.0L112.0 494.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M112 502l-6 -10h12z" fill="#5f615a"/>
+<rect x="28.0" y="504.0" width="168.0" height="36.0" rx="10" fill="#dfe9f2" stroke="#2b5278" stroke-width="2"/>
+<text x="112.0" y="527.6" font-size="15.5" fill="#2b5278" font-weight="bold" text-anchor="middle">새 알림</text>
+<rect x="212.0" y="360.0" width="168.0" height="38.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="296.0" y="384.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">버킷 2</text>
+<path d="M296.0 398.0L296.0 412.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M296 420l-6 -10h12z" fill="#5f615a"/>
+<rect x="212.0" y="504.0" width="168.0" height="36.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="296.0" y="527.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">알림에 없음</text>
+<rect x="396.0" y="360.0" width="168.0" height="38.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="480.0" y="384.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">버킷 3</text>
+<path d="M480.0 398.0L480.0 412.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M480 420l-6 -10h12z" fill="#5f615a"/>
+<rect x="396.0" y="504.0" width="168.0" height="36.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="480.0" y="527.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">알림에 없음</text>
+<rect x="580.0" y="360.0" width="168.0" height="38.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="664.0" y="384.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">버킷 4</text>
+<path d="M664.0 398.0L664.0 412.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M664 420l-6 -10h12z" fill="#5f615a"/>
+<rect x="580.0" y="504.0" width="168.0" height="36.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="664.0" y="527.6" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">알림에 없음</text>
+<rect x="764.0" y="360.0" width="168.0" height="38.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="848.0" y="384.6" font-size="15.5" fill="#5f615a" font-weight="bold" text-anchor="middle">버킷 5</text>
+<path d="M848.0 398.0L848.0 412.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M848 420l-6 -10h12z" fill="#5f615a"/>
+<path d="M848.0 480.0L848.0 494.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M848 502l-6 -10h12z" fill="#5f615a"/>
+<rect x="764.0" y="504.0" width="168.0" height="36.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="848.0" y="527.6" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">갱신 알림(06:00)</text>
+<rect x="28.0" y="422.0" width="904.0" height="58.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="480.0" y="445.6" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">탐지 1개: Count 1 → 5</text>
+<text x="480.0" y="468.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">표시되는 버킷은 마지막 버킷으로 바뀜</text>
+</svg>

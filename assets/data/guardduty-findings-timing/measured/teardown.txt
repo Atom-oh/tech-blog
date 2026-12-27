@@ -1,0 +1,20 @@
+2026-12-27T07:07:44 archived 13 of 13 open findings (only ours)
+2026-12-27T07:17:07 threat list gone: True
+2026-12-27T07:17:22 plans left: 0
+2026-12-27T07:17:23 rule gone re-15-gd-all True
+2026-12-27T07:17:24 rule gone re-15-gd-sev4 True
+2026-12-27T07:17:25 rule gone re-15-gd-scan True
+2026-12-27T07:17:26 queue gone all True
+2026-12-27T07:17:26 queue gone sev4 True
+2026-12-27T07:17:27 queue gone scan True
+2026-12-27T07:17:28 function gone True
+2026-12-27T07:17:30 role gone re-15-gd-actor True
+2026-12-27T07:17:31 role gone re-15-gd-reader-1 True
+2026-12-27T07:17:32 role gone re-15-gd-reader-2 True
+2026-12-27T07:17:35 role gone re-15-gd-reader-3 True
+2026-12-27T07:17:36 role gone re-15-gd-reader-4 True
+2026-12-27T07:17:37 role gone re-15-gd-reader-5 True
+2026-12-27T07:17:40 role gone re-15-gd-scan True
+2026-12-27T07:17:41 role gone re-15-gd-fn True
+2026-12-27T07:18:37 buckets gone: 31/31
+2026-12-27T07:18:37 detector settings unchanged: True

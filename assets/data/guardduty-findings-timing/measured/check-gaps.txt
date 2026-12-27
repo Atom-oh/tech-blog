@@ -1,0 +1,17 @@
+켜짐     detector  이미 나온 탐지의 갱신 알림 주기 SIX_HOURS
+켜짐     CloudTrail 관리 이벤트
+켜짐     DNS 로그(EC2)
+켜짐     VPC 흐름 로그(EC2)
+켜짐     S3 보호
+켜짐     EKS 감사 로그
+켜짐     EC2 악성 코드 검사
+켜짐     RDS 로그인
+꺼짐     AI 보호
+켜짐     Lambda 네트워크
+켜짐     런타임 모니터링
+참고     S3 악성 코드 검사를 켠 버킷 5개
+켜짐     버킷 re-15-gd-scan-1
+빈틈     버킷 re-15-gd-noscan-1  올라오는 파일을 검사하지 않음
+켜짐     알림 규칙 re-15-gd-all  Low, Medium, High, Critical
+켜짐     알림 규칙 re-15-gd-sev4  Medium, High, Critical
+exit=10

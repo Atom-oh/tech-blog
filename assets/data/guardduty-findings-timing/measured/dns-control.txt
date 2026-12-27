@@ -1,0 +1,2 @@
+aws.amazon.com ['resolved', 'resolved', 'resolved']
+no-such-name.example.com ['OSError', 'OSError', 'OSError']

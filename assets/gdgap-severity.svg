@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 290" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>심각도 4 이상 규칙이 거르는 탐지</title><desc>같은 탐지를 두 규칙에 연결했다. 모든 탐지를 받는 규칙에는 세 유형이 모두 왔다. 심각도 4 이상만 받는 규칙에는 퍼블릭 액세스 차단 끄기(2.0 Low) 오지 않음, 로깅 끄기(2.0 Low) 오지 않음, EICAR 업로드(8.0 High) 옴.</desc><rect width="960" height="290" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="40.0" font-size="21" fill="#262724" font-weight="bold" text-anchor="start">심각도 4 이상 규칙이 거르는 탐지</text>
+<text x="28.0" y="66.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">같은 탐지를 두 EventBridge 규칙에 연결한 결과</text>
+<text x="640.0" y="100.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">모든 탐지</text>
+<text x="836.0" y="100.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">severity ≥ 4</text>
+<rect x="20.0" y="112.0" width="920.0" height="50.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="143.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="start">퍼블릭 액세스 차단 끄기</text>
+<text x="420.0" y="143.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">2.0 Low</text>
+<rect x="552.0" y="119.0" width="176.0" height="36.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="640.0" y="142.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">알림 옴</text>
+<rect x="748.0" y="119.0" width="176.0" height="36.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="836.0" y="142.8" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">오지 않음</text>
+<rect x="20.0" y="168.0" width="920.0" height="50.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="199.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="start">로깅 끄기</text>
+<text x="420.0" y="199.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">2.0 Low</text>
+<rect x="552.0" y="175.0" width="176.0" height="36.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="640.0" y="198.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">알림 옴</text>
+<rect x="748.0" y="175.0" width="176.0" height="36.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="836.0" y="198.8" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">오지 않음</text>
+<rect x="20.0" y="224.0" width="920.0" height="50.0" rx="8" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="34.0" y="255.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="start">EICAR 업로드</text>
+<text x="420.0" y="255.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">8.0 High</text>
+<rect x="552.0" y="231.0" width="176.0" height="36.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="640.0" y="254.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">알림 옴</text>
+<rect x="748.0" y="231.0" width="176.0" height="36.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="836.0" y="254.8" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">알림 옴</text>
+</svg>

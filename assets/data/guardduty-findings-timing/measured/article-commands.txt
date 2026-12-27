@@ -1,0 +1,7 @@
+0
+sample requested 06:15:10
+received 06:15:15
+"[us-east-2] Policy:S3/BucketBlockPublicAccessDisabled / severity 2 / count 2 / Amazon S3 Block Public Access was disabled for the S3 bucket GeneratedFindingS3Bucket."
+"[us-east-2] Policy:S3/BucketBlockPublicAccessDisabled / severity 2 / count 2 / Amazon S3 Block Public Access was disabled for the S3 bucket GeneratedFindingS3Bucket."
+ResourceNotFoundException
+NotFound
