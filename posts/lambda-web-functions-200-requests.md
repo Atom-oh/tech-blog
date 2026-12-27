@@ -77,7 +77,7 @@ app.listen(Number(port), host);
 
 ### 실험에 쓴 설정
 
-환경 하나의 설정(메모리, 제한 시간, 동시 요청 상한)은 **리비전**(코드와 설정의 묶음)에, 입구와 전체 규모의 설정(인증, `maxEnvironments`)은 **엔드포인트**에 붙습니다. [템플릿](/assets/data/lambda-web-functions-200-requests/template.yaml)에서 결과에 영향을 주는 부분만 옮기면 이렇습니다.
+환경 하나의 설정(제한 시간, 동시 요청 상한)은 **리비전**(코드와 설정의 묶음)에, 입구와 전체 규모의 설정(인증, `maxEnvironments`)은 **엔드포인트**에 붙습니다. [템플릿](/assets/data/lambda-web-functions-200-requests/template.yaml)에서 결과에 영향을 주는 부분만 옮기면 이렇습니다.
 
 ```yaml
   # Revision

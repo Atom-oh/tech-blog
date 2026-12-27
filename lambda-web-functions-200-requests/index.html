@@ -111,7 +111,7 @@ app.listen(Number(port), host);
 <div class="callout warn"><strong>공개 엔드포인트를 만들지 마세요</strong><code>aws lambda-web deploy</code> 명령은 편하지만, 인증 방식을 따로 적지 않으면 누구나 부를 수 있는 <code>ApplicationManaged</code> 엔드포인트를 만듭니다. 이 글의 샘플은 <code>IamAuth</code> 엔드포인트 앞에 CloudFront를 두고, 그 배포의 요청만 받게 했습니다. 앱도 토큰을 한 번 더 확인합니다. CloudFront를 건너뛰고 직접 부르면 403, 토큰이 없으면 401이 나왔습니다. <a href="../assets/data/lambda-web-functions-200-requests/template.yaml">템플릿</a>은 실험용입니다. 내 앱에 쓰려면 <code>AllowedMethods</code>에 POST 등을 더하고, 브라우저가 보내는 <code>Authorization</code> 헤더를 쓴다면 그 헤더를 넣은 캐시 정책을 새로 만들어 바꾸고(<a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-lambda-web.html">문서</a>, 이 글에서는 시험하지 않음), 로그 수준을 <code>INFO</code>로 바꾸세요.</div>
 
 <h3>실험에 쓴 설정</h3>
-<p>환경 하나의 설정(메모리, 제한 시간, 동시 요청 상한)은 <strong>리비전</strong>(코드와 설정의 묶음)에, 입구와 전체 규모의 설정(인증, <code>maxEnvironments</code>)은 <strong>엔드포인트</strong>에 붙습니다. <a href="../assets/data/lambda-web-functions-200-requests/template.yaml">템플릿</a>에서 결과에 영향을 주는 부분만 옮기면 이렇습니다.</p>
+<p>환경 하나의 설정(제한 시간, 동시 요청 상한)은 <strong>리비전</strong>(코드와 설정의 묶음)에, 입구와 전체 규모의 설정(인증, <code>maxEnvironments</code>)은 <strong>엔드포인트</strong>에 붙습니다. <a href="../assets/data/lambda-web-functions-200-requests/template.yaml">템플릿</a>에서 결과에 영향을 주는 부분만 옮기면 이렇습니다.</p>
 <pre><code class="language-yaml">  # Revision
       ServiceConfig:
         TimeoutSeconds: 120                 # default 30 would cut the 90-second streams
