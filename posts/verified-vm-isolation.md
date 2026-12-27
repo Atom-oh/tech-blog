@@ -10,7 +10,7 @@ tags: aws, ec2, security, isolation, rust, reinvent
 
 <p class="lead">아파트 열쇠를 만 번 돌려 보고 "옆집은 안 열린다"고 말하는 것과, 어떤 열쇠로도 열릴 수 없음을 설계도에서 보이는 것은 다릅니다. AWS는 VM 사이의 벽을 뒤의 방법, 곧 <strong>수학적 증명</strong>으로 확인했다고 말합니다. 그럼 이제 안심해도 될까요? 설계도가 실제 문과 다르거나, 창문이 설계도에 없다면요? 작은 모형을 직접 증명해 보고, 증명이 막는 것과 못 막는 것을 나눠 봤습니다.</p>
 
-<div class="callout"><strong>먼저 결론: 증명은 "적어 둔 약속"을 "그려 둔 모형" 안에서 지킵니다</strong>일부러 심은 결함 10개를 증명 도구는 모두 거부했습니다. 무작위 시험 두 가지는 10억 번씩 움직여도 각각 3개와 1개를 놓쳤습니다. 그런데 <b>비밀이 새는 코드 3개도 같은 증명 도구를 통과했습니다.</b>(하나는 엄격한 옵션을 켜면 걸립니다.) 약속을 빠뜨렸거나, 믿은 부품이 틀렸거나, 새는 길이 모형에 없었습니다. 그러니 "증명됐다"는 말을 들으면 <strong>무엇을, 무엇을 믿고, 어디까지</strong>인지 물어야 합니다. 물을 것은 <a href="#ask">8장</a>에 모았습니다.</div>
+<div class="callout"><strong>먼저 결론: 증명은 "적어 둔 약속"을 "그려 둔 모형" 안에서만 보장합니다</strong>일부러 심은 결함 10개를 증명 도구는 모두 거부했습니다. 무작위 시험 두 가지는 동작을 10억 번씩 시켜도 각각 3개와 1개를 놓쳤습니다. 그런데 <b>비밀이 새는 코드 3개도 같은 증명 도구를 통과했습니다.</b> 하나는 엄격한 옵션을 켜야 걸렸고, 둘은 그래도 통과했습니다. 약속을 빠뜨렸거나, 믿은 부품이 틀렸거나, 새는 길이 모형에 없었습니다. 그러니 "증명됐다"는 말을 들으면 <strong>무엇을, 무엇을 믿고, 어디까지</strong>인지 물어야 합니다. 물을 것은 <a href="#ask">8장</a>에 모았습니다.</div>
 
 <nav class="toc" markdown="1">
 
@@ -39,7 +39,7 @@ tags: aws, ec2, security, isolation, rust, reinvent
   <figcaption>시험은 돌려 본 칸만, 증명은 모든 칸을 다룹니다. 대신 증명은 설계도를 믿습니다. <a href="/assets/proof-keys.svg">데스크톱 그림 확대</a> · <a href="/assets/proof-keys-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-먼저 말을 맞춥니다.
+먼저 용어를 정리합니다.
 
 - **시험(테스트)**: 실제로 실행해 보고 답이 맞는지 보는 것. 실행한 경우만 확인됩니다
 - **명세**: 지켜야 할 약속을 정확하게 적은 것. "새 페이지는 모두 0이다"
@@ -50,9 +50,9 @@ tags: aws, ec2, security, isolation, rust, reinvent
 
 <h2 id="engine">2. Nitro Isolation Engine이 하는 일</h2>
 
-VM은 서버 한 대를 여럿이 나눠 쓰는 가상 컴퓨터이고, 하이퍼바이저는 그 사이의 벽을 세우는 프로그램입니다. [컨테이너](https://docs.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel)와 VM의 차이는 [앞 글](/ai-code-isolation-microvm-nitro/)에서 다뤘습니다.
+Nitro는 EC2 서버의 바탕이 되는 AWS의 가상화 시스템입니다. VM은 서버 한 대를 여럿이 나눠 쓰는 가상 컴퓨터이고, 하이퍼바이저는 그 사이의 벽을 세우는 프로그램입니다. [컨테이너](https://docs.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel)와 VM의 차이는 [앞 글](/ai-code-isolation-microvm-nitro/)에서 다뤘습니다.
 
-**Nitro Isolation Engine**은 하이퍼바이저에서 벽을 세우는 부분만 떼어 낸 작은 Rust 프로그램입니다. 나머지 하이퍼바이저는 VM의 메모리를 직접 만지지 못하고 이 엔진에 부탁해야 합니다. 2025년 re:Invent에서 처음 공개됐고, 2026년 6월 11일부터 [모든 Graviton5 인스턴스에 정식 제공](https://aws.amazon.com/blogs/compute/aws-nitro-isolation-engine-formally-verifying-the-hypervisor-in-the-aws-nitro-system/)됩니다. Amazon Science 글에 따르면 [늘 켜져 있는 기능](https://www.amazon.science/blog/ec2s-formally-verified-isolation-engine-provides-mathematical-assurance-of-virtual-machine-isolation)입니다. 작게 떼어 낸 까닭도 증명입니다. 백서는 원래 하이퍼바이저가 전부 증명하기에는 너무 크다고 설명합니다.
+**Nitro Isolation Engine**은 하이퍼바이저에서 벽을 세우는 부분만 떼어 낸 작은 Rust 프로그램입니다. 나머지 하이퍼바이저는 VM의 메모리를 직접 만지지 못하고 이 엔진에 부탁해야 합니다. 2025년 re:Invent(AWS의 연례 행사)에서 처음 공개됐고, 2026년 6월 11일부터 [모든 Graviton5 인스턴스에 정식 제공](https://aws.amazon.com/blogs/compute/aws-nitro-isolation-engine-formally-verifying-the-hypervisor-in-the-aws-nitro-system/)됩니다. Graviton5는 AWS가 만든 Arm CPU입니다. Amazon Science 글에 따르면 [늘 켜져 있는 기능](https://www.amazon.science/blog/ec2s-formally-verified-isolation-engine-provides-mathematical-assurance-of-virtual-machine-isolation)입니다. 작게 떼어 낸 까닭도 증명입니다. 백서는 원래 하이퍼바이저가 전부 증명하기에는 너무 크다고 설명합니다.
 
 증명의 크기는 자료마다 다릅니다. 시점이 다르기 때문입니다.
 
@@ -94,7 +94,7 @@ if ok {
 
 ### 도구를 고른 이유
 
-[Verus](https://github.com/verus-lang/verus)를 썼습니다. Rust 코드 옆에 약속을 적으면 어기는 경우가 없는지 자동으로 따집니다. 압축 파일 하나로 설치되고 arm64와 x86용이 모두 있습니다.
+[Verus](https://github.com/verus-lang/verus)를 썼습니다. Rust 코드 옆에 약속을 적으면 어기는 경우가 없는지 자동으로 따집니다. arm64와 x86용 실행 파일이 모두 있고, 정해진 버전의 Rust와 함께 Docker 이미지 하나에 담기 쉽습니다.
 
 엔진을 증명한 도구는 **Isabelle/HOL**입니다. 사람이 쓴 증명을 한 단계씩 검사하는 프로그램입니다. 둘은 이렇게 다릅니다.
 
@@ -109,7 +109,7 @@ if ok {
 
 <h2 id="run">4. 직접 돌려 보는 증명</h2>
 
-Docker만 있으면 됩니다. AWS 계정은 필요 없습니다.
+git과 Docker만 있으면 됩니다. 이미지는 약 1GB입니다. AWS 계정은 필요 없습니다.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/Atom-oh/tech-blog
@@ -189,7 +189,7 @@ $ /tmp/bug9 witness 9        # 256번 쓰고 돌려준 뒤 다른 VM이 받는�
 $ patch -R -p1 < variants/09-bug.patch
 ```
 
-**시험이 게을렀던 것 아니냐**고 물을 수 있고, 반쯤 맞습니다. 이 시험은 200번 움직이면 새 판을 시작하므로 256번 쓰기에 닿을 수 없습니다. 한 판을 5,000번으로 늘려 시드 5개로 5,000만 번씩 더 돌려도 못 잡았습니다. 그 전에 페이지를 돌려주기 때문입니다. 반대로 결함을 아는 사람이 "256번 쓰기"를 넣으면 바로 잡힙니다. 시험은 **누군가 떠올린 곳**까지 가고, 증명은 적어 둔 약속을 어기는 한, 떠올리지 못한 곳에서도 멈춥니다. `wrapping_add`를 255에서 멈추는 `saturating_add`로 고치자 증명도 통과했습니다.
+**시험이 게을렀던 것 아니냐**고 물을 수 있고, 반쯤 맞습니다. 이 시험은 동작 200번마다 새 판을 시작하므로 256번 쓰기에 닿을 수 없습니다. 한 판을 5,000번으로 늘려 시드 5개로 5,000만 번씩 더 돌려도 못 잡았습니다. 그 전에 페이지를 돌려주기 때문입니다. 반대로 결함을 아는 사람이 "256번 쓰기"를 넣으면 바로 잡힙니다. 시험은 **사람이 정한 범위** 안만 보고, 증명은 적어 둔 약속을 어기는 경우라면 그 범위 밖에서도 멈춥니다. `wrapping_add`를 255에서 멈추는 `saturating_add`로 고치자 증명도 통과했습니다.
 
 ### 증명 실패가 곧 결함은 아니다
 
@@ -207,7 +207,7 @@ $ patch -R -p1 < variants/09-bug.patch
 <figure class="diagram" id="fig-gaps">
   <a href="/assets/proof-gaps.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/proof-gaps-mobile.svg" width="360" height="1000">
-    <img class="proof-figure" src="/assets/proof-gaps.svg" width="960" height="406" loading="lazy" alt="증명을 통과했는데 비밀이 새는 세 경우. A 명세에 없다: 페이지가 지워져 있다는 약속을 명세에서 빼니 VM B가 비밀을 전부 읽었다. 무작위 시험은 잡는다. B 믿은 것이 틀렸다: 16칸을 지운다고 믿은 명령이 8칸만 지워 VM B가 절반을 읽었다. 무작위 시험은 페이지가 8칸 이하라 놓쳤다. C 모형에 없다: 쓴 적 없는 페이지의 지우기를 건너뛰니 정리 시간이 0.7과 51.7마이크로초로 갈려 비밀 1비트를 24,999/25,000번 맞혔다. 무작위 시험은 잡지 못했다.">
+    <img class="proof-figure" src="/assets/proof-gaps.svg" width="960" height="406" loading="lazy" alt="증명을 통과했는데 비밀이 새는 세 경우. A 명세에 없다: 페이지가 지워져 있다는 약속을 명세에서 빼니 VM B가 비밀을 전부 읽었다. 무작위 시험은 잡는다. B 믿은 것이 틀렸다: 16칸을 지운다고 믿은 명령이 8칸만 지워 VM B가 절반을 읽었다. 무작위 시험은 페이지가 8칸 이하라 놓쳤다. B는 기본 옵션에서만 통과한다. C 모형에 없다: 쓴 적 없는 페이지의 지우기를 건너뛰니 정리 시간이 0.7과 51.7마이크로초로 갈려 비밀 1비트를 24,999/25,000번 맞혔다. 무작위 시험은 잡지 못했다.">
   </picture></a>
   <figcaption>세 코드는 서로 다른 이유로 샙니다. 빨간 칸은 VM B가 새 페이지에서 읽은 내용(A, B)과 정리에 걸린 시간(C)입니다. <a href="/assets/proof-gaps.svg">데스크톱 그림 확대</a> · <a href="/assets/proof-gaps-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -226,8 +226,6 @@ VM 1이 읽은 내용: VM0-secret-key-0123456789-abcdef
 $ patch -R -p1 < variants/A-spec-gap.patch
 ```
 
-B와 C도 패치와 실행 파일의 이름만 `B-wrong-trust`, `C-skip-clean`으로 바꿔 같은 방법으로 만듭니다.
-
 증명 도구는 속지 않았습니다. **부탁받은 것을 정확히 확인했을 뿐입니다.** 여기서는 제가 일부러 뺐지만, 실제로는 아무도 떠올리지 못해 빠집니다. 4장과 5장의 "모두 통과"도 제가 적은 약속까지만 뜻합니다.
 
 ### B. 믿은 부품이 틀렸다
@@ -235,16 +233,22 @@ B와 C도 패치와 실행 파일의 이름만 `B-wrong-trust`, `C-skip-clean`�
 "한 번에 16칸을 지우는 하드웨어 명령"이 있다고 하고, 그 부분은 안을 보지 말고 **믿으라**고 표시했습니다(`external_body`). 실제로는 8칸만 지우게 만들었습니다.
 
 ```text
+$ patch -p1 < variants/B-wrong-trust.patch
+$ verus --compile src/main.rs -C opt-level=3 -o /tmp/B-wrong-trust
+verification results:: 13 verified, 0 errors
 $ /tmp/B-wrong-trust peek
+VM 1이 새 페이지를 받음: true
 VM 1이 읽은 내용: ........et-key-0........9-abcdef
 
 $ verus --no-cheating src/main.rs
 error: `external_body`/`assume_specification` not allowed with `--no-cheating`
+...
+$ patch -R -p1 < variants/B-wrong-trust.patch
 ```
 
 모든 증명은 어딘가에서 멈추고 "여기부터는 믿는다"고 합니다. 컴파일러와 CPU가 대표적입니다. `--no-cheating`은 코드 안의 믿는 곳을 찾아 주지만, Verus 자체나 CPU를 의심해 주지는 않습니다.
 
-**여기서 제 예상이 틀렸습니다.** 실제로 실행하는 무작위 시험이라면 B를 잡을 줄 알았는데 두 가지 모두 10억 번을 통과했습니다. 시험의 페이지가 8칸 이하라 16칸짜리 명령을 한 번도 부르지 않은 것입니다. 페이지를 32칸으로 키우자 시드 5개 모두 141번째 동작 안에 잡았습니다. 시험은 증명이 믿고 넘어간 곳을 메워 주지만, **실제와 같은 크기로 돌릴 때만** 그렇습니다.
+**여기서 제 예상이 틀렸습니다.** 실제로 실행하는 무작위 시험이라면 B를 잡을 줄 알았는데 두 가지 모두 10억 번을 통과했습니다. 시험의 페이지가 8칸 이하라 16칸짜리 명령을 한 번도 부르지 않은 것입니다. 페이지를 32칸으로 키우자 시드 5개 모두 141번째 동작 안에 잡았습니다. 시험은 증명이 믿고 넘어간 곳을 메워 주지만, **그 부분이 실제로 불리도록 돌릴 때만** 그렇습니다.
 
 ### C. 새는 길이 모형에 없다
 
@@ -253,13 +257,17 @@ error: `external_body`/`assume_specification` not allowed with `--no-cheating`
 하지만 **걸린 시간**이 다릅니다. 먼저 답을 아는 1,000번으로 기준 시간을 정하고, 다음 1,000번을 시간만 보고 맞힙니다.
 
 ```text
+$ patch -p1 < variants/C-skip-clean.patch
+$ verus --no-cheating --compile src/main.rs -C opt-level=3 -o /tmp/C-skip-clean
+verification results:: 13 verified, 0 errors
 $ /tmp/C-skip-clean timing 1
-seed=1 안 씀=0.7us 씀=93.9us 맞힘=1000/1000
+seed=1 안 씀=0.7us 씀=92.5us 맞힘=1000/1000
 $ /tmp/ok timing 1            # 4장에서 만든 정상 코드
-seed=1 안 씀=52.2us 씀=52.3us 맞힘=506/1000
+seed=1 안 씀=52.4us 씀=52.5us 맞힘=498/1000
+$ patch -R -p1 < variants/C-skip-clean.patch
 ```
 
-시드를 25개로 늘린 결과입니다.
+걸린 시간은 잴 때마다 달라서, 쓴 경우가 대개 52µs쯤이지만 가끔 이렇게 90µs를 넘었습니다. 그래도 0.7µs와는 뚜렷이 갈립니다. 시드를 25개로 늘린 결과입니다.
 
 <figure class="diagram" id="fig-timing">
   <a href="/assets/proof-timing.svg"><picture>
@@ -283,7 +291,7 @@ seed=1 안 씀=52.2us 씀=52.3us 맞힘=506/1000
 <figure class="diagram" id="fig-scope">
   <a href="/assets/proof-scope.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/proof-scope-mobile.svg" width="360" height="590">
-    <img class="proof-figure" src="/assets/proof-scope.svg" width="960" height="442" loading="lazy" alt="AWS 문서를 정리한 그림. 증명한 것: VM 만들기와 설정, vCPU 관리, 메모리 관리에서 기밀성과 무결성, 명세대로 동작, 실행 오류 없음, 메모리 안전. 믿는 것: Rust 컴파일러, CPU, 부트로더와 펌웨어, 증명 도구, 손으로 옮긴 모형이 실제 코드와 같다는 것. 아직 증명하지 않은 것: 장치(I/O) 관리, 가상 인터럽트, 실행 중 업데이트와 이동, 여러 CPU의 동시 실행(잠금 장치만 따로 증명). 모형에 없는 것: 캐시, 분기 예측, 추측 실행의 통로로, 설계로 막는다.">
+    <img class="proof-figure" src="/assets/proof-scope.svg" width="960" height="442" loading="lazy" alt="AWS 문서를 정리한 그림. 증명한 것: VM 만들기와 설정, vCPU 관리, 메모리 관리에서 기밀성과 무결성, 명세대로 동작, 실행 오류 없음, 메모리 안전. 믿는 것: Rust 컴파일러, CPU, 부트로더와 펌웨어, 증명 도구, 손으로 옮긴 모형과 줄여 그린 페이지 테이블이 실제와 같다는 것. 아직 증명하지 않은 것: 장치(I/O) 관리, 가상 인터럽트, 실행 중 업데이트와 이동, 여러 CPU의 동시 실행(잠금 장치만 따로 증명). 모형에 없는 것: 캐시, 분기 예측, 추측 실행의 통로로, 설계로 막는다.">
   </picture></a>
   <figcaption>백서가 "계속 고쳐 가는 문서"라고 밝힌 만큼 범위는 바뀔 수 있습니다. 2026년 12월 27일에 확인했습니다. <a href="/assets/proof-scope.svg">데스크톱 그림 확대</a> · <a href="/assets/proof-scope-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -291,7 +299,7 @@ seed=1 안 씀=52.2us 씀=52.3us 맞힘=506/1000
 | 6장의 빈틈 | 엔진의 문서가 말하는 것 | 메우는 방법(문서) |
 |---|---|---|
 | **A. 약속** | 명세가 실제로 바라는 것과 같다고 가정. 넘겨도 되는 정보를 너무 넓게 적으면 증명은 되지만 보장이 약해짐 | 개발팀과 검증팀이 같은 명세 문서를 쓰고, 넘겨도 되는 정보를 하나씩 적음 |
-| **B. 믿는 것** | Rust 컴파일러, Graviton5 하드웨어, 부트로더와 펌웨어(서버를 켜고 부품을 움직이는 프로그램), Isabelle의 핵심과 실행 환경. Rust를 µRust로 옮기는 일은 사람이 함 | 컴파일러와 옮긴 모형은 실제 실행 파일의 기록을 모형에 다시 넣어 견주는 시험으로 보완. 부트로더와 펌웨어, 하드웨어는 옳다고 가정. Isabelle은 작은 검사 핵심과 약 40년의 사용 이력이 근거 |
+| **B. 믿는 것** | Rust 컴파일러, Graviton5 하드웨어, 부트로더와 펌웨어(서버를 켜고 부품을 움직이는 프로그램), Isabelle의 핵심과 실행 환경. Rust를 µRust로 옮기는 일은 사람이 함. 메모리 주소표(페이지 테이블)의 비트 단위 배치는 모형에서 줄여 그림 | 컴파일러와 옮긴 모형은 실제 실행 파일의 기록을 모형에 다시 넣어 견주는 시험으로 보완. 이 시험은 하드웨어 동작에 대한 가정도 일부 확인함. 부트로더와 펌웨어는 옳다고 가정. Isabelle은 작은 검사 핵심과 약 40년의 사용 이력이 근거 |
 | **C. 모형 밖** | 캐시, 분기 예측, 추측 실행(CPU가 다음 일을 짐작해 미리 해 두는 것)은 모형에 없음. 이 통로로 새는 것은 증명이 다루지 않음 | 평소에는 비밀을 엔진의 주소 공간에서 빼 두기(그 VM을 위해 실행하는 짧은 순간은 예외), L1 캐시(CPU 코어에 붙은 작은 기억 장치)를 다른 VM과 함께 쓰지 않기 등 설계로 막음 |
 | **범위** | VM 만들기와 설정, vCPU 관리, 메모리 관리까지. 메모리 접근 오류 같은 중단 처리는 일부만. 장치 관리, 가상 인터럽트, 실행 중 업데이트와 이동은 아직. 여러 CPU의 동시 실행은 모형에 없음 | 일반 시험, 잠금 규칙. 잠금 장치는 Iris와 Verus로 따로 증명 |
 
@@ -315,7 +323,7 @@ B의 메우는 방법이 눈에 띕니다. 33만 줄을 증명하고도 **실제
 5. **증명한 코드가 지금 도는 그 코드인가?** 버전이 바뀌면 증명도 다시 했는지, 실물을 시험하는지
 6. **누가 다시 확인할 수 있나?** 코드와 증명을 밖에서 검토할 수 있는지
 
-엔진에 5번과 6번을 물으면 이렇습니다. 백서는 서버가 켜질 때 검증된 버전이 올라왔는지 AWS가 원격으로 확인한다고 설명합니다. 소스 코드와 증명은 제3자가 검토할 수 있게 **할 계획**이라고 [2026년 6월에 밝혔고](https://aws.amazon.com/blogs/compute/aws-nitro-isolation-engine-formally-verifying-the-hypervisor-in-the-aws-nitro-system/), 그 뒤 공개됐는지는 확인하지 못했습니다. 증명에 쓴 도구 묶음 [AutoCorrode](https://github.com/awslabs/AutoCorrode)는 공개돼 있습니다.
+엔진에 5번과 6번을 물으면 이렇습니다. 백서는 서버가 켜질 때 검증된 버전이 올라왔는지 AWS가 원격으로 확인한다고 설명합니다. 새 기능을 넣을 때도 증명을 유지하겠다고 했지만, 배포할 때마다 다시 증명하는지는 문서에서 찾지 못했습니다. 소스 코드와 증명은 제3자가 검토할 수 있게 **할 계획**이라고 [2026년 6월에 밝혔고](https://aws.amazon.com/blogs/compute/aws-nitro-isolation-engine-formally-verifying-the-hypervisor-in-the-aws-nitro-system/), 그 뒤 공개됐는지는 확인하지 못했습니다. 증명에 쓴 도구 묶음 [AutoCorrode](https://github.com/awslabs/AutoCorrode)는 공개돼 있습니다.
 
 답이 모두 "예"일 필요는 없습니다. **빈칸을 스스로 적어 둔 증명이 "완벽하다"고만 말하는 증명보다 믿을 만합니다.**
 

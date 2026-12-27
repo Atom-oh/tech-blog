@@ -35,6 +35,8 @@ python3 check_annotations.py /tmp/v                   # 결함 패치가 약속�
 ./leaks.sh /tmp/v                                     # 재현 순서, 통과했는데 새는 경우
 ./timing.sh /tmp/v 25                                 # 시간으로 비밀 1비트 맞히기
 JOBS=4 ./fuzz-all.sh /tmp/v 200000000 5 01-bug 02-bug 03-bug 04-bug 05-bug 06-bug 07-bug 08-bug 09-bug 10-bug base
+/tmp/v/bin/B-wrong-trust uniform32 1 20000000         # 32칸 페이지 시험. 시드는 1~5
+/tmp/v/bin/09-bug long 1 50000000                     # 한 판이 5,000번인 시험. 시드는 1~5
 ```
 
 끝나면 `docker rmi page-proof`로 지웁니다.
@@ -55,5 +57,5 @@ JOBS=4 ./fuzz-all.sh /tmp/v 200000000 5 01-bug 02-bug 03-bug 04-bug 05-bug 06-bu
 | `measured/fuzz.tsv`, `fuzz-fixed.tsv` | 무작위 시험(시드마다 2억 번). 고친 짝은 시드 1개 |
 | `measured/fuzz-32words.tsv`, `fuzz-long.tsv` | 계획에 없던 추가 시험 |
 | `measured/leaks.txt`, `timing.txt`, `timing-first.txt` | 새는 경우와 시간. `first`는 처음에 잰 시드 5개 |
-| `measured/article-commands.txt` | 본문의 명령을 새로 만든 이미지에서 그대로 실행한 기록. `git clone` 단계는 글이 공개된 뒤에야 할 수 있어 같은 파일을 복사해 실행했다 |
+| `measured/article-commands.txt` | 본문의 명령을 차례대로 뽑아 새 컨테이너에서 실행한 기록. 끝에 확인 문제 2와 3의 명령이 있다. `git clone` 단계는 글이 공개된 뒤에야 할 수 있어 같은 파일을 복사해 실행했다 |
 | `measured/annotations.txt` | 약속 비교 결과. `A-spec-gap`은 일부러 약속을 뺀 것 |
