@@ -88,7 +88,11 @@ class Main(unittest.TestCase):
 
     def test_partial_template_is_not_skipped(self):
         for template, code in (({"HttpTokens": "required"}, 30), ({"HttpPutResponseHopLimit": 1}, 30), ({"HttpPutResponseHopLimit": 2}, 10), ({"HttpTokens": "optional"}, 10)):
-            self.assertEqual(self.go(options("required", 1), template)[0], code, template)
+            got, out = self.go(options("required", 1), template)
+            self.assertEqual(got, code, template)
+            if code == 30:   # 안내대로 적으면 모름이 풀려야 한다
+                self.assertIn("HttpTokens=required와 HttpPutResponseHopLimit=1을 모두", out)
+        self.assertEqual(self.go(options("required", 1), {"HttpTokens": "required", "HttpPutResponseHopLimit": 1})[0], 0)
 
 
 if __name__ == "__main__":

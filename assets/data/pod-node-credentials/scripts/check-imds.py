@@ -36,9 +36,9 @@ def judge_group(ami, template):
     if template is None:
         if (ami or "").startswith("AL2023_"): return "막힘", "시작 템플릿 없음. AL2023의 문서 기본값은 IMDSv2 필수, hop limit 1"
         return "모름", f"시작 템플릿 없음. {ami or '이 AMI'}의 기본값은 문서에서 확인하지 못함"
-    o = template.get("MetadataOptions", {})
-    if any(o.get(k) for k in ("HttpEndpoint", "HttpTokens", "HttpPutResponseHopLimit")): return judge(o)
-    return "모름", "시작 템플릿에 값이 없음. 새 노드의 hop limit이 2가 될 수 있으니 1로 적어 둘 것"
+    state, why = judge(template.get("MetadataOptions", {}))
+    if state == "모름": why = "시작 템플릿에 값이 없거나 일부만 있음. 새 노드가 열릴 수 있으니 HttpTokens=required와 HttpPutResponseHopLimit=1을 모두 적어 둘 것"
+    return state, why
 
 
 def main(argv):
@@ -69,7 +69,7 @@ def main(argv):
             print(f"  {state}  {g}  {why}  {role}"); seen.append(state)
         except RuntimeError as e: print(f"  확인하지 못함  {g}: {e}"); unknown = 1
     if not groups: print("  관리형 노드 그룹 없음")
-    for pool, where in sorted(others): print(f"  모름  {pool}  관리형 노드 그룹이 아님. {where}에서 확인"); seen.append("모름")
+    for pool, where in sorted(others): print(f"  모름  {pool}  관리형 노드 그룹이 아님. {where}에서 확인(EKS Auto Mode 노드라면 1로 고정)"); seen.append("모름")
     print("  Karpenter를 쓰면 EC2NodeClass의 metadataOptions도 확인")
     if "--kubectl" in argv:
         try:
