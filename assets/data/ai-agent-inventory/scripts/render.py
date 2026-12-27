@@ -28,20 +28,20 @@ def save(name, W, H, title, desc, body):
 
 
 # ---- 1. two lists, four answers
-T1 = "두 목록을 겹치면 나오는 네 가지 답"
-A, B = ("목록 1. 등록된 것", "Agent Registry", "무엇이 만들어져 있나"), ("목록 2. 일한 흔적", "CloudTrail 호출 기록", "누가 모델을 불렀나")
-FOUR = [("ok", "둘 다 있음", "등록됐고 일하는 중", "책임자 이름만 확인"), ("no", "흔적만 있음", "등록되지 않은 것", "주인을 찾아 등록"),
-        ("mid", "등록만 있음", "쉬거나 다른 길로 부름", "쓰는지 묻고 정리"), ("gray", "둘 다 없음", "보이지 않는 것", "사람에게 묻고 코드 찾기")]
-D1 = f"{A[0]}({A[1]}: {A[2]})과 {B[0]}({B[1]}: {B[2]})을 겹친다. " + " ".join(f"{h}: {p}, 할 일은 {q}." for _, h, p, q in FOUR)
-b = [t(28, 42, T1, 22, INK, "bold"), t(28, 68, "한 목록만 보면 나머지 칸은 있는 줄도 모른다", 16, MUTED)]
+T1 = "두 목록을 대조해 나오는 네 가지 경우"
+A, B = ("목록 1. 등록된 것", "Agent Registry", "무엇이 만들어져 있나"), ("목록 2. 호출된 것", "CloudTrail 호출 기록", "누가 모델을 불렀나")
+FOUR = [("ok", "둘 다 있음", "등록됐고 호출됨", "책임자 이름만 확인"), ("no", "기록만 있음", "등록되지 않은 것", "책임자를 찾아 등록"),
+        ("mid", "등록만 있음", "호출 없음 또는 다른 주소", "쓰는지 묻고 정리"), ("gray", "둘 다 없음", "확인되지 않은 것", "사람에게 묻고 코드 찾기")]
+D1 = f"{A[0]}({A[1]}: {A[2]})과 {B[0]}({B[1]}: {B[2]})을 대조한다. " + " ".join(f"{h}: {p}, 할 일은 {q}." for _, h, p, q in FOUR)
+b = [t(28, 42, T1, 22, INK, "bold"), t(28, 68, "한 목록만으로는 네 경우를 구분할 수 없다", 16, MUTED)]
 b += cell(28, 92, 440, 96, "ok", [A[0], A[1], A[2]], 17) + cell(492, 92, 440, 96, "mid", [B[0], B[1], B[2]], 17)
-b += [arrow(248, 188, 248, 212), arrow(712, 188, 712, 212), box(28, 214, 904, 38, PANEL), t(480, 239, "두 목록을 겹쳐 보기", 17, INK, "bold", "middle")]
+b += [arrow(248, 188, 248, 212), arrow(712, 188, 712, 212), box(28, 214, 904, 38, PANEL), t(480, 239, "두 목록 대조", 17, INK, "bold", "middle")]
 for k, (tone, h, p, q) in enumerate(FOUR):
     x = 28 + k * 228; c, bg = TONE[tone]
     b += [arrow(x + 110, 252, x + 110, 276), box(x, 280, 220, 148, bg, c, dash=tone == "gray"), t(x + 110, 314, h, 19, c, "bold", "middle"), t(x + 110, 346, p, 16, INK, "normal", "middle"), f'<path d="M{x + 20} 364H{x + 200}" stroke="{c}" stroke-width="1.2"/>', t(x + 110, 398, q, 16, INK, "bold", "middle")]
 save("agent-inventory-lists.svg", 960, 452, T1, D1, b)
-b = [t(16, 32, "두 목록, 네 가지 답", 20, INK, "bold"), t(16, 56, "한 목록만 보면 나머지는 모른다", 15, MUTED)]
-b += cell(8, 70, 168, 100, "ok", ["1. 등록된 것", "Agent Registry", "만들어져 있나"], 16) + cell(184, 70, 168, 100, "mid", ["2. 일한 흔적", "CloudTrail", "모델을 불렀나"], 16) + [arrow(92, 170, 92, 192), arrow(268, 170, 268, 192), box(8, 194, 344, 34, PANEL), t(180, 217, "두 목록을 겹쳐 보기", 16, INK, "bold", "middle")]
+b = [t(16, 32, "두 목록, 네 가지 경우", 20, INK, "bold"), t(16, 56, "한 목록만으로는 구분할 수 없다", 15, MUTED)]
+b += cell(8, 70, 168, 100, "ok", ["1. 등록된 것", "Agent Registry", "만들어져 있나"], 16) + cell(184, 70, 168, 100, "mid", ["2. 호출된 것", "CloudTrail", "모델을 불렀나"], 16) + [arrow(92, 170, 92, 192), arrow(268, 170, 268, 192), box(8, 194, 344, 34, PANEL), t(180, 217, "두 목록 대조", 16, INK, "bold", "middle")]
 y = 236
 for tone, h, p, q in FOUR:
     c, bg = TONE[tone]; b += [box(8, y, 344, 84, bg, c, dash=tone == "gray"), t(22, y + 34, h, 18, c, "bold"), t(338, y + 34, p, 16, INK, "normal", "end"), t(22, y + 64, "→ " + q, 16, INK, "bold")]; y += 92
@@ -60,10 +60,10 @@ def verdict(i):
     return (FOUR[k][0] if i not in ("M1", "G1", "L6") else "mid", FOUR[k][1])
 AG, NON = [i for i in LABEL if i not in ("M1", "G1", "L6")], ["M1", "G1", "L6"]
 T2 = "정답을 아는 13개를 두 목록이 어떻게 보았나"
-D2 = " ".join(f"{LABEL[i][0]}({LABEL[i][1]}): 등록 목록 {reg(i)[1]}, 호출 기록 {trail(i)[1]}, 겹친 답 {verdict(i)[1]}." for i in LABEL)
-HD = ("등록 목록", "호출 기록", "겹친 답")
+D2 = " ".join(f"{LABEL[i][0]}({LABEL[i][1]}): 등록 목록 {reg(i)[1]}, 호출 기록 {trail(i)[1]}, 대조 결과 {verdict(i)[1]}." for i in LABEL)
+HD = ("등록 목록", "호출 기록", "대조 결과")
 b = [t(28, 42, T2, 22, INK, "bold"), t(28, 68, "호출 기록은 11개를 3회(판정 모두 같음), 감사 도우미와 도구 서버는 1회 확인", 16, MUTED)]; y = 84
-for title, ids in (("에이전트 10개", AG), ("에이전트가 아닌데 섞인 3개", NON)):
+for title, ids in (("에이전트 10개", AG), ("에이전트가 아닌데 포함된 3개", NON)):
     b += [t(28, y + 26, title, 17, INK, "bold")] + [t(480 + 158 * k + 76, y + 26, h, 16, INK, "bold", "middle") for k, h in enumerate(HD)]; y += 38
     for i in ids:
         b += [t(28, y + 27, LABEL[i][0], 16.5, INK, "bold"), t(166, y + 27, LABEL[i][1], 15, MUTED)]
@@ -71,8 +71,8 @@ for title, ids in (("에이전트 10개", AG), ("에이전트가 아닌데 섞�
         y += 43
     y += 10
 save("agent-inventory-matrix.svg", 960, y + 6, T2, D2, b)
-b = [t(16, 32, "정답 13개, 두 목록의 답", 20, INK, "bold"), t(16, 56, "왼쪽부터 등록 목록, 호출 기록, 겹친 답", 15, MUTED)]; y = 70
-for title, ids in (("에이전트 10개", AG), ("에이전트가 아닌데 섞인 3개", NON)):
+b = [t(16, 32, "정답 13개, 두 목록의 결과", 20, INK, "bold"), t(16, 56, "왼쪽부터 등록 목록, 호출 기록, 대조 결과", 15, MUTED)]; y = 70
+for title, ids in (("에이전트 10개", AG), ("에이전트가 아닌데 포함된 3개", NON)):
     b += [t(16, y + 22, title, 18, INK, "bold")]; y += 34
     for i in ids:
         b += [box(8, y, 344, 78, PANEL), t(18, y + 25, LABEL[i][0], 16.5, INK, "bold"), t(342, y + 25, LABEL[i][1], 14, MUTED, "normal", "end")]
@@ -100,60 +100,60 @@ b += [f'<path d="M308 {y0 + 214}H336V{y0 + 86}H320" stroke="{c}" stroke-width="2
 save("agent-inventory-loop-mobile.svg", 360, y + 24, T3, D3, b)
 
 # ---- 4. from one line of the call record to a person
-T4 = "호출 기록 한 줄에서 사람까지"
+T4 = "호출 기록에서 생성자 확인까지"
 CHAIN = [("gray", "1. 호출 기록", "Converse", "누군가 모델을 불렀다"), ("mid", "2. 어떤 역할로", "re-09-fn-shared", "함수 둘이 같이 쓰는 역할"), ("ok", "3. 어느 함수가", "re-09-minutes", "AWS가 적은 함수 ARN"), ("ok", "4. 누가 만들었나", "dev-choi", "CreateFunction 기록"), ("no", "5. 지금은", "퇴사자", "사람 명단과 대조")]
-D4 = " ".join(f"{h}: {v}({d})." for _, h, v, d in CHAIN) + " 역할에서 멈추면 회의록 정리와 환불 도우미가 하나로 합쳐진다."
-b = [t(28, 42, T4, 22, INK, "bold"), t(28, 68, "퇴사한 사람이 만든 '회의록 정리' 함수를 찾은 순서", 16, MUTED)]
+D4 = " ".join(f"{h}: {v}({d})." for _, h, v, d in CHAIN) + " 역할까지만 확인하면 회의록 정리와 환불 도우미가 하나로 집계된다."
+b = [t(28, 42, T4, 22, INK, "bold"), t(28, 68, "퇴사한 사람이 만든 '회의록 정리' 함수를 확인한 순서", 16, MUTED)]
 for k, (tone, h, v, d) in enumerate(CHAIN):
     x = 28 + k * 183; c, bg = TONE[tone]; b += [box(x, 92, 164, 130, bg, c), t(x + 82, 122, h, 16, c, "bold", "middle"), t(x + 82, 156, v, 16.5 if len(v) < 14 else 15.5, INK, "bold", "middle"), *[t(x + 82, 184 + 21 * i, l, 15, MUTED, "normal", "middle") for i, l in enumerate(d.rsplit(" ", 2 if len(d) > 13 else 1)[:1] + [" ".join(d.rsplit(" ", 2 if len(d) > 13 else 1)[1:])])]] + ([arrow(x + 164, 154, x + 181, 154)] if k < 4 else [])
-b += [f'<path d="M293 222V246" stroke="{TONE["mid"][0]}" stroke-width="2" stroke-dasharray="5 4"/>', box(28, 246, 530, 44, *TONE["mid"][::-1]), t(293, 274, "여기서 멈추면 회의록 정리와 환불 도우미가 하나로 보임", 16, TONE["mid"][0], "bold", "middle")]
+b += [f'<path d="M293 222V246" stroke="{TONE["mid"][0]}" stroke-width="2" stroke-dasharray="5 4"/>', box(28, 246, 530, 44, *TONE["mid"][::-1]), t(293, 274, "역할만으로는 회의록 정리와 환불 도우미가 구분되지 않음", 16, TONE["mid"][0], "bold", "middle")]
 save("agent-inventory-trace.svg", 960, 314, T4, D4, b)
-b = [t(16, 32, T4, 20, INK, "bold"), t(16, 56, "퇴사자가 만든 '회의록 정리'를 찾은 순서", 15, MUTED)]; y = 70
+b = [t(16, 32, T4, 20, INK, "bold"), t(16, 56, "퇴사자가 만든 '회의록 정리'를 확인한 순서", 15, MUTED)]; y = 70
 for k, (tone, h, v, d) in enumerate(CHAIN):
     c, bg = TONE[tone]; b += [box(8, y, 344, 70, bg, c), t(22, y + 28, h, 16, c, "bold"), t(338, y + 28, v, 16, INK, "bold", "end"), t(22, y + 54, d, 15, MUTED)]; y += 70
-    if k == 1: b.append(t(180, y + 22, "여기서 멈추면 함수 둘이 하나로 보임", 15, TONE["mid"][0], "bold", "middle")); y += 32
+    if k == 1: b.append(t(180, y + 22, "역할만으로는 두 함수가 구분되지 않음", 15, TONE["mid"][0], "bold", "middle")); y += 32
     if k < 4: b.append(arrow(180, y, 180, y + 16)); y += 18
 save("agent-inventory-trace-mobile.svg", 360, y + 12, T4, D4, b)
 
 # ---- 5. what an auto-detected record holds
-T5 = "자동으로 만들어진 등록 카드"
-CARD = [("어디에 있나", "Runtime ARN, 계정, 리전", "ok"), ("말하는 방식", "HTTP 또는 MCP", "ok"), ("언제 실렸나", "레코드를 만든 시각", "ok"), ("책임자", "비어 있음", "no"), ("무슨 일을 하나", "비어 있음", "no")]
-SRC = [("자원에 이미 적어 둔 것", ["태그: Owner=tool-team", "설명: 담당 audit-team"], "카드로 옮겨지지 않음"), ("사람이 채울 것", ["책임자, 하는 일"], "필수 항목으로 정하기")]
-D5 = " ".join(f"{a}: {v}." for a, v, _ in CARD) + " 자원의 Owner 태그와 설명에 적은 책임자는 카드로 옮겨지지 않았다. 사람이 채우도록 필수 항목으로 정한다."
+T5 = "자동 생성된 Registry 레코드"
+CARD = [("어디에 있나", "Runtime ARN, 계정, 리전", "ok"), ("통신 방식", "HTTP 또는 MCP", "ok"), ("생성 시각", "레코드를 만든 시각", "ok"), ("책임자", "비어 있음", "no"), ("무슨 일을 하나", "비어 있음", "no")]
+SRC = [("자원에 이미 적어 둔 것", ["태그: Owner=tool-team", "설명: 담당 audit-team"], "레코드에 반영되지 않음"), ("사람이 채울 것", ["책임자, 하는 일"], "필수 항목으로 정하기")]
+D5 = " ".join(f"{a}: {v}." for a, v, _ in CARD) + " 자원의 Owner 태그와 설명에 적은 책임자는 레코드에 반영되지 않았다. 사람이 채우도록 필수 항목으로 정한다."
 def card(x, y, w, size):
-    o = [box(x, y, w, 52 + 46 * len(CARD), "#ffffff", MUTED), t(x + 16, y + 32, "등록 카드 (DRAFT)", size + 1, INK, "bold")]
+    o = [box(x, y, w, 52 + 46 * len(CARD), "#ffffff", MUTED), t(x + 16, y + 32, "Registry 레코드 (DRAFT)", size + 1, INK, "bold")]
     for k, (a, v, tone) in enumerate(CARD): c, bg = TONE[tone]; yy = y + 48 + 46 * k; o += [box(x + 10, yy, w - 20, 40, bg, c, 7, 1.5, tone == "no"), t(x + 22, yy + 26, a, size, INK, "bold"), t(x + w - 22, yy + 26, v, size, c, "bold" if tone == "no" else "normal", "end")]
     return o
-b = [t(28, 42, T5, 22, INK, "bold"), t(28, 68, "있다는 사실은 채워 주지만, 누구 것인지는 비워 둔다", 16, MUTED)] + card(28, 88, 470, 16)
+b = [t(28, 42, T5, 22, INK, "bold"), t(28, 68, "위치는 자동으로 기록되지만 책임자 항목은 비어 있다", 16, MUTED)] + card(28, 88, 470, 16)
 for k, (h, ls, foot) in enumerate(SRC):
     tone = ("no", "mid")[k]; c, bg = TONE[tone]; y = (88, 246)[k]; hh = (142, 124)[k]
     b += [box(560, y, 372, hh, bg, c), t(580, y + 32, h, 17, c, "bold")] + [t(580, y + 62 + 26 * i, l, 16) for i, l in enumerate(ls)] + [t(580, y + hh - 18, ("", "→ ")[k] + foot, 16, c, "bold")]
 b += [f'<path d="M556 160H530M530 284" stroke="{TONE["no"][0]}" stroke-width="2.4"/>', f'<path d="M522 152l16 16M538 152l-16 16" stroke="{TONE["no"][0]}" stroke-width="3"/>', f'<path d="M556 308H510" stroke="{TONE["mid"][0]}" stroke-width="2.4"/><path d="M500 308l10 -6v12z" fill="{TONE["mid"][0]}"/>']
 save("agent-inventory-card.svg", 960, 392, T5, D5, b)
-b = [t(16, 32, T5, 20, INK, "bold"), t(16, 56, "있다는 것은 알지만 누구 것인지는 모른다", 15, MUTED)] + card(8, 70, 344, 15.5); y = 366
+b = [t(16, 32, T5, 20, INK, "bold"), t(16, 56, "위치는 기록되지만 책임자는 비어 있다", 15, MUTED)] + card(8, 70, 344, 15.5); y = 366
 for k, (h, ls, foot) in enumerate(SRC):
     tone = ("no", "mid")[k]; c, bg = TONE[tone]; hh = 70 + 25 * len(ls)
     b += [box(8, y, 344, hh, bg, c), t(22, y + 29, h, 16.5, c, "bold")] + [t(22, y + 55 + 25 * i, l, 15.5) for i, l in enumerate(ls)] + [t(22, y + hh - 14, ("", "→ ")[k] + foot, 15.5, c, "bold")]; y += hh + 10
 save("agent-inventory-card-mobile.svg", 360, y + 2, T5, D5, b)
 
 # ---- 6. stopping sessions against quarantine
-T6 = "멈추는 두 가지 방법, 돌던 에이전트에 생긴 일"
+T6 = "중지 방법 두 가지와 실행 중이던 작업"
 if "quarantine" in S:
     st_, q = S["stop"], S["quarantine"]; sec = lambda d: f"{round(d['median'])}초"
     old, new, nb = (q[f"quarantine/{w}"] for w in ("old session", "new session", "neighbour"))
     assert all(st_[f"stopped/{w}"]["not_ok"] == 0 for w in ("old session", "new session")) and nb["not_ok"] == 0
-    ROWS = [("답하던 중인 응답", f"{sec(st_['stream_last'])} 뒤 끊김", f"{sec(q['stream_last'])} 뒤 끊김"), ("뒤에서 하던 일", f"{sec(st_['work_last'])} 뒤 멈춤", f"{sec(q['work_last'])} 뒤 멈춤"),
-            ("같은 세션을 다시 부르면", "바로 다시 답함", f"{sec(old['first_change'])} 안에 거절"), ("새로 부르면", "바로 답함", f"{sec(new['first_change'])} 안에 거절")]
+    ROWS = [("답하던 중인 응답", f"{sec(st_['stream_last'])} 뒤 끊김", f"{sec(q['stream_last'])} 뒤 끊김"), ("백그라운드 작업", f"{sec(st_['work_last'])} 뒤 멈춤", f"{sec(q['work_last'])} 뒤 멈춤"),
+            ("같은 세션을 다시 부르면", "바로 다시 답함", f"{sec(old['first_change'])} 뒤 확인에서 거절"), ("새로 부르면", "바로 답함", f"{sec(new['first_change'])} 뒤 확인에서 거절")]
     H = ("세션만 멈추기", "격리")
-    D6 = " ".join(f"{a}: {H[0]} {x}, {H[1]} {y_}." for a, x, y_ in ROWS) + " 격리하지 않은 옆 에이전트는 계속 답했다. 두 방법 모두 역할의 권한은 그대로 남는다."
+    D6 = " ".join(f"{a}: {H[0]} {x}, {H[1]} {y_}." for a, x, y_ in ROWS) + " 격리하지 않은 다른 에이전트는 계속 답했다. 두 방법 모두 역할의 권한은 그대로 남는다."
     b = [t(28, 42, T6, 22, INK, "bold"), t(28, 68, "각각 3회, 중앙값. 0초는 명령에 답이 온 때", 16, MUTED), t(480, 108, H[0], 18, INK, "bold", "middle"), t(782, 108, H[1], 18, INK, "bold", "middle")]; y = 120
     for k, (a, x, z) in enumerate(ROWS): b += [t(28, y + 32, a, 17, INK, "bold")] + cell(336, y, 288, 50, "ok" if k < 2 else "no", [x], 17) + cell(638, y, 288, 50, "mid" if k < 2 else "ok", [z], 17); y += 58
-    b += [box(28, y + 6, 898, 46, *TONE["mid"][::-1]), t(477, y + 35, "두 방법 모두 역할의 권한은 그대로. 필요하면 권한도 따로 거둔다", 17, TONE["mid"][0], "bold", "middle")]
+    b += [box(28, y + 6, 898, 46, *TONE["mid"][::-1]), t(477, y + 35, "두 방법 모두 역할의 권한은 그대로. 필요하면 권한은 따로 회수한다", 17, TONE["mid"][0], "bold", "middle")]
     save("agent-inventory-stop.svg", 960, y + 74, T6, D6, b)
-    b = [t(16, 32, "멈추는 두 가지 방법", 20, INK, "bold"), t(16, 56, "각각 3회, 중앙값", 15, MUTED)]; y = 70
+    b = [t(16, 32, "중지 방법 두 가지", 20, INK, "bold"), t(16, 56, "각각 3회, 중앙값", 15, MUTED)]; y = 70
     for k, (a, x, z) in enumerate(ROWS):
         b += [box(8, y, 344, 96, PANEL), t(18, y + 27, a, 16.5, INK, "bold")]
         for j, (h, s) in enumerate(zip(H, (x, z))): c, bg = TONE["no" if k > 1 and j == 0 else "mid" if k < 2 and j else "ok"]; xx = 14 + j * 168; b += [box(xx, y + 38, 164, 52, bg, c, 7, 1.5), t(xx + 82, y + 58, h, 13.5, INK, "normal", "middle"), t(xx + 82, y + 80, s, 15.5, c, "bold", "middle")]
         y += 104
-    b += cell(8, y, 344, 62, "mid", ["둘 다 역할의 권한은 그대로", "필요하면 권한도 따로 거둔다"], 16)
+    b += cell(8, y, 344, 62, "mid", ["둘 다 역할의 권한은 그대로", "필요하면 권한은 따로 회수한다"], 16)
     save("agent-inventory-stop-mobile.svg", 360, y + 74, T6, D6, b)
