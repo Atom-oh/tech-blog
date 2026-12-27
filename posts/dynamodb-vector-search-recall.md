@@ -44,6 +44,19 @@ tags: dynamodb, s3, vector-search, ai
 
 recall은 **전부 비교한 답과 얼마나 같은가**를 봅니다. 사람이 읽기에 좋은 답인지는 다른 문제입니다.
 
+### 채점하는 코드
+
+계산은 짧습니다. 8장에서 쓰는 [my_recall.py](/assets/data/dynamodb-vector-search-recall/scripts/my_recall.py)의 채점 부분입니다. `base`는 저장한 벡터 전부, `dist`는 질문과 그 벡터들의 거리, `found`는 서비스가 돌려준 항목의 번호입니다.
+
+```python
+    if fn == "COSINE": return 1 - base @ q / (np.linalg.norm(base, axis=1) * np.linalg.norm(q))
+…
+    d = dist.copy(); d[me] = np.inf; kth = np.partition(d, k - 1)[k - 1]
+    return sum(d[i] <= kth + EPS for i in [i for i in dict.fromkeys(found) if i != me][:k]) / k
+```
+
+번호가 같은지가 아니라 **진짜 10번째보다 멀지 않은지**를 봅니다. 거리가 같은 문단이 여럿이면 어느 것을 돌려줘도 맞기 때문입니다. `EPS`는 0.000001입니다. 덜 돌려받아도 나누는 수는 그대로 `k`라서, 빠진 만큼 틀린 것이 됩니다. `me`는 질문으로 쓴 항목 자신입니다. 자기 자신은 언제나 1위라서 빼지 않으면 점수가 부풀려집니다.
+
 <h2 id="setup">2. 실험: 같은 문단 10만 개</h2>
 
 | 항목 | 이 실험에서 쓴 것 |
@@ -89,6 +102,18 @@ recall은 **전부 비교한 답과 얼마나 같은가**를 봅니다. 사람�
 </figure>
 
 S3 Vectors가 문단 질문에서 잘못 넣은 답은 모두 **실제로 11~20위** 안에 있었습니다. 엉뚱한 글이 아니라 아깝게 밀린 글입니다. 비슷한 상품 추천이라면 티가 나지 않을 수 있습니다.
+
+평균만 보면 질문마다의 차이가 가려집니다. 사람 질문 799개를 맞힌 개수로 나누면 이렇습니다.
+
+| 10개 중 맞힌 개수 | DynamoDB | S3 Vectors |
+|---|---|---|
+| 10개 | 773개 | 510개 |
+| 9개 | 22개 | 201개 |
+| 8개 | 3개 | 55개 |
+| 7개 | 1개 | 20개 |
+| 6개 이하 | 0개 | 13개 |
+
+S3 Vectors에서 가장 나쁜 질문 2개는 3개만 맞혔습니다. 그래도 밀린 폭은 작았습니다. 잘못 넣은 답은 진짜 10번째보다 코사인 거리로 0.002(중앙값) 멀었고, 가장 먼 것이 0.029였습니다. 10위 언저리에 거리가 비슷한 문단이 몰려 있으면 조금만 놓쳐도 recall이 깎입니다.
 
 하지만 **1위를 놓치면** 이야기가 다릅니다. "Where did the Celtiberians live?"(켈트이베리아인은 어디에 살았나?)라는 질문의 1위는 켈트이베리아어가 쓰인 지역을 적은 문단입니다. S3 Vectors는 이 문단을 빠뜨렸고, 돌려준 10개 어디에도 켈트이베리아라는 말이 없었습니다. 1위를 놓친 것은 사람 질문 799개 중 28개(3.5%)였고, DynamoDB는 0개였습니다. 문단 질문 5,000개에서는 83개와 1개였습니다.
 
@@ -155,6 +180,21 @@ by-grp: 5개, 25,150바이트
 
 "새 인덱스"는 데이터가 이미 있는 테이블에 인덱스를 더하는 경우로, 이 글을 읽는 분의 상황에 가장 가깝습니다. 맞는 문단이 5개일 때 질문 1,000개 중 944개가 **빈 답**을 받았습니다(인덱스 하나로 잰 결과). 이유는 서비스 안쪽이라 확인하지 못했습니다.
 
+다만 응답에 적힌 처리량이 단서가 됩니다. 요금의 기준이 되는 이 숫자를 조건별로 늘어놓으면 두 방법이 다르게 움직입니다(질문 1,000개의 평균, 조건 없음은 5,000개의 평균).
+
+| 맞는 문단 | 인라인 필터 | 파티션 키 |
+|---|---|---|
+| 5개 | 68,120바이트 | 25,150바이트 |
+| 100개 | 68,617바이트 | 28,021바이트 |
+| 1,000개 | 68,880바이트 | 41,616바이트 |
+| 1만 개 | 68,890바이트 | 53,874바이트 |
+| 5만 개 | 68,890바이트 | 64,744바이트 |
+| 조건 없음 | 68,890바이트 | - |
+
+**인라인 필터는 조건이 아무리 좁아도 조건이 없을 때와 거의 같은 양을 처리했습니다.** 10개를 못 채웠다고 더 살핀 흔적이 없습니다. 정해진 양을 살피고 그 안에서 조건에 맞는 것만 골랐다면 나올 모습이지만, 이것은 숫자에서 짐작한 것입니다. 파티션 키는 칸이 작을수록 덜 처리했고, 요금도 그만큼 줄어듭니다. 다만 가장 작은 칸의 값은 인덱스마다 크게 다를 수 있습니다. 같은 설정으로 한 번 더 만든 인덱스에서 5개짜리 칸은 9,903바이트였습니다. 나머지 칸은 같거나 비슷했습니다([질문 하나로 확인](/assets/data/dynamodb-vector-search-recall/measured/partition-bytes.txt)).
+
+그래서 응답의 두 값을 함께 기록해 두면 좋습니다. `SearchResults`의 개수가 `TopK`보다 적은데 `VectorSearchRequestBytes`는 평소와 같다면 이 상황을 의심할 수 있습니다. 조건에 맞는 항목이 정말 그만큼뿐인지는 이 숫자로 알 수 없으니 따로 세야 합니다.
+
 조건이 좁은 것만 문제는 아니었습니다. 맞는 문단이 1,000개쯤 있어도 **질문과 동떨어진 주제**로 한정하면 recall이 49.4%로 떨어졌습니다. 질문 1,000개 중 103개는 10개를 채우지 못했고, 35개는 빈 답이었습니다. 이것도 1만 개에서 키운 인덱스의 값입니다. 데이터를 다 넣은 뒤 만든 인덱스에서는 recall이 49.7%로 비슷했고(새 글이 정답에 섞인 질문 5개를 뺀 값), 빈 답은 0개였지만 1,000개 중 53개는 여전히 10개를 채우지 못했습니다. S3 Vectors도 이때는 63.4%였습니다. 질문과 가까운 주제로 한정하면 97.6%와 96.9%로 둘 다 높았습니다.
 
 S3 Vectors는 이 실험에서 개수를 언제나 채웠습니다. 다만 맞는 문단이 100개일 때 recall은 79.2%였습니다. [문서](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-metadata-filtering.html)는 좁은 조건에서도 recall이 높다고 하면서, 요청보다 적게 돌려줄 수 있다고도 적습니다.
@@ -202,6 +242,21 @@ S3 Vectors를 쓴다면 두 가지를 확인하세요.
 
 새 연결로 처음 부를 때는 더 걸렸습니다(20번의 중앙값). DynamoDB는 38ms, S3 Vectors는 74ms였습니다. 10분 쉬었다가 부르면 55ms와 78ms였고(12번의 중앙값), 가장 느린 것은 79ms와 143ms였습니다. 쉬었다가 부른 쪽을 잴 때 서버가 더 바빴으므로, 늘어난 시간을 모두 쉰 탓으로 볼 수는 없습니다.
 
+### 한꺼번에 많이 찾을 때의 한도
+
+이 글은 한 번에 하나씩만 물었습니다. 동시에 많이 물을 때는 재지 않았지만, 문서에 한도가 있습니다. DynamoDB는 **파티션 키 값 하나마다** [검색은 1초에 1GB, 쓰기는 1초에 10MB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchBestPractices.html)까지입니다. 검색 한도를 4장의 처리량으로 나누면 이런 어림이 나옵니다. 1GB를 10억 바이트로 놓았고, 한도도 응답에 적힌 바이트로 센다고 가정했습니다. 문서의 예는 살펴본 벡터 수에 항목 크기(4KB)를 곱해 한도를 셉니다. 두 단위가 같은지는 확인하지 못했으니, 아래 횟수는 가장 많게 잡은 어림으로 보세요.
+
+| 한 칸의 벡터 | 검색 한 번의 처리량(측정) | 1GB로 나눈 값(계산) |
+|---|---|---|
+| 1만 개 | 53,874바이트 | 1초에 약 1만 9천 번 |
+| 5만 개 | 64,744바이트 | 1초에 약 1만 5천 번 |
+
+칸이 여럿이면 한도도 칸마다 따로라서 전체로는 늘어납니다. 반대로 고객 하나에 검색이 몰리면 그 칸의 한도에 먼저 닿습니다. 쓰기는 항목이 4KB쯤이면 칸 하나에 1초 약 2,500개입니다(문서의 예).
+
+검색은 테이블을 읽고 쓰는 주소가 아니라 [검색 전용 주소](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchWorkingWith.html)(`search-dynamodb.<리전>.api.aws` 등)로 나갑니다. SDK가 알아서 고르므로 코드는 그대로지만, 나가는 주소를 제한한 네트워크라면 이 주소도 허용해야 합니다. 새 연결의 첫 검색이 느린 것도 이미 `GetItem`을 하던 프로그램에서 똑같이 겪을 수 있습니다. 주소가 달라 연결을 새로 맺기 때문입니다(제 추론).
+
+### 새 글이 보이는 때
+
 **새 글은 양쪽 모두 거의 바로 보였습니다.** 쓰기가 끝나자마자 보낸 첫 검색에서 DynamoDB는 200개 중 197개, S3 Vectors는 200개가 모두 나왔습니다. DynamoDB의 나머지 3개는 이어진 검색에서 보였습니다. 그림에서 S3 Vectors가 긴 까닭은 대부분 쓰기 자체입니다(중앙값 176ms, DynamoDB는 13ms). 검색 한 번보다 짧은 지연은 이 방법으로 구분하지 못합니다. DynamoDB 문서는 [잠깐 늦을 수 있다](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchWorkingWith.html)고 하니, 방금 쓴 글이 꼭 보여야 하는 화면이라면 그 가능성을 두고 만드세요.
 
 <h2 id="cost">6. 한 달 비용</h2>
@@ -241,7 +296,7 @@ S3 Vectors를 쓴다면 두 가지를 확인하세요.
 
 </div>
 
-아직 임베딩을 넣지 않았다면 **인덱스부터 만드는 쪽이 안전합니다.** 테이블 크기를 조회하면 인덱스 없이 넣은 항목이 더 크게 나왔습니다(실제로 청구되는 크기는 확인하지 못했습니다). "임베딩 먼저"는 많게 잡은 값입니다. 위 그림과 표는 인덱스를 먼저 만든 경우입니다. 이미 넣은 데이터로 인덱스를 채우는 일에는 [추가 요금이 없습니다](https://aws.amazon.com/blogs/database/build-semantic-search-with-native-vector-support-in-amazon-dynamodb/).
+아직 임베딩을 넣지 않았다면 **인덱스부터 만드는 쪽이 안전합니다.** 테이블 크기를 조회하면 인덱스 없이 넣은 항목이 더 크게 나왔습니다(실제로 청구되는 크기는 확인하지 못했습니다). 넣을 때 쓴 쓰기 단위도 항목 하나에 인덱스가 없을 때 8, 있을 때 5로 달랐습니다. 인덱스가 있을 때는 여기에 인덱스 쓰기 요금이 따로 붙습니다. "임베딩 먼저"는 많게 잡은 값입니다. 위 그림과 표는 인덱스를 먼저 만든 경우입니다. 이미 넣은 데이터로 인덱스를 채우는 일에는 [추가 요금이 없습니다](https://aws.amazon.com/blogs/database/build-semantic-search-with-native-vector-support-in-amazon-dynamodb/).
 
 이 갈림길은 다음 조건에서 크게 달라집니다.
 
@@ -324,7 +379,16 @@ ddb.update_table(
 
 `KEYS_ONLY`는 인덱스에 ID와 임베딩, 필터로 정한 값만 담는다는 뜻입니다. 검색 결과에서 제목이나 본문까지 바로 받으려면 `INCLUDE`로 그 속성을 [함께 담아야 합니다](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearch.html). 그만큼 인덱스가 커집니다.
 
-인덱스는 만들기와 지우기만 됩니다. 차원, 거리, 파티션 키, 인라인 필터, 함께 담을 속성을 [바꾸려면 새로 만들어야 합니다](https://aws.amazon.com/blogs/database/build-semantic-search-with-native-vector-support-in-amazon-dynamodb/). `IndexStatus`가 `ACTIVE`가 되고 `Backfilling`이 끝나야 검색할 수 있습니다. 그 직후에도 인덱스가 없다는 오류가 [잠깐 날 수 있으니](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchTroubleshooting.html) 다시 시도하세요. 이미 있던 10만 개를 채워 쓸 수 있게 되기까지 파티션 키 인덱스는 두 번 모두 25분, 인라인 필터 인덱스는 17분 걸렸습니다.
+인덱스는 만들기와 지우기만 됩니다. 차원, 거리, 파티션 키, 인라인 필터, 함께 담을 속성을 [바꾸려면 새로 만들어야 합니다](https://aws.amazon.com/blogs/database/build-semantic-search-with-native-vector-support-in-amazon-dynamodb/). `IndexStatus`가 `ACTIVE`가 되고 `Backfilling`이 끝나야 검색할 수 있습니다. 코드로는 이렇게 기다립니다([up.py](/assets/data/dynamodb-vector-search-recall/scripts/up.py)).
+
+```python
+    while True:
+        x = next(i for i in ddb.describe_table(TableName=TABLE)["Table"]["VectorIndexes"] if i["IndexName"] == name)
+        if x["IndexStatus"] == "ACTIVE" and not x.get("Backfilling"): break
+        time.sleep(5)
+```
+
+두 값을 다 보는 것은 안전하게 기다리기 위해서입니다. [문서](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchWorkingWith.html)는 만드는 과정을 둘로 나눕니다. 먼저 인덱스의 자리를 마련하고, 이어서 `Backfilling`이 참인 동안 있던 데이터를 채웁니다. 채우는 동안에도 테이블에 쓸 수 있고 새 쓰기도 인덱스에 반영되지만, 검색은 `ValidationException`으로 실패합니다. 준비가 끝난 직후에도 인덱스가 없다는 오류가 [잠깐 날 수 있으니](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchTroubleshooting.html) 다시 시도하세요. 이미 있던 10만 개를 채워 쓸 수 있게 되기까지 파티션 키 인덱스는 두 번 모두 25분, 인라인 필터 인덱스는 17분 걸렸습니다. 1만 개일 때 만든 인라인 필터 인덱스는 9분이었으니, 데이터가 10분의 1이어도 시간은 절반쯤 걸렸습니다.
 
 <h2 id="check">8. 내 데이터로 재기</h2>
 
@@ -353,8 +417,8 @@ recall@10  100.00%  (95% 구간 100.00%~100.00%)
 | 구분 | 항목 |
 |---|---|
 | 직접 잰 것 | recall, 돌려받은 개수, 지연, 새 글이 보이는 때, DynamoDB의 처리량과 쓰기 단위, 인덱스를 만드는 시간 |
-| 계산하거나 추정한 것 | 모든 달러 금액, S3 Vectors의 검색 처리량, 10만 개보다 큰 규모 |
-| 문서와 발표로만 확인한 것 | 온디맨드 전용, 만든 뒤 바꿀 수 없는 설정, 한 번에 한 칸만 찾는 점, 인덱스를 채우는 비용이 무료인 점, S3 Vectors 쓰기의 최소 128KB, Standard 테이블의 무료 25GB, Standard-IA의 요금 차이, S3 Vectors의 `ENHANCED` 기본값과 전환, 파티션 키가 보안 경계가 아닌 점과 값이 없으면 인덱스에서 빠지는 점, 인덱스 동기화 |
+| 계산하거나 추정한 것 | 모든 달러 금액, S3 Vectors의 검색 처리량, 10만 개보다 큰 규모, 한 칸에서 1초에 찾을 수 있는 횟수, 인라인 필터가 정해진 양만 살핀다는 짐작 |
+| 문서와 발표로만 확인한 것 | 온디맨드 전용, 만든 뒤 바꿀 수 없는 설정, 한 번에 한 칸만 찾는 점, 인덱스를 채우는 비용이 무료인 점, S3 Vectors 쓰기의 최소 128KB, Standard 테이블의 무료 25GB, Standard-IA의 요금 차이, S3 Vectors의 `ENHANCED` 기본값과 전환, 파티션 키가 보안 경계가 아닌 점과 값이 없으면 인덱스에서 빠지는 점, 인덱스 동기화, 파티션 키 값마다의 처리량 한도, 검색 전용 주소, 인덱스를 채우는 동안의 동작 |
 | 제 판단 | 7장의 선택표, 임베딩을 따로 두라는 권고 |
 | 확인하지 못한 것 | 동시에 많은 요청을 보낼 때, 100만 개 이상의 정확도와 속도, 한국어 임베딩, 인라인 필터가 덜 돌려주는 이유, 데이터를 다 넣은 뒤 만든 인덱스에서 조건 없이 찾을 때의 recall과 속도(필터를 걸 때만 잼), 고객별 S3 Vectors 인덱스의 정확도, 무료 25GB가 벡터 인덱스에도 적용되는지, 먼저 넣은 임베딩이 어느 크기로 청구되는지 |
 
