@@ -25,7 +25,7 @@ tags: eks, iam, pod-identity, security, spiffe
 5. [CloudTrail에 남는 이름](#trail)
 6. [AWS 밖에서 쓰는 JWT와 X.509](#svid)
 7. [ID 발급 중단과 접근 거부](#revoke)
-8. [켜기 전에 확인할 것](#prereq)
+8. [켜기 전 확인과 켜는 명령](#prereq)
 9. [참고 자료](#refs)
 
 </nav>
@@ -112,7 +112,7 @@ ID가 실린 역할 세션에는 조건 키가 붙습니다. 정책에서 주로
 }
 ```
 
-`Subject`의 `payments-prod.111122223333.aws.internal`이 trust domain입니다. 접두어 `payments-prod`는 이 EKS 예시에서 만든 provider의 이름이며, `Issuer` ARN 끝의 이름과 같습니다. 하지만 trust domain이 항상 provider 이름으로 시작하는 것은 아닙니다. [IAM 시작하기 문서](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-getting-started.html)는 같은 이름 `payments-prod`로 provider를 만들고 기본값을 두면 콘솔이 `111122223333.aws.internal`을 생성한다고 적어, EKS 예시와 다릅니다. trust domain은 provider를 만들 때 [기본값을 두거나 직접 입력해 정하고 나중에 바꿀 수 없으므로](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-manage-providers.html#wi-mp-scheme-domain), 정책에는 자기 provider의 실제 값을 적습니다. 다음 명령의 응답에서 [`WorkloadIdentityDomain`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html) 값입니다.
+`Subject`의 `payments-prod.111122223333.aws.internal`이 trust domain입니다. 접두어 `payments-prod`는 이 EKS 예시에서 만든 provider의 이름이며, `Issuer` ARN 끝의 이름과 같습니다. 하지만 trust domain이 항상 provider 이름으로 시작하는 것은 아닙니다. [IAM 시작하기 문서](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-getting-started.html)는 같은 이름 `payments-prod`로 provider를 만들고 기본값을 두면 콘솔이 `111122223333.aws.internal`을 생성한다고 적어, EKS 예시와 다릅니다. trust domain은 provider를 만들 때 [기본값을 두거나 직접 입력해 정하고 나중에 바꿀 수 없으므로](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-manage-providers.html#wi-mp-scheme-domain), 정책에는 자기 provider의 실제 값을 적습니다. 이 값은 다음 명령 응답의 [`WorkloadIdentityDomain`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html)에서 확인합니다.
 
 ```bash
 aws iam get-workload-identity-provider \
@@ -180,7 +180,7 @@ attestation 정책을 바꾼 뒤 실행 중인 Pod가 ID를 유지하는 시간�
 
 역할에 넣는 Deny는 [문서의 예시](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke-deny)처럼 `Subject`와 `Issuer`를 조건으로 겁니다. 같은 역할을 쓰는 다른 워크로드에는 영향이 없습니다.
 
-<h2 id="prereq">8. 켜기 전에 확인할 것</h2>
+<h2 id="prereq">8. 켜기 전 확인과 켜는 명령</h2>
 
 [EKS 사전 요건](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-enabling.html#pod-id-wi-prereqs)과 [고려 사항](https://docs.aws.amazon.com/eks/latest/userguide/pod-identity-workload-identity.html#pod-id-wi-considerations)에서 먼저 볼 항목을 골랐습니다.
 
@@ -209,7 +209,7 @@ aws eks update-pod-identity-association \
   }'
 ```
 
-켤 때는 `templateArn`과 `providerArn`을 함께 보냅니다. association을 새로 만든다면 `create-pod-identity-association`에 [같은 옵션](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-eks.html)을 붙입니다. 명령을 실행하는 주체에게는 [template, provider, 역할을 읽고 전달하는 권한](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-enabling.html#pod-id-wi-prereqs)이 필요합니다. 이미 떠 있는 Pod에는 적용되지 않으므로 `kubectl rollout restart deployment checkout -n payments`처럼 다시 시작합니다.
+켤 때는 `templateArn`과 `providerArn`을 함께 보냅니다. association을 새로 만든다면 `create-pod-identity-association`에 [같은 옵션](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-eks.html#wi-eks-setup-cli)을 붙입니다. 명령을 실행하는 주체에게는 [template, provider, 역할을 읽고 전달하는 권한](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-enabling.html#pod-id-wi-prereqs)이 필요합니다. 이미 실행 중인 Pod에는 적용되지 않으므로 `kubectl rollout restart deployment checkout -n payments`처럼 다시 시작합니다.
 
 프리뷰 기능이라 내용이 바뀔 수 있으니 적용할 때는 링크한 문서의 최신 내용을 확인하세요.
 
