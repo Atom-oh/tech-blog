@@ -2,7 +2,7 @@
 title: "AI 에이전트 준비도 등급이 재는 것과 재지 않는 것"
 date: 2026-12-27
 order: 31
-description: "AWS Transform의 에이전트 준비도 검사를 정답을 아는 예제에 다섯 번 실행했습니다. 심은 결함 3개는 모두 찾았지만, 최고 등급을 받은 코드에도 승인을 요청한 주문을 바로 확정하는 버그가 남았습니다. 등급이 무엇을 재는지, 어떤 지적부터 고칠지 정리했습니다."
+description: "AWS Transform의 에이전트 준비도 검사를 정답을 아는 예제에 다섯 번 실행했습니다. 심은 결함 3개는 모두 찾았지만, 최고 등급을 받은 코드에도 승인 요청 값을 문자열로 보내면 수량 100개 이하 주문을 바로 확정하는 버그가 남았습니다. 등급이 무엇을 재는지, 어떤 지적부터 고칠지 정리했습니다."
 tags: reinvent, aws-transform, ai-agent, api
 ---
 
@@ -10,7 +10,7 @@ tags: reinvent, aws-transform, ai-agent, api
 
 <p class="lead">AWS Transform은 AI 에이전트로 코드를 분석하고 고치는 AWS 서비스입니다. 그 가운데 <strong>에이전트 준비도 검사</strong>(agentic readiness)는 저장소를 읽고 "AI 에이전트가 이 시스템을 호출해도 안전한가"를 등급으로 답합니다. 이 등급을 어디까지 믿을지 알아보려고, 정답을 아는 작은 주문 API를 만들어 다섯 번 검사했습니다. 결함을 심은 판, 안내 문서를 뺀 판, 지적을 고친 판이 들어 있습니다. 검사 숫자는 2026년 12월 27일 서울 리전에서 쟀고, 4장의 요청 400개는 12월 26일에 내 컴퓨터에서 보냈습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 등급은 High 지적의 개수이고, 고칠 순서는 직접 정해야 함</strong>심은 결함 3개는 예상한 심각도로 모두 찾았고, 등급에는 <code>(Safety Concerns)</code>가 붙었습니다(<code>tier</code> 값은 <code>Pilot-Ready</code> 그대로). 심지 않은 진짜 결함까지 찾아 주었습니다. 그런데 High를 고쳐 <strong>최고 등급인 Agent-Ready를 받은 코드에도 수량 100개 이하 주문의 승인을 문자열 <code>"draft": "true"</code>로 요청하면 바로 확정하는 버그가 남아 있었습니다.</strong> Medium과 Low는 몇 개든 등급에 들어가지 않기 때문입니다. 같은 코드도 검사할 때마다 지적이 달랐습니다. 원본을 두 번 검사했더니 여섯 문항 가운데 세 개만 겹쳤습니다. <strong>등급보다 지적 목록을 보고, 재현되는 것 가운데 데이터를 바꾸거나 승인이 빠지는 것부터 고치세요</strong>(<a href="#order">고치는 순서</a>).</div>
+<div class="callout warn"><strong>먼저 결론: 등급은 High 지적의 개수이고, 고칠 순서는 직접 정해야 함</strong>심은 결함 3개는 예상한 심각도로 모두 찾았고, 등급도 <code>Pilot-Ready</code>에서 <code>Pilot-Ready (Safety Concerns)</code>로 내려갔습니다. 심지 않은 진짜 결함까지 찾아 주었습니다. 그런데 High를 고쳐 <strong>최고 등급인 Agent-Ready를 받은 코드에도 버그가 남아 있었습니다.</strong> 승인을 받겠다고 <code>draft</code>를 문자열 <code>"true"</code>로 보내면, 수량 100개 이하 주문은 승인 없이 바로 확정됩니다. 이 지적은 Medium이었고, Medium과 Low는 몇 개든 등급에 들어가지 않습니다. 같은 코드도 검사할 때마다 지적이 달랐습니다. 원본을 두 번 검사했더니 여섯 문항 가운데 세 개만 겹쳤습니다. <strong>등급보다 지적 목록을 보고, 재현되는 것 가운데 데이터를 바꾸거나 승인이 빠지는 것부터 고치세요</strong>(<a href="#order">고치는 순서</a>).</div>
 
 <nav class="toc" markdown="1">
 
@@ -121,7 +121,7 @@ atx ct analysis get --id <분석 ID> --json
 
 <h2 id="planted">4. 심은 결함 3개</h2>
 
-세 결함을 한꺼번에 넣은 판에서 **셋 모두 예상한 문항과 심각도로** 나왔습니다. 등급은 `Pilot-Ready`에서 `Pilot-Ready (Safety Concerns)`로 내려갔습니다. 다만 보고서의 `classification.tier`는 두 판 모두 `Pilot-Ready`이고, 결함 3개 판에서만 `sub_qualifier`와 `rule_matched`에 `(Safety Concerns)`가 붙었습니다. 공개 채점 기준은 둘을 서로 다른 준비도 프로필(readiness profile)로 나누고, 뒤의 것에 더 강한 안전 감독을 요구합니다. 이 글의 '등급'은 이 프로필을 가리킵니다.
+세 결함을 한꺼번에 넣은 판에서 **셋 모두 예상한 문항과 심각도로** 나왔습니다. 등급은 `Pilot-Ready`에서 `Pilot-Ready (Safety Concerns)`로 내려갔습니다. 다만 보고서의 `classification.tier`는 두 판 모두 `Pilot-Ready`이고, 결함 3개 판에서만 `sub_qualifier`와 `rule_matched`에 `(Safety Concerns)`가 붙었습니다. 공개 채점 기준은 `Pilot-Ready`와 `Pilot-Ready (Safety Concerns)`를 서로 다른 준비도 프로필(readiness profile)로 나누고, `Pilot-Ready (Safety Concerns)`에 더 강한 안전 감독을 요구합니다. 이 글의 '등급'은 이 프로필을 가리킵니다.
 
 등급이 내려간 까닭은 따져 봐야 합니다. RISK-SAFETY 3개는 호출 제한(STATE-Q5), 박아 넣은 키(AUTH-Q5), 그리고 그 키를 따로 정지할 수 없다는 AUTH-Q7입니다. **키 하나가 두 문항으로 세어졌고**, 원본에서 나온 High인 HITL-Q2는 이번에 통과로 나왔습니다. 키가 한 번만 세어졌다면 2개라서 등급은 그대로였습니다.
 
