@@ -1,0 +1,6 @@
+{"folder": "base-1", "create": {"201": 1, "200": 59, "429": 140}, "read": {"429": 200}, "answered": 60, "refused_429": 340}
+{"folder": "v2-1", "create": {"201": 1, "200": 199}, "read": {"200": 200}, "answered": 400, "refused_429": 0}
+{"folder": "base-2", "create": {"201": 1, "200": 59, "429": 140}, "read": {"429": 200}, "answered": 60, "refused_429": 340}
+{"folder": "v2-1", "create": {"201": 1, "200": 199}, "read": {"200": 200}, "answered": 400, "refused_429": 0}
+{"folder": "base-3", "create": {"201": 1, "200": 59, "429": 140}, "read": {"429": 200}, "answered": 60, "refused_429": 340}
+{"folder": "v2-1", "create": {"201": 1, "200": 199}, "read": {"200": 200}, "answered": 400, "refused_429": 0}
