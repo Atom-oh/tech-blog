@@ -239,7 +239,7 @@ ECH(Encrypted Client Hello)는 진짜 이름을 암호화하고, 평문 SNI에�
 
 ### 점검
 
-정책 설정과 규칙을 읽어 이름만 믿는 규칙을 찾는 [스크립트](/assets/data/sni-spoofing-egress/scripts/check-egress.py)입니다. 읽기만 합니다.
+정책 설정과 규칙을 읽어 이름만 믿는 규칙을 찾는 [스크립트](/assets/data/sni-spoofing-egress/scripts/check-egress.py)입니다. 읽기만 합니다. 웹 포트로 나가는데 이름을 보지 않는 규칙도 틈으로 셉니다. 목적지가 `any`나 `/1`처럼 넓은 규칙, 4장에서 본 조회한 IP만 확인하는 규칙이 그렇습니다.
 
 ```text
 $ python3 check-egress.py <방화벽 이름>

@@ -16,6 +16,12 @@ def text(s): return {"RulesSource": {"RulesString": s}}
 def allow(*types, kind="ALLOWLIST"): return {"RulesSource": {"RulesSourceList": {"Targets": [".example.com"], "TargetTypes": list(types), "GeneratedRulesType": kind}}}
 
 
+def std(*options, **header):
+    """표준 규칙 하나. options: (키워드, 값...)"""
+    h = {"Protocol": "TCP", "Source": "ANY", "SourcePort": "ANY", "Direction": "FORWARD", "Destination": "ANY", "DestinationPort": "443", **header}
+    return {"RulesSource": {"StatefulRules": [{"Action": "PASS", "Header": h, "RuleOptions": [{"Keyword": k, "Settings": list(v)} if v else {"Keyword": k} for k, *v in (*options, ("sid", "1"))]}]}}
+
+
 class WeakRules(unittest.TestCase):
     def test_sni_only_is_weak(self):
         self.assertEqual(m.weak_rules(text(SNI)), [("sid 1", "example.com")])
@@ -55,7 +61,7 @@ class WeakRules(unittest.TestCase):
     def test_standard_rule(self):
         r = {"Action": "PASS", "Header": {}, "RuleOptions": [{"Keyword": "tls.sni"}]}
         self.assertEqual(len(m.weak_rules({"RulesSource": {"StatefulRules": [r]}})), 1)
-        r["RuleOptions"].append({"Keyword": "aws_route_53_resolved_domain"})
+        r["RuleOptions"].append({"Keyword": "aws_route_53_resolved_domain", "Settings": ['"example.com"']})
         self.assertEqual(m.weak_rules({"RulesSource": {"StatefulRules": [r]}}), [])
 
 
@@ -84,10 +90,33 @@ class Judge(unittest.TestCase):
     def test_broad_pass_rules(self):
         for rule, code in (("pass ip $HOME_NET any -> any any (sid:1;)", 10), ("pass tcp any any -> $EXTERNAL_NET 443 (sid:1;)", 10), ("pass tcp any any -> 0.0.0.0/0 [1:1024] (sid:1;)", 10), ("pass tcp any any -> any :1024 (sid:1;)", 10),
                            ("pass tls any any -> !10.0.0.0/8 any (sid:1;)", 10), ("pass tcp any any -> any 22 (sid:1;)", 30), ("pass tcp any any -> 203.0.113.10 443 (sid:1;)", 0), ("pass tcp any any -> [203.0.113.10,203.0.113.11] 443 (sid:1;)", 0),
-                           ('pass tcp any any -> any 443 (aws_route_53_resolved_domain:"a.example"; sid:1;)', 0), ('pass tcp any any -> any 443 (aws_route_53_resolved_domain:!"a.example"; sid:1;)', 10)):
+                           ('pass tcp any any -> any 443 (aws_route_53_resolved_domain:"a.example"; sid:1;)', 10), ('pass tcp any any -> any 443 (aws_route_53_resolved_domain:!"a.example"; sid:1;)', 10)):
             self.assertEqual(m.judge(ON, {"g": text(rule)}, True)[0], code, rule)
-        h = {"Protocol": "TCP", "Destination": "ANY", "DestinationPort": "443"}; std = lambda **k: {"RulesSource": {"StatefulRules": [{"Action": "PASS", "Header": {**h, **k}, "RuleOptions": [{"Keyword": "sid"}]}]}}
         self.assertEqual(m.judge(ON, {"g": std()}, True)[0], 10); self.assertEqual(m.judge(ON, {"g": std(Destination="203.0.113.10/32")}, True)[0], 0)
+
+    def test_negated_domain_in_standard_rule_is_not_a_condition(self):
+        for no in (("aws_route_53_resolved_domain", '!"a.example"'), ("aws_route_53_resolved_domain", ' ! "a.example"'), ('aws_route_53_resolved_domain:!"a.example"',), ("aws_route_53_resolved_domain",)):
+            g = std(("tls.sni",), ("content", '"a.example"'), no, Protocol="TLS")
+            self.assertEqual(len(m.weak_rules(g)), 1, no); self.assertEqual(m.judge(ON, {"g": g}, True)[0], 10, no)
+            self.assertEqual(m.judge(ON, {"g": std(no)}, True)[0], 10, no)
+            self.assertEqual(len(m.unsure_rules(std(("tls.cert_subject",), no))), 1, no)
+        self.assertEqual(m.judge(ON, {"g": std(("tls.sni",), ("content", '"a.example"'), ("aws_route_53_resolved_domain", '"a.example"'))}, True)[0], 0)
+
+    def test_wide_destinations(self):
+        for dst, code in (("0.0.0.0/1", 10), ("[0.0.0.0/1,128.0.0.0/1]", 10), ("[any]", 10), ("[10.0.0.0/8, any]", 10), ("[[any]]", 10), ("::/1", 10), ("2000::/3", 10), ("3.0.0.0/8", 10), ("[3.0.0.0/9,3.128.0.0/9]", 10),
+                          ("52.94.0.0/16", 30), ("203.0.113.0/24", 30), ("2600:1f00::/24", 30), ("@LIST", 30), ("[203.0.113.10,@LIST]", 30), ("999.1.1.1", 30),
+                          ("10.0.0.0/8", 0), ("[10.0.0.0/8,172.16.0.0/12,192.168.0.0/16]", 0), ("fd00::/8", 0), ("[203.0.113.10,203.0.113.11/32]", 0), ("2001:db8::1", 0)):
+            self.assertEqual(m.judge(ON, {"g": text(f"pass tcp any any -> {dst} 443 (sid:1;)")}, True)[0], code, dst)
+            self.assertEqual(m.judge(ON, {"g": std(Destination=dst)}, True)[0], code, dst)
+
+    def test_resolved_ip_without_name(self):
+        """본문 4장: SNI를 뺀 규칙은 같은 IP의 다른 이름을 10/10 통과시켰다"""
+        dom = 'aws_route_53_resolved_domain:"a.example"; sid:1;'
+        for head, code in (("ip any any -> any any", 10), ("tls any any -> $EXTERNAL_NET 443", 10), ("tcp any any -> any 22", 0), ("ssh any any -> any any", 0), ("tcp any any -> 203.0.113.10 443", 0)):
+            self.assertEqual(m.judge(ON, {"g": text(f"pass {head} ({dom})")}, True)[0], code, head)
+        self.assertEqual(m.judge(ON, {"g": std(("aws_route_53_resolved_domain", '"a.example"'))}, True)[0], 10)
+        self.assertEqual(m.judge(ON, {"g": allow("AWS_ROUTE_53_RESOLVED_DOMAIN")}, True)[0], 10)
+        self.assertEqual(m.judge(ON, {"g": allow("AWS_ROUTE_53_RESOLVED_DOMAIN", kind="DENYLIST")}, True)[0], 0)
 
     def test_article_output(self):
         g = allow("TLS_SNI"); g["RulesSource"]["RulesSourceList"]["Targets"] = ["example.com", "s3.ca-central-1.amazonaws.com"]; before = m.judge(BASE, {"re-14-allow": g}, None)
