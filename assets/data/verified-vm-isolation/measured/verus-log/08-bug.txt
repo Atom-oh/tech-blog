@@ -1,0 +1,15 @@
+error: invariant not satisfied before loop
+  --> src/pages.rs:76:23
+   |
+76 |             invariant me == vm + 1, *self == *old(self), self.inv(), p <= self.owner@.len(),
+   |                       ^^^^^^^^^^^^
+
+note: recommendation not met: value may be out of range of the target type (use `#[verifier::truncate]` on the cast to silence this warning)
+  --> src/pages.rs:73:18
+   |
+73 |         let me = (vm + 1) as u8;
+   |                  ^^^^^^^^
+
+verification results:: 12 verified, 1 errors
+error: aborting due to 1 previous error
+

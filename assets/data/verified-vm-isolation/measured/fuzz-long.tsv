@@ -1,0 +1,15 @@
+07-bug	long seed=1 통과 50000000번
+07-bug	long seed=2 통과 50000000번
+07-bug	long seed=3 통과 50000000번
+07-bug	long seed=4 통과 50000000번
+07-bug	long seed=5 통과 50000000번
+09-bug	long seed=1 통과 50000000번
+09-bug	long seed=2 통과 50000000번
+09-bug	long seed=3 통과 50000000번
+09-bug	long seed=4 통과 50000000번
+09-bug	long seed=5 통과 50000000번
+base	long seed=1 통과 50000000번
+base	long seed=2 통과 50000000번
+base	long seed=3 통과 50000000번
+base	long seed=4 통과 50000000번
+base	long seed=5 통과 50000000번

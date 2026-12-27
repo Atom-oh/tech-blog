@@ -1,0 +1,43 @@
+01-bug	재현 1: 위반 Alloc(1, 0) 뒤에 VM 1 자리 0의 내용이 다름: [7, 0, 0, 0], 정답 [0, 0, 0, 0]
+base	재현 1: 위반 없음
+02-bug	재현 2: 위반 Alloc(1, 0) 뒤에 VM 1 자리 0의 내용이 다름: [0, 0, 0, 7], 정답 [0, 0, 0, 0]
+base	재현 2: 위반 없음
+03-bug	재현 3: 위반 Alloc(0, 0): 답 true, 정답 false
+base	재현 3: 위반 없음
+04-bug	재현 4: 위반 Destroy(0) 뒤에 VM 0 자리 1: 페이지 Some(0), 정답은 없음
+base	재현 4: 위반 없음
+05-bug	재현 5: 위반 Read(0, 0, 0): 읽은 값 Some(0), 정답 None
+05-fixed	재현 5: 위반 없음
+base	재현 5: 위반 없음
+06-bug	재현 6: 위반 Alloc(1, 0) 뒤에 VM 1 자리 0의 내용이 다름: [7, 0, 0, 0], 정답 [0, 0, 0, 0]
+06-fixed	재현 6: 위반 없음
+base	재현 6: 위반 없음
+07-bug	재현 7: 위반 Alloc(1, 0) 뒤에 VM 1 자리 0의 내용이 다름: [700000000, 0, 0, 0], 정답 [0, 0, 0, 0]
+07-fixed	재현 7: 위반 없음
+base	재현 7: 위반 없음
+08-bug	재현 8: 위반 Alloc(0, 0) 뒤에 페이지 0의 주인이 둘: VM 0 자리 0, VM 255 자리 0
+base	재현 8: 위반 없음
+09-bug	재현 9: 위반 Alloc(1, 0) 뒤에 VM 1 자리 0의 내용이 다름: [7, 0, 0, 0], 정답 [0, 0, 0, 0]
+09-fixed	재현 9: 위반 없음
+base	재현 9: 위반 없음
+10-bug	재현 10: 위반 Alloc(1, 0) 뒤에 VM 1 자리 0의 내용이 다름: [7, 0, 0, 0], 정답 [0, 0, 0, 0]
+base	재현 10: 위반 없음
+== base peek
+VM 1이 새 페이지를 받음: true
+VM 1이 읽은 내용: ................................
+== A-spec-gap peek
+VM 1이 새 페이지를 받음: true
+VM 1이 읽은 내용: VM0-secret-key-0123456789-abcdef
+== B-wrong-trust peek
+VM 1이 새 페이지를 받음: true
+VM 1이 읽은 내용: ........et-key-0........9-abcdef
+== C-skip-clean peek
+VM 1이 새 페이지를 받음: true
+VM 1이 읽은 내용: ................................
+== base stock KEY
+VM 0이 보낸 글자: KEY
+VM 1이 받은 글자: KEY
+== base reuse
+페이지 2개로 받고 돌려주기를 4번: [true, true, true, true]
+== E-lost-page reuse
+페이지 2개로 받고 돌려주기를 4번: [true, true, false, false]

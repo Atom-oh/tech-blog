@@ -12,3 +12,5 @@ RUN set -e; case "${TARGETARCH:-$(dpkg --print-architecture)}" in \
     echo "$s  v.zip" | sha256sum -c; unzip -q v.zip; rm v.zip; mv verus-$n-linux verus
 ENV PATH=/opt/verus:/opt/cargo/bin:$PATH
 WORKDIR /lab
+COPY . .
+CMD ["bash"]

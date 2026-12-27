@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>페이지 한 장의 일생</title><desc>페이지 한 장이 네 단계를 거친다. 1 받기: 창고의 페이지가 VM A의 것이 된다. 2 쓰기: VM A가 비밀을 적는다. 3 돌려주기: 0으로 지운 뒤 창고에 넣는다. 4 다시 받기: VM B가 받으면 0만 보인다. 증명할 약속은 둘이다. 한 페이지의 주인은 언제나 하나이고, 돌려준 페이지는 지워진 뒤에만 다른 VM에 간다.</desc><rect width="960" height="380" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">페이지 한 장의 일생</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">VM이 메모리를 받고 돌려주는 작은 모형</text>
+<rect x="28.0" y="86.0" width="215.0" height="168.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="42.0" y="115.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">1. 받기</text>
+<text x="229.0" y="115.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace">alloc</text>
+<rect x="42.0" y="130.0" width="187.0" height="72.0" rx="8" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="135.5" y="150.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="middle">주인: VM A</text>
+<rect x="47.0" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#a03c1c" stroke-width="1.4"/>
+<text x="65.4" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
+<rect x="93.8" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#a03c1c" stroke-width="1.4"/>
+<text x="112.1" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
+<rect x="140.5" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#a03c1c" stroke-width="1.4"/>
+<text x="158.9" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
+<rect x="187.2" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#a03c1c" stroke-width="1.4"/>
+<text x="205.6" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
+<text x="42.0" y="224.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">창고의 페이지가 VM</text>
+<text x="42.0" y="244.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">A의 것이 된다</text>
+<rect x="257.6" y="86.0" width="215.0" height="168.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="271.6" y="115.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">2. 쓰기</text>
+<text x="458.6" y="115.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace">write</text>
+<rect x="271.6" y="130.0" width="187.0" height="72.0" rx="8" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="365.1" y="150.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="middle">주인: VM A</text>
+<rect x="276.6" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#a03c1c" stroke-width="1.4"/>
+<text x="295.0" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">비</text>
+<rect x="323.4" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#a03c1c" stroke-width="1.4"/>
+<text x="341.7" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">밀</text>
+<rect x="370.1" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#a03c1c" stroke-width="1.4"/>
+<text x="388.5" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">번</text>
+<rect x="416.9" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#a03c1c" stroke-width="1.4"/>
+<text x="435.2" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">호</text>
+<text x="271.6" y="224.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">VM A가</text>
+<text x="271.6" y="244.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">비밀을 적는다</text>
+<rect x="487.2" y="86.0" width="215.0" height="168.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="501.2" y="115.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">3. 돌려주기</text>
+<text x="688.2" y="115.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace">release</text>
+<rect x="501.2" y="130.0" width="187.0" height="72.0" rx="8" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="594.7" y="150.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="middle">주인: 없음(창고)</text>
+<rect x="506.2" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#7a5a00" stroke-width="1.4"/>
+<text x="524.6" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
+<rect x="553.0" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#7a5a00" stroke-width="1.4"/>
+<text x="571.3" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
+<rect x="599.7" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#7a5a00" stroke-width="1.4"/>
+<text x="618.1" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
+<rect x="646.5" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#7a5a00" stroke-width="1.4"/>
+<text x="664.8" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
+<text x="501.2" y="224.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">0으로 지운 뒤</text>
+<text x="501.2" y="244.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">창고에 넣는다</text>
+<rect x="716.8" y="86.0" width="215.0" height="168.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="730.8" y="115.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">4. 다시 받기</text>
+<text x="917.8" y="115.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace">alloc</text>
+<rect x="730.8" y="130.0" width="187.0" height="72.0" rx="8" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="824.3" y="150.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="middle">주인: VM B</text>
+<rect x="735.8" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#2f5f51" stroke-width="1.4"/>
+<text x="754.2" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
+<rect x="782.5" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#2f5f51" stroke-width="1.4"/>
+<text x="800.9" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
+<rect x="829.3" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#2f5f51" stroke-width="1.4"/>
+<text x="847.7" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
+<rect x="876.0" y="160.0" width="36.8" height="34.0" rx="5" fill="#ffffff" stroke="#2f5f51" stroke-width="1.4"/>
+<text x="894.4" y="183.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">0</text>
+<text x="730.8" y="224.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">VM B가 받는다.</text>
+<text x="730.8" y="244.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">0만 보인다</text>
+<path d="M244.0 166.0L248.6 166.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M256.6 166.0l-10 -6v12z" fill="#5f615a"/>
+<path d="M473.6 166.0L478.2 166.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M486.2 166.0l-10 -6v12z" fill="#5f615a"/>
+<path d="M703.2 166.0L707.8 166.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M715.8 166.0l-10 -6v12z" fill="#5f615a"/>
+<rect x="28.0" y="270.0" width="904.0" height="92.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="48.0" y="306.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">약속 1</text>
+<text x="116.0" y="306.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="start">한 페이지의 주인은 언제나 하나</text>
+<text x="48.0" y="340.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">약속 2</text>
+<text x="116.0" y="340.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="start">돌려준 페이지는 지워진 뒤에만 다른 VM에 간다</text>
+<text x="912.0" y="306.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="end">VM과 페이지가 몇 개든, 순서가 어떻든</text>
+</svg>

@@ -1,0 +1,136 @@
+# 2026-12-26 15:54 UTC
+  Version: 0.2026.12.20.7c69201
+  Profile: release
+  Platform: linux_aarch64
+  Toolchain: 1.100.1-aarch64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
+rustc 1.100.1 (20ddd0171 2026-11-25)
+aarch64
+
+$ verus --no-cheating src/main.rs
+verification results:: 13 verified, 0 errors
+
+$ patch -p1 < variants/01-bug.patch
+patching file src/pages.rs
+
+$ verus src/main.rs
+error: postcondition not satisfied
+   --> src/pages.rs:114:17
+    |
+114 |           ensures final(self).inv(), final(self).words == old(self).words, final(self).slots == old(self).slots,
+    |                   ^^^^^^^^^^^^^^^^^ failed this postcondition
+115 |               release_ok(old(self).world(), final(self).world(), vm, slot, ok),
+116 | /     {
+117 | |         match self.lookup(vm, slot) {
+118 | |             None => false,
+119 | |             Some(p) => {
+...   |
+125 | |     }
+    | |_____- at the end of the function body
+
+verification results:: 12 verified, 1 errors
+error: aborting due to 1 previous error
+
+
+$ patch -R -p1 < variants/01-bug.patch
+patching file src/pages.rs
+
+$ verus --no-cheating --compile src/main.rs -C opt-level=3 -o /tmp/ok
+verification results:: 13 verified, 0 errors
+
+$ /tmp/ok uniform 1 20000000
+uniform seed=1 통과 20000000번
+
+$ patch -p1 < variants/09-bug.patch
+patching file src/pages.rs
+
+$ verus src/main.rs
+error: postcondition not satisfied
+   --> src/pages.rs:155:17
+    |
+155 |           ensures final(self).inv(), final(self).words == old(self).words,
+    |                   ^^^^^^^^^^^^^^^^^ failed this postcondition
+156 |               write_ok(old(self).world(), final(self).world(), vm, slot, off, x, ok),
+157 | /     {
+158 | |         match self.lookup(vm, slot) {
+159 | |             Some(p) if off < self.words => {
+160 | |                 self.mem[p][off] = x;
+...   |
+166 | |     }
+    | |_____- at the end of the function body
+
+verification results:: 12 verified, 1 errors
+error: aborting due to 1 previous error
+
+
+$ verus --no-verify --compile src/main.rs -C opt-level=3 -o /tmp/bug9
+
+$ /tmp/bug9 uniform 1 20000000
+uniform seed=1 통과 20000000번
+
+$ /tmp/bug9 witness 9
+재현 9: 위반 Alloc(1, 0) 뒤에 VM 1 자리 0의 내용이 다름: [7, 0, 0, 0], 정답 [0, 0, 0, 0]
+
+$ patch -R -p1 < variants/09-bug.patch
+patching file src/pages.rs
+
+$ patch -p1 < variants/A-spec-gap.patch
+patching file src/pages.rs
+patching file src/spec.rs
+
+$ verus --compile src/main.rs -C opt-level=3 -o /tmp/A-spec-gap
+verification results:: 13 verified, 0 errors
+
+$ /tmp/A-spec-gap peek
+VM 1이 새 페이지를 받음: true
+VM 1이 읽은 내용: VM0-secret-key-0123456789-abcdef
+
+$ patch -R -p1 < variants/A-spec-gap.patch
+patching file src/pages.rs
+patching file src/spec.rs
+
+$ patch -p1 < variants/B-wrong-trust.patch
+patching file src/pages.rs
+
+$ verus --compile src/main.rs -C opt-level=3 -o /tmp/B-wrong-trust
+verification results:: 13 verified, 0 errors
+
+$ /tmp/B-wrong-trust peek
+VM 1이 새 페이지를 받음: true
+VM 1이 읽은 내용: ........et-key-0........9-abcdef
+
+$ verus --no-cheating src/main.rs
+error: `external_body`/`assume_specification` not allowed with `--no-cheating`
+  --> src/pages.rs:93:5
+   |
+93 |     fn clear16(page: &mut Vec<u64>, i: usize)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+
+$ patch -R -p1 < variants/B-wrong-trust.patch
+patching file src/pages.rs
+
+$ patch -p1 < variants/C-skip-clean.patch
+patching file src/pages.rs
+
+$ verus --compile src/main.rs -C opt-level=3 -o /tmp/C-skip-clean
+verification results:: 13 verified, 0 errors
+
+$ /tmp/C-skip-clean peek
+VM 1이 새 페이지를 받음: true
+VM 1이 읽은 내용: ................................
+
+$ /tmp/C-skip-clean timing 1
+seed=1 안 씀=0.7us 씀=93.9us 맞힘=1000/1000
+
+$ /tmp/ok timing 1
+seed=1 안 씀=52.2us 씀=52.3us 맞힘=506/1000
+
+$ patch -R -p1 < variants/C-skip-clean.patch
+patching file src/pages.rs
+
+$ /tmp/ok stock KEY
+VM 0이 보낸 글자: KEY
+VM 1이 받은 글자: KEY
+

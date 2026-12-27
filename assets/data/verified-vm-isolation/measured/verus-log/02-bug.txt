@@ -1,0 +1,29 @@
+note: function body check: not all errors may have been reported; rerun with a higher value for --multiple-errors to find other potential errors in this function
+  --> src/pages.rs:92:5
+   |
+92 |     fn scrub(&mut self, p: usize)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: possible arithmetic underflow/overflow
+   --> src/pages.rs:100:15
+    |
+100 |         while i + 1 < self.words
+    |               ^^^^^
+
+error: postcondition not satisfied
+   --> src/pages.rs:96:13
+    |
+ 96 |               final(self).mem@[p as int]@ =~= zeros(old(self).words as nat),
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+ 97 |               forall|q: int| 0 <= q < old(self).mem@.len() && q != p ==> final(self).mem@[q] == old(self).mem@[q],
+ 98 | /     {
+ 99 | |         let mut i = 0;
+100 | |         while i + 1 < self.words
+101 | |             invariant i <= self.words, p < self.mem@.len(), self.mem@[p as int]@.len() == self.words,
+...   |
+110 | |     }
+    | |_____- at the end of the function body
+
+verification results:: 11 verified, 2 errors
+error: aborting due to 2 previous errors
+

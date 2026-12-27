@@ -1,0 +1,9 @@
+error: invariant not satisfied before loop
+  --> src/pages.rs:76:60
+   |
+76 |                 vm < self.table@.len(), slot < self.slots, self.table@[vm as int]@[slot as int] is None,
+   |                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+verification results:: 12 verified, 1 errors
+error: aborting due to 1 previous error
+

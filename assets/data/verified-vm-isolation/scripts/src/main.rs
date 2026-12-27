@@ -79,19 +79,21 @@ impl Judge {
 }
 
 // ---- 무작위 시험 ----
-const LEN: usize = 200; // 새 판을 만들어 200번 움직이고 다시 시작
 const EDGE_VALUES: [u64; 7] = [0, 1, u64::MAX, 1 << 31, 1 << 32, 1 << 63, 0xFFFF_FFFF];
 
-fn fuzz(edge: bool, seed: u64, ops: u64) -> Option<(u64, String)> {
+fn fuzz(kind: &str, seed: u64, ops: u64) -> Option<(u64, String)> {
+    let edge = kind == "edge";
+    let len = if kind == "long" { 5000 } else { 200 }; // 이만큼 움직이면 새 판으로 다시 시작
     let mut r = Rng(seed.wrapping_mul(0x1000_0001) ^ if edge { 0xED6E } else { 0 });
     let mut done = 0;
     while done < ops {
-        let (vms, slots, pages, words) = if !edge { (4, 4, 12, 8) }
+        let (vms, slots, pages, words) = if kind == "uniform32" { (4, 4, 12, 32) }
+            else if !edge { (4, 4, 12, 8) }
             else if r.below(1000) == 0 { (255 + r.below(3), 2, 12, 2) }
             else { (1 + r.below(4), 1 + r.below(4), 1 + r.below(12), 1 + r.below(8)) };
         let mut real = Pages::new(vms, slots, pages, words);
         let mut judge = Judge::new(vms, slots, pages, words);
-        for _ in 0..LEN {
+        for _ in 0..len {
             // 경계 시험은 절반을 처음이나 끝 번호에서 고른다
             let mut pick = |r: &mut Rng, n: usize| if edge && r.below(2) == 0 { [0, n - 1][r.below(2)] } else { r.below(n) };
             let (v, s, o) = (pick(&mut r, vms), pick(&mut r, slots), pick(&mut r, words));
@@ -200,7 +202,7 @@ fn main() {
     let a: Vec<String> = env::args().collect();
     let num = |i: usize| a.get(i).and_then(|x| x.parse::<u64>().ok()).unwrap_or_else(|| { eprintln!("숫자가 필요합니다"); exit(2) });
     match a.get(1).map(String::as_str) {
-        Some(k @ ("uniform" | "edge")) => match fuzz(k == "edge", num(2), num(3)) {
+        Some(k @ ("uniform" | "uniform32" | "long" | "edge")) => match fuzz(k, num(2), num(3)) {
             Some((n, e)) => println!("{k} seed={} 발견 {n}번째 동작: {e}", num(2)),
             None => println!("{k} seed={} 통과 {}번", num(2), num(3)),
         },
@@ -212,6 +214,6 @@ fn main() {
         Some("timing") => timing(num(2)),
         Some("stock") => stock(a.get(2).map(String::as_str).unwrap_or("KEY")),
         Some("reuse") => reuse(),
-        _ => { eprintln!("사용법: uniform|edge <시드> <동작 수> | witness <1-10> | peek | timing <시드> | stock [글자] | reuse"); exit(2) }
+        _ => { eprintln!("사용법: uniform|uniform32|long|edge <시드> <동작 수> | witness <1-10> | peek | timing <시드> | stock [글자] | reuse"); exit(2) }
     }
 }
