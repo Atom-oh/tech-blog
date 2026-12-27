@@ -60,9 +60,9 @@ COBOL은 1959년에 설계를 시작한 프로그래밍 언어입니다. 은행�
 <figure class="diagram" id="fig-setup">
   <a href="/assets/cobol-spec-setup.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/cobol-spec-setup-mobile.svg" width="360" height="638">
-    <img class="cobol-spec-figure" src="/assets/cobol-spec-setup.svg" width="960" height="410" loading="lazy" alt="숨겨 둔 입력 48건을 원본 COBOL과 AI가 옮긴 Java에 똑같이 넣고, 나온 파일을 한 바이트씩 견준다. AI 에이전트의 작업 폴더에는 원본 코드, 연습용 입력 한 건과 그 입력의 예시 정답이 있고, 숨겨 둔 입력 48건과 그 정답은 없다.">
+    <img class="cobol-spec-figure" src="/assets/cobol-spec-setup.svg" width="960" height="410" loading="lazy" alt="숨겨 둔 입력 48건을 원본 COBOL과 AI가 옮긴 Java에 똑같이 넣고, 나온 파일을 한 바이트씩 견준다. AI 에이전트의 작업 폴더에는 원본 코드(‘문서만 보고’ 방법은 원본 코드 대신 문서), 연습용 입력 한 건과 그 입력의 예시 정답이 있고, 숨겨 둔 입력 48건과 그 정답은 없다.">
   </picture></a>
-  <figcaption>AI에게는 원본 코드, 연습용 입력 한 건과 그 입력의 예시 정답을 줬습니다. 채점용 입력 48건과 그 정답은 AI가 볼 수 있는 곳에 두지 않았습니다. <a href="/assets/cobol-spec-setup.svg">데스크톱 그림 확대</a> · <a href="/assets/cobol-spec-setup-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>AI에게는 원본 코드, 연습용 입력 한 건과 그 입력의 예시 정답을 줬습니다. 아래 표의 "문서만 보고" 방법에는 원본 코드 대신 "문서 먼저"가 쓴 문서를 줬습니다. 채점용 입력 48건과 그 정답은 AI가 볼 수 있는 곳에 두지 않았습니다. <a href="/assets/cobol-spec-setup.svg">데스크톱 그림 확대</a> · <a href="/assets/cobol-spec-setup-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 채점용 입력은 옮기기 전에 두 묶음으로 만들어 고정했습니다.
