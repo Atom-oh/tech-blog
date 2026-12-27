@@ -8,7 +8,7 @@
 <rect x="28.0" y="172.0" width="904.0" height="76.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
 <text x="46.0" y="217.0" font-size="18" fill="#7a5a00" font-weight="bold" text-anchor="start">믿는 것</text>
 <text x="258.0" y="204.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">Rust 컴파일러, CPU, 부트로더와 펌웨어, 증명 도구</text>
-<text x="258.0" y="231.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">손으로 옮긴 모형이 실제 코드와 같다는 것(기록을 견주는 시험으로 보완)</text>
+<text x="258.0" y="231.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">손으로 옮긴 모형이 실제 코드와 같다는 것(이 부분은 시험으로 보완)</text>
 <rect x="28.0" y="258.0" width="904.0" height="76.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
 <text x="46.0" y="303.0" font-size="18" fill="#7a5a00" font-weight="bold" text-anchor="start">아직 증명하지 않은 것</text>
 <text x="258.0" y="290.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">장치(I/O) 관리, 가상 인터럽트, 실행 중 업데이트와 이동(live migration)</text>
@@ -16,5 +16,5 @@
 <rect x="28.0" y="344.0" width="904.0" height="76.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
 <text x="46.0" y="389.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="start">모형에 없는 것</text>
 <text x="258.0" y="376.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">캐시, 분기 예측, 추측 실행으로 새는 통로</text>
-<text x="258.0" y="403.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">증명이 아니라 설계로 막는다(비밀을 주소 공간에 두지 않기 등)</text>
+<text x="258.0" y="403.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">증명이 아니라 설계로 막는다(평소에 비밀을 주소 공간에서 빼 두기 등)</text>
 </svg>
