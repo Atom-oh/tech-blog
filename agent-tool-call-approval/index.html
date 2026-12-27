@@ -444,7 +444,7 @@ back.append({&quot;toolResult&quot;: {&quot;toolUseId&quot;: u[&quot;toolUseId&q
 <pre><code class="language-python">limits = {&quot;:room&quot;: order[&quot;paidKrw&quot;] - amount, &quot;:a&quot;: amount, &quot;:s&quot;: amount if small else 0,
           &quot;:small&quot;: SMALL_TOTAL - amount if small else SMALL_TOTAL}
 </code></pre>
-<p>30만 원짜리 주문에 4만 원을 환불한다면 <code>:room</code>은 26만 원, <code>:small</code>은 6만 원(누적 한도 10만 원 - 4만 원)입니다. 그다음 한 번에 확인하고 더합니다.</p>
+<p>30만 원짜리 주문에 4만 원을 환불한다면 <code>:room</code>은 26만 원, <code>:small</code>은 6만 원(누적 한도 10만 원 - 4만 원)입니다. 그다음 한 번에 확인하고 더합니다(한국어 주석은 덧붙임).</p>
 <pre><code class="language-python">books.update_item(
     Key={&quot;orderId&quot;: order_id},
     UpdateExpression=&quot;ADD refunded :a, small :s&quot;,

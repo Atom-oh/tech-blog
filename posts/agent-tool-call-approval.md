@@ -288,7 +288,7 @@ limits = {":room": order["paidKrw"] - amount, ":a": amount, ":s": amount if smal
           ":small": SMALL_TOTAL - amount if small else SMALL_TOTAL}
 ```
 
-30만 원짜리 주문에 4만 원을 환불한다면 `:room`은 26만 원, `:small`은 6만 원(누적 한도 10만 원 - 4만 원)입니다. 그다음 한 번에 확인하고 더합니다.
+30만 원짜리 주문에 4만 원을 환불한다면 `:room`은 26만 원, `:small`은 6만 원(누적 한도 10만 원 - 4만 원)입니다. 그다음 한 번에 확인하고 더합니다(한국어 주석은 덧붙임).
 
 ```python
 books.update_item(

@@ -206,7 +206,7 @@
 </tbody>
 </table>
 <p>첫 번째는 다시 보내도 몇 초 동안은 또 거부될 수 있습니다. 작은 한도를 시험할 때는 요청을 5초쯤 띄우라고 문서는 안내합니다. 간격을 두지 않으면 잔액이 남았는데 막힌 것을 한도가 틀린 것으로 오해하기 쉽습니다.</p>
-<p>급하게 늘려야 할 때 한도 금액을 올린 새 정책을 켜는 것으로는 풀리지 않습니다. <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-policies.html">정책 문서</a>에 따르면 금액을 올려도 이미 있는 잔액에는 차이가 더해지지 않습니다. 막힌 사람은 다음 주기까지 계속 막힙니다. 이때는 <code>UpdateGatewayLimitBalance</code>로 그 사람의 잔액을 더합니다. 더한 금액은 마이너스부터 갚습니다. $40를 넘긴 사람에게 $30를 더하면 아직 $10가 모자라 계속 막힙니다. 하루 단위 한도에는 한 주기에 3번까지 더할 수 있습니다.</p>
+<p>급하게 늘려야 할 때 한도 금액을 올린 새 정책을 켜는 것으로는 풀리지 않습니다. <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-policies.html">정책 문서</a>에 따르면 금액을 올려도 이미 있는 잔액에는 차이가 더해지지 않습니다. 막힌 사람은 다음 주기까지 계속 막힙니다. 이때는 <code>UpdateGatewayLimitBalance</code>로 그 사람의 잔액을 더합니다. 한 번에 더하는 금액은 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-spend.html">한도 금액을 넘을 수 없어</a>, 더 필요하면 한도 금액을 올린 새 정책부터 켭니다. 더한 금액은 마이너스부터 갚습니다. 문서의 예로, 마이너스가 $40인 사람에게 $30를 더하면 아직 $10가 모자라 계속 막힙니다. 하루 단위 한도에는 한 주기에 3번까지 더할 수 있습니다.</p>
 <h3>한도 정책은 이렇게 생겼습니다</h3>
 <p>아래는 호출자마다 하루 $25를 주는 정책입니다. AWS 문서 <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-spend.html">Set spend and rate limits</a>의 예시를 값과 이름을 바꾸지 않고 옮겼습니다. 전체 정책이 아니라 <code>models.limits</code> 부분만 보여 주는 조각입니다.</p>
 <pre><code class="language-json">&quot;limits&quot;: [
@@ -248,7 +248,7 @@
 </ul>
 <p>이름표는 정책 하나에 5개까지입니다.</p>
 <h3>정책을 켜기 전에 시험하는 순서</h3>
-<p>정책은 고칠 수 없는 번호 붙은 버전으로 저장됩니다. 만드는 것과 켜는 것이 다른 호출이라, 그 사이에 시험할 수 있습니다.</p>
+<p>정책은 고칠 수 없는 번호 붙은 버전으로 저장됩니다. 저장하기 전의 정책도 시험할 수 있고, 저장해도 켜기 전에는 적용되지 않습니다.</p>
 <ol>
 <li><strong>검사.</strong> <code>CreateGatewayPolicyVersion</code>을 <code>dryRun: true</code>로 부르면 저장하지 않고 검사합니다. 정책이 틀려도 HTTP 202가 돌아오므로 상태 코드가 아니라 응답의 <code>errors</code>가 비었는지 봐야 합니다.</li>
 <li><strong>모의 실행.</strong> <code>SimulateGatewayPolicy</code>에 부르는 사람과 모델을 넣으면 통과할지, 거부된다면 어느 규칙 때문인지 알려 줍니다. 모델을 부르지 않고 요금도 없습니다. 한 번에 10개까지 넣습니다.</li>
@@ -659,7 +659,7 @@ Content-Type: application/json
 <h2 id="limits">11. 이 글의 한계</h2>
 
 <ul>
-<li>Bedrock Gateway는 프리뷰라 동작과 문서가 바뀔 수 있습니다. 모든 내용은 2026년 12월 22일에 읽은 공개 문서 기준이고, 글을 보강하며 더한 요청, 재시도, 정책, 로그 설명은 27일에 읽은 문서를 따랐습니다.</li>
+<li>Bedrock Gateway는 프리뷰라 동작과 문서가 바뀔 수 있습니다. 모든 내용은 2026년 12월 22일에 읽은 공개 문서 기준이고, 글을 보강하며 더한 요청, 이름표, 재시도, 정책, 로그, IAM 설명은 27일에 읽은 문서를 따랐습니다.</li>
 <li>Bedrock Gateway에 관한 설명은 본문에 링크한 공개 문서에서 확인할 수 있는 내용만 담았고, 지연 시간이나 넘친 금액의 실제 크기 같은 측정값은 싣지 않았습니다. 본문의 정책, 호출, 로그, IAM 예시는 모두 문서에서 옮긴 것이고 실행해 보지 않았습니다. 재시도와 잔액의 동작도 문서의 설명입니다. 적용하기 전에 각자의 환경에서 확인해야 합니다.</li>
 <li>계정이나 조직 단위로 강제한 Guardrail이 게이트웨이 경로에도 적용되는지는 문서에서 확인하지 못했습니다.</li>
 <li>Bedrock Gateway의 문서끼리 다른 곳도 있습니다. 예를 들어 요청 하나의 최대 시도 횟수가 안정성 문서에는 3회, 할당량 문서에는 4회로 적혀 있습니다.</li>
