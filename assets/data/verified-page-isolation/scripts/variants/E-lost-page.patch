@@ -1,0 +1,11 @@
+--- a/src/pages.rs
++++ b/src/pages.rs
+@@ -119,7 +119,7 @@
+             Some(p) => {
+                 self.scrub(p);
+                 self.table[vm][slot] = None;
+-                self.owner[p] = 0;
++                self.owner[p] = usize::MAX; // 창고로 돌아가지 않는다
+                 true
+             }
+         }

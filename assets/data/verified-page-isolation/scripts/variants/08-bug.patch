@@ -1,0 +1,29 @@
+--- a/src/pages.rs
++++ b/src/pages.rs
+@@ -7,7 +7,7 @@
+     pub words: usize,                    // 페이지 하나의 칸 수(한 칸은 u64)
+     pub slots: usize,                    // VM 하나의 자리 수
+     pub mem: Vec<Vec<u64>>,              // mem[페이지] = 내용
+-    pub owner: Vec<usize>,               // owner[페이지] = 0이면 창고, vm + 1이면 그 VM
++    pub owner: Vec<u8>,                  // owner[페이지] = 0이면 창고, vm + 1이면 그 VM
+     pub table: Vec<Vec<Option<usize>>>,  // table[vm][자리] = 페이지
+ }
+ 
+@@ -38,7 +38,7 @@
+             forall|v: int, s: int| 0 <= v < vms && 0 <= s < slots ==> (#[trigger] r.world()[v][s]) is None,
+     {
+         let mut mem: Vec<Vec<u64>> = Vec::new();
+-        let mut owner: Vec<usize> = Vec::new();
++        let mut owner: Vec<u8> = Vec::new();
+         while mem.len() < pages
+             invariant mem@.len() == owner@.len(), mem@.len() <= pages,
+                 forall|p: int| 0 <= p < mem@.len() ==> (#[trigger] mem@[p])@ =~= zeros(words as nat),
+@@ -70,7 +70,7 @@
+     {
+         if vm >= self.table.len() || slot >= self.slots { return false; }
+         if self.table[vm][slot].is_some() { return false; }
+-        let me = vm + 1;
++        let me = (vm + 1) as u8;
+         let mut p = 0;
+         while p < self.owner.len()
+             invariant me == vm + 1, *self == *old(self), self.inv(), p <= self.owner@.len(),

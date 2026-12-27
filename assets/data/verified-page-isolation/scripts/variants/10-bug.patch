@@ -1,0 +1,36 @@
+--- a/src/pages.rs
++++ b/src/pages.rs
+@@ -9,6 +9,7 @@
+     pub mem: Vec<Vec<u64>>,              // mem[페이지] = 내용
+     pub owner: Vec<usize>,               // owner[페이지] = 0이면 창고, vm + 1이면 그 VM
+     pub table: Vec<Vec<Option<usize>>>,  // table[vm][자리] = 페이지
++    pub starved: bool,                   // 방금 페이지가 모자랐다
+ }
+ 
+ impl Pages {
+@@ -52,7 +53,7 @@
+                 forall|v: int, s: int| 0 <= v < table@.len() && 0 <= s < slots ==> (#[trigger] table@[v]@[s]) is None,
+             decreases vms - table.len(),
+         { table.push(vec![None; slots]); }
+-        Pages { words, slots, mem, owner, table }
++        Pages { words, slots, mem, owner, table, starved: false }
+     }
+ 
+     fn lookup(&self, vm: usize, slot: usize) -> (r: Option<usize>)
+@@ -85,6 +86,7 @@
+             }
+             p += 1;
+         }
++        self.starved = true;
+         false
+     }
+ 
+@@ -117,7 +119,7 @@
+         match self.lookup(vm, slot) {
+             None => false,
+             Some(p) => {
+-                self.scrub(p);
++                if self.starved { self.starved = false; } else { self.scrub(p); }
+                 self.table[vm][slot] = None;
+                 self.owner[p] = 0;
+                 true

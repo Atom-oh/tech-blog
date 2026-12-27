@@ -1,0 +1,53 @@
+--- a/src/pages.rs
++++ b/src/pages.rs
+@@ -9,6 +9,7 @@
+     pub mem: Vec<Vec<u64>>,              // mem[페이지] = 내용
+     pub owner: Vec<usize>,               // owner[페이지] = 0이면 창고, vm + 1이면 그 VM
+     pub table: Vec<Vec<Option<usize>>>,  // table[vm][자리] = 페이지
++    pub last: Option<(usize, usize, usize)>,  // 최근에 쓴 (vm, 자리, 페이지)
+ }
+ 
+ impl Pages {
+@@ -31,6 +32,8 @@
+         // 창고에 있는 페이지는 이미 지워져 있다
+         &&& forall|p: int| 0 <= p < self.mem@.len() && self.owner@[p] == 0
+                 ==> (#[trigger] self.mem@[p])@ =~= zeros(self.words as nat)
++        &&& self.last matches Some((v, s, p)) ==> v < self.table@.len() && s < self.slots
++                && self.table@[v as int]@[s as int] == Some(p)
+     }
+ 
+     pub fn new(vms: usize, slots: usize, pages: usize, words: usize) -> (r: Self)
+@@ -52,7 +55,7 @@
+                 forall|v: int, s: int| 0 <= v < table@.len() && 0 <= s < slots ==> (#[trigger] table@[v]@[s]) is None,
+             decreases vms - table.len(),
+         { table.push(vec![None; slots]); }
+-        Pages { words, slots, mem, owner, table }
++        Pages { words, slots, mem, owner, table, last: None }
+     }
+ 
+     fn lookup(&self, vm: usize, slot: usize) -> (r: Option<usize>)
+@@ -60,6 +63,7 @@
+         ensures r is Some == mapped(self.world(), vm, slot),
+             r is Some ==> self.table@[vm as int]@[slot as int] == r,
+     {
++        if let Some((v, s, p)) = self.last { if v == vm && s == slot { return Some(p); } }
+         if vm < self.table.len() && slot < self.slots { self.table[vm][slot] } else { None }
+     }
+ 
+@@ -120,6 +124,7 @@
+                 self.scrub(p);
+                 self.table[vm][slot] = None;
+                 self.owner[p] = 0;
++                self.last = None;
+                 true
+             }
+         }
+@@ -152,7 +157,7 @@
+             write_ok(old(self).world(), final(self).world(), vm, slot, off, x, ok),
+     {
+         match self.lookup(vm, slot) {
+-            Some(p) if off < self.words => { self.mem[p][off] = x; true }
++            Some(p) if off < self.words => { self.mem[p][off] = x; self.last = Some((vm, slot, p)); true }
+             _ => false,
+         }
+     }

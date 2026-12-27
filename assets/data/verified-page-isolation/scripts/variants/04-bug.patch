@@ -1,0 +1,10 @@
+--- a/src/pages.rs
++++ b/src/pages.rs
+@@ -141,6 +141,7 @@
+                 forall|t: int| 0 <= t < s ==> (#[trigger] self.world()[vm as int][t]) is None,
+             decreases self.slots - s,
+         {
++            if self.table[vm][s].is_none() { return; }
+             self.release(vm, s);
+             s += 1;
+         }

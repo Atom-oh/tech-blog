@@ -1,0 +1,54 @@
+--- a/src/pages.rs
++++ b/src/pages.rs
+@@ -9,6 +9,7 @@
+     pub mem: Vec<Vec<u64>>,              // mem[페이지] = 내용
+     pub owner: Vec<usize>,               // owner[페이지] = 0이면 창고, vm + 1이면 그 VM
+     pub table: Vec<Vec<Option<usize>>>,  // table[vm][자리] = 페이지
++    pub dirty: Vec<bool>,                // 지운 뒤로 쓴 적이 있는가
+ }
+ 
+ impl Pages {
+@@ -31,6 +32,8 @@
+         // 창고에 있는 페이지는 이미 지워져 있다
+         &&& forall|p: int| 0 <= p < self.mem@.len() && self.owner@[p] == 0
+                 ==> (#[trigger] self.mem@[p])@ =~= zeros(self.words as nat)
++        &&& self.dirty@.len() == self.mem@.len()
++        &&& forall|p: int| 0 <= p < self.mem@.len() && !#[trigger] self.dirty@[p] ==> self.mem@[p]@ =~= zeros(self.words as nat)
+     }
+ 
+     pub fn new(vms: usize, slots: usize, pages: usize, words: usize) -> (r: Self)
+@@ -45,6 +48,7 @@
+                 forall|p: int| 0 <= p < owner@.len() ==> owner@[p] == 0,
+             decreases pages - mem.len(),
+         { mem.push(vec![0u64; words]); owner.push(0); }
++        let dirty: Vec<bool> = vec![false; pages];
+         let mut table: Vec<Vec<Option<usize>>> = Vec::new();
+         while table.len() < vms
+             invariant table@.len() <= vms,
+@@ -52,7 +56,7 @@
+                 forall|v: int, s: int| 0 <= v < table@.len() && 0 <= s < slots ==> (#[trigger] table@[v]@[s]) is None,
+             decreases vms - table.len(),
+         { table.push(vec![None; slots]); }
+-        Pages { words, slots, mem, owner, table }
++        Pages { words, slots, mem, owner, table, dirty }
+     }
+ 
+     fn lookup(&self, vm: usize, slot: usize) -> (r: Option<usize>)
+@@ -117,7 +121,7 @@
+         match self.lookup(vm, slot) {
+             None => false,
+             Some(p) => {
+-                self.scrub(p);
++                if self.dirty[p] { self.scrub(p); self.dirty[p] = false; }
+                 self.table[vm][slot] = None;
+                 self.owner[p] = 0;
+                 true
+@@ -152,7 +156,7 @@
+             write_ok(old(self).world(), final(self).world(), vm, slot, off, x, ok),
+     {
+         match self.lookup(vm, slot) {
+-            Some(p) if off < self.words => { self.mem[p][off] = x; true }
++            Some(p) if off < self.words => { self.mem[p][off] = x; self.dirty[p] = true; true }
+             _ => false,
+         }
+     }

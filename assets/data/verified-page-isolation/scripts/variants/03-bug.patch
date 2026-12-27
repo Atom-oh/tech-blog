@@ -1,0 +1,10 @@
+--- a/src/pages.rs
++++ b/src/pages.rs
+@@ -69,7 +69,6 @@
+             alloc_ok(old(self).world(), final(self).world(), vm, slot, old(self).words as nat, old(self).any_free(), ok),
+     {
+         if vm >= self.table.len() || slot >= self.slots { return false; }
+-        if self.table[vm][slot].is_some() { return false; }
+         let me = vm + 1;
+         let mut p = 0;
+         while p < self.owner.len()

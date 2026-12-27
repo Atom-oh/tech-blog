@@ -1,0 +1,25 @@
+--- a/src/pages.rs
++++ b/src/pages.rs
+@@ -71,19 +71,19 @@
+         if vm >= self.table.len() || slot >= self.slots { return false; }
+         if self.table[vm][slot].is_some() { return false; }
+         let me = vm + 1;
+-        let mut p = 0;
+-        while p < self.owner.len()
++        let mut p = self.owner.len();
++        while p > 0
+             invariant me == vm + 1, *self == *old(self), self.inv(), p <= self.owner@.len(),
+                 vm < self.table@.len(), slot < self.slots, self.table@[vm as int]@[slot as int] is None,
+                 forall|q: int| 0 <= q < p ==> self.owner@[q] != 0,
+             decreases self.owner.len() - p,
+         {
++            p -= 1;
+             if self.owner[p] == 0 {
+                 self.owner[p] = me;
+                 self.table[vm][slot] = Some(p);
+                 return true;
+             }
+-            p += 1;
+         }
+         false
+     }
