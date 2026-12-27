@@ -1,6 +1,7 @@
 ---
 title: "DNS 조회로 새는 데이터의 탐지와 차단"
 date: 2026-12-26
+updated: 2026-12-27
 order: 13
 description: "인터넷을 막은 서버에서도 DNS 조회는 나갑니다. 가짜 데이터를 실은 조회와 정상 조회를 섞어 Route 53 Resolver DNS Firewall의 도메인 목록과 Advanced 탐지가 무엇을 잡고 무엇을 놓치는지 서울 리전에서 쟀습니다."
 tags: security, aws, route53, dns
@@ -225,6 +226,8 @@ aws route53resolver list-firewall-rule-group-associations --vpc-id "$VPC_ID" \
   --query 'FirewallRuleGroupAssociations[].[Name,Priority,Status]' --output table
 ```
 
+**경고를 받을 곳부터 준비하세요.** 규칙만 붙이면 경고가 떠도 볼 곳이 없습니다. VPC의 [Resolver 조회 기록](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs.html)을 켜거나, 경고를 받을 [EventBridge](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-firewall-eventbridge-integration.html) 규칙을 먼저 만드세요.
+
 경고만 하는 터널링 규칙입니다. **붙어 있는 동안 시간당 0.16달러가 나갑니다.** 기존 규칙이 있다면 `9000`이 그 번호들보다 큰지 보세요.
 
 ```bash
@@ -249,20 +252,22 @@ T=$(aws route53resolver list-firewall-rules --output text \
 printf '%s\n' "$G" "$A" "$T"
 ```
 
-떼고 지웁니다. 마지막 줄이 `0`이면 끝입니다.
+떼고 지웁니다. 마지막 줄이 `0`이면 끝입니다. 조회에 실패하면 지우지 않고 멈춥니다. 로그인을 확인한 뒤 `while`부터 다시 실행하세요.
 
 ```bash
 aws route53resolver disassociate-firewall-rule-group --firewall-rule-group-association-id "$A"
-until [ "$(aws route53resolver list-firewall-rule-group-associations --output text \
-  --firewall-rule-group-id "$G" --query 'length(FirewallRuleGroupAssociations)')" = 0 ]; do sleep 5; done
-aws route53resolver delete-firewall-rule --firewall-rule-group-id "$G" \
-  --firewall-threat-protection-id "$T"
+while N=$(aws route53resolver list-firewall-rule-group-associations --output text \
+  --firewall-rule-group-id "$G" --query 'length(FirewallRuleGroupAssociations)'); do
+  [ "$N" = 0 ] && break; sleep 5
+done
+[ "$N" = 0 ] && aws route53resolver delete-firewall-rule --firewall-rule-group-id "$G" \
+  --firewall-threat-protection-id "$T" &&
 aws route53resolver delete-firewall-rule-group --firewall-rule-group-id "$G"
 aws route53resolver list-firewall-rule-groups --output text \
   --query "length(FirewallRuleGroups[?Name=='dns-tunnel-alert'])"
 ```
 
-경고는 [EventBridge](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-firewall-eventbridge-integration.html)로도 전달됩니다(이 실험에서는 쓰지 않았습니다). 경고 없이 지나간 조회까지 보려면 VPC의 [Resolver 조회 기록](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-query-logs.html)을 켜세요. 내 정상 이름이 얼마나 걸리는지(오탐) 본 뒤 HIGH부터 BLOCK으로 막으세요. HIGH 차단은 LOW 경고보다 **앞 번호**에 두어야 합니다. 뒤에 두면 경고만 뜨고 통과합니다. 허락 목록의 `*` 차단도 같은 방법으로 먼저 경고로 돌려 봅니다.
+이 실험에서는 조회 기록을 썼고 EventBridge는 쓰지 않았습니다. 경고 없이 지나간 조회까지 보려면 조회 기록이 필요합니다. 내 정상 이름이 얼마나 걸리는지(오탐) 본 뒤 HIGH부터 BLOCK으로 막으세요. HIGH 차단은 LOW 경고보다 **앞 번호**에 두어야 합니다. 뒤에 두면 경고만 뜨고 통과합니다. 허락 목록의 `*` 차단도 같은 방법으로 먼저 경고로 돌려 봅니다.
 
 <div class="callout warn"><strong>뒤에 붙인 경고가 0건이면</strong><code>*</code> 차단이 이미 앞에 있으면 모든 조회가 거기서 끝나, 뒤에 붙인 경고는 <strong>하나도 뜨지 않습니다.</strong> 앞에서 허락(ALLOW)한 이름도 마찬가지입니다. 0건은 안전하다는 뜻이 아닙니다. LOW는 <code>*</code> 차단을 걸기 전에 지켜보고, 그 뒤에는 6장의 순서대로 HIGH 차단을 ALLOW보다 앞에 두세요.</div>
 
