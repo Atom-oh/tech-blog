@@ -1,0 +1,55 @@
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+Dec 04 22:06:04 ip-HOST postgres[12284]: could not write to log file: Input/output error
+[ 6437.880659] nvme0n1: I/O Cmd(0x1) @ LBA 34146168, 16 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 6437.886452] nvme0n1: I/O Cmd(0x1) @ LBA 52885272, 16 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 6437.890148] nvme0n1: I/O Cmd(0x1) @ LBA 34220216, 16 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 6437.893854] nvme0n1: I/O Cmd(0x1) @ LBA 34195320, 16 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 6437.907073] nvme0n1: I/O Cmd(0x1) @ LBA 41082072, 16 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 6443.960096] nvme0n1: I/O Cmd(0x1) @ LBA 16, 8 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 6443.963535] nvme0n1: I/O Cmd(0x1) @ LBA 222552, 8 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 6443.966067] nvme0n1: I/O Cmd(0x1) @ LBA 48, 16 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 6443.968509] nvme0n1: I/O Cmd(0x1) @ LBA 8748960, 32 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 6443.971078] nvme0n1: I/O Cmd(0x1) @ LBA 222208, 32 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 6443.973625] nvme0n1: I/O Cmd(0x1) @ LBA 314606200, 40 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 6443.976256] XFS (nvme0n1): log I/O error -121
+[ 6443.976822] XFS (nvme0n1): Filesystem has been shut down due to log error (0x2).
+[ 6443.977812] XFS (nvme0n1): Please unmount the filesystem and rectify the problem(s).
+[ 6443.978862] nvme0n1: I/O Cmd(0x1) @ LBA 177772480, 64 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 

@@ -1,0 +1,397 @@
+{
+ "G2-mysql-M-managed-0-1796388812": {
+  "cfg": "M",
+  "engine": "mysql",
+  "variant": "managed",
+  "write_gap_s": 117.076,
+  "g5_maz_ready_after_fail_s": 4.2,
+  "reset": {
+   "preflush_s": 25.85,
+   "planned_failback_s": 14.38,
+   "failback_phases_s": {
+    "db_stop": 3.11,
+    "umount": 4.68,
+    "failover_call": 5.08,
+    "az_swapped": 5.86,
+    "mounted": 7.48,
+    "db_started": 13.58,
+    "dns": 14.38
+   }
+  },
+  "dry": false
+ },
+ "G2-mysql-M-watchdog-0-1796370631": {
+  "cfg": "M",
+  "engine": "mysql",
+  "variant": "watchdog",
+  "write_gap_s": 19.545,
+  "g5_maz_ready_after_fail_s": 4.1,
+  "reset": {
+   "preflush_s": 18.25,
+   "planned_failback_s": 14.32,
+   "failback_phases_s": {
+    "db_stop": 3.11,
+    "umount": 4.71,
+    "failover_call": 5.12,
+    "az_swapped": 5.85,
+    "mounted": 7.42,
+    "db_started": 13.52,
+    "dns": 14.32
+   }
+  },
+  "dry": false
+ },
+ "G2-mysql-M-watchdog-1-1796384456": {
+  "cfg": "M",
+  "engine": "mysql",
+  "variant": "watchdog",
+  "write_gap_s": 19.556,
+  "g5_maz_ready_after_fail_s": 4.9,
+  "reset": {
+   "preflush_s": 24.31,
+   "planned_failback_s": 14.28,
+   "failback_phases_s": {
+    "db_stop": 3.1,
+    "umount": 4.68,
+    "failover_call": 5.18,
+    "az_swapped": 5.95,
+    "mounted": 7.53,
+    "db_started": 13.63,
+    "dns": 14.28
+   }
+  },
+  "dry": false
+ },
+ "G2-mysql-M-watchdog-1-1796385869": {
+  "cfg": "M",
+  "engine": "mysql",
+  "variant": "watchdog",
+  "write_gap_s": 117.943,
+  "g5_maz_ready_after_fail_s": 5.2,
+  "reset": {
+   "preflush_s": 25.83,
+   "planned_failback_s": 14.41,
+   "failback_phases_s": {
+    "db_stop": 3.1,
+    "umount": 4.69,
+    "failover_call": 5.1,
+    "az_swapped": 5.88,
+    "mounted": 7.49,
+    "db_started": 13.59,
+    "dns": 14.41
+   }
+  },
+  "dry": false
+ },
+ "G2-mysql-M-watchdog-2-1796386634": {
+  "cfg": "M",
+  "engine": "mysql",
+  "variant": "watchdog",
+  "write_gap_s": 154.637,
+  "g5_maz_ready_after_fail_s": 5.0,
+  "reset": {
+   "preflush_s": 27.34,
+   "planned_failback_s": 14.32,
+   "failback_phases_s": {
+    "db_stop": 3.11,
+    "umount": 4.69,
+    "failover_call": 5.09,
+    "az_swapped": 5.81,
+    "mounted": 7.4,
+    "db_started": 13.51,
+    "dns": 14.32
+   }
+  },
+  "dry": false
+ },
+ "G2-mysql-M-watchdog-3-1796388143": {
+  "cfg": "M",
+  "engine": "mysql",
+  "variant": "watchdog",
+  "write_gap_s": 124.34,
+  "g5_maz_ready_after_fail_s": 4.3,
+  "reset": {
+   "preflush_s": 27.47,
+   "planned_failback_s": 14.26,
+   "failback_phases_s": {
+    "db_stop": 3.09,
+    "umount": 4.68,
+    "failover_call": 5.1,
+    "az_swapped": 5.79,
+    "mounted": 7.38,
+    "db_started": 13.47,
+    "dns": 14.26
+   }
+  },
+  "dry": false
+ },
+ "G2-mysql-R-watchdog-0-1796367003": {
+  "cfg": "R",
+  "engine": "mysql",
+  "variant": "watchdog",
+  "write_gap_s": 453.223,
+  "g5_maz_ready_after_fail_s": null,
+  "reset": {
+   "errant_gtids": "SERVER-UUID:458561-458567",
+   "method": "clone",
+   "g5_rejoin_sync_s": 462.1,
+   "catch_up_s": 3.2,
+   "planned_switchover_s": 10.32
+  },
+  "dry": false
+ },
+ "G2-mysql-R-watchdog-1-1796381992": {
+  "cfg": "R",
+  "engine": "mysql",
+  "variant": "watchdog",
+  "write_gap_s": 9.256,
+  "g5_maz_ready_after_fail_s": null,
+  "reset": {
+   "errant_gtids": "",
+   "method": "gtid",
+   "g5_rejoin_sync_s": 120.6,
+   "catch_up_s": 134.4,
+   "planned_switchover_s": 10.1
+  },
+  "dry": false
+ },
+ "G2-mysql-R-watchdog-2-1796382741": {
+  "cfg": "R",
+  "engine": "mysql",
+  "variant": "watchdog",
+  "write_gap_s": 9.293,
+  "g5_maz_ready_after_fail_s": null,
+  "reset": {
+   "errant_gtids": "SERVER-UUID:4593204-4593205",
+   "method": "clone",
+   "g5_rejoin_sync_s": 468.2,
+   "catch_up_s": 3.2,
+   "planned_switchover_s": 10.35
+  },
+  "dry": false
+ },
+ "G2-mysql-R-watchdog-3-1796383662": {
+  "cfg": "R",
+  "engine": "mysql",
+  "variant": "watchdog",
+  "write_gap_s": 9.259,
+  "g5_maz_ready_after_fail_s": null,
+  "reset": {
+   "errant_gtids": "",
+   "method": "gtid",
+   "g5_rejoin_sync_s": 174.0,
+   "catch_up_s": 134.5,
+   "planned_switchover_s": 10.27
+  },
+  "dry": false
+ },
+ "G2-pg-M-managed-0-1796406373": {
+  "cfg": "M",
+  "engine": "pg",
+  "variant": "managed",
+  "write_gap_s": 74.366,
+  "g5_maz_ready_after_fail_s": 3.2,
+  "reset": {
+   "preflush_s": 59.14,
+   "planned_failback_s": 9.7,
+   "failback_phases_s": {
+    "db_stop": 3.09,
+    "umount": 4.67,
+    "failover_call": 5.16,
+    "az_swapped": 5.94,
+    "mounted": 7.52,
+    "db_started": 9.07,
+    "dns": 9.7
+   }
+  },
+  "dry": false
+ },
+ "G2-pg-M-watchdog-0-1796363508": {
+  "cfg": "M",
+  "engine": "pg",
+  "variant": "watchdog",
+  "write_gap_s": 44.077,
+  "g5_maz_ready_after_fail_s": 35.3,
+  "reset": {
+   "planned_failback_s": 73.58,
+   "failback_phases_s": {
+    "db_stop": 66.75,
+    "umount": 68.33,
+    "failover_call": 68.82,
+    "az_swapped": 69.6,
+    "mounted": 71.18,
+    "db_started": 72.76,
+    "dns": 73.58
+   }
+  },
+  "dry": true
+ },
+ "G2-pg-M-watchdog-0-1796364073": {
+  "cfg": "M",
+  "engine": "pg",
+  "variant": "watchdog",
+  "write_gap_s": 60.577,
+  "g5_maz_ready_after_fail_s": 3.6,
+  "reset": {
+   "planned_failback_s": 73.39,
+   "failback_phases_s": {
+    "db_stop": 66.77,
+    "umount": 68.35,
+    "failover_call": 68.77,
+    "az_swapped": 69.49,
+    "mounted": 71.06,
+    "db_started": 72.62,
+    "dns": 73.39
+   }
+  },
+  "dry": true
+ },
+ "G2-pg-M-watchdog-0-1796374415": {
+  "cfg": "M",
+  "engine": "pg",
+  "variant": "watchdog",
+  "write_gap_s": 61.263,
+  "g5_maz_ready_after_fail_s": 4.2,
+  "reset": {
+   "preflush_s": 74.3,
+   "planned_failback_s": 8.32,
+   "failback_phases_s": {
+    "db_stop": 1.6,
+    "umount": 3.19,
+    "failover_call": 3.67,
+    "az_swapped": 4.39,
+    "mounted": 5.98,
+    "db_started": 7.54,
+    "dns": 8.32
+   }
+  },
+  "dry": false
+ },
+ "G2-pg-M-watchdog-1-1796404872": {
+  "cfg": "M",
+  "engine": "pg",
+  "variant": "watchdog",
+  "write_gap_s": 78.881,
+  "g5_maz_ready_after_fail_s": 4.4,
+  "reset": {
+   "preflush_s": 69.75,
+   "planned_failback_s": 9.83,
+   "failback_phases_s": {
+    "db_stop": 3.11,
+    "umount": 4.71,
+    "failover_call": 5.15,
+    "az_swapped": 5.93,
+    "mounted": 7.5,
+    "db_started": 9.05,
+    "dns": 9.83
+   }
+  },
+  "dry": false
+ },
+ "G2-pg-M-watchdog-2-1796405364": {
+  "cfg": "M",
+  "engine": "pg",
+  "variant": "watchdog",
+  "write_gap_s": 78.14,
+  "g5_maz_ready_after_fail_s": 4.2,
+  "reset": {
+   "preflush_s": 66.72,
+   "planned_failback_s": 9.84,
+   "failback_phases_s": {
+    "db_stop": 3.08,
+    "umount": 4.65,
+    "failover_call": 5.14,
+    "az_swapped": 5.96,
+    "mounted": 7.53,
+    "db_started": 9.08,
+    "dns": 9.84
+   }
+  },
+  "dry": false
+ },
+ "G2-pg-M-watchdog-3-1796405860": {
+  "cfg": "M",
+  "engine": "pg",
+  "variant": "watchdog",
+  "write_gap_s": 77.322,
+  "g5_maz_ready_after_fail_s": 5.3,
+  "reset": {
+   "preflush_s": 60.66,
+   "planned_failback_s": 9.85,
+   "failback_phases_s": {
+    "db_stop": 3.09,
+    "umount": 4.67,
+    "failover_call": 5.12,
+    "az_swapped": 5.91,
+    "mounted": 7.54,
+    "db_started": 9.09,
+    "dns": 9.85
+   }
+  },
+  "dry": false
+ },
+ "G2-pg-R-watchdog-0-1796371013": {
+  "cfg": "R",
+  "engine": "pg",
+  "variant": "watchdog",
+  "write_gap_s": 9.306,
+  "g5_maz_ready_after_fail_s": null,
+  "reset": {
+   "method": "pg_rewind",
+   "rewind_out": "pg_rewind: rewinding from last common checkpoint at 19/52C14940 on timeline 1\npg_rewind: Done!",
+   "g5_rejoin_sync_s": 140.5,
+   "preflush_s": 74.56,
+   "switchback_rewind": "pg_rewind: servers diverged at WAL location 1A/53ADB710 on timeline 2\npg_rewind: no rewind required",
+   "planned_switchover_s": 10.26
+  },
+  "dry": false
+ },
+ "G2-pg-R-watchdog-1-1796402231": {
+  "cfg": "R",
+  "engine": "pg",
+  "variant": "watchdog",
+  "write_gap_s": 10.385,
+  "g5_maz_ready_after_fail_s": null,
+  "reset": {
+   "method": "pg_rewind",
+   "rewind_out": "pg_rewind: rewinding from last common checkpoint at 25/C9000080 on timeline 3\npg_rewind: Done!",
+   "g5_rejoin_sync_s": 272.9,
+   "preflush_s": 70.0,
+   "switchback_rewind": "pg_rewind: servers diverged at WAL location 27/31EF5C20 on timeline 4\npg_rewind: no rewind required",
+   "planned_switchover_s": 11.86
+  },
+  "dry": false
+ },
+ "G2-pg-R-watchdog-2-1796403102": {
+  "cfg": "R",
+  "engine": "pg",
+  "variant": "watchdog",
+  "write_gap_s": 9.293,
+  "g5_maz_ready_after_fail_s": null,
+  "reset": {
+   "method": "pg_rewind",
+   "rewind_out": "pg_rewind: rewinding from last common checkpoint at 27/31EF5C90 on timeline 5\npg_rewind: Done!",
+   "g5_rejoin_sync_s": 318.8,
+   "preflush_s": 66.97,
+   "switchback_rewind": "pg_rewind: servers diverged at WAL location 28/89DD4C68 on timeline 6\npg_rewind: no rewind required",
+   "planned_switchover_s": 11.87
+  },
+  "dry": false
+ },
+ "G2-pg-R-watchdog-3-1796404001": {
+  "cfg": "R",
+  "engine": "pg",
+  "variant": "watchdog",
+  "write_gap_s": 10.366,
+  "g5_maz_ready_after_fail_s": null,
+  "reset": {
+   "method": "pg_rewind",
+   "rewind_out": "pg_rewind: rewinding from last common checkpoint at 28/89DD4CD8 on timeline 7\npg_rewind: Done!",
+   "g5_rejoin_sync_s": 292.8,
+   "preflush_s": 68.51,
+   "switchback_rewind": "pg_rewind: servers diverged at WAL location 29/DCE74A58 on timeline 8\npg_rewind: no rewind required",
+   "planned_switchover_s": 11.83
+  },
+  "dry": false
+ }
+}

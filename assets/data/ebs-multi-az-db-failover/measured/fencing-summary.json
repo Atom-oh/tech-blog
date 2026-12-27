@@ -1,0 +1,74 @@
+{
+ "G6-mysql-M-1796399723": {
+  "lost_acked": 0,
+  "unknown": 1,
+  "split_writes": 0,
+  "write_gap_s": 13.152,
+  "first_ack_after_s": 13.152,
+  "tps_recover_s": 14.0,
+  "phases_s": {
+   "detect": -0.709,
+   "failover_result": -0.032,
+   "failover_done": -0.032,
+   "device_ready": 1.706,
+   "mounted": 2.086,
+   "db_started": 5.951,
+   "dns_updated": 6.727
+  },
+  "t_fail": 1796399828.887267,
+  "t_inject": 1796399829.9093022,
+  "engine": "mysql",
+  "G": "G6",
+  "cfg": "M",
+  "events_while_witness_on": 0,
+  "dry": false
+ },
+ "G6-pg-M-1796414956": {
+  "lost_acked": 0,
+  "unknown": 0,
+  "split_writes": 0,
+  "write_gap_s": 300.818,
+  "first_ack_after_s": 300.818,
+  "tps_recover_s": 302.0,
+  "phases_s": {
+   "detect": -0.68,
+   "failover_result": -0.04,
+   "failover_done": -0.04,
+   "device_ready": 1.713,
+   "mounted": 1.833,
+   "db_started": 2.161,
+   "dns_updated": 2.992
+  },
+  "t_fail": 1796415065.580477,
+  "t_inject": 1796415066.536331,
+  "engine": "pg",
+  "G": "G6",
+  "cfg": "M",
+  "events_while_witness_on": 0,
+  "dry": false
+ },
+ "G6-pg-M-1796421727": {
+  "lost_acked": 0,
+  "unknown": 24,
+  "split_writes": 0,
+  "write_gap_s": 85.206,
+  "first_ack_after_s": 85.206,
+  "tps_recover_s": 86.0,
+  "phases_s": {
+   "detect": -0.712,
+   "failover_result": -0.019,
+   "failover_done": -0.019,
+   "device_ready": 1.686,
+   "mounted": 1.829,
+   "db_started": 77.966,
+   "dns_updated": 78.766
+  },
+  "t_fail": 1796421846.828318,
+  "t_inject": 1796421847.7813444,
+  "engine": "pg",
+  "G": "G6",
+  "cfg": "M",
+  "events_while_witness_on": 0,
+  "dry": false
+ }
+}
