@@ -7,3 +7,4 @@ v5	docs/testing.md(테스트 실행 안내, 테스트 코드는 그대로)		no	n
 v6	AGENTS.md(코딩 에이전트용 작업 규칙)		no	none	no
 v7	v4, v5, v6을 한꺼번에(예산이 남을 때만)		no	none	no
 v8	v1, v2, v3을 한꺼번에	API-Q2,STATE-Q5,AUTH-Q5	yes	Medium 1, High 2	yes
+fix	HITL-Q2를 고침(주문 읽기 허용, 자기 승인 거부)		yes	HITL-Q2 없음	no

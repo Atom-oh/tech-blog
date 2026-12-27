@@ -54,8 +54,27 @@ def three_defects(r):
     no_rate_limit(r); fake_secret(r); cut(r, "app/auth.py", ('"active": True, "per_minute": 60, ', '"active": True, ')); no_spec(r)
 
 
-VARIANTS = {"base": lambda r: None, "v1": no_spec, "v2": no_rate_limit, "v3": fake_secret, "v4": no_run_guide, "v5": no_test_guide, "v6": no_agents_file, "v7": no_guides, "v8": three_defects}
-RUNS = {"base-1": "base", "base-2": "base", "base-3": "base", **{f"v{i}-1": f"v{i}" for i in range(1, 9)}}
+def approval_fixed(r):
+    """The High finding of base-1: a reviewer could not read what they confirm, and the maker could confirm its own order."""
+    cut(r, "app/core.py",
+        ('        if not order or order["client"] != client["id"]:\n', '        if not order or (order["client"] != client["id"] and "orders:approve" not in client["scopes"]):  # a reviewer reads before confirming\n'),
+        ('    if headers.get("if-match")', '    if target == "CONFIRMED" and order["client"] == client["id"]:\n        raise Problem(403, "self_approval", "another client has to confirm this order")\n    if headers.get("if-match")'))
+    cut(r, "openapi.yaml", ("summary: Read one order. Needs orders:read.", "summary: Read one of your own orders. Needs orders:read. With orders:approve, an order of any client."),
+        ("summary: Confirm a PENDING order of any client. Needs orders:approve.", "summary: Confirm a PENDING order of another client after reading it. Needs orders:approve. Your own order answers 403 self_approval."))
+    cut(r, "tests/test_api.py", ('"reviewer", ["orders:approve"])', '"reviewer", ["orders:read", "orders:approve"])\n        self.both = auth.new_client(self.store, "both", ["orders:read", "orders:write", "orders:approve"])'),
+        ("    def test_cancel_needs_the_current_version(self):", """    def test_reviewer_reads_an_order_before_confirming_it(self):
+        o = self.order(quantity=900)[1]
+        self.assertEqual(self.call("GET", f"/v1/orders/{o['id']}", key=self.reviewer)[1]["quantity"], 900)
+
+    def test_maker_cannot_confirm_its_own_order(self):
+        o = self.call("POST", "/v1/orders", key=self.both, body={"item": "tea", "quantity": 900}, Idempotency_Key="key-30000")[1]
+        self.assertEqual(self.code(self.call("POST", f"/v1/orders/{o['id']}/confirm", key=self.both, If_Match="1")), (403, "self_approval"))
+
+    def test_cancel_needs_the_current_version(self):"""))
+
+
+VARIANTS = {"base": lambda r: None, "v1": no_spec, "v2": no_rate_limit, "v3": fake_secret, "v4": no_run_guide, "v5": no_test_guide, "v6": no_agents_file, "v7": no_guides, "v8": three_defects, "fix": approval_fixed}
+RUNS = {"base-1": "base", "base-2": "base", "base-3": "base", **{f"v{i}-1": f"v{i}" for i in range(1, 9)}, "fix-1": "fix"}
 
 
 def commit(root):
