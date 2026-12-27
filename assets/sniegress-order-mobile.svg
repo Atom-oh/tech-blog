@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 566" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>오탐을 고치며 켜는 순서</title><desc>네 단계. 1. 준비: 빈 DNS Firewall 규칙 그룹 연결. 조회를 막지 않음. 기록은 아직 없음. 상태: 위조 통과. 2. ALERT: 정책 검증을 기록만. 조회 기록 시작. 로그의 false를 고침. 상태: 위조 통과, 로그에 false. 3. 규칙: 허용 목록에 조회 이름 조건. 이름과 IP가 맞지 않으면 막힘. 상태: TLS 위조 막음. 4. REJECT: 정책 검증으로 막기. 첫 패킷에서, TLS가 아니어도 막힘. 상태: 조회 안 된 IP 모두 막음.</desc><rect width="360" height="566" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">오탐을 고치며 켜는 순서</text>
+<rect x="8.0" y="50.0" width="344.0" height="116.0" rx="10" fill="#ffffff" stroke="#5f615a" stroke-width="2"/>
+<text x="20.0" y="78.0" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="start">1. 준비</text>
+<text x="20.0" y="103.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">빈 DNS Firewall 규칙 그룹 연결</text>
+<text x="20.0" y="126.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">조회를 막지 않음. 기록은 아직 없음</text>
+<text x="20.0" y="151.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">→ 위조 통과</text>
+<path d="M180.0 166.0L180.0 170.0" stroke="#5f615a" stroke-width="2.4"/><path d="M180.0 179.0L185.3 169.3L174.7 169.3z" fill="#5f615a"/>
+<rect x="8.0" y="180.0" width="344.0" height="116.0" rx="10" fill="#ffffff" stroke="#7a5a00" stroke-width="2"/>
+<text x="20.0" y="208.0" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="start">2. ALERT</text>
+<text x="20.0" y="233.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">정책 검증을 기록만</text>
+<text x="20.0" y="256.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">조회 기록 시작. 로그의 false를 고침</text>
+<text x="20.0" y="281.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">→ 위조 통과, 로그에 false</text>
+<path d="M180.0 296.0L180.0 300.0" stroke="#5f615a" stroke-width="2.4"/><path d="M180.0 309.0L185.3 299.3L174.7 299.3z" fill="#5f615a"/>
+<rect x="8.0" y="310.0" width="344.0" height="116.0" rx="10" fill="#ffffff" stroke="#2b5578" stroke-width="2"/>
+<text x="20.0" y="338.0" font-size="17" fill="#2b5578" font-weight="bold" text-anchor="start">3. 규칙</text>
+<text x="20.0" y="363.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">허용 목록에 조회 이름 조건</text>
+<text x="20.0" y="386.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">이름과 IP가 맞지 않으면 막힘</text>
+<text x="20.0" y="411.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">→ TLS 위조 막음</text>
+<path d="M180.0 426.0L180.0 430.0" stroke="#5f615a" stroke-width="2.4"/><path d="M180.0 439.0L185.3 429.3L174.7 429.3z" fill="#5f615a"/>
+<rect x="8.0" y="440.0" width="344.0" height="116.0" rx="10" fill="#ffffff" stroke="#2f5f51" stroke-width="2"/>
+<text x="20.0" y="468.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">4. REJECT</text>
+<text x="20.0" y="493.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">정책 검증으로 막기</text>
+<text x="20.0" y="516.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">첫 패킷에서, TLS가 아니어도 막힘</text>
+<text x="20.0" y="541.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">→ 조회 안 된 IP 모두 막음</text>
+</svg>

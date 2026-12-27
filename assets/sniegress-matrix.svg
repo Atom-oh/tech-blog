@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>같은 연결을 세 가지 규칙으로 거른 결과</title><desc>조건별 결과. 허용한 이름, 정상 연결: SNI만 통과 10/10, SNI + 정책 검증 통과 10/10, SNI + 조회 이름 통과 10/10. 허용하지 않은 이름: SNI만 막음 10/10 · ClientHello, SNI + 정책 검증 막음 10/10 · ClientHello, SNI + 조회 이름 막음 10/10 · ClientHello. SNI 위조, 조회 안 된 IP: SNI만 통과 · 샘 30/30, SNI + 정책 검증 막음 30/30 · SYN, SNI + 조회 이름 막음 30/30 · SYN. SNI 위조, 조회된 IP: SNI만 통과 · 샘 30/30, SNI + 정책 검증 통과 · 샘 30/30, SNI + 조회 이름 막음 30/30 · ClientHello. 같은 IP의 다른 이름: SNI만 막음 10/10 · ClientHello, SNI + 정책 검증 막음 10/10 · ClientHello, SNI + 조회 이름 막음 10/10 · ClientHello. 막지 않는 대조군에서는 모두 통과했다.</desc><rect width="960" height="530" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">같은 연결을 세 가지 규칙으로 거른 결과</text>
+<text x="28.0" y="69.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">초록 = 원하는 결과, 빨강 = 막아야 하는데 통과</text>
+<text x="456.0" y="106.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">SNI만</text>
+<text x="456.0" y="128.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">규칙</text>
+<text x="644.0" y="106.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">SNI + 정책 검증</text>
+<text x="644.0" y="128.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">정책 설정</text>
+<text x="832.0" y="106.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">SNI + 조회 이름</text>
+<text x="832.0" y="128.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">정책 설정 + 규칙</text>
+<path d="M28.0 142.0L932.0 142.0" stroke="#cfcdc4" stroke-width="2"/>
+<text x="28.0" y="174.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">허용한 이름, 정상 연결</text>
+<text x="28.0" y="198.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">example.com → 그 이름의 IP</text>
+<rect x="368.0" y="149.0" width="176.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="456.0" y="174.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<text x="456.0" y="195.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">10/10</text>
+<rect x="556.0" y="149.0" width="176.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="644.0" y="174.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<text x="644.0" y="195.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">10/10</text>
+<rect x="744.0" y="149.0" width="176.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="832.0" y="174.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text>
+<text x="832.0" y="195.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">10/10</text>
+<path d="M28.0 216.0L932.0 216.0" stroke="#cfcdc4" stroke-width="2"/>
+<text x="28.0" y="248.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">허용하지 않은 이름</text>
+<text x="28.0" y="272.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">example.org → 그 이름의 IP</text>
+<rect x="368.0" y="223.0" width="176.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="456.0" y="248.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="456.0" y="269.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">10/10 · ClientHello</text>
+<rect x="556.0" y="223.0" width="176.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="644.0" y="248.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="644.0" y="269.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">10/10 · ClientHello</text>
+<rect x="744.0" y="223.0" width="176.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="832.0" y="248.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="832.0" y="269.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">10/10 · ClientHello</text>
+<path d="M28.0 290.0L932.0 290.0" stroke="#cfcdc4" stroke-width="2"/>
+<text x="28.0" y="322.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">SNI 위조, 조회 안 된 IP</text>
+<text x="28.0" y="346.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">example.com → 다른 서버 3곳</text>
+<rect x="368.0" y="297.0" width="176.0" height="60.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="456.0" y="322.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">통과 · 샘</text>
+<text x="456.0" y="343.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">30/30</text>
+<rect x="556.0" y="297.0" width="176.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="644.0" y="322.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="644.0" y="343.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">30/30 · SYN</text>
+<rect x="744.0" y="297.0" width="176.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="832.0" y="322.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="832.0" y="343.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">30/30 · SYN</text>
+<path d="M28.0 364.0L932.0 364.0" stroke="#cfcdc4" stroke-width="2"/>
+<text x="28.0" y="396.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">SNI 위조, 조회된 IP</text>
+<text x="28.0" y="420.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">같은 서버의 진짜 이름을 먼저 조회</text>
+<rect x="368.0" y="371.0" width="176.0" height="60.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="456.0" y="396.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">통과 · 샘</text>
+<text x="456.0" y="417.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">30/30</text>
+<rect x="556.0" y="371.0" width="176.0" height="60.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="644.0" y="396.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">통과 · 샘</text>
+<text x="644.0" y="417.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">30/30</text>
+<rect x="744.0" y="371.0" width="176.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="832.0" y="396.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="832.0" y="417.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">30/30 · ClientHello</text>
+<path d="M28.0 438.0L932.0 438.0" stroke="#cfcdc4" stroke-width="2"/>
+<text x="28.0" y="470.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">같은 IP의 다른 이름</text>
+<text x="28.0" y="494.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">www.example.com → 같은 IP</text>
+<rect x="368.0" y="445.0" width="176.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="456.0" y="470.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="456.0" y="491.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">10/10 · ClientHello</text>
+<rect x="556.0" y="445.0" width="176.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="644.0" y="470.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="644.0" y="491.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">10/10 · ClientHello</text>
+<rect x="744.0" y="445.0" width="176.0" height="60.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="832.0" y="470.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="832.0" y="491.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">10/10 · ClientHello</text>
+</svg>

@@ -1,0 +1,2 @@
+{"exp": "conn", "kind": "tls", "case": "unresolved", "cond": "open", "i": 0, "dest": "34.71.45.200", "t": "2026-12-27T03:12:31.777+00:00", "src": "10.0.x.x", "ip": "34.71.45.200", "sni": "example.com", "port": 46895, "syn_ms": 178.1, "out": "reached", "cert": "www.howsmyssl.com"}
+{"exp": "conn", "kind": "tls", "case": "unresolved", "cond": "policy", "i": 0, "dest": "34.71.45.200", "t": "2026-12-27T03:12:32.212+00:00", "src": "10.0.x.x", "ip": "34.71.45.200", "sni": "example.com", "port": 53909, "syn_ms": 179.7, "out": "reached", "cert": "www.howsmyssl.com"}

@@ -1,0 +1,37 @@
+2026-12-27T06:36:26Z 방화벽 삭제 요청
+2026-12-27T06:39:05Z 방화벽 없음(ResourceNotFound)
+2026-12-27T06:39:16Z 방화벽 정책 없음(ResourceNotFound)
+
+aws: [ERROR]: An error occurred (InvalidOperationException) when calling the DeleteRuleGroup operation: Unable to delete the object because it is still in use
+2026-12-27T06:48:18Z 방화벽 규칙 그룹 없음
+2026-12-27T06:49:12Z DNS 규칙 그룹 연결 없음
+2026-12-27T06:50:18Z DNS 규칙 그룹 연결 없음
+2026-12-27T06:50:19Z DNS 규칙 그룹 없음
+2026-12-27T06:50:23Z 시험용 zone 없음(NoSuchHostedZone)
+2026-12-27T06:50:24Z NAT 게이트웨이 없음
+2026-12-27T06:50:26Z 공인 IP 없음
+2026-12-27T06:50:27Z 서버 없음
+2026-12-27T06:50:30Z 보안 그룹 없음
+2026-12-27T06:50:36Z 서브넷 없음
+2026-12-27T06:50:40Z 라우팅 테이블 없음
+2026-12-27T06:50:41Z 네트워크 인터페이스 없음
+2026-12-27T06:50:41Z 볼륨 없음
+2026-12-27T06:50:46Z 버킷 없음
+2026-12-27T06:50:55Z 역할 없음(NoSuchEntity)
+2026-12-27T06:50:56Z 인스턴스 프로파일 없음(NoSuchEntity)
+우리가 만들지 않은 VPC 설정, 전과 후:
+RouteTables 14 d1ef473c5a03912d
+SecurityGroups 95 94c0dc7ac8c04374
+Subnets 15 a6611c5658950f4e
+InternetGateways 1 0ece1ff759eabb6d
+NetworkAcls 1 709f70a5fa828dd3
+FirewallRuleGroupAssociations 1 3381aee196f89ef2
+---
+RouteTables 14 d1ef473c5a03912d
+SecurityGroups 95 94c0dc7ac8c04374
+Subnets 15 a6611c5658950f4e
+InternetGateways 1 0ece1ff759eabb6d
+NetworkAcls 1 709f70a5fa828dd3
+FirewallRuleGroupAssociations 1 3381aee196f89ef2
+전후 같음
+exit=0

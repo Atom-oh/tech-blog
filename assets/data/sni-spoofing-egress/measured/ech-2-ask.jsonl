@@ -1,0 +1,2 @@
+{"exp": "ask", "kind": "dns", "t": "2026-12-27T03:19:29.367+00:00", "name": "crypto.cloudflare.com", "server": "10.0.x.x", "ips": ["104.18.7.137", "104.18.6.137"], "ttl": 300, "ms": 16.6, "cname": false}
+{"exp": "ask", "kind": "dns", "t": "2026-12-27T03:19:29.367+00:00", "name": "tls-ech.dev", "server": "10.0.x.x", "ips": ["34.138.246.121"], "ttl": 30, "ms": 0.18, "cname": false}

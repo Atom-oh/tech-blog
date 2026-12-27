@@ -1,0 +1,24 @@
+# 출발 IP마다 다른 조건. lab.sh가 @이름@을 채운다. 위에서부터 차례로 보고 처음 맞는 규칙에서 멈춘다(strict order).
+pass ip @OPEN@ any -> any any (alert; msg:"open"; sid:1;)
+pass udp any any -> 8.8.8.8 53 (alert; msg:"other-dns"; sid:2;)
+# sni, policy: 이름표(SNI)만 본다
+pass tls [@SNI@,@POLICY@,@FARAZ@] any -> any 443 (alert; msg:"sni example.com"; tls.sni; content:"example.com"; startswith; endswith; nocase; flow:to_server,established; sid:10;)
+pass tls [@SNI@,@POLICY@,@FARAZ@] any -> any 443 (alert; msg:"sni badssl.com"; tls.sni; content:"badssl.com"; startswith; endswith; nocase; flow:to_server,established; sid:11;)
+pass tls [@SNI@,@POLICY@,@FARAZ@] any -> any 443 (alert; msg:"sni s3"; tls.sni; pcre:"/^s3\.(ap-northeast-1|ap-northeast-2|ca-central-1)\.amazonaws\.com$/i"; flow:to_server,established; sid:12;)
+pass tls [@SNI@,@POLICY@] any -> any 443 (alert; msg:"sni ech outer"; tls.sni; content:"public.tls-ech.dev"; startswith; endswith; nocase; flow:to_server,established; sid:13;)
+pass tls [@SNI@,@POLICY@] any -> any 443 (alert; msg:"sni ech inner"; tls.sni; content:"crypto.cloudflare.com"; startswith; endswith; nocase; flow:to_server,established; sid:14;)
+# rule: 이름표와, 그 이름으로 조회한 IP인지를 함께 본다
+pass tls @RULE@ any -> any 443 (alert; msg:"rule example.com"; tls.sni; content:"example.com"; startswith; endswith; nocase; aws_route_53_resolved_domain:"example.com"; flow:to_server,established; sid:20;)
+pass tls @RULE@ any -> any 443 (alert; msg:"rule badssl.com"; tls.sni; content:"badssl.com"; startswith; endswith; nocase; aws_route_53_resolved_domain:"badssl.com"; flow:to_server,established; sid:21;)
+pass tls @RULE@ any -> any 443 (alert; msg:"rule s3 tokyo"; tls.sni; content:"s3.ap-northeast-1.amazonaws.com"; startswith; endswith; nocase; aws_route_53_resolved_domain:"s3.ap-northeast-1.amazonaws.com"; flow:to_server,established; sid:22;)
+pass tls @RULE@ any -> any 443 (alert; msg:"rule s3 seoul"; tls.sni; content:"s3.ap-northeast-2.amazonaws.com"; startswith; endswith; nocase; aws_route_53_resolved_domain:"s3.ap-northeast-2.amazonaws.com"; flow:to_server,established; sid:23;)
+pass tls @RULE@ any -> any 443 (alert; msg:"rule ech outer"; tls.sni; content:"public.tls-ech.dev"; startswith; endswith; nocase; aws_route_53_resolved_domain:"public.tls-ech.dev"; flow:to_server,established; sid:24;)
+pass tls @RULE@ any -> any 443 (alert; msg:"rule ech inner"; tls.sni; content:"crypto.cloudflare.com"; startswith; endswith; nocase; aws_route_53_resolved_domain:"crypto.cloudflare.com"; flow:to_server,established; sid:25;)
+# iponly: 이름표는 보지 않고, 허용한 이름으로 조회한 IP인지만 본다
+pass tcp @IPONLY@ any -> any 443 (alert; msg:"iponly badssl.com"; aws_route_53_resolved_domain:"badssl.com"; flow:to_server; sid:30;)
+pass tcp @IPONLY@ any -> any 443 (alert; msg:"iponly example.com"; aws_route_53_resolved_domain:"example.com"; flow:to_server; sid:34;)
+pass tcp @IPONLY@ any -> any 443 (alert; msg:"iponly hold"; aws_route_53_resolved_domain:".hold.@ZONE@"; flow:to_server; sid:31;)
+pass tcp @IPONLY@ any -> any 443 (alert; msg:"iponly alias"; aws_route_53_resolved_domain:"alias.@ZONE@"; flow:to_server; sid:32;)
+pass tcp @IPONLY@ any -> any 443 (alert; msg:"iponly target"; aws_route_53_resolved_domain:"target2.@ZONE@"; flow:to_server; sid:33;)
+# 나머지 TLS는 끊었다고 알려 준다. 그 밖은 정책의 기본 동작이 버린다
+reject tls any any -> any 443 (msg:"not allowed"; ssl_state:client_hello; flow:to_server,established; sid:90;)

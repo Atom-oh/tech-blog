@@ -1,0 +1,5 @@
+{"exp": "ask", "kind": "dns", "t": "2026-12-27T03:05:32.742+00:00", "name": "pre1-1.re-14.internal", "server": "10.0.x.x", "ips": ["3.5.252.176"], "ttl": 60, "ms": 2.99, "cname": false}
+{"exp": "ask", "kind": "dns", "t": "2026-12-27T03:05:32.745+00:00", "name": "pre1-2.re-14.internal", "server": "10.0.x.x", "ips": ["3.5.252.201"], "ttl": 60, "ms": 3.12, "cname": false}
+{"exp": "ask", "kind": "dns", "t": "2026-12-27T03:05:32.748+00:00", "name": "pre1-3.re-14.internal", "server": "10.0.x.x", "ips": ["3.5.252.251"], "ttl": 60, "ms": 2.57, "cname": false}
+{"exp": "ask", "kind": "dns", "t": "2026-12-27T03:05:32.752+00:00", "name": "pre1-4.re-14.internal", "server": "10.0.x.x", "ips": ["3.5.253.86"], "ttl": 60, "ms": 3.33, "cname": false}
+{"exp": "ask", "kind": "dns", "t": "2026-12-27T03:05:32.756+00:00", "name": "pre1-5.re-14.internal", "server": "10.0.x.x", "ips": ["52.95.146.36"], "ttl": 60, "ms": 3.86, "cname": false}

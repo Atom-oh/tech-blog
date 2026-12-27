@@ -1,0 +1,1 @@
+{"exp": "ask", "kind": "dns", "t": "2026-12-27T03:20:20.391+00:00", "name": "public.tls-ech.dev", "server": "10.0.x.x", "ips": ["34.138.246.121"], "ttl": 300, "ms": 55.64, "cname": false}

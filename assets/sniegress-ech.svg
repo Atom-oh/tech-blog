@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 406" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>ECH를 쓸 때 방화벽이 보는 이름</title><desc>바깥 이름만 허용한 목록: 방화벽에 보이는 이름은 public.tls-ech.dev이고 실제로는 tls-ech.dev에 닿으려 한다. 막아야 하는 안쪽 이름이 나감. SNI만 통과 10/10, 정책 검증 통과 10/10, 이름별 규칙 통과 10/10. 안쪽 이름만 허용한 목록: 방화벽에 보이는 이름은 cloudflare-ech.com이고 실제로는 crypto.cloudflare.com에 닿으려 한다. 허용한 이름인데 막힘. SNI만 막음 10/10, 정책 검증 막음 10/10, 이름별 규칙 막음 10/10. 바깥 이름을 아무도 조회하지 않았을 때 이름별 규칙은 막음 10/10.</desc><rect width="960" height="406" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">ECH를 쓸 때 방화벽이 보는 이름</text>
+<text x="28.0" y="69.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">안쪽 이름은 암호화되고 바깥 이름만 평문으로 나감</text>
+<rect x="28.0" y="88.0" width="442.0" height="298.0" rx="10" fill="#ffffff" stroke="#cfcdc4" stroke-width="2"/>
+<text x="46.0" y="118.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">바깥 이름만 허용한 목록</text>
+<rect x="46.0" y="132.0" width="406.0" height="104.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="60.0" y="158.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">방화벽이 보는 SNI (바깥)</text>
+<text x="60.0" y="181.0" font-size="17" fill="#2b5578" font-weight="bold" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Noto Sans Mono CJK KR', monospace">public.tls-ech.dev</text>
+<rect x="56.0" y="192.0" width="386.0" height="36.0" rx="6" fill="#e3e1d9" stroke="#5f615a" stroke-width="1.5"/>
+<text x="66.0" y="215.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">암호화됨:</text>
+<text x="136.0" y="215.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Noto Sans Mono CJK KR', monospace">tls-ech.dev</text>
+<text x="249.0" y="264.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">막아야 하는 안쪽 이름이 나감</text>
+<rect x="46.0" y="280.0" width="130.0" height="88.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="111.0" y="308.6" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">통과</text>
+<text x="111.0" y="330.3" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">10/10</text>
+<text x="111.0" y="352.1" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">SNI만</text>
+<rect x="184.0" y="280.0" width="130.0" height="88.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="249.0" y="308.6" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">통과</text>
+<text x="249.0" y="330.3" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">10/10</text>
+<text x="249.0" y="352.1" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">정책 검증</text>
+<rect x="322.0" y="280.0" width="130.0" height="88.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="387.0" y="308.6" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">통과</text>
+<text x="387.0" y="330.3" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">10/10</text>
+<text x="387.0" y="352.1" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">이름별 규칙</text>
+<rect x="490.0" y="88.0" width="442.0" height="298.0" rx="10" fill="#ffffff" stroke="#cfcdc4" stroke-width="2"/>
+<text x="508.0" y="118.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">안쪽 이름만 허용한 목록</text>
+<rect x="508.0" y="132.0" width="406.0" height="104.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="522.0" y="158.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">방화벽이 보는 SNI (바깥)</text>
+<text x="522.0" y="181.0" font-size="17" fill="#2b5578" font-weight="bold" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Noto Sans Mono CJK KR', monospace">cloudflare-ech.com</text>
+<rect x="518.0" y="192.0" width="386.0" height="36.0" rx="6" fill="#e3e1d9" stroke="#5f615a" stroke-width="1.5"/>
+<text x="528.0" y="215.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">암호화됨:</text>
+<text x="598.0" y="215.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Noto Sans Mono CJK KR', monospace">crypto.cloudflare.com</text>
+<text x="711.0" y="264.0" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">허용한 이름인데 막힘</text>
+<rect x="508.0" y="280.0" width="130.0" height="88.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="573.0" y="308.6" font-size="18" fill="#7a5a00" font-weight="bold" text-anchor="middle">막음</text>
+<text x="573.0" y="330.3" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">10/10</text>
+<text x="573.0" y="352.1" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">SNI만</text>
+<rect x="646.0" y="280.0" width="130.0" height="88.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="711.0" y="308.6" font-size="18" fill="#7a5a00" font-weight="bold" text-anchor="middle">막음</text>
+<text x="711.0" y="330.3" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">10/10</text>
+<text x="711.0" y="352.1" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">정책 검증</text>
+<rect x="784.0" y="280.0" width="130.0" height="88.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="849.0" y="308.6" font-size="18" fill="#7a5a00" font-weight="bold" text-anchor="middle">막음</text>
+<text x="849.0" y="330.3" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">10/10</text>
+<text x="849.0" y="352.1" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">이름별 규칙</text>
+</svg>

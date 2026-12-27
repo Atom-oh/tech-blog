@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 568" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>나가는 길과 돌아오는 길이 모두 방화벽을 지나는 구성</title><desc>한 VPC 안에 새로 만든 서브넷 세 개. 시험 서버 서브넷의 라우팅 테이블은 0.0.0.0/0을 방화벽 엔드포인트로 보낸다. 방화벽 서브넷은 0.0.0.0/0을 NAT 게이트웨이로 보낸다. NAT 서브넷은 0.0.0.0/0을 인터넷 게이트웨이로 보내고, 시험 서버의 대역은 방화벽 엔드포인트로 되돌린다. DNS 조회는 방화벽을 지나지 않고 Route 53 Resolver로 가며, 방화벽은 Resolver의 답을 참조한다.</desc><rect width="360" height="568" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">왕복이 방화벽을 지나는 구성</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">새 서브넷과 새 라우팅 테이블만 사용</text>
+<rect x="16.0" y="74.0" width="150.0" height="56.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="91.0" y="97.4" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">Resolver</text>
+<text x="91.0" y="117.7" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">DNS 답</text>
+<rect x="202.0" y="74.0" width="142.0" height="56.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="273.0" y="97.4" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">조회된 IP 기록</text>
+<text x="273.0" y="117.7" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">이름 → IP, AZ별</text>
+<path d="M166.0 102.0L191.0 102.0" stroke="#7a5a00" stroke-width="2.4"/><path d="M200.0 102.0L190.3 96.7L190.3 107.3z" fill="#7a5a00"/>
+<rect x="16.0" y="160.0" width="244.0" height="88.0" rx="10" fill="#ffffff" stroke="#5f615a" stroke-width="2"/>
+<text x="30.0" y="186.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">출발 IP 5개</text>
+<text x="30.0" y="236.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">시험 서버 서브넷</text>
+<text x="30.0" y="214.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">0.0.0.0/0 → 방화벽</text>
+<path d="M150.0 248.0L150.0 265.0" stroke="#262724" stroke-width="2.4"/><path d="M150.0 274.0L155.3 264.3L144.7 264.3z" fill="#262724"/>
+<path d="M210.0 274.0L210.0 257.0" stroke="#2f5f51" stroke-width="2.4"/><path d="M210.0 248.0L204.7 257.7L215.3 257.7z" fill="#2f5f51"/>
+<rect x="16.0" y="276.0" width="328.0" height="88.0" rx="10" fill="#ffffff" stroke="#2b5578" stroke-width="2"/>
+<text x="30.0" y="302.0" font-size="17" fill="#2b5578" font-weight="bold" text-anchor="start">Network Firewall</text>
+<text x="330.0" y="302.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">방화벽 서브넷</text>
+<text x="30.0" y="330.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">0.0.0.0/0 → NAT</text>
+<path d="M150.0 364.0L150.0 381.0" stroke="#262724" stroke-width="2.4"/><path d="M150.0 390.0L155.3 380.3L144.7 380.3z" fill="#262724"/>
+<path d="M210.0 390.0L210.0 373.0" stroke="#2f5f51" stroke-width="2.4"/><path d="M210.0 364.0L204.7 373.7L215.3 373.7z" fill="#2f5f51"/>
+<rect x="16.0" y="392.0" width="328.0" height="88.0" rx="10" fill="#ffffff" stroke="#5f615a" stroke-width="2"/>
+<text x="30.0" y="418.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">NAT 게이트웨이</text>
+<text x="330.0" y="418.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">NAT 서브넷</text>
+<text x="30.0" y="444.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">0.0.0.0/0 → 인터넷</text>
+<text x="30.0" y="467.0" font-size="15" fill="#2f5f51" font-weight="bold" text-anchor="start">서버 대역 → 방화벽 (돌아오는 길)</text>
+<path d="M150.0 480.0L150.0 497.0" stroke="#262724" stroke-width="2.4"/><path d="M150.0 506.0L155.3 496.3L144.7 496.3z" fill="#262724"/>
+<path d="M210.0 506.0L210.0 489.0" stroke="#2f5f51" stroke-width="2.4"/><path d="M210.0 480.0L204.7 489.7L215.3 489.7z" fill="#2f5f51"/>
+<path d="M60.0 160.0L60.0 141.0" stroke="#7a5a00" stroke-width="2.4"/><path d="M60.0 132.0L54.7 141.7L65.3 141.7z" fill="#7a5a00"/>
+<path d="M300.0 130.0L300.0 265.0" stroke="#7a5a00" stroke-width="2.4"/><path d="M300.0 274.0L305.3 264.3L294.7 264.3z" fill="#7a5a00"/>
+<text x="293.0" y="208.0" font-size="14" fill="#7a5a00" font-weight="bold" text-anchor="end">참조</text>
+<rect x="16.0" y="508.0" width="328.0" height="44.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="180.0" y="535.6" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">목적지 443</text>
+</svg>

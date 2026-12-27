@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 404" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>연결 하나를 막을 수 있는 두 시점</title><desc>첫 패킷 SYN에서는 목적지 IP만 보인다. 정책의 Resolved IP Validation이 이때, 그 IP가 어떤 이름으로든 조회된 적이 있는지 본다. TCP 연결 뒤 ClientHello에서 SNI가 보인다. SNI 규칙은 이름만 비교하고, aws_route_53_resolved_domain을 더한 규칙은 목적지 IP가 그 이름으로 조회됐는지까지 본다.</desc><rect width="960" height="404" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">연결 하나를 막을 수 있는 두 시점</text>
+<path d="M150.0 92.0L150.0 372.0" stroke="#262724" stroke-width="3"/>
+<path d="M810.0 92.0L810.0 372.0" stroke="#262724" stroke-width="3"/>
+<text x="150.0" y="80.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">시험 서버</text>
+<text x="810.0" y="80.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">목적지</text>
+<rect x="330.0" y="66.0" width="300.0" height="320.0" rx="10" fill="#e0eaf2" stroke="#2b5578" stroke-width="2"/>
+<text x="480.0" y="90.0" font-size="16" fill="#2b5578" font-weight="bold" text-anchor="middle">Network Firewall</text>
+<path d="M152.0 134.0L319.0 134.0" stroke="#262724" stroke-width="2.4"/><path d="M328.0 134.0L318.3 128.7L318.3 139.3z" fill="#262724"/>
+<text x="240.0" y="124.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">SYN</text>
+<text x="240.0" y="156.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">목적지 IP</text>
+<path d="M630.0 134.0L799.0 134.0" stroke="#262724" stroke-width="2.4"/><path d="M808.0 134.0L798.3 128.7L798.3 139.3z" fill="#262724"/>
+<rect x="346.0" y="102.0" width="268.0" height="74.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="480.0" y="134.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">① 정책: IP 검증</text>
+<text x="480.0" y="155.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">아무 이름으로든 조회된 IP인가?</text>
+<path d="M808.0 208.0L161.0 208.0" stroke="#5f615a" stroke-width="2.4"/><path d="M152.0 208.0L161.7 213.3L161.7 202.7z" fill="#5f615a"/>
+<rect x="420.0" y="194.0" width="120.0" height="28.0" rx="10" fill="#e0eaf2" stroke="none" stroke-width="2"/>
+<text x="480.0" y="214.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">SYN-ACK</text>
+<path d="M152.0 282.0L319.0 282.0" stroke="#262724" stroke-width="2.4"/><path d="M328.0 282.0L318.3 276.7L318.3 287.3z" fill="#262724"/>
+<text x="240.0" y="272.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">ClientHello</text>
+<text x="240.0" y="304.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">SNI</text>
+<path d="M630.0 282.0L799.0 282.0" stroke="#262724" stroke-width="2.4"/><path d="M808.0 282.0L798.3 276.7L798.3 287.3z" fill="#262724"/>
+<rect x="346.0" y="236.0" width="268.0" height="60.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="480.0" y="261.1" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">② 규칙: SNI</text>
+<text x="480.0" y="282.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">허용한 이름인가?</text>
+<rect x="346.0" y="304.0" width="268.0" height="70.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="480.0" y="334.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">② 규칙: SNI + 조회 이름</text>
+<text x="480.0" y="355.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">이 IP가 그 이름으로 조회됐나?</text>
+</svg>

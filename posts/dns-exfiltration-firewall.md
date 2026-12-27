@@ -298,7 +298,7 @@ names  lookups  parent
 
 탐지가 놓친 조건까지 한 줄에 모여 맨 위에 올라왔습니다. 물론 제가 짧은 시간에 많이 물었기 때문입니다. 조회가 적으면 눈에 덜 띄고, `amazonaws.com`처럼 원래 이름이 많은 도메인도 위에 옵니다. **순위는 범인이 아니라 확인할 순서입니다.** `co.kr` 같은 도메인은 마지막 두 칸만으로 구분되지 않으니 정규식을 늘리세요.
 
-이 시리즈의 근거가 된 re:Invent 2026의 쿠팡 발표([SEC364](https://youtu.be/N22qT-aULaE))는 공급망 공격을 다루며 "출처를 승인하고, 콜백을 막으라"(So approve the source and block the callback)고 말합니다. 콜백은 침입한 코드가 바깥의 공격자에게 거는 연결입니다. 발표의 중심은 Network Firewall입니다. 코드에 IP를 직접 적어 **DNS를 아예 거치지 않는 연결**은 이 글의 방법으로 보이지 않습니다. 그 길은 이 글의 범위 밖입니다.
+이 시리즈의 근거가 된 re:Invent 2026의 쿠팡 발표([SEC364](https://youtu.be/N22qT-aULaE))는 공급망 공격을 다루며 "출처를 승인하고, 콜백을 막으라"(So approve the source and block the callback)고 말합니다. 콜백은 침입한 코드가 바깥의 공격자에게 거는 연결입니다. 발표의 중심은 Network Firewall입니다. 코드에 IP를 직접 적어 **DNS를 아예 거치지 않는 연결**은 이 글의 방법으로 보이지 않습니다. 그 길은 [SNI를 속인 나가는 연결의 차단과 오탐](/sni-spoofing-egress/)에서 다룹니다.
 
 <h2 id="scope">8. 측정 범위와 비용</h2>
 
