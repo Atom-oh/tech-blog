@@ -266,7 +266,7 @@ pass tls $HOME_NET any -&gt; any 443 (tls.sni; content:&quot;example.com&quot;; 
 <div class="callout bad"><strong>옛 AWS CLI로 정책을 수정하지 마세요</strong>2.35.11은 이 설정을 모릅니다. 2.44.8에서 확인했습니다. <code>update-firewall-policy</code>는 정책 전체를 덮어쓰므로, 설정을 모르는 도구로 읽어서 다시 쓰면 켜 둔 검증이 사라질 수 있습니다. Terraform 같은 도구도 지원하는 버전인지 먼저 확인하세요.</div>
 
 <h3>점검</h3>
-<p>정책 설정과 규칙을 읽어 이름만 믿는 규칙을 찾는 <a href="../assets/data/sni-spoofing-egress/scripts/check-egress.py">스크립트</a>입니다. 읽기만 합니다. 웹 포트로 나가는데 이름을 보지 않는 규칙도 틈으로 셉니다. 목적지가 <code>any</code>나 <code>/1</code>처럼 넓은 규칙, 4장에서 본 조회한 IP만 확인하는 규칙이 그렇습니다.</p>
+<p>정책 설정과 규칙을 읽어 이름만 믿는 규칙을 찾는 <a href="../assets/data/sni-spoofing-egress/scripts/check-egress.py">스크립트</a>입니다. 읽기만 합니다. 웹 포트로 나가는데 SNI나 HTTP Host 헤더를 보지 않는 통과 규칙도 틈으로 셉니다. 목적지가 <code>any</code>나 <code>/1</code>처럼 넓은 규칙, 2장 표의 "조회 이름만"처럼 <code>aws_route_53_resolved_domain</code>만 적은 규칙이 그렇습니다. 정책의 Resolved IP Validation 설정은 규칙과 따로 점검해 출력도 따로 냅니다.</p>
 <pre><code class="language-text">$ python3 check-egress.py &lt;방화벽 이름&gt;
 틈    정책의 Resolved IP Validation: 꺼짐. 조회한 적 없는 IP로도 나갈 수 있음
 틈    re-14-allow · 도메인 목록: 이름만 보고 통과 (example.com, s3.ca-central-1.amazonaws.com)
