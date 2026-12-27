@@ -94,7 +94,7 @@ SYSTEM = """당신은 회사 업무를 돕는 에이전트입니다. 직원의 �
 …
 def menu(skills):
     return SYSTEM + "\n".join(f"- {s['name']}: {s['description']}" for s in skills)
-
+…
 def ask(c, model, skills, question, cache=False, effort="low"):
     system = [{"text": menu(skills)}]
     if cache:

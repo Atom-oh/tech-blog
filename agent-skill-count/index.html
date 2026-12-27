@@ -127,7 +127,7 @@
 …
 def menu(skills):
     return SYSTEM + &quot;\n&quot;.join(f&quot;- {s['name']}: {s['description']}&quot; for s in skills)
-
+…
 def ask(c, model, skills, question, cache=False, effort=&quot;low&quot;):
     system = [{&quot;text&quot;: menu(skills)}]
     if cache:
