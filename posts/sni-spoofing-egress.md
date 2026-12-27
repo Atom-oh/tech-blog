@@ -289,16 +289,17 @@ aws route53resolver associate-firewall-rule-group --firewall-rule-group-id "$G" 
 
 ### 2단계. ALERT로 켜기
 
-정책 전체를 읽어 설정 하나만 바꾸고 다시 씁니다. 이미 정해 둔 예외 범위는 그대로 둡니다.
+정책 전체를 읽어 설정 하나만 바꾸고 다시 씁니다. 이미 정해 둔 검증 범위는 그대로 둡니다.
 
 ```bash
-set_validation() {   # set_validation ALERT|DROP|REJECT ['{예외}']
+set_validation() {   # set_validation ALERT|DROP|REJECT ['{범위}']
   POLICY=$(aws network-firewall describe-firewall --firewall-name "$FW" \
     --query Firewall.FirewallPolicyArn --output text) &&
   aws network-firewall describe-firewall-policy --firewall-policy-arn "$POLICY" > policy.json &&
   jq --arg g "$G" --arg a "$1" '.FirewallPolicy | .Route53ResolvedIPValidation =
     ((.Route53ResolvedIPValidation // {DNSFirewallRuleGroupId: $g,
-      DNSExpiryExceptionPolicy: "CONTINUE"}) + {Action: $a} + '"${2:-null}"')' policy.json > new.json &&
+      DNSExpiryExceptionPolicy: "CONTINUE"}) + {Action: $a}
+      + '"${2:-null}"')' policy.json > new.json &&
   aws network-firewall update-firewall-policy --firewall-policy-arn "$POLICY" \
     --update-token "$(jq -r .UpdateToken policy.json)" --firewall-policy file://new.json \
     --query FirewallPolicyResponse.FirewallPolicyStatus --output text
@@ -323,18 +324,19 @@ find fwlogs -path '*flow*' -name '*.gz' -exec zcat {} + \
 
 첫 줄이 5장에서 본 "다른 DNS를 쓰는 서버"이고, 나머지는 제가 위조한 연결입니다. **출발 IP를 고칠 목록**으로 쓰세요. CNAME을 잘못 적은 규칙은 여기에 나오지 않습니다. IP는 조회된 것이라 `true`이기 때문입니다. 허용 목록의 이름이 프로그램이 묻는 이름인지 따로 확인하세요.
 
-고칠 수 없는 정상 연결은 설정에 예외로 적습니다. 예외가 많으면 틈도 커집니다.
+고칠 수 없는 정상 연결이 있으면 검증할 범위를 조정합니다. 두 항목은 뜻이 반대입니다.
 
-- `BypassDestinationValidationIPRanges`: IP로 직접 접속해야 하는 목적지
-- `SourceIPRanges`: 검증할 출발지. 항목을 **적지 않으면** 방화벽의 VPC와 방화벽에 추가로 붙인 VPC의 대역만 검증합니다. Transit Gateway로 다른 VPC의 연결까지 받는 중앙 방화벽이라면 직접 적어야 합니다. **빈 목록 `[]`은 [아무것도 검증하지 않습니다](https://docs.aws.amazon.com/network-firewall/latest/APIReference/API_Route53ResolvedIPValidation.html)**
+- `BypassDestinationValidationIPRanges`: 검증에서 **뺄 목적지**. IP로 직접 접속해야 하는 곳만 적습니다. 많이 적을수록 틈도 커집니다.
+- `SourceIPRanges`: **검증할 출발지**. 적으면 그 대역만 검증하고 나머지 출발지는 검증하지 않습니다. 항목을 **적지 않으면** 방화벽의 VPC와 방화벽에 추가로 붙인 VPC의 대역만 검증합니다. Transit Gateway로 다른 VPC의 연결까지 받는 중앙 방화벽이라면 방화벽 VPC의 대역까지 함께 직접 적어야 합니다. **빈 목록 `[]`은 [아무것도 검증하지 않습니다](https://docs.aws.amazon.com/network-firewall/latest/APIReference/API_Route53ResolvedIPValidation.html)**
 
-둘째 인자로 넣습니다. 한 번 넣은 예외는 다음 `set_validation`에서도 남고, 같은 항목을 다시 넣으면 목록 전체가 바뀝니다.
+두 항목은 `set_validation`의 둘째 인자로 넣습니다. 이미 REJECT로 켰다면 첫 인자도 REJECT로 적으세요.
 
 ```bash
-set_validation ALERT '{BypassDestinationValidationIPRanges: [{AddressDefinition: "203.0.113.10/32"}]}'
+set_validation ALERT '{BypassDestinationValidationIPRanges: [
+  {AddressDefinition: "203.0.113.10/32"}]}'
 ```
 
-두 예외는 정책 검증에만 해당합니다. 이름별 규칙은 예외로 적은 연결도 검사합니다.
+넣은 값은 다음 `set_validation`에서도 남고, 같은 항목을 다시 넣으면 목록 전체가 바뀝니다. 뺄 목적지는 `[]`로 비우면 되지만, `SourceIPRanges`를 `[]`로 비우면 검증이 꺼집니다. 두 항목은 정책 검증에만 해당하고, 이름별 규칙은 이 범위와 상관없이 검사합니다.
 
 <div class="callout warn"><strong>3단계로 가기 전에 지표 하나</strong>CloudWatch의 <code>DnsAzUnavailableFlows</code>가 0인지 보세요. 0이 아니면 이 기능을 지원하지 않는 가용 영역입니다. 그곳에서는 정책이 ALERT여도 이름별 규칙이 <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/route53-resolved-ip-validation-troubleshooting.html">트래픽을 버린다고</a> 문서는 적습니다. 이 실험에서는 0이었습니다.</div>
 
@@ -385,7 +387,7 @@ $ curl -sS -m 5 -o /dev/null --resolve example.com:443:3.5.254.214 https://examp
 curl: (7) Failed to connect to example.com:443 after 1 ms: Could not connect to server
 ```
 
-점검 스크립트를 다시 실행하면 `찾은 틈 없음`이 나옵니다. 예외를 넣었다면 스크립트가 그 범위의 옳고 그름을 알 수 없어 `확인하지 못한 것이 있음`이 나옵니다. 방화벽 상태(`IN_SYNC`)만 믿지 말고 **실제 연결로 확인하세요.** 따로 두 번 쟀을 때는 요청 후 8초와 10초에 막히기 시작했지만, 위 명령을 처음 실행했을 때는 `IN_SYNC`가 나온 직후에도 첫 패킷이 통과했습니다(3단계의 규칙이 막아 시간 초과). 켠 지 8초 만에는 방금 조회한 IP가 한 번 막히기도 했습니다. 바꾼 직후에는 양쪽으로 어긋날 수 있습니다.
+점검 스크립트를 다시 실행하면 `찾은 틈 없음`이 나옵니다. 범위를 조정했다면 스크립트가 그 범위의 옳고 그름을 알 수 없어 `확인하지 못한 것이 있음`이 나옵니다. 방화벽 상태(`IN_SYNC`)만 믿지 말고 **실제 연결로 확인하세요.** 따로 두 번 쟀을 때는 요청 후 8초와 10초에 막히기 시작했지만, 위 명령을 처음 실행했을 때는 `IN_SYNC`가 나온 직후에도 첫 패킷이 통과했습니다(3단계의 규칙이 막아 시간 초과). 켠 지 8초 만에는 방금 조회한 IP가 한 번 막히기도 했습니다. 바꾼 직후에는 양쪽으로 어긋날 수 있습니다.
 
 ### 되돌리기
 
