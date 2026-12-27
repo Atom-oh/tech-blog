@@ -95,7 +95,7 @@ SET max_parallel_workers_per_gather = 0;
 SELECT count(amount) FROM orders WHERE id > 0;   -- 다섯 번
 ```
 
-`pg_prewarm`은 페이지를 올리기만 하고 사용 횟수(`usagecount`)는 올리지 않습니다. CCM은 이 횟수가 3보다 큰 페이지만 보내므로 `pg_prewarm`만 하면 라이터가 가득 차 있어도 보낼 것이 없습니다. 그래서 순차 스캔과 비트맵 스캔을 끄고 인덱스로 다섯 번 훑습니다. 리더에 주문 표가 1% 미만이고, 라이터에는 99% 넘게 있으면서 그만큼이 횟수 3을 넘겨야 회차를 인정했습니다.
+`pg_prewarm`은 페이지를 올리기만 하고 사용 횟수(`usagecount`)를 3 위로 올리지는 않습니다. CCM은 이 횟수가 3보다 큰 페이지만 보내므로 `pg_prewarm`만 하면 라이터가 가득 차 있어도 보낼 것이 없습니다. 그래서 순차 스캔과 비트맵 스캔을 끄고 인덱스로 다섯 번 훑습니다. 리더에 주문 표가 1% 미만이고, 라이터에는 99% 넘게 있으면서 그만큼이 횟수 3을 넘겨야 회차를 인정했습니다.
 
 <h2 id="result">3. 결과: 끊긴 1초, 느린 2분</h2>
 
@@ -243,7 +243,7 @@ CCM은 설정 하나로 켜지지만 도는 데는 조건이 더 필요합니다
 여기서 세 가지를 읽을 수 있습니다.
 
 - **훑는 주기**: 1분 값을 지난 훑기의 값으로 나누면 노는 리더에서는 분당 약 29번, 다른 표를 읽던 리더에서는 6~7번입니다. 보낼 것이 많을수록 한 바퀴가 오래 걸렸습니다.
-- **다 찬 리더에도 조금은 보냅니다.** 여섯 번 모두 0이 아니었습니다. 반대로 6장의 채우지 않는 상태에서는 0이 이어졌습니다. 이 값이 몇 분 동안 정확히 0이라면 다 찬 것보다 보내지 못하는 쪽을 먼저 의심할 만합니다.
+- **부하가 있으면 다 찬 리더에도 조금은 보냅니다.** 쓰기가 섞인 부하를 준 여섯 번 모두 0이 아니었습니다. 하지만 0이라고 해서 고장은 아닙니다. 6장처럼 부하 없이 쟀을 때는 채우지 않는 리더도, 99.9% 찬 정상 리더도 0이나 그에 가까운 값이었습니다. 이 값만으로는 둘을 가를 수 없으니 6장의 방법으로 리더의 캐시를 직접 보세요.
 - **밀려나고 다시 채우는 일이 보입니다.** 다른 표를 읽던 리더에는 훑을 때마다 찾은 페이지의 20~37%를 다시 보냈습니다. 7장의 "자리 싸움"과 맞는 숫자입니다.
 
 CCM이 꺼져 있으면 이 함수는 값 대신 `ERROR:  Cluster Cache Manager is disabled`를 냅니다. 감시 스크립트에서는 이 오류를 0이나 빈 값으로 바꾸지 말고 "꺼짐"으로 따로 다루세요.
@@ -293,9 +293,11 @@ shared_buffers |   pages | filled_pages
 ```sql
 SELECT c.relname, count(*) AS pages, round(100.0 * count(*) / greatest(c.relpages, 1), 1) AS percent_of_table
 FROM pg_buffercache b JOIN pg_class c ON b.relfilenode = pg_relation_filenode(c.oid) AND b.reldatabase = (SELECT oid FROM pg_database WHERE datname = current_database())
+WHERE c.relkind IN ('r', 'i', 'm') AND c.relnamespace NOT IN ('pg_catalog'::regnamespace, 'information_schema'::regnamespace)
+GROUP BY c.relname, c.relpages ORDER BY pages DESC LIMIT 10;
 ```
 
-`reldatabase` 조건이 없으면 다른 데이터베이스에 있는 같은 파일 번호의 표가 섞입니다. [PostgreSQL 문서](https://www.postgresql.org/docs/current/pgbuffercache.html)에 따르면 이 뷰는 버퍼 관리자의 잠금을 잡지 않아 정상 동작을 덜 방해하는 대신, 전체가 한순간의 모습은 아닙니다.
+`reldatabase` 조건이 없으면 다른 데이터베이스에 있는 같은 파일 번호의 표가 섞입니다. [PostgreSQL 문서](https://www.postgresql.org/docs/17/pgbuffercache.html)에 따르면 이 뷰는 버퍼 관리자의 잠금을 잡지 않아 정상 동작을 덜 방해하는 대신, 전체가 한순간의 모습은 아닙니다.
 
 문서는 두 서버의 인스턴스 종류와 크기가 같아야 한다고 설명합니다. 여기서는 그 둘이 같아도 `shared_buffers`가 다르면 **일곱 번 중 여섯 번**은 채우지 않았습니다.
 

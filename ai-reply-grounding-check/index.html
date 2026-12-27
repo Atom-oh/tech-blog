@@ -105,15 +105,16 @@
 </table>
 <p>M29는 "고장 알림은 안전을 위해 끌 수 없습니다"입니다. 여기서 "맞다"의 기준은 <strong>설명서 하나</strong>입니다. 설명서가 틀렸으면 틀린 답도 통과합니다.</p>
 <h3>모델에게 보내는 것</h3>
-<p>요청은 네 부분입니다. 답을 문장으로 자르는 일도 모델이 아니라 <a href="../assets/data/ai-reply-grounding-check/scripts/grounding.py">코드</a>가 합니다. 그래야 문장의 번호를 나중에 코드가 맞춰 볼 수 있습니다.</p>
+<p>요청은 규칙, 설명서, 답, 출력의 스키마 네 부분입니다. 답을 문장으로 자르는 일도 모델이 아니라 <a href="../assets/data/ai-reply-grounding-check/scripts/grounding.py">코드</a>가 합니다. 그래야 문장의 번호를 나중에 코드가 맞춰 볼 수 있습니다.</p>
 <pre><code class="language-python">r = client.converse(
     modelId=model, system=[{&quot;text&quot;: RULES + listing}, {&quot;cachePoint&quot;: {&quot;type&quot;: &quot;default&quot;}}],
     messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;text&quot;: &quot;답변:\n&quot; + &quot;\n&quot;.join(f&quot;A{i} {s}&quot; for i, s in enumerate(sentences(reply), 1))}]}],
     inferenceConfig={&quot;maxTokens&quot;: max_tokens}, additionalModelRequestFields={&quot;output_config&quot;: {&quot;effort&quot;: &quot;low&quot;}},
     outputConfig={&quot;textFormat&quot;: {&quot;type&quot;: &quot;json_schema&quot;, &quot;structure&quot;: {&quot;jsonSchema&quot;: {&quot;name&quot;: &quot;rows&quot;, &quot;schema&quot;: json.dumps(schema(manual))}}}})
 </code></pre>
-<p>늘 같은 규칙과 설명서는 <code>system</code>에, 매번 바뀌는 답은 <code>messages</code>에 둡니다. <code>cachePoint</code>가 그 사이에 있어 앞부분만 캐시됩니다. 규칙은 종류와 판정의 뜻을 하나씩 정해 줍니다. 결과를 가장 크게 바꾸는 두 줄입니다.</p>
+<p>늘 같은 규칙과 설명서는 <code>system</code>에, 매번 바뀌는 답은 <code>messages</code>에 둡니다. <code>cachePoint</code>가 그 사이에 있어 앞부분만 캐시됩니다. 규칙은 종류와 판정의 뜻을 하나씩 정해 줍니다. 그중 판정의 엄격함을 정하는 두 줄입니다.</p>
 <pre><code class="language-text">- fact: 앱, 기기, 정책, 고객이 할 일에 관한 주장. 한 문장에 인사와 주장이 섞여 있으면 fact입니다.
+…
 - missing: 설명서에 없는 부분이 하나라도 있습니다.
 </code></pre>
 <p>출력의 모양은 부탁하지 않고 <strong>스키마로 강제</strong>합니다. <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html">구조화된 출력</a>은 스키마를 문법으로 바꿔, 거기에 맞지 않는 글자를 모델이 쓰지 못하게 합니다.</p>
@@ -122,7 +123,7 @@
     &quot;verdict&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;supported&quot;, &quot;contradicted&quot;, &quot;missing&quot;, &quot;none&quot;]},
     &quot;evidence&quot;: {&quot;type&quot;: &quot;array&quot;, &quot;items&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: list(ids)}}}}
 </code></pre>
-<p><code>evidence</code>의 <code>enum</code>에 설명서의 번호를 모두 넣어서 없는 번호 <code>M99</code>를 근거로 지어낼 수 없습니다. 하지만 스키마가 막지 못하는 것이 있습니다. "문장마다 정확히 한 줄"은 스키마로 적지 않았습니다. 실제로 Haiku가 AI의 답 600개를 검사할 때 8개는 줄이 빠지거나 겹쳤습니다. 모두 확인 불가로 처리됐습니다.</p>
+<p><code>evidence</code>의 <code>enum</code>에 설명서의 번호를 모두 넣어서 없는 번호 <code>M99</code>를 근거로 지어낼 수 없습니다. 하지만 스키마가 막지 못하는 것이 있습니다. "문장마다 정확히 한 줄"은 스키마로 적지 않았습니다. 실제로 Haiku가 AI의 답 600개를 검사할 때 7개는 같은 문장의 줄이 겹쳤고 1개는 없는 문장의 줄이 더 붙었습니다. 모두 확인 불가로 처리됐습니다.</p>
 <p>문서에 따르면 처음 보는 스키마는 문법으로 바꾸는 데 <strong>최대 90초쯤</strong> 걸리고 그 결과를 24시간 보관합니다. 설명서의 번호가 스키마에 들어 있으니 문장을 더하거나 빼면 새 스키마가 됩니다. 설명서를 고친 직후의 첫 검사가 시간 초과로 끝나지 않게, 읽기 제한 시간을 120초 이상으로 두고 배포할 때 한 번 미리 부르세요. 이 시간은 재지 않았습니다.</p>
 <h3>표를 판정하는 순서</h3>
 <p><code>decide()</code>는 위에서부터 차례로 봅니다. 순서가 곧 안전장치입니다.</p>
@@ -190,7 +191,7 @@ exit=0
     m, h = p + z * z / (2 * n), z * sqrt(p * (1 - p) / n + z * z / (4 * n * n))
     return [round(max(0, (m - h) / d) * 100), round(min(1, (m + h) / d) * 100)]
 </code></pre>
-<p>50개를 모두 막은 Opus의 아래쪽 끝이 100%가 아니라 93%입니다. 흔히 쓰는 <code>p ± 1.96 × √(p(1−p)/n)</code>은 p가 1이면 폭이 0이 되어 "틀릴 일이 없다"고 말해 버립니다. 윌슨 구간은 그렇지 않아 표본이 작고 비율이 끝에 가까울 때 알맞습니다. 반복 횟수는 이 구간을 좁히지 않습니다. n은 부른 횟수 250번이 아니라 <strong>서로 다른 답 50개</strong>입니다. 구간을 좁히려면 같은 답을 더 부르지 말고 다른 답을 더 모아야 합니다.</p>
+<p>50개를 모두 막은 Opus의 아래쪽 끝이 100%가 아니라 93%입니다. 흔히 쓰는 <code>p ± 1.96 × √(p(1−p)/n)</code>은 p가 1이면 폭이 0이 되어 "틀릴 일이 없다"고 말해 버립니다. 윌슨 구간은 그렇지 않아 표본이 작고 비율이 끝에 가까울 때 알맞습니다. 반복 횟수는 이 구간을 좁히지 않습니다. n은 부른 횟수(Opus 150번, Haiku 250번)가 아니라 <strong>서로 다른 답 50개</strong>입니다. 구간을 좁히려면 같은 답을 더 부르지 말고 다른 답을 더 모아야 합니다.</p>
 <h2 id="natural">5. AI가 쓴 맞는 답이 막힌 까닭</h2>
 
 <p>미리 써 둔 답은 짧고 깔끔합니다. 실제 AI의 답은 말이 더 많습니다. 그래서 같은 문의 50개에 Haiku와 Opus가 직접 답하게 했습니다. 채점은 정답표로 만든 규칙이 했습니다.</p>
@@ -303,7 +304,7 @@ else:                       # 'block'과 'error'는 둘 다 멈춤
 <tr>
 <td>잘린 응답</td>
 <td><code>maxTokens</code>를 20으로</td>
-<td>끝나지 않은 JSON이라 <code>JSONDecodeError</code></td>
+<td>끝나지 않았거나 빈 JSON이라 <code>JSONDecodeError</code></td>
 </tr>
 <tr>
 <td>권한 없음</td>
@@ -322,7 +323,7 @@ else:                       # 'block'과 'error'는 둘 다 멈춤
 </tr>
 </tbody>
 </table>
-<p>고장 하나를 한 번만 일으키고 그 결과를 세 코드에 똑같이 넣었습니다. 코드마다 따로 부르면 우연히 다른 응답을 받아 비교가 흐려집니다. 세 코드의 차이는 이만큼입니다.</p>
+<p>고장 하나를 한 번만 일으키고 그 결과를 세 코드에 똑같이 넣었습니다. 코드마다 따로 부르면 우연히 다른 응답을 받아 비교가 흐려집니다. 셋 중 오류까지 삼키고 보내는 <code>loose</code>를 빼면 두 코드의 차이는 이만큼입니다.</p>
 <pre><code class="language-python">def catch_only(call):
     &quot;&quot;&quot;오류는 막지만, 막으라는 말이 없으면 보낸다.&quot;&quot;&quot;
     try:
@@ -512,7 +513,7 @@ if set(scores) != {&quot;GROUNDING&quot;, &quot;RELEVANCE&quot;}:
 </tbody>
 </table>
 <p>가장 큰 몫은 출력입니다. 문장마다 한 줄을 쓰므로 답이 길수록 늘어납니다. 95%의 시간이 짧은 답보다 긴 답에서 훨씬 늘어난 것도 같은 쪽을 가리킵니다. 판정마다 까닭을 길게 적게 하면 이 몫이 먼저 커집니다.</p>
-<p>기록된 호출은 모두 캐시에서 읽었습니다. 검사마다 첫 호출은 준비 시간이 섞여 버렸고, 그 호출이 캐시를 채운 것으로 보입니다. 캐시가 없었다면 3,350토큰을 매번 온전한 입력 단가로 내야 해서 Haiku는 약 $0.46, Opus는 약 $17.7이 된다는 계산이 나옵니다. <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">문서</a>에 따르면 두 모델은 앞부분이 512토큰 이상이어야 캐시되고, 기본 5분 동안 아무도 쓰지 않으면 사라집니다. 검사가 5분에 한 번도 없는 작은 서비스라면 캐시가 없는 쪽의 값으로 예산을 잡으세요. 응답의 <code>cacheReadInputTokens</code>가 0인지 보면 캐시가 듣는지 알 수 있습니다.</p>
+<p>검사로 기록된 호출은 모두 캐시에서 읽었습니다. 검사마다 첫 호출은 준비 시간이 섞여 버렸고, 그 호출이 캐시를 채운 것으로 보입니다. 캐시가 없었다면 3,350토큰을 매번 온전한 입력 단가로 내야 해서 Haiku는 약 $0.46, Opus는 약 $17.7이 된다는 계산이 나옵니다. <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">문서</a>에 따르면 두 모델은 앞부분이 512토큰 이상이어야 캐시되고, 기본 5분 동안 아무도 쓰지 않으면 사라집니다. 검사가 5분에 한 번도 없는 작은 서비스라면 오히려 더 비쌉니다. 이 도구는 늘 <code>cachePoint</code>를 넣으므로 매번 캐시 쓰기 단가(입력의 1.25배)를 내서 Haiku는 약 $0.55, Opus는 약 $21.4가 된다는 계산입니다. 그런 서비스는 <code>cachePoint</code>를 빼세요. 응답의 <code>cacheReadInputTokens</code>가 0인지 보면 캐시가 듣는지 알 수 있습니다.</p>
 <p>이 표에 없는 가장 큰 비용은 <strong>막힌 답을 사람이 읽는 시간</strong>입니다.</p>
 <h2 id="adopt">10. 내 서비스에 들이는 순서</h2>
 
