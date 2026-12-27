@@ -94,6 +94,19 @@ Thread(s) per core:  1        ← m9g.xlarge
 </figure>
 
 <p>같은 코어의 vCPU 둘을 함께 쓰니 일은 두 배가 아니라 <strong>1.28배</strong>였습니다. 그래서 m7i의 CPU 50%는 "절반 남았다"는 뜻이 아닐 수 있습니다. PostgreSQL에서 m7i는 CPU 50%일 때 이미 최대 처리량의 57%를 쓰고 있었고, m9g는 50%였습니다. 비교용으로 코어가 4개인 m7i.2xlarge의 스레드를 코어당 1개로 줄여 vCPU를 4개로 맞춘 서버(3대)도 50%였습니다. 메모리와 가격이 다른 서버라 딱 떨어지는 증거는 아니지만, 차이는 스레드에서 왔을 가능성이 큽니다.</p>
+<h3>1.28배는 어떻게 쟀나</h3>
+<p>서버가 켜질 때 웹 부하와 같은 계산을 4초 동안 되풀이하는 프로그램을 <code>taskset</code>으로 정해진 vCPU에 묶어 돌렸습니다. vCPU 하나, <strong>같은 코어의 vCPU 둘</strong>, 서로 다른 코어의 vCPU 둘을 세 번씩 견줍니다. 어느 vCPU가 같은 코어인지는 리눅스가 알려 줍니다.</p>
+<pre><code class="language-bash">S=$(cat /sys/devices/system/cpu/cpu0/topology/thread_siblings_list | tr ',-' '  '); SIB=$(echo $S | awk '{print $2}'); OTHER=1; [ &quot;$SIB&quot; = 1 ] &amp;&amp; OTHER=2
+pair(){ local p=(); for c in $1; do taskset -c $c /opt/loadlab bench -t 4s &gt; /tmp/b$c &amp; p+=($!); done; wait &quot;${p[@]}&quot;; local s=0; for c in $1; do s=$((s + $(cat /tmp/b$c))); done; echo &quot;$s&quot;; }
+</code></pre>
+<p>m7i.xlarge 5대에서 같은 코어의 둘은 1.26~1.29배, 다른 코어의 둘은 1.97~2.00배였습니다. m9g는 vCPU마다 코어가 따로라 둘을 쓰면 2.00배입니다.</p>
+<p>이 값으로 "CPU 50%는 최대의 몇 %인가"를 어림할 수 있습니다. 코어 하나의 최대를 1.28이라고 하면 스레드 하나만 돌 때는 1입니다.</p>
+<ul>
+<li>일이 코어마다 스레드 하나씩에 완벽하게 나뉘면: 1 ÷ 1.28 = <strong>78%</strong>를 이미 씀</li>
+<li>스레드마다 절반의 확률로 아무렇게나 바쁘면: (0.5 × 1 + 0.25 × 1.28) ÷ 1.28 = <strong>64%</strong></li>
+</ul>
+<p>측정 전의 예상 60~70%는 이런 계산과 비슷한 범위입니다. 그런데 실제는 PostgreSQL 57%, 웹 52%로 더 낮았습니다. <code>taskset</code> 시험은 같은 계산을 쉬지 않고 돌린 것이라, 네트워크를 오가며 자주 깨고 자는 실제 부하와는 조건이 다릅니다. 어느 차이가 원인인지는 확인하지 못했습니다. <strong>이론값으로 기준을 정하지 말고 요청 수로 재야 하는 까닭</strong>입니다.</p>
+<h3>예상과 견주면</h3>
 <p>다만 <strong>제 예상보다 작은 차이입니다.</strong> 저는 m7i가 60~70%를 쓰고 있을 것이라고 <a href="../assets/data/graviton5-cpu-threshold/plan.md">측정 전에 적었습니다</a>. 웹에서는 52%와 47%로 더 가까웠습니다.</p>
 <div class="callout"><strong>확인 문제 1</strong>m7i 서버의 CPU가 50%입니다. 요청이 두 배로 늘어도 버틸까요?
 <details><summary>답 보기</summary>버티지 못한다고 봐야 합니다. PostgreSQL 실험에서는 이미 최대의 57%를 쓰고 있어 1.7배쯤이 끝이었습니다. 게다가 최대에 가까워지면 처리는 되더라도 지연이 먼저 나빠집니다.</details></div>
@@ -127,6 +140,18 @@ Thread(s) per core:  1        ← m9g.xlarge
 </tbody>
 </table>
 <p>서버 종류는 동시에 재고, 부하와 CPU 단계의 순서는 섞었습니다.</p>
+<h3>한 대를 재는 순서</h3>
+<p><a href="../assets/data/graviton5-cpu-threshold/scripts/measure.py">measure.py</a>는 서버 한 대를 이 순서로 잽니다.</p>
+<ol>
+<li><strong>최대 처리량</strong>: 연결 64개가 답을 받자마자 다음 요청을 보내게 해(닫힌 루프) 25초씩 세 번. 가운데 값을 씁니다. 연결 16개로도 한 번 재서 연결 수가 결과를 정하지 않는지 봅니다.</li>
+<li><strong>보정</strong>: 최대의 35, 65, 88%를 보내 CPU를 재고, "CPU 몇 %를 만들려면 초당 몇 개"인지 선으로 잇습니다.</li>
+<li><strong>단계</strong>: 50, 60, 70, 80, 85, 90, 95%를 <strong>섞은 순서로</strong> 열린 루프로 보냅니다. 10초 데운 뒤 웹 110초, PostgreSQL 60초를 잽니다. 웹이 110초인 것은 CloudWatch의 1분이 통째로 들어가게 하려는 것입니다.</li>
+<li><strong>넘침과 증가</strong>(웹만): 최대의 1.1배, 그리고 50, 70, 85%에서 시작해 분당 5%씩 5분 동안 늘리기.</li>
+</ol>
+<p>가로축의 CPU는 겨냥한 값이 아니라 <code>/proc/stat</code>을 앞뒤로 읽어 구한 값입니다. 전체에서 idle과 iowait를 뺍니다.</p>
+<pre><code class="language-python">pct = {k: 100 * (sum(v) - v[3] - v[4]) / max(1, sum(v)) for k, v in d.items()}
+</code></pre>
+<p>버리는 규칙도 측정 전에 정했습니다. 최대일 때 서버 CPU가 95%에 못 미치거나 iowait가 2%를 넘으면 CPU가 먼저 막힌 것이 아니므로 처리량 비교에서 뺍니다. 생성기 쪽 규칙은 <a href="#generator">아래</a>에 있습니다. 비교할 때는 두 종류의 최소~최대가 <strong>겹치지 않을 때만</strong> 어느 쪽이 빠르다고 적었습니다.</p>
 <h3>정한 시각에 보내기</h3>
 <figure class="diagram" id="fig-openloop">
   <a href="../assets/graviton-openloop.svg"><picture>
@@ -137,7 +162,23 @@ Thread(s) per core:  1        ← m9g.xlarge
 </figure>
 
 <p>답을 받아야 다음 요청을 보내는 도구로 재면, 서버가 느려질 때 요청도 함께 줄어 느린 순간이 가려집니다. 실제 사용자의 요청은 앞 요청의 응답과 상관없이 들어옵니다. 그래서 지연은 <strong>정한 시각에 보내고, 보내기로 한 시각부터</strong> 쟀습니다.</p>
-<h3>부하 생성기부터 의심하기</h3>
+<p>도착 간격은 일정하지 않고 지수 분포에서 뽑습니다(포아송 도착). 사용자들이 서로 상의하지 않고 들어올 때의 모습에 가깝습니다. 간격이 일정하면 요청이 겹치는 순간이 적어 p99가 좋게 나올 수 있습니다. <a href="../assets/data/graviton5-cpu-threshold/scripts/loadlab/load.go">load.go</a>의 핵심입니다.</p>
+<pre><code class="language-go">next += rand.ExpFloat64() / r
+…
+if d := next - at(); d &gt; 0 {
+    ts := syscall.NsecToTimespec(int64(d * 1e9))
+    syscall.Nanosleep(&amp;ts, nil)
+}
+…
+go func(sched float64) {
+    defer in.Done()
+    sent := at()
+    call()
+    s := sample{sched, sent, at()}
+</code></pre>
+<p>보내는 스레드는 요청마다 고루틴을 새로 띄우고 바로 다음 시각을 기다리므로, 답이 늦어도 다음 요청이 밀리지 않습니다. 지연은 <code>end - sched</code>, 생성기가 늦은 시간은 <code>sent - sched</code>입니다. <strong>두 값을 따로 남겨야</strong> 느린 것이 서버인지 생성기인지 가릴 수 있습니다.</p>
+<h3 id="generator">부하 생성기부터 의심하기</h3>
+
 <p>부하 생성기가 느리면 서버가 느린 것처럼 보입니다. 그래서 미리 규칙을 정했습니다. 생성기의 가장 바쁜 vCPU가 90%를 넘거나, 요청이 제시각보다 1ms 넘게 늦게 나가면(p99) 그 값을 버린다는 것입니다(늦음은 CPU 90% 이하 단계에만 적용). 이 규칙이 <strong>제 도구의 결함을 잡았습니다.</strong></p>
 <table>
 <thead>
@@ -165,7 +206,14 @@ Thread(s) per core:  1        ← m9g.xlarge
 </tr>
 </tbody>
 </table>
-<p>생성기의 CPU는 한가했습니다. 요청을 보내는 스레드가 잠든 동안 Go의 실행 자리를 붙잡고 있어서, 새 요청이 자리를 기다린 것이었습니다. 고친 뒤 웹의 지연은 m7i와 m9g <strong>3대씩</strong>만 처음부터 다시 쟀고, 고치기 전 값은 모두 버렸습니다. 최대 처리량과 PostgreSQL의 측정은 이 결함과 무관합니다. <strong>"생성기의 CPU가 남는다"만으로는 부족합니다. 제시각에 나갔는지도 재세요.</strong></p>
+<p>생성기의 CPU는 한가했습니다. 요청을 보내는 스레드가 잠든 동안 Go의 실행 자리를 붙잡고 있어서, 새 요청이 자리를 기다린 것이었습니다. </p>
+<p>고친 것은 한 줄입니다.</p>
+<pre><code class="language-go">// With one P per vCPU, a sender asleep in nanosleep keeps its P for a while, and the request it just started waits
+// for a free one: 1 to 3 ms late at p99 on a generator that was 80% idle. More Ps than sleeping threads fixes it.
+runtime.GOMAXPROCS(32)
+</code></pre>
+<p>Go는 고루틴을 실행할 자리(P)를 기본으로 vCPU 수만큼, 여기서는 4개 둡니다. 보내는 스레드도 4개입니다. 넷이 <code>Nanosleep</code>으로 잠든 채 자리를 쥐고 있으면 방금 만든 요청의 고루틴이 들어갈 자리가 없습니다. 자리를 32개로 늘리니 잠든 스레드 4개가 자리를 쥐어도 남는 자리가 생겼습니다. CPU를 더 준 것이 아니어서 CPU 사용률은 거의 그대로입니다.</p>
+<p>고친 뒤 웹의 지연은 m7i와 m9g <strong>3대씩</strong>만 처음부터 다시 쟀고, 고치기 전 값은 모두 버렸습니다. 최대 처리량과 PostgreSQL의 측정은 이 결함과 무관합니다. <strong>"생성기의 CPU가 남는다"만으로는 부족합니다. 제시각에 나갔는지도 재세요.</strong></p>
 <p>측정 중에 계정의 관리 도구가 에이전트를 설치하고 보안 검사를 하면서 p99가 수백 ms로 튀기도 했습니다. 이런 명령과 겹친 단계는 값이 멀쩡해도 모두 뺐습니다. 새로 뜬 서버는 처음 몇 분이 평소와 다를 수 있다는 뜻이기도 합니다.</p>
 <h2 id="throughput">4. 결과: 처리량과 가격</h2>
 
@@ -301,6 +349,71 @@ Thread(s) per core:  1        ← m9g.xlarge
 <li><strong>CPU 85%에서 시작</strong>: 6대 모두 90~150초 사이에 p99가 처음의 2배를 넘었고, m9g는 5분 뒤 0.4~1.9초까지 치솟음</li>
 </ul>
 <p>즉 85%에서 시작해 5분을 기다리면 늦습니다. 75초 만에 새 서버가 온다면 p99가 두 배가 되기 전입니다. 다만 이것은 두 실험을 이어 붙인 <strong>추정</strong>입니다. 요청이 느는 도중에 서버를 늘려 보지는 않았고, 부하가 기준을 조금만 넘으면 알아채는 시간이 더 길 수 있습니다. 실험의 웹 서버는 실행 파일 하나라, 경보가 울린 뒤 12~20초 만에 답했습니다. 여러분의 앱이 뜨는 데 3분이 걸리면 그만큼 더해야 합니다.</p>
+<h3>85%에서 시작하면 왜 5분을 못 버티나</h3>
+<p>최대 처리량을 알면 언제 넘치는지 계산할 수 있습니다. 웹에서 m9g는 CPU 85%일 때 최대의 84%를, m7i는 86%를 쓰고 있었습니다. 요청이 시작값의 5%씩 매분 늘면 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>시작</th>
+<th>5분 뒤의 요청(최대 대비)</th>
+<th>최대에 닿는 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>m9g, CPU 85%</td>
+<td>0.84 × 1.25 = <strong>105%</strong></td>
+<td>약 3.8분</td>
+</tr>
+<tr>
+<td>m7i, CPU 85%</td>
+<td>0.86 × 1.25 = <strong>107%</strong></td>
+<td>약 3.3분</td>
+</tr>
+<tr>
+<td>m9g, CPU 70%</td>
+<td>0.675 × 1.25 = 84%</td>
+<td>닿지 않음</td>
+</tr>
+<tr>
+<td>m7i, CPU 70%</td>
+<td>0.72 × 1.25 = 90%</td>
+<td>닿지 않음</td>
+</tr>
+</tbody>
+</table>
+<p>최대를 넘긴 뒤에는 처리하지 못한 요청이 매초 쌓입니다. 그래서 지연이 조금 나빠지는 데서 그치지 않고 시간에 비례해 늘어납니다. m9g의 마지막 1분 p99가 0.4~1.9초까지 치솟은 것이 이 구간입니다. 최대에 닿기 <strong>전</strong>인 90~150초에 이미 p99가 두 배가 된 것도 5장의 곡선과 맞습니다. 150초면 요청이 12.5% 늘어 최대의 94%이고, 5장에서 그 근처인 CPU 95% 단계의 p99는 85% 단계의 약 두 배였습니다.</p>
+<p>70%에서 시작한 m9g는 5분 뒤 최대의 84%, 즉 CPU 85% 단계와 같은 자리에 옵니다. 5분 뒤 p99가 11ms 안팎이었던 것과 5장의 85%에서 11.0ms가 나온 것이 같은 이야기입니다. 이렇게 <strong>단계별 측정만 있으면 요청이 늘 때의 지연도 미리 짚을 수 있습니다.</strong></p>
+<h3>경보가 울리기까지</h3>
+<p>목표 추적 정책은 경보 두 개를 스스로 만듭니다. 이 실험에서 만들어진 것을 조회한 값입니다(목표 50%).</p>
+<table>
+<thead>
+<tr>
+<th>지표</th>
+<th>늘리는 경보</th>
+<th>줄이는 경보</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1분</td>
+<td>50%를 넘은 60초 구간 <strong>3번</strong></td>
+<td>45%보다 낮은 60초 구간 15번</td>
+</tr>
+<tr>
+<td>10초</td>
+<td>50%를 넘은 10초 구간 <strong>3번</strong></td>
+<td>45%보다 낮은 10초 구간 45번</td>
+</tr>
+</tbody>
+</table>
+<p>세 번 이어지는 데만 180초와 30초가 듭니다. 실제로 부하를 건 때부터 경보까지는 264~293초와 57~60초였습니다. 나머지 84~113초와 27~30초가 구간의 시작을 맞추느라 든 것인지 지표가 늦게 도착한 것인지는 나눠 재지 않았습니다. 경보에서 새 서버의 첫 응답까지는 12~20초였습니다. 서버를 아무리 빨리 띄워도 1분 지표를 쓰는 한 4분은 줄지 않습니다.</p>
+<p>줄이는 쪽은 일부러 느립니다. 10초 지표를 써도 7분 30초 동안 낮아야 줄입니다. 새 서버가 뜬 뒤의 동작도 알아 두세요(<a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html">목표 추적 문서</a>).</p>
+<ul>
+<li><strong>데우는 동안(instance warmup)의 새 서버는 평균 CPU에 들어가지 않습니다.</strong> 그동안 줄이기도 막힙니다. 이 값은 기본으로 켜져 있지 않고, 없으면 기본 쿨다운 값을 씁니다. 이 실험은 60초로 뒀습니다. 앱이 뜨는 시간보다 짧으면 아직 한가하거나 켜지느라 바쁜 서버의 CPU가 평균을 흔듭니다.</li>
+<li><strong>지표가 비면 확장도 멈춥니다.</strong> 경보가 <code>INSUFFICIENT_DATA</code>가 되고 새 값이 들어올 때까지 늘리지도 줄이지도 않습니다. 아래의 이름 문제가 바로 이 상태입니다.</li>
+<li><strong>서버 수는 올림합니다.</strong> 1.5대가 필요하면 2대를 늘립니다. 서버가 몇 대뿐인 그룹은 목표보다 한참 낮은 CPU에 머물 수 있습니다.</li>
+</ul>
 <h3>10초 지표 켜기</h3>
 <p>10초 지표는 저절로 나오지 않습니다. <strong>지표 묶음(metric category)</strong>을 만들어 서버에 붙이고, 정책에서 고해상도 지표를 고릅니다.</p>
 <pre><code class="language-bash"># 1. 지표 묶음 만들기. 출력에 나오는 mc-... 값을 적어 둔다
@@ -349,6 +462,58 @@ python3 pick-target.py mine.jsonl --p99-ms 10 --ready-min 5 --growth 5
 그 전에 시작해야 하는 지점(새 서버를 기다리는 5분 동안 분당 5%씩 늘어남): 초당 11,003개
 확장 기준: CPU 69%
 </code></pre>
+<p>계산은 <a href="../assets/data/graviton5-cpu-threshold/scripts/pick-target.py">pick-target.py</a>의 몇 줄입니다.</p>
+<pre><code class="language-python">for r in rows:                    # stop at the first step over the limit; a later lucky step does not count
+    if r[&quot;p99_ms&quot;] &gt; limit or r[&quot;errors&quot;]: break
+    ok = r
+…
+grow = ok[&quot;offered_rps&quot;] / (1 + growth / 100 * ready); lose = ok[&quot;offered_rps&quot;] * (servers - 1) / servers if servers else float(&quot;inf&quot;)
+rate = min(grow, lose)
+</code></pre>
+<p>낮은 단계부터 올라가다가 한도를 처음 넘으면 멈춥니다. 90%가 넘었는데 95%가 우연히 통과해도 치지 않습니다. 요청이 느는 몫과 한 대를 잃는 몫 가운데 더 엄한 쪽을 고르고, 그 요청 수의 CPU는 이웃한 두 단계를 직선으로 이어 구합니다. 위 출력을 손으로 따라가면 이렇습니다.</p>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>초당 요청</th>
+<th>CPU</th>
+<th>p99</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>60%</td>
+<td>9,521</td>
+<td>61.4%</td>
+<td>3.2ms</td>
+</tr>
+<tr>
+<td>70%</td>
+<td>11,180</td>
+<td>70.6%</td>
+<td>5.4ms</td>
+</tr>
+<tr>
+<td>80%</td>
+<td>12,888</td>
+<td>80.2%</td>
+<td>8.9ms</td>
+</tr>
+<tr>
+<td>85%</td>
+<td><strong>13,754</strong></td>
+<td>85.2%</td>
+<td><strong>9.6ms</strong></td>
+</tr>
+<tr>
+<td>90%</td>
+<td>14,590</td>
+<td>89.9%</td>
+<td>10.9ms, 한도를 넘음</td>
+</tr>
+</tbody>
+</table>
+<p>13,754 ÷ 1.25 = 11,003이고, 이 값은 60%와 70% 단계 사이에 있습니다. 61.4 + 9.2 × (11,003 − 9,521) ÷ (11,180 − 9,521) ≈ 69.6이라 내림해서 <strong>69%</strong>입니다. 4대 중 1대가 멈추는 조건을 넣으면 13,754 × 3 ÷ 4 = 10,316이 더 작아 기준이 65%로 내려갑니다.</p>
 <p>4~6장의 웹 부하(m9g 3대)에 같은 계산을 하면 세 대 모두 65%였고, 10초 지표라면 75%였습니다. <strong>부하가 바뀌면 같은 서버의 기준도 바뀝니다.</strong></p>
 <p>이번에는 위 명령의 출력(가벼운 요청, 1대)에서 조건만 바꿔 봅니다. 마지막 열은 초당 10만 개를 받을 때 필요한 서버 수를 계산한 것입니다.</p>
 <table>
@@ -417,11 +582,11 @@ python3 pick-target.py mine.jsonl --p99-ms 10 --ready-min 5 --growth 5
 </tr>
 <tr>
 <td>발표와 문서에서 인용한 것</td>
-<td>AWS의 25%, 30%, 35%와 "85~90%", vCPU와 코어의 관계, 가격</td>
+<td>AWS의 25%, 30%, 35%와 "85~90%", vCPU와 코어의 관계, 가격, 새 서버를 데우는 동안과 지표가 빌 때의 목표 추적 동작</td>
 </tr>
 <tr>
 <td>계산하거나 추정한 것</td>
-<td>1달러당 처리량, 확장 기준과 서버 수, 새 서버가 75초 만에 오면 늦지 않는다는 말, 비용</td>
+<td>1달러당 처리량, CPU 50%에서 쓴 몫의 이론값, 요청이 최대에 닿는 때, 확장 기준과 서버 수, 새 서버가 75초 만에 오면 늦지 않는다는 말, 비용</td>
 </tr>
 <tr>
 <td>확인하지 못한 것</td>
