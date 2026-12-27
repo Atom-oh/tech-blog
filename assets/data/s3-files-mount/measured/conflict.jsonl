@@ -1,0 +1,70 @@
+{"run": "main", "case": "folder-then-s3", "i": 0, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-then-s3", "i": 1, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-then-s3", "i": 2, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-then-s3", "i": 3, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-then-s3", "i": 4, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-then-s3", "i": 5, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-then-s3", "i": 6, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-then-s3", "i": 7, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-then-s3", "i": 8, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-then-s3", "i": 9, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "s3-then-folder", "i": 0, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "s3-then-folder", "i": 1, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "s3-then-folder", "i": 2, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "s3-then-folder", "i": 3, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "s3-then-folder", "i": 4, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "s3-then-folder", "i": 5, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "s3-then-folder", "i": 6, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "s3-then-folder", "i": 7, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "s3-then-folder", "i": 8, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "s3-then-folder", "i": 9, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "s3-wait-folder", "i": 0, "folder_10s": "폴더", "folder_end": "폴더", "s3_latest": "폴더", "s3_history": ["처음", "S3", "폴더"], "lost_found": []}
+{"run": "main", "case": "s3-wait-folder", "i": 1, "folder_10s": "폴더", "folder_end": "폴더", "s3_latest": "폴더", "s3_history": ["처음", "S3", "폴더"], "lost_found": []}
+{"run": "main", "case": "s3-wait-folder", "i": 2, "folder_10s": "폴더", "folder_end": "폴더", "s3_latest": "폴더", "s3_history": ["처음", "S3", "폴더"], "lost_found": []}
+{"run": "main", "case": "s3-wait-folder", "i": 3, "folder_10s": "폴더", "folder_end": "폴더", "s3_latest": "폴더", "s3_history": ["처음", "S3", "폴더"], "lost_found": []}
+{"run": "main", "case": "s3-wait-folder", "i": 4, "folder_10s": "폴더", "folder_end": "폴더", "s3_latest": "폴더", "s3_history": ["처음", "S3", "폴더"], "lost_found": []}
+{"run": "main", "case": "s3-wait-folder", "i": 5, "folder_10s": "폴더", "folder_end": "폴더", "s3_latest": "폴더", "s3_history": ["처음", "S3", "폴더"], "lost_found": []}
+{"run": "main", "case": "s3-wait-folder", "i": 6, "folder_10s": "폴더", "folder_end": "폴더", "s3_latest": "폴더", "s3_history": ["처음", "S3", "폴더"], "lost_found": []}
+{"run": "main", "case": "s3-wait-folder", "i": 7, "folder_10s": "폴더", "folder_end": "폴더", "s3_latest": "폴더", "s3_history": ["처음", "S3", "폴더"], "lost_found": []}
+{"run": "main", "case": "s3-wait-folder", "i": 8, "folder_10s": "폴더", "folder_end": "폴더", "s3_latest": "폴더", "s3_history": ["처음", "S3", "폴더"], "lost_found": []}
+{"run": "main", "case": "s3-wait-folder", "i": 9, "folder_10s": "폴더", "folder_end": "폴더", "s3_latest": "폴더", "s3_history": ["처음", "S3", "폴더"], "lost_found": []}
+{"run": "main", "case": "both-new", "i": 0, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "both-new", "i": 1, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "both-new", "i": 2, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "both-new", "i": 3, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "both-new", "i": 4, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "both-new", "i": 5, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "both-new", "i": 6, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "both-new", "i": 7, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "both-new", "i": 8, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "both-new", "i": 9, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["S3"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-edit-s3-delete", "i": 0, "folder_10s": null, "folder_end": null, "s3_latest": null, "s3_history": ["처음", "(삭제 표시)"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-edit-s3-delete", "i": 1, "folder_10s": null, "folder_end": null, "s3_latest": null, "s3_history": ["처음", "(삭제 표시)"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-edit-s3-delete", "i": 2, "folder_10s": null, "folder_end": null, "s3_latest": null, "s3_history": ["처음", "(삭제 표시)"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-edit-s3-delete", "i": 3, "folder_10s": null, "folder_end": null, "s3_latest": null, "s3_history": ["처음", "(삭제 표시)"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-edit-s3-delete", "i": 4, "folder_10s": null, "folder_end": null, "s3_latest": null, "s3_history": ["처음", "(삭제 표시)"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-edit-s3-delete", "i": 5, "folder_10s": null, "folder_end": null, "s3_latest": null, "s3_history": ["처음", "(삭제 표시)"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-edit-s3-delete", "i": 6, "folder_10s": null, "folder_end": null, "s3_latest": null, "s3_history": ["처음", "(삭제 표시)"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-edit-s3-delete", "i": 7, "folder_10s": null, "folder_end": null, "s3_latest": null, "s3_history": ["처음", "(삭제 표시)"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-edit-s3-delete", "i": 8, "folder_10s": null, "folder_end": null, "s3_latest": null, "s3_history": ["처음", "(삭제 표시)"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-edit-s3-delete", "i": 9, "folder_10s": null, "folder_end": null, "s3_latest": null, "s3_history": ["처음", "(삭제 표시)"], "lost_found": ["폴더"]}
+{"run": "main", "case": "folder-delete-s3-edit", "i": 0, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": []}
+{"run": "main", "case": "folder-delete-s3-edit", "i": 1, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": []}
+{"run": "main", "case": "folder-delete-s3-edit", "i": 2, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": []}
+{"run": "main", "case": "folder-delete-s3-edit", "i": 3, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": []}
+{"run": "main", "case": "folder-delete-s3-edit", "i": 4, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": []}
+{"run": "main", "case": "folder-delete-s3-edit", "i": 5, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": []}
+{"run": "main", "case": "folder-delete-s3-edit", "i": 6, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": []}
+{"run": "main", "case": "folder-delete-s3-edit", "i": 7, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": []}
+{"run": "main", "case": "folder-delete-s3-edit", "i": 8, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": []}
+{"run": "main", "case": "folder-delete-s3-edit", "i": 9, "folder_10s": "S3", "folder_end": "S3", "s3_latest": "S3", "s3_history": ["처음", "S3"], "lost_found": []}
+{"run": "main", "case": "folder-folder", "i": 0, "folder_10s": "폴더2", "folder_end": "폴더2", "s3_latest": "폴더2", "s3_history": ["처음", "폴더2"], "lost_found": []}
+{"run": "main", "case": "folder-folder", "i": 1, "folder_10s": "폴더2", "folder_end": "폴더2", "s3_latest": "폴더2", "s3_history": ["처음", "폴더2"], "lost_found": []}
+{"run": "main", "case": "folder-folder", "i": 2, "folder_10s": "폴더2", "folder_end": "폴더2", "s3_latest": "폴더2", "s3_history": ["처음", "폴더2"], "lost_found": []}
+{"run": "main", "case": "folder-folder", "i": 3, "folder_10s": "폴더2", "folder_end": "폴더2", "s3_latest": "폴더2", "s3_history": ["처음", "폴더2"], "lost_found": []}
+{"run": "main", "case": "folder-folder", "i": 4, "folder_10s": "폴더2", "folder_end": "폴더2", "s3_latest": "폴더2", "s3_history": ["처음", "폴더2"], "lost_found": []}
+{"run": "main", "case": "folder-folder", "i": 5, "folder_10s": "폴더2", "folder_end": "폴더2", "s3_latest": "폴더2", "s3_history": ["처음", "폴더2"], "lost_found": []}
+{"run": "main", "case": "folder-folder", "i": 6, "folder_10s": "폴더2", "folder_end": "폴더2", "s3_latest": "폴더2", "s3_history": ["처음", "폴더2"], "lost_found": []}
+{"run": "main", "case": "folder-folder", "i": 7, "folder_10s": "폴더2", "folder_end": "폴더2", "s3_latest": "폴더2", "s3_history": ["처음", "폴더2"], "lost_found": []}
+{"run": "main", "case": "folder-folder", "i": 8, "folder_10s": "폴더2", "folder_end": "폴더2", "s3_latest": "폴더2", "s3_history": ["처음", "폴더2"], "lost_found": []}
+{"run": "main", "case": "folder-folder", "i": 9, "folder_10s": "폴더2", "folder_end": "폴더2", "s3_latest": "폴더2", "s3_history": ["처음", "폴더2"], "lost_found": []}

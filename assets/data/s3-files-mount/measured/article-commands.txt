@@ -1,0 +1,73 @@
+./lab.sh run writer './article.sh demo'의 출력. 파일 시스템 이름은 가렸다. 본문은 긴 명령을 줄을 나눠 실었다.
+
+# 1. 저장하고 60초 뒤
+
+$ date +%T; echo "우유 2개" > memo.txt
+14:44:02
+
+$ aws s3 ls s3://$BUCKET/$D/
+
+# 75초 뒤
+
+$ date +%T; aws s3 ls s3://$BUCKET/$D/memo.txt
+14:45:17
+2026-12-26 14:45:05         12 memo.txt
+
+# 2. 1분 안에 세 번 고치면 버전은 몇 개
+
+$ for n in 3 4 5; do echo "우유 $n개" > memo.txt; sleep 10; done
+
+# 75초 뒤
+
+$ aws s3api list-object-versions --bucket $BUCKET --prefix $D/memo.txt --query "length(Versions)"
+2
+
+$ aws s3 cp s3://$BUCKET/$D/memo.txt -
+우유 5개
+
+# 3. 먼저 찾아본 파일
+
+$ ls result.txt
+ls: cannot access 'result.txt': No such file or directory
+
+$ echo done | aws s3 cp - s3://$BUCKET/$D/result.txt; sleep 5
+
+$ [ -e result.txt ] && echo 있음 || echo 없음
+없음
+
+$ ls
+memo.txt
+result.txt
+
+$ [ -e result.txt ] && echo 있음 || echo 없음
+있음
+
+# 4. 양쪽에서 고치면
+
+$ echo "창고에서 고침" | aws s3 cp - s3://$BUCKET/$D/memo.txt; echo "진열대에서 고침" > memo.txt
+
+# 90초 뒤
+
+$ cat memo.txt
+창고에서 고침
+
+$ LOST=$(echo /mnt/s3files/.s3files-lost+found-*); grep -l 진열대에서 $LOST/*
+/mnt/s3files/.s3files-lost+found-fs-…/d12199705d3ff348_memo.txt
+
+$ cat "$F"
+진열대에서 고침
+
+$ getfattr --only-values -n "user.s3files.status;$(date -u +%s)" memo.txt; echo
+S3Key:               demo/memo.txt
+
+
+$ cp "$F" memo-복구.txt; ls
+memo-복구.txt
+memo.txt
+result.txt
+
+# 5. 서버에 직접 보낸 명령(lab.sh run writer)
+
+$ for n in 1 2 3; do echo $n > /mnt/s3files/count.txt; sleep 5; done; sleep 75
+  aws s3api list-object-versions --region ap-northeast-2 --bucket $BUCKET --prefix count.txt --query "length(Versions)"
+1

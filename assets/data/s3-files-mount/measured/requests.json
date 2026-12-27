@@ -1,0 +1,38 @@
+{
+ "direct_read_check": {
+  "before 403": 79,
+  "after 404": 5
+ },
+ "folder_reads": {
+  "after mount by-function": {
+   "requests": 1608,
+   "GiB": 1.04,
+   "requests_per_GiB": 1548,
+   "total_time_ms_median": 28.0
+  },
+  "after mount8 by-function": {
+   "requests": 1833,
+   "GiB": 1.06,
+   "requests_per_GiB": 1730,
+   "total_time_ms_median": 27
+  },
+  "before mount by-s3files": {
+   "requests": 29469,
+   "GiB": 19.19,
+   "requests_per_GiB": 1536,
+   "total_time_ms_median": 29
+  },
+  "before mount8 by-function": {
+   "requests": 19,
+   "GiB": 0.01,
+   "requests_per_GiB": 1390,
+   "total_time_ms_median": 38
+  },
+  "before mount8 by-s3files": {
+   "requests": 34398,
+   "GiB": 19.76,
+   "requests_per_GiB": 1741,
+   "total_time_ms_median": 28.0
+  }
+ }
+}

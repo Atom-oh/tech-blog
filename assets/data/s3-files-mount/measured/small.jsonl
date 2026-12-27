@@ -1,0 +1,7 @@
+{"run": "main", "phase": "idle", "start": 1798294021, "sec": 0.01, "from_nfs": 0, "from_s3": 0}
+{"run": "main", "phase": "put-to-s3", "start": 1798294201, "sec": 2.69, "from_nfs": 52, "from_s3": 738984}
+{"run": "main", "phase": "first-ls", "start": 1798294381, "sec": 11.72, "from_nfs": 84650, "from_s3": 0}
+{"run": "main", "phase": "read", "start": 1798294561, "sec": 4.47, "from_nfs": 5143774, "from_s3": 0}
+{"run": "main", "phase": "write", "start": 1798294741, "sec": 9.38, "from_nfs": 1117366, "from_s3": 0}
+{"run": "main", "phase": "big-put", "start": 1798294921, "sec": 1.22, "from_nfs": 0, "from_s3": 86113}
+{"run": "main", "phase": "big-read", "start": 1798295101, "sec": 0.77, "from_nfs": 46980, "from_s3": 105765294}

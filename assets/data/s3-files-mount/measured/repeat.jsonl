@@ -1,0 +1,18 @@
+{"run": "main", "kind": "every", "gap": 50, "i": 2, "writes": 6, "versions": 1, "version_at_and_content": [[313.0, 5]], "after_last_write": 63.3, "first_version_after": 313.0}
+{"run": "main", "kind": "every", "gap": 50, "i": 0, "writes": 6, "versions": 1, "version_at_and_content": [[316.0, 5]], "after_last_write": 65.3, "first_version_after": 316.0}
+{"run": "main", "kind": "every", "gap": 50, "i": 1, "writes": 6, "versions": 1, "version_at_and_content": [[315.0, 5]], "after_last_write": 65.3, "first_version_after": 315.0}
+{"run": "main", "kind": "every", "gap": 30, "i": 0, "writes": 10, "versions": 1, "version_at_and_content": [[333.0, 9]], "after_last_write": 62.5, "first_version_after": 333.0}
+{"run": "main", "kind": "every", "gap": 30, "i": 1, "writes": 10, "versions": 1, "version_at_and_content": [[332.0, 9]], "after_last_write": 62.6, "first_version_after": 332.0}
+{"run": "main", "kind": "every", "gap": 30, "i": 2, "writes": 10, "versions": 1, "version_at_and_content": [[333.0, 9]], "after_last_write": 63.5, "first_version_after": 333.0}
+{"run": "main", "kind": "every", "gap": 10, "i": 2, "writes": 30, "versions": 1, "version_at_and_content": [[352.0, 29]], "after_last_write": 61.8, "first_version_after": 352.0}
+{"run": "main", "kind": "every", "gap": 10, "i": 1, "writes": 30, "versions": 1, "version_at_and_content": [[353.0, 29]], "after_last_write": 62.8, "first_version_after": 353.0}
+{"run": "main", "kind": "every", "gap": 70, "i": 0, "writes": 5, "versions": 5, "version_at_and_content": [[66.0, 0], [136.0, 1], [206.0, 2], [276.0, 3], [346.0, 4]], "after_last_write": 70.0, "first_version_after": 66.0}
+{"run": "main", "kind": "every", "gap": 70, "i": 1, "writes": 5, "versions": 5, "version_at_and_content": [[64.0, 0], [134.0, 1], [204.0, 2], [274.0, 3], [344.0, 4]], "after_last_write": 70.0, "first_version_after": 64.0}
+{"run": "main", "kind": "every", "gap": 70, "i": 2, "writes": 5, "versions": 5, "version_at_and_content": [[62.0, 0], [132.0, 1], [202.0, 2], [272.0, 3], [342.0, 4]], "after_last_write": 70.1, "first_version_after": 62.0}
+{"run": "main", "kind": "every", "gap": 10, "i": 0, "writes": 30, "versions": 1, "version_at_and_content": [[356.0, 29]], "after_last_write": 65.9, "first_version_after": 356.0}
+{"run": "main", "kind": "open", "gap": 10, "i": 0, "writes": 30, "versions": 1, "version_at_and_content": [[352.0, 29]], "after_last_write": 61.8, "first_version_after": 352.0}
+{"run": "main", "kind": "open", "gap": 10, "i": 1, "writes": 30, "versions": 1, "version_at_and_content": [[353.0, 29]], "after_last_write": 62.8, "first_version_after": 353.0}
+{"run": "main", "kind": "open", "gap": 10, "i": 2, "writes": 30, "versions": 1, "version_at_and_content": [[355.0, 29]], "after_last_write": 64.8, "first_version_after": 355.0}
+{"run": "main", "kind": "every", "gap": 90, "i": 0, "writes": 4, "versions": 4, "version_at_and_content": [[61.0, 0], [151.0, 1], [241.0, 2], [331.0, 3]], "after_last_write": 90.0, "first_version_after": 61.0}
+{"run": "main", "kind": "every", "gap": 90, "i": 1, "writes": 4, "versions": 4, "version_at_and_content": [[63.0, 0], [154.0, 1], [244.0, 2], [334.0, 3]], "after_last_write": 90.0, "first_version_after": 63.0}
+{"run": "main", "kind": "every", "gap": 90, "i": 2, "writes": 4, "versions": 4, "version_at_and_content": [[65.0, 0], [155.0, 1], [245.0, 2], [335.0, 3]], "after_last_write": 90.0, "first_version_after": 65.0}
