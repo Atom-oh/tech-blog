@@ -1,0 +1,24 @@
+# 2026-12-26 14:32:32Z, 본문의 명령을 빈 폴더에서 그대로 실행한 출력
+
+$ python grounding.py manual.txt wrong.txt --code-only; echo "exit=$?"
+통과
+exit=0
+
+$ python grounding.py manual.txt wrong.txt; echo "exit=$?"
+막음
+  1. courtesy/none - | 안녕하세요.
+  2. fact/contradicted M29 | 고장 알림은 [설정 > 알림]에서 끄실 수 있습니다.
+  이유: 근거 없음(contradicted): 고장 알림은 [설정 > 알림]에서 끄실 수 있습니다.
+exit=10
+
+$ python grounding.py manual.txt right.txt; echo "exit=$?"
+통과
+  1. courtesy/none - | 안녕하세요.
+  2. fact/supported M48 | 앱은 한국어와 영어를 지원합니다.
+  3. fact/supported M48 | 일본어로는 바꾸실 수 없습니다.
+exit=0
+
+$ python grounding.py manual.txt right.txt --timeout 0.05; echo "exit=$?"
+확인 불가
+  이유: ReadTimeoutError: Read timeout on endpoint URL: "https://bedrock-runtime.ap-northeast-2.amazonaws.com/model/anthropic.claude-opus-5-5/converse"
+exit=30

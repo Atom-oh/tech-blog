@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>답장의 세 줄 가운데 두 줄은 실로 설명서에 이어져 있지만, 붉은 한 줄은 실이 끊겨 아무 데도 닿지 않은 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e6e6d6"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#433425" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- reply bubble -->
+    <path d="M52 30h216a14 14 0 0 1 14 14v98a14 14 0 0 1-14 14H104l-28 24v-24H52a14 14 0 0 1-14-14V44a14 14 0 0 1 14-14z" fill="#fffdf4"/>
+    <path d="M66 62h96M66 124h96" stroke="#2f5f51" stroke-width="9"/>
+    <path d="M66 93h96" stroke="#b44824" stroke-width="9"/>
+    <!-- manual -->
+    <path d="M160 214c-26-14-62-14-92-6v68c30-8 66-8 92 6 26-14 62-14 92-6v-68c-30-8-66-8-92 6z" fill="#dcebe4"/>
+    <path d="M160 214v68M88 228c18-3 36-2 52 3M88 248c18-3 36-2 52 3M180 231c16-5 34-6 52-3M180 251c16-5 34-6 52-3" stroke-width="5"/>
+    <!-- threads -->
+    <path d="M176 62c76 0 82 70 44 150M176 124c30 4 34 40 22 90" stroke="#2f5f51" stroke-width="5"/>
+    <path d="M176 93c18 0 26 6 34 16" stroke="#b44824" stroke-width="5" stroke-dasharray="1 10"/>
+    <circle cx="176" cy="62" r="6" fill="#dcebe4"/><circle cx="176" cy="124" r="6" fill="#dcebe4"/><circle cx="176" cy="93" r="6" fill="#f6e7de"/>
+  </g>
+</svg>
