@@ -167,7 +167,7 @@ by-grp: 5개, 25,150바이트
 
 조건에 맞는 문단은 5개인데 인라인 필터는 2개만 찾았습니다. 파티션 키는 5개를 모두 찾았고, 요금을 정하는 처리량도 절반 아래였습니다. `TopK`는 돌려받을 개수입니다.
 
-이 결과는 AWS의 설명과 다릅니다. 발표에서는 조건을 검색 도중에 적용하므로 [10개를 모두 돌려받는다](https://youtu.be/tC-V_edgPu0)는 취지로 설명했고, [문서](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchWorkingWith.html)는 조건에 맞는 항목만 살피며 그래도 최대 TopK개를 돌려준다고 적습니다. 혹시 제 설정 탓인지 두 가지를 더 쟀습니다. 데이터를 다 넣은 뒤 인덱스를 새로 만들어 보고, TopK도 100으로 늘려 봤습니다. 표는 돌려받은 개수의 평균입니다. "처음 인덱스"는 벡터 1만 개일 때 만들어 10만 개로 키운 것이고, 마지막 칸은 이 처음 인덱스에 100개를 달라고 했을 때입니다.
+이 결과는 AWS의 설명과 다릅니다. 발표에서는 조건을 검색 도중에 적용하므로 [10개를 모두 돌려받는다](https://youtu.be/tC-V_edgPu0)는 취지로 설명했고, [문서](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchWorkingWith.html)는 조건에 맞는 항목만 살피며 그래도 최대 TopK개를 돌려준다고 적습니다. 혹시 제 설정 탓인지 두 가지를 더 쟀습니다. 데이터를 다 넣은 뒤 인덱스를 새로 만들어 보고, TopK도 100으로 늘려 봤습니다. 표는 돌려받은 개수의 평균입니다. "처음 인덱스"(`all`)는 벡터 1만 개일 때 만들어 10만 개로 키운 것이고, 마지막 칸은 이 처음 인덱스에 100개를 달라고 했을 때입니다.
 
 <div class="compact-table" markdown="1">
 
