@@ -8,9 +8,9 @@ tags: eks, iam, pod-identity, security, spiffe
 
 # Pod 단위 워크로드 ID
 
-<div class="callout"><strong>안내</strong>프리뷰 기능의 시험 결과는 내리고 공개 문서를 바탕으로 다시 정리했습니다(2026-12-23).</div>
+<div class="callout"><strong>안내</strong>프리뷰 기능의 시험 결과는 제외하고 공개 문서를 바탕으로 다시 정리했습니다(2026-12-23).</div>
 
-<p class="lead">EKS에서 여러 Pod가 IAM 역할 하나를 함께 쓰면 권한은 나눠 가질 수 있지만, 역할만 보고는 누가 불렀는지 가리기 어렵습니다. 2026년 12월 현재 프리뷰인 <strong>IAM agent and workload identity</strong>(EKS 문서에서는 IAM for agents)는 역할 세션에 워크로드의 이름을 함께 싣습니다. 이 글은 그 이름이 어떻게 만들어지고, S3 버킷 정책과 CloudTrail에서 어떻게 쓰이며, 더는 주지 않으려면 무엇을 해야 하는지를 AWS 공개 문서를 따라 설명합니다.</p>
+<p class="lead">EKS에서 여러 Pod가 IAM 역할 하나를 함께 쓰면 권한은 나눠 가질 수 있지만, 역할만 보고는 누가 불렀는지 가리기 어렵습니다. 2026년 12월 현재 프리뷰인 <strong>IAM agent and workload identity</strong>(EKS 문서에서는 IAM for agents)는 역할 세션에 워크로드의 이름을 함께 포함합니다. 이 글은 그 이름이 어떻게 만들어지고, S3 버킷 정책과 CloudTrail에서 어떻게 쓰이며, 더는 주지 않으려면 무엇을 해야 하는지를 AWS 공개 문서를 따라 설명합니다.</p>
 
 <div class="callout warn"><strong>먼저 요점: 역할은 "무엇을 할 수 있나", 워크로드 ID는 "누구인가"</strong><ul><li>워크로드 ID는 IAM 역할을 대신하지 않고 역할 세션에 이름을 더합니다.</li><li>기본 설정의 이름은 <strong>서비스 계정 단위</strong>입니다. Pod마다 다른 이름이 필요하면 template을 직접 만들어야 합니다.</li><li>정책에서는 이름(<code>Subject</code>)과 발급자(<code>Issuer</code>)를 함께 확인합니다.</li><li>발급을 멈춰도 실행 중인 Pod가 가진 자격 증명은 바로 사라지지 않습니다. 급하면 발급 중단과 접근 거부를 함께 씁니다.</li></ul></div>
 
@@ -34,7 +34,7 @@ tags: eks, iam, pod-identity, security, spiffe
 
 EKS 문서는 둘의 관계를 [무엇(what)과 누구(who)](https://docs.aws.amazon.com/eks/latest/userguide/pod-identity-workload-identity.html#pod-id-wi-relationship)로 설명합니다. EKS Pod Identity나 IRSA(서비스 계정용 IAM 역할)가 주는 IAM 역할은 워크로드가 AWS에서 할 수 있는 일을 정합니다. 워크로드 ID는 그 일을 하는 워크로드가 누구인지를 나타냅니다. 둘은 함께 쓰는 관계라서, ID를 켜도 기존 association(서비스 계정과 IAM 역할을 잇는 설정)은 전과 같이 AWS 자격 증명을 제공합니다.
 
-이름의 형식은 공개 표준인 [SPIFFE](https://spiffe.io/)를 따릅니다. `spiffe://<trust domain>/<경로>` 꼴의 문자열이고, 이를 SPIFFE ID라고 부릅니다. IAM 역할은 AWS 안에서만 통하지만, SPIFFE ID는 이 표준을 지원하는 AWS 밖의 시스템에도 보여 줄 수 있습니다.
+이름의 형식은 공개 표준인 [SPIFFE](https://spiffe.io/)를 따릅니다. `spiffe://<trust domain>/<경로>` 꼴의 문자열이고, 이를 SPIFFE ID라고 부릅니다. IAM 역할은 AWS 안에서만 사용되지만, SPIFFE ID는 이 표준을 지원하는 AWS 밖의 시스템에서도 신원 확인에 쓸 수 있습니다.
 
 AWS 안에서 Pod를 구분할 방법이 이것뿐인 것은 아닙니다. EKS Pod Identity는 원래 역할 세션에 `kubernetes-namespace`, `kubernetes-service-account`, `kubernetes-pod-name` 같은 [세션 태그](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-abac.html#pod-id-abac-tags)를 붙이고, 정책에서는 `aws:PrincipalTag/…`로 참조합니다. EKS 문서도 AWS 안에서 워크로드별로 행동을 추적하는 일은 지금의 Pod Identity로 할 수 있다고 적고 있습니다. 워크로드 ID가 더하는 것은 [AWS 안팎에서 똑같이 쓰는 이름 하나](https://docs.aws.amazon.com/eks/latest/userguide/pod-identity-workload-identity.html#pod-id-wi-faq)입니다.
 
@@ -43,7 +43,7 @@ AWS 안에서 Pod를 구분할 방법이 이것뿐인 것은 아닙니다. EKS P
 <figure class="diagram" id="flow-figure">
   <a href="/assets/eks-pod-wid-flow.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/eks-pod-wid-flow-mobile.svg" width="360" height="718">
-    <img class="configmap-stale-figure" src="/assets/eks-pod-wid-flow.svg" width="960" height="430" loading="lazy" alt="EKS 노드에는 같은 IAM 역할을 쓰지만 서비스 계정이 다른 Pod 두 개와 EKS Pod Identity Agent가 있습니다. EKS가 Pod의 사실을 확인해 보고하면, STS가 attestation 정책을 평가하고 template으로 이름을 만들어 역할 세션에 싣고, 에이전트가 이를 Pod에 전달합니다. S3 버킷 정책이 Subject와 Issuer를 확인하고, CloudTrail은 onBehalfOf에 이름을 남기며, AWS 밖의 서비스는 공개 키로 JWT나 X.509 인증서를 검증합니다.">
+    <img class="configmap-stale-figure" src="/assets/eks-pod-wid-flow.svg" width="960" height="430" loading="lazy" alt="EKS 노드에는 같은 IAM 역할을 쓰지만 서비스 계정이 다른 Pod 두 개와 EKS Pod Identity Agent가 있습니다. EKS가 Pod의 사실을 확인해 보고하면, STS가 attestation 정책을 평가하고 template으로 이름을 만들어 역할 세션에 넣고, 에이전트가 이를 Pod에 전달합니다. S3 버킷 정책이 Subject와 Issuer를 확인하고, CloudTrail은 onBehalfOf에 이름을 남기며, AWS 밖의 서비스는 공개 키로 JWT나 X.509 인증서를 검증합니다.">
   </picture></a>
   <figcaption>IAM과 EKS 사용 설명서의 설명을 옮긴 흐름입니다. <a href="/assets/eks-pod-wid-flow.svg">데스크톱 그림 확대</a> · <a href="/assets/eks-pod-wid-flow-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -54,12 +54,12 @@ AWS 안에서 Pod를 구분할 방법이 이것뿐인 것은 아닙니다. EKS P
 - **template**: 확인된 사실로 이름을 만드는 규칙입니다.
 - **attestation 정책**: 어떤 AWS 서비스가 워크로드를 보증할 수 있고, 어떤 사실이 맞아야 하는지를 정합니다. 이 정책이 없으면 ID가 발급되지 않습니다.
 
-attestation은 워크로드가 스스로 이름을 대는 대신, 워크로드를 실행하는 플랫폼이 사실을 확인해 보고하는 절차입니다. EKS에서는 [다음 순서](https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html#awi-at-runtime)로 진행됩니다.
+attestation은 워크로드가 스스로 신원을 주장하는 대신, 워크로드를 실행하는 플랫폼이 사실을 확인해 보고하는 절차입니다. EKS에서는 [다음 순서](https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html#awi-at-runtime)로 진행됩니다.
 
 1. EKS가 Pod의 서비스 계정 토큰을 검증하고 Pod의 사실을 모읍니다. [EKS가 확인하는 사실](https://docs.aws.amazon.com/eks/latest/userguide/pod-identity-workload-identity.html#pod-id-wi-attestation)은 클러스터 이름과 ARN, 네임스페이스, 서비스 계정, Pod 이름과 UID, 노드 이름입니다.
 2. STS(AWS Security Token Service)가 이 사실을 attestation 정책과 비교합니다. 맞으면 template에 따라 이름을 만듭니다.
-3. EKS가 그 이름이 실린 역할 세션을 받습니다. EKS Pod Identity Agent가 이 자격 증명을 Pod에 전달합니다.
-4. Pod는 평소처럼 AWS 서비스를 부릅니다. AWS SDK가 쓰던 [Pod Identity 자격 증명에 ID가 실리므로](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-eks.html#wi-eks-use-creds) 애플리케이션 코드는 바꾸지 않습니다.
+3. EKS가 그 이름이 포함된 역할 세션을 받습니다. EKS Pod Identity Agent가 이 자격 증명을 Pod에 전달합니다.
+4. Pod는 평소처럼 AWS 서비스를 부릅니다. AWS SDK가 쓰던 [Pod Identity 자격 증명에 ID가 포함되므로](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-eks.html#wi-eks-use-creds) 애플리케이션 코드는 바꾸지 않습니다.
 
 <h2 id="perpod">3. 서비스 계정 단위와 Pod 단위</h2>
 
@@ -79,7 +79,7 @@ Pod 이름이 들어 있지 않으므로 같은 서비스 계정을 쓰는 Pod�
 
 <h2 id="access">4. S3 버킷 정책에서 워크로드 고르기</h2>
 
-ID가 실린 역할 세션에는 조건 키가 붙습니다. 정책에서 주로 쓰는 키는 두 개입니다.
+ID가 포함된 역할 세션에는 조건 키가 붙습니다. 정책에서 주로 쓰는 키는 두 개입니다.
 
 | 조건 키 | 값 |
 |---|---|
@@ -88,7 +88,7 @@ ID가 실린 역할 세션에는 조건 키가 붙습니다. 정책에서 주로
 
 이름은 provider 안에서만 고유합니다. 그래서 IAM 문서는 리소스 정책에서 [두 키를 항상 함께 확인하라](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html)고 합니다. 워크로드 ID는 IAM 보안 주체가 아니므로 `Principal`이 아니라 `Condition`에 적습니다. `Issuer` 값은 ARN이지만 `StringEquals` 같은 문자열 연산자로 비교합니다.
 
-아래는 [EKS 시작하기 문서](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-enabling.html#pod-id-wi-get-started)의 예시입니다. `payments` 네임스페이스의 `checkout-sa` 서비스 계정만 객체를 읽게 합니다.
+아래는 [EKS 시작하기 문서](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-enabling.html#pod-id-wi-get-started)의 예시입니다. `payments` 네임스페이스의 `checkout-sa` 서비스 계정 ID가 포함된 세션에 객체 읽기를 허용합니다.
 
 ```json
 {
@@ -122,9 +122,9 @@ aws iam get-workload-identity-provider \
 이 예시를 쓸 때는 두 가지를 확인해야 합니다.
 
 - **`aws:PrincipalAccount`를 빼지 않습니다.** 이 조건이 없으면 S3 퍼블릭 액세스 차단이 `"Principal": "*"`인 정책을 공개 정책으로 보고 거부합니다.
-- **역할이 이미 버킷 접근을 허용하고 있지 않은지 봅니다.** 문서는 같은 역할을 쓰는 다른 서비스 계정의 요청이 `AccessDenied`가 되는 조건으로, 역할 자체가 버킷 접근을 허용하지 않을 것을 듭니다.
+- **다른 허용 경로가 없는지 봅니다.** 이 `Allow` 문 하나로는 읽는 주체가 `checkout-sa`로 제한되지 않습니다. 같은 계정에서는 ID 기반 정책과 리소스 기반 정책 [어느 한쪽이 허용하면 접근할 수 있습니다](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html). 역할 정책이나 버킷 정책의 다른 문이 `s3:GetObject`를 허용하면, 다른 서비스 계정의 Pod나 워크로드 ID가 없는 주체도 읽을 수 있습니다. EKS 문서가 같은 역할을 쓰는 다른 서비스 계정의 요청이 `AccessDenied`가 된다고 적은 것도 역할 자체가 버킷 접근을 허용하지 않을 때입니다. 이 서비스 계정만 읽게 하려면 다른 허용을 없애거나 명시적 `Deny`를 더해야 합니다.
 
-특정 경로 밖의 워크로드를 막는 [Deny 예시](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html#wi-ca-rb-deny)도 있습니다. 이 예시는 `StringNotLike`와 `spiffe://…/prod-cluster-1/*`처럼 끝에 와일드카드를 붙인 값을 쓰고, 다른 provider의 ID를 막는 문장을 하나 더 둡니다. 두 문장에는 `Null` 조건이 있어 워크로드 ID가 실린 세션에만 적용됩니다. ID가 없는 세션은 이 Deny로 막히지 않는다는 뜻입니다.
+특정 경로 밖의 워크로드를 거부하는 [Deny 예시](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html#wi-ca-rb-deny)도 있습니다. 이 예시는 `StringNotLike`와 `spiffe://…/prod-cluster-1/*`처럼 끝에 와일드카드를 붙인 값을 쓰고, 다른 provider의 ID를 거부하는 문장을 하나 더 둡니다. 두 문장에는 `Null` 조건이 있어 워크로드 ID가 포함된 세션에만 적용됩니다. ID가 없는 세션은 이 Deny로 거부되지 않습니다. 범위도 서비스 계정 하나가 아니라 경로 단위이므로, 이 예시를 그대로 더하는 것만으로는 `checkout-sa` 하나로 제한되지 않습니다.
 
 <h2 id="trail">5. CloudTrail에 남는 이름</h2>
 
@@ -146,7 +146,7 @@ aws iam get-workload-identity-provider \
 - **S3 객체 접근은 이벤트 기록(Event history)에 없습니다.** `GetObject` 같은 데이터 이벤트를 보려면 이를 기록하는 trail을 따로 만들어야 합니다.
 - **이벤트 기록에는 `onBehalfOf` 필터가 없습니다.** 이름으로 바로 찾으려면 trail을 CloudWatch Logs로 보내 Logs Insights로 조회합니다.
 - **여러 Pod가 ID 하나를 함께 쓸 수 있습니다.** 이때는 이벤트의 역할 세션 ARN을 봅니다. EKS에서는 여기에 Pod 이름이 들어갑니다.
-- **`onBehalfOf`가 없는 이벤트도 있을 수 있습니다.** 그때는 세션의 액세스 키 ID로 `AssumeRole` 이벤트를 찾아 잇습니다.
+- **`onBehalfOf`가 없는 이벤트도 있을 수 있습니다.** 그때는 세션의 액세스 키 ID로 `AssumeRole` 이벤트를 찾아 연결합니다.
 
 <h2 id="svid">6. AWS 밖에서 쓰는 JWT와 X.509</h2>
 
@@ -154,7 +154,7 @@ aws iam get-workload-identity-provider \
 
 | 형태 | 쓰는 곳 | 준비할 것 |
 |---|---|---|
-| ID가 실린 역할 세션(SigV4) | AWS 서비스 호출 | 없음. SDK가 쓰던 자격 증명에 실림 |
+| ID가 포함된 역할 세션(SigV4) | AWS 서비스 호출 | 없음. SDK가 쓰던 자격 증명에 포함됨 |
 | JWT-SVID | API, 외부 서비스에 토큰으로 인증 | 서명 키는 AWS가 관리. 역할에 `sts:GetWebIdentityToken`과 `sts:GetTrustBundles` 허용 |
 | X.509-SVID | 서비스 사이의 상호 TLS | AWS Private CA를 provider에 연결. 역할에 `sts:GetCertificate`, `sts:GetTrustBundles`, CA 사용 권한 허용 |
 
@@ -164,19 +164,21 @@ X.509 인증서를 쓰려면 CA 준비가 필요합니다. [AWS Private CA 문�
 
 <h2 id="revoke">7. ID 발급 중단과 접근 거부</h2>
 
-IAM 문서는 [두 가지 일을 구분](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke)합니다. 하나는 새로 뜨는 워크로드에 ID를 주지 않는 것이고, 다른 하나는 이미 ID를 가진 워크로드의 접근을 막는 것입니다. 빨리 끊어야 하면 둘을 함께 쓰라고 합니다.
+IAM 문서는 [두 가지 일을 구분](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke)합니다. 하나는 새로 생성되는 워크로드에 ID를 주지 않는 것이고, 다른 하나는 이미 ID를 가진 워크로드의 접근을 막는 것입니다. 빨리 차단해야 하면 둘을 함께 쓰라고 합니다.
 
 | 방법 | 새 Pod | 실행 중인 Pod |
 |---|---|---|
 | attestation 정책에서 제외 | ID를 받지 못함. AWS 자격 증명, JWT, X.509도 받지 못함 | EKS가 역할 세션을 갱신할 때까지 자격 증명을 유지하고 JWT도 계속 받음 |
 | 역할에 이 ID의 모든 작업을 Deny | AWS 호출이 실패하고 JWT와 X.509를 받지 못함 | AWS 호출이 실패하고 새 JWT와 X.509를 받지 못함 |
 | 역할에 이 ID의 `sts:GetWebIdentityToken`을 Deny | 새 JWT를 받지 못함 | 새 JWT만 받지 못함. AWS 호출과 인증서는 계속됨 |
-| template 삭제 | 새 ID가 발급되지 않음 | 세션을 갱신할 수 없고 새 JWT와 X.509를 받지 못함 |
+| template 삭제(이 template의 모든 ID) | 새 ID가 발급되지 않음 | 세션을 갱신할 수 없고 새 JWT와 X.509를 받지 못함 |
 | association에서 ID 끄기 | [AWS 자격 증명은 받고 ID는 받지 못함](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-enabling.html#pod-id-wi-enable) | 다시 만들 때까지 그대로 |
+
+template 삭제는 워크로드 하나를 고르는 방법이 아닙니다. [IAM 문서](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke)는 그 template의 모든 ID 발급이 중단된다고 적습니다. template 하나를 여러 서비스 계정이 함께 쓰면 모두에 영향이 있습니다. 워크로드 하나만 대상으로 하려면 attestation 정책에서 그 워크로드를 제외하거나 역할에 `Deny`를 넣습니다. 문서는 이 두 방법이 다른 워크로드에는 영향을 주지 않는다고 설명합니다.
 
 attestation 정책을 바꾼 뒤 실행 중인 Pod가 ID를 유지하는 시간은 [최대 6시간](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke-running)입니다. association에 target role(Pod Identity가 이어서 맡는 두 번째 역할)을 지정했다면 59분입니다. 더 빨리 적용하려면 Pod를 다시 시작합니다. 문서는 표의 앞 세 가지 방법이 보통 1분 안에 적용된다고 적고 있습니다. attestation 정책은 이때부터 새 Pod에 적용된다는 뜻입니다.
 
-이미 나간 자격 증명을 취소하는 방법은 없습니다. JWT-SVID는 최대 1시간, EKS의 X.509-SVID는 12시간인 만료 시각까지 유효합니다. AWS 밖의 서비스는 이 시간 동안 계속 받아들일 수 있습니다.
+이미 발급된 자격 증명을 취소하는 방법은 없습니다. JWT-SVID는 최대 1시간, EKS의 X.509-SVID는 12시간인 만료 시각까지 유효합니다. AWS 밖의 서비스는 이 시간 동안 계속 받아들일 수 있습니다.
 
 역할에 넣는 Deny는 [문서의 예시](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke-deny)처럼 `Subject`와 `Issuer`를 조건으로 겁니다. 같은 역할을 쓰는 다른 워크로드에는 영향이 없습니다.
 
@@ -192,7 +194,7 @@ attestation 정책을 바꾼 뒤 실행 중인 Pod가 ID를 유지하는 시간�
 - **지원하지 않는 구성**: Istio ambient 모드, Nitro Sandbox, 이 경로로 다른 계정의 역할을 맡는 구성은 아직 지원하지 않습니다.
 - **리전과 비용**: EKS에서는 바레인과 UAE를 뺀 상용 리전에서 쓸 수 있습니다. 프리뷰 동안 추가 요금은 없지만, X.509를 쓰면 AWS Private CA 요금이 듭니다.
 
-보안 경계도 분명히 알아 둬야 합니다. EKS 문서는 attestation이 **발급하는 순간의 출처를 증명할 뿐, 실행 중인 워크로드에 계속 묶여 있는 것은 아니라고** 설명합니다. Pod의 서비스 계정 토큰을 얻은 주체는 그 워크로드의 ID도 얻을 수 있습니다. 따라서 `serviceaccounts/token` 생성 권한, 노드 접근, `hostNetwork` Pod를 함께 제한해야 합니다. 컨테이너 이미지는 EKS가 확인하는 사실에 들어 있지 않아, 특정 이미지에만 ID를 주는 조건은 만들 수 없습니다.
+보안 경계도 분명히 알아 둬야 합니다. EKS 문서는 attestation이 **발급하는 순간의 출처를 증명할 뿐, 실행 중인 워크로드를 계속 검증하는 것은 아니라고** 설명합니다. Pod의 서비스 계정 토큰을 얻은 주체는 그 워크로드의 ID도 얻을 수 있습니다. 따라서 `serviceaccounts/token` 생성 권한, 노드 접근, `hostNetwork` Pod를 함께 제한해야 합니다. 컨테이너 이미지는 EKS가 확인하는 사실에 들어 있지 않아, 특정 이미지에만 ID를 주는 조건은 만들 수 없습니다.
 
 <h3 id="enable">켜는 명령</h3>
 
@@ -209,7 +211,19 @@ aws eks update-pod-identity-association \
   }'
 ```
 
-켤 때는 `templateArn`과 `providerArn`을 함께 보냅니다. association을 새로 만든다면 `create-pod-identity-association`에 [같은 옵션](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-eks.html#wi-eks-setup-cli)을 붙입니다. 명령을 실행하는 주체에게는 [template, provider, 역할을 읽고 전달하는 권한](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-enabling.html#pod-id-wi-prereqs)이 필요합니다. 이미 실행 중인 Pod에는 적용되지 않으므로 `kubectl rollout restart deployment checkout -n payments`처럼 다시 시작합니다.
+켤 때는 `templateArn`과 `providerArn`을 함께 보냅니다. association을 새로 만든다면 `create-pod-identity-association`에 [같은 옵션](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-eks.html#wi-eks-setup-cli)을 붙입니다. 이미 실행 중인 Pod에는 적용되지 않으므로 `kubectl rollout restart deployment checkout -n payments`처럼 다시 시작합니다.
+
+<h3 id="permissions">권한이 확인되는 곳</h3>
+
+설정하는 사람의 권한과 발급할 때 쓰이는 권한은 서로 다른 정책에 있습니다.
+
+- **association 생성·변경**: 명령을 실행하는 주체의 ID 기반 정책에 `eks:CreatePodIdentityAssociation` 또는 `eks:UpdatePodIdentityAssociation`, 역할에 대한 `iam:PassRole`과 `iam:GetRole`이 필요합니다.
+- **template 지정**: 같은 주체에게 template에 대한 `iam:PassWorkloadIdentityTemplate`, `iam:GetWorkloadIdentityTemplate`, `iam:GetWorkloadIdentityTemplateAttestationPolicy`와 provider에 대한 `iam:GetWorkloadIdentityProvider`가 필요합니다.
+- **ID 발급**: template의 attestation 정책이 `pods.eks.amazonaws.com`에 `sts:IssueWorkloadIdentityContext`를 허용해야 합니다.
+
+EKS는 association을 [저장하기 전에 설정자의 권한을 확인](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-eks.html#wi-eks-setup-cli)합니다. `iam:PassWorkloadIdentityTemplate`에 조건을 건다면 `iam:PassedToService`는 `pods.eks.amazonaws.com`입니다. 이 [전달 검사는 저장할 때 한 번](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html)이라, 나중에 권한을 빼도 이미 설정한 association은 template을 그대로 씁니다. 발급할 때는 EKS가 `sts:IssueWorkloadIdentityContext`를 호출하고, [STS가 attestation 정책을 평가](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html)합니다. 워크로드의 역할에 이 작업을 넣는 것이 아닙니다.
+
+역할의 신뢰 정책은 문서끼리 설명이 다릅니다. [IAM 문서](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html)는 Pod Identity용 신뢰 정책을 바꿀 필요가 없다고 하고, [EKS API 참조](https://docs.aws.amazon.com/eks/latest/APIReference/API_UpdatePodIdentityAssociation.html)는 `sts:SetContext`를 허용해야 한다고 적습니다. 켜기 전에 두 문서의 최신 내용을 확인하세요.
 
 프리뷰 기능이라 내용이 바뀔 수 있으니 적용할 때는 링크한 문서의 최신 내용을 확인하세요.
 
