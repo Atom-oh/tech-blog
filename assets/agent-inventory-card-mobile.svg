@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 603" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>자동 생성된 Registry 레코드</title><desc>어디에 있나: Runtime ARN, 계정, 리전. 통신 방식: HTTP 또는 MCP. 생성 시각: 레코드를 만든 시각. 책임자: 비어 있음. 무슨 일을 하나: 비어 있음. 자원의 Owner 태그와 설명에 적은 책임자는 레코드에 반영되지 않았다. 사람이 채우도록 필수 항목으로 정한다.</desc><rect width="360" height="603" rx="16" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 603" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>자동 생성된 Registry 레코드</title><desc>어디에 있나: Runtime ARN, 계정, 리전. 통신 방식: HTTP 또는 MCP. 생성 시각: 레코드를 만든 시각. 책임자: 비어 있음. 무슨 일을 하나: 비어 있음. 자원의 Owner 태그와 설명에 적은 책임자는 레코드에 반영되지 않았다. 책임자는 필수 항목으로 정해 사람이 채운다.</desc><rect width="360" height="603" rx="16" fill="#faf9f6"/>
 <text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">자동 생성된 Registry 레코드</text>
 <text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">위치는 기록되지만 책임자는 비어 있다</text>
 <rect x="8.0" y="70.0" width="344.0" height="282.0" rx="10" fill="#ffffff" stroke="#5f615a" stroke-width="2"/>
@@ -26,5 +26,5 @@
 <rect x="8.0" y="496.0" width="344.0" height="95.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
 <text x="22.0" y="525.0" font-size="16.5" fill="#7a5a00" font-weight="bold" text-anchor="start">사람이 채울 것</text>
 <text x="22.0" y="551.0" font-size="15.5" fill="#262724" font-weight="normal" text-anchor="start">책임자, 하는 일</text>
-<text x="22.0" y="577.0" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="start">→ 필수 항목으로 정하기</text>
+<text x="22.0" y="577.0" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="start">→ 책임자는 필수 항목으로</text>
 </svg>

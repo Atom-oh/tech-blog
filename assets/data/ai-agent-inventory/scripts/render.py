@@ -52,14 +52,14 @@ G, V = S["registry"], S["cloudtrail"]["verdicts"]
 LABEL = {"A1": ("주문 도우미", "AgentCore Runtime"), "A2": ("보고서 작성", "AgentCore Runtime"), "A3": ("감사 도우미", "AgentCore Runtime, 호출 없음"), "L1": ("문의 분류", "Lambda"), "L2": ("회의록 정리", "Lambda, 역할을 같이 씀"), "L3": ("환불 도우미", "Lambda, 역할을 같이 씀"),
          "S1": ("야간 보고", "서버의 cron 작업"), "L4": ("분기 결산", "Lambda, 호출 없음"), "L5": ("검색 도우미", "Lambda, bedrock-mantle"), "X1": ("외부 모델 사용", "Lambda, 가짜 외부 모델"),
          "M1": ("도구 서버", "MCP 서버, Runtime, 호출 없음"), "G1": ("도구 게이트웨이", "AgentCore Gateway, 호출 없음"), "L6": ("번역 함수", "Lambda, 모델 한 번 호출")}
-def reg(i): return ("ok" if i[0] not in "MGL" else "mid", {"AGENT": "에이전트로 실림", "GATEWAY": "Gateway로 실림"}[G["type"][i]]) if G["found"][i] else ("gray", "없음")
+def reg(i): return ("ok" if i[0] not in "MGL" else "mid", {"AGENT": "에이전트로 등록", "GATEWAY": "Gateway로 등록"}[G["type"][i]]) if G["found"][i] else ("gray", "없음")
 def trail(i): return {"찾음": ("ok", "보임"), "안 보임": ("gray", "없음"), "잘못 의심": ("mid", "보임")}[V[i]]
 def verdict(i):
     r, c = G["found"][i], V[i] != "안 보임"
     k = 0 if r and c else 1 if c else 2 if r else 3
     return (FOUR[k][0] if i not in ("M1", "G1", "L6") else "mid", FOUR[k][1])
 AG, NON = [i for i in LABEL if i not in ("M1", "G1", "L6")], ["M1", "G1", "L6"]
-T2 = "정답을 아는 13개를 두 목록이 어떻게 보았나"
+T2 = "정답을 아는 13개의 두 목록 대조 결과"
 D2 = " ".join(f"{LABEL[i][0]}({LABEL[i][1]}): 등록 목록 {reg(i)[1]}, 호출 기록 {trail(i)[1]}, 대조 결과 {verdict(i)[1]}." for i in LABEL)
 HD = ("등록 목록", "호출 기록", "대조 결과")
 b = [t(28, 42, T2, 22, INK, "bold"), t(28, 68, "호출 기록은 11개를 3회(판정 모두 같음), 감사 도우미와 도구 서버는 1회 확인", 16, MUTED)]; y = 84
@@ -100,7 +100,7 @@ b += [f'<path d="M308 {y0 + 214}H336V{y0 + 86}H320" stroke="{c}" stroke-width="2
 save("agent-inventory-loop-mobile.svg", 360, y + 24, T3, D3, b)
 
 # ---- 4. from one line of the call record to a person
-T4 = "호출 기록에서 생성자 확인까지"
+T4 = "호출 기록에서 만든 사람 확인까지"
 CHAIN = [("gray", "1. 호출 기록", "Converse", "누군가 모델을 불렀다"), ("mid", "2. 어떤 역할로", "re-09-fn-shared", "함수 둘이 같이 쓰는 역할"), ("ok", "3. 어느 함수가", "re-09-minutes", "AWS가 적은 함수 ARN"), ("ok", "4. 누가 만들었나", "dev-choi", "CreateFunction 기록"), ("no", "5. 지금은", "퇴사자", "사람 명단과 대조")]
 D4 = " ".join(f"{h}: {v}({d})." for _, h, v, d in CHAIN) + " 역할까지만 확인하면 회의록 정리와 환불 도우미가 하나로 집계된다."
 b = [t(28, 42, T4, 22, INK, "bold"), t(28, 68, "퇴사한 사람이 만든 '회의록 정리' 함수를 확인한 순서", 16, MUTED)]
@@ -118,8 +118,8 @@ save("agent-inventory-trace-mobile.svg", 360, y + 12, T4, D4, b)
 # ---- 5. what an auto-detected record holds
 T5 = "자동 생성된 Registry 레코드"
 CARD = [("어디에 있나", "Runtime ARN, 계정, 리전", "ok"), ("통신 방식", "HTTP 또는 MCP", "ok"), ("생성 시각", "레코드를 만든 시각", "ok"), ("책임자", "비어 있음", "no"), ("무슨 일을 하나", "비어 있음", "no")]
-SRC = [("자원에 이미 적어 둔 것", ["태그: Owner=tool-team", "설명: 담당 audit-team"], "레코드에 반영되지 않음"), ("사람이 채울 것", ["책임자, 하는 일"], "필수 항목으로 정하기")]
-D5 = " ".join(f"{a}: {v}." for a, v, _ in CARD) + " 자원의 Owner 태그와 설명에 적은 책임자는 레코드에 반영되지 않았다. 사람이 채우도록 필수 항목으로 정한다."
+SRC = [("자원에 이미 적어 둔 것", ["태그: Owner=tool-team", "설명: 담당 audit-team"], "레코드에 반영되지 않음"), ("사람이 채울 것", ["책임자, 하는 일"], "책임자는 필수 항목으로")]
+D5 = " ".join(f"{a}: {v}." for a, v, _ in CARD) + " 자원의 Owner 태그와 설명에 적은 책임자는 레코드에 반영되지 않았다. 책임자는 필수 항목으로 정해 사람이 채운다."
 def card(x, y, w, size):
     o = [box(x, y, w, 52 + 46 * len(CARD), "#ffffff", MUTED), t(x + 16, y + 32, "Registry 레코드 (DRAFT)", size + 1, INK, "bold")]
     for k, (a, v, tone) in enumerate(CARD): c, bg = TONE[tone]; yy = y + 48 + 46 * k; o += [box(x + 10, yy, w - 20, 40, bg, c, 7, 1.5, tone == "no"), t(x + 22, yy + 26, a, size, INK, "bold"), t(x + w - 22, yy + 26, v, size, c, "bold" if tone == "no" else "normal", "end")]
@@ -142,7 +142,7 @@ if "quarantine" in S:
     st_, q = S["stop"], S["quarantine"]; sec = lambda d: f"{round(d['median'])}초"
     old, new, nb = (q[f"quarantine/{w}"] for w in ("old session", "new session", "neighbour"))
     assert all(st_[f"stopped/{w}"]["not_ok"] == 0 for w in ("old session", "new session")) and nb["not_ok"] == 0
-    ROWS = [("답하던 중인 응답", f"{sec(st_['stream_last'])} 뒤 끊김", f"{sec(q['stream_last'])} 뒤 끊김"), ("백그라운드 작업", f"{sec(st_['work_last'])} 뒤 멈춤", f"{sec(q['work_last'])} 뒤 멈춤"),
+    ROWS = [("스트리밍 응답", f"{sec(st_['stream_last'])} 뒤 끊김", f"{sec(q['stream_last'])} 뒤 끊김"), ("작업 스레드", f"{sec(st_['work_last'])} 뒤 멈춤", f"{sec(q['work_last'])} 뒤 멈춤"),
             ("같은 세션을 다시 부르면", "바로 다시 답함", f"{sec(old['first_change'])} 뒤 확인에서 거절"), ("새로 부르면", "바로 답함", f"{sec(new['first_change'])} 뒤 확인에서 거절")]
     H = ("세션만 멈추기", "격리")
     D6 = " ".join(f"{a}: {H[0]} {x}, {H[1]} {y_}." for a, x, y_ in ROWS) + " 격리하지 않은 다른 에이전트는 계속 답했다. 두 방법 모두 역할의 권한은 그대로 남는다."

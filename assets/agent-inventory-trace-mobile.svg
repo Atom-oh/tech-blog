@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 536" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>호출 기록에서 생성자 확인까지</title><desc>1. 호출 기록: Converse(누군가 모델을 불렀다). 2. 어떤 역할로: re-09-fn-shared(함수 둘이 같이 쓰는 역할). 3. 어느 함수가: re-09-minutes(AWS가 적은 함수 ARN). 4. 누가 만들었나: dev-choi(CreateFunction 기록). 5. 지금은: 퇴사자(사람 명단과 대조). 역할까지만 확인하면 회의록 정리와 환불 도우미가 하나로 집계된다.</desc><rect width="360" height="536" rx="16" fill="#faf9f6"/>
-<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">호출 기록에서 생성자 확인까지</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 536" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>호출 기록에서 만든 사람 확인까지</title><desc>1. 호출 기록: Converse(누군가 모델을 불렀다). 2. 어떤 역할로: re-09-fn-shared(함수 둘이 같이 쓰는 역할). 3. 어느 함수가: re-09-minutes(AWS가 적은 함수 ARN). 4. 누가 만들었나: dev-choi(CreateFunction 기록). 5. 지금은: 퇴사자(사람 명단과 대조). 역할까지만 확인하면 회의록 정리와 환불 도우미가 하나로 집계된다.</desc><rect width="360" height="536" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">호출 기록에서 만든 사람 확인까지</text>
 <text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">퇴사자가 만든 '회의록 정리'를 확인한 순서</text>
 <rect x="8.0" y="70.0" width="344.0" height="70.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
 <text x="22.0" y="98.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="start">1. 호출 기록</text>

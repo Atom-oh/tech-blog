@@ -11,7 +11,7 @@ tags: security, ai, bedrock, aws
 
 <p class="lead">보안팀이 묻습니다. <strong>"우리 회사에 AI 에이전트가 몇 개죠?"</strong> 개발팀은 3개, 재무팀은 1개라고 답합니다. 그런데 지난달 퇴사한 사람이 만든 회의록 에이전트는 아무도 말하지 않았고, 지금도 돌고 있습니다. 부서마다 물어서는 맞는 숫자가 나오지 않습니다. 정답을 아는 에이전트를 직접 만들어 놓고, 어떻게 물어야 빠짐없이 나오는지 재 봤습니다. 숫자는 2026년 12월 26일 도쿄 리전에서 쟀습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 두 목록을 대조하고, 확인되지 않는 것은 담당자에게 물으세요</strong>에이전트 10개 가운데 등록 목록(AWS Agent Registry의 자동 발견)은 3개, 호출 기록(CloudTrail)은 6개를 보여 줬습니다. <strong>합치면 7개</strong>입니다. 호출 기록에만 있던 4개가 "등록되지 않은 에이전트"입니다. 나머지 3개는 <strong>어느 쪽에도 없었습니다.</strong> 한 번도 불리지 않았거나, 다른 주소로 모델을 불렀거나, AWS 밖의 모델을 쓰는 경우입니다. 그리고 자동으로 만들어진 목록의 <strong>책임자 항목은 모두 비어 있었습니다.</strong> 바로 해 보려면 <a href="#check">내 계정에서 세어 보기</a>로 가세요.</div>
+<div class="callout warn"><strong>먼저 결론: 두 목록을 대조하고, 확인되지 않는 것은 사람에게 물으세요</strong>에이전트 10개 가운데 등록 목록(AWS Agent Registry의 자동 발견)은 3개, 호출 기록(CloudTrail)은 6개를 보여 줬습니다. <strong>합치면 7개</strong>입니다. 호출 기록에만 있던 4개가 "등록되지 않은 에이전트"입니다. 나머지 3개는 <strong>어느 쪽에도 없었습니다.</strong> 한 번도 불리지 않았거나, 다른 주소로 모델을 불렀거나, AWS 밖의 모델을 쓰는 경우입니다. 그리고 자동으로 만들어진 목록의 <strong>책임자 항목은 모두 비어 있었습니다.</strong> 바로 해 보려면 <a href="#check">내 계정에서 세어 보기</a>로 가세요.</div>
 
 <nav class="toc" markdown="1">
 
@@ -87,14 +87,14 @@ for turn in range(4):
 <figure class="diagram" id="fig-matrix">
   <a href="/assets/agent-inventory-matrix.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/agent-inventory-matrix-mobile.svg" width="360" height="1263">
-    <img class="agent-inventory-figure" src="/assets/agent-inventory-matrix.svg" width="960" height="745" loading="lazy" alt="주문 도우미(AgentCore Runtime): 등록 목록 에이전트로 실림, 호출 기록 보임, 대조 결과 둘 다 있음. 보고서 작성(AgentCore Runtime): 등록 목록 에이전트로 실림, 호출 기록 보임, 대조 결과 둘 다 있음. 감사 도우미(AgentCore Runtime, 호출 없음): 등록 목록 에이전트로 실림, 호출 기록 없음, 대조 결과 등록만 있음. 문의 분류(Lambda): 등록 목록 없음, 호출 기록 보임, 대조 결과 기록만 있음. 회의록 정리(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 대조 결과 기록만 있음. 환불 도우미(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 대조 결과 기록만 있음. 야간 보고(서버의 cron 작업): 등록 목록 없음, 호출 기록 보임, 대조 결과 기록만 있음. 분기 결산(Lambda, 호출 없음): 등록 목록 없음, 호출 기록 없음, 대조 결과 둘 다 없음. 검색 도우미(Lambda, bedrock-mantle): 등록 목록 없음, 호출 기록 없음, 대조 결과 둘 다 없음. 외부 모델 사용(Lambda, 가짜 외부 모델): 등록 목록 없음, 호출 기록 없음, 대조 결과 둘 다 없음. 도구 서버(MCP 서버, Runtime, 호출 없음): 등록 목록 에이전트로 실림, 호출 기록 없음, 대조 결과 등록만 있음. 도구 게이트웨이(AgentCore Gateway, 호출 없음): 등록 목록 Gateway로 실림, 호출 기록 없음, 대조 결과 등록만 있음. 번역 함수(Lambda, 모델 한 번 호출): 등록 목록 없음, 호출 기록 보임, 대조 결과 기록만 있음.">
+    <img class="agent-inventory-figure" src="/assets/agent-inventory-matrix.svg" width="960" height="745" loading="lazy" alt="주문 도우미(AgentCore Runtime): 등록 목록 에이전트로 등록, 호출 기록 보임, 대조 결과 둘 다 있음. 보고서 작성(AgentCore Runtime): 등록 목록 에이전트로 등록, 호출 기록 보임, 대조 결과 둘 다 있음. 감사 도우미(AgentCore Runtime, 호출 없음): 등록 목록 에이전트로 등록, 호출 기록 없음, 대조 결과 등록만 있음. 문의 분류(Lambda): 등록 목록 없음, 호출 기록 보임, 대조 결과 기록만 있음. 회의록 정리(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 대조 결과 기록만 있음. 환불 도우미(Lambda, 역할을 같이 씀): 등록 목록 없음, 호출 기록 보임, 대조 결과 기록만 있음. 야간 보고(서버의 cron 작업): 등록 목록 없음, 호출 기록 보임, 대조 결과 기록만 있음. 분기 결산(Lambda, 호출 없음): 등록 목록 없음, 호출 기록 없음, 대조 결과 둘 다 없음. 검색 도우미(Lambda, bedrock-mantle): 등록 목록 없음, 호출 기록 없음, 대조 결과 둘 다 없음. 외부 모델 사용(Lambda, 가짜 외부 모델): 등록 목록 없음, 호출 기록 없음, 대조 결과 둘 다 없음. 도구 서버(MCP 서버, Runtime, 호출 없음): 등록 목록 에이전트로 등록, 호출 기록 없음, 대조 결과 등록만 있음. 도구 게이트웨이(AgentCore Gateway, 호출 없음): 등록 목록 Gateway로 등록, 호출 기록 없음, 대조 결과 등록만 있음. 번역 함수(Lambda, 모델 한 번 호출): 등록 목록 없음, 호출 기록 보임, 대조 결과 기록만 있음.">
   </picture></a>
   <figcaption>"대조 결과"는 두 목록만으로 판정한 것입니다. 에이전트가 아닌 3개도 포함되므로 사람이 한 번 더 확인해야 합니다. <a href="/assets/agent-inventory-matrix.svg">데스크톱 그림 확대</a> · <a href="/assets/agent-inventory-matrix-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 **등록 목록에 나타난 것은 AgentCore Runtime(AWS가 에이전트를 대신 돌려 주는 곳)과 Gateway(에이전트의 도구 호출을 받아 도구로 전달하는 엔드포인트)뿐입니다.** Lambda와 서버의 cron 작업은 없었습니다. 놓친 것이 아니라 자동 발견의 [지원 종류](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-auto-detection-resource-types.html)에 들어 있지 않습니다. 한편 한 번도 부르지 않은 감사 도우미는 나타났습니다. 자동 발견은 호출 여부와 상관없이 만들어져 있는 자원을 올리기 때문입니다.
 
-**호출 기록은 Bedrock의 기본 주소(`bedrock-runtime`)로 부른 것은 실행 위치와 상관없이 기록에 나왔습니다.** Lambda도, 서버의 cron도 나왔습니다(cron은 서버 대신 제 작업 컴퓨터에서 흉내 냈습니다). 반면 호출이 없었던 에이전트와 다른 주소로 부른 에이전트는 나오지 않았습니다.
+**Bedrock의 기본 주소(`bedrock-runtime`)로 부른 호출은 실행 위치와 상관없이 호출 기록에 나왔습니다.** Lambda도, 서버의 cron도 나왔습니다(cron은 서버 대신 제 작업 컴퓨터에서 흉내 냈습니다). 반면 호출이 없었던 에이전트와 다른 주소로 부른 에이전트는 나오지 않았습니다.
 
 **둘 다 에이전트인지 아닌지는 판별해 주지 않습니다.** 번역 함수는 호출 기록에 에이전트와 똑같이 남았습니다. 도구 서버는 등록 목록에 `AGENT`라는 종류로 올랐습니다. 문서에 적힌 동작입니다. 에이전트도 MCP 프로토콜을 쓸 수 있어서 자동으로는 구별하지 않고, 사람이 종류를 `MCP`로 바꿀 수 있습니다. 레코드 안의 통신 방식이 **확인할 순서를 정하는 기준**이 됩니다.
 
@@ -106,7 +106,7 @@ for turn in range(4):
 이 도구 서버는 실험에서 한 번도 부르지 않았고, 불러도 스스로 모델을 부르지 않습니다. 그래서 호출 기록이 "없음"입니다.
 
 <div class="callout"><strong>확인 문제 1</strong>등록 목록에서 도구 서버를 빼니 에이전트가 3개입니다. 보안팀에 "우리 회사의 에이전트는 3개"라고 답해도 될까요?
-<details><summary>답 보기</summary>안 됩니다. "등록 목록이 보는 종류 가운데 3개"입니다. 이 실험에서는 Lambda와 서버에서 도는 에이전트 7개가 더 있었습니다.</details></div>
+<details><summary>답 보기</summary>안 됩니다. "등록 목록이 지원하는 종류 가운데 3개"입니다. 이 실험에서는 Lambda와 서버에서 도는 에이전트 7개가 더 있었습니다.</details></div>
 
 ### 얼마나 빨리 보이나
 
@@ -204,7 +204,7 @@ $ aws cloudtrail lookup-events --region ap-northeast-1 \
 <figure class="diagram" id="fig-card">
   <a href="/assets/agent-inventory-card.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/agent-inventory-card-mobile.svg" width="360" height="603">
-    <img class="agent-inventory-figure" src="/assets/agent-inventory-card.svg" width="960" height="392" loading="lazy" alt="어디에 있나: Runtime ARN, 계정, 리전. 통신 방식: HTTP 또는 MCP. 생성 시각: 레코드를 만든 시각. 책임자: 비어 있음. 무슨 일을 하나: 비어 있음. 자원의 Owner 태그와 설명에 적은 책임자는 레코드에 반영되지 않았다. 사람이 채우도록 필수 항목으로 정한다.">
+    <img class="agent-inventory-figure" src="/assets/agent-inventory-card.svg" width="960" height="392" loading="lazy" alt="어디에 있나: Runtime ARN, 계정, 리전. 통신 방식: HTTP 또는 MCP. 생성 시각: 레코드를 만든 시각. 책임자: 비어 있음. 무슨 일을 하나: 비어 있음. 자원의 Owner 태그와 설명에 적은 책임자는 레코드에 반영되지 않았다. 책임자는 필수 항목으로 정해 사람이 채운다.">
   </picture></a>
   <figcaption>실험의 Runtime 레코드 내용을 그린 것입니다. Gateway 레코드도 책임자와 설명이 비어 있었습니다. <a href="/assets/agent-inventory-card.svg">데스크톱 그림 확대</a> · <a href="/assets/agent-inventory-card-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -312,7 +312,7 @@ python3 find-agents.py --region ap-northeast-1 --hours 24 --role-prefix re-09- \
 
 "퇴사" 표시도 모르는 것과 아닌 것을 나눕니다. 찾은 사람 가운데 퇴사자가 있으면 `퇴사`입니다. 없더라도 줄에 묶인 자원의 만든 사람을 **모두** 찾았을 때만 퇴사자가 아니라고 보고, 하나라도 찾지 못했으면 `퇴사 여부 확인 못 함`으로 남깁니다.
 
-전체 출력은 10건입니다. 여기서 **번역 함수, 도구 서버, 도구 게이트웨이를 빼면 에이전트는 7개**입니다. 진짜 정답도 10개라 숫자만 보면 다 찾은 것 같지만, 3개는 아직 보이지 않습니다.
+전체 출력은 10건입니다. 여기서 **번역 함수, 도구 서버, 도구 게이트웨이를 빼면 에이전트는 7개**입니다. 진짜 정답도 10개라 숫자만 보면 다 찾은 것 같지만, 3개는 아직 나타나지 않았습니다.
 
 처음 하는 사람을 위한 순서입니다.
 
@@ -326,7 +326,7 @@ python3 find-agents.py --region ap-northeast-1 --hours 24 --role-prefix re-09- \
 
 목록이 비어 있다는 것은 "없다"가 아니라 **"조회한 범위에는 없다"**는 뜻입니다. 이 실험에서 끝까지 나타나지 않은 3개가 그 예입니다.
 
-| 보이지 않은 것 | 이유 | 찾는 방법 |
+| 나타나지 않은 것 | 이유 | 찾는 방법 |
 |---|---|---|
 | 분기 결산 | 아직 한 번도 부르지 않음 | 기간을 늘려 다시 보기. 모델을 부를 권한이 있는 역할을 모두 확인하기 |
 | 검색 도우미 | `bedrock-mantle`이라는 다른 주소로 부름. 이 호출은 [데이터 이벤트](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-cloudtrail-mantle.html)라 기본 기록에 남지 않음 | CloudTrail 추적에 데이터 이벤트를 켜기(요금이 듦) |
@@ -358,14 +358,14 @@ AgentCore Runtime에서 도는 에이전트라면 Registry에서 **격리**할 �
 
 ```bash
 aws agent-registry-control quarantine-registered-workload --region ap-northeast-1 \
-  --registry-id $REGISTRY_ID --record-id $RECORD_ID --reason "책임자를 확인하는 중" \
+  --registry-id $REGISTRY_ID --record-id $RECORD_ID --reason "주인을 찾는 중" \
   --query quarantineStatus --output text
 ```
 
 <figure class="diagram" id="fig-stop">
   <a href="/assets/agent-inventory-stop.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/agent-inventory-stop-mobile.svg" width="360" height="560">
-    <img class="agent-inventory-figure" src="/assets/agent-inventory-stop.svg" width="960" height="426" loading="lazy" alt="답하던 중인 응답: 세션만 멈추기 10초 뒤 끊김, 격리 82초 뒤 끊김. 백그라운드 작업: 세션만 멈추기 9초 뒤 멈춤, 격리 83초 뒤 멈춤. 같은 세션을 다시 부르면: 세션만 멈추기 바로 다시 답함, 격리 7초 뒤 확인에서 거절. 새로 부르면: 세션만 멈추기 바로 답함, 격리 7초 뒤 확인에서 거절. 격리하지 않은 다른 에이전트는 계속 답했다. 두 방법 모두 역할의 권한은 그대로 남는다.">
+    <img class="agent-inventory-figure" src="/assets/agent-inventory-stop.svg" width="960" height="426" loading="lazy" alt="스트리밍 응답: 세션만 멈추기 10초 뒤 끊김, 격리 82초 뒤 끊김. 작업 스레드: 세션만 멈추기 9초 뒤 멈춤, 격리 83초 뒤 멈춤. 같은 세션을 다시 부르면: 세션만 멈추기 바로 다시 답함, 격리 7초 뒤 확인에서 거절. 새로 부르면: 세션만 멈추기 바로 답함, 격리 7초 뒤 확인에서 거절. 격리하지 않은 다른 에이전트는 계속 답했다. 두 방법 모두 역할의 권한은 그대로 남는다.">
   </picture></a>
   <figcaption>격리는 약 7초(6.5~7.2초) 간격으로 다시 불러 쟀습니다. 명령 직후에는 답했고 다음 확인에서 거절됐으니, 거절은 그 사이에 시작됐습니다. <a href="/assets/agent-inventory-stop.svg">데스크톱 그림 확대</a> · <a href="/assets/agent-inventory-stop-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -405,7 +405,7 @@ ValidationException: The agent runtime endpoint is not available for invocation.
 
 | 구분 | 항목 |
 |---|---|
-| 직접 잰 것 | 13개를 두 목록이 보는지(호출 기록은 11개를 3회), 나타나고 사라지는 시간(5회), 호출 기록의 지연(7개 대상, 3회), 레코드에 책임자가 있는지, 세션 멈추기와 격리(각 3회) |
+| 직접 잰 것 | 13개가 두 목록에 나타나는지(호출 기록은 11개를 3회), 나타나고 사라지는 시간(5회), 호출 기록의 지연(7개 대상, 3회), 레코드에 책임자가 있는지, 세션 멈추기와 격리(각 3회) |
 | 한 번만 본 것 | 나중에 만든 감사 도우미와 도구 서버가 호출 기록에 있는지, 자동 발견을 켜기 전부터 있던 자원이 나타나는 시간, 책임자를 필수로 정하고 채우기, 직접 등록하기 |
 | 대체 구성으로 본 것 | AWS 밖의 모델을 쓰는 에이전트. 실제로 밖에 부르지 않고 코드 안의 가짜 모델이 답함. 서버의 cron은 서버 대신 제 작업 컴퓨터에서 역할을 빌려 부름 |
 | 문서와 발표로만 확인한 것 | `LookupEvents`의 초당 호출 한도, EKS 라벨, Lambda 멈추기, `bedrock-mantle` 호출이 기본 기록에 남지 않는 것, 격리가 모두에게 적용되는 시간, Continuum for agents(프리뷰) |
@@ -415,7 +415,7 @@ ValidationException: The agent runtime endpoint is not available for invocation.
 
 도쿄에서 잰 이유는 Agent Registry의 [지원 리전](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html)에 서울이 없기 때문입니다. 호출 기록 대조는 서울에서도 같은 방법으로 할 수 있지만 시험은 도쿄에서만 했습니다. 에이전트의 모델은 Amazon Nova 2 Lite와 gpt-oss-20b이고, AWS CLI 2.44.8과 boto3 1.45.8을 썼습니다. 오래된 CLI에는 `agent-registry-control` 명령이 없습니다.
 
-`find-agents.py`는 이 실험에 맞춰 제가 만든 것이라, 다른 계정에서도 빠짐없이 찾는다는 뜻은 아닙니다. 이미 지운 Runtime은 이름을 찾지 않고 역할마다 한 건으로 묶습니다. 같은 역할을 쓰는 Runtime이 남아 있으면 그쪽 호출로 합쳐집니다. 양방향 스트리밍이나 비동기 호출처럼 [데이터 이벤트](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html)로만 남는 호출은 보지 못합니다.
+`find-agents.py`는 이 실험에 맞춰 제가 만든 것이라, 다른 계정에서도 빠짐없이 찾는다는 뜻은 아닙니다. 이미 지운 Runtime은 이름을 찾지 않고 역할마다 한 건으로 묶습니다. 같은 역할을 쓰는 Runtime이 남아 있으면 그쪽 호출로 합쳐집니다. 양방향 스트리밍이나 비동기 호출처럼 [데이터 이벤트](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html)로만 남는 호출은 확인하지 못합니다.
 
 모든 호출 주소는 IAM 인증을 켰고, 끝난 뒤 만든 자원을 모두 지우고 조회로 확인했습니다([조회 결과](/assets/data/ai-agent-inventory/measured/teardown-check.json)). 비용은 **1달러 안팎**으로 추정합니다. Registry는 무료 사용량 안이었고 함께 생긴 Config 기록기는 요금이 없는 종류라, Runtime이 돈 시간과 모델 토큰을 공개 단가로 어림한 값입니다. 청구서로는 확인하지 않았습니다.
 
