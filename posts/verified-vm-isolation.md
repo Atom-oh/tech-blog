@@ -93,6 +93,59 @@ if ok {
 
 `w`는 동작 전, `w2`는 동작 뒤에 모든 VM이 보는 내용입니다. 마지막 줄은 두 가지를 함께 말합니다. 새 페이지는 0이고, **다른 VM이 보는 내용은 하나도 바뀌지 않는다**는 것입니다.
 
+주인이 하나라는 약속은 표 전체에 대한 문장입니다. "내용이 있는 두 자리가 같은 페이지를 가리킨다면, 그 둘은 사실 같은 자리다"라고 적습니다.
+
+```rust
+pub open spec fn one_owner(table: Seq<Vec<Option<usize>>>) -> bool {
+    forall|v1: int, s1: int, v2: int, s2: int|
+        …                                                        // 네 번호가 모두 표 안에 있고
+        && #[trigger] table[v1]@[s1] is Some && #[trigger] table[v2]@[s2] == table[v1]@[s1]
+        ==> v1 == v2 && s1 == s2
+}
+```
+
+`spec fn`은 증명에만 쓰는 함수라 실행 파일에는 들어가지 않습니다. `forall`은 "모든 VM과 자리에 대해"라는 뜻이고, 그래서 VM이 4개든 256개든 같은 증명 하나로 끝납니다.
+
+### 코드와 약속이 붙는 자리
+
+실행할 함수에는 부르기 전의 조건(`requires`)과 끝난 뒤의 약속(`ensures`)을 붙입니다. 페이지를 돌려주는 함수입니다.
+
+```rust
+pub fn release(&mut self, vm: usize, slot: usize) -> (ok: bool)
+    requires old(self).inv(),
+    ensures final(self).inv(), final(self).words == old(self).words, final(self).slots == old(self).slots,
+        release_ok(old(self).world(), final(self).world(), vm, slot, ok),
+{
+    match self.lookup(vm, slot) {
+        None => false,
+        Some(p) => {
+            self.scrub(p);
+            self.table[vm][slot] = None;
+            self.owner[p] = 0;
+            true
+        }
+    }
+}
+```
+
+`old(self)`는 부르기 전, `final(self)`는 끝난 뒤의 상태입니다. Verus는 함수를 [하나씩 따로 확인합니다](https://verus-lang.github.io/verus/guide/requires_ensures.html). `release`를 볼 때 `scrub`의 몸통은 보지 않고, `scrub`이 약속한 "페이지 `p`는 모두 0이 되고 다른 페이지는 그대로다"만 씁니다. 4장에서 `self.scrub(p);` 한 줄을 빼면 그 약속을 받지 못하니 `final(self).inv()`를 보일 수 없게 됩니다.
+
+반복문에는 한 바퀴를 돌 때마다 지켜지는 규칙(`invariant`)이 필요합니다. `scrub`의 반복문입니다.
+
+```rust
+while i < self.words
+    invariant …
+        forall|j: int| 0 <= j < i ==> self.mem@[p as int]@[j] == 0,                                   // 앞의 i칸은 0
+        forall|q: int| 0 <= q < self.mem@.len() && q != p ==> self.mem@[q] == old(self).mem@[q],      // 다른 페이지는 그대로
+    decreases self.words - i,                                                                          // 언젠가 끝난다
+{
+    self.mem[p][i] = 0;
+    i += 1;
+}
+```
+
+Verus는 반복문도 [바깥과 떼어 따로 확인하므로](https://verus-lang.github.io/verus/guide/while.html) 필요한 사실은 `invariant`에 적어야 합니다. 반복이 끝나면 `i`가 `words`이고, 첫 규칙이 "모든 칸이 0"이 됩니다. 위 두 코드의 한국어 주석은 덧붙인 것입니다.
+
 ### 도구를 고른 이유
 
 [Verus](https://github.com/verus-lang/verus)를 썼습니다. Rust 코드 옆에 약속을 적으면 어기는 경우가 없는지 자동으로 따집니다. arm64와 x86용 실행 파일이 모두 있고, 정해진 버전의 Rust와 함께 Docker 이미지 하나에 담기 쉽습니다. Docker는 프로그램과 실행에 필요한 파일을 이미지로 묶어 컨테이너로 실행하는 도구입니다.
@@ -156,6 +209,33 @@ uniform seed=1 통과 20000000번
 
 정상 코드는 증명도, 두 가지 무작위 시험의 10억 번씩도 모두 통과했습니다.
 
+### 무작위 시험이 하는 일
+
+시험이 느슨하면 증명과의 비교가 공정하지 않으니, 만든 방법을 적어 둡니다([main.rs](/assets/data/verified-vm-isolation/scripts/src/main.rs)). 동작 하나는 이런 비율로 뽑습니다.
+
+```rust
+let op = match r.below(100) {
+    0..=29 => Op::Alloc(v, s),
+    30..=59 => Op::Write(v, s, o, x),
+    60..=79 => Op::Read(v, s, o),
+    80..=96 => Op::Release(v, s),
+    _ => Op::Destroy(v),
+};
+done += 1;
+if let Err(e) = judge.step(&mut real, op) { return Some((done, e)); }
+```
+
+`judge`는 `spec.rs`를 보지 않고 따로 쓴 단순한 모형으로, VM마다 자기 내용의 사본을 들고 있습니다. `step`은 같은 동작을 양쪽에 시키고 **동작마다** 답, 모든 VM의 모든 칸, 한 페이지의 주인이 둘이 아닌지를 견줍니다. 마지막에 한 번만 보는 시험이 아닙니다.
+
+| 구분 | 고른 시험(`uniform`) | 경계 시험(`edge`) |
+|---|---|---|
+| 크기 | VM 4, 자리 4, 페이지 12, 칸 8로 고정 | 판마다 새로 뽑음. VM 1~4개, 1,000판에 한 판은 255~257개 |
+| 번호 | 고르게 | 절반은 처음이나 끝 번호 |
+| 값 | 64비트를 고르게 | 절반은 0, 1, 2<sup>31</sup>, 2<sup>32</sup>, 2<sup>63</sup>, 0xFFFFFFFF, 최댓값에서 |
+| 한 판의 길이 | 동작 200번 | 동작 200번 |
+
+난수는 시드가 같으면 똑같이 나오므로 어긋난 순서를 그대로 다시 볼 수 있습니다.
+
 <h2 id="bugs">5. 결과: 결함 10개와 두 방법</h2>
 
 결함 10개와 시험 횟수를 [실행하기 전에 정해 두고](/assets/data/verified-vm-isolation/plan.md) 견줬습니다. 시험에만 불리하지 않도록 쉽게 잡힐 결함도 넣고, 시험도 두 가지로 했습니다. 하나는 값을 고르게 뽑고, 다른 하나는 0, 최댓값, VM 256개 같은 **경계값**을 섞습니다.
@@ -173,6 +253,20 @@ uniform seed=1 통과 20000000번
 - **7번**: 지울 게 있는지 보려고 값의 아래 32비트만 확인합니다. 위쪽에만 값이 있으면 "깨끗하다"고 넘어갑니다. 고르게 뽑은 64비트 값에서는 거의 나오지 않습니다. 2<sup>32</sup>이나 2<sup>63</sup> 같은 경계값을 섞자 바로 잡혔습니다
 - **8번**: 주인 번호를 0~255만 담는 칸에 넣습니다. 256번째 VM의 번호가 0이 되어 "주인 없음"으로 보입니다. VM 4개짜리 시험은 몇 번을 돌려도 못 잡습니다
 - **9번**: 쓴 횟수를 0~255로 셉니다. 256번 쓰면 0으로 돌아가 "쓴 적 없음"이 됩니다
+
+증명은 이 셋을 실행하지 않고 **코드의 어느 줄이 약속과 맞지 않는지**로 잡습니다. 8번에서 도구가 낸 말입니다.
+
+```text
+error: invariant not satisfied before loop
+  --> src/pages.rs:76:23
+76 |             invariant me == vm + 1, *self == *old(self), self.inv(), p <= self.owner@.len(),
+   |                       ^^^^^^^^^^^^
+note: recommendation not met: value may be out of range of the target type …
+73 |         let me = (vm + 1) as u8;
+   |                  ^^^^^^^^
+```
+
+`me`가 `vm + 1`과 같다고 적어 두었는데 `u8`로 바꾸면 같지 않을 수 있다는 것입니다. VM이 몇 개일 때 틀리는지 도구가 찾아 준 것은 아닙니다. **같다고 보일 수 없는 줄**을 짚었고, 256이라는 값은 사람이 그 줄을 보고 압니다. 7번도 마찬가지로 `self.mem[p][i] as u32 != 0`에서 값이 범위를 벗어날 수 있다고 알렸습니다.
 
 9번을 펼쳐 보겠습니다. 쓴 적이 있을 때만 지우려는 그럴듯한 최적화입니다.
 
@@ -196,7 +290,16 @@ $ patch -R -p1 < variants/09-bug.patch
 
 ### 증명 실패가 곧 결함은 아니다
 
-결함이 아닌 변경도 셋 넣었습니다. 페이지를 뒤에서부터 지우는 코드는 결과가 똑같고 시험도 통과합니다. 그런데 증명은 **거부했습니다.** "앞에서부터 i칸을 지웠다"고 적어 둔 힌트가 맞지 않게 됐기 때문입니다. 힌트를 고치자 통과했습니다. 빈 페이지를 뒤에서부터 찾는 변경도 같았고, 두 줄의 순서만 바꾼 변경은 그냥 통과했습니다.
+결함이 아닌 변경도 셋 넣었습니다. 페이지를 뒤에서부터 지우는 코드는 결과가 똑같고 시험도 통과합니다. 그런데 증명은 **거부했습니다.** "앞에서부터 i칸을 지웠다"고 적어 둔 힌트가 맞지 않게 됐기 때문입니다. 힌트를 고치자 통과했습니다. 고친 것은 두 줄입니다.
+
+```diff
+-                forall|j: int| 0 <= j < i ==> self.mem@[p as int]@[j] == 0,
++                forall|j: int| i <= j < self.words ==> self.mem@[p as int]@[j] == 0,
+-            decreases self.words - i,
++            decreases i,
+```
+
+"앞의 i칸"을 "i부터 뒤쪽"으로, 끝나는 까닭을 "남은 칸이 줄어든다"에서 "i가 줄어든다"로 바꿨습니다. 빈 페이지를 뒤에서부터 찾는 변경도 같았고, 두 줄의 순서만 바꾼 변경은 그냥 통과했습니다.
 
 그러니 거부는 "틀렸다"가 아니라 **"맞다고 보이지 못했다"**입니다. 코드를 바꿀 때마다 증명도 고쳐야 한다는 비용이기도 합니다.
 
@@ -217,7 +320,15 @@ $ patch -R -p1 < variants/09-bug.patch
 
 ### A. 약속을 빠뜨렸다
 
-3장의 마지막 약속에서 "0으로 찬"을 빼고, 4장의 `inv()`에서 "빈 페이지의 칸은 늘 모두 0이다"도 뺐습니다. 그런 다음 페이지를 지우는 코드를 지웠습니다. 약속이 "무언가가 든 페이지를 준다"로 바뀐 것입니다. `inv()`의 줄을 남겨 두면 4장처럼 거부됩니다.
+3장의 마지막 약속에서 "0으로 찬"을 빼고, 4장의 `inv()`에서 "빈 페이지의 칸은 늘 모두 0이다"도 뺐습니다. 그런 다음 페이지를 지우는 코드를 지웠습니다. 약속이 "무언가가 든 페이지를 준다"로 바뀐 것입니다. `inv()`의 줄을 남겨 두면 4장처럼 거부됩니다. `spec.rs`에서 바뀐 것은 이렇습니다.
+
+```diff
+-        &&& w2 =~~= put(w, vm, slot, Some(zeros(words)))
++        &&& mapped(w2, vm, slot)
++        &&& w2 =~~= put(w, vm, slot, w2[vm as int][slot as int])
+```
+
+새 약속은 "그 자리에 무언가 있고, 나머지는 그대로다"입니다. 다른 VM의 자리가 바뀌지 않는다는 말은 여전히 참이라, 약속만 읽으면 격리를 적은 것처럼 보입니다. 결함 패치가 약속을 건드리지 않았는지 따로 확인한 까닭이기도 합니다([9장](#scope)).
 
 ```text
 $ patch -p1 < variants/A-spec-gap.patch
@@ -234,6 +345,20 @@ $ patch -R -p1 < variants/A-spec-gap.patch
 ### B. 믿은 부품이 틀렸다
 
 "한 번에 16칸을 지우는 하드웨어 명령"이 있다고 하고, 그 부분은 안을 보지 말고 **믿으라**고 표시했습니다(`external_body`). 실제로는 8칸만 지우게 만들었습니다.
+
+```rust
+#[verifier::external_body]
+fn clear16(page: &mut Vec<u64>, i: usize)
+    requires i + 16 <= old(page)@.len(),
+    ensures final(page)@.len() == old(page)@.len(),
+        forall|j: int| i <= j < i + 16 ==> final(page)@[j] == 0,
+        …
+{
+    page[i..i + 8].fill(0); // 실제로는 8칸만 지운다
+}
+```
+
+[안내서](https://verus-lang.github.io/verus/guide/reference-attributes.html)에 따르면 `external_body`는 함수의 몸통을 보지 않고 약속이 맞다고 믿게 합니다. 하드웨어 명령이나 외부 라이브러리처럼 Verus가 따질 수 없는 코드에 필요한 표시이지만, 약속과 몸통이 달라도 알려 줄 사람이 없습니다.
 
 ```text
 $ patch -p1 < variants/B-wrong-trust.patch
@@ -257,7 +382,24 @@ $ patch -R -p1 < variants/B-wrong-trust.patch
 
 쓴 적 없는 페이지는 어차피 0이니 지우기를 건너뜁니다. 9번 결함과 달리 횟수가 아니라 "썼다/안 썼다"만 기억하므로 정확합니다. `--no-cheating`을 켜도, 무작위 시험 10억 번에도 통과합니다. 읽히는 내용도 모두 0입니다.
 
-하지만 **걸린 시간**이 다릅니다. 먼저 답을 아는 1,000번으로 기준 시간을 정하고, 다음 1,000번을 시간만 보고 맞힙니다.
+약속을 줄인 것도 아닙니다. 오히려 "쓴 적 없다고 적힌 페이지는 모두 0이다"를 불변식에 더해, 건너뛰어도 되는 까닭까지 증명했습니다.
+
+```rust
+&&& forall|p: int| 0 <= p < self.mem@.len() && !#[trigger] self.dirty@[p] ==> self.mem@[p]@ =~= zeros(self.words as nat)
+…
+if self.dirty[p] { self.scrub(p); self.dirty[p] = false; }      // 돌려줄 때
+```
+
+하지만 **걸린 시간**이 다릅니다. 먼저 답을 아는 1,000번으로 기준 시간을 정하고, 다음 1,000번을 시간만 보고 맞힙니다. 기준은 단순합니다. 쓴 경우와 안 쓴 경우의 중앙값을 구해 그 가운데를 경계로 삼습니다.
+
+```rust
+let (no, yes) = (median(split(&learn, false)), median(split(&learn, true)));
+let (cut, slow_means_yes) = ((no + yes) / 2, yes > no);
+…
+let hit = test.iter().filter(|(b, t)| ((*t > cut) == slow_means_yes) == *b).count();
+```
+
+재는 구간은 `destroy` 호출 하나의 앞뒤이고, 쓴 경우에는 256페이지 모두에 한 칸씩 씁니다. 페이지 하나가 아니라 256페이지를 합친 시간이라 차이가 크게 보입니다.
 
 ```text
 $ patch -p1 < variants/C-skip-clean.patch
@@ -338,7 +480,7 @@ B를 메우는 방법이 눈에 띕니다. 약 33만 줄의 모형과 증명을 
 |---|---|
 | 직접 돌린 것 | 코드 24벌의 증명, 무작위 시험(결함마다 두 가지, 시드 5개씩, 시드마다 최대 2억 번), 결함마다 정해 둔 재현 순서, 시간으로 맞히기(코드마다 25,000번) |
 | 계획에 없다가 더한 것 | 32칸 페이지 시험(시드 5개, 2,000만 번씩), 한 판이 긴 시험(시드 5개, 5,000만 번씩), 시드 1~25로 다시 잰 시간([처음 잰 시드 5개](/assets/data/verified-vm-isolation/measured/timing-first.txt)는 늘 지우는 코드가 52.3%였고 본문 값에 넣지 않음) |
-| 문서에서 인용한 것 | 2장과 7장, 엔진의 도구와 증명 크기, Isabelle의 특징 |
+| 문서에서 인용한 것 | 2장과 7장, 엔진의 도구와 증명 크기, Isabelle의 특징, Verus가 함수와 반복문을 따로 확인한다는 것과 `external_body`의 뜻 |
 | 제 판단 | 도구의 비교, 가용성과 "지우기가 언제나 수행된다"에 대한 해석, 8장의 질문 4~6번 |
 | 확인하지 못한 것 | 엔진의 실제 동작과 증명 파일, 늘 지우는 코드가 50%를 조금 넘은 원인, x86에서의 실행 |
 

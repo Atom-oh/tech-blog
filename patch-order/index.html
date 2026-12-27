@@ -97,7 +97,7 @@
 </figure>
 
 <p>하나는 정상 사용자인 척하게 해 주지만 그것만으로는 서버를 장악하지 못합니다. 다른 하나는 코드를 실행하지만 권한이 있어야 합니다. <strong>첫 번째가 두 번째에 필요한 권한을 마련해 줍니다.</strong> 둘 다 9.0점이 안 되니 "심각만 급히"라는 규칙에는 걸리지 않습니다. 패치는 7월 8일에 나왔고, 두 취약점은 7월 22일 KEV에 올랐습니다.</p>
-<p>EPSS도 미리 알려 주지 못했습니다. <a href="../assets/data/patch-order/measured/sharepoint-epss.tsv">7월 18일의 EPSS</a>는 CVE-2025-49706이 0.03%, CVE-2025-49704가 0.20%였습니다. 이 패치를 우회하는 후속 취약점(CVE-2025-53770)은 9.8점이지만 7월 20일에야 공개됐습니다.</p>
+<p>EPSS도 미리 알려 주지 못했습니다. <a href="../assets/data/patch-order/measured/sharepoint-epss.tsv">7월 18일의 EPSS</a>는 CVE-2025-49706이 0.03%, CVE-2025-49704가 0.20%였습니다. KEV에 오른 7월 22일에도 0.04%와 0.30%였고, 사흘 뒤인 25일에야 CVE-2025-49704가 13.2%로 뛰었습니다. 이때 CVE-2025-49706은 0.64%였습니다. <strong>확률이 올라가기를 기다렸다면 KEV보다 늦었습니다.</strong> 이 패치를 우회하는 후속 취약점(CVE-2025-53770)은 9.8점이지만 7월 20일에야 공개됐습니다.</p>
 <p>두 번째 사례는 Ivanti의 Cloud Services Appliance(CSA)라는 장비입니다. CISA와 FBI의 <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-022a">보고서</a>에 따르면 공격자는 관리자 인증을 건너뛰는 CVE-2024-8963(9.1점)에 CVE-2024-9379를 이어 썼습니다. 뒤의 것은 점수가 둘입니다. Ivanti는 6.5점, NVD는 7.2점을 줬습니다. <strong>같은 취약점도 어느 점수를 보느냐에 따라 '보통'이 되고 '높음'이 됩니다.</strong></p>
 <h3>AI가 바꾼 것</h3>
 
@@ -116,6 +116,48 @@
 <p>2025년 7월부터 2026년 12월까지 18번 되풀이했습니다. 마지막 달은 2026년 12월 23일까지만 셌습니다. 매번 줄 세운 취약점은 28만~41만 개입니다. 공개된 CVE 거의 전부라서 한 회사의 목록보다 훨씬 큽니다.</p>
 <p>CVSS도 그날의 것을 써야 합니다. CVSS 기록을 모아 두는 NVD는 <a href="https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth">KEV에 오른 것을 우선해서 분석</a>합니다. 지금의 점수로 과거를 채점하면 악용이 알려진 뒤에 붙은 점수가 섞입니다.</p>
 <p>'같은 수'는 그날 '심각' 등급의 개수로 잡았습니다. 규칙과 판정 기준은 결과를 보기 전에 <a href="../assets/data/patch-order/plan.md">파일로 고정</a>했습니다.</p>
+<p>회차마다 규모는 이렇습니다. 첫 회차와 마지막 회차입니다.</p>
+<table>
+<thead>
+<tr>
+<th>기준일</th>
+<th>줄 세운 CVE</th>
+<th>'심각'(9.0 이상)</th>
+<th>'높음' 이상(7.0 이상)</th>
+<th>1%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-07-01</td>
+<td>283,067</td>
+<td>40,464 (14.3%)</td>
+<td>142,897 (50.5%)</td>
+<td>2,831</td>
+</tr>
+<tr>
+<td>2026-12-01</td>
+<td>414,257</td>
+<td>56,083 (13.5%)</td>
+<td>211,958 (51.2%)</td>
+<td>4,143</td>
+</tr>
+</tbody>
+</table>
+<p>'심각'만큼 고친다는 것은 전체의 약 14%를 고친다는 뜻입니다. 그만큼을 무작위로 고르면 243개 중 34개가 잡힐 것으로 기대됩니다. 아래 결과는 이 숫자와 견줘 읽으세요.</p>
+<h3>점수 하나를 고르는 규칙</h3>
+<p>NVD의 CVE 하나에는 CVSS가 여러 개 붙을 수 있습니다. 버전도, 매긴 기관도 다릅니다. 순서를 정해 두고 앞의 것부터 씁니다(<a href="../assets/data/patch-order/scripts/analyze.py">analyze.py</a>).</p>
+<pre><code class="language-python">RANK = {(&quot;V31&quot;, &quot;Primary&quot;): 6, (&quot;V31&quot;, &quot;Secondary&quot;): 5, (&quot;V30&quot;, &quot;Primary&quot;): 4, (&quot;V30&quot;, &quot;Secondary&quot;): 3}
+GEN = {&quot;V40&quot;: 2, &quot;V2&quot;: 1}
+</code></pre>
+<p>숫자가 큰 쪽이 먼저이고, 같은 급이 여럿이면 큰 점수를 씁니다. 점수가 없는 CVE도 빼지 않고 <strong>맨 뒤에</strong> 둡니다. 빼 버리면 점수가 없어서 놓친 것이 결과에서 사라지기 때문입니다.</p>
+<h3>동점은 기댓값으로 센다</h3>
+<p>2025년 7월 1일의 목록에는 9.8점짜리가 25,490개 있습니다. 1%인 2,831개만 고칠 수 있다면 이 가운데 무엇을 고를지 CVSS는 말해 주지 않습니다. 그래서 동점끼리는 무작위로 고른다고 보고, 상위 <code>k</code>개에 들어갈 <strong>확률</strong>을 더합니다.</p>
+<pre><code class="language-python">def caught(score, neg_sorted, k):
+    lo, hi = bisect_left(neg_sorted, -score), bisect_right(neg_sorted, -score)
+    return min(1.0, max(0.0, (k - lo) / (hi - lo)))
+</code></pre>
+<p><code>lo</code>는 나보다 점수가 높은 것의 수, <code>hi - lo</code>는 나와 동점인 것의 수입니다. 이날 9.8점짜리 하나가 1% 안에 들 확률은 많아야 2,831 ÷ 25,490, 곧 11%입니다. EPSS는 소수점 아래까지 나뉘어 동점이 적으니 이 구간에서 유리합니다. 표의 CVSS 쪽 개수가 실제로는 정수가 아닌 것도 이 때문이고, 본문에는 반올림해 적었습니다.</p>
 <h2 id="results">4. 결과</h2>
 
 <h3>악용된 것 9개 중 1개는 7점 미만</h3>
@@ -141,7 +183,7 @@
 <p>EPSS가 이길 줄 알았는데 아니었습니다.</p>
 <ul>
 <li><strong>조금만 고칠 수 있을 때(1%, 5%)는 EPSS가 더 많이 잡았습니다.</strong> CVSS는 <a href="../assets/data/patch-order/measured/checks.json">9.8점만 2만 5천 개가 넘어</a> 그 안에서 순서를 정하지 못합니다. 다만 이 우세는 주로 앞 12개월에서 나왔고, 아래에서 보듯 지금 모델에서는 확인되지 않습니다.</li>
-<li><strong>'심각'만큼 고칠 때는 차이를 말할 수 없습니다.</strong> 112개 대 101개이고, 우연으로도 나올 수 있는 차이입니다(p=0.33).</li>
+<li><strong>'심각'만큼 고칠 때는 차이를 말할 수 없습니다.</strong> 112개 대 101개이고, 우연으로도 나올 수 있는 차이입니다(p=0.33). 무작위로 골랐을 때의 기대치 34개보다는 둘 다 세 배쯤 많습니다.</li>
 <li>10%(70개 대 92개)와 20%(135개 대 113개)를 고칠 때도 차이를 말할 수 없습니다.</li>
 <li><strong>절반을 고칠 때는 CVSS가 더 많이 잡았습니다.</strong> 다만 목록의 절반을 고칠 수 있다면 순서를 고민할 일도 적습니다.</li>
 </ul>
@@ -221,6 +263,36 @@
 <p>'높음'만큼 고칠 때는 모든 조건에서 CVSS가 많았습니다.</p>
 <p>뒤 6개월에 CVSS가 앞선 것이 EPSS의 새 모델 때문인지 그 시기의 공격 때문인지는 이 자료로 가를 수 없습니다.</p>
 <p>p는 두 순서의 실력이 같아도 이만한 차이가 우연히 나올 확률입니다. 0.05보다 작을 때만 "많다"고 적었습니다. 1%에서 20%까지는 CVSS가 같은 취약점이 많아 이 계산을 할 수 없었습니다. 대신 해당 기간의 달을 무작위로 다시 뽑아 차이의 95% 구간을 구했습니다. 구간에 0이 들어 있으면 차이가 없을 수도 있다는 뜻이라 "말할 수 없다"고 적었습니다.</p>
+<h3>판정에 쓴 계산</h3>
+<p>'심각'만큼 고칠 때, 채점 대상 243개는 네 칸으로 나뉩니다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>EPSS가 잡음</th>
+<th>EPSS가 놓침</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CVSS가 잡음</strong></td>
+<td>54</td>
+<td><strong>58</strong></td>
+</tr>
+<tr>
+<td><strong>CVSS가 놓침</strong></td>
+<td><strong>47</strong></td>
+<td>84</td>
+</tr>
+</tbody>
+</table>
+<p>두 순서의 차이를 말해 주는 것은 한쪽만 잡은 58개와 47개뿐입니다. 둘의 실력이 같다면 105개가 동전 던지기처럼 반반으로 갈려야 합니다. 58 대 47만큼, 또는 그보다 더 치우친 결과가 우연히 나올 확률을 세는 것이 맥니마 검정(McNemar test)입니다.</p>
+<pre><code class="language-python">def mcnemar(b, c):
+    n, k = b + c, min(b, c)
+    return 1.0 if n == 0 else min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)
+</code></pre>
+<p><code>mcnemar(58, 47)</code>이 0.33입니다. 이 표는 다른 것도 보여 줍니다. 겹쳐서 잡은 것은 54개뿐이고, <strong>한쪽만 보면 놓치는 것이 47개나 58개</strong>입니다. 5장에서 두 순서를 번갈아 쓰자고 하는 근거입니다.</p>
+<p>동점이 있는 구간의 95% 구간은 CVE가 아니라 <strong>달을 통째로</strong> 다시 뽑아 구했습니다(10,000번). 같은 달에 오른 CVE는 같은 사건이나 같은 제품에서 함께 나올 수 있어 서로 독립이라고 보기 어렵습니다. 예를 들어 10%를 고칠 때 EPSS에서 CVSS를 뺀 차이는 -1.6%포인트에서 +19.7%포인트까지로, 0을 겨우 걸쳤습니다. 5%를 고칠 때는 +6.0에서 +23.6%포인트로 0이 들어 있지 않습니다.</p>
 <p>'보통' 이하는 EPSS로도 어려웠습니다. 7점 미만이던 30개 중 EPSS가 위로 올린 것은 5개로, 무작위로 골랐을 때의 기대치 4개와 비슷합니다. <strong>"보통 등급은 EPSS가 걸러 주겠지"라고 기대하면 안 됩니다.</strong></p>
 <h3>가장 큰 빈틈은 순서표에 없던 것</h3>
 
@@ -233,6 +305,39 @@
 </figure>
 
 <p>18개월 동안 새로 KEV에 오른 494개 중 <strong>251개(51%)는 1일에 아직 공개되지 않은 취약점</strong>이었습니다. 순서를 아무리 잘 정해도 표에 없는 것은 고칠 수 없습니다. 494개 중 143개는 공개된 날이나 그다음 날까지 KEV에 올랐습니다. 월 1회 패치 주기로는 순서와 상관없이 늦습니다.</p>
+<p>공개된 날부터 KEV에 오르기까지 걸린 날로 나누면 이렇습니다.</p>
+<table>
+<thead>
+<tr>
+<th>공개부터 KEV까지</th>
+<th>개수(누적)</th>
+<th>494개 중</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>공개된 날까지</td>
+<td>104</td>
+<td>21%</td>
+</tr>
+<tr>
+<td>1일 이내</td>
+<td>143</td>
+<td>29%</td>
+</tr>
+<tr>
+<td>7일 이내</td>
+<td>218</td>
+<td>44%</td>
+</tr>
+<tr>
+<td>30일 이내</td>
+<td>292</td>
+<td>59%</td>
+</tr>
+</tbody>
+</table>
+<p>중앙값은 12일입니다. 매주 한 번 순서를 다시 정하더라도 1일 안에 오른 143개에는 대개 늦습니다. 그래서 순서를 정하는 주기와 별개로, <strong>KEV에 새로 오른 것이 내 목록에 있는지</strong>는 매일 봐야 합니다. 이 표는 결과를 본 뒤에 더한 계산입니다.</p>
 <p>반대쪽도 있습니다. 99개는 공개된 지 1년이 넘은 것이었습니다. 오래 미뤄 둔 '다음 달'도 언젠가 악용 목록에 오를 수 있습니다.</p>
 <div class="callout"><strong>확인 문제 1</strong>팀장이 "이제 CVSS는 버리고 EPSS 순서로만 고치자"고 합니다. 이 결과로 찬성할 수 있을까요?
 <details><summary>정답 보기</summary>아닙니다. 아주 조금만 고칠 때 EPSS가 더 많이 잡았지만 최근 모델에서는 확인되지 않았습니다. '심각' 등급의 수만큼 고칠 때는 18개월 전체로는 차이를 말할 수 없었고, 최근 6개월만 보면 CVSS가 앞섰습니다. 한쪽만 잡은 것이 각각 58개와 47개이니, 하나를 버리기보다 함께 보는 편이 낫습니다.</details></div>
@@ -310,6 +415,24 @@ python3 patch_order.py cves.txt
 <li>KEV에 없다고 안전한 것은 아닙니다. 악용이 확인돼 CISA가 올린 것만 있습니다.</li>
 </ul>
 <p>매일 한 번 돌려 어제 결과와 비교하면 5번이 됩니다.</p>
+<h3>스크립트가 순서를 정하는 부분</h3>
+<p>번갈아 고르기는 두 줄을 세워 하나씩 꺼내고, 이미 나온 것은 건너뛰는 방식입니다.</p>
+<pre><code class="language-python">by_epss = sorted(items, key=lambda r: (-low(r[&quot;epss&quot;]), -low(r[&quot;cvss&quot;]), r[&quot;cve&quot;]))
+if all(r[&quot;cvss&quot;] is None for r in items):
+    return by_epss
+by_cvss = sorted(items, key=lambda r: (-low(r[&quot;cvss&quot;]), -low(r[&quot;epss&quot;]), r[&quot;cve&quot;]))
+order = {}
+for pair in zip(by_cvss, by_epss):
+    for r in pair:
+        order.setdefault(r[&quot;cve&quot;], r)
+</code></pre>
+<p>동점은 다른 쪽 점수로, 그것도 같으면 CVE 번호로 풉니다. 그래서 같은 입력에는 언제나 같은 순서가 나오고, 어제 결과와 비교할 수 있습니다. 점수를 적지 않은 목록이라면 EPSS 순서만 씁니다.</p>
+<p>자료가 비었을 때의 갈래는 이렇게 나눕니다.</p>
+<pre><code class="language-python"># KEV를 받지 못했으면 악용이 확인된 것인지 모르므로 아무것도 순위를 매기지 않는다
+known = [r for r in rows if r[&quot;kev&quot;] == &quot;&quot; and r[&quot;epss&quot;] is not None]
+unknown = [r for r in rows if r[&quot;kev&quot;] == UNKNOWN or (r[&quot;kev&quot;] == &quot;&quot; and r[&quot;epss&quot;] is None)]
+</code></pre>
+<p>"KEV에 없음"은 빈 글자, "KEV를 모름"은 <code>확인 불가</code>로 <strong>따로</strong> 적습니다. 둘을 같은 값으로 다루면 내려받기가 실패한 날에 모든 CVE가 "악용 기록 없음"으로 보입니다. 받은 파일도 그대로 믿지 않습니다. KEV는 파일에 적힌 건수(<code>count</code>)와 실제 항목 수가 다르면 받지 못한 것으로 치고, EPSS는 3일 넘게 지난 파일이면 주의를 찍습니다.</p>
 <h2 id="metric">7. 발견 수 대신 볼 숫자</h2>
 
 <p>SEC342 발표에서 가져올 만한 것이 하나 더 있습니다. 발표자들은 이사회가 취약점이 몇 개인지보다 <strong>언제 고쳐졌고 언제 안전한지</strong>를 궁금해한다고 했습니다. AWS 안에서는 지표를 '발견한 수'에서 '검증된 해결'로 바꾸고, 거기까지 걸린 시간을 분 단위로 쟀다고도 했습니다. 실제로 얼마나 줄었는지는 발표에 나오지 않았습니다.</p>
@@ -332,7 +455,7 @@ python3 patch_order.py cves.txt
 <tbody>
 <tr>
 <td>직접 잰 것</td>
-<td>KEV와 전체 CVE의 CVSS 분포, 18개월의 순서 채점, 스크립트 실행 결과</td>
+<td>KEV와 전체 CVE의 CVSS 분포, 18개월의 순서 채점, 두 취약점의 날짜별 EPSS, 스크립트 실행 결과</td>
 </tr>
 <tr>
 <td>결과를 본 뒤 더 계산한 것</td>

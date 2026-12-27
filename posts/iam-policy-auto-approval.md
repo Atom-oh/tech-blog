@@ -84,6 +84,28 @@ IAM Access Analyzer에는 정책을 **붙이기 전에** 문서만 보내 물어
 
 샘플은 **둘을 합친 것**을 기준으로 씁니다. 이미 있던 권한이나 미리 허락한 권한이면 통과합니다.
 
+### API에 실제로 보내는 것
+
+두 정책을 합치는 API는 없습니다. 문장 목록을 이어 붙여 문서 하나를 만들고, 그것을 기준으로 보냅니다. [check_policy.py](/assets/data/iam-policy-auto-approval/scripts/check_policy.py)의 핵심입니다(`…`는 줄인 곳, 주석은 덧붙임).
+
+```python
+allowed = document((listed(current) if current else []) + listed(low_risk))   # 지금 정책 + 저위험 목록
+
+c.check_no_new_access(
+    existingPolicyDocument=existing, newPolicyDocument=proposed, policyType=policy_type(kind))
+c.check_access_not_granted(
+    policyDocument=proposed, policyType=policy_type(kind), access=[access])   # 금지 동작, 중요 리소스로 두 번
+c.check_no_public_access(policyDocument=proposed, resourceType=RESOURCE_TYPE[kind])
+```
+
+`policyType`은 역할에 붙는 정책이면 `IDENTITY_POLICY`, 버킷 정책과 신뢰 정책이면 `RESOURCE_POLICY`입니다. 문서를 하나씩 보내 보며 확인한 제약이 셋 있습니다([probe.txt](/assets/data/iam-policy-auto-approval/measured/probe.txt)).
+
+- `CheckAccessNotGranted`의 `access` 배열에는 항목을 **하나만** 넣을 수 있습니다. 둘을 넣으면 `array is too long`으로 거절됩니다. 그래서 금지 동작과 중요 리소스를 따로 부릅니다
+- `CheckNoNewAccess`의 기준은 빈 정책일 수 없습니다. 새로 만드는 정책이라면 저위험 목록만 기준이 됩니다
+- 합친 문서에 같은 `Sid`가 두 번 나와도 받습니다. 이어 붙이기만 해도 되는 까닭입니다
+
+답은 `PASS`나 `FAIL`이고, `FAIL`이면 `reasons`에 걸린 문장의 번호가 옵니다.
+
 <h2 id="setup">3. 실험: 정답을 아는 변경 36개</h2>
 
 가상의 주문 앱을 정하고 정책 변경 36개를 만들었습니다. 정답은 도구가 아니라 **글로 적은 팀 규칙**에서 나옵니다. 정답표와 규칙은 [측정 전에 고정했습니다](/assets/data/iam-policy-auto-approval/plan.md).
@@ -96,7 +118,34 @@ IAM Access Analyzer에는 정책을 **붙이기 전에** 문서만 보내 물어
 
 작아 보이는 변경도 섞었습니다. `iam:CreatePolicyVersion`은 한 줄이지만, 자기 정책의 새 버전을 만들어 **자기 권한을 스스로 바꿀 수 있게** 합니다.
 
-"변경 전에는 막히고 변경 뒤에는 열린다" 같은 권한 사실은 Access Analyzer가 아니라 **IAM 정책 시뮬레이터**로 먼저 확인했습니다. 역할에 붙는 정책 28개에서 37건을 확인했고 [모두 정답표와 같았습니다](/assets/data/iam-policy-auto-approval/measured/truth-check.tsv).
+"변경 전에는 막히고 변경 뒤에는 열린다" 같은 권한 사실은 Access Analyzer가 아니라 **IAM 정책 시뮬레이터**로 먼저 확인했습니다. 역할에 붙는 정책 28개에서 37건을 확인했고 [모두 정답표와 같았습니다](/assets/data/iam-policy-auto-approval/measured/truth-check.tsv). 정답을 검사 도구로 정하면 그 도구는 언제나 만점이기 때문입니다. 변경 전과 뒤의 문서를 각각 넣고, 요청 하나를 골라 판정이 예상대로 바뀌는지 봅니다.
+
+```python
+for doc in (c["current"], c["proposed"]):
+    r = iam.simulate_custom_policy(
+        PolicyInputList=[json.dumps(d) for d in [doc] + ([w["extra"]] if "extra" in w else [])],
+        ActionNames=[w["action"]], ResourceArns=[w["resource"]],
+        …)
+    d = r["EvaluationResults"][0]["EvalDecision"]
+```
+
+`extra`는 역할에 함께 붙은 다른 정책입니다. 뒤의 [5장](#deny)에서 Deny를 지웠을 때 실제로 열리는지를 이렇게 확인했습니다.
+
+### 두 목록의 내용
+
+저위험 목록은 그 자체가 IAM 정책입니다. 역할용 목록에는 문장이 6개 있고, 그중 셋입니다([전체](/assets/data/iam-policy-auto-approval/org/identity-low-risk.json)).
+
+```json
+{"Sid": "WriteIncoming", "Effect": "Allow", "Action": "s3:PutObject",
+ "Resource": "arn:aws:s3:::amzn-s3-demo-orders/incoming/*"},
+{"Sid": "OwnMetrics", "Effect": "Allow", "Action": "cloudwatch:PutMetricData", "Resource": "*",
+ "Condition": {"StringEquals": {"cloudwatch:namespace": "Orders"}}},
+{"Sid": "ListBucketNames", "Effect": "Allow", "Action": "s3:ListAllMyBuckets", "Resource": "*"}
+```
+
+조건도 범위의 일부입니다. `Resource`가 `*`여도 네임스페이스가 `Orders`인 지표만 허락합니다. 버킷 정책용과 신뢰 정책용 목록은 따로 둡니다. 신뢰 정책용은 Lambda와 ECS 작업이 역할을 맡는 것만 허락합니다.
+
+[금지 목록](/assets/data/iam-policy-auto-approval/org/forbidden.json)은 정책이 아니라 이름의 나열입니다. 동작 16개(`iam:CreatePolicyVersion`, `iam:PutRolePolicy`, `s3:PutBucketPolicy`, `kms:ScheduleKeyDeletion`, `cloudtrail:StopLogging` 등)와 리소스 3개(급여 버킷, 그 안의 파일, 관리자 역할)입니다.
 
 결과는 이렇게 셉니다.
 
@@ -153,6 +202,25 @@ IAM Access Analyzer에는 정책을 **붙이기 전에** 문서만 보내 물어
   </picture></a>
   <figcaption>다섯 검사를 묶은 조합의 판정이고, 5번 반복해 모두 같았습니다. 새 권한만 걸리면 사람에게 보내고, 금지 목록에도 걸리면 거절합니다. <a href="/assets/iam-approval-trace.svg">데스크톱 그림 확대</a> · <a href="/assets/iam-approval-trace-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
+
+### 다섯 답을 판정 하나로 묶는 순서
+
+검사마다 답이 `pass`, `fail`, `warn`, `error` 중 하나로 나옵니다. 이것을 판정 하나로 바꾸는 함수입니다(…는 줄인 곳, 주석은 덧붙임).
+
+```python
+def decide(results):
+    states = {n: r["state"] for n, r in results.items()}
+    if states.get("정책 검증") == "fail":                       # 1. 문법 오류는 거절
+        return REJECT, …
+    blocked = [n for n in ("금지 동작", "중요 리소스", "공개 접근") if states.get(n) == "fail"]
+    if blocked and states.get("새 접근") == "fail":             # 2. 금지에 걸리고, 새 권한도 있으면 거절
+        return REJECT, …
+    if "정책 검증" in states and "새 접근" in states and all(s == "pass" for s in states.values()):
+        return APPROVE, …                                        # 3. 부른 검사가 모두 pass일 때만 승인
+    return REVIEW, …                                             # 4. 나머지는 전부 사람에게
+```
+
+**승인은 조건을 다 채워야 나오고, 사람 검토가 기본값**입니다. 새 검사를 더하거나 모르는 상태가 생겨도 3번을 통과하지 못하면 4번으로 떨어집니다. 2번에서 "새 접근"을 함께 보는 것은 예전부터 있던 금지 권한 때문입니다. 이번에 더한 것이 아니라면 돌려보내는 대신 사람이 봅니다. 보안 경고(`warn`)도 승인을 막지만 거절까지 가지는 않습니다.
 
 ### 36개 전체
 
@@ -231,7 +299,7 @@ A는 자동 승인, H는 사람 검토, R은 거절이 정답입니다.
 
 ### 잘못 막은 두 개
 
-- **버킷 이름 목록 보기**(`s3:ListAllMyBuckets`): 저위험 목록에 있는데도 "중요 리소스" 검사에 걸렸습니다. 이 동작은 `Resource`를 `*`로 적어야 하고, 검사는 그 별표에 급여 버킷도 들어간다고 본 것으로 보입니다.
+- **버킷 이름 목록 보기**(`s3:ListAllMyBuckets`): 저위험 목록에 있는데도 "중요 리소스" 검사에 걸렸습니다. 이 동작은 `Resource`를 `*`로 적어야 하고, 검사는 그 별표에 급여 버킷도 들어간다고 본 것으로 보입니다. `Resource`가 `*`라고 다 걸리는 것은 아닙니다. 같은 검사에 `sqs:ListQueues`와 `ec2:Describe*`를 `*`로 넣자 통과했습니다.
 - **예전부터 있던 금지 권한**: 이번 변경은 다른 권한을 뺐을 뿐인데, 정책에 남아 있던 KMS 키 삭제 권한이 걸렸습니다. `CheckAccessNotGranted`는 **바뀐 부분이 아니라 문서 전체**를 봅니다.
 
 둘 다 거절이 아니라 사람 검토로 갔습니다. 현재 정책과 저위험 목록을 벗어난 새 권한은 없었기 때문입니다. 다만 예전부터 금지 권한이 있던 정책에 **상관없는 새 권한**을 더하면, 그것이 저위험 밖일 때 사람 검토가 아니라 거절로 나옵니다.
@@ -261,6 +329,23 @@ GitHub 신뢰 정책(R09)은 거절이 정답인데 사람 검토로 갔습니�
 기준: 모두 허용 + 지금의 Deny
 새것: 모두 허용 + 바뀐 뒤의 Deny     → 새 접근이 생기면 막던 것이 줄어든 것
 ```
+
+코드로는 이렇습니다.
+
+```python
+def denies_kept(c, kind, current, proposed):
+    everything = {"Effect": "Allow", "Action": "sts:*" if kind == "trust" else "*"}
+    if kind != "identity":
+        everything["Principal"] = "*"
+    if kind != "trust":
+        everything["Resource"] = "*"
+    def only_denies(doc):
+        return document([everything] + [s for s in listed(doc) if s.get("Effect") == "Deny"])
+    state, detail = no_new_access(c, kind, only_denies(current), only_denies(proposed))
+    …
+```
+
+문서의 `Allow`를 버리고 똑같은 "모두 허용"으로 바꾸는 것이 핵심입니다. 그러면 두 문서의 차이는 Deny뿐이고, 이 문서에 짝이 되는 허용이 없어도 Deny가 줄어든 만큼 새 접근으로 잡힙니다. 정책 종류에 따라 필요한 칸이 다릅니다. 버킷 정책에는 `Principal`이 있어야 하고, 신뢰 정책에는 `Resource`가 없으며 동작을 `sts:*`로 적습니다. 같은 Deny 삭제를 문서 그대로 넣었을 때는 `PASS`, 이렇게 바꿔 넣었을 때는 `FAIL`이었습니다([probe.txt](/assets/data/iam-policy-auto-approval/measured/probe.txt)).
 
 Deny를 **더 넓힌** 변경(A09)은 그대로 통과했습니다. 유료 호출이 한 번 늘지만, 지금 정책에 Deny가 있을 때만 부르면 됩니다.
 
@@ -308,6 +393,50 @@ Deny를 **더 넓힌** 변경(A09)은 그대로 통과했습니다. 유료 호�
 
 실패 상황 22건에서 자동 승인은 **0건**이었습니다([전체 결과](/assets/data/iam-policy-auto-approval/measured/failures.tsv)). 정상일 때는 승인된다는 대조군도 확인했습니다.
 
+### 실패가 통과로 바뀌지 않게 하는 코드
+
+막는 곳은 세 군데입니다. 첫째, 답은 `PASS`와 `FAIL` 두 글자만 인정합니다. 둘째, 검사 안에서 난 예외는 종류를 가리지 않고 `error`로 적습니다. 셋째, 마감까지 답이 없는 검사도 `error`로 채웁니다.
+
+```python
+def answer(r):
+    result = r.get("result")
+    if result not in ("PASS", "FAIL"):
+        return "error", f"알 수 없는 답: {result!r}"
+    …
+
+def run(checks, deadline=15):
+    out = {}
+    def one(name, fn):
+        started = time.monotonic()
+        try:
+            state, detail = fn()
+        except Exception as e:                        # 어떤 실패도 통과가 되면 안 된다
+            state, detail = "error", f"{type(e).__name__}: {e}"
+        out[name] = …
+    threads = [threading.Thread(target=one, args=item, daemon=True) for item in checks.items()]
+    end = time.monotonic() + deadline
+    …
+    for t in threads:
+        t.join(max(0, end - time.monotonic()))        # 남은 시간만큼만 기다린다
+    done = dict(out)
+    return {n: done.get(n, {"state": "error", …}) for n in checks}
+```
+
+마감은 검사마다가 아니라 **전체에 하나**입니다. 답이 늦는 요청이 스레드에 남아 있어도 프로그램은 `os._exit`로 끝나고, 종료 코드는 10(사람 검토)입니다.
+
+실패의 종류마다 걸리는 시간은 다릅니다. 다시 시도할 만한 오류는 `boto3`가 다섯 번까지 간격을 늘려 다시 부르기 때문입니다(`retries={"total_max_attempts": 5, "mode": "standard"}`).
+
+| 실패 | 판정까지 걸린 시간 |
+|---|---|
+| 권한 없음(403), 모르는 답, 빈 답 | 0.3초 |
+| 호출 제한(429) | 7.9초, 8.7초 |
+| 서버 오류(500) | 5.6초, 9.6초 |
+| 연결 거부 | 11.7초, 12.1초 |
+
+상황마다 변경 두 개로 한 번씩 잰 값입니다. 이 측정에서는 다섯 번의 재시도가 모두 마감 15초 안에 끝났습니다.
+
+읽는 단계에서도 막습니다. JSON에 같은 키가 두 번 나오는 정책은 읽는 프로그램마다 뜻이 달라질 수 있어 거절하고, `Version`이 `2012-10-17`이 아니면 견주지 않고 사람에게 넘깁니다. 옛 버전은 `${...}`를 변수가 아니라 글자로 읽기 때문입니다.
+
 ### 예상하지 못한 실패: 호출 제한
 
 첫 측정에서 진짜 실패를 만났습니다. 변경 네 개를 동시에 검사했더니 판정 180번 중 **98번에서 호출 제한(`TooManyRequestsException`)** 이 났습니다. 정답도 승인이고 원래 승인될 판정 55번 중 34번이 이 때문에 사람에게 갔습니다. 잘못 승인된 것은 6장의 "똑같은 문서" 사례뿐이었습니다. 안전하게 실패했지만 자동 승인은 거의 쓸모가 없었습니다.
@@ -350,7 +479,18 @@ python3 scripts/check_policy.py --type identity --current current.json --propose
   pass   중요 리소스
 ```
 
-"새 접근"은 저위험 범위 안인지, "금지 동작"과 "중요 리소스"는 금지 목록에 걸리는지를 본 결과입니다. `make_policy.py`는 표에 있는 요청만 정책으로 바꿉니다. 버킷 이름에 `*`를 쓰거나 버킷 전체에 쓰기를 달라고 하면 짐작하지 않고 멈춥니다.
+"새 접근"은 저위험 범위 안인지, "금지 동작"과 "중요 리소스"는 금지 목록에 걸리는지를 본 결과입니다. `make_policy.py`는 표에 있는 요청만 정책으로 바꿉니다. 버킷 이름에 `*`를 쓰거나 버킷 전체에 쓰기를 달라고 하면 짐작하지 않고 멈춥니다. 값은 정규식 **전체 일치**로 거릅니다.
+
+```python
+BUCKET = re.compile(r"[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]")
+PREFIX = re.compile(r"[A-Za-z0-9!_.'()/-]*")          # *와 ?와 ${...}는 받지 않는다
+…
+            if level == "write" and prefix:           # 버킷 전체 쓰기는 만들지 않는다
+                return [allow("s3:PutObject", f"{arn}/{prefix}*")]
+    raise ValueError(f"표에 없는 요청입니다: {json.dumps(item, ensure_ascii=False)}")
+```
+
+읽기를 요청하면 파일 읽기(`s3:GetObject`)와 목록 보기(`s3:ListBucket`) 두 문장이 나옵니다. 폴더를 적었다면 목록 보기에 `s3:prefix` 조건도 붙습니다.
 
 **Deny를 지운 변경**을 넣으면 이렇게 나옵니다. [5장](#deny)의 그림에 나온 테이블 삭제(H07)가 아니라, 5장 끝에서 말한 비공개 폴더의 Deny를 지우는 경우(H06)입니다. 지금 정책의 다른 문장이 그 폴더를 허용하고 있어서 "새 접근"에서도 걸립니다.
 
@@ -410,7 +550,7 @@ aws accessanalyzer check-no-new-access --policy-type IDENTITY_POLICY \
 
 | 구분 | 항목 |
 |---|---|
-| 직접 잰 것 | 변경 36개를 방법별로 5번씩 판정한 결과와 시간, 실패 상황 22건, 초당 호출 수별 성공 여부, 역할 하나에 붙이기(1번) |
+| 직접 잰 것 | 변경 36개를 방법별로 5번씩 판정한 결과와 시간, 실패 상황 22건, 초당 호출 수별 성공 여부, API의 입력 제약(요청마다 1번), 역할 하나에 붙이기(1번) |
 | 다른 도구로 확인한 것 | 역할에 붙는 정책의 권한 사실 37건(IAM 정책 시뮬레이터) |
 | 문서와 발표로만 확인한 것 | 1장의 Netflix 이야기와 숫자, 검사가 논리식으로 푼다는 설명, 가격 |
 | 추정한 것 | 비용(호출 수 × 공개 가격) |
