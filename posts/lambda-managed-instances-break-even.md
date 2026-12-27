@@ -214,7 +214,7 @@ Honeycomb  1 ÷ 7.5  = 13%
   = 실행 환경 3 × 1 = 3개
 ```
 
-일반 Lambda는 요청마다 실행 환경이 따로라 같은 부하에서도 p50 206 ms, p99 222 ms로 그대로였습니다.
+일반 Lambda(2,048 MB)는 요청마다 실행 환경이 따로라 같은 부하에서도 p50 206 ms, p99 222 ms로 그대로였습니다. 512 MB로 줄이면 331 ms와 367 ms였지만, 이것도 부하가 늘어서가 아니라 CPU를 적게 받아서입니다. 요청이 적은 5% 부하에서도 331 ms와 367 ms였습니다.
 
 429가 없던 13%에서도 차이가 났습니다.
 
@@ -261,7 +261,7 @@ try {
     <source media="(max-width: 820px)" srcset="../assets/lmi-spill-mobile.svg" width="360" height="678">
     <img class="lmi-figure" src="/assets/lmi-spill.svg" width="960" height="482" loading="lazy" alt="요청은 Managed Instances로 먼저 간다. 429를 받으면 잠깐 쉬고 다시 시도하고, 그래도 자리가 없으면 일반 Lambda로 넘긴다. 측정: 다시 시도만: 한 번에 40.9%, 재시도 28.8%, 실패 30.3%, p50 216ms, p99 464ms. 바로 넘기기: 한 번에 68.7%, 넘김 31.3%, p50 216ms, p99 233ms. 다시 시도 뒤 넘기기: 한 번에 41.7%, 재시도 28.3%, 넘김 30.0%, p50 284ms, p99 496ms. 일반 Lambda만: 일반 100.0%, p50 215ms, p99 229ms.">
   </picture></a>
-  <figcaption>60초씩 3번, 방법마다 약 3만 2천 번입니다. 서버는 3대로 고정했습니다. “다시 시도만”의 응답 시간은 성공한 요청만 센 값입니다. <a href="/assets/lmi-spill.svg">데스크톱 그림 확대</a> · <a href="/assets/lmi-spill-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>60초씩 3번, 방법마다 약 3만 3천 번입니다. 서버는 3대로 고정했습니다. “다시 시도만”의 응답 시간은 성공한 요청만 센 값입니다. <a href="/assets/lmi-spill.svg">데스크톱 그림 확대</a> · <a href="/assets/lmi-spill-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 **바로 넘기는 쪽이 나았습니다.** 넘긴 요청에 더 걸린 시간은 10.6 ms뿐이었습니다. 세 번 다시 시도한 뒤 넘기면 186.9 ms가 더 걸렸습니다. 그런데 넘어간 비율은 31.3%에서 30.0%로 거의 줄지 않았습니다.

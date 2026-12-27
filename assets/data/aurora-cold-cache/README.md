@@ -4,7 +4,7 @@
 
 ## 내 클러스터만 점검하기
 
-`scripts/check-ccm.sql`의 1번을 라이터에서, 2번과 3번을 라이터와 리더에서 실행합니다. 두 서버의 `shared_buffers`가 같고 `filled_pages`가 비슷해야 합니다. 읽기만 합니다. 2번과 3번에는 `CREATE EXTENSION pg_buffercache`가 필요하고, 캐시가 크면 전체를 훑는 동안 CPU를 씁니다.
+`scripts/check-ccm.sql`의 1번을 라이터에서, 2번과 3번을 라이터와 리더에서 실행합니다. 두 서버의 `shared_buffers`가 같아야 합니다. `filled_pages`는 어느 표의 페이지인지 가리지 않으므로 텅 빈 리더만 찾을 수 있습니다. 다른 표로 가득 찬 리더는 이 값이 라이터와 비슷합니다. 자주 읽는 표와 인덱스마다 3번의 `percent_of_table`이 라이터와 비슷한지 확인하세요. 읽기만 합니다. 2번과 3번에는 `CREATE EXTENSION pg_buffercache`가 필요하고, 캐시가 크면 전체를 훑는 동안 CPU를 씁니다.
 
 ## 실험을 다시 하기
 
