@@ -1,7 +1,7 @@
 ---
 title: "시크릿 없는 외부 API 호출"
 date: 2026-12-22
-updated: 2026-12-23
+updated: 2026-12-27
 description: "EKS Pod에 API 키를 저장하지 않고 IAM agent and workload identity(프리뷰)의 수명이 짧은 JWT로 AWS 밖 API에 인증하는 구조를 정리했습니다. 토큰을 받는 두 경로, 외부 서비스의 검증 항목, 수명과 발급 중단을 공개 문서로 설명합니다."
 tags: eks, iam, pod-identity, security, jwt, spiffe
 ---
@@ -110,7 +110,7 @@ aws sts get-web-identity-token \
 호출하기 전에 네 가지를 확인합니다.
 
 - **대상**: JWT-SVID에는 `aud`를 [하나만](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetWebIdentityToken.html) 지정합니다.
-- **권한**: Pod의 역할이 `sts:GetWebIdentityToken`을 허용해야 합니다. 문서의 [예시 정책](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html#wi-ca-external-creds)은 `aws:OriginIdentity/Subject` 조건으로 특정 클러스터의 워크로드만 요청할 수 있게 좁힙니다. [EKS 사전 요건](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-enabling.html#pod-id-wi-prereqs)은 Pod의 역할에 `sts:GetTrustBundles`도 허용하라고 합니다.
+- **권한**: Pod의 역할이 `sts:GetWebIdentityToken`을 허용해야 합니다. 문서의 [예시 정책](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html#wi-ca-external-creds)은 `aws:OriginIdentity/Subject` 조건으로 특정 클러스터의 워크로드만 요청할 수 있게 좁힙니다. [EKS 사전 요건](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-enabling.html#pod-id-wi-prereqs)은 Pod의 역할에 `sts:GetTrustBundles`도 허용하라고 합니다. 노드의 역할에도 `sts:GetTrustBundles`가 필요합니다.
 - **엔드포인트**: 이 API는 [STS 전역 엔드포인트에서 쓸 수 없습니다](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetWebIdentityToken.html). SDK가 리전 엔드포인트를 쓰는지 확인합니다.
 - **남은 세션 시간**: 요청한 수명이 역할 세션의 남은 시간보다 길면 요청이 실패합니다.
 
@@ -136,7 +136,7 @@ provider는 [공개 주소](https://docs.aws.amazon.com/IAM/latest/UserGuide/wor
 
 토큰을 막을 때는 **새 토큰을 받지 못하게 하는 일**과 **이미 나간 토큰이 끝나는 때**를 나눠 생각해야 합니다.
 
-새 JWT만 막으려면 역할에 `sts:GetWebIdentityToken`을 거부하는 문장을 넣고, 조건에 워크로드의 이름과 발급자를 적습니다. AWS 호출은 계속됩니다. attestation 정책에서 워크로드를 빼는 방법은 새 Pod에 적용됩니다. 실행 중인 Pod는 EKS가 역할 세션을 갱신할 때까지 [최대 6시간 동안 JWT를 계속 받을 수 있습니다](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke-running). association에 target role(Pod Identity가 이어서 맡는 두 번째 역할)을 지정했다면 59분입니다. template 삭제를 포함한 전체 비교는 [Pod 단위 워크로드 ID의 7장](/eks-pod-workload-identity/#revoke)에 있습니다.
+새 JWT만 막으려면 역할에 `sts:GetWebIdentityToken`을 거부하는 문장을 넣고, 조건에 워크로드의 이름과 발급자를 적습니다. AWS 호출은 계속됩니다. attestation 정책에서 워크로드를 빼는 방법은 새 Pod에 적용됩니다. 실행 중인 Pod는 EKS가 역할 세션을 갱신할 때까지 [최대 6시간 동안 JWT를 계속 받을 수 있습니다](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke-running). association에 target role(Pod Identity가 이어서 맡는 두 번째 역할)을 지정했다면 59분입니다. Pod를 다시 시작하면 이 시간을 기다리지 않고 바로 적용됩니다. template 삭제를 포함한 전체 비교는 [Pod 단위 워크로드 ID의 7장](/eks-pod-workload-identity/#revoke)에 있습니다.
 
 어느 방법도 [이미 나간 JWT를 취소하지 않습니다](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke-running). 외부 서비스는 토큰이 만료될 때까지, 최대 1시간 동안 계속 받아들일 수 있습니다. 그래서 수명을 정하는 일이 곧 노출 시간을 정하는 일입니다.
 
@@ -144,7 +144,7 @@ provider는 [공개 주소](https://docs.aws.amazon.com/IAM/latest/UserGuide/wor
 - 역할 정책에서 [`sts:DurationSeconds` 조건 키](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-condition-keys.html#wi-ck-actions)로 요청할 수 있는 최대 수명을 제한합니다.
 - 외부 서비스가 토큰을 자체 액세스 토큰으로 바꿔 준다면 그 토큰의 수명과 폐기 방법도 해당 서비스 문서에서 확인합니다.
 
-provider 삭제는 급할 때 쓸 차단 수단으로 알맞지 않습니다. 문서에 따르면 삭제한 뒤에도 공개 키가 [12시간 동안 공개돼 있어](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-manage-providers.html#wi-mp-delete) 그 전에 발급한 토큰은 만료될 때까지 검증됩니다. 삭제한 provider는 되살릴 수 없습니다.
+provider 삭제는 급할 때 쓸 차단 수단으로 알맞지 않습니다. 문서에 따르면 삭제한 뒤에도 공개 키가 [12시간 동안 공개돼 있어](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-manage-providers.html#wi-mp-delete) 그 전에 발급한 토큰은 만료될 때까지 검증됩니다. 삭제한 provider는 되살릴 수 없습니다. 이 provider를 쓰는 template이 하나라도 남아 있으면 삭제 자체가 실패하므로, template부터 지워야 합니다.
 
 <h2 id="register">6. 외부 서비스에 등록할 것</h2>
 
