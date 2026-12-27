@@ -179,19 +179,19 @@ def conf(c):
 c1, n1 = conf("folder-then-s3")
 (c2, n2), = S["pair"]["both"].items(); c2 = json.loads(c2)
 assert c1["folder_end"] == "S3" and c1["lost_found"] == ["폴더"] and c2["folder_end"] == "second" and c2["lost_found"] == [] and "first" not in c2["s3_history"] and n1 == n2 == 10
-T = "둘이 함께 고친 파일의 결말"
+T = "함께 고친 파일에 남는 내용"
 D = ("폴더와 S3에서 같은 파일을 1분 안에 고치면 S3의 것이 남고 폴더의 것은 lost+found 폴더로 간다. 10번 중 10번. "
      "폴더를 마운트한 서버 두 대가 2초 간격으로 고치면 나중 것만 남고 먼저 것은 폴더, S3의 옛 버전, lost+found 어디에도 없다. 10번 중 10번.")
-ROWS = [("폴더와 S3에서", "폴더에서 고침", "S3에서 고침", "S3의 것", "폴더의 것", "lost+found 폴더", MID), ("서버 두 대의 폴더에서", "서버 1이 고침", "2초 뒤 서버 2가 고침", "서버 2의 것", "서버 1의 것", "어디에도 없음", NO)]
-b = [t(28, 42, T, 22, INK, "bold"), t(28, 68, "왼쪽부터 고친 순서, 남은 것, 밀려난 것. 10번씩 모두 같은 결과", 16, MUTED)]
-for i, (h, a, a2, win, lose, where, c) in enumerate(ROWS):
+ROWS = [("폴더와 S3에서", "폴더에서 고침", "S3에서 고침", "S3의 것", "폴더의 것", "lost+found 폴더", MID, "옮겨짐"), ("서버 두 대의 폴더에서", "서버 1이 고침", "2초 뒤 서버 2가 고침", "서버 2의 것", "서버 1의 것", "어디에도 없음", NO, "덮어씀")]
+b = [t(28, 42, T, 22, INK, "bold"), t(28, 68, "왼쪽부터 고친 순서, 남은 것, 나머지 내용이 간 곳. 10번씩 모두 같은 결과", 16, MUTED)]
+for i, (h, a, a2, win, lose, where, c, moved) in enumerate(ROWS):
     y = 88 + i * 168
     b += [box(24, y, 912, 154, PANEL), t(42, y + 30, h, 18, INK, "bold")]
     b += card(42, y + 46, 210, 42, GRAY, a, (), 16) + card(42, y + 98, 210, 42, GRAY, a2, (), 16) + [arrow(252, y + 93, 336, y + 93)]
-    b += card(340, y + 52, 220, 82, OK, win, ("폴더와 S3에 남음",), 19, 16) + card(664, y + 52, 250, 82, c, where, (lose,), 19, 16) + [arrow(560, y + 93, 660, y + 93, c[0]), t(610, y + 80, "밀려남", 16, c[0], "bold", "middle")]
+    b += card(340, y + 52, 220, 82, OK, win, ("폴더와 S3에 남음",), 19, 16) + card(664, y + 52, 250, 82, c, where, (lose,), 19, 16) + [arrow(560, y + 93, 660, y + 93, c[0]), t(610, y + 80, moved, 16, c[0], "bold", "middle")]
 save("s3files-conflict.svg", 960, 440, T, D, b)
 b = [t(16, 32, T, 20, INK, "bold"), t(16, 56, "10번씩 모두 같은 결과", 15, MUTED)]
-for i, (h, a, a2, win, lose, where, c) in enumerate(ROWS):
+for i, (h, a, a2, win, lose, where, c, _) in enumerate(ROWS):
     y = 72 + i * 232
     b += [box(8, y, 344, 220, PANEL), t(20, y + 28, h, 17, INK, "bold")]
     b += card(18, y + 42, 158, 50, GRAY, a, (), 15) + card(184, y + 42, 158, 50, GRAY, a2 if len(a2) < 10 else "2초 뒤 서버 2", (), 15)
