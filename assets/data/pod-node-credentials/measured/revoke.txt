@@ -1,0 +1,13 @@
+## before 2026-12-26T13:27:17Z
+53
+1
+## put
+exit 0 cutoff 2026-12-26T13:27:20Z
+## after 120s
+
+aws: [ERROR]: An error occurred (403) when calling the HeadObject operation: Forbidden
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the GetAuthorizationToken operation: User: arn:aws:sts::111122223333:assumed-role/re-28-node/i-EXAMPLE is not authorized to perform: ecr:GetAuthorizationToken on resource: * with an explicit deny in an identity-based policy.
+## delete
+exit 0
+read-lab-bucket

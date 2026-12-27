@@ -1,0 +1,10 @@
+# shop 네임스페이스의 모든 파드: 메타데이터 주소만 빼고 나가는 통신을 모두 허용한다
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: block-imds, namespace: shop}
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
+  egress:
+  - to:
+    - ipBlock: {cidr: 0.0.0.0/0, except: [169.254.169.254/32]}

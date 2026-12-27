@@ -1,0 +1,152 @@
+{"t": "2026-12-26T11:56:33.471Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:33.472Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:33.482Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:33.486Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:33.508Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:33.516Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:34.782Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n1", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:34.798Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n3", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:34.826Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n1", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:34.851Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n3", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:34.886Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n2", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:34.890Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n2", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:36.142Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n3", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:36.223Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n1", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:36.231Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n1", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:36.277Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n3", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:36.312Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n2", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:36.337Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n2", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:37.490Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n3", "run": 4, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:37.604Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n1", "run": 4, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:37.623Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n1", "run": 4, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:37.624Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n3", "run": 4, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:37.776Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n2", "run": 4, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:37.782Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n2", "run": 4, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:38.787Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n3", "run": 5, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:38.914Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n1", "run": 5, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:38.937Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n1", "run": 5, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:38.966Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n3", "run": 5, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:39.119Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n2", "run": 5, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:39.167Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n2", "run": 5, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:56:43.798Z", "tokens": "required", "hop": 2, "app": "withpodid", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:56:43.867Z", "tokens": "required", "hop": 2, "app": "withpodid", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:56:43.895Z", "tokens": "required", "hop": 2, "app": "withpodid", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:56:43.933Z", "tokens": "required", "hop": 2, "app": "withirsa", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:56:43.993Z", "tokens": "required", "hop": 2, "app": "withirsa", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:56:44.064Z", "tokens": "required", "hop": 2, "app": "withirsa", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:56:50.793Z", "tokens": "required", "hop": 2, "app": "image-pull", "node": "n1", "result": "ok", "seconds": 4.3}
+{"t": "2026-12-26T11:56:50.800Z", "tokens": "required", "hop": 2, "app": "image-pull", "node": "n3", "result": "ok", "seconds": 4.3}
+{"t": "2026-12-26T11:56:50.811Z", "tokens": "required", "hop": 2, "app": "image-pull", "node": "n2", "result": "ok", "seconds": 4.3}
+{"t": "2026-12-26T11:56:51.414Z", "tokens": "required", "hop": 2, "app": "node-ready", "node": "n1", "result": "True"}
+{"t": "2026-12-26T11:56:51.414Z", "tokens": "required", "hop": 2, "app": "node-ready", "node": "n2", "result": "True"}
+{"t": "2026-12-26T11:56:51.414Z", "tokens": "required", "hop": 2, "app": "node-ready", "node": "n3", "result": "True"}
+{"t": "2026-12-26T11:56:51.414Z", "tokens": "required", "hop": 2, "app": "node-ready", "node": "n4", "result": "True"}
+{"t": "2026-12-26T11:56:51.414Z", "tokens": "required", "hop": 2, "app": "node-ready", "node": "n5", "result": "True"}
+{"t": "2026-12-26T11:56:51.414Z", "tokens": "required", "hop": 2, "app": "node-ready", "node": "n6", "result": "True"}
+{"t": "2026-12-26T11:57:04.703Z", "tokens": "required", "hop": 1, "app": "hostnet", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:57:04.705Z", "tokens": "required", "hop": 1, "app": "hostnet", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:57:04.751Z", "tokens": "required", "hop": 1, "app": "hostnet", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:57:05.923Z", "tokens": "required", "hop": 1, "app": "hostnet", "node": "n1", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:57:05.924Z", "tokens": "required", "hop": 1, "app": "hostnet", "node": "n2", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:57:05.984Z", "tokens": "required", "hop": 1, "app": "hostnet", "node": "n3", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:57:07.153Z", "tokens": "required", "hop": 1, "app": "hostnet", "node": "n2", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:57:07.156Z", "tokens": "required", "hop": 1, "app": "hostnet", "node": "n1", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:57:07.232Z", "tokens": "required", "hop": 1, "app": "hostnet", "node": "n3", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:57:08.378Z", "tokens": "required", "hop": 1, "app": "hostnet", "node": "n2", "run": 4, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:57:08.381Z", "tokens": "required", "hop": 1, "app": "hostnet", "node": "n1", "run": 4, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:57:08.477Z", "tokens": "required", "hop": 1, "app": "hostnet", "node": "n3", "run": 4, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:57:09.589Z", "tokens": "required", "hop": 1, "app": "hostnet", "node": "n1", "run": 5, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:57:09.613Z", "tokens": "required", "hop": 1, "app": "hostnet", "node": "n2", "run": 5, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:57:09.745Z", "tokens": "required", "hop": 1, "app": "hostnet", "node": "n3", "run": 5, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:57:10.607Z", "tokens": "required", "hop": 1, "app": "plain", "node": "n3", "run": 1, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:57:10.643Z", "tokens": "required", "hop": 1, "app": "plain", "node": "n2", "run": 1, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:57:10.644Z", "tokens": "required", "hop": 1, "app": "plain", "node": "n1", "run": 1, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:57:17.769Z", "tokens": "required", "hop": 1, "app": "plain", "node": "n3", "run": 2, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:57:17.774Z", "tokens": "required", "hop": 1, "app": "plain", "node": "n1", "run": 2, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:57:17.832Z", "tokens": "required", "hop": 1, "app": "plain", "node": "n2", "run": 2, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:57:24.905Z", "tokens": "required", "hop": 1, "app": "plain", "node": "n3", "run": 3, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:57:24.908Z", "tokens": "required", "hop": 1, "app": "plain", "node": "n1", "run": 3, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:57:24.971Z", "tokens": "required", "hop": 1, "app": "plain", "node": "n2", "run": 3, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:57:32.078Z", "tokens": "required", "hop": 1, "app": "plain", "node": "n3", "run": 4, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:57:32.079Z", "tokens": "required", "hop": 1, "app": "plain", "node": "n1", "run": 4, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:57:32.138Z", "tokens": "required", "hop": 1, "app": "plain", "node": "n2", "run": 4, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:57:39.225Z", "tokens": "required", "hop": 1, "app": "plain", "node": "n1", "run": 5, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:57:39.231Z", "tokens": "required", "hop": 1, "app": "plain", "node": "n3", "run": 5, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:57:39.279Z", "tokens": "required", "hop": 1, "app": "plain", "node": "n2", "run": 5, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:57:45.655Z", "tokens": "required", "hop": 1, "app": "withpodid", "node": "n1", "run": 1, "imdsv2": "no-answer", "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:57:45.747Z", "tokens": "required", "hop": 1, "app": "withpodid", "node": "n3", "run": 1, "imdsv2": "no-answer", "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:57:45.787Z", "tokens": "required", "hop": 1, "app": "withirsa", "node": "n1", "run": 1, "imdsv2": "no-answer", "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:57:45.817Z", "tokens": "required", "hop": 1, "app": "withirsa", "node": "n3", "run": 1, "imdsv2": "no-answer", "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:57:45.828Z", "tokens": "required", "hop": 1, "app": "withpodid", "node": "n2", "run": 1, "imdsv2": "no-answer", "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:57:45.980Z", "tokens": "required", "hop": 1, "app": "withirsa", "node": "n2", "run": 1, "imdsv2": "no-answer", "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:57:52.311Z", "tokens": "required", "hop": 1, "app": "image-pull", "node": "n2", "result": "ok", "seconds": 4.2}
+{"t": "2026-12-26T11:57:52.316Z", "tokens": "required", "hop": 1, "app": "image-pull", "node": "n1", "result": "ok", "seconds": 4.2}
+{"t": "2026-12-26T11:57:52.330Z", "tokens": "required", "hop": 1, "app": "image-pull", "node": "n3", "result": "ok", "seconds": 4.2}
+{"t": "2026-12-26T11:57:52.920Z", "tokens": "required", "hop": 1, "app": "node-ready", "node": "n1", "result": "True"}
+{"t": "2026-12-26T11:57:52.920Z", "tokens": "required", "hop": 1, "app": "node-ready", "node": "n2", "result": "True"}
+{"t": "2026-12-26T11:57:52.920Z", "tokens": "required", "hop": 1, "app": "node-ready", "node": "n3", "result": "True"}
+{"t": "2026-12-26T11:57:52.920Z", "tokens": "required", "hop": 1, "app": "node-ready", "node": "n4", "result": "True"}
+{"t": "2026-12-26T11:57:52.920Z", "tokens": "required", "hop": 1, "app": "node-ready", "node": "n5", "result": "True"}
+{"t": "2026-12-26T11:57:52.920Z", "tokens": "required", "hop": 1, "app": "node-ready", "node": "n6", "result": "True"}
+{"t": "2026-12-26T11:57:53.787Z", "tokens": "optional", "hop": 2, "app": "setting", "node": "-", "result": "refused: httpTokensEnforced"}
+{"t": "2026-12-26T11:57:54.608Z", "tokens": "optional", "hop": 1, "app": "setting", "node": "-", "result": "refused: httpTokensEnforced"}
+{"t": "2026-12-26T11:58:07.799Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:07.805Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:07.807Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:07.831Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:07.848Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:07.880Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:09.076Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n3", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:09.090Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n3", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:09.122Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n2", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:09.137Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n2", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:09.160Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n1", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:09.192Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n1", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:10.394Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n3", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:10.415Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n3", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:10.429Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n2", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:10.450Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n2", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:10.458Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n1", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:10.472Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n1", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:11.674Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n3", "run": 4, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:11.723Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n3", "run": 4, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:11.771Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n2", "run": 4, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:11.784Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n2", "run": 4, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:11.787Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n1", "run": 4, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:11.808Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n1", "run": 4, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:12.969Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n3", "run": 5, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:13.008Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n3", "run": 5, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:13.079Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n2", "run": 5, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:13.113Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n2", "run": 5, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:13.127Z", "tokens": "required", "hop": 2, "app": "plain", "node": "n1", "run": 5, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:13.150Z", "tokens": "required", "hop": 2, "app": "hostnet", "node": "n1", "run": 5, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:17.349Z", "tokens": "required", "hop": 2, "app": "withpodid", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:17.379Z", "tokens": "required", "hop": 2, "app": "withpodid", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:17.405Z", "tokens": "required", "hop": 2, "app": "withpodid", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:17.442Z", "tokens": "required", "hop": 2, "app": "withirsa", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:17.463Z", "tokens": "required", "hop": 2, "app": "withirsa", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:17.494Z", "tokens": "required", "hop": 2, "app": "withirsa", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:23.850Z", "tokens": "required", "hop": 2, "app": "image-pull", "node": "n2", "result": "ok", "seconds": 4.2}
+{"t": "2026-12-26T11:58:23.856Z", "tokens": "required", "hop": 2, "app": "image-pull", "node": "n3", "result": "ok", "seconds": 4.2}
+{"t": "2026-12-26T11:58:23.869Z", "tokens": "required", "hop": 2, "app": "image-pull", "node": "n1", "result": "ok", "seconds": 4.2}
+{"t": "2026-12-26T11:58:24.445Z", "tokens": "required", "hop": 2, "app": "node-ready", "node": "n1", "result": "True"}
+{"t": "2026-12-26T11:58:24.445Z", "tokens": "required", "hop": 2, "app": "node-ready", "node": "n2", "result": "True"}
+{"t": "2026-12-26T11:58:24.445Z", "tokens": "required", "hop": 2, "app": "node-ready", "node": "n3", "result": "True"}
+{"t": "2026-12-26T11:58:24.445Z", "tokens": "required", "hop": 2, "app": "node-ready", "node": "n4", "result": "True"}
+{"t": "2026-12-26T11:58:24.445Z", "tokens": "required", "hop": 2, "app": "node-ready", "node": "n5", "result": "True"}
+{"t": "2026-12-26T11:58:24.445Z", "tokens": "required", "hop": 2, "app": "node-ready", "node": "n6", "result": "True"}
+{"t": "2026-12-26T12:13:56.181Z", "tokens": "required", "hop": 1, "app": "neighbor", "node": "n5", "run": 1, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:13:56.191Z", "tokens": "required", "hop": 1, "app": "neighbor", "node": "n3", "run": 1, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:13:56.222Z", "tokens": "required", "hop": 1, "app": "neighbor", "node": "n4", "run": 1, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:14:03.373Z", "tokens": "required", "hop": 1, "app": "neighbor", "node": "n3", "run": 2, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:14:03.389Z", "tokens": "required", "hop": 1, "app": "neighbor", "node": "n5", "run": 2, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:14:03.423Z", "tokens": "required", "hop": 1, "app": "neighbor", "node": "n4", "run": 2, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:14:10.559Z", "tokens": "required", "hop": 1, "app": "neighbor", "node": "n5", "run": 3, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:14:10.582Z", "tokens": "required", "hop": 1, "app": "neighbor", "node": "n3", "run": 3, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:14:10.588Z", "tokens": "required", "hop": 1, "app": "neighbor", "node": "n4", "run": 3, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:14:17.722Z", "tokens": "required", "hop": 1, "app": "neighbor", "node": "n5", "run": 4, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:14:17.774Z", "tokens": "required", "hop": 1, "app": "neighbor", "node": "n3", "run": 4, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:14:17.777Z", "tokens": "required", "hop": 1, "app": "neighbor", "node": "n4", "run": 4, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:14:24.918Z", "tokens": "required", "hop": 1, "app": "neighbor", "node": "n3", "run": 5, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:14:24.924Z", "tokens": "required", "hop": 1, "app": "neighbor", "node": "n5", "run": 5, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:14:25.019Z", "tokens": "required", "hop": 1, "app": "neighbor", "node": "n4", "run": 5, "imdsv2": "no-answer", "imdsv1": 401, "role": null, "read": "node", "s3": "NoCredentialsError"}

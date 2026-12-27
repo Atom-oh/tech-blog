@@ -1,0 +1,90 @@
+# 시험 파드. 노드마다 하나씩 뜬다. ${BUCKET}과 ${REGION}은 envsubst로 채운다
+# 파드 이름에서 마지막 하이픈 앞이 같으면 VPC CNI가 네트워크 정책을 함께 적용하므로 이름을 모두 다르게 지었다
+apiVersion: v1
+kind: Namespace
+metadata: {name: shop}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: other}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: podid, namespace: shop}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: irsa, namespace: shop, annotations: {eks.amazonaws.com/role-arn: "arn:aws:iam::${ACCOUNT}:role/re-28-app-irsa"}}
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: {name: plain, namespace: shop}
+spec:
+  selector: {matchLabels: {app: plain}}
+  template:
+    metadata: {labels: {app: plain}}
+    spec:
+      terminationGracePeriodSeconds: 0
+      containers:
+      - {name: app, image: "public.ecr.aws/lambda/python:3.13", command: [sleep, infinity], volumeMounts: [{name: probe, mountPath: /probe}],
+         env: [{name: BUCKET, value: "${BUCKET}"}, {name: AWS_DEFAULT_REGION, value: "${REGION}"}, {name: AWS_METADATA_SERVICE_TIMEOUT, value: "2"}]}
+      volumes: [{name: probe, configMap: {name: probe}}]
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: {name: hostnet, namespace: shop}
+spec:
+  selector: {matchLabels: {app: hostnet}}
+  template:
+    metadata: {labels: {app: hostnet}}
+    spec:
+      hostNetwork: true
+      terminationGracePeriodSeconds: 0
+      containers:
+      - {name: app, image: "public.ecr.aws/lambda/python:3.13", command: [sleep, infinity], volumeMounts: [{name: probe, mountPath: /probe}],
+         env: [{name: BUCKET, value: "${BUCKET}"}, {name: AWS_DEFAULT_REGION, value: "${REGION}"}, {name: AWS_METADATA_SERVICE_TIMEOUT, value: "2"}]}
+      volumes: [{name: probe, configMap: {name: probe}}]
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: {name: withpodid, namespace: shop}
+spec:
+  selector: {matchLabels: {app: withpodid}}
+  template:
+    metadata: {labels: {app: withpodid}}
+    spec:
+      serviceAccountName: podid
+      terminationGracePeriodSeconds: 0
+      containers:
+      - {name: app, image: "public.ecr.aws/lambda/python:3.13", command: [sleep, infinity], volumeMounts: [{name: probe, mountPath: /probe}],
+         env: [{name: BUCKET, value: "${BUCKET}"}, {name: AWS_DEFAULT_REGION, value: "${REGION}"}, {name: AWS_METADATA_SERVICE_TIMEOUT, value: "2"}]}
+      volumes: [{name: probe, configMap: {name: probe}}]
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: {name: withirsa, namespace: shop}
+spec:
+  selector: {matchLabels: {app: withirsa}}
+  template:
+    metadata: {labels: {app: withirsa}}
+    spec:
+      serviceAccountName: irsa
+      terminationGracePeriodSeconds: 0
+      containers:
+      - {name: app, image: "public.ecr.aws/lambda/python:3.13", command: [sleep, infinity], volumeMounts: [{name: probe, mountPath: /probe}],
+         env: [{name: BUCKET, value: "${BUCKET}"}, {name: AWS_DEFAULT_REGION, value: "${REGION}"}, {name: AWS_METADATA_SERVICE_TIMEOUT, value: "2"}]}
+      volumes: [{name: probe, configMap: {name: probe}}]
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: {name: neighbor, namespace: other}
+spec:
+  selector: {matchLabels: {app: neighbor}}
+  template:
+    metadata: {labels: {app: neighbor}}
+    spec:
+      terminationGracePeriodSeconds: 0
+      containers:
+      - {name: app, image: "public.ecr.aws/lambda/python:3.13", command: [sleep, infinity], volumeMounts: [{name: probe, mountPath: /probe}],
+         env: [{name: BUCKET, value: "${BUCKET}"}, {name: AWS_DEFAULT_REGION, value: "${REGION}"}, {name: AWS_METADATA_SERVICE_TIMEOUT, value: "2"}]}
+      volumes: [{name: probe, configMap: {name: probe}}]

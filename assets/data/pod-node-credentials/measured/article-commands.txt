@@ -1,0 +1,54 @@
+## 본문 명령을 그대로 실행한 결과. 2026-12-26T17:56:11Z부터. 노드를 정하는 옵션만 더했다
+$ kubectl run imds-check (hop limit 2)
+arn:aws:sts::111122223333:assumed-role/re-28-node/i-EXAMPLE
+$ kubectl apply NetworkPolicy block-imds (본문의 YAML)
+networkpolicy.networking.k8s.io/block-imds created
+$ kubectl run imds-check -n shop (정책이 걸리기 전의 틈을 피하려고 10초 뒤에 물음)
+aws: [ERROR]: An error occurred (NoCredentials): Unable to locate credentials. You can configure credentials by running "aws login".
+networkpolicy.networking.k8s.io "block-imds" deleted from shop namespace
+$ kubectl apply --dry-run=server ClusterNetworkPolicy
+clusternetworkpolicy.networking.k8s.aws/block-imds created (server dry run)
+$ aws ec2 modify-instance-metadata-options --http-tokens required --http-put-response-hop-limit 1
+required	1
+$ kubectl run imds-check (hop limit 1)
+aws: [ERROR]: An error occurred (NoCredentials): Unable to locate credentials. You can configure credentials by running "aws login".
+$ aws ec2 create-launch-template-version
+[
+    "re-28-hop2",
+    2,
+    {
+        "HttpTokens": "required",
+        "HttpPutResponseHopLimit": 1
+    }
+]
+$ kubectl apply ClusterNetworkPolicy block-imds (본문의 YAML)
+clusternetworkpolicy.networking.k8s.aws/block-imds created
+aws: [ERROR]: An error occurred (NoCredentials): Unable to locate credentials. You can configure credentials by running "aws login".
+Error
+clusternetworkpolicy.networking.k8s.aws "block-imds" deleted
+$ aws eks update-nodegroup-version (2026-12-26T19:13:24Z)
+VersionUpdate	InProgress
+노드 교체가 끝남 (2026-12-26T19:33:10Z)
+$ python3 check-imds.py re-28-lab --kubectl
+지금 켜져 있는 노드
+  막힘  i-EXAMPLE  re-28-hop2  IMDSv2 필수, hop limit 1
+  막힘  i-EXAMPLE  re-28-hop2  IMDSv2 필수, hop limit 1
+  막힘  i-EXAMPLE  re-28-hop2  IMDSv2 필수, hop limit 1
+  막힘  i-EXAMPLE  re-28-hop2  IMDSv2 필수, hop limit 1
+  막힘  i-EXAMPLE  re-28-hop2  IMDSv2 필수, hop limit 1
+  막힘  i-EXAMPLE  re-28-hop2  IMDSv2 필수, hop limit 1
+  막힘  i-EXAMPLE  re-28-hop2  IMDSv2 필수, hop limit 1
+앞으로 켤 노드(관리형 노드 그룹의 시작 템플릿)
+  막힘  re-28-hop2  IMDSv2 필수, hop limit 1  노드 역할 re-28-node
+hostNetwork 파드(설정과 상관없이 메타데이터에 닿는다)
+  amazon-guardduty/aws-guardduty-agent
+  kube-system/aws-node
+  kube-system/eks-pod-identity-agent
+  kube-system/kube-proxy
+VPC CNI의 네트워크 정책 기능: 켜짐
+요약: 막힘 8 · 열림 0 · 모름 0
+exit 0
+## 노드 7대 교체 확인 뒤 (2026-12-26T19:33:07Z), 노드를 정하는 옵션 없이
+$ kubectl run imds-check
+aws: [ERROR]: An error occurred (NoCredentials): Unable to locate credentials. You can configure credentials by running "aws login".
+pod default/imds-check terminated (Error)

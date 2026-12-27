@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 446" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>끊은 뒤 정상 노드의 기능이 돌아온 때</title><desc>노드 역할의 세션을 끊은 뒤 기능별 회복. 재부팅은 재부팅한 때부터, 나머지는 끊은 때부터 센 시간. 그대로 둠: 노드 상태 Ready 계속 정상, IRSA 앱 버킷 읽기 계속 정상, 새 파드 IP 받기 22분 뒤, Pod Identity 앱 버킷 읽기 60분 뒤, 이미지 받기 로그인해 둔 저장소 4.3시간 뒤. 프로파일 재연결: 노드 상태 Ready 계속 정상, IRSA 앱 버킷 읽기 계속 정상, 새 파드 IP 받기 24분 뒤, Pod Identity 앱 버킷 읽기 60분 뒤, 이미지 받기 로그인해 둔 저장소 4.3시간 뒤. 시스템 파드 재시작: 노드 상태 Ready 계속 정상, IRSA 앱 버킷 읽기 계속 정상, 새 파드 IP 받기 재지 않음, Pod Identity 앱 버킷 읽기 4.4시간 뒤, 이미지 받기 로그인해 둔 저장소 4.3시간 뒤. 재부팅: 노드 상태 Ready 계속 정상, IRSA 앱 버킷 읽기 계속 정상, 새 파드 IP 받기 3분 안에, Pod Identity 앱 버킷 읽기 1분 안에, 이미지 받기 로그인해 둔 저장소 1분 안에. 새 노드: 노드 상태 Ready 정상, IRSA 앱 버킷 읽기 정상, 새 파드 IP 받기 정상, Pod Identity 앱 버킷 읽기 정상, 이미지 받기 로그인해 둔 저장소 정상.</desc><rect width="960" height="446" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">끊은 뒤 정상 노드의 기능이 돌아온 때</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">시간은 끊은 때부터. 재부팅만 재부팅한 때부터</text>
+<text x="300.0" y="106.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">그대로 둠</text>
+<rect x="232.0" y="122.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="300.0" y="156.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">계속 정상</text>
+<rect x="232.0" y="184.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="300.0" y="218.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">계속 정상</text>
+<rect x="232.0" y="246.0" width="136.0" height="54.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="1.5"/>
+<text x="300.0" y="280.0" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">22분 뒤</text>
+<rect x="232.0" y="308.0" width="136.0" height="54.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="1.5"/>
+<text x="300.0" y="342.0" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">60분 뒤</text>
+<rect x="232.0" y="370.0" width="136.0" height="54.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="300.0" y="404.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">4.3시간 뒤</text>
+<text x="442.0" y="106.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">프로파일 재연결</text>
+<rect x="374.0" y="122.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="442.0" y="156.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">계속 정상</text>
+<rect x="374.0" y="184.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="442.0" y="218.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">계속 정상</text>
+<rect x="374.0" y="246.0" width="136.0" height="54.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="1.5"/>
+<text x="442.0" y="280.0" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">24분 뒤</text>
+<rect x="374.0" y="308.0" width="136.0" height="54.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="1.5"/>
+<text x="442.0" y="342.0" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">60분 뒤</text>
+<rect x="374.0" y="370.0" width="136.0" height="54.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="442.0" y="404.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">4.3시간 뒤</text>
+<text x="584.0" y="106.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">시스템 파드 재시작</text>
+<rect x="516.0" y="122.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="584.0" y="156.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">계속 정상</text>
+<rect x="516.0" y="184.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="584.0" y="218.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">계속 정상</text>
+<rect x="516.0" y="246.0" width="136.0" height="54.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="1.5"/>
+<text x="584.0" y="280.0" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">재지 않음</text>
+<rect x="516.0" y="308.0" width="136.0" height="54.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="584.0" y="342.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">4.4시간 뒤</text>
+<rect x="516.0" y="370.0" width="136.0" height="54.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="584.0" y="404.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">4.3시간 뒤</text>
+<text x="726.0" y="106.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">재부팅</text>
+<rect x="658.0" y="122.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="726.0" y="156.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">계속 정상</text>
+<rect x="658.0" y="184.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="726.0" y="218.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">계속 정상</text>
+<rect x="658.0" y="246.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="726.0" y="280.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">3분 안에</text>
+<rect x="658.0" y="308.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="726.0" y="342.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">1분 안에</text>
+<rect x="658.0" y="370.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="726.0" y="404.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">1분 안에</text>
+<text x="868.0" y="106.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">새 노드</text>
+<rect x="800.0" y="122.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="868.0" y="156.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="800.0" y="184.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="868.0" y="218.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="800.0" y="246.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="868.0" y="280.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="800.0" y="308.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="868.0" y="342.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="800.0" y="370.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="868.0" y="404.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<text x="28.0" y="146.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">노드 상태</text>
+<text x="28.0" y="167.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">Ready</text>
+<text x="28.0" y="208.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">IRSA 앱</text>
+<text x="28.0" y="229.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">버킷 읽기</text>
+<text x="28.0" y="270.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">새 파드</text>
+<text x="28.0" y="291.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">IP 받기</text>
+<text x="28.0" y="332.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">Pod Identity 앱</text>
+<text x="28.0" y="353.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">버킷 읽기</text>
+<text x="28.0" y="394.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">이미지 받기</text>
+<text x="28.0" y="415.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">로그인해 둔 저장소</text>
+</svg>

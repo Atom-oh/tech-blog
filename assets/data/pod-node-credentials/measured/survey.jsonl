@@ -1,0 +1,3 @@
+{"group":"re-28-survey-eksctl","tokens":"required","hop":2,"endpoint":"enabled","ipv6":"disabled"}
+{"group":"re-28-survey-plain","tokens":"required","hop":1,"endpoint":"enabled","ipv6":"disabled"}
+{"group":"re-28-survey-template","tokens":"required","hop":1,"endpoint":"enabled","ipv6":"disabled"}

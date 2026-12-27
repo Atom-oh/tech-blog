@@ -1,0 +1,17 @@
+지금 켜져 있는 노드
+  열림  i-EXAMPLE  re-28-hop2  hop limit 2
+  열림  i-EXAMPLE  re-28-hop2  hop limit 2
+  열림  i-EXAMPLE  re-28-hop2  hop limit 2
+  열림  i-EXAMPLE  re-28-hop2  hop limit 2
+  열림  i-EXAMPLE  re-28-hop2  hop limit 2
+  열림  i-EXAMPLE  re-28-hop2  hop limit 2
+앞으로 켤 노드(관리형 노드 그룹의 시작 템플릿)
+  열림  re-28-hop2  hop limit 2  노드 역할 re-28-node
+hostNetwork 파드(설정과 상관없이 메타데이터에 닿는다)
+  amazon-guardduty/aws-guardduty-agent
+  kube-system/aws-node
+  kube-system/eks-pod-identity-agent
+  kube-system/kube-proxy
+VPC CNI의 네트워크 정책 기능: 켜짐
+요약: 막힘 0 · 열림 7 · 모름 0
+exit 10

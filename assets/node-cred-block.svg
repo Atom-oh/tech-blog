@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>막는 방법마다 달라지는 것</title><desc>막기 전과 막는 방법 네 가지의 비교. 그대로(hop limit 2): 메타데이터에 닿는 파드는 일반 파드(정책을 건 네임스페이스), 일반 파드(다른 네임스페이스), hostNetwork 파드. hop limit 1(노드 설정): 메타데이터에 닿는 파드는 hostNetwork 파드. NetworkPolicy(주소 하나만): 메타데이터에 닿는 파드는 일반 파드(다른 네임스페이스), hostNetwork 파드. NetworkPolicy(169.254 전체): 메타데이터에 닿는 파드는 일반 파드(다른 네임스페이스), hostNetwork 파드, 고장 난 기능은 Pod Identity 앱. ClusterNetworkPolicy: 메타데이터에 닿는 파드는 hostNetwork 파드.</desc><rect width="960" height="540" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">막는 방법마다 달라지는 것</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">위 세 줄은 메타데이터에 닿는지, 아래 세 줄은 정상 기능이 계속 되는지</text>
+<text x="300.0" y="104.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">그대로</text>
+<text x="300.0" y="125.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">hop limit 2</text>
+<rect x="232.0" y="140.0" width="136.0" height="54.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="300.0" y="174.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="232.0" y="202.0" width="136.0" height="54.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="300.0" y="236.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="232.0" y="264.0" width="136.0" height="54.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="300.0" y="298.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="232.0" y="340.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="300.0" y="374.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="232.0" y="402.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="300.0" y="436.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="232.0" y="464.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="300.0" y="498.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<text x="442.0" y="104.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">hop limit 1</text>
+<text x="442.0" y="125.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">노드 설정</text>
+<rect x="374.0" y="140.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="442.0" y="174.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">막힘</text>
+<rect x="374.0" y="202.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="442.0" y="236.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">막힘</text>
+<rect x="374.0" y="264.0" width="136.0" height="54.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="442.0" y="298.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="374.0" y="340.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="442.0" y="374.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="374.0" y="402.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="442.0" y="436.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="374.0" y="464.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="442.0" y="498.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<text x="584.0" y="104.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">NetworkPolicy</text>
+<text x="584.0" y="125.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">주소 하나만</text>
+<rect x="516.0" y="140.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="584.0" y="174.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">막힘</text>
+<rect x="516.0" y="202.0" width="136.0" height="54.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="584.0" y="236.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="516.0" y="264.0" width="136.0" height="54.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="584.0" y="298.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="516.0" y="340.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="584.0" y="374.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="516.0" y="402.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="584.0" y="436.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="516.0" y="464.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="584.0" y="498.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<text x="726.0" y="104.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">NetworkPolicy</text>
+<text x="726.0" y="125.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">169.254 전체</text>
+<rect x="658.0" y="140.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="726.0" y="174.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">막힘</text>
+<rect x="658.0" y="202.0" width="136.0" height="54.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="726.0" y="236.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="658.0" y="264.0" width="136.0" height="54.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="726.0" y="298.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="658.0" y="340.0" width="136.0" height="54.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="726.0" y="374.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">고장</text>
+<rect x="658.0" y="402.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="726.0" y="436.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="658.0" y="464.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="726.0" y="498.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<text x="868.0" y="104.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">ClusterNetwork</text>
+<text x="868.0" y="125.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="middle">Policy</text>
+<rect x="800.0" y="140.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="868.0" y="174.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">막힘</text>
+<rect x="800.0" y="202.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="868.0" y="236.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">막힘</text>
+<rect x="800.0" y="264.0" width="136.0" height="54.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="868.0" y="298.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="800.0" y="340.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="868.0" y="374.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="800.0" y="402.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="868.0" y="436.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="800.0" y="464.0" width="136.0" height="54.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="868.0" y="498.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<text x="28.0" y="164.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">일반 파드</text>
+<text x="28.0" y="185.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">정책을 건 네임스페이스</text>
+<text x="28.0" y="226.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">일반 파드</text>
+<text x="28.0" y="247.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">다른 네임스페이스</text>
+<text x="28.0" y="288.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">hostNetwork 파드</text>
+<text x="28.0" y="309.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">노드의 네트워크를 씀</text>
+<text x="28.0" y="364.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">Pod Identity 앱</text>
+<text x="28.0" y="385.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">버킷 읽기</text>
+<text x="28.0" y="426.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">IRSA 앱</text>
+<text x="28.0" y="447.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">버킷 읽기</text>
+<text x="28.0" y="488.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">노드의 일</text>
+<text x="28.0" y="509.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">새 이미지 받기</text>
+</svg>

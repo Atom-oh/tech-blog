@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>세션을 끊은 뒤에도 통한 호출의 비율</title><desc>노드 역할에 세션 끊기 정책을 붙인 뒤 옛 자격 증명으로 부른 호출이 성공한 비율. 4번, 노드 2대, 30초 묶음. S3 읽기: 처음 30초 81%, 30초~1분 30%, 2분~2분 30초 12%, 5분~5분 30초 5%, 10분~10분 30초 0%. EC2 조회: 처음 30초 93%, 30초~1분 22%, 2분~2분 30초 0%, 5분~5분 30초 0%, 10분~10분 30초 0%.</desc><rect width="360" height="380" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">끊은 뒤에도 통한 호출의 비율</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">0%에 붙어야 다 끊긴 것</text>
+<path d="M16.0 79.0L46.0 79.0" stroke="#a03c1c" stroke-width="3"/>
+<text x="54.0" y="84.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">S3 읽기</text>
+<path d="M142.0 79.0L172.0 79.0" stroke="#2b5d8a" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="180.0" y="84.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">EC2 조회</text>
+<path d="M60.0 324.0L340.0 324.0" stroke="#cfcdc4" stroke-width="1"/><text x="52.0" y="329.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">0%</text>
+<path d="M60.0 214.0L340.0 214.0" stroke="#cfcdc4" stroke-width="1"/><text x="52.0" y="219.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">50%</text>
+<path d="M60.0 104.0L340.0 104.0" stroke="#cfcdc4" stroke-width="1"/><text x="52.0" y="109.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">100%</text>
+<text x="60.0" y="348.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">0분</text>
+<text x="153.3" y="348.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">4분</text>
+<text x="246.7" y="348.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">8분</text>
+<text x="340.0" y="348.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">12분</text>
+<path d="M65.8 145.7L77.5 258.6L89.2 284.2L100.8 298.7L112.5 296.7L124.2 300.0L135.8 302.5L147.5 307.0L159.2 312.5L170.8 308.7L182.5 314.0L194.2 317.9L205.8 319.1L217.5 319.6L229.2 318.6L240.8 321.3L252.5 321.5L264.2 322.8L275.8 322.8L287.5 322.8L299.2 324.0L310.8 324.0L322.5 324.0L334.2 324.0" fill="none" stroke="#a03c1c" stroke-width="3"/>
+<circle cx="65.8" cy="145.7" r="3.5" fill="#a03c1c"/>
+<circle cx="77.5" cy="258.6" r="3.5" fill="#a03c1c"/>
+<circle cx="89.2" cy="284.2" r="3.5" fill="#a03c1c"/>
+<circle cx="100.8" cy="298.7" r="3.5" fill="#a03c1c"/>
+<circle cx="112.5" cy="296.7" r="3.5" fill="#a03c1c"/>
+<circle cx="124.2" cy="300.0" r="3.5" fill="#a03c1c"/>
+<circle cx="135.8" cy="302.5" r="3.5" fill="#a03c1c"/>
+<circle cx="147.5" cy="307.0" r="3.5" fill="#a03c1c"/>
+<circle cx="159.2" cy="312.5" r="3.5" fill="#a03c1c"/>
+<circle cx="170.8" cy="308.7" r="3.5" fill="#a03c1c"/>
+<circle cx="182.5" cy="314.0" r="3.5" fill="#a03c1c"/>
+<circle cx="194.2" cy="317.9" r="3.5" fill="#a03c1c"/>
+<circle cx="205.8" cy="319.1" r="3.5" fill="#a03c1c"/>
+<circle cx="217.5" cy="319.6" r="3.5" fill="#a03c1c"/>
+<circle cx="229.2" cy="318.6" r="3.5" fill="#a03c1c"/>
+<circle cx="240.8" cy="321.3" r="3.5" fill="#a03c1c"/>
+<circle cx="252.5" cy="321.5" r="3.5" fill="#a03c1c"/>
+<circle cx="264.2" cy="322.8" r="3.5" fill="#a03c1c"/>
+<circle cx="275.8" cy="322.8" r="3.5" fill="#a03c1c"/>
+<circle cx="287.5" cy="322.8" r="3.5" fill="#a03c1c"/>
+<circle cx="299.2" cy="324.0" r="3.5" fill="#a03c1c"/>
+<circle cx="310.8" cy="324.0" r="3.5" fill="#a03c1c"/>
+<circle cx="322.5" cy="324.0" r="3.5" fill="#a03c1c"/>
+<circle cx="334.2" cy="324.0" r="3.5" fill="#a03c1c"/>
+<path d="M65.8 119.4L77.5 274.8L89.2 299.2L100.8 324.0L112.5 324.0L124.2 324.0L135.8 324.0L147.5 324.0L159.2 324.0L170.8 324.0L182.5 324.0L194.2 324.0L205.8 324.0L217.5 324.0L229.2 324.0L240.8 324.0L252.5 324.0L264.2 324.0L275.8 324.0L287.5 324.0L299.2 324.0L310.8 324.0L322.5 324.0L334.2 324.0" fill="none" stroke="#2b5d8a" stroke-width="3" stroke-dasharray="7 5"/>
+<circle cx="65.8" cy="119.4" r="3.5" fill="#2b5d8a"/>
+<circle cx="77.5" cy="274.8" r="3.5" fill="#2b5d8a"/>
+<circle cx="89.2" cy="299.2" r="3.5" fill="#2b5d8a"/>
+<circle cx="100.8" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="112.5" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="124.2" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="135.8" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="147.5" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="159.2" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="170.8" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="182.5" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="194.2" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="205.8" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="217.5" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="229.2" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="240.8" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="252.5" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="264.2" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="275.8" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="287.5" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="299.2" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="310.8" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="322.5" cy="324.0" r="3.5" fill="#2b5d8a"/>
+<circle cx="334.2" cy="324.0" r="3.5" fill="#2b5d8a"/>
+</svg>
