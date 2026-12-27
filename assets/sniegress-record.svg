@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 412" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>조회 한 번이 바꾸는 판정</title><desc>SNI는 example.com, 목적지는 www.howsmyssl.com의 IP 34.71.45.200인 같은 연결. 조회 기록에 이 IP가 없을 때는 정책 검증과 이름별 규칙이 모두 막는다. VPC의 누군가 www.howsmyssl.com을 조회하면 기록에 한 줄이 생긴다. 정책 검증은 기록에 있는 IP라 통과시키고, 이름별 규칙은 example.com으로 조회된 IP가 아니라 막는다.</desc><rect width="960" height="412" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">조회 한 번이 바꾸는 판정</text>
+<text x="28.0" y="69.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">같은 연결: SNI example.com → 34.71.45.200 (www.howsmyssl.com의 서버)</text>
+<rect x="28.0" y="88.0" width="442.0" height="304.0" rx="10" fill="#ffffff" stroke="#cfcdc4" stroke-width="2"/>
+<text x="46.0" y="118.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">1. 아무도 조회하지 않음</text>
+<text x="46.0" y="146.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="start">조회된 IP 기록</text>
+<rect x="46.0" y="156.0" width="406.0" height="74.0" rx="10" fill="#f7edcf" stroke="none" stroke-width="2"/>
+<text x="60.0" y="183.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Noto Sans Mono CJK KR', monospace">example.com</text>
+<text x="438.0" y="183.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Noto Sans Mono CJK KR', monospace">104.20.23.154</text>
+<text x="144.0" y="258.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">정책 검증</text>
+<text x="144.0" y="280.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">기록에 있나?</text>
+<rect x="46.0" y="294.0" width="196.0" height="80.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="144.0" y="329.4" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="144.0" y="351.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">기록에 없는 IP</text>
+<text x="354.0" y="258.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">이름별 규칙</text>
+<text x="354.0" y="280.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">그 이름으로 있나?</text>
+<rect x="256.0" y="294.0" width="196.0" height="80.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="354.0" y="329.4" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="354.0" y="351.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">기록에 없는 IP</text>
+<rect x="490.0" y="88.0" width="442.0" height="304.0" rx="10" fill="#ffffff" stroke="#cfcdc4" stroke-width="2"/>
+<text x="508.0" y="118.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">2. 누군가 진짜 이름을 조회함</text>
+<text x="508.0" y="146.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="start">조회된 IP 기록</text>
+<rect x="508.0" y="156.0" width="406.0" height="74.0" rx="10" fill="#f7edcf" stroke="none" stroke-width="2"/>
+<text x="522.0" y="183.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Noto Sans Mono CJK KR', monospace">example.com</text>
+<text x="900.0" y="183.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Noto Sans Mono CJK KR', monospace">104.20.23.154</text>
+<text x="522.0" y="213.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="start" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Noto Sans Mono CJK KR', monospace">www.howsmyssl.com</text>
+<text x="900.0" y="213.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Noto Sans Mono CJK KR', monospace">34.71.45.200</text>
+<text x="606.0" y="258.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">정책 검증</text>
+<text x="606.0" y="280.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">기록에 있나?</text>
+<rect x="508.0" y="294.0" width="196.0" height="80.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="606.0" y="329.4" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">통과 · 샘</text>
+<text x="606.0" y="351.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">기록에 있는 IP</text>
+<text x="816.0" y="258.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">이름별 규칙</text>
+<text x="816.0" y="280.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">그 이름으로 있나?</text>
+<rect x="718.0" y="294.0" width="196.0" height="80.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="816.0" y="329.4" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">막음</text>
+<text x="816.0" y="351.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">example.com의 IP가 아님</text>
+</svg>

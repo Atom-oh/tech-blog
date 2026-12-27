@@ -1,0 +1,4 @@
+DnsUnresolvedFlows 724.0
+DnsResolvedFlows 5653.0
+DnsResolutionErrorFlows 0.0
+DnsAzUnavailableFlows 0.0

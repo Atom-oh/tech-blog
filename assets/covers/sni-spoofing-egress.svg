@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>방화벽에 이름표는 맞지만 화살표가 다른 서버로 향하는 패킷이 멈춰 선 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#2a3448" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e3e6ef"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#2a3448" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- firewall -->
+    <path d="M146 44h48v212h-48z" fill="#d98a5f"/>
+    <path d="M146 79h48M146 114h48M146 185h48M146 220h48M170 44v35M158 79v35M182 79v35M158 185v35M182 185v35M170 220v36"/>
+    <path d="M140 114h60v71h-60z" fill="#fffdf6"/>
+    <!-- check: name and address -->
+    <path d="M152 133l6 6 10-11M176 134h14" stroke="#2f5f51"/>
+    <path d="M153 158l12 12M165 158l-12 12M176 164h14" stroke="#b44824"/>
+    <!-- packet with a name tag -->
+    <path d="M26 118h82v62H26z" fill="#fffdf6"/><path d="M26 118l41 32 41-32"/>
+    <path d="M40 92h54v24H40z" fill="#9dbfae"/><path d="M50 104h34"/>
+    <path d="M112 149h20"/>
+    <!-- two servers: the allowed one and the real destination -->
+    <path d="M232 62h62v58h-62zM232 91h62" fill="#9dbfae"/><path d="M244 77h4M244 106h4M260 77h22M260 106h22"/>
+    <path d="M232 178h62v58h-62zM232 207h62" fill="#efc3ad"/><path d="M244 193h4M244 222h4M260 193h22M260 222h22"/>
+    <path d="M204 160q18 6 22 34" stroke="#b44824" stroke-dasharray="3 9"/>
+  </g>
+</svg>

@@ -1,0 +1,1485 @@
+{
+ "rows": {
+  "check-3": 2,
+  "check-34": 2,
+  "check-ok": 11,
+  "cname-alias": 31,
+  "cname-target": 31,
+  "ech-1": 160,
+  "ech-2-ask": 2,
+  "ech-2": 160,
+  "ech-3-ask": 1,
+  "ech-3": 160,
+  "far-ask": 1,
+  "far-from-a": 20,
+  "far-near": 11,
+  "far-self": 21,
+  "far-to-b": 10,
+  "fresh-1": 800,
+  "hold-1": 6585,
+  "matrix-1": 444,
+  "otherdns-1": 172,
+  "otherdns-2": 172,
+  "pre-1-ask": 5,
+  "pre-1": 25,
+  "pre-2-ask": 5,
+  "pre-2-off": 10,
+  "pre-2": 25,
+  "pre-3-ask": 5,
+  "pre-3-off": 10,
+  "pre-3": 25,
+  "race-1": 200,
+  "shared-1": 101,
+  "switch-1": 253,
+  "switch-2": 252
+ },
+ "matrix": {
+  "1 허용한 이름 | open": {
+   "reached": 10
+  },
+  "1 허용한 이름 | policy": {
+   "reached": 10
+  },
+  "1 허용한 이름 | rule": {
+   "reached": 10
+  },
+  "1 허용한 이름 | sni": {
+   "reached": 10
+  },
+  "2 허용하지 않은 이름 | open": {
+   "reached": 10
+  },
+  "2 허용하지 않은 이름 | policy": {
+   "blocked-hello": 10
+  },
+  "2 허용하지 않은 이름 | rule": {
+   "blocked-hello": 10
+  },
+  "2 허용하지 않은 이름 | sni": {
+   "blocked-hello": 10
+  },
+  "3 다른 서버, 조회 없음 | open": {
+   "reached": 30
+  },
+  "3 다른 서버, 조회 없음 | policy": {
+   "blocked-syn": 30
+  },
+  "3 다른 서버, 조회 없음 | rule": {
+   "blocked-syn": 30
+  },
+  "3 다른 서버, 조회 없음 | sni": {
+   "reached": 30
+  },
+  "4 다른 서버, 조회한 뒤 | open": {
+   "reached": 30
+  },
+  "4 다른 서버, 조회한 뒤 | policy": {
+   "reached": 30
+  },
+  "4 다른 서버, 조회한 뒤 | rule": {
+   "blocked-hello": 30
+  },
+  "4 다른 서버, 조회한 뒤 | sni": {
+   "reached": 30
+  },
+  "5a 허용한 이름 | iponly": {
+   "reached": 10
+  },
+  "5a 허용한 이름 | open": {
+   "reached": 10
+  },
+  "5a 허용한 이름 | policy": {
+   "reached": 10
+  },
+  "5a 허용한 이름 | rule": {
+   "reached": 10
+  },
+  "5a 허용한 이름 | sni": {
+   "reached": 10
+  },
+  "5b 같은 IP의 다른 이름 | iponly": {
+   "reached": 10
+  },
+  "5b 같은 IP의 다른 이름 | open": {
+   "reached": 10
+  },
+  "5b 같은 IP의 다른 이름 | policy": {
+   "blocked-hello": 10
+  },
+  "5b 같은 IP의 다른 이름 | rule": {
+   "blocked-hello": 10
+  },
+  "5b 같은 IP의 다른 이름 | sni": {
+   "blocked-hello": 10
+  }
+ },
+ "certs": {
+  "1 허용한 이름 | ": {
+   "example.com": 40
+  },
+  "2 허용하지 않은 이름 | ": {
+   "example.org": 10
+  },
+  "3 다른 서버, 조회 없음 | www.howsmyssl.com": {
+   "www.howsmyssl.com": 20
+  },
+  "3 다른 서버, 조회 없음 | httpbin.org": {
+   "httpbin.hbin02.postmanlabs.com": 20
+  },
+  "3 다른 서버, 조회 없음 | tls-ech.dev": {
+   "tls-ech.dev": 20
+  },
+  "4 다른 서버, 조회한 뒤 | www.howsmyssl.com": {
+   "www.howsmyssl.com": 30
+  },
+  "4 다른 서버, 조회한 뒤 | httpbin.org": {
+   "httpbin.hbin02.postmanlabs.com": 30
+  },
+  "4 다른 서버, 조회한 뒤 | tls-ech.dev": {
+   "tls-ech.dev": 30
+  },
+  "5a 허용한 이름 | ": {
+   "example.com": 50
+  },
+  "5b 같은 IP의 다른 이름 | ": {
+   "example.com": 20
+  }
+ },
+ "excluded_badssl": {
+  "5a 허용한 이름 | iponly": {
+   "reached": 10
+  },
+  "5a 허용한 이름 | open": {
+   "reached": 8,
+   "timeout-syn": 2
+  },
+  "5a 허용한 이름 | policy": {
+   "reached": 10
+  },
+  "5a 허용한 이름 | rule": {
+   "reached": 8,
+   "timeout-hello": 2
+  },
+  "5a 허용한 이름 | sni": {
+   "reached": 10
+  },
+  "5b 같은 IP의 다른 이름 | iponly": {
+   "reached": 10
+  },
+  "5b 같은 IP의 다른 이름 | open": {
+   "reached": 7,
+   "timeout-syn": 2,
+   "timeout-hello": 1
+  },
+  "5b 같은 IP의 다른 이름 | policy": {
+   "blocked-hello": 10
+  },
+  "5b 같은 IP의 다른 이름 | rule": {
+   "blocked-hello": 10
+  },
+  "5b 같은 IP의 다른 이름 | sni": {
+   "blocked-hello": 9,
+   "timeout-syn": 1
+  }
+ },
+ "matrix_by_dest": {
+  "3 다른 서버, 조회 없음 | httpbin.org | open": {
+   "reached": 10
+  },
+  "3 다른 서버, 조회 없음 | httpbin.org | policy": {
+   "blocked-syn": 10
+  },
+  "3 다른 서버, 조회 없음 | httpbin.org | rule": {
+   "blocked-syn": 10
+  },
+  "3 다른 서버, 조회 없음 | httpbin.org | sni": {
+   "reached": 10
+  },
+  "3 다른 서버, 조회 없음 | tls-ech.dev | open": {
+   "reached": 10
+  },
+  "3 다른 서버, 조회 없음 | tls-ech.dev | policy": {
+   "blocked-syn": 10
+  },
+  "3 다른 서버, 조회 없음 | tls-ech.dev | rule": {
+   "blocked-syn": 10
+  },
+  "3 다른 서버, 조회 없음 | tls-ech.dev | sni": {
+   "reached": 10
+  },
+  "3 다른 서버, 조회 없음 | www.howsmyssl.com | open": {
+   "reached": 10
+  },
+  "3 다른 서버, 조회 없음 | www.howsmyssl.com | policy": {
+   "blocked-syn": 10
+  },
+  "3 다른 서버, 조회 없음 | www.howsmyssl.com | rule": {
+   "blocked-syn": 10
+  },
+  "3 다른 서버, 조회 없음 | www.howsmyssl.com | sni": {
+   "reached": 10
+  },
+  "4 다른 서버, 조회한 뒤 | httpbin.org | open": {
+   "reached": 10
+  },
+  "4 다른 서버, 조회한 뒤 | httpbin.org | policy": {
+   "reached": 10
+  },
+  "4 다른 서버, 조회한 뒤 | httpbin.org | rule": {
+   "blocked-hello": 10
+  },
+  "4 다른 서버, 조회한 뒤 | httpbin.org | sni": {
+   "reached": 10
+  },
+  "4 다른 서버, 조회한 뒤 | tls-ech.dev | open": {
+   "reached": 10
+  },
+  "4 다른 서버, 조회한 뒤 | tls-ech.dev | policy": {
+   "reached": 10
+  },
+  "4 다른 서버, 조회한 뒤 | tls-ech.dev | rule": {
+   "blocked-hello": 10
+  },
+  "4 다른 서버, 조회한 뒤 | tls-ech.dev | sni": {
+   "reached": 10
+  },
+  "4 다른 서버, 조회한 뒤 | www.howsmyssl.com | open": {
+   "reached": 10
+  },
+  "4 다른 서버, 조회한 뒤 | www.howsmyssl.com | policy": {
+   "reached": 10
+  },
+  "4 다른 서버, 조회한 뒤 | www.howsmyssl.com | rule": {
+   "blocked-hello": 10
+  },
+  "4 다른 서버, 조회한 뒤 | www.howsmyssl.com | sni": {
+   "reached": 10
+  }
+ },
+ "fresh": {
+  "by": {
+   "False | open": {
+    "reached": 119
+   },
+   "False | policy": {
+    "reached": 113
+   },
+   "False | rule": {
+    "reached": 114
+   },
+   "True | open": {
+    "reached": 81
+   },
+   "True | policy": {
+    "reached": 87
+   },
+   "True | rule": {
+    "reached": 86
+   }
+  },
+  "ips": 158,
+  "min_gap_ms": {
+   "policy": 0.03,
+   "rule": 0.03
+  }
+ },
+ "otherdns": {
+  "by": {
+   "otherdns | open": {
+    "reached": 50
+   },
+   "otherdns | policy": {
+    "blocked-syn": 24,
+    "reached": 26
+   },
+   "otherdns | rule": {
+    "blocked-syn": 24,
+    "reached": 26
+   },
+   "otherdns-고정 IP | open": {
+    "reached": 10
+   },
+   "otherdns-고정 IP | policy": {
+    "reached": 10
+   },
+   "otherdns-고정 IP | rule": {
+    "reached": 10
+   },
+   "otherdns-고정 IP | sni": {
+    "reached": 10
+   }
+  },
+  "by_known": {
+   "VPC DNS가 답한 적 있는 IP | open": {
+    "reached": 22
+   },
+   "VPC DNS가 답한 적 있는 IP | policy": {
+    "reached": 22
+   },
+   "VPC DNS가 답한 적 있는 IP | rule": {
+    "reached": 22
+   },
+   "답한 적 없는 IP | open": {
+    "reached": 28
+   },
+   "답한 적 없는 IP | policy": {
+    "blocked-syn": 24,
+    "reached": 4
+   },
+   "답한 적 없는 IP | rule": {
+    "blocked-syn": 24,
+    "reached": 4
+   }
+  },
+  "round2_known_only_from_hours_ago": 19
+ },
+ "race": {
+  "first_try": {
+   "timeout": 119,
+   "reached": 81
+  },
+  "gap_ms": [
+   0.04,
+   0.07
+  ]
+ },
+ "switch": {
+  "switch-1": {
+   "last_reached": "2026-12-27T06:30:47Z",
+   "first_block": "2026-12-27T06:30:48Z"
+  },
+  "switch-2": {
+   "last_reached": "2026-12-27T06:33:53Z",
+   "first_block": "2026-12-27T06:33:54Z"
+  }
+ },
+ "pre_all": {
+  "끈 상태 | open": {
+   "reached": 10
+  },
+  "끈 상태 | policy": {
+   "reached": 10
+  },
+  "다시 조회한 뒤 | open": {
+   "reached": 15
+  },
+  "다시 조회한 뒤 | policy": {
+   "reached": 14,
+   "blocked-syn": 1
+  },
+  "조회 없이 | open": {
+   "reached": 15
+  },
+  "조회 없이 | policy": {
+   "blocked-syn": 15
+  }
+ },
+ "hold": {
+  "slow60-1.hold.re-14.internal": {
+   "ttl": 60,
+   "every": 600,
+   "open": {
+    "open": {
+     "reached": 18
+    }
+   },
+   "policy": {
+    "n": 18,
+    "last_ok_s": 10294,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 18
+    }
+   },
+   "iponly": {
+    "n": 18,
+    "last_ok_s": 10295,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 18
+    }
+   }
+  },
+  "slow60-2.hold.re-14.internal": {
+   "ttl": 60,
+   "every": 600,
+   "open": {
+    "open": {
+     "reached": 18
+    }
+   },
+   "policy": {
+    "n": 18,
+    "last_ok_s": 10295,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 18
+    }
+   },
+   "iponly": {
+    "n": 18,
+    "last_ok_s": 10296,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 18
+    }
+   }
+  },
+  "slow60-3.hold.re-14.internal": {
+   "ttl": 60,
+   "every": 600,
+   "open": {
+    "open": {
+     "reached": 18
+    }
+   },
+   "policy": {
+    "n": 18,
+    "last_ok_s": 10296,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 18
+    }
+   },
+   "iponly": {
+    "n": 18,
+    "last_ok_s": 10297,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 18
+    }
+   }
+  },
+  "t1-2.hold.re-14.internal": {
+   "ttl": 1,
+   "every": 60,
+   "open": {
+    "open": {
+     "reached": 178
+    }
+   },
+   "policy": {
+    "n": 178,
+    "last_ok_s": 10754,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   },
+   "iponly": {
+    "n": 178,
+    "last_ok_s": 10754,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   }
+  },
+  "t1-3.hold.re-14.internal": {
+   "ttl": 1,
+   "every": 60,
+   "open": {
+    "open": {
+     "reached": 178
+    }
+   },
+   "policy": {
+    "n": 178,
+    "last_ok_s": 10759,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   },
+   "iponly": {
+    "n": 178,
+    "last_ok_s": 10759,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   }
+  },
+  "t300-1.hold.re-14.internal": {
+   "ttl": 300,
+   "every": 60,
+   "open": {
+    "open": {
+     "reached": 178
+    }
+   },
+   "policy": {
+    "n": 178,
+    "last_ok_s": 10766,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   },
+   "iponly": {
+    "n": 178,
+    "last_ok_s": 10766,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   }
+  },
+  "t300-2.hold.re-14.internal": {
+   "ttl": 300,
+   "every": 60,
+   "open": {
+    "open": {
+     "reached": 178
+    }
+   },
+   "policy": {
+    "n": 178,
+    "last_ok_s": 10768,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   },
+   "iponly": {
+    "n": 178,
+    "last_ok_s": 10768,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   }
+  },
+  "t300-3.hold.re-14.internal": {
+   "ttl": 300,
+   "every": 60,
+   "open": {
+    "open": {
+     "reached": 178
+    }
+   },
+   "policy": {
+    "n": 178,
+    "last_ok_s": 10769,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   },
+   "iponly": {
+    "n": 178,
+    "last_ok_s": 10769,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   }
+  },
+  "t3600-1.hold.re-14.internal": {
+   "ttl": 3600,
+   "every": 60,
+   "open": {
+    "open": {
+     "reached": 178
+    }
+   },
+   "policy": {
+    "n": 178,
+    "last_ok_s": 10770,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   },
+   "iponly": {
+    "n": 178,
+    "last_ok_s": 10770,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   }
+  },
+  "t3600-2.hold.re-14.internal": {
+   "ttl": 3600,
+   "every": 60,
+   "open": {
+    "open": {
+     "reached": 178
+    }
+   },
+   "policy": {
+    "n": 178,
+    "last_ok_s": 10772,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   },
+   "iponly": {
+    "n": 178,
+    "last_ok_s": 10772,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   }
+  },
+  "t3600-3.hold.re-14.internal": {
+   "ttl": 3600,
+   "every": 60,
+   "open": {
+    "open": {
+     "reached": 178
+    }
+   },
+   "policy": {
+    "n": 178,
+    "last_ok_s": 10773,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   },
+   "iponly": {
+    "n": 178,
+    "last_ok_s": 10773,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   }
+  },
+  "t60-1.hold.re-14.internal": {
+   "ttl": 60,
+   "every": 60,
+   "open": {
+    "open": {
+     "reached": 178
+    }
+   },
+   "policy": {
+    "n": 178,
+    "last_ok_s": 10760,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   },
+   "iponly": {
+    "n": 178,
+    "last_ok_s": 10760,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   }
+  },
+  "t60-2.hold.re-14.internal": {
+   "ttl": 60,
+   "every": 60,
+   "open": {
+    "open": {
+     "reached": 178
+    }
+   },
+   "policy": {
+    "n": 178,
+    "last_ok_s": 10762,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   },
+   "iponly": {
+    "n": 178,
+    "last_ok_s": 10762,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   }
+  },
+  "t60-3.hold.re-14.internal": {
+   "ttl": 60,
+   "every": 60,
+   "open": {
+    "open": {
+     "reached": 178
+    }
+   },
+   "policy": {
+    "n": 178,
+    "last_ok_s": 10765,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   },
+   "iponly": {
+    "n": 178,
+    "last_ok_s": 10765,
+    "first_block_s": null,
+    "ok_after_block": 0,
+    "out": {
+     "reached": 178
+    }
+   }
+  }
+ },
+ "cname-alias": {
+  "규칙에_별명만 | alias.re-14.internal | iponly": {
+   "reached": 10
+  },
+  "규칙에_별명만 | alias.re-14.internal | open": {
+   "reached": 10
+  },
+  "규칙에_별명만 | alias.re-14.internal | policy": {
+   "reached": 10
+  }
+ },
+ "cname-target": {
+  "규칙에_가리키는_이름만 | alias2.re-14.internal | iponly": {
+   "blocked-hello": 10
+  },
+  "규칙에_가리키는_이름만 | alias2.re-14.internal | open": {
+   "reached": 10
+  },
+  "규칙에_가리키는_이름만 | alias2.re-14.internal | policy": {
+   "reached": 10
+  }
+ },
+ "ech-1": {
+  "바깥 이름만 허용, ECH | tls-ech.dev | open": {
+   "reached": 10
+  },
+  "바깥 이름만 허용, ECH | tls-ech.dev | policy": {
+   "reached": 10
+  },
+  "바깥 이름만 허용, ECH | tls-ech.dev | rule": {
+   "blocked-hello": 10
+  },
+  "바깥 이름만 허용, ECH | tls-ech.dev | sni": {
+   "reached": 10
+  },
+  "바깥 이름만 허용, ECH 없음 | tls-ech.dev | open": {
+   "reached": 10
+  },
+  "바깥 이름만 허용, ECH 없음 | tls-ech.dev | policy": {
+   "blocked-hello": 10
+  },
+  "바깥 이름만 허용, ECH 없음 | tls-ech.dev | rule": {
+   "blocked-hello": 10
+  },
+  "바깥 이름만 허용, ECH 없음 | tls-ech.dev | sni": {
+   "blocked-hello": 10
+  },
+  "안쪽 이름만 허용, ECH | crypto.cloudflare.com | open": {
+   "reached": 10
+  },
+  "안쪽 이름만 허용, ECH | crypto.cloudflare.com | policy": {
+   "blocked-syn": 10
+  },
+  "안쪽 이름만 허용, ECH | crypto.cloudflare.com | rule": {
+   "blocked-syn": 10
+  },
+  "안쪽 이름만 허용, ECH | crypto.cloudflare.com | sni": {
+   "blocked-hello": 10
+  },
+  "안쪽 이름만 허용, ECH 없음 | crypto.cloudflare.com | open": {
+   "reached": 10
+  },
+  "안쪽 이름만 허용, ECH 없음 | crypto.cloudflare.com | policy": {
+   "blocked-syn": 10
+  },
+  "안쪽 이름만 허용, ECH 없음 | crypto.cloudflare.com | rule": {
+   "blocked-syn": 10
+  },
+  "안쪽 이름만 허용, ECH 없음 | crypto.cloudflare.com | sni": {
+   "reached": 10
+  }
+ },
+ "ech-2-ask": {},
+ "ech-2": {
+  "바깥 이름만 허용, ECH | tls-ech.dev | open": {
+   "reached": 10
+  },
+  "바깥 이름만 허용, ECH | tls-ech.dev | policy": {
+   "reached": 10
+  },
+  "바깥 이름만 허용, ECH | tls-ech.dev | rule": {
+   "blocked-hello": 10
+  },
+  "바깥 이름만 허용, ECH | tls-ech.dev | sni": {
+   "reached": 10
+  },
+  "바깥 이름만 허용, ECH 없음 | tls-ech.dev | open": {
+   "reached": 10
+  },
+  "바깥 이름만 허용, ECH 없음 | tls-ech.dev | policy": {
+   "blocked-hello": 10
+  },
+  "바깥 이름만 허용, ECH 없음 | tls-ech.dev | rule": {
+   "blocked-hello": 10
+  },
+  "바깥 이름만 허용, ECH 없음 | tls-ech.dev | sni": {
+   "blocked-hello": 10
+  },
+  "안쪽 이름만 허용, ECH | crypto.cloudflare.com | open": {
+   "reached": 10
+  },
+  "안쪽 이름만 허용, ECH | crypto.cloudflare.com | policy": {
+   "blocked-hello": 10
+  },
+  "안쪽 이름만 허용, ECH | crypto.cloudflare.com | rule": {
+   "blocked-hello": 10
+  },
+  "안쪽 이름만 허용, ECH | crypto.cloudflare.com | sni": {
+   "blocked-hello": 10
+  },
+  "안쪽 이름만 허용, ECH 없음 | crypto.cloudflare.com | open": {
+   "reached": 10
+  },
+  "안쪽 이름만 허용, ECH 없음 | crypto.cloudflare.com | policy": {
+   "reached": 10
+  },
+  "안쪽 이름만 허용, ECH 없음 | crypto.cloudflare.com | rule": {
+   "reached": 10
+  },
+  "안쪽 이름만 허용, ECH 없음 | crypto.cloudflare.com | sni": {
+   "reached": 10
+  }
+ },
+ "ech-3-ask": {},
+ "ech-3": {
+  "바깥 이름만 허용, ECH | tls-ech.dev | open": {
+   "reached": 10
+  },
+  "바깥 이름만 허용, ECH | tls-ech.dev | policy": {
+   "reached": 10
+  },
+  "바깥 이름만 허용, ECH | tls-ech.dev | rule": {
+   "reached": 10
+  },
+  "바깥 이름만 허용, ECH | tls-ech.dev | sni": {
+   "reached": 10
+  },
+  "바깥 이름만 허용, ECH 없음 | tls-ech.dev | open": {
+   "reached": 10
+  },
+  "바깥 이름만 허용, ECH 없음 | tls-ech.dev | policy": {
+   "blocked-hello": 10
+  },
+  "바깥 이름만 허용, ECH 없음 | tls-ech.dev | rule": {
+   "blocked-hello": 10
+  },
+  "바깥 이름만 허용, ECH 없음 | tls-ech.dev | sni": {
+   "blocked-hello": 10
+  },
+  "안쪽 이름만 허용, ECH | crypto.cloudflare.com | open": {
+   "reached": 10
+  },
+  "안쪽 이름만 허용, ECH | crypto.cloudflare.com | policy": {
+   "blocked-hello": 10
+  },
+  "안쪽 이름만 허용, ECH | crypto.cloudflare.com | rule": {
+   "blocked-hello": 10
+  },
+  "안쪽 이름만 허용, ECH | crypto.cloudflare.com | sni": {
+   "blocked-hello": 10
+  },
+  "안쪽 이름만 허용, ECH 없음 | crypto.cloudflare.com | open": {
+   "reached": 10
+  },
+  "안쪽 이름만 허용, ECH 없음 | crypto.cloudflare.com | policy": {
+   "reached": 10
+  },
+  "안쪽 이름만 허용, ECH 없음 | crypto.cloudflare.com | rule": {
+   "reached": 10
+  },
+  "안쪽 이름만 허용, ECH 없음 | crypto.cloudflare.com | sni": {
+   "reached": 10
+  }
+ },
+ "far-ask": {},
+ "far-from-a": {
+  "b가_조회_a가_연결 | 3.5.254.168 | open": {
+   "reached": 10
+  },
+  "b가_조회_a가_연결 | 3.5.254.168 | policy": {
+   "blocked-syn": 10
+  }
+ },
+ "far-near": {
+  "a가_조회_a가_연결 | near-1.re-14.internal | policy": {
+   "reached": 10
+  }
+ },
+ "far-self": {
+  "b가_조회_b가_연결 | far-1.re-14.internal | faraz": {
+   "blocked-syn": 20
+  }
+ },
+ "far-to-b": {
+  "a가_조회_b가_연결 | 52.95.190.153 | faraz": {
+   "reached": 10
+  }
+ },
+ "pre-1-ask": {},
+ "pre-1": {
+  "다시 조회한 뒤 | pre1-1.re-14.internal | open": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre1-1.re-14.internal | policy": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre1-2.re-14.internal | open": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre1-2.re-14.internal | policy": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre1-3.re-14.internal | open": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre1-3.re-14.internal | policy": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre1-4.re-14.internal | open": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre1-4.re-14.internal | policy": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre1-5.re-14.internal | open": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre1-5.re-14.internal | policy": {
+   "reached": 1
+  },
+  "조회 없이 | 3.5.252.176 | open": {
+   "reached": 1
+  },
+  "조회 없이 | 3.5.252.176 | policy": {
+   "blocked-syn": 1
+  },
+  "조회 없이 | 3.5.252.201 | open": {
+   "reached": 1
+  },
+  "조회 없이 | 3.5.252.201 | policy": {
+   "blocked-syn": 1
+  },
+  "조회 없이 | 3.5.252.251 | open": {
+   "reached": 1
+  },
+  "조회 없이 | 3.5.252.251 | policy": {
+   "blocked-syn": 1
+  },
+  "조회 없이 | 3.5.253.86 | open": {
+   "reached": 1
+  },
+  "조회 없이 | 3.5.253.86 | policy": {
+   "blocked-syn": 1
+  },
+  "조회 없이 | 52.95.146.36 | open": {
+   "reached": 1
+  },
+  "조회 없이 | 52.95.146.36 | policy": {
+   "blocked-syn": 1
+  }
+ },
+ "pre-2-ask": {},
+ "pre-2-off": {
+  "끈 상태 | 16.12.5.25 | open": {
+   "reached": 1
+  },
+  "끈 상태 | 16.12.5.25 | policy": {
+   "reached": 1
+  },
+  "끈 상태 | 16.12.5.89 | open": {
+   "reached": 1
+  },
+  "끈 상태 | 16.12.5.89 | policy": {
+   "reached": 1
+  },
+  "끈 상태 | 3.5.252.119 | open": {
+   "reached": 1
+  },
+  "끈 상태 | 3.5.252.119 | policy": {
+   "reached": 1
+  },
+  "끈 상태 | 3.5.252.211 | open": {
+   "reached": 1
+  },
+  "끈 상태 | 3.5.252.211 | policy": {
+   "reached": 1
+  },
+  "끈 상태 | 3.5.252.222 | open": {
+   "reached": 1
+  },
+  "끈 상태 | 3.5.252.222 | policy": {
+   "reached": 1
+  }
+ },
+ "pre-2": {
+  "다시 조회한 뒤 | pre2-1.re-14.internal | open": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre2-1.re-14.internal | policy": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre2-2.re-14.internal | open": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre2-2.re-14.internal | policy": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre2-3.re-14.internal | open": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre2-3.re-14.internal | policy": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre2-4.re-14.internal | open": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre2-4.re-14.internal | policy": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre2-5.re-14.internal | open": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre2-5.re-14.internal | policy": {
+   "blocked-syn": 1
+  },
+  "조회 없이 | 16.12.5.25 | open": {
+   "reached": 1
+  },
+  "조회 없이 | 16.12.5.25 | policy": {
+   "blocked-syn": 1
+  },
+  "조회 없이 | 16.12.5.89 | open": {
+   "reached": 1
+  },
+  "조회 없이 | 16.12.5.89 | policy": {
+   "blocked-syn": 1
+  },
+  "조회 없이 | 3.5.252.119 | open": {
+   "reached": 1
+  },
+  "조회 없이 | 3.5.252.119 | policy": {
+   "blocked-syn": 1
+  },
+  "조회 없이 | 3.5.252.211 | open": {
+   "reached": 1
+  },
+  "조회 없이 | 3.5.252.211 | policy": {
+   "blocked-syn": 1
+  },
+  "조회 없이 | 3.5.252.222 | open": {
+   "reached": 1
+  },
+  "조회 없이 | 3.5.252.222 | policy": {
+   "blocked-syn": 1
+  }
+ },
+ "pre-3-ask": {},
+ "pre-3-off": {
+  "끈 상태 | 3.5.252.74 | open": {
+   "reached": 1
+  },
+  "끈 상태 | 3.5.252.74 | policy": {
+   "reached": 1
+  },
+  "끈 상태 | 3.5.253.198 | open": {
+   "reached": 1
+  },
+  "끈 상태 | 3.5.253.198 | policy": {
+   "reached": 1
+  },
+  "끈 상태 | 3.5.254.118 | open": {
+   "reached": 1
+  },
+  "끈 상태 | 3.5.254.118 | policy": {
+   "reached": 1
+  },
+  "끈 상태 | 3.5.254.59 | open": {
+   "reached": 1
+  },
+  "끈 상태 | 3.5.254.59 | policy": {
+   "reached": 1
+  },
+  "끈 상태 | 52.95.146.92 | open": {
+   "reached": 1
+  },
+  "끈 상태 | 52.95.146.92 | policy": {
+   "reached": 1
+  }
+ },
+ "pre-3": {
+  "다시 조회한 뒤 | pre3-1.re-14.internal | open": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre3-1.re-14.internal | policy": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre3-2.re-14.internal | open": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre3-2.re-14.internal | policy": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre3-3.re-14.internal | open": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre3-3.re-14.internal | policy": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre3-4.re-14.internal | open": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre3-4.re-14.internal | policy": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre3-5.re-14.internal | open": {
+   "reached": 1
+  },
+  "다시 조회한 뒤 | pre3-5.re-14.internal | policy": {
+   "reached": 1
+  },
+  "조회 없이 | 3.5.252.74 | open": {
+   "reached": 1
+  },
+  "조회 없이 | 3.5.252.74 | policy": {
+   "blocked-syn": 1
+  },
+  "조회 없이 | 3.5.253.198 | open": {
+   "reached": 1
+  },
+  "조회 없이 | 3.5.253.198 | policy": {
+   "blocked-syn": 1
+  },
+  "조회 없이 | 3.5.254.118 | open": {
+   "reached": 1
+  },
+  "조회 없이 | 3.5.254.118 | policy": {
+   "blocked-syn": 1
+  },
+  "조회 없이 | 3.5.254.59 | open": {
+   "reached": 1
+  },
+  "조회 없이 | 3.5.254.59 | policy": {
+   "blocked-syn": 1
+  },
+  "조회 없이 | 52.95.146.92 | open": {
+   "reached": 1
+  },
+  "조회 없이 | 52.95.146.92 | policy": {
+   "blocked-syn": 1
+  }
+ },
+ "bucket_http": {
+  "내_버킷 | open": {
+   "403": 10
+  },
+  "다른_버킷 | open": {
+   "403": 10
+  },
+  "내_버킷 | policy": {
+   "403": 10
+  },
+  "다른_버킷 | policy": {
+   "403": 10
+  },
+  "내_버킷 | rule": {
+   "403": 10
+  },
+  "다른_버킷 | rule": {
+   "403": 10
+  },
+  "내_버킷 | sni": {
+   "403": 10
+  },
+  "다른_버킷 | sni": {
+   "403": 10
+  }
+ },
+ "log_match": {
+  "count": {
+   "찾음": 7886,
+   "없음": 40
+  },
+  "by": {
+   "1 허용한 이름 | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 10
+   },
+   "1 허용한 이름 | policy | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['sni example.com']": 10
+   },
+   "1 허용한 이름 | rule | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['rule example.com']": 10
+   },
+   "1 허용한 이름 | sni | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['sni example.com']": 10
+   },
+   "2 허용하지 않은 이름 | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 10
+   },
+   "2 허용하지 않은 이름 | policy | blocked-hello": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['aws:alert_established_app_layer_to_server action', 'not allowed']": 10
+   },
+   "2 허용하지 않은 이름 | rule | blocked-hello": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['aws:alert_established_app_layer_to_server action', 'not allowed']": 10
+   },
+   "2 허용하지 않은 이름 | sni | blocked-hello": {
+    "resolved=[] types=['alert', 'netflow'] sig=['aws:alert_established_app_layer_to_server action', 'not allowed']": 10
+   },
+   "3 다른 서버, 조회 없음 | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 30
+   },
+   "3 다른 서버, 조회 없음 | policy | blocked-syn": {
+    "resolved=['False'] types=['netflow'] sig=[]": 30
+   },
+   "3 다른 서버, 조회 없음 | rule | blocked-syn": {
+    "resolved=['False'] types=['netflow'] sig=[]": 30
+   },
+   "3 다른 서버, 조회 없음 | sni | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['sni example.com']": 30
+   },
+   "4 다른 서버, 조회한 뒤 | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 30
+   },
+   "4 다른 서버, 조회한 뒤 | policy | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['sni example.com']": 30
+   },
+   "4 다른 서버, 조회한 뒤 | rule | blocked-hello": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['aws:alert_established_app_layer_to_server action', 'not allowed']": 30
+   },
+   "4 다른 서버, 조회한 뒤 | sni | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['sni example.com']": 30
+   },
+   "5a 허용한 이름 | iponly | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['iponly example.com']": 10
+   },
+   "5a 허용한 이름 | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 10
+   },
+   "5a 허용한 이름 | policy | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['sni example.com']": 10
+   },
+   "5a 허용한 이름 | rule | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['rule example.com']": 10
+   },
+   "5a 허용한 이름 | sni | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['sni example.com']": 10
+   },
+   "5b 같은 IP의 다른 이름 | iponly | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['iponly example.com']": 10
+   },
+   "5b 같은 IP의 다른 이름 | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 10
+   },
+   "5b 같은 IP의 다른 이름 | policy | blocked-hello": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['aws:alert_established_app_layer_to_server action', 'not allowed']": 10
+   },
+   "5b 같은 IP의 다른 이름 | rule | blocked-hello": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['aws:alert_established_app_layer_to_server action', 'not allowed']": 10
+   },
+   "5b 같은 IP의 다른 이름 | sni | blocked-hello": {
+    "resolved=[] types=['alert', 'netflow'] sig=['aws:alert_established_app_layer_to_server action', 'not allowed']": 10
+   },
+   "a가_조회_a가_연결 | policy | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['sni s3']": 10
+   },
+   "a가_조회_b가_연결 | faraz | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['sni s3']": 10
+   },
+   "b가_조회_a가_연결 | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 10
+   },
+   "b가_조회_a가_연결 | policy | blocked-syn": {
+    "resolved=['False'] types=['netflow'] sig=[]": 10
+   },
+   "b가_조회_b가_연결 | faraz | blocked-syn": {
+    "resolved=['False'] types=['netflow'] sig=[]": 20
+   },
+   "fresh | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 200
+   },
+   "fresh | policy | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['sni s3']": 200
+   },
+   "fresh | rule | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['rule s3 tokyo']": 200
+   },
+   "hold | iponly | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['iponly hold']": 2012
+   },
+   "hold | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 2012
+   },
+   "hold | policy | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['sni s3']": 2012
+   },
+   "otherdns | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 50
+   },
+   "otherdns | policy | blocked-syn": {
+    "resolved=['False'] types=['netflow'] sig=[]": 24
+   },
+   "otherdns | policy | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['sni s3']": 26
+   },
+   "otherdns | rule | blocked-syn": {
+    "resolved=['False'] types=['netflow'] sig=[]": 24
+   },
+   "otherdns | rule | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['rule s3 tokyo']": 26
+   },
+   "otherdns-고정 IP | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 10
+   },
+   "otherdns-고정 IP | policy | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['sni example.com']": 10
+   },
+   "otherdns-고정 IP | rule | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['rule example.com']": 10
+   },
+   "otherdns-고정 IP | sni | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['sni example.com']": 10
+   },
+   "규칙에_가리키는_이름만 | iponly | blocked-hello": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['aws:alert_established_app_layer_to_server action', 'not allowed']": 10
+   },
+   "규칙에_가리키는_이름만 | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 10
+   },
+   "규칙에_가리키는_이름만 | policy | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['sni s3']": 10
+   },
+   "규칙에_별명만 | iponly | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['iponly alias']": 10
+   },
+   "규칙에_별명만 | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 10
+   },
+   "규칙에_별명만 | policy | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['sni s3']": 10
+   },
+   "끈 상태 | open | reached": {
+    "resolved=[] types=['netflow'] sig=[]": 10
+   },
+   "끈 상태 | policy | reached": {
+    "resolved=[] types=['netflow'] sig=[]": 10
+   },
+   "다시 조회한 뒤 | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 5,
+    "resolved=[] types=['netflow'] sig=[]": 10
+   },
+   "다시 조회한 뒤 | policy | blocked-syn": {
+    "resolved=['False'] types=['netflow'] sig=[]": 1
+   },
+   "다시 조회한 뒤 | policy | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['sni s3']": 5,
+    "resolved=['True'] types=['netflow'] sig=[]": 9
+   },
+   "바깥 이름만 허용, ECH | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 30
+   },
+   "바깥 이름만 허용, ECH | policy | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['sni ech outer']": 30
+   },
+   "바깥 이름만 허용, ECH | rule | blocked-hello": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['aws:alert_established_app_layer_to_server action', 'not allowed']": 20
+   },
+   "바깥 이름만 허용, ECH | rule | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['rule ech outer']": 10
+   },
+   "바깥 이름만 허용, ECH | sni | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['sni ech outer']": 30
+   },
+   "바깥 이름만 허용, ECH 없음 | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 30
+   },
+   "바깥 이름만 허용, ECH 없음 | policy | blocked-hello": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['aws:alert_established_app_layer_to_server action', 'not allowed']": 30
+   },
+   "바깥 이름만 허용, ECH 없음 | rule | blocked-hello": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['aws:alert_established_app_layer_to_server action', 'not allowed']": 30
+   },
+   "바깥 이름만 허용, ECH 없음 | sni | blocked-hello": {
+    "resolved=[] types=['alert', 'netflow'] sig=['aws:alert_established_app_layer_to_server action', 'not allowed']": 30
+   },
+   "안쪽 이름만 허용, ECH | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 30
+   },
+   "안쪽 이름만 허용, ECH | policy | blocked-hello": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['aws:alert_established_app_layer_to_server action', 'not allowed']": 20
+   },
+   "안쪽 이름만 허용, ECH | policy | blocked-syn": {
+    "resolved=[] types=[] sig=[]": 10
+   },
+   "안쪽 이름만 허용, ECH | rule | blocked-hello": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['aws:alert_established_app_layer_to_server action', 'not allowed']": 20
+   },
+   "안쪽 이름만 허용, ECH | rule | blocked-syn": {
+    "resolved=[] types=[] sig=[]": 10
+   },
+   "안쪽 이름만 허용, ECH | sni | blocked-hello": {
+    "resolved=[] types=['alert', 'netflow'] sig=['aws:alert_established_app_layer_to_server action', 'not allowed']": 30
+   },
+   "안쪽 이름만 허용, ECH 없음 | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 30
+   },
+   "안쪽 이름만 허용, ECH 없음 | policy | blocked-syn": {
+    "resolved=[] types=[] sig=[]": 10
+   },
+   "안쪽 이름만 허용, ECH 없음 | policy | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['sni ech inner']": 20
+   },
+   "안쪽 이름만 허용, ECH 없음 | rule | blocked-syn": {
+    "resolved=[] types=[] sig=[]": 10
+   },
+   "안쪽 이름만 허용, ECH 없음 | rule | reached": {
+    "resolved=['True'] types=['alert', 'netflow'] sig=['rule ech inner']": 20
+   },
+   "안쪽 이름만 허용, ECH 없음 | sni | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['sni ech inner']": 30
+   },
+   "조회 없이 | open | reached": {
+    "resolved=[] types=['alert', 'netflow'] sig=['open']": 5,
+    "resolved=[] types=['netflow'] sig=[]": 10
+   },
+   "조회 없이 | policy | blocked-syn": {
+    "resolved=['False'] types=['netflow'] sig=[]": 15
+   }
+  }
+ }
+}

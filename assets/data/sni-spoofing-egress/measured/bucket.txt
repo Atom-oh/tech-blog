@@ -1,0 +1,16 @@
+open 내_버킷 
+open 내_버킷      10 403 
+open 다른_버킷 
+open 다른_버킷      10 403 
+policy 내_버킷 
+policy 내_버킷      10 403 
+policy 다른_버킷 
+policy 다른_버킷      10 403 
+rule 내_버킷 
+rule 내_버킷      10 403 
+rule 다른_버킷 
+rule 다른_버킷      10 403 
+sni 내_버킷 
+sni 내_버킷      10 403 
+sni 다른_버킷 
+sni 다른_버킷      10 403 

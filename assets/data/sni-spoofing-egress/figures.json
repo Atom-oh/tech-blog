@@ -1,0 +1,62 @@
+{
+ "sniegress-path.svg": [
+  960,
+  400,
+  "한 VPC 안에 새로 만든 서브넷 세 개. 시험 서버 서브넷의 라우팅 테이블은 0.0.0.0/0을 방화벽 엔드포인트로 보낸다. 방화벽 서브넷은 0.0.0.0/0을 NAT 게이트웨이로 보낸다. NAT 서브넷은 0.0.0.0/0을 인터넷 게이트웨이로 보내고, 시험 서버의 대역은 방화벽 엔드포인트로 되돌린다. DNS 조회는 방화벽을 지나지 않고 Route 53 Resolver로 가며, 방화벽은 Resolver의 답을 참조한다."
+ ],
+ "sniegress-path-mobile.svg": [
+  360,
+  568,
+  "한 VPC 안에 새로 만든 서브넷 세 개. 시험 서버 서브넷의 라우팅 테이블은 0.0.0.0/0을 방화벽 엔드포인트로 보낸다. 방화벽 서브넷은 0.0.0.0/0을 NAT 게이트웨이로 보낸다. NAT 서브넷은 0.0.0.0/0을 인터넷 게이트웨이로 보내고, 시험 서버의 대역은 방화벽 엔드포인트로 되돌린다. DNS 조회는 방화벽을 지나지 않고 Route 53 Resolver로 가며, 방화벽은 Resolver의 답을 참조한다."
+ ],
+ "sniegress-checks.svg": [
+  960,
+  404,
+  "첫 패킷 SYN에서는 목적지 IP만 보인다. 정책의 Resolved IP Validation이 이때, 그 IP가 어떤 이름으로든 조회된 적이 있는지 본다. TCP 연결 뒤 ClientHello에서 SNI가 보인다. SNI 규칙은 이름만 비교하고, aws_route_53_resolved_domain을 더한 규칙은 목적지 IP가 그 이름으로 조회됐는지까지 본다."
+ ],
+ "sniegress-checks-mobile.svg": [
+  360,
+  460,
+  "첫 패킷 SYN에서는 목적지 IP만 보인다. 정책의 Resolved IP Validation이 이때, 그 IP가 어떤 이름으로든 조회된 적이 있는지 본다. TCP 연결 뒤 ClientHello에서 SNI가 보인다. SNI 규칙은 이름만 비교하고, aws_route_53_resolved_domain을 더한 규칙은 목적지 IP가 그 이름으로 조회됐는지까지 본다."
+ ],
+ "sniegress-matrix.svg": [
+  960,
+  530,
+  "조건별 결과. 허용한 이름, 정상 연결: SNI만 통과 10/10, SNI + 정책 검증 통과 10/10, SNI + 조회 이름 통과 10/10. 허용하지 않은 이름: SNI만 막음 10/10 · ClientHello, SNI + 정책 검증 막음 10/10 · ClientHello, SNI + 조회 이름 막음 10/10 · ClientHello. SNI 위조, 조회 안 된 IP: SNI만 통과 · 샘 30/30, SNI + 정책 검증 막음 30/30 · SYN, SNI + 조회 이름 막음 30/30 · SYN. SNI 위조, 조회된 IP: SNI만 통과 · 샘 30/30, SNI + 정책 검증 통과 · 샘 30/30, SNI + 조회 이름 막음 30/30 · ClientHello. 같은 IP의 다른 이름: SNI만 막음 10/10 · ClientHello, SNI + 정책 검증 막음 10/10 · ClientHello, SNI + 조회 이름 막음 10/10 · ClientHello. 막지 않는 대조군에서는 모두 통과했다."
+ ],
+ "sniegress-matrix-mobile.svg": [
+  360,
+  888,
+  "조건별 결과. 허용한 이름, 정상 연결: SNI만 통과 10/10, SNI + 정책 검증 통과 10/10, SNI + 조회 이름 통과 10/10. 허용하지 않은 이름: SNI만 막음 10/10 · ClientHello, SNI + 정책 검증 막음 10/10 · ClientHello, SNI + 조회 이름 막음 10/10 · ClientHello. SNI 위조, 조회 안 된 IP: SNI만 통과 · 샘 30/30, SNI + 정책 검증 막음 30/30 · SYN, SNI + 조회 이름 막음 30/30 · SYN. SNI 위조, 조회된 IP: SNI만 통과 · 샘 30/30, SNI + 정책 검증 통과 · 샘 30/30, SNI + 조회 이름 막음 30/30 · ClientHello. 같은 IP의 다른 이름: SNI만 막음 10/10 · ClientHello, SNI + 정책 검증 막음 10/10 · ClientHello, SNI + 조회 이름 막음 10/10 · ClientHello. 막지 않는 대조군에서는 모두 통과했다."
+ ],
+ "sniegress-record.svg": [
+  960,
+  412,
+  "SNI는 example.com, 목적지는 www.howsmyssl.com의 IP 34.71.45.200인 같은 연결. 조회 기록에 이 IP가 없을 때는 정책 검증과 이름별 규칙이 모두 막는다. VPC의 누군가 www.howsmyssl.com을 조회하면 기록에 한 줄이 생긴다. 정책 검증은 기록에 있는 IP라 통과시키고, 이름별 규칙은 example.com으로 조회된 IP가 아니라 막는다."
+ ],
+ "sniegress-record-mobile.svg": [
+  360,
+  626,
+  "SNI는 example.com, 목적지는 www.howsmyssl.com의 IP 34.71.45.200인 같은 연결. 조회 기록에 이 IP가 없을 때는 정책 검증과 이름별 규칙이 모두 막는다. VPC의 누군가 www.howsmyssl.com을 조회하면 기록에 한 줄이 생긴다. 정책 검증은 기록에 있는 IP라 통과시키고, 이름별 규칙은 example.com으로 조회된 IP가 아니라 막는다."
+ ],
+ "sniegress-ech.svg": [
+  960,
+  406,
+  "바깥 이름만 허용한 목록: 방화벽에 보이는 이름은 public.tls-ech.dev이고 실제로는 tls-ech.dev에 닿으려 한다. 막아야 하는 안쪽 이름이 나감. SNI만 통과 10/10, 정책 검증 통과 10/10, 이름별 규칙 통과 10/10. 안쪽 이름만 허용한 목록: 방화벽에 보이는 이름은 cloudflare-ech.com이고 실제로는 crypto.cloudflare.com에 닿으려 한다. 허용한 이름인데 막힘. SNI만 막음 10/10, 정책 검증 막음 10/10, 이름별 규칙 막음 10/10. 바깥 이름을 아무도 조회하지 않았을 때 이름별 규칙은 막음 10/10."
+ ],
+ "sniegress-ech-mobile.svg": [
+  360,
+  628,
+  "바깥 이름만 허용한 목록: 방화벽에 보이는 이름은 public.tls-ech.dev이고 실제로는 tls-ech.dev에 닿으려 한다. 막아야 하는 안쪽 이름이 나감. SNI만 통과 10/10, 정책 검증 통과 10/10, 이름별 규칙 통과 10/10. 안쪽 이름만 허용한 목록: 방화벽에 보이는 이름은 cloudflare-ech.com이고 실제로는 crypto.cloudflare.com에 닿으려 한다. 허용한 이름인데 막힘. SNI만 막음 10/10, 정책 검증 막음 10/10, 이름별 규칙 막음 10/10. 바깥 이름을 아무도 조회하지 않았을 때 이름별 규칙은 막음 10/10."
+ ],
+ "sniegress-order.svg": [
+  960,
+  398,
+  "네 단계. 1. 준비: 빈 DNS Firewall 규칙 그룹 연결. 조회를 막지 않음. 기록은 아직 없음. 상태: 위조 통과. 2. ALERT: 정책 검증을 기록만. 조회 기록 시작. 로그의 false를 고침. 상태: 위조 통과, 로그에 false. 3. 규칙: 허용 목록에 조회 이름 조건. 이름과 IP가 맞지 않으면 막힘. 상태: TLS 위조 막음. 4. REJECT: 정책 검증으로 막기. 첫 패킷에서, TLS가 아니어도 막힘. 상태: 조회 안 된 IP 모두 막음."
+ ],
+ "sniegress-order-mobile.svg": [
+  360,
+  566,
+  "네 단계. 1. 준비: 빈 DNS Firewall 규칙 그룹 연결. 조회를 막지 않음. 기록은 아직 없음. 상태: 위조 통과. 2. ALERT: 정책 검증을 기록만. 조회 기록 시작. 로그의 false를 고침. 상태: 위조 통과, 로그에 false. 3. 규칙: 허용 목록에 조회 이름 조건. 이름과 IP가 맞지 않으면 막힘. 상태: TLS 위조 막음. 4. REJECT: 정책 검증으로 막기. 첫 패킷에서, TLS가 아니어도 막힘. 상태: 조회 안 된 IP 모두 막음."
+ ]
+}

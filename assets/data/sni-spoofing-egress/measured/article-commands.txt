@@ -1,0 +1,60 @@
+
+$ curl -sS -m 5 -o /dev/null --resolve example.com:443:34.71.45.200 https://example.com   # 다른 서버의 IP, 검증 꺼짐
+curl: (60) SSL: no alternative certificate subject name matches target hostname 'example.com'
+More details here: https://curl.se/docs/sslcerts.html
+
+$ 점검
+틈    정책의 Resolved IP Validation: 꺼짐. 조회한 적 없는 IP로도 나갈 수 있음
+틈    re-14-allow · 도메인 목록: 이름만 보고 통과 (example.com, s3.ca-central-1.amazonaws.com)
+요약: 틈 있음
+종료 코드 10
+UPDATING
+
+$ set_validation ALERT
+ACTIVE
+2026-12-27T06:22:35Z IN_SYNC
+
+$ curl -sS -m 5 -o /dev/null --resolve example.com:443:3.5.254.214 https://example.com   # 조회된 적 없는 다른 서버, ALERT
+curl: (60) SSL: no alternative certificate subject name matches target hostname 'example.com'
+More details here: https://curl.se/docs/sslcerts.html
+ACTIVE
+2026-12-27T06:23:03Z IN_SYNC
+{"Targets":["example.com","s3.ca-central-1.amazonaws.com"],"TargetTypes":["TLS_SNI","AWS_ROUTE_53_RESOLVED_DOMAIN"],"GeneratedRulesType":"ALLOWLIST"}
+
+$ curl -sS -m 5 -o /dev/null --resolve example.com:443:34.71.45.200 https://example.com   # 진짜 이름을 조회한 다른 서버, ALERT + 조회 이름 규칙
+curl: (28) Connection timed out after 5001 milliseconds
+000
+
+$ curl -sS -m 5 -o /dev/null --resolve example.com:443:3.5.254.214 https://example.com   # 조회된 적 없는 다른 서버, ALERT + 조회 이름 규칙
+curl: (28) Connection timed out after 5002 milliseconds
+000
+
+$ curl -sS -m 5 -o /dev/null --resolve example.com:443: https://example.com   # 정상, ALERT + 조회 이름 규칙
+200
+
+$ set_validation REJECT
+ACTIVE
+2026-12-27T06:23:33Z IN_SYNC
+
+$ curl -sS -m 5 -o /dev/null --resolve example.com:443:3.5.254.214 https://example.com   # 조회된 적 없는 다른 서버, REJECT
+curl: (28) Connection timed out after 5002 milliseconds
+000
+
+$ curl -sS -m 5 -o /dev/null --resolve example.com:443:34.71.45.200 https://example.com   # 진짜 이름을 조회한 다른 서버
+curl: (28) Connection timed out after 5002 milliseconds
+000
+
+$ curl -sS -m 5 -o /dev/null --resolve example.com:443: https://example.com   # 정상
+200
+
+$ 점검
+확인  정책의 Resolved IP Validation: REJECT
+요약: 찾은 틈 없음
+
+# 06:24Z, REJECT 상태에서 다시 실행
+$ curl -sS -m 5 -o /dev/null --resolve example.com:443:3.5.254.214 https://example.com   # 조회된 적 없는 다른 서버
+curl: (7) Failed to connect to example.com:443 after 1 ms: Could not connect to server
+$ curl -sS -m 5 -o /dev/null --resolve example.com:443:34.71.45.200 https://example.com   # 진짜 이름을 조회한 다른 서버
+curl: (28) Connection timed out after 5001 milliseconds
+$ curl -sS -m 5 -o /dev/null -w '%{http_code}\n' https://example.com
+200

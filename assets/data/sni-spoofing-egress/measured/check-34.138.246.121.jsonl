@@ -1,0 +1,2 @@
+{"exp": "conn", "kind": "tls", "case": "unresolved", "cond": "policy", "i": 0, "dest": "34.138.246.121", "t": "2026-12-27T03:12:31.777+00:00", "src": "10.0.x.x", "ip": "34.138.246.121", "sni": "example.com", "port": 51457, "syn_ms": 184.7, "out": "reached", "cert": "tls-ech.dev"}
+{"exp": "conn", "kind": "tls", "case": "unresolved", "cond": "open", "i": 0, "dest": "34.138.246.121", "t": "2026-12-27T03:12:32.221+00:00", "src": "10.0.x.x", "ip": "34.138.246.121", "sni": "example.com", "port": 33637, "syn_ms": 189.6, "out": "reached", "cert": "tls-ech.dev"}
