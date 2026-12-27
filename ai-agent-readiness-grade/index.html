@@ -7,7 +7,7 @@
   <title>AI 에이전트 준비도 등급이 재는 것과 재지 않는 것</title>
   <meta name="description" content="AWS Transform의 에이전트 준비도 검사를 정답을 아는 예제에 다섯 번 실행했습니다. 심은 결함 3개는 모두 찾았지만, 최고 등급을 받은 코드에도 승인 요청 값을 문자열로 보내면 수량 100개 이하 주문을 바로 확정하는 버그가 남았습니다. 등급이 무엇을 재는지, 어떤 지적부터 고칠지 정리했습니다.">
   <link rel="canonical" href="https://blog.atomai.click/ai-agent-readiness-grade/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/ai-agent-readiness-grade/#article","mainEntityOfPage":"https://blog.atomai.click/ai-agent-readiness-grade/","url":"https://blog.atomai.click/ai-agent-readiness-grade/","headline":"AI 에이전트 준비도 등급이 재는 것과 재지 않는 것","description":"AWS Transform의 에이전트 준비도 검사를 정답을 아는 예제에 다섯 번 실행했습니다. 심은 결함 3개는 모두 찾았지만, 최고 등급을 받은 코드에도 승인 요청 값을 문자열로 보내면 수량 100개 이하 주문을 바로 확정하는 버그가 남았습니다. 등급이 무엇을 재는지, 어떤 지적부터 고칠지 정리했습니다.","datePublished":"2026-12-27","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/ai-agent-readiness-grade.svg"],"keywords":["reinvent","aws-transform","ai-agent","api"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/ai-agent-readiness-grade/#article","mainEntityOfPage":"https://blog.atomai.click/ai-agent-readiness-grade/","url":"https://blog.atomai.click/ai-agent-readiness-grade/","headline":"AI 에이전트 준비도 등급이 재는 것과 재지 않는 것","description":"AWS Transform의 에이전트 준비도 검사를 정답을 아는 예제에 다섯 번 실행했습니다. 심은 결함 3개는 모두 찾았지만, 최고 등급을 받은 코드에도 승인 요청 값을 문자열로 보내면 수량 100개 이하 주문을 바로 확정하는 버그가 남았습니다. 등급이 무엇을 재는지, 어떤 지적부터 고칠지 정리했습니다.","datePublished":"2026-12-27","dateModified":"2026-12-27","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/ai-agent-readiness-grade.svg"],"keywords":["reinvent","aws-transform","ai-agent","api"]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="AI 에이전트 준비도 등급이 재는 것과 재지 않는 것">
   <meta property="og:description" content="AWS Transform의 에이전트 준비도 검사를 정답을 아는 예제에 다섯 번 실행했습니다. 심은 결함 3개는 모두 찾았지만, 최고 등급을 받은 코드에도 승인 요청 값을 문자열로 보내면 수량 100개 이하 주문을 바로 확정하는 버그가 남았습니다. 등급이 무엇을 재는지, 어떤 지적부터 고칠지 정리했습니다.">
@@ -179,7 +179,7 @@ atx ct analysis get --id &lt;분석 ID&gt; --json
   <figcaption>위쪽은 심은 결함, 아래쪽은 뺀 안내입니다. 셋씩 한꺼번에 바꿨고, 하나씩만 바꿨을 때의 등급은 재지 않았습니다. <a href="../assets/readiness-detect.svg">데스크톱 그림 확대</a> · <a href="../assets/readiness-detect-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-<p>지적 하나는 이렇게 생겼습니다. 결함 3개를 심은 판의 보고서에서 호출 제한 지적의 필요한 칸만 옮겼습니다.</p>
+<p>지적 하나는 이렇게 생겼습니다. 결함 3개를 넣은 판의 보고서에서 호출 제한 지적의 필요한 칸만 옮겼습니다.</p>
 <pre><code class="language-json">{
   &quot;question_id&quot;: &quot;STATE-Q5&quot;,
   &quot;title&quot;: &quot;No API-layer or per-client rate limiting&quot;,

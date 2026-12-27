@@ -1,6 +1,6 @@
 # AI 에이전트 준비도 등급: 예제, 스크립트, 원자료
 
-[본문](/ai-agent-readiness-grade/)의 숫자와 출력을 만든 자료입니다. 검사는 2026년 12월 27일 서울 리전(ap-northeast-2)에서 AWS Transform CLI 3.27.0의 `atx ct analysis run --type agentic-readiness`로 했습니다. `measured/robot.jsonl`의 요청 400개 측정은 12월 26일에 내 컴퓨터에서 했습니다. 이 명령이 안에서 쓰는 `AWS/agentic-readiness-analysis` 정의는 AWS 목록에 Early access로 적혀 있어 결과가 달라질 수 있습니다.
+[본문](/ai-agent-readiness-grade/)의 숫자와 출력을 만든 자료입니다. 검사는 2026년 12월 27일 서울 리전(ap-northeast-2)에서 AWS Transform CLI 3.27.0의 `atx ct analysis run --type agentic-readiness`로 했습니다. `measured/robot.jsonl`의 요청 400개 측정은 12월 26일에 내 컴퓨터에서 했습니다. `atx ct` 명령이 안에서 쓰는 `AWS/agentic-readiness-analysis` 정의는 AWS 목록에 Early access로 적혀 있어 결과가 달라질 수 있습니다.
 
 `orders-api/`는 검사하려고 만든 예제이고 배포한 적이 없습니다. 고치지 않은 결함이 들어 있으니 그대로 쓰지 마세요.
 
