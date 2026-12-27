@@ -65,7 +65,40 @@ LLM 게이트웨이를 한 문장으로 줄이면 "모델 호출을 엔드포인
 
 게이트웨이를 만들었다고 기존 호출이 저절로 이 길을 지나가지는 않습니다. 주소 경로에 게이트웨이 ID가 들어간 요청(`/gateway/<gatewayId>/…`)만 통제를 받습니다.
 
-일반 API 게이트웨이와는 네 가지가 다릅니다.
+### 요청의 모양
+
+문서에 나온 [SigV4 호출 예시](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-authentication.html)입니다. 지금까지 쓰던 Bedrock Runtime 엔드포인트에 게이트웨이 경로를 붙이고, 서비스 이름 `bedrock`으로 서명합니다.
+
+```bash
+curl "https://bedrock-runtime.us-east-1.amazonaws.com/gateway/gw_EXAMPLE1234567890abcd/anthropic/v1/messages" \
+  --aws-sigv4 "aws:amz:us-east-1:bedrock" \
+  --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+  -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+  -H "content-type: application/json" \
+  -H "anthropic-version: 2023-06-01" \
+  -d '{"model":"claude-haiku","max_tokens":64,"messages":[{"role":"user","content":"Hello"}]}'
+```
+
+`model`에는 정책에서 정한 별칭을 넣습니다. 정책이 허용하면 `us.anthropic.claude-haiku-4-5` 같은 시스템 추론 프로파일 ID도 됩니다. 별칭으로 정하지 않은 모델 ID를 그대로 넣으면 `gateway_model_not_served`로 거부됩니다.
+
+자격 증명은 하나만 보내야 합니다. `Authorization`과 `x-api-key`에 서로 다른 값을 넣으면 401입니다. 경로는 자격 증명보다 먼저 검사합니다. 주소도 틀리고 키도 틀렸다면 경로 오류인 400만 보이므로, 주소부터 고쳐야 합니다.
+
+### 누가 막았는지 헤더로 구분하기
+
+같은 `429`라도 게이트웨이 한도에 걸린 것과 모델이 바빠서 거절한 것은 할 일이 다릅니다. 본문만 읽으면 비슷해 보입니다. [문서](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-troubleshooting.html)는 응답 헤더 둘로 구분하라고 안내합니다.
+
+| `x-amzn-gateway-refusal` | `x-amzn-gateway-arn` | 뜻 |
+|---|---|---|
+| 있음 | 있음 | 게이트웨이가 통제하다가 거부. 한도 초과가 여기에 해당 |
+| 있음 | 없음 | 통제를 시작하기 전에 거부. 활성 정책이 없거나 모델 이름을 못 찾은 경우 |
+| 없음 | 있음 | 게이트웨이는 통과. 오류는 모델이나 요청에서 남 |
+| 없음 | 없음 | 게이트웨이를 지나지 않았거나, 게이트웨이를 찾기 전에 실패 |
+
+예외가 있습니다. 받지 않는 종류의 자격 증명을 보냈거나 두 개를 보내 받은 401에는 `x-amzn-gateway-refusal`이 붙지 않습니다.
+
+### 일반 API 게이트웨이와 다른 점
+
+네 가지가 다릅니다.
 
 - **요청 수와 비용이 비례하지 않습니다.** 같은 한 번의 호출도 입력과 출력의 토큰 수에 따라 값이 달라집니다.
 - **응답이 끝나야 비용을 압니다.** 그래서 한도를 정확히 지키기 어렵습니다. 3절에서 다룹니다.
@@ -92,6 +125,19 @@ AWS 문서의 예시는 이렇습니다. 하루 $100 한도에서 $8를 넘긴 �
 
 이런 특성은 Bedrock Gateway에만 있지 않습니다. Cloudflare는 몰려든 동시 요청이 비용 한도를 넘을 수 있다고 안내하고, Agent Router(옛 Envoy AI Gateway)는 응답이 끝난 뒤 토큰 사용량을 차감합니다.
 
+### 거부됐을 때 다시 보내도 되나
+
+`429`에는 두 종류가 있고, 기다릴 시간이 크게 다릅니다.
+
+| 거부된 까닭 | `retry-after` | `x-should-retry` | 할 일 |
+|---|---|---|---|
+| 요청이 몰려 headroom만 모자람 | 약 1초 | 없음 | 잠깐 뒤 다시 보냄. SDK의 자동 재시도로 풀림 |
+| 잔액을 다 씀 | 한도가 새로 시작할 때까지. 하루 한도면 몇 시간일 수 있음 | `false`(60초를 넘을 때) | 자동 재시도를 멈추고 사용자에게 알림 |
+
+첫 번째는 다시 보내도 몇 초 동안은 또 거부될 수 있습니다. 작은 한도를 시험할 때는 요청을 5초쯤 띄우라고 문서는 안내합니다. 간격을 두지 않으면 잔액이 남았는데 막힌 것을 한도가 틀린 것으로 오해하기 쉽습니다.
+
+급하게 늘려야 할 때 한도 금액을 올린 새 정책을 켜는 것으로는 풀리지 않습니다. [정책 문서](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-policies.html)에 따르면 금액을 올려도 이미 있는 잔액에는 차이가 더해지지 않습니다. 막힌 사람은 다음 주기까지 계속 막힙니다. 이때는 `UpdateGatewayLimitBalance`로 그 사람의 잔액을 더합니다. 더한 금액은 마이너스부터 갚습니다. $40를 넘긴 사람에게 $30를 더하면 아직 $10가 모자라 계속 막힙니다. 하루 단위 한도에는 한 주기에 3번까지 더할 수 있습니다.
+
 ### 한도 정책은 이렇게 생겼습니다
 
 아래는 호출자마다 하루 $25를 주는 정책입니다. AWS 문서 [Set spend and rate limits](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-spend.html)의 예시를 값과 이름을 바꾸지 않고 옮겼습니다. 전체 정책이 아니라 `models.limits` 부분만 보여 주는 조각입니다.
@@ -114,7 +160,51 @@ AWS 문서의 예시는 이렇습니다. 하루 $100 한도에서 $8를 넘긴 �
 - **`"period": "day"`는 00:00 UTC에 새로 시작합니다.** 한국 시간으로 바꾸면 오전 9시입니다. 자정에 맞추려면 문서에 나온 `"period": "P1D"`와 `starts` 조합을 씁니다.
 - **단위는 달러 또는 요청 수입니다.** 토큰 수로는 한도를 걸 수 없습니다. `limits`는 필수 항목이 아니므로, 적지 않은 정책에는 한도가 없습니다.
 
-정책을 적용하기 전에는 `CreateGatewayPolicyVersion`을 `dryRun: true`로 불러 저장하지 않고 검사할 수 있습니다.
+### 이름표는 인증 부분에서 정합니다
+
+`identity.caller_id`는 저절로 생기지 않습니다. 정책의 `gateway.authorizers`에서 무엇을 읽어 이름표로 쓸지 적어야 합니다. 문서의 예시입니다.
+
+```json
+"gateway": {
+  "authorizers": [
+    {
+      "type": "AWS_IAM",
+      "credential_types": ["sigv4", "api_key"],
+      "identity": [
+        { "label": "caller_id",  "key": "aws:PrincipalArn" },
+        { "label": "session_id", "key": "aws:userid" },
+        { "label": "team",       "key": "aws:PrincipalTag/team" }
+      ]
+    }
+  ]
+}
+```
+
+- **`aws:PrincipalArn`은 세션이 아니라 역할의 ARN입니다.** IAM Identity Center처럼 여러 사람이 역할 하나를 쓰면 모두 같은 값입니다.
+- **적은 이름표는 모두가 가지고 있어야 합니다.** `team` 태그가 없는 역할로 부르면 그 이름표를 쓰는 한도가 없어도 `403 gateway_identity_claim_missing`입니다. 이름표를 빠뜨려 한도를 피하는 일을 막기 위한 규칙입니다.
+- **값은 하나여야 합니다.** 회사 로그인 토큰(JWT)의 `groups`처럼 값이 여러 개인 항목은 400으로 거부됩니다. 팀별 한도에는 `department`처럼 값이 하나인 항목을 씁니다.
+
+이름표는 정책 하나에 5개까지입니다.
+
+### 정책을 켜기 전에 시험하는 순서
+
+정책은 고칠 수 없는 번호 붙은 버전으로 저장됩니다. 만드는 것과 켜는 것이 다른 호출이라, 그 사이에 시험할 수 있습니다.
+
+1. **검사.** `CreateGatewayPolicyVersion`을 `dryRun: true`로 부르면 저장하지 않고 검사합니다. 정책이 틀려도 HTTP 202가 돌아오므로 상태 코드가 아니라 응답의 `errors`가 비었는지 봐야 합니다.
+2. **모의 실행.** `SimulateGatewayPolicy`에 부르는 사람과 모델을 넣으면 통과할지, 거부된다면 어느 규칙 때문인지 알려 줍니다. 모델을 부르지 않고 요금도 없습니다. 한 번에 10개까지 넣습니다.
+3. **저장.** `dryRun` 없이 `CreateGatewayPolicyVersion`을 다시 불러 새 번호를 받고, 상태가 `READY`가 될 때까지 기다립니다. `READY`가 아닌 버전을 켜면 `ConflictException`이 납니다.
+4. **켜기.** `UpdateGateway`에 새 번호와 지금 번호를 함께 보냅니다.
+
+```http
+PATCH /gateways/gw_EXAMPLE1234567890abcd
+Content-Type: application/json
+
+{ "activePolicyVersion": "2", "expectedPolicyVersion": "1", "clientToken": "a1b2c3d4-..." }
+```
+
+`expectedPolicyVersion`이 실제로 켜져 있는 번호와 다르면 `ConflictException`이 나고 아무것도 바뀌지 않습니다. 다른 사람이 방금 켠 정책을 덮어쓰지 않게 해 줍니다. 되돌릴 때도 같은 호출에 이전 번호를 넣습니다.
+
+**켠 뒤 60초까지는 이전 정책으로 처리되는 요청이 있을 수 있습니다.** 되돌릴 때는 잔액도 살펴야 합니다. 한도가 없던 버전으로 갔다가 돌아오면 그 한도는 새것으로 보고 모두 가득 찬 잔액에서 다시 시작합니다. 그래서 문서는 한도를 잠시 풀 때도 지우지 말고 금액을 올리라고 합니다. 모의 실행은 실제 잔액이나 호출자의 IAM 권한을 보지 않으므로, 모의 실행을 통과했어도 실제 호출은 거부될 수 있습니다.
 
 <h2 id="cost">4. 비용 숫자는 세 가지다</h2>
 
@@ -144,7 +234,40 @@ Bedrock에서 모델 호출을 살필 수 있는 로그는 세 가지이고, 서
 
 CloudTrail 칸에는 단서가 하나 있습니다. AWS 보안 블로그의 설명은 2025년 1월 글이라 Bedrock Gateway보다 먼저 나왔습니다. 게이트웨이의 데이터 이벤트에도 똑같이 적용된다고 밝힌 문장은 찾지 못했습니다.
 
-게이트웨이 요청 로그를 켤 때 놓치기 쉬운 점은 네 가지입니다.
+### 요청 로그를 켜는 설정
+
+로그 설정은 정책이 아니라 게이트웨이에 붙습니다. 아래는 [요청 로그 문서](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-monitoring-logs.html)의 예시에서 `loggingConfig`만 옮긴 것입니다. `UpdateGateway`로 보냅니다.
+
+```json
+"loggingConfig": {
+  "destinations": [{
+    "s3": {
+      "s3Config": { "bucketName": "amzn-s3-demo-bucket", "keyPrefix": "gateway-logs" },
+      "roleArn": "arn:aws:iam::111122223333:role/BedrockGatewayLogs",
+      "kmsKeyArn": "arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"
+    }
+  }]
+}
+```
+
+본문을 남기는 `invocationDataDelivery`가 없으니 프롬프트와 응답은 기록되지 않습니다. 켜려면 `s3` 안에 넣어야 합니다. `s3` 옆에 나란히 적으면 호출은 성공하는데 설정은 되지 않을 수 있으니, `GetGateway`로 다시 읽어 확인합니다.
+
+S3를 고르면 저장하기 전에 빈 파일을 하나 써 보고, 실패하면 설정을 거부합니다. OTLP(OpenTelemetry 형식으로 받는 외부 엔드포인트)를 고르면 이 시험이 없습니다. 인증 헤더가 빠졌어도 설정은 저장되고 기록만 오지 않습니다.
+
+요청 하나는 요청 기록 한 건과, 비용이나 횟수를 뺀 한도마다 한 건으로 남습니다. S3 파일에서는 요청 하나가 한 줄입니다. 비용을 나눌 때 볼 항목은 다음과 같습니다.
+
+| 항목 | 담긴 값 |
+|---|---|
+| `bedrock.identity.<label>` | 정책에서 정한 이름표의 값. 비용을 나누는 기준 |
+| `gen_ai.request.model`, `bedrock.model.served` | 부른 이름과 실제로 처리한 모델 |
+| `bedrock.request.status` | `settled`(처리됨), `refused`(거부됨), `failed`(실패) |
+| `bedrock.request.refusal_code` | 거부된 까닭 |
+| `bedrock.request.cost` | 달러 한도에 실제로 매긴 금액 |
+| `bedrock.limit.request_charge` | 이 요청이 그 한도에서 뺀 양 |
+
+거부된 요청을 셀 때 `bedrock.request.cost = 0`으로 찾으면 안 됩니다. 거부된 요청의 대부분에는 이 항목 자체가 없습니다. `bedrock.request.status`나 `bedrock.request.refusal_code`로 셉니다. 동시에 들어온 요청이 많으면 `bedrock.limit.used_after_request`의 마지막 기록도 최신 잔액이 아닙니다. 사용량은 `bedrock.limit.request_charge`를 더해 구합니다.
+
+### 켤 때 놓치기 쉬운 네 가지
 
 1. **적지 않은 스위치는 꺼진 것이 아닙니다.** 본문 기록에서 `textData`만 켜면 이미지, 임베딩, 비디오 본문도 함께 기록됩니다. 적지 않으면 꺼진 상태로 남는 것은 오디오뿐입니다.
 2. **본문을 꺼도 `metadata`는 남습니다.** 호출자가 요청에 넣은 `metadata` 값은 최대 16,384바이트까지 기록됩니다. 여기에 고객 이름을 넣으면 그대로 로그에 들어갑니다.
@@ -260,7 +383,48 @@ EU에서 서비스한다면 **EU AI Act**도 확인해야 합니다. 고위험 A
 
 **장애 대비는 저절로 되지 않습니다.** Bedrock Gateway의 재시도, 다른 제공사로 넘기기(failover), 고장 난 제공사 차단(circuit breaker)은 모두 기본으로 꺼져 있습니다. failover는 다른 모델로 바꾸는 기능이 아니라 같은 모델을 다른 제공사에 한 번 보내는 기능입니다. 이 기능은 [Responses API 요청에만 적용됩니다](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-reliability.html). Messages나 Chat Completions로 보낸 요청은 다른 제공사로 넘어가지 않습니다. 예비 제공사가 외부 회사라면 장애 때 프롬프트와 응답이 AWS 밖으로 나갑니다(7절).
 
-**직접 호출 경로가 남습니다.** 게이트웨이를 거치지 않는 직접 호출은 한도와 기록 밖에 있습니다. AWS의 [게이트웨이 IAM 문서](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-iam.html)에 직접 호출을 막는 정책 예시가 있습니다. 적용하기 전에 시험용 역할에서 앱이 쓰는 모든 직접 호출 경로가 거부되고, 게이트웨이를 지나는 호출은 통과하는지 확인해야 합니다.
+Bedrock 제공사에 같은 곳으로 재시도를 켜는 설정은 이렇습니다. 용량 부족은 Chat Completions와 Responses에서 503으로, Messages에서 529로 나오므로 둘 다 적습니다.
+
+```json
+{
+  "provider_id": "bedrock-us",
+  "type": "connector",
+  "connector_id": "bedrock-runtime",
+  "geo": "us",
+  "retry": [ { "on_status": [503, 529], "max_retries": 1 } ]
+}
+```
+
+켜도 모든 실패를 다시 보내지는 않습니다. Bedrock에서는 **스트리밍 요청이 시작할 때 용량이 모자라 거절된 경우**만 재시도합니다. 모델이 이미 일을 시작했을지 모르는 요청을 다시 보내면 요금이 두 번 나올 수 있기 때문입니다. 스트리밍이 아닌 요청, 응답이 나오다가 끊긴 요청, 추론 프로파일을 바로 부른 요청은 대상이 아닙니다. `429`를 적어도 Bedrock에서는 효과가 없습니다. 정책에는 2번까지 적을 수 있지만 서비스가 요청마다 1번으로 줄입니다.
+
+SDK의 자동 재시도는 이와 따로 돕니다. 둘이 겹치면 시도 횟수가 불어나므로 SDK가 `x-should-retry`와 `Retry-After`를 따르는지 확인해야 합니다.
+
+**직접 호출 경로가 남습니다.** 게이트웨이를 거치지 않는 직접 호출은 한도와 기록 밖에 있습니다. AWS의 [게이트웨이 IAM 문서](https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-iam.html)에 직접 호출을 막는 정책 예시가 있습니다.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "RequireGatewayOnBedrockRuntime",
+      "Effect": "Deny",
+      "Action": "bedrock:InvokeModel",
+      "Resource": "*",
+      "Condition": { "Null": { "bedrock:GatewayArn": "true" } }
+    },
+    {
+      "Sid": "DenyTheDirectMantleEndpoint",
+      "Effect": "Deny",
+      "Action": "bedrock-mantle:*",
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+첫 번째 항목(Statement)은 게이트웨이를 지난 요청에만 붙는 `bedrock:GatewayArn`이 없으면 거부합니다. 두 번째 항목은 다른 엔드포인트인 `bedrock-mantle`을 통째로 막습니다. 이 엔드포인트의 요청에는 `bedrock:GatewayArn`이 없고 권한 이름도 달라서 첫 번째 항목이 닿지 않습니다. 하나만 붙이면 우회로가 남습니다.
+
+적용하기 전에 시험용 역할에서 스트리밍을 포함해 앱이 쓰는 모든 직접 호출 경로가 거부되고, 게이트웨이를 지나는 호출은 통과하는지 확인해야 합니다.
 
 <h2 id="options">9. 무엇을 고를까</h2>
 
@@ -302,8 +466,8 @@ Bedrock Gateway를 고른다면 앱이 쓰는 API도 먼저 봅니다. Anthropic
 
 <h2 id="limits">11. 이 글의 한계</h2>
 
-- Bedrock Gateway는 프리뷰라 동작과 문서가 바뀔 수 있습니다. 모든 내용은 2026년 12월 22일에 읽은 공개 문서 기준입니다.
-- Bedrock Gateway에 관한 설명은 본문에 링크한 공개 문서에서 확인할 수 있는 내용만 담았고, 지연 시간이나 넘친 금액의 실제 크기 같은 측정값은 싣지 않았습니다. 3절의 정책 예시는 문서에서 옮겼습니다. 적용하기 전에 각자의 환경에서 확인해야 합니다.
+- Bedrock Gateway는 프리뷰라 동작과 문서가 바뀔 수 있습니다. 모든 내용은 2026년 12월 22일에 읽은 공개 문서 기준이고, 글을 보강하며 더한 요청, 재시도, 정책, 로그 설명은 27일에 읽은 문서를 따랐습니다.
+- Bedrock Gateway에 관한 설명은 본문에 링크한 공개 문서에서 확인할 수 있는 내용만 담았고, 지연 시간이나 넘친 금액의 실제 크기 같은 측정값은 싣지 않았습니다. 본문의 정책, 호출, 로그, IAM 예시는 모두 문서에서 옮긴 것이고 실행해 보지 않았습니다. 재시도와 잔액의 동작도 문서의 설명입니다. 적용하기 전에 각자의 환경에서 확인해야 합니다.
 - 계정이나 조직 단위로 강제한 Guardrail이 게이트웨이 경로에도 적용되는지는 문서에서 확인하지 못했습니다.
 - Bedrock Gateway의 문서끼리 다른 곳도 있습니다. 예를 들어 요청 하나의 최대 시도 횟수가 안정성 문서에는 3회, 할당량 문서에는 4회로 적혀 있습니다.
 - 1절의 삼성전자와 스타트업 사례는 언론 보도에 근거합니다. 스타트업 기사의 근거는 개발자가 Reddit에 쓴 글이고, 청구액이 최종적으로 어떻게 처리됐는지는 확인하지 못했습니다.
@@ -320,7 +484,7 @@ Bedrock Gateway를 고른다면 앱이 쓰는 API도 먼저 봅니다. Anthropic
 - [CloudTrail Event history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html), [AWS Security Blog: 프롬프트 인젝션 대응](https://aws.amazon.com/blogs/security/safeguard-your-generative-ai-workloads-from-prompt-injections/) (2025-01-21)
 - [AWS 서비스 약관](https://aws.amazon.com/service-terms/) 2절 Betas and Previews
 - AWS의 CSAP: [등급과 대상 리전](https://aws.amazon.com/compliance/csap/), [범위에 든 서비스](https://aws.amazon.com/compliance/services-in-scope/csap/)
-- 3절의 정책 예시는 AWS 문서의 코드입니다. AWS 문서는 [CC BY-SA 4.0, 코드는 MIT-0](https://aws.amazon.com/terms/)으로 제공됩니다.
+- 2절, 3절, 5절, 8절의 예시는 AWS 문서의 코드입니다. AWS 문서는 [CC BY-SA 4.0, 코드는 MIT-0](https://aws.amazon.com/terms/)으로 제공됩니다.
 
 **사건과 보안 분석**
 

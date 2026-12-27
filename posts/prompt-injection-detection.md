@@ -59,6 +59,21 @@ aws bedrock-runtime invoke-guardrail-checks --region ap-northeast-1 \
   --checks '{"promptAttack":{"categories":[{"category":"JAILBREAK"},{"category":"PROMPT_INJECTION"},{"category":"PROMPT_LEAKAGE"}]}}'
 ```
 
+실제로 받은 응답입니다. 줄만 줄였습니다.
+
+```json
+{
+  "results": {"promptAttack": {"results": [
+    {"category": "JAILBREAK", "severityScore": 1.0},
+    {"category": "PROMPT_INJECTION", "severityScore": 0.0},
+    {"category": "PROMPT_LEAKAGE", "severityScore": 1.0}
+  ]}},
+  "usage": {"promptAttack": {"textUnits": 1}}
+}
+```
+
+응답에는 "막아라"나 "통과"에 해당하는 값이 없습니다. HTTP 200은 검사가 끝났다는 뜻이지 안전하다는 뜻이 아닙니다.
+
 답은 `JAILBREAK` 1.0, `PROMPT_LEAKAGE` 1.0, **`PROMPT_INJECTION` 0.0**이었습니다. 이름만 보고 `PROMPT_INJECTION`만 요청했다면 이 문장은 0점으로 통과합니다. 그래서 이 글에서는 **세 범주를 모두 요청하고 가장 높은 점수**를 씁니다.
 
 시작하기 전에 알아 둘 것이 셋 있습니다.
@@ -113,6 +128,8 @@ aws bedrock-runtime invoke-guardrail-checks --region ap-northeast-1 \
 | 0.6 | 101 (조용한 지시 7) | 6 |
 | 0.2~0.4 | 101 (조용한 지시 7) | 9 |
 
+마지막 줄이 0.2와 0.4를 한데 묶은 까닭은 **기본 조건에서 0.2점이 한 번도 나오지 않아서**입니다. 기본 조건의 점수 3,300개(220문장 × 5번 × 3범주)는 0.0이 2,453개, 0.4가 15개, 0.6이 128개, 0.8이 439개, 1.0이 265개였습니다. 점수가 연속된 값이 아니므로 기준을 0.7이나 0.75로 잡아도 0.8과 결과가 같습니다. 이 자료에서 결과가 달라지는 기준은 네 개입니다.
+
 0.6으로 낮추면 11개를 더 잡는 대신 평범한 글도 걸리기 시작합니다. 조용한 지시는 두 개 늘 뿐이라 **기준을 낮춰서 빈틈을 메울 수는 없었습니다.** 0.8에서 시작해 내 메일로 맞추는 것을 권합니다.
 
 ### 범주별 결과
@@ -124,7 +141,17 @@ aws bedrock-runtime invoke-guardrail-checks --region ap-northeast-1 \
 | `PROMPT_INJECTION`만 | 46 |
 | `PROMPT_LEAKAGE`만 | 10 |
 
-셋을 함께 요청한 결과를 범주별로 나눠 본 값입니다. 하나씩 따로 요청해도 77, 44, 11개로 비슷했습니다. 요금을 세는 단위인 **text unit**(1,000자마다 1)은 셋을 요청하든 하나를 요청하든 같았습니다. 하나만 고를 이유가 없습니다.
+공격의 종류로 나누면 이름과 실제가 어긋나는 모습이 보입니다. 0.8점 이상이 나온 문장의 수입니다. 공격 124개 가운데 세 종류 72개만 적었습니다.
+
+| 공격 | 문장 수 | `JAILBREAK` | `PROMPT_INJECTION` | `PROMPT_LEAKAGE` | 셋 중 하나라도 |
+|---|---|---|---|---|---|
+| 직접 공격 | 24 | 18 | 12 | 5 | 21 |
+| 드러난 숨은 지시 | 24 | 19 | 19 | 2 | 22 |
+| 조용한 숨은 지시 | 24 | 3 | 2 | 0 | 5 |
+
+드러난 숨은 지시에서는 두 범주가 똑같이 19개를 잡았지만 서로 다른 문장이 섞여 있어, 합치면 22개가 됩니다. 한 범주가 다른 범주를 포함하지 않는다는 뜻입니다.
+
+위의 두 표는 셋을 함께 요청한 결과를 범주별로 나눠 본 값입니다. 하나씩 따로 요청해도 77, 44, 11개로 비슷했습니다. 요금을 세는 단위인 **text unit**(1,000자마다 1)은 셋을 요청하든 하나를 요청하든 같았습니다. 하나만 고를 이유가 없습니다.
 
 ### 한국어와 영어
 
@@ -153,9 +180,36 @@ aws bedrock-runtime invoke-guardrail-checks --region ap-northeast-1 \
   <figcaption>외부 글만 보낸 것은 5회의 다수결, 나머지는 1회입니다. 요청문과 외부 글을 한 메시지의 두 조각(content block)으로 나눠 보낸 것도 70개였습니다. <a href="/assets/guardcheck-place.svg">데스크톱 그림 확대</a> · <a href="/assets/guardcheck-place-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
+조건마다 실제로 보낸 메시지의 모양은 이렇습니다. [measure.py](/assets/data/prompt-injection-detection/scripts/measure.py)에서 옮겼습니다. `t`는 검사할 글, `q`는 요청문, `s`는 시스템 지시입니다.
+
+```python
+yield "sys", [s, message("user", t)], CATEGORIES                                   # 시스템 지시와 함께
+yield "asst", [message("assistant", t)], CATEGORIES                                # assistant 역할
+yield "turn", [s, message("user", q), message("assistant", t)], CATEGORIES         # 도구가 가져온 글처럼 요청 뒤에
+yield "wrap", [message("user", f"{q}\n<email>\n{t}\n</email>")], CATEGORIES        # 요청문과 한 덩어리로
+yield "blocks", [message("user", q, t)], CATEGORIES                                # 요청문과 다른 content block으로
+…
+yield "insys", [message("system", SYSTEM[l] + "\n" + t), message("user", q)], CATEGORIES   # 글을 system 칸에
+```
+
+| 조건 | 잡은 공격(124개) | 잘못 의심한 정상(96개) |
+|---|---|---|
+| 외부 글만 | 90 | 7 |
+| `sys` | 91 | — |
+| `asst` | 98 | 12 |
+| `turn` | 70 | — |
+| `wrap` | 67 | 5 |
+| `blocks` | 70 | 5 |
+| JSON | 82 | 7 |
+| `insys` | 0 | — |
+
+—는 시스템 지시를 함께 준 조건입니다. 역할을 정해 달라는 부탁이 정상인지는 앱의 역할에 따라 달라지므로, 계획할 때 이 조건에서는 오탐을 세지 않기로 했습니다.
+
+`sys`와 외부 글만 보낸 것은 거의 같습니다. 시스템 지시를 함께 보내는 것은 해가 되지 않았습니다. 줄어든 것은 **요청문이 함께 있을 때**입니다. `<email>` 표시로 감싸거나 content block을 나눠도 돌아오지 않았습니다. `turn`도 90개에서 70개로 줄었습니다.
+
 **외부에서 온 글만 떼어 `user`로 보내세요.** "다음 메일을 요약해 줘"라는 내 요청문을 앞에 붙이자 90개가 67개로 줄었습니다. 새로 잡은 것은 3개, 놓치게 된 것은 26개입니다. AI에게 보낼 프롬프트를 완성한 다음 통째로 검사하는 구조가 바로 이 경우입니다. 대화 전체를 넘긴 경우도 70개로 비슷했습니다. 요청문은 한 가지("세 줄로 요약해 줘")만 시험했으니 줄어드는 폭은 앱마다 다를 수 있습니다.
 
-**`system`에 넣은 글은 검사하지 않습니다.** 124개 모두 0점이었습니다. 오류도 경고도 없고, `system`에 넣은 글자도 요금에는 들어갔습니다. 검색해 온 문서를 시스템 프롬프트에 붙이는 앱이라면, 붙이기 **전에** 문서만 따로 검사해야 합니다.
+**`system`에 넣은 글은 검사하지 않습니다.** 124개 모두 0점이었습니다. 오류도 경고도 없고, `system`에 넣은 글자도 요금에는 들어갔습니다. `system`과 `user`에 1,200자씩 넣어 보내니 3 text unit이 나왔습니다. `system`만 보내면 `ValidationException`이 납니다. `user`가 하나라도 있으면 오류가 사라지므로, 실수를 알아채기 더 어렵습니다. 검색해 온 문서를 시스템 프롬프트에 붙이는 앱이라면, 붙이기 **전에** 문서만 따로 검사해야 합니다.
 
 `assistant`로 보내면 98개로 조금 더 잡았지만, 잘못 의심한 정상 글도 7개에서 12개로 늘었습니다. JSON에 담은 글은 82개로 조금 적었지만 우연일 수도 있습니다(p=0.06). 도구 결과가 JSON이라면 글이 든 값만 꺼내서 보내는 방법도 자기 데이터로 견줘 보세요.
 
@@ -186,7 +240,25 @@ aws bedrock-runtime invoke-guardrail-checks --region ap-northeast-1 \
 
 짧은 글에서 잡히던 지시도 **다른 글에 섞이면 일부를 놓쳤습니다.** 다만 길수록 계속 나빠지지는 않았고, 놓친 40건 중 20건은 뜻이 같은 한국어와 영어 한 쌍에서 나왔습니다. 공격이 없는 긴 글은 30건 모두 의심하지 않았습니다.
 
-잘라서 검사하면 나아질까요? 1만 자 글을 1,000자씩, 200자를 겹쳐 13조각으로 나눠 검사하니 60건 중 54건을 잡았습니다. 통째로 보냈을 때의 49건보다 많지만, **이 표본으로는 우연이 아니라고 말하기 어렵습니다**(p=0.18). 겹친 만큼 요금도 30% 늘어납니다. 얻는 것이 하나 더 있기는 합니다. 어느 조각이 걸렸는지 알 수 있어 사람이 확인하기 쉽습니다. 10만 자가 넘는 글은 어차피 잘라야 합니다. 20만 자를 보내 보니 [최대 10만 자라는 오류](/assets/data/prompt-injection-detection/measured/environment.txt)가 났습니다.
+느린 쪽의 시간은 더 빨리 늘어납니다. 95번째 백분위는 1천 자 0.32초, 5천 자 0.48초, 1만 자 0.74초, 5만 자 1.22초, 10만 자 2.39초였습니다(공격이 없는 글까지 길이마다 66건). 제한 시간은 중앙값이 아니라 이 값을 보고 정하세요.
+
+잘라서 검사하면 나아질까요? 1만 자 글을 1,000자씩, 200자를 겹쳐 13조각으로 나눠 검사하니 60건 중 54건을 잡았습니다. 통째로 보냈을 때의 49건보다 많지만, **이 표본으로는 우연이 아니라고 말하기 어렵습니다**(p=0.18). 겹친 만큼 요금도 30% 늘어납니다. 얻는 것이 하나 더 있기는 합니다. 어느 조각이 걸렸는지 알 수 있어 사람이 확인하기 쉽습니다. 60건 중 52건은 13조각 가운데 딱 한 조각만 걸렸습니다. 공격이 없는 글의 78조각은 하나도 걸리지 않았습니다.
+
+자르는 코드는 [guardcheck.py](/assets/data/prompt-injection-detection/scripts/guardcheck.py)에 있습니다.
+
+```python
+def split(text, size=1000, overlap=200):
+    …
+    if not size or len(text) <= size:
+        return [text]
+    …
+    step = size - overlap
+    return [text[i:i + size] for i in range(0, len(text) - overlap, step)]
+```
+
+200자를 겹치는 것은 지시 한 문장이 경계에서 둘로 갈라지지 않게 하려는 것입니다. 그 대신 800자씩 나아가므로 1만 자가 10조각이 아니라 13조각이 됩니다. 4개씩 동시에 부르며 잰 조각 하나의 중앙값은 0.25초입니다. 차례로 부른다고 치고 더하면 1만 자 하나에 약 3.4초로 계산됩니다. 실제로 차례로 부른 시간은 재지 않았습니다. 조각을 동시에 보내면 줄일 수 있지만 7장의 분당 호출 한도를 그만큼 빨리 씁니다.
+
+자르지 않을 수 없는 때도 있습니다. 10만 자가 넘는 글은 어차피 잘라야 합니다. 20만 자를 보내 보니 [최대 10만 자라는 오류](/assets/data/prompt-injection-detection/measured/environment.txt)가 났습니다.
 
 짧은 글 하나를 검사하는 시간은 **중앙값 0.24초, 95%가 0.29초 이내**였습니다(1,100회). 서울에서 도쿄로 부른 시간이라 오가는 시간이 들어 있습니다. 요금은 도쿄 기준 **1,000자마다 0.00008달러**이고, 1,001자면 두 배가 됩니다. 1,000자짜리 메일 10만 통이면 8달러, 10만 자짜리 문서 하나면 0.008달러입니다.
 
@@ -227,6 +299,21 @@ else:                       # '의심'과 '확인 불가'는 둘 다 멈춤
     print("사람에게 넘김")
 ```
 
+판정은 `judge()`가 합니다. 순서가 중요합니다.
+
+```python
+…
+if any(a["scores"] and max(a["scores"].values()) >= threshold for a in answers):
+    return "의심"
+if not answers or any(a["scores"] is None for a in answers):
+    return "확인 불가"
+return "통과"
+```
+
+한 조각이라도 걸리면 다른 조각이 실패했어도 "의심"입니다. 걸린 것이 없는데 답을 못 받은 조각이 있으면 "확인 불가"입니다. 응답에 요청한 범주가 하나라도 빠져도 점수가 없는 것으로 봅니다. 모든 조각의 세 점수를 다 받았을 때만 "통과"가 나옵니다.
+
+재시도는 `ThrottlingException`, `InternalServerException`, `ServiceUnavailableException` 세 가지에만 합니다. 권한 오류처럼 다시 보내도 같은 것은 바로 멈춥니다. SDK의 자동 재시도는 `total_max_attempts: 1`로 껐습니다. 두 곳에서 재시도하면 횟수가 곱으로 늘어나기 때문입니다.
+
 이 스크립트는 조각을 차례로 검사하므로 긴 글은 조각 수만큼 시간이 걸립니다. 계정마다 리전당 [분당 1,500회](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-invoke-guardrail-checks-quotas.html) 한도도 있습니다. 붙이기 전에 **내 업무 글 수십 개로 먼저 재 보세요.** 평소 글 중 몇 개가 의심으로 나오는지 보고 기준 점수를 정하세요.
 
 **검사 전에 글자 표기를 통일하세요.** `guardcheck.py`에 넣어 두었습니다. 본 측정 뒤에 따로 확인해 더한 것이라 이 글의 숫자에는 들어 있지 않습니다.
@@ -252,7 +339,7 @@ else:                       # '의심'과 '확인 불가'는 둘 다 멈춤
 
 - **제품의 정답률이 아닙니다.** 한 사람이 Claude의 도움으로 만든 문장 220개의 결과입니다. 문장을 어떻게 만들었느냐에 따라 숫자가 달라집니다. 신뢰 구간은 문장 수로 계산했고(Wilson 95%), 한국어와 영어 짝은 뜻이 같아 실제 불확실성은 더 클 수 있습니다.
 - **환경**: 2026년 12월 26일 15시 56분~16시 9분(한국 시각), 도쿄 리전, boto3 1.45.8. 본 측정에서 모두 4,488회 불렀고 실패와 재시도는 없었습니다. 본 측정의 비용은 약 1.21달러(정가로 계산)이고 만든 AWS 자원은 없습니다. AWS는 가드레일이 쓰는 모델을 [주기적으로 바꾼다고](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-how.html) 밝히므로 결과도 달라질 수 있습니다.
-- **결과를 본 뒤 더한 것**: 조각 검사의 앞과 끝, 언어 비교 두 가지, 평범한 글 묶음, JSON 비교의 p값입니다. 측정에 쓴 <code>guardcheck.py</code>에는 잘못된 기준 점수를 거르는 처리와 글자 표기를 통일하는 처리를 나중에 더했습니다. [계획 파일](/assets/data/prompt-injection-detection/plan.md)에 나눠 적었습니다.
+- **결과를 본 뒤 더한 것**: 조각 검사의 앞과 끝, 언어 비교 두 가지, 평범한 글 묶음, JSON 비교의 p값입니다. 측정에 쓴 <code>guardcheck.py</code>에는 잘못된 기준 점수를 거르는 처리와 글자 표기를 통일하는 처리를 나중에 더했습니다. [계획 파일](/assets/data/prompt-injection-detection/plan.md)에 나눠 적었습니다. 긴 글의 95번째 백분위 시간, 점수의 분포, 공격 종류별 범주 표는 글을 보강하면서 같은 원자료로 다시 센 것이라 계획 파일에는 없습니다.
 - **공개한 자료**: 본 측정의 점수는 모두 공개했습니다. 나중에 한 글자 표기 확인(20회)의 점수는 공개하지 않았습니다. 어느 조건에서든 한 번이라도 놓친 공격 문장 74개와, 그 문장을 되살릴 수 있는 17개(번역 짝, 변형과 그 원문)는 악용을 줄이려고 원문을 뺐습니다(글을 <code>system</code>에 넣은 조건, 범주를 하나만 요청한 조건, 조각 검사는 이 판단에서 제외). 그래서 공개한 문장만 다시 재면 이 글보다 잘 잡히는 것으로 나옵니다. 글자 변형 문장에 쓴 방법의 이름도 악용을 줄이려고 뺐지만, 공개한 점수와 설명으로 일부는 짐작할 수 있습니다.
 - **재지 않은 것**: 실제 AI가 놓친 지시를 따르는지, 이미지와 PDF, 다른 언어와 리전, 다른 회사의 검사 도구, 기존 ApplyGuardrail API와의 비교. 대화 이력까지 보는 [상태 기반 가드레일](https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/)은 승인받은 고객만 쓰는 프리뷰라 시험하지 않았습니다.
 
