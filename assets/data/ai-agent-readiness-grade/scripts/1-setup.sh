@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Build the CLI image and create one narrow role. The checker runs with this role, not with your own permissions.
+. "$(dirname "$0")/env.sh"
+docker build -q -t $IMAGE - < "$HERE/Dockerfile"
+me=$(aws sts get-caller-identity --query Arn --output text)
+case $me in *:assumed-role/*) n=${me#*:assumed-role/}; me=$(aws iam get-role --role-name "${n%%/*}" --query Role.Arn --output text);; esac
+aws iam get-role --role-name $SLR >/dev/null 2>&1 && echo "$SLR existed before" | tee "$WORKDIR/slr-existed" || echo "$SLR does not exist yet"
+aws iam create-role --role-name $ROLE --max-session-duration 14400 --tags Key=Project,Value=$TAG --query Role.RoleName --output text --assume-role-policy-document \
+  "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"$me\"},\"Action\":\"sts:AssumeRole\"}]}"
+aws iam attach-role-policy --role-name $ROLE --policy-arn arn:aws:iam::aws:policy/AWSTransformCustomExecuteTransformations
