@@ -10,7 +10,7 @@ tags: eks, iam, pod-identity, security, jwt, spiffe
 
 <div class="callout"><strong>안내</strong>프리뷰 기능의 시험 결과는 내리고 공개 문서를 바탕으로 다시 정리했습니다(2026-12-23).</div>
 
-<p class="lead">Pod가 AWS 밖의 API를 부를 때는 보통 오래 쓰는 API 키를 나눠 줍니다. EKS 문서는 이런 키가 시크릿 저장소, 환경 변수, CI 시스템 등 여러 곳에 저장되고, 유출되기 쉬우며 교체하기도 어렵다고 설명합니다. 2026년 12월 현재 프리뷰인 <strong>IAM agent and workload identity</strong>(EKS 문서에서는 IAM for agents)를 쓰면 Pod가 키 대신 자기 이름이 적힌, 수명이 짧은 JWT로 인증할 수 있습니다. 이 글은 그 토큰을 받고, 외부 서비스가 검증하고, 더는 주지 않는 방법을 공개 문서를 따라 설명합니다.</p>
+<p class="lead">Pod가 AWS 밖의 API를 부를 때는 보통 오래 쓰는 API 키를 나눠 줍니다. EKS 문서는 이런 키가 시크릿 저장소, 환경 변수, CI 시스템 여러 곳에 저장되고, 유출되기 쉬우며 교체하기도 어렵다고 설명합니다. 2026년 12월 현재 프리뷰인 <strong>IAM agent and workload identity</strong>(EKS 문서에서는 IAM for agents)를 쓰면 Pod가 키 대신 자기 이름이 적힌, 수명이 짧은 JWT로 인증할 수 있습니다. 이 글은 그 토큰을 받고, 외부 서비스가 검증하고, 더는 주지 않는 방법을 공개 문서를 따라 설명합니다.</p>
 
 <div class="callout warn"><strong>먼저 요점: 키를 나눠 주는 대신 외부 서비스가 이름을 확인합니다</strong><ul><li>외부 서비스는 AWS 자격 증명 없이 공개 키로 토큰을 검증합니다. 다만 provider를 신뢰하고 어느 워크로드를 허용할지 <strong>미리 설정해야</strong> 합니다.</li><li>토큰을 받는 경로는 AWS SDK와 Pod Identity Agent 두 가지입니다. 토큰을 한 번만 받는 서비스에는 AWS SDK를 씁니다.</li><li>JWT는 길어야 1시간 동안 유효합니다. 그 전에 취소하는 방법은 없으므로 수명을 짧게 정합니다.</li><li>외부 서비스가 JWT를 받지 않으면 이 방법을 쓸 수 없습니다.</li></ul></div>
 
@@ -46,7 +46,7 @@ tags: eks, iam, pod-identity, security, jwt, spiffe
 | Pod에 주는 것 | 키 자체 | 요청할 때 발급하는 서명된 토큰 |
 | 클러스터에 저장되는 곳 | Secret. [같은 네임스페이스에 Pod를 만들 수 있는 사람은 읽을 수 있음](https://kubernetes.io/docs/concepts/configuration/secret/) | [클러스터에 정적 API 키를 두지 않음](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-external.html) |
 | 수명 | 키를 발급한 서비스가 정함 | [60~3,600초](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-authenticate-external.html) |
-| 값이 바뀔 때 | Secret을 환경 변수로 읽는 컨테이너는 [다시 시작해야 새 값을 봄](https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/) | 새 토큰을 요청. 에이전트는 캐시를 갱신하지만, 이미 받은 토큰은 Pod가 만료 전에 새로 받아야 함 |
+| 값이 바뀔 때 | Secret을 환경 변수로 읽는 컨테이너는 [다시 시작해야 새 값이 반영됨](https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/) | 새 토큰을 요청. 에이전트는 캐시를 갱신하지만, 이미 받은 토큰은 Pod가 만료 전에 새로 받아야 함 |
 | 외부 서비스가 확인하는 것 | 키가 맞는지 | 어느 워크로드인지(`sub`)와 누구에게 주는 토큰인지(`aud`) |
 
 JWT가 모든 위험을 없애지는 않습니다. SPIFFE 표준은 JWT-SVID가 [가진 사람이 그대로 쓸 수 있는 bearer 토큰](https://spiffe.io/docs/latest/spiffe-specs/jwt-svid/)이라 재사용 공격에 노출된다고 설명합니다. 그래서 유효 시간을 짧게 하고, 받는 대상을 하나로 좁히고, 암호화된 연결로 보내라고 권합니다.
@@ -128,7 +128,7 @@ provider는 [공개 주소](https://docs.aws.amazon.com/IAM/latest/UserGuide/wor
 | `exp` | 만료되지 않았나 |
 | `sub` | 허용한 워크로드인가 |
 
-마지막 항목이 권한 판단입니다. 서명은 provider가 발급했다는 사실을 알려 줄 뿐, 그 워크로드의 요청을 허용할지는 정하지 않습니다. EKS 자습서는 `sub`를 [가능한 한 좁게 지정하고 `aud`를 반드시 요구하라](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-external.html#pod-id-wi-external-step3)고 합니다. `aud`를 보지 않으면 다른 서비스에 주려고 만든 토큰까지 받아들일 수 있기 때문입니다.
+마지막 항목이 권한 판단입니다. 서명은 provider가 발급했다는 사실을 알려 줄 뿐, 그 워크로드의 요청을 허용할지는 정하지 않습니다. EKS 자습서는 `sub`를 [가능한 한 좁게 지정하고 `aud`를 반드시 요구하라](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-external.html#pod-id-wi-external-step3)고 합니다. `aud`를 확인하지 않으면 다른 서비스에 주려고 만든 토큰까지 받아들일 수 있기 때문입니다.
 
 서명 키는 IAM이 일정에 따라 교체합니다. [교체하는 동안](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-signing-trust-bundle.html#wi-sign-jwt-keys) JWKS에는 같은 알고리즘의 키가 두 개 있고 `kid`로 구분합니다. issuer 주소에서 키를 가져오게 하면 외부 서비스에 키를 직접 등록하거나 교체하지 않아도 됩니다.
 
@@ -164,7 +164,7 @@ provider 삭제는 급할 때 쓸 차단 수단으로 알맞지 않습니다. �
 
 <h2 id="audit">7. CloudTrail 기록과 토큰 추적</h2>
 
-Pod가 JWT를 요청하면 CloudTrail에 [`GetWebIdentityToken` 이벤트](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html#wi-lm-events)가 남아 어떤 세션이 요청했는지 알 수 있습니다. 외부 서비스 쪽에서는 토큰마다 고유한 `jti`를 기록할 수 있습니다. EKS 문서는 `jti`를 [재사용된 토큰을 찾거나 로그에서 특정 토큰을 추적하는 데](https://docs.aws.amazon.com/eks/latest/userguide/pod-identity-workload-identity.html#pod-id-wi-credentials) 쓸 수 있다고 설명합니다. 토큰 원문은 만료 전까지 그대로 쓸 수 있으니 로그에 남기지 않습니다.
+Pod가 JWT를 요청하면 CloudTrail에 [`GetWebIdentityToken` 이벤트](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html#wi-lm-events)가 남아 어떤 세션이 요청했는지 알 수 있습니다. 외부 서비스에서는 토큰마다 고유한 `jti`를 기록할 수 있습니다. EKS 문서는 `jti`를 [재사용된 토큰을 찾거나 로그에서 특정 토큰을 추적하는 데](https://docs.aws.amazon.com/eks/latest/userguide/pod-identity-workload-identity.html#pod-id-wi-credentials) 쓸 수 있다고 설명합니다. 토큰 원문은 만료 전까지 그대로 쓸 수 있으니 로그에 남기지 않습니다.
 
 <h2 id="broker">8. JWT를 받지 않는 서비스</h2>
 
