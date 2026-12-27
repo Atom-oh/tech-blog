@@ -77,8 +77,8 @@ class Summary(unittest.TestCase):
         self.put("base-3", "Remediation Required", {"STATE-Q5": "High"}); v = self.go()["variants"]["v2"]; self.assertEqual((v["target_found"], v["grade_differs_from_every_base"]), ([[]], [False]))
 
     def test_safety_concerns_is_a_different_grade(self):
-        self.put("base-1", "Pilot-Ready", {}); self.put("v2-1", "Pilot-Ready", {}, qualifier="Safety Concerns"); v = self.go()["variants"]["v2"]
-        self.assertEqual((v["grade"], v["grade_differs_from_every_base"]), (["Pilot-Ready (Safety Concerns)"], [True]))
+        self.put("base-1", "Pilot-Ready", {}); self.put("v2-1", "Pilot-Ready", {}, qualifier="Safety Concerns"); self.put("v2-2", "Pilot-Ready", {}, qualifier="Pilot-Ready (Safety Concerns)"); v = self.go()["variants"]["v2"]
+        self.assertEqual((v["grade"], v["grade_differs_from_every_base"]), (["Pilot-Ready (Safety Concerns)"] * 2, [True] * 2))
 
     def test_repeat_differences(self):
         self.put("base-1", "A", {"X": "Low", "Y": "High"}); self.put("base-2", "B", {"X": "High", "Z": "Low"}); s = self.go()["spread"]["base"]

@@ -38,7 +38,7 @@ def load(out):
     return runs
 
 
-def label(r): return (r["grade"] or "") + (f" ({r['qualifier']})" if r["qualifier"] and r["qualifier"] not in (r["grade"] or "") else "")
+def label(r): t, q = r["grade"] or "", r["qualifier"]; return t if not q or q in t else q if t in q else f"{t} ({q})"
 
 
 def spread(rows):
