@@ -92,7 +92,7 @@ IAM Access Analyzer에는 정책을 **붙이기 전에** 문서만 보내 물어
 allowed = document((listed(current) if current else []) + listed(low_risk))   # 지금 정책 + 저위험 목록
 
 c.check_no_new_access(
-    existingPolicyDocument=existing, newPolicyDocument=proposed, policyType=policy_type(kind))
+    existingPolicyDocument=existing, newPolicyDocument=proposed, policyType=policy_type(kind))   # existing = 위의 allowed
 c.check_access_not_granted(
     policyDocument=proposed, policyType=policy_type(kind), access=[access])   # 금지 동작, 중요 리소스로 두 번
 c.check_no_public_access(policyDocument=proposed, resourceType=RESOURCE_TYPE[kind])
@@ -395,7 +395,7 @@ Deny를 **더 넓힌** 변경(A09)은 그대로 통과했습니다. 유료 호�
 
 ### 실패가 통과로 바뀌지 않게 하는 코드
 
-막는 곳은 세 군데입니다. 첫째, 답은 `PASS`와 `FAIL` 두 글자만 인정합니다. 둘째, 검사 안에서 난 예외는 종류를 가리지 않고 `error`로 적습니다. 셋째, 마감까지 답이 없는 검사도 `error`로 채웁니다.
+막는 곳은 세 군데입니다. 첫째, 답은 `PASS`와 `FAIL` 두 가지만 인정합니다. 둘째, 검사 안에서 난 예외는 종류를 가리지 않고 `error`로 적습니다. 셋째, 마감까지 답이 없는 검사도 `error`로 채웁니다.
 
 ```python
 def answer(r):
@@ -424,7 +424,7 @@ def run(checks, deadline=15):
 
 마감은 검사마다가 아니라 **전체에 하나**입니다. 답이 늦는 요청이 스레드에 남아 있어도 프로그램은 `os._exit`로 끝나고, 종료 코드는 10(사람 검토)입니다.
 
-실패의 종류마다 걸리는 시간은 다릅니다. 다시 시도할 만한 오류는 `boto3`가 다섯 번까지 간격을 늘려 다시 부르기 때문입니다(`retries={"total_max_attempts": 5, "mode": "standard"}`).
+실패의 종류마다 걸리는 시간은 다릅니다. 다시 시도할 만한 오류는 `boto3`가 첫 요청을 포함해 다섯 번까지, 간격을 늘려 가며 부르기 때문입니다(`retries={"total_max_attempts": 5, "mode": "standard"}`).
 
 | 실패 | 판정까지 걸린 시간 |
 |---|---|
@@ -433,7 +433,7 @@ def run(checks, deadline=15):
 | 서버 오류(500) | 5.6초, 9.6초 |
 | 연결 거부 | 11.7초, 12.1초 |
 
-상황마다 변경 두 개로 한 번씩 잰 값입니다. 이 측정에서는 다섯 번의 재시도가 모두 마감 15초 안에 끝났습니다.
+상황마다 변경 두 개로 한 번씩 잰 값입니다. 이 측정에서는 다섯 번의 시도가 모두 마감 15초 안에 끝났습니다.
 
 읽는 단계에서도 막습니다. JSON에 같은 키가 두 번 나오는 정책은 읽는 프로그램마다 뜻이 달라질 수 있어 거절하고, `Version`이 `2012-10-17`이 아니면 견주지 않고 사람에게 넘깁니다. 옛 버전은 `${...}`를 변수가 아니라 글자로 읽기 때문입니다.
 

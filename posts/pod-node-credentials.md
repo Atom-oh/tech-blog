@@ -94,7 +94,7 @@ re:Invent 2026의 [IND3350 발표](https://youtu.be/U-u1nGpLzyY)에서 Visa가 �
 
 ### 어느 요청이 막혔는지 나눠 보기
 
-시험 파드의 [probe.py](/assets/data/pod-node-credentials/scripts/probe.py)는 두 요청을 따로 보내고 답을 적습니다. 토큰을 달라는 PUT과, 토큰 없이 보내는 GET입니다.
+시험 파드의 [probe.py](/assets/data/pod-node-credentials/scripts/probe.py)는 두 요청을 따로 보내고 답을 적습니다. 토큰을 달라는 PUT과, 토큰 없이 보내는 GET입니다. 이 글의 코드에서 `…`는 줄인 곳이고, 한국어 주석은 덧붙인 것입니다.
 
 ```python
 def token(timeout=2.0):
@@ -113,7 +113,7 @@ def once(folder):
 
 일반 파드의 결과이고, 같은 칸에서 답이 갈린 적은 없습니다. 401은 [토큰이 없거나 만료됐다는 답](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html)입니다.
 
-가운데 줄이 hop limit의 성격을 보여 줍니다. hop limit을 1로 줄여도 **토큰 없는 GET의 답은 파드까지 왔습니다.** 막힌 것은 PUT의 답뿐이고, 문서의 설명과 같습니다. IMDSv1을 허용하면 바로 이 GET이 401 대신 자격 증명을 내주는 요청이 됩니다. 그래서 `--http-tokens required`와 hop limit 1은 **둘을 함께** 적어야 합니다. 네트워크 정책은 주소 자체를 막으므로 두 요청 모두 답이 없습니다.
+가운데 줄이 hop limit의 성격을 보여 줍니다. hop limit을 1로 줄여도 **토큰 없는 GET의 답은 파드까지 왔습니다.** 막힌 것은 PUT의 답뿐이고, 문서의 설명과 같습니다. 문서대로라면 IMDSv1을 허용한 노드에서는 이렇게 토큰 없는 GET으로 역할 이름과 자격 증명을 차례로 받을 수 있습니다(재지 못했습니다). 그래서 `--http-tokens required`와 hop limit 1은 **둘을 함께** 적어야 합니다. 네트워크 정책은 주소 자체를 막으므로 두 요청 모두 답이 없습니다.
 
 답이 없으면 앱은 기다립니다. [문서](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html)는 일부 SDK가 답 없는 IMDSv2 호출을 되풀이한 뒤 IMDSv1로 바꿔 시도하느라 컨테이너에서 늦어질 수 있다고 설명합니다. 앱이 멈춘 듯 느려졌다면 이 대기를 의심해 볼 만합니다.
 
@@ -247,7 +247,7 @@ spec:
 
 <div class="callout warn"><strong>이미 다른 정책이 있다면 그대로 붙이지 마세요</strong>NetworkPolicy는 <a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/">허용을 모두 더한 것</a>이 결과가 됩니다. 나가는 통신을 막아 둔 네임스페이스에 이 예시를 붙이면 <b>메타데이터만 빼고 전부 열립니다.</b> 거꾸로 모두 허용하는 정책이 따로 있으면 메타데이터도 막히지 않습니다.</div>
 
-이미 떠 있는 파드에는 명령을 내린 지 0.6~0.7초(10번) 만에 걸렸습니다. 이 시간의 대부분은 `kubectl apply`가 끝나기까지이고, 명령이 끝난 뒤로는 중앙값 0.07초(0.02~0.10초)였습니다. 정책을 지워 다시 열리기까지는 중앙값 0.88초였습니다. 파드 안에서 0.1초 간격으로 토큰을 요청해 바뀐 순간을 적었으므로 0.1초보다 잘게는 구분하지 못합니다.
+이미 떠 있는 파드에는 명령을 내린 지 0.6~0.7초(10번) 만에 걸렸습니다. 이 시간의 대부분은 `kubectl apply`가 끝나기까지이고, 명령이 끝난 뒤로는 0.1초 안팎이었습니다(계산값의 중앙값 0.07초, 0.02~0.10초). 정책을 지워 다시 열리기까지는 중앙값 0.88초였습니다. 파드 안에서 0.1초 간격으로 토큰을 요청해 바뀐 순간을 적었으므로 0.1초보다 잘게는 구분하지 못합니다.
 
 VPC CNI는 이 규칙을 노드의 커널에서 도는 작은 프로그램인 [eBPF로 적용합니다](https://docs.aws.amazon.com/eks/latest/userguide/cni-network-policy-configure.html). 노드 설정을 바꾸는 hop limit과 달리 파드마다 걸립니다. 그래서 "언제, 어느 파드에 걸렸나"가 문제가 됩니다. 빈틈은 넷입니다.
 
@@ -408,7 +408,7 @@ CloudTrail 기록에는 호출한 세션이 **언제 발급됐는지**(`sessionC
 | `AssumeRoleForPodIdentity` | 12:32:10 | 거부 | 13:52:34~14:30:12 | 78 |
 | `AssumeRoleForPodIdentity` | **13:33:38** | 성공 | 14:33:07~14:34:37 | 2 |
 
-쓸 수 있는 새 세션은 끊은 지 **46초 뒤**에 이미 발급돼 있었습니다. 하지만 IP를 관리하는 프로그램은 그것을 약 20분 뒤에, Pod Identity 에이전트는 약 한 시간 뒤에야 쓰기 시작했습니다. 회복이 늦은 까닭은 새 자격 증명이 없어서가 아니라 **프로그램이 바꿔 들지 않아서**입니다. 사고 때 노드별로 이 표를 만들어 보면 어떤 프로그램이 아직 옛 세션을 쓰는지 알 수 있습니다. 집계한 [표 전체](/assets/data/pod-node-credentials/measured/cloudtrail-sessions.tsv)와 [스크립트](/assets/data/pod-node-credentials/scripts/cloudtrail.py)도 올려 두었습니다.
+쓸 수 있는 새 세션은 끊은 지 **46초 뒤**에 이미 발급돼 있었습니다. 하지만 IP를 관리하는 프로그램은 그것을 약 20분 뒤에, Pod Identity 에이전트는 약 한 시간 뒤에야 쓰기 시작했습니다. 이 노드에서 회복이 늦은 까닭은 새 자격 증명이 없어서가 아니라 **프로그램이 바꿔 들지 않아서**입니다. 다른 한 대(n1)는 달랐습니다. 새 세션이 약 54분 뒤에야 발급됐고, Pod Identity는 그로부터 약 6분 뒤에 성공했습니다. 사고 때 노드별로 이 표를 만들어 보면 어떤 프로그램이 아직 옛 세션을 쓰는지 알 수 있습니다. 집계한 [표 전체](/assets/data/pod-node-credentials/measured/cloudtrail-sessions.tsv)와 [스크립트](/assets/data/pod-node-credentials/scripts/cloudtrail.py)도 올려 두었습니다.
 
 ### 통한 방법과 통하지 않은 방법
 

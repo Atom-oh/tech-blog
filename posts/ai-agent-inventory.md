@@ -118,7 +118,7 @@ for turn in range(4):
 
 예외가 하나 있었습니다. **자동 발견을 켜기 전부터 있던 자원 3개는 켠 지 22분이 지나서야 한꺼번에 나타났습니다.** 켠 직후 목록이 비어 있다고 "에이전트가 없다"고 결론 내리면 안 됩니다. 한 번 켜서 본 값이라 다른 계정에서는 다를 수 있습니다. 시간은 모두 조회할 때마다 10초를 쉬며 쟀습니다. 그래서 실제 간격은 조회에 걸린 시간만큼 10초보다 조금 더 깁니다.
 
-"없음"이 "아직 안 보임"은 아닌지도 확인했습니다. 다른 주소로 부른 검색 도우미와 외부 모델 사용은 부른 뒤 30분 넘게(1,809~2,189초) 기다려도 호출 기록에 나타나지 않았습니다. 보인 것은 모두 2분 안에 나왔으니, 늦은 것이 아니라 남지 않는 것으로 봤습니다.
+"없음"이 "아직 안 보임"은 아닌지도 확인했습니다. 다른 주소로 부른 검색 도우미와 외부 모델 사용은 부른 뒤 30분 넘게(1,809~2,189초) 기다려도 호출 기록에 나타나지 않았습니다. 보인 것은 모두 2분 안에 나왔으니, 늦은 것이 아니라 남지 않는 것으로 봤습니다. 외부 모델 사용은 코드 안의 가짜 모델이라 남을 호출이 처음부터 없습니다. 의미가 있는 것은 검색 도우미 쪽입니다.
 
 ### 묶는 기준에 따라 달라지는 답
 
@@ -159,7 +159,7 @@ jq '{eventTime, eventName,
 
 역할(role)은 AWS를 부를 때 쓰는 IAM 신원이고, 함수 여러 개에 같은 역할을 붙일 수 있습니다. 여기서 "`re-09-fn-shared`가 에이전트구나" 하고 멈추면 틀립니다. **함수 두 개가 이 역할을 같이 쓰기 때문입니다.** 역할로만 묶었더니 회의록 정리와 환불 도우미가 한 줄로 합쳐졌습니다. 실제로 부른 함수는 AWS가 `function` 자리에 ARN(자원의 고유 주소)으로 적어 줍니다. 이제 그 함수를 만든 사람을 찾습니다.
 
-AgentCore Runtime에는 `function`처럼 바로 적힌 칸이 없어서 스크립트가 한 단계를 더 거칩니다. 세션 이름이 `AgentCore-`로 시작한다는 것만으로는 믿지 않습니다. 세션 이름은 역할을 맡는 쪽이 정하는 값이라, 그 역할을 맡을 수 있으면 누구나 흉내 낼 수 있기 때문입니다. 대신 역할을 맡은 기록(`AssumeRole`)을 찾아 **AWS가 적은 칸**을 봅니다([find-agents.py](/assets/data/ai-agent-inventory/scripts/find-agents.py)).
+AgentCore Runtime에는 `function`처럼 바로 적힌 칸이 없어서 스크립트가 한 단계를 더 거칩니다. 세션 이름이 `AgentCore-`로 시작한다는 것만으로는 믿지 않습니다. 세션 이름은 역할을 맡는 쪽이 정하는 값이라, 그 역할을 맡을 수 있으면 누구나 흉내 낼 수 있기 때문입니다. 대신 역할을 맡은 기록(`AssumeRole`)을 찾아 **AWS가 적은 칸**을 봅니다([find-agents.py](/assets/data/ai-agent-inventory/scripts/find-agents.py), 한국어 주석은 덧붙임).
 
 ```python
 if e["eventName"] == "AssumeRole" and e["userIdentity"].get("invokedBy") == "bedrock-agentcore.amazonaws.com":
@@ -247,7 +247,7 @@ arn:aws:bedrock-agentcore:ap-northeast-1:<ACCOUNT_ID>:runtime/re_09_report-<ID>	
 
 이렇게 등록한 것은 **적은 사람의 말**이므로, 승인된 것만 치고 "직접 등록됨"으로 따로 표시했습니다. 등록하면 처음에는 초안(`DRAFT`)이라, **승인 요청과 승인까지 마쳐야** 스크립트 결과가 바뀝니다.
 
-실험에서 부른 API는 세 개입니다.
+손으로 등록할 때 부른 API는 세 개입니다.
 
 ```python
 new = self.c.create_registry_record(registryId=self.id_, name=fn, recordType="CUSTOM", …, customMetadata={"owner": "support-team", "source_arn": arn})
@@ -256,7 +256,7 @@ self.c.submit_registry_record_for_approval(registryId=self.id_, recordId=i)
 self.c.update_registry_record_status(registryId=self.id_, recordId=i, status="APPROVED", statusReason="lab check")
 ```
 
-등록하는 사람과 승인하는 사람을 나누려면 뒤의 두 API를 부를 권한을 다른 역할에 주면 됩니다(제 판단이고 시험하지 않았습니다). 스크립트는 AWS가 적은 `provenance`와 사람이 적은 `source_arn`이 같은 자원을 가리키면 **AWS가 적은 쪽을 씁니다.** 누군가 남의 함수 ARN을 적어 내도 자동 발견된 등록을 덮어쓰지 못하게 하려는 것입니다.
+등록하는 사람과 승인하는 사람을 나누려면 뒤의 두 API를 부를 권한을 다른 역할에 주면 됩니다(제 판단이고 시험하지 않았습니다). 스크립트는 AWS가 적은 `provenance`와 사람이 적은 `source_arn`이 같은 자원을 가리키면 **AWS가 적은 쪽을 씁니다.** 누군가 남의 Runtime ARN을 적어 내도 자동 발견된 등록을 덮어쓰지 못하게 하려는 것입니다. Lambda 함수는 자동 발견되지 않아 이 보호가 없습니다. 승인하는 사람이 ARN과 책임자를 확인해야 합니다.
 
 <h2 id="check">6. 내 계정에서 세어 보기</h2>
 
@@ -302,7 +302,7 @@ python3 find-agents.py --region ap-northeast-1 --hours 24 --role-prefix re-09- \
 
 스크립트가 CloudTrail에서 찾는 이름은 `Converse`, `ConverseStream`, `InvokeModel`, `InvokeModelWithResponseStream` 네 가지입니다. `LookupEvents`는 [초당 두 번까지만](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_LookupEvents.html) 부를 수 있어 페이지를 넘길 때마다 0.55초를 쉽니다. 한 페이지에 최대 50건이므로 호출이 많은 계정에서는 오래 걸립니다. 10만 건이면 쉬는 시간만 약 18분입니다(계산). 그럴 때는 먼저 `--hours`를 줄여 돌려 보세요.
 
-"퇴사" 표시도 모르는 것과 아닌 것을 나눕니다. 줄에 묶인 자원의 만든 사람을 **모두** 찾았을 때만 퇴사자가 아니라고 보고, 하나라도 찾지 못했으면 `퇴사 여부 확인 못 함`으로 남깁니다.
+"퇴사" 표시도 모르는 것과 아닌 것을 나눕니다. 찾은 사람 가운데 퇴사자가 있으면 `퇴사`입니다. 없더라도 줄에 묶인 자원의 만든 사람을 **모두** 찾았을 때만 퇴사자가 아니라고 보고, 하나라도 찾지 못했으면 `퇴사 여부 확인 못 함`으로 남깁니다.
 
 전체 출력은 10건입니다. 여기서 **번역 함수, 도구 서버, 도구 게이트웨이를 빼면 에이전트는 7개**입니다. 진짜 정답도 10개라 숫자만 보면 다 찾은 것 같지만, 3개는 아직 보이지 않습니다.
 
@@ -382,7 +382,7 @@ aws agent-registry-control quarantine-registered-workload --region ap-northeast-
 ValidationException: The agent runtime endpoint is not available for invocation.
 ```
 
-부르는 쪽에서 두 가지를 알아 두세요. 이 오류에는 격리됐다는 말이 없어서, 부르는 앱의 담당자는 **입력이 잘못된 줄** 알기 쉽습니다. 그리고 끊긴 스트리밍은 3회 모두 **오류 없이 끝났습니다.** 받는 쪽에서는 답이 중간에 잘린 것과 정상으로 끝난 것이 똑같아 보입니다. 격리할 때는 그 에이전트를 부르는 쪽에도 알려야 합니다.
+부르는 쪽에서 두 가지를 알아 두세요. 이 오류에는 격리됐다는 말이 없어서, 부르는 앱의 담당자는 **입력이 잘못된 줄** 알기 쉽습니다. 그리고 끊긴 스트리밍은 3회 모두 **오류 없이 끝났습니다.** 시험에 쓴 클라이언트(boto3)에서는 답이 중간에 잘린 것과 정상으로 끝난 것이 똑같아 보였습니다. 격리할 때는 그 에이전트를 부르는 쪽에도 알려야 합니다.
 
 세션만 멈추는 명령(`StopRuntimeSession`)은 하던 일을 더 빨리 끊었습니다. 스트리밍은 9.6~9.8초, 작업 스레드는 9.1~10.0초까지 이어졌습니다. 하지만 **같은 세션을 다시 부르자 곧바로 답했습니다.** 막는 명령이 아니라 끝내는 명령이기 때문입니다.
 
@@ -401,7 +401,7 @@ ValidationException: The agent runtime endpoint is not available for invocation.
 | 한 번만 본 것 | 나중에 만든 감사 도우미와 도구 서버가 호출 기록에 있는지, 자동 발견을 켜기 전부터 있던 자원이 나타나는 시간, 책임자를 필수로 정하고 채우기, 직접 등록하기 |
 | 대역으로 본 것 | AWS 밖의 모델을 쓰는 에이전트. 실제로 밖에 부르지 않고 코드 안의 가짜 모델이 답함. 서버의 cron은 서버 대신 제 작업 컴퓨터에서 역할을 빌려 부름 |
 | 문서와 발표로만 확인한 것 | `LookupEvents`의 초당 호출 한도, EKS 라벨, Lambda 멈추기, 격리가 모두에게 적용되는 시간, Continuum for agents(프리뷰) |
-| 추정한 것 | 비용 |
+| 추정한 것 | 비용, 호출 10만 건을 조회할 때 쉬는 시간 |
 | 제 판단 | 6장의 순서, 7장의 "찾는 방법" |
 | 확인하지 못한 것 | 여러 계정을 묶은 조직 범위의 자동 발견, 자원이 수백 개일 때의 시간, 데이터 이벤트를 켰을 때의 결과, 다른 클라우드 |
 

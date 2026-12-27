@@ -134,7 +134,7 @@
         ==&gt; v1 == v2 &amp;&amp; s1 == s2
 }
 </code></pre>
-<p><code>spec fn</code>은 증명에만 쓰는 함수라 실행 파일에는 들어가지 않습니다. <code>forall</code>은 "모든 VM과 자리에 대해"라는 뜻이고, 그래서 VM이 4개든 256개든 같은 증명 하나로 끝납니다.</p>
+<p><code>@</code>는 실행 중인 값을 증명에서 다루는 값으로 바꿔 본 것이고, <code>#[trigger]</code>는 증명기가 이 규칙을 언제 꺼내 쓸지 알려 주는 표시입니다. 뒤에 나오는 <code>&amp;&amp;&amp;</code>는 줄마다 붙이는 "그리고"입니다. <code>spec fn</code>은 증명에만 쓰는 함수라 실행 파일에는 들어가지 않습니다. <code>forall</code>은 "모든 VM과 자리에 대해"라는 뜻이고, 그래서 VM이 4개든 256개든 같은 증명 하나로 끝납니다.</p>
 <h3>코드와 약속이 붙는 자리</h3>
 <p>실행할 함수에는 부르기 전의 조건(<code>requires</code>)과 끝난 뒤의 약속(<code>ensures</code>)을 붙입니다. 페이지를 돌려주는 함수입니다.</p>
 <pre><code class="language-rust">pub fn release(&amp;mut self, vm: usize, slot: usize) -&gt; (ok: bool)
@@ -259,7 +259,7 @@ if let Err(e) = judge.step(&amp;mut real, op) { return Some((done, e)); }
 <tr>
 <td>크기</td>
 <td>VM 4, 자리 4, 페이지 12, 칸 8로 고정</td>
-<td>판마다 새로 뽑음. VM 1~4개, 1,000판에 한 판은 255~257개</td>
+<td>판마다 새로 뽑음. VM 1~4개, 자리 1~4개, 페이지 1~12개, 칸 1~8개. 1,000판에 한 판은 VM 255~257개</td>
 </tr>
 <tr>
 <td>번호</td>
@@ -296,7 +296,7 @@ if let Err(e) = judge.step(&amp;mut real, op) { return Some((done, e)); }
 <li><strong>8번</strong>: 주인 번호를 0~255만 담는 칸에 넣습니다. 256번째 VM의 번호가 0이 되어 "주인 없음"으로 보입니다. VM 4개짜리 시험은 몇 번을 돌려도 못 잡습니다</li>
 <li><strong>9번</strong>: 쓴 횟수를 0~255로 셉니다. 256번 쓰면 0으로 돌아가 "쓴 적 없음"이 됩니다</li>
 </ul>
-<p>증명은 이 셋을 실행하지 않고 <strong>코드의 어느 줄이 약속과 맞지 않는지</strong>로 잡습니다. 8번에서 도구가 낸 말입니다.</p>
+<p>증명은 이 셋을 실행하지 않고 <strong>코드의 어느 줄이나 어느 함수가 약속과 맞지 않는지</strong>로 잡습니다. 8번에서 도구가 낸 말입니다.</p>
 <pre><code class="language-text">error: invariant not satisfied before loop
   --&gt; src/pages.rs:76:23
 76 |             invariant me == vm + 1, *self == *old(self), self.inv(), p &lt;= self.owner@.len(),
@@ -344,7 +344,7 @@ $ patch -R -p1 &lt; variants/09-bug.patch
 </figure>
 
 <h3>A. 약속을 빠뜨렸다</h3>
-<p>3장의 마지막 약속에서 "0으로 찬"을 빼고, 4장의 <code>inv()</code>에서 "빈 페이지의 칸은 늘 모두 0이다"도 뺐습니다. 그런 다음 페이지를 지우는 코드를 지웠습니다. 약속이 "무언가가 든 페이지를 준다"로 바뀐 것입니다. <code>inv()</code>의 줄을 남겨 두면 4장처럼 거부됩니다. <code>spec.rs</code>에서 바뀐 것은 이렇습니다.</p>
+<p>3장에서 처음 본, 페이지를 받는 약속의 마지막 줄에서 "0으로 찬"을 빼고, 4장의 <code>inv()</code>에서 "빈 페이지의 칸은 늘 모두 0이다"도 뺐습니다. 그런 다음 페이지를 지우는 코드를 지웠습니다. 약속이 "무언가가 든 페이지를 준다"로 바뀐 것입니다. <code>inv()</code>의 줄을 남겨 두면 4장처럼 거부됩니다. <code>spec.rs</code>에서 바뀐 것은 이렇습니다.</p>
 <pre><code class="language-diff">-        &amp;&amp;&amp; w2 =~~= put(w, vm, slot, Some(zeros(words)))
 +        &amp;&amp;&amp; mapped(w2, vm, slot)
 +        &amp;&amp;&amp; w2 =~~= put(w, vm, slot, w2[vm as int][slot as int])
@@ -388,7 +388,7 @@ $ patch -R -p1 &lt; variants/B-wrong-trust.patch
 <p><strong>여기서 제 예상이 틀렸습니다.</strong> 실제로 실행하는 무작위 시험이라면 B를 잡을 줄 알았는데 두 가지 모두 10억 번을 통과했습니다. 시험의 페이지가 8칸 이하라 16칸짜리 명령을 한 번도 부르지 않은 것입니다. 페이지를 32칸으로 키우자 시드 5개 모두 141번째 동작 안에 잡았습니다. 시험은 증명이 믿고 넘어간 곳을 메워 주지만, <strong>그 부분이 실제로 불리도록 돌릴 때만</strong> 그렇습니다.</p>
 <h3>C. 새는 길이 모형에 없다</h3>
 <p>쓴 적 없는 페이지는 어차피 0이니 지우기를 건너뜁니다. 9번 결함과 달리 횟수가 아니라 "썼다/안 썼다"만 기억하므로 정확합니다. <code>--no-cheating</code>을 켜도, 무작위 시험 10억 번에도 통과합니다. 읽히는 내용도 모두 0입니다.</p>
-<p>약속을 줄인 것도 아닙니다. 오히려 "쓴 적 없다고 적힌 페이지는 모두 0이다"를 불변식에 더해, 건너뛰어도 되는 까닭까지 증명했습니다.</p>
+<p>약속을 줄인 것도 아닙니다. 오히려 "쓴 적 없다고 적힌 페이지는 모두 0이다"를 불변식에 더해, 건너뛰어도 되는 까닭까지 증명했습니다(한국어 주석은 덧붙임).</p>
 <pre><code class="language-rust">&amp;&amp;&amp; forall|p: int| 0 &lt;= p &lt; self.mem@.len() &amp;&amp; !#[trigger] self.dirty@[p] ==&gt; self.mem@[p]@ =~= zeros(self.words as nat)
 …
 if self.dirty[p] { self.scrub(p); self.dirty[p] = false; }      // 돌려줄 때
