@@ -144,7 +144,7 @@ while i < self.words
 }
 ```
 
-Verus는 반복문도 [바깥과 떼어 따로 확인하므로](https://verus-lang.github.io/verus/guide/while.html) 필요한 사실은 `invariant`에 적어야 합니다. 반복이 끝나면 `i`가 `words`이고, 첫 규칙이 "모든 칸이 0"이 됩니다. 위 두 코드의 한국어 주석은 덧붙인 것입니다.
+Verus는 반복문도 [바깥과 떼어 따로 확인하므로](https://verus-lang.github.io/verus/guide/while.html) 필요한 사실은 `invariant`에 적어야 합니다. 반복이 끝나면 `i`가 `words`이고, 첫 규칙이 "모든 칸이 0"이 됩니다. `one_owner`와 `scrub` 반복문의 한국어 주석은 덧붙인 것이고, `…`는 줄인 곳입니다.
 
 ### 도구를 고른 이유
 
@@ -227,7 +227,7 @@ if let Err(e) = judge.step(&mut real, op) { return Some((done, e)); }
 
 `judge`는 `spec.rs`를 보지 않고 따로 쓴 단순한 모형으로, VM마다 자기 내용의 사본을 들고 있습니다. `step`은 같은 동작을 양쪽에 시키고 **동작마다** 답, 모든 VM의 모든 칸, 한 페이지의 주인이 둘이 아닌지를 견줍니다. 마지막에 한 번만 보는 시험이 아닙니다.
 
-| 구분 | 고른 시험(`uniform`) | 경계 시험(`edge`) |
+| 구분 | 고른 무작위(`uniform`) | 경계값을 섞은 무작위(`edge`) |
 |---|---|---|
 | 크기 | VM 4, 자리 4, 페이지 12, 칸 8로 고정 | 판마다 새로 뽑음. VM 1~4개, 자리 1~4개, 페이지 1~12개, 칸 1~8개. 1,000판에 한 판은 VM 255~257개 |
 | 번호 | 고르게 | 절반은 처음이나 끝 번호 |
@@ -254,7 +254,7 @@ if let Err(e) = judge.step(&mut real, op) { return Some((done, e)); }
 - **8번**: 주인 번호를 0~255만 담는 칸에 넣습니다. 256번째 VM의 번호가 0이 되어 "주인 없음"으로 보입니다. VM 4개짜리 시험은 몇 번을 돌려도 못 잡습니다
 - **9번**: 쓴 횟수를 0~255로 셉니다. 256번 쓰면 0으로 돌아가 "쓴 적 없음"이 됩니다
 
-증명은 이 셋을 실행하지 않고 **코드의 어느 줄이나 어느 함수가 약속과 맞지 않는지**로 잡습니다. 8번에서 도구가 낸 말입니다.
+증명은 이 셋을 실행하지 않고 **코드의 어느 줄이나 어느 함수가 약속과 맞지 않는지**로 잡습니다. 8번에서 도구가 낸 말입니다(일부 줄은 뺐습니다).
 
 ```text
 error: invariant not satisfied before loop
@@ -358,7 +358,7 @@ fn clear16(page: &mut Vec<u64>, i: usize)
 }
 ```
 
-[안내서](https://verus-lang.github.io/verus/guide/reference-attributes.html)에 따르면 `external_body`는 함수의 몸통을 보지 않고 약속이 맞다고 믿게 합니다. 하드웨어 명령이나 외부 라이브러리처럼 Verus가 따질 수 없는 코드에 필요한 표시이지만, 약속과 몸통이 달라도 알려 줄 사람이 없습니다.
+[안내서](https://verus-lang.github.io/verus/guide/reference-attributes.html)에 따르면 `external_body`는 함수의 몸통을 보지 않고 약속이 맞다고 믿게 합니다. 하드웨어 명령이나 외부 라이브러리처럼 Verus가 따질 수 없는 코드에 필요한 표시이지만, 약속과 몸통이 달라도 기본 설정에서는 알려 주지 않습니다.
 
 ```text
 $ patch -p1 < variants/B-wrong-trust.patch

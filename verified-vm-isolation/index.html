@@ -165,7 +165,7 @@
     i += 1;
 }
 </code></pre>
-<p>Verus는 반복문도 <a href="https://verus-lang.github.io/verus/guide/while.html">바깥과 떼어 따로 확인하므로</a> 필요한 사실은 <code>invariant</code>에 적어야 합니다. 반복이 끝나면 <code>i</code>가 <code>words</code>이고, 첫 규칙이 "모든 칸이 0"이 됩니다. 위 두 코드의 한국어 주석은 덧붙인 것입니다.</p>
+<p>Verus는 반복문도 <a href="https://verus-lang.github.io/verus/guide/while.html">바깥과 떼어 따로 확인하므로</a> 필요한 사실은 <code>invariant</code>에 적어야 합니다. 반복이 끝나면 <code>i</code>가 <code>words</code>이고, 첫 규칙이 "모든 칸이 0"이 됩니다. <code>one_owner</code>와 <code>scrub</code> 반복문의 한국어 주석은 덧붙인 것이고, <code>…</code>는 줄인 곳입니다.</p>
 <h3>도구를 고른 이유</h3>
 <p><a href="https://github.com/verus-lang/verus">Verus</a>를 썼습니다. Rust 코드 옆에 약속을 적으면 어기는 경우가 없는지 자동으로 따집니다. arm64와 x86용 실행 파일이 모두 있고, 정해진 버전의 Rust와 함께 Docker 이미지 하나에 담기 쉽습니다. Docker는 프로그램과 실행에 필요한 파일을 이미지로 묶어 컨테이너로 실행하는 도구입니다.</p>
 <p>엔진을 증명한 도구는 <strong>Isabelle/HOL</strong>입니다. 사람이 쓴 증명을 한 단계씩 검사하는 프로그램입니다. 둘은 이렇게 다릅니다.</p>
@@ -251,8 +251,8 @@ if let Err(e) = judge.step(&amp;mut real, op) { return Some((done, e)); }
 <thead>
 <tr>
 <th>구분</th>
-<th>고른 시험(<code>uniform</code>)</th>
-<th>경계 시험(<code>edge</code>)</th>
+<th>고른 무작위(<code>uniform</code>)</th>
+<th>경계값을 섞은 무작위(<code>edge</code>)</th>
 </tr>
 </thead>
 <tbody>
@@ -296,7 +296,7 @@ if let Err(e) = judge.step(&amp;mut real, op) { return Some((done, e)); }
 <li><strong>8번</strong>: 주인 번호를 0~255만 담는 칸에 넣습니다. 256번째 VM의 번호가 0이 되어 "주인 없음"으로 보입니다. VM 4개짜리 시험은 몇 번을 돌려도 못 잡습니다</li>
 <li><strong>9번</strong>: 쓴 횟수를 0~255로 셉니다. 256번 쓰면 0으로 돌아가 "쓴 적 없음"이 됩니다</li>
 </ul>
-<p>증명은 이 셋을 실행하지 않고 <strong>코드의 어느 줄이나 어느 함수가 약속과 맞지 않는지</strong>로 잡습니다. 8번에서 도구가 낸 말입니다.</p>
+<p>증명은 이 셋을 실행하지 않고 <strong>코드의 어느 줄이나 어느 함수가 약속과 맞지 않는지</strong>로 잡습니다. 8번에서 도구가 낸 말입니다(일부 줄은 뺐습니다).</p>
 <pre><code class="language-text">error: invariant not satisfied before loop
   --&gt; src/pages.rs:76:23
 76 |             invariant me == vm + 1, *self == *old(self), self.inv(), p &lt;= self.owner@.len(),
@@ -371,7 +371,7 @@ fn clear16(page: &amp;mut Vec&lt;u64&gt;, i: usize)
     page[i..i + 8].fill(0); // 실제로는 8칸만 지운다
 }
 </code></pre>
-<p><a href="https://verus-lang.github.io/verus/guide/reference-attributes.html">안내서</a>에 따르면 <code>external_body</code>는 함수의 몸통을 보지 않고 약속이 맞다고 믿게 합니다. 하드웨어 명령이나 외부 라이브러리처럼 Verus가 따질 수 없는 코드에 필요한 표시이지만, 약속과 몸통이 달라도 알려 줄 사람이 없습니다.</p>
+<p><a href="https://verus-lang.github.io/verus/guide/reference-attributes.html">안내서</a>에 따르면 <code>external_body</code>는 함수의 몸통을 보지 않고 약속이 맞다고 믿게 합니다. 하드웨어 명령이나 외부 라이브러리처럼 Verus가 따질 수 없는 코드에 필요한 표시이지만, 약속과 몸통이 달라도 기본 설정에서는 알려 주지 않습니다.</p>
 <pre><code class="language-text">$ patch -p1 &lt; variants/B-wrong-trust.patch
 $ verus --compile src/main.rs -C opt-level=3 -o /tmp/B-wrong-trust
 verification results:: 13 verified, 0 errors

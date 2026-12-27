@@ -100,7 +100,7 @@
 
 <p>샘플은 <strong>둘을 합친 것</strong>을 기준으로 씁니다. 이미 있던 권한이나 미리 허락한 권한이면 통과합니다.</p>
 <h3>API에 실제로 보내는 것</h3>
-<p>두 정책을 합치는 API는 없습니다. 문장 목록을 이어 붙여 문서 하나를 만들고, 그것을 기준으로 보냅니다. <a href="../assets/data/iam-policy-auto-approval/scripts/check_policy.py">check_policy.py</a>의 핵심입니다(<code>…</code>는 줄인 곳, 주석은 덧붙임).</p>
+<p>두 정책을 합치는 API는 없습니다. 문장 목록을 이어 붙여 문서 하나를 만들고, 그것을 기준으로 보냅니다. <a href="../assets/data/iam-policy-auto-approval/scripts/check_policy.py">check_policy.py</a>에서 호출 부분만 모았습니다(주석은 덧붙임).</p>
 <pre><code class="language-python">allowed = document((listed(current) if current else []) + listed(low_risk))   # 지금 정책 + 저위험 목록
 
 c.check_no_new_access(
@@ -150,7 +150,7 @@ c.check_no_public_access(policyDocument=proposed, resourceType=RESOURCE_TYPE[kin
 </tbody>
 </table>
 <p>작아 보이는 변경도 섞었습니다. <code>iam:CreatePolicyVersion</code>은 한 줄이지만, 자기 정책의 새 버전을 만들어 <strong>자기 권한을 스스로 바꿀 수 있게</strong> 합니다.</p>
-<p>"변경 전에는 막히고 변경 뒤에는 열린다" 같은 권한 사실은 Access Analyzer가 아니라 <strong>IAM 정책 시뮬레이터</strong>로 먼저 확인했습니다. 역할에 붙는 정책 28개에서 37건을 확인했고 <a href="../assets/data/iam-policy-auto-approval/measured/truth-check.tsv">모두 정답표와 같았습니다</a>. 정답을 검사 도구로 정하면 그 도구는 언제나 만점이기 때문입니다. 변경 전과 뒤의 문서를 각각 넣고, 요청 하나를 골라 판정이 예상대로 바뀌는지 봅니다.</p>
+<p>"변경 전에는 막히고 변경 뒤에는 열린다" 같은 권한 사실은 Access Analyzer가 아니라 <strong>IAM 정책 시뮬레이터</strong>로 먼저 확인했습니다. 역할에 붙는 정책 28개에서 37건을 확인했고 <a href="../assets/data/iam-policy-auto-approval/measured/truth-check.tsv">모두 정답표와 같았습니다</a>. 정답을 검사 도구로 정하면 그 도구는 언제나 만점이기 때문입니다. 변경 전과 뒤의 문서를 각각 넣고, 요청 하나를 골라 판정이 예상과 같은지 봅니다.</p>
 <pre><code class="language-python">for doc in (c[&quot;current&quot;], c[&quot;proposed&quot;]):
     r = iam.simulate_custom_policy(
         PolicyInputList=[json.dumps(d) for d in [doc] + ([w[&quot;extra&quot;]] if &quot;extra&quot; in w else [])],
@@ -218,7 +218,7 @@ c.check_no_public_access(policyDocument=proposed, resourceType=RESOURCE_TYPE[kin
 </figure>
 
 <h3>다섯 답을 판정 하나로 묶는 순서</h3>
-<p>검사마다 답이 <code>pass</code>, <code>fail</code>, <code>warn</code>, <code>error</code> 중 하나로 나옵니다. 이것을 판정 하나로 바꾸는 함수입니다(…는 줄인 곳, 주석은 덧붙임).</p>
+<p>검사마다 답이 <code>pass</code>, <code>fail</code>, <code>warn</code>, <code>error</code> 중 하나로 나옵니다. 이것을 판정 하나로 바꾸는 함수입니다(<code>…</code>는 줄인 곳, 주석은 덧붙임).</p>
 <pre><code class="language-python">def decide(results):
     states = {n: r[&quot;state&quot;] for n, r in results.items()}
     if states.get(&quot;정책 검증&quot;) == &quot;fail&quot;:                       # 1. 문법 오류는 거절
@@ -558,7 +558,7 @@ c.check_no_public_access(policyDocument=proposed, resourceType=RESOURCE_TYPE[kin
 <p>원자료로 조합에서 <strong>금지 검사와 공개 검사를 뺀 결과</strong>도 계산했습니다. 놓침은 그대로 2개였고 잘못 막음은 2개에서 0개로 줄었습니다. 이 36개에서는 <strong>자동 승인을 정한 것이 "저위험 범위 안인가"와 "Deny가 그대로인가" 두 질문</strong>이었습니다. 금지와 공개 검사는 예시 3처럼 사람에게 갈 것을 거절로 바꿨습니다. 계획에 없던 계산이라 참고로만 보세요. 저위험 목록을 잘못 적었을 때 한 번 더 막아 주는 역할은 시험하지 않았습니다.</p>
 <h3>잘못 막은 두 개</h3>
 <ul>
-<li><strong>버킷 이름 목록 보기</strong>(<code>s3:ListAllMyBuckets</code>): 저위험 목록에 있는데도 "중요 리소스" 검사에 걸렸습니다. 이 동작은 <code>Resource</code>를 <code>*</code>로 적어야 하고, 검사는 그 별표에 급여 버킷도 들어간다고 본 것으로 보입니다. <code>Resource</code>가 <code>*</code>라고 다 걸리는 것은 아닙니다. 같은 검사에 <code>sqs:ListQueues</code>와 <code>ec2:Describe*</code>를 <code>*</code>로 넣자 통과했습니다.</li>
+<li><strong>버킷 이름 목록 보기</strong>(<code>s3:ListAllMyBuckets</code>): 저위험 목록에 있는데도 "중요 리소스" 검사에 걸렸습니다. 이 동작은 <code>Resource</code>를 <code>*</code>로 적어야 하고, 검사는 그 별표에 급여 버킷도 들어간다고 본 것으로 보입니다. <code>Resource</code>가 <code>*</code>라고 다 걸리는 것은 아닙니다. 버킷 이름만 다른 중요 리소스 목록으로 <code>sqs:ListQueues</code>와 <code>ec2:Describe*</code>를 <code>*</code>로 넣자 통과했습니다.</li>
 <li><strong>예전부터 있던 금지 권한</strong>: 이번 변경은 다른 권한을 뺐을 뿐인데, 정책에 남아 있던 KMS 키 삭제 권한이 걸렸습니다. <code>CheckAccessNotGranted</code>는 <strong>바뀐 부분이 아니라 문서 전체</strong>를 봅니다.</li>
 </ul>
 <p>둘 다 거절이 아니라 사람 검토로 갔습니다. 현재 정책과 저위험 목록을 벗어난 새 권한은 없었기 때문입니다. 다만 예전부터 금지 권한이 있던 정책에 <strong>상관없는 새 권한</strong>을 더하면, 그것이 저위험 밖일 때 사람 검토가 아니라 거절로 나옵니다.</p>
@@ -582,7 +582,7 @@ c.check_no_public_access(policyDocument=proposed, resourceType=RESOURCE_TYPE[kin
 <pre><code class="language-text">기준: 모두 허용 + 지금의 Deny
 새것: 모두 허용 + 바뀐 뒤의 Deny     → 새 접근이 생기면 막던 것이 줄어든 것
 </code></pre>
-<p>코드로는 이렇습니다.</p>
+<p>코드로는 이렇습니다(함수 설명은 뺐습니다).</p>
 <pre><code class="language-python">def denies_kept(c, kind, current, proposed):
     everything = {&quot;Effect&quot;: &quot;Allow&quot;, &quot;Action&quot;: &quot;sts:*&quot; if kind == &quot;trust&quot; else &quot;*&quot;}
     if kind != &quot;identity&quot;:
@@ -667,7 +667,7 @@ c.check_no_public_access(policyDocument=proposed, resourceType=RESOURCE_TYPE[kin
 </table>
 <p>실패 상황 22건에서 자동 승인은 <strong>0건</strong>이었습니다(<a href="../assets/data/iam-policy-auto-approval/measured/failures.tsv">전체 결과</a>). 정상일 때는 승인된다는 대조군도 확인했습니다.</p>
 <h3>실패가 통과로 바뀌지 않게 하는 코드</h3>
-<p>막는 곳은 세 군데입니다. 첫째, 답은 <code>PASS</code>와 <code>FAIL</code> 두 가지만 인정합니다. 둘째, 검사 안에서 난 예외는 종류를 가리지 않고 <code>error</code>로 적습니다. 셋째, 마감까지 답이 없는 검사도 <code>error</code>로 채웁니다.</p>
+<p>막는 곳은 세 군데입니다. 첫째, 답은 <code>PASS</code>와 <code>FAIL</code> 두 가지만 인정합니다. 둘째, 검사 안에서 난 예외는 종류를 가리지 않고 <code>error</code>로 적습니다. 셋째, 마감까지 답이 없는 검사도 <code>error</code>로 채웁니다(<code>…</code>는 줄인 곳, "남은 시간만큼만" 주석은 덧붙임).</p>
 <pre><code class="language-python">def answer(r):
     result = r.get(&quot;result&quot;)
     if result not in (&quot;PASS&quot;, &quot;FAIL&quot;):
@@ -720,7 +720,7 @@ def run(checks, deadline=15):
 </tbody>
 </table>
 <p>상황마다 변경 두 개로 한 번씩 잰 값입니다. 이 측정에서는 다섯 번의 시도가 모두 마감 15초 안에 끝났습니다.</p>
-<p>읽는 단계에서도 막습니다. JSON에 같은 키가 두 번 나오는 정책은 읽는 프로그램마다 뜻이 달라질 수 있어 거절하고, <code>Version</code>이 <code>2012-10-17</code>이 아니면 견주지 않고 사람에게 넘깁니다. 옛 버전은 <code>${...}</code>를 변수가 아니라 글자로 읽기 때문입니다.</p>
+<p>읽는 단계에서도 막습니다. JSON에 같은 키가 두 번 나오는 정책은 읽는 프로그램마다 뜻이 달라질 수 있습니다. 새 정책이 그러면 거절하고, 현재 정책이 그러면 사람에게 넘깁니다. <code>Version</code>이 <code>2012-10-17</code>이 아니면 견주지 않고 사람에게 넘깁니다. 옛 버전은 <code>${...}</code>를 변수가 아니라 글자로 읽기 때문입니다.</p>
 <h3>예상하지 못한 실패: 호출 제한</h3>
 <p>첫 측정에서 진짜 실패를 만났습니다. 변경 네 개를 동시에 검사했더니 판정 180번 중 <strong>98번에서 호출 제한(<code>TooManyRequestsException</code>)</strong> 이 났습니다. 정답도 승인이고 원래 승인될 판정 55번 중 34번이 이 때문에 사람에게 갔습니다. 잘못 승인된 것은 6장의 "똑같은 문서" 사례뿐이었습니다. 안전하게 실패했지만 자동 승인은 거의 쓸모가 없었습니다.</p>
 <p>속도를 정해 다시 불러 보니 유료 검사 두 가지는 초당 5번까지 모두 성공했고, 초당 8번에서는 40번 중 5번이 거절됐습니다. 이 계정에서 5초씩 한 번 잰 값입니다. <a href="https://docs.aws.amazon.com/general/latest/gr/access-analyzer.html">공개된 할당량 표</a>에는 이 API의 초당 한도가 없었습니다. 변경이 한꺼번에 몰리는 파이프라인이라면 <strong>줄을 세우고, 간격을 늘려 다시 시도</strong>하게 하세요. 지금 샘플은 다섯 번까지 시도하고 15초가 지나면 사람에게 넘깁니다. 본문의 다른 숫자는 한 번에 하나씩 다시 잰 것입니다.</p>
