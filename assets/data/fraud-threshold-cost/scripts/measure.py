@@ -248,6 +248,9 @@ def one_split(job):
         v = dict(threshold=th, recall=k["recall"], blocked_good_per10k=k["per10k"]["blocked_good"], precision=k["precision"])
         if kind == "random":
             v["late_recall"], v["late_fraud"] = float((sc[late & (y[c] == 1)] >= th).mean()), int((late & (y[c] == 1)).sum())
+            good = (sc >= th) & (y[c] == 0)
+            v["late_n"], v["late_blocked_good"] = int(late.sum()), int((good & late).sum())
+            v["late_blocked_good_per10k"] = v["late_blocked_good"] / v["late_n"] * 1e4
         r["budget"][g] = v
     if kind == "random" and not dedup:
         key = {row.tobytes() for row in np.column_stack([t[a], X[a]])}

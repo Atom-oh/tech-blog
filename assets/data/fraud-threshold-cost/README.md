@@ -45,7 +45,7 @@ python3 render.py ../my-run ../my-run/figures
 | `measured/pick.csv.gz`, `final.csv.gz` | 가운데와 마지막 구간의 거래마다 한 줄. `time` 첫 거래부터의 초, `amount` 금액, `label` 사기 여부, `score` 모델 점수, `rule_hits` 맞은 규칙 수 |
 | `measured/choices.json` | 가운데 구간에서 고른 규칙과 기준값, 그 구간의 결과 |
 | `measured/summary.json` | 마지막 구간의 결과. 본문과 그림에 쓴 값 |
-| `measured/splits.jsonl` | 씨앗 10개, 무작위 나누기 20번(중복을 뺀 것과 남긴 것), 라벨을 섞은 대조 3번 |
+| `measured/splits.jsonl` | 씨앗 10개, 무작위 나누기 20번(중복을 뺀 것과 남긴 것), 라벨을 섞은 대조 3번. 무작위 나누기에는 마지막 12시간의 거래만 따로 센 값(`late_*`)도 있음 |
 | `measured/article-commands.txt` | `threshold.py`의 전체 출력 |
 
 ## 자료의 라이선스
