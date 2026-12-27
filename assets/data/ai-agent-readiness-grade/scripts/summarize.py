@@ -6,7 +6,7 @@ import collections, csv, json, pathlib, re, sys
 
 
 def report(run):
-    found = [p for p in run.rglob("*ara-report.json") if ".git" not in p.parts]
+    found = [p for p in run.rglob("*ara-report.json") if ".git" not in p.parts and not p.is_symlink()]
     return (json.loads(found[0].read_text()), found[0]) if len(found) == 1 else (None, None)
 
 
@@ -26,6 +26,8 @@ def load(out):
     for d in sorted(p for p in out.iterdir() if p.is_dir()):
         r, path = report(d); row = {"exit": (d / "exit").read_text().strip() if (d / "exit").exists() else None}
         for k in ("started", "ended"): row[k] = (d / k).read_text().strip() if (d / k).exists() else None
+        a = d / "analysis.json"
+        if a.exists() and a.stat().st_size: row["agent_minutes"] = sum((json.loads(a.read_text()).get("repo_agent_minutes") or {}).values())
         if r:
             c, m = r.get("classification", {}), r.get("metadata", {}); fs = r.get("findings", [])
             row.update(grade=c.get("tier"), qualifier=c.get("sub_qualifier"), blockers=c.get("blocker_count"), safety=c.get("risk_safety_count"),

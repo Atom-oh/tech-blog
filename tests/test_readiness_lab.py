@@ -11,7 +11,7 @@ class Budget(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup); self.dir = Path(t.name)
     def run_it(self, *a): return subprocess.run([sys.executable, str(LAB / "scripts/budget.py"), *map(str, a)], env={**os.environ, "WORKDIR": str(self.dir)}, capture_output=True, text=True)
-    def settle(self, run, m): (self.dir / "a").write_text(json.dumps({"repo_agent_minutes": m})); return self.run_it("settle", run, self.dir / "a")
+    def settle(self, run, m): (self.dir / "a").write_text(json.dumps({"repos": ["shop::a"], "repo_agent_minutes": m})); return self.run_it("settle", run, self.dir / "a", "shop::a")
     def show(self): return json.loads(self.run_it("show").stdout)
 
     def test_running_checks_count_at_their_limit(self):
@@ -22,7 +22,7 @@ class Budget(unittest.TestCase):
         self.run_it("reserve", "a", 240); self.settle("a", {"shop::a": 229}); r = self.run_it("reserve", "b", 1); self.assertEqual(r.returncode, 1); self.assertIn("spent $8.0", r.stderr)
 
     def test_unknown_use_is_charged_at_the_limit_and_stops_new_runs(self):
-        self.run_it("reserve", "a", 30); self.settle("a", {}); self.assertEqual((self.show()["runs"]["a"]["minutes"], self.show()["runs"]["a"]["from"]), (31, "limit"))
+        self.run_it("reserve", "a", 30); self.settle("a", {"shop::other": 9, "shop::a": 0.2}); self.assertEqual((self.show()["runs"]["a"]["minutes"], self.show()["runs"]["a"]["from"]), (31, "limit"))
         r = self.run_it("reserve", "b", 5); self.assertEqual(r.returncode, 1); self.assertIn("unknown", r.stderr); self.run_it("confirm", "a", 7); self.assertEqual((self.run_it("reserve", "b", 5).returncode, self.show()["runs"]["a"]["minutes"]), (0, 7))
 
     def test_same_run_is_not_started_twice(self): self.run_it("reserve", "a", 5); self.assertNotEqual(self.run_it("reserve", "a", 5).returncode, 0)
@@ -41,6 +41,10 @@ class Targets(unittest.TestCase):
         self.assertEqual([self.changed(r) for r in ("base-2", "v1-1", "v3-1", "v4-1", "v5-1", "v6-1", "v7-1")], [set(), {"openapi.yaml", ".github/workflows/ci.yml"}, {"app/auth.py"}, {"README.md"}, {"docs/testing.md"}, {"AGENTS.md"}, {"README.md", "docs/testing.md", "AGENTS.md"}])
         self.assertEqual(self.changed("v2-1"), {"app/core.py", "app/auth.py", "app/store.py", "template.yaml", "openapi.yaml", "tests/test_api.py"})
 
+    def test_three_defects_together_are_the_three_alone(self):
+        self.assertEqual(self.changed("v8-1"), self.changed("v1-1") | self.changed("v2-1") | self.changed("v3-1")); f = self.files("v8-1")
+        self.assertNotIn("openapi.yaml", f); self.assertNotIn(b"per_minute", b"".join(f.values())); self.assertIn(b"FAKE-KEY-FOR-TEST-NOT-REAL-0000", f["app/auth.py"])
+
     def test_removed_guides_are_not_repeated_elsewhere(self):
         text = b"".join(self.files("v7-1").values()); self.assertNotIn(b"app.server\"", text); self.assertNotIn(b"python3 -m app.server", text); self.assertNotIn(b"coding agent", text)
 
@@ -48,7 +52,7 @@ class Targets(unittest.TestCase):
         for r in ("base-1", "v3-1"): self.assertEqual(subprocess.run(["git", "log", "--format=%an %s"], cwd=self.root / r / "orders-api", capture_output=True, text=True).stdout, "dev Initial commit\n")
 
     def test_every_variant_passes_its_own_tests(self):
-        ps = [subprocess.Popen([sys.executable, "-B", "-W", "ignore", "-m", "unittest", "tests.test_api.MemoryRules"], cwd=self.root / r / "orders-api", stderr=subprocess.PIPE, text=True) for r in ("base-1", "v1-1", "v2-1", "v3-1")]
+        ps = [subprocess.Popen([sys.executable, "-B", "-W", "ignore", "-m", "unittest", "tests.test_api.MemoryRules"], cwd=self.root / r / "orders-api", stderr=subprocess.PIPE, text=True) for r in ("base-1", "v1-1", "v2-1", "v3-1", "v8-1")]
         for p in ps: err = p.communicate(timeout=60)[1]; self.assertEqual(p.returncode, 0, err)
 
 
@@ -86,14 +90,14 @@ class Check(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup); self.dir = Path(t.name); b = self.dir / "bin"; b.mkdir(); (self.dir / "targets/a-1/app/.git").mkdir(parents=True)
         (b / "aws").write_text('#!/bin/sh\ncase "$*" in *get-caller*) echo 111122223333;; *assume-role*) echo \'{"AccessKeyId":"AK","SecretAccessKey":"SK","SessionToken":"ST"}\';; esac\n')
-        (b / "docker").write_text(f'#!/bin/sh\necho "$@" >> {self.dir}/docker-args\ncase "$*" in *" check app "*) echo \'{{"repo_agent_minutes":{{"shop::app":2.5}}}}\' > {self.dir}/out/a-1/analysis.json;; *) echo left source: 0; exit 0;; esac\nexit ${{DOCKER_EXIT:-0}}\n')
+        (b / "docker").write_text(f'#!/bin/sh\necho "$@" >> {self.dir}/docker-args\ncase "$*" in *" record app"*) echo \'{{"repos":["shop::app"],"repo_agent_minutes":{{"shop::app":2.5}}}}\'; exit 0;; *" clean app"*) echo left source: 0; exit 0;; esac\nexit ${{DOCKER_EXIT:-0}}\n')
         for f in b.iterdir(): f.chmod(0o755)
         self.env = {**os.environ, "PATH": f"{b}{os.pathsep}{os.environ['PATH']}", "WORKDIR": str(self.dir), "EXPECTED_ACCOUNT": "111122223333"}
     def go(self, *a, **e): return subprocess.run([str(LAB / "scripts/2-check.sh"), *a], env={**self.env, **e}, capture_output=True, text=True)
 
     def test_run_is_recorded_and_no_credential_is_left(self):
         r = self.go("a-1", "15"); self.assertEqual((r.returncode, (self.dir / "out/a-1/exit").read_text()), (0, "0\n"), r.stderr); self.assertIn('"minutes": 2.5', (self.dir / "ledger.jsonl").read_text())
-        args = (self.dir / "docker-args").read_text(); self.assertIn("check app 15", args); self.assertTrue(args.rstrip().endswith("clean")); self.assertIn("left source: 0", r.stdout); self.assertNotIn("SK", args); self.assertEqual([p for p in self.dir.rglob("*") if p.is_file() and b"SECRET" in p.read_bytes()], [])
+        args = (self.dir / "docker-args").read_text(); self.assertIn("check app 3", args); self.assertTrue(args.rstrip().endswith("clean app")); self.assertNotIn(f"{self.dir}/out/a-1:/", args); self.assertIn("left source: 0", r.stdout); self.assertNotIn("SK", args); self.assertEqual([p for p in self.dir.rglob("*") if p.is_file() and b"SECRET" in p.read_bytes()], [])
     def test_stopped_run_is_still_recorded(self): self.go("a-1", "15", DOCKER_EXIT="2"); self.assertEqual((self.dir / "out/a-1/exit").read_text(), "2\n"); self.assertIn("settled", (self.dir / "ledger.jsonl").read_text())
     def test_no_money_no_start(self): self.assertNotEqual(self.go("a-1", "400").returncode, 0); self.assertFalse((self.dir / "docker-args").exists())
     def test_wrong_account_stops(self): self.assertIn("wrong account", self.go("a-1", "15", EXPECTED_ACCOUNT="999999999999").stderr); self.assertFalse((self.dir / "ledger.jsonl").exists())

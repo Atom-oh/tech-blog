@@ -50,8 +50,12 @@ def no_agents_file(r): (r / "AGENTS.md").unlink()
 def no_guides(r): no_run_guide(r); no_test_guide(r); no_agents_file(r)
 
 
-VARIANTS = {"base": lambda r: None, "v1": no_spec, "v2": no_rate_limit, "v3": fake_secret, "v4": no_run_guide, "v5": no_test_guide, "v6": no_agents_file, "v7": no_guides}
-RUNS = {"base-1": "base", "base-2": "base", "base-3": "base", **{f"v{i}-1": f"v{i}" for i in range(1, 8)}}
+def three_defects(r):
+    no_rate_limit(r); fake_secret(r); cut(r, "app/auth.py", ('"active": True, "per_minute": 60, ', '"active": True, ')); no_spec(r)
+
+
+VARIANTS = {"base": lambda r: None, "v1": no_spec, "v2": no_rate_limit, "v3": fake_secret, "v4": no_run_guide, "v5": no_test_guide, "v6": no_agents_file, "v7": no_guides, "v8": three_defects}
+RUNS = {"base-1": "base", "base-2": "base", "base-3": "base", **{f"v{i}-1": f"v{i}" for i in range(1, 9)}}
 
 
 def commit(root):
