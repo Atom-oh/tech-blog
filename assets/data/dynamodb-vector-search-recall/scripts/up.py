@@ -3,6 +3,7 @@
   up.py create           DynamoDB 온디맨드 테이블(인덱스 없음), S3 벡터 버킷과 인덱스
   up.py load FROM TO     base[FROM:TO]를 두 곳에 똑같이 넣는다
   up.py index all|by-grp 이미 데이터가 있는 테이블에 벡터 인덱스를 추가하고 ACTIVE까지 잰다
+  up.py size             DescribeTable이 알려 주는 크기를 적는다(약 6시간마다 갱신)
   up.py verify N         양쪽 개수와 저장된 값, 자기 자신 찾기를 확인한다
 """
 import json, sys, time
@@ -65,6 +66,11 @@ def index(name):
     row = {"t": now(), "what": f"index {name}", "active_s": round(time.time() - t), "poll_s": 5}; append("setup.jsonl", [row]); print(row)
 
 
+def size():
+    t = ddb.describe_table(TableName=TABLE)["Table"]
+    row = {"t": now(), "what": "size", "table_bytes": t["TableSizeBytes"], "items": t["ItemCount"], "indexes": {i["IndexName"]: [i["IndexSizeBytes"], i["ItemCount"]] for i in t["VectorIndexes"]}}; append("setup.jsonl", [row]); print(row)
+
+
 def verify(n):
     v, m = base(); cnt = 0; kw = {}
     from collections import Counter; seen = []
@@ -95,4 +101,4 @@ def verify(n):
     append("setup.jsonl", [row]); print(json.dumps(row))
 
 
-{"create": create, "load": lambda: load(int(sys.argv[2]), int(sys.argv[3])), "index": lambda: index(sys.argv[2]), "verify": lambda: verify(int(sys.argv[2]))}[cmd]()
+{"create": create, "size": size, "load": lambda: load(int(sys.argv[2]), int(sys.argv[3])), "index": lambda: index(sys.argv[2]), "verify": lambda: verify(int(sys.argv[2]))}[cmd]()

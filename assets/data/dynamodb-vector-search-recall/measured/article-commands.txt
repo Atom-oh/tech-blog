@@ -1,0 +1,17 @@
+$ python compare_filter.py   # 세 번
+all: 2개, 68,211바이트
+by-grp: 5개, 25,150바이트
+all: 2개, 68,211바이트
+by-grp: 5개, 25,150바이트
+all: 2개, 68,211바이트
+by-grp: 5개, 25,150바이트
+
+$ python my_recall.py re-20-articles all
+벡터 100,000개, 질문 200개, 거리 COSINE
+recall@10  100.00%  (95% 구간 100.00%~100.00%)
+10개를 모두 맞힌 질문  100.0%   가장 나쁜 질문  10개 중 10개
+검색 한 번에 처리한 양  평균 67 KB   정답을 만들며 읽은 양  50,792 RRU
+
+$ python add_partition_index.py   # ACTIVE까지 약 1495초(10초마다 조회)
+이 인덱스로 compare_filter.py와 같은 검색(IndexName만 by-grp-2)
+by-grp-2: 5개, 9,903바이트

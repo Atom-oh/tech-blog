@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>한 달 비용이 더 적은 쪽</title><desc>보관과 검색 비용의 합. 벡터 10만 개, 월 검색 1만 번: DynamoDB $0.21, S3 Vectors $0.07. 벡터 100만 개, 월 검색 1만 번: DynamoDB $2.09, S3 Vectors $0.37. 벡터 1,000만 개, 월 검색 1만 번: DynamoDB $20.84, S3 Vectors $3.39. 벡터 10만 개, 월 검색 10만 번: DynamoDB $0.22, S3 Vectors $0.46. 벡터 100만 개, 월 검색 10만 번: DynamoDB $2.10, S3 Vectors $1.43. 벡터 1,000만 개, 월 검색 10만 번: DynamoDB $20.86, S3 Vectors $11.09. 벡터 10만 개, 월 검색 100만 번: DynamoDB $0.35, S3 Vectors $4.37. 벡터 100만 개, 월 검색 100만 번: DynamoDB $2.25, S3 Vectors $11.98. 벡터 1,000만 개, 월 검색 100만 번: DynamoDB $21.03, S3 Vectors $88.08. 벡터 10만 개, 월 검색 1,000만 번: DynamoDB $1.60, S3 Vectors $43.43. 벡터 100만 개, 월 검색 1,000만 번: DynamoDB $3.75, S3 Vectors $117. 벡터 1,000만 개, 월 검색 1,000만 번: DynamoDB $22.78, S3 Vectors $858.</desc><rect width="360" height="400" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">한 달 비용이 더 적은 쪽</text>
+<text x="16.0" y="57.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">보관+검색. 위 DynamoDB, 아래 S3 Vectors</text>
+<text x="16.0" y="90.0" font-size="14.5" fill="#5f615a" font-weight="bold" text-anchor="start">월 검색</text>
+<text x="134.0" y="90.0" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="middle">10만 개</text>
+<text x="218.0" y="90.0" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="middle">100만 개</text>
+<text x="302.0" y="90.0" font-size="14.5" fill="#262724" font-weight="bold" text-anchor="middle">1,000만 개</text>
+<text x="16.0" y="140.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">1만 번</text>
+<rect x="95.0" y="102.0" width="78.0" height="60.0" rx="8" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="134.0" y="127.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">$0.21</text>
+<text x="134.0" y="150.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="middle">$0.07</text>
+<rect x="179.0" y="102.0" width="78.0" height="60.0" rx="8" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="218.0" y="127.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">$2.09</text>
+<text x="218.0" y="150.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="middle">$0.37</text>
+<rect x="263.0" y="102.0" width="78.0" height="60.0" rx="8" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="302.0" y="127.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">$20.84</text>
+<text x="302.0" y="150.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="middle">$3.39</text>
+<text x="16.0" y="206.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">10만 번</text>
+<rect x="95.0" y="168.0" width="78.0" height="60.0" rx="8" fill="#dbe7f1" stroke="#2b5f8a" stroke-width="2"/>
+<text x="134.0" y="193.0" font-size="15" fill="#2b5f8a" font-weight="bold" text-anchor="middle">$0.22</text>
+<text x="134.0" y="216.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">$0.46</text>
+<rect x="179.0" y="168.0" width="78.0" height="60.0" rx="8" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="218.0" y="193.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">$2.10</text>
+<text x="218.0" y="216.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="middle">$1.43</text>
+<rect x="263.0" y="168.0" width="78.0" height="60.0" rx="8" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="302.0" y="193.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">$20.86</text>
+<text x="302.0" y="216.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="middle">$11.09</text>
+<text x="16.0" y="272.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">100만 번</text>
+<rect x="95.0" y="234.0" width="78.0" height="60.0" rx="8" fill="#dbe7f1" stroke="#2b5f8a" stroke-width="2"/>
+<text x="134.0" y="259.0" font-size="15" fill="#2b5f8a" font-weight="bold" text-anchor="middle">$0.35</text>
+<text x="134.0" y="282.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">$4.37</text>
+<rect x="179.0" y="234.0" width="78.0" height="60.0" rx="8" fill="#dbe7f1" stroke="#2b5f8a" stroke-width="2"/>
+<text x="218.0" y="259.0" font-size="15" fill="#2b5f8a" font-weight="bold" text-anchor="middle">$2.25</text>
+<text x="218.0" y="282.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">$11.98</text>
+<rect x="263.0" y="234.0" width="78.0" height="60.0" rx="8" fill="#dbe7f1" stroke="#2b5f8a" stroke-width="2"/>
+<text x="302.0" y="259.0" font-size="15" fill="#2b5f8a" font-weight="bold" text-anchor="middle">$21.03</text>
+<text x="302.0" y="282.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">$88.08</text>
+<text x="16.0" y="338.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">1,000만 번</text>
+<rect x="95.0" y="300.0" width="78.0" height="60.0" rx="8" fill="#dbe7f1" stroke="#2b5f8a" stroke-width="2"/>
+<text x="134.0" y="325.0" font-size="15" fill="#2b5f8a" font-weight="bold" text-anchor="middle">$1.60</text>
+<text x="134.0" y="348.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">$43.43</text>
+<rect x="179.0" y="300.0" width="78.0" height="60.0" rx="8" fill="#dbe7f1" stroke="#2b5f8a" stroke-width="2"/>
+<text x="218.0" y="325.0" font-size="15" fill="#2b5f8a" font-weight="bold" text-anchor="middle">$3.75</text>
+<text x="218.0" y="348.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">$117</text>
+<rect x="263.0" y="300.0" width="78.0" height="60.0" rx="8" fill="#dbe7f1" stroke="#2b5f8a" stroke-width="2"/>
+<text x="302.0" y="325.0" font-size="15" fill="#2b5f8a" font-weight="bold" text-anchor="middle">$22.78</text>
+<text x="302.0" y="348.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">$858</text>
+<rect x="16.0" y="370.0" width="16.0" height="16.0" rx="3" fill="#dbe7f1" stroke="#2b5f8a" stroke-width="2"/>
+<text x="39.0" y="383.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">DynamoDB가 적음</text>
+<rect x="174.0" y="370.0" width="16.0" height="16.0" rx="3" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="197.0" y="383.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">S3 Vectors가 적음</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>조건을 걸면 몇 개를 돌려주나</title><desc>10개를 달라고 했을 때. 맞는 문단 5개: 인라인 필터 평균 1.0개(recall 20.9%), 파티션 키 5.0개(recall 100%), S3 Vectors 5.0개(recall 100%). 맞는 문단 100개: 인라인 필터 평균 6.8개(recall 15.7%), 파티션 키 10.0개(recall 100%), S3 Vectors 10.0개(recall 79.2%). 맞는 문단 1,000개: 인라인 필터 평균 10.0개(recall 96.8%), 파티션 키 10.0개(recall 100%), S3 Vectors 10.0개(recall 88.8%). 맞는 문단 1만 개: 인라인 필터 평균 10.0개(recall 100%), 파티션 키 10.0개(recall 99.98%), S3 Vectors 10.0개(recall 94.6%). 맞는 문단 5만 개: 인라인 필터 평균 10.0개(recall 99.99%), 파티션 키 10.0개(recall 99.8%), S3 Vectors 10.0개(recall 96.1%).</desc><rect width="960" height="480" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">조건을 걸면 몇 개를 돌려주나</text>
+<text x="28.0" y="70.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">10개를 달라고 했을 때 돌려받은 개수의 평균. 작은 글씨는 recall. 줄은 10만 개 중 조건에 맞는 문단의 수</text>
+<text x="303.7" y="106.0" font-size="16.5" fill="#2b5f8a" font-weight="bold" text-anchor="middle">DynamoDB</text>
+<text x="303.7" y="125.0" font-size="16.5" fill="#2b5f8a" font-weight="bold" text-anchor="middle">인라인 필터</text>
+<text x="555.0" y="106.0" font-size="16.5" fill="#2b5f8a" font-weight="bold" text-anchor="middle">DynamoDB</text>
+<text x="555.0" y="125.0" font-size="16.5" fill="#2b5f8a" font-weight="bold" text-anchor="middle">파티션 키</text>
+<text x="806.3" y="106.0" font-size="16.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">S3 Vectors</text>
+<text x="806.3" y="125.0" font-size="16.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">필터</text>
+<text x="28.0" y="170.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">5개</text>
+<rect x="181.0" y="136.0" width="245.3" height="56.0" rx="8" fill="#f6e0d6" stroke="none" stroke-width="2"/>
+<text x="303.7" y="161.0" font-size="17.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">5개 중 1.0개</text>
+<text x="303.7" y="182.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">20.9%</text>
+<rect x="432.3" y="136.0" width="245.3" height="56.0" rx="8" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<text x="555.0" y="161.0" font-size="17.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">5개 모두</text>
+<text x="555.0" y="182.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">100%</text>
+<rect x="683.7" y="136.0" width="245.3" height="56.0" rx="8" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<text x="806.3" y="161.0" font-size="17.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">5개 모두</text>
+<text x="806.3" y="182.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">100%</text>
+<text x="28.0" y="232.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">100개</text>
+<rect x="181.0" y="198.0" width="245.3" height="56.0" rx="8" fill="#f6e0d6" stroke="none" stroke-width="2"/>
+<text x="303.7" y="223.0" font-size="17.5" fill="#a03c1c" font-weight="bold" text-anchor="middle">10개 중 6.8개</text>
+<text x="303.7" y="244.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">15.7%</text>
+<rect x="432.3" y="198.0" width="245.3" height="56.0" rx="8" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<text x="555.0" y="223.0" font-size="17.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">10개 모두</text>
+<text x="555.0" y="244.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">100%</text>
+<rect x="683.7" y="198.0" width="245.3" height="56.0" rx="8" fill="#f7edcf" stroke="none" stroke-width="2"/>
+<text x="806.3" y="223.0" font-size="17.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">10개 모두</text>
+<text x="806.3" y="244.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">79.2%</text>
+<text x="28.0" y="294.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">1,000개</text>
+<rect x="181.0" y="260.0" width="245.3" height="56.0" rx="8" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<text x="303.7" y="285.0" font-size="17.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">10개 모두</text>
+<text x="303.7" y="306.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">96.8%</text>
+<rect x="432.3" y="260.0" width="245.3" height="56.0" rx="8" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<text x="555.0" y="285.0" font-size="17.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">10개 모두</text>
+<text x="555.0" y="306.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">100%</text>
+<rect x="683.7" y="260.0" width="245.3" height="56.0" rx="8" fill="#f7edcf" stroke="none" stroke-width="2"/>
+<text x="806.3" y="285.0" font-size="17.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">10개 모두</text>
+<text x="806.3" y="306.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">88.8%</text>
+<text x="28.0" y="356.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">1만 개</text>
+<rect x="181.0" y="322.0" width="245.3" height="56.0" rx="8" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<text x="303.7" y="347.0" font-size="17.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">10개 모두</text>
+<text x="303.7" y="368.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">100%</text>
+<rect x="432.3" y="322.0" width="245.3" height="56.0" rx="8" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<text x="555.0" y="347.0" font-size="17.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">10개 모두</text>
+<text x="555.0" y="368.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">99.98%</text>
+<rect x="683.7" y="322.0" width="245.3" height="56.0" rx="8" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<text x="806.3" y="347.0" font-size="17.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">10개 모두</text>
+<text x="806.3" y="368.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">94.6%</text>
+<text x="28.0" y="418.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">5만 개</text>
+<rect x="181.0" y="384.0" width="245.3" height="56.0" rx="8" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<text x="303.7" y="409.0" font-size="17.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">10개 모두</text>
+<text x="303.7" y="430.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">99.99%</text>
+<rect x="432.3" y="384.0" width="245.3" height="56.0" rx="8" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<text x="555.0" y="409.0" font-size="17.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">10개 모두</text>
+<text x="555.0" y="430.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">99.8%</text>
+<rect x="683.7" y="384.0" width="245.3" height="56.0" rx="8" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<text x="806.3" y="409.0" font-size="17.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">10개 모두</text>
+<text x="806.3" y="430.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">96.1%</text>
+<rect x="28.0" y="450.0" width="16.0" height="16.0" rx="3" fill="#f6e0d6" stroke="#a03c1c" stroke-width="2"/>
+<text x="50.0" y="463.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">덜 돌려줌</text>
+<rect x="120.0" y="450.0" width="16.0" height="16.0" rx="3" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="142.0" y="463.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">recall 90% 미만</text>
+<rect x="254.0" y="450.0" width="16.0" height="16.0" rx="3" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="276.0" y="463.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">recall 90% 이상</text>
+</svg>

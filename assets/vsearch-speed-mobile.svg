@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 498" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>검색 한 번과 새 글이 보이기까지</title><desc>DynamoDB 검색은 절반이 11.4ms, 99%가 16.4ms 안에 끝났다. S3 Vectors 검색은 절반이 62.0ms, 99%가 68.3ms 안에 끝났다. 쓰기 시작부터 검색에 나올 때까지: DynamoDB 절반 25ms, 99% 38ms. S3 Vectors 절반 239ms, 99% 307ms.</desc><rect width="360" height="498" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">검색 한 번과 새 글이 보이기까지</text>
+<text x="16.0" y="72.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">검색 한 번에 걸린 시간</text>
+<text x="16.0" y="95.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">99%는 100번 중 99번이 이 안에 끝난 시간</text>
+<text x="16.0" y="122.0" font-size="15.5" fill="#2b5f8a" font-weight="bold" text-anchor="start">DynamoDB</text>
+<rect x="16" y="128" width="39.7" height="20" rx="4" fill="#2b5f8a" opacity="1"/>
+<text x="63.7" y="143.5" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">절반 11ms</text>
+<rect x="16" y="152" width="57.1" height="20" rx="4" fill="#2b5f8a" opacity="0.45"/>
+<text x="81.1" y="167.5" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">99% 16ms</text>
+<text x="16.0" y="200.0" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="start">S3 Vectors</text>
+<rect x="16" y="206" width="216.0" height="20" rx="4" fill="#7a5a00" opacity="1"/>
+<text x="240.0" y="221.5" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">절반 62ms</text>
+<rect x="16" y="230" width="238.0" height="20" rx="4" fill="#7a5a00" opacity="0.45"/>
+<text x="262.0" y="245.5" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">99% 68ms</text>
+<text x="16.0" y="296.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">쓰기 시작부터 검색에 나올 때까지</text>
+<text x="16.0" y="319.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">막대의 눈금은 위와 다릅니다</text>
+<text x="16.0" y="346.0" font-size="15.5" fill="#2b5f8a" font-weight="bold" text-anchor="start">DynamoDB</text>
+<rect x="16" y="352" width="19.4" height="20" rx="4" fill="#2b5f8a" opacity="1"/>
+<text x="43.4" y="367.5" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">절반 25ms</text>
+<rect x="16" y="376" width="29.1" height="20" rx="4" fill="#2b5f8a" opacity="0.45"/>
+<text x="53.1" y="391.5" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">99% 38ms</text>
+<text x="16.0" y="424.0" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="start">S3 Vectors</text>
+<rect x="16" y="430" width="184.7" height="20" rx="4" fill="#7a5a00" opacity="1"/>
+<text x="208.7" y="445.5" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">절반 239ms</text>
+<rect x="16" y="454" width="238.0" height="20" rx="4" fill="#7a5a00" opacity="0.45"/>
+<text x="262.0" y="469.5" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">99% 307ms</text>
+</svg>

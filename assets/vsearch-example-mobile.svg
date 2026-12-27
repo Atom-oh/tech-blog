@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 546" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>실제 질문 하나의 채점</title><desc>질문은 베를린 장벽은 언제 무너졌나. 진짜 가까운 순서로 1위부터 10위까지 문단이 있다. DynamoDB는 10개를 모두 찾았다. S3 Vectors는 5위인 1987년 데이비드 보위의 공연을 놓치고 11위인 1988년 스프링스틴의 공연을 넣어 10개 중 9개를 맞혔다.</desc><rect width="360" height="546" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">질문: 베를린 장벽은 언제 무너졌나?</text>
+<text x="16.0" y="57.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">진짜 가까운 순서와 두 서비스의 답</text>
+<text x="252.0" y="88.0" font-size="14" fill="#2b5f8a" font-weight="bold" text-anchor="middle">Dynamo</text>
+<text x="312.0" y="88.0" font-size="14" fill="#7a5a00" font-weight="bold" text-anchor="middle">S3</text>
+<rect x="16.0" y="98.0" width="328.0" height="30.0" rx="6" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="42.0" y="119.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">1</text>
+<text x="52.0" y="119.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">동유럽 혁명과 장벽의 끝</text>
+<circle cx="252" cy="113" r="8" fill="#2b5f8a" stroke="#2b5f8a" stroke-width="2"/>
+<circle cx="312" cy="113" r="8" fill="#7a5a00" stroke="#7a5a00" stroke-width="2"/>
+<rect x="16.0" y="132.0" width="328.0" height="30.0" rx="6" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="42.0" y="153.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">2</text>
+<text x="52.0" y="153.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">1989년, 장벽이 무너지다</text>
+<circle cx="252" cy="147" r="8" fill="#2b5f8a" stroke="#2b5f8a" stroke-width="2"/>
+<circle cx="312" cy="147" r="8" fill="#7a5a00" stroke="#7a5a00" stroke-width="2"/>
+<rect x="16.0" y="166.0" width="328.0" height="30.0" rx="6" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="42.0" y="187.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">3</text>
+<text x="52.0" y="187.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">베를린 장벽이란</text>
+<circle cx="252" cy="181" r="8" fill="#2b5f8a" stroke="#2b5f8a" stroke-width="2"/>
+<circle cx="312" cy="181" r="8" fill="#7a5a00" stroke="#7a5a00" stroke-width="2"/>
+<rect x="16.0" y="200.0" width="328.0" height="30.0" rx="6" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="42.0" y="221.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">4</text>
+<text x="52.0" y="221.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">검문소로 몰려든 동독 시민</text>
+<circle cx="252" cy="215" r="8" fill="#2b5f8a" stroke="#2b5f8a" stroke-width="2"/>
+<circle cx="312" cy="215" r="8" fill="#7a5a00" stroke="#7a5a00" stroke-width="2"/>
+<rect x="16.0" y="234.0" width="328.0" height="30.0" rx="6" fill="#f6e0d6" stroke="none" stroke-width="2"/>
+<text x="42.0" y="255.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">5</text>
+<text x="52.0" y="255.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">1987년 데이비드 보위의 공연</text>
+<circle cx="252" cy="249" r="8" fill="#2b5f8a" stroke="#2b5f8a" stroke-width="2"/>
+<circle cx="312" cy="249" r="8" fill="none" stroke="#5f615a" stroke-width="2"/>
+<rect x="16.0" y="268.0" width="328.0" height="30.0" rx="6" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="42.0" y="289.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">6</text>
+<text x="52.0" y="289.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">동독의 탄생</text>
+<circle cx="252" cy="283" r="8" fill="#2b5f8a" stroke="#2b5f8a" stroke-width="2"/>
+<circle cx="312" cy="283" r="8" fill="#7a5a00" stroke="#7a5a00" stroke-width="2"/>
+<rect x="16.0" y="302.0" width="328.0" height="30.0" rx="6" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="42.0" y="323.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">7</text>
+<text x="52.0" y="323.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">헝가리 국경의 소풍</text>
+<circle cx="252" cy="317" r="8" fill="#2b5f8a" stroke="#2b5f8a" stroke-width="2"/>
+<circle cx="312" cy="317" r="8" fill="#7a5a00" stroke="#7a5a00" stroke-width="2"/>
+<rect x="16.0" y="336.0" width="328.0" height="30.0" rx="6" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="42.0" y="357.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">8</text>
+<text x="52.0" y="357.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">레이건의 연설</text>
+<circle cx="252" cy="351" r="8" fill="#2b5f8a" stroke="#2b5f8a" stroke-width="2"/>
+<circle cx="312" cy="351" r="8" fill="#7a5a00" stroke="#7a5a00" stroke-width="2"/>
+<rect x="16.0" y="370.0" width="328.0" height="30.0" rx="6" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="42.0" y="391.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">9</text>
+<text x="52.0" y="391.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">1961년 베를린 위기 자료</text>
+<circle cx="252" cy="385" r="8" fill="#2b5f8a" stroke="#2b5f8a" stroke-width="2"/>
+<circle cx="312" cy="385" r="8" fill="#7a5a00" stroke="#7a5a00" stroke-width="2"/>
+<rect x="16.0" y="404.0" width="328.0" height="30.0" rx="6" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="42.0" y="425.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">10</text>
+<text x="52.0" y="425.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">장벽의 첫 희생자</text>
+<circle cx="252" cy="419" r="8" fill="#2b5f8a" stroke="#2b5f8a" stroke-width="2"/>
+<circle cx="312" cy="419" r="8" fill="#7a5a00" stroke="#7a5a00" stroke-width="2"/>
+<path d="M16 442H344" stroke="#262724" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="16.0" y="448.0" width="328.0" height="30.0" rx="6" fill="#f6e0d6" stroke="none" stroke-width="2"/>
+<text x="42.0" y="469.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="end">11</text>
+<text x="52.0" y="469.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="start">1988년 스프링스틴의 공연</text>
+<circle cx="252" cy="463" r="8" fill="none" stroke="#5f615a" stroke-width="2"/>
+<circle cx="312" cy="463" r="8" fill="#a03c1c" stroke="#a03c1c" stroke-width="2"/>
+<text x="16.0" y="504.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="start">S3 Vectors는 5위를 놓치고 11위를 넣었습니다.</text>
+<text x="16.0" y="528.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">둘의 거리 차이는 0.016입니다.</text>
+</svg>
