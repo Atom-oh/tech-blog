@@ -10,9 +10,9 @@ tags: eks, iam, pod-identity, security, jwt, spiffe
 
 <div class="callout"><strong>안내</strong>프리뷰 기능의 시험 결과는 내리고 공개 문서를 바탕으로 다시 정리했습니다(2026-12-23).</div>
 
-<p class="lead">Pod가 AWS 밖의 API를 부를 때는 보통 오래 쓰는 API 키를 나눠 줍니다. EKS 문서는 이런 키가 시크릿 저장소, 환경 변수, CI 시스템으로 퍼지고, 유출되기 쉬우며 교체하기도 어렵다고 설명합니다. 2026년 12월 현재 프리뷰인 <strong>IAM agent and workload identity</strong>(EKS 문서에서는 IAM for agents)를 쓰면 Pod가 키 대신 자기 이름이 적힌, 수명이 짧은 JWT를 보여 줄 수 있습니다. 이 글은 그 토큰을 받고, 외부 서비스가 검증하고, 더는 주지 않는 방법을 공개 문서를 따라 설명합니다.</p>
+<p class="lead">Pod가 AWS 밖의 API를 부를 때는 보통 오래 쓰는 API 키를 나눠 줍니다. EKS 문서는 이런 키가 시크릿 저장소, 환경 변수, CI 시스템 여러 곳에 저장되고, 유출되기 쉬우며 교체하기도 어렵다고 설명합니다. 2026년 12월 현재 프리뷰인 <strong>IAM agent and workload identity</strong>(EKS 문서에서는 IAM for agents)를 쓰면 Pod가 키 대신 자기 이름이 적힌, 수명이 짧은 JWT로 인증할 수 있습니다. 이 글은 그 토큰을 받고, 외부 서비스가 검증하고, 더는 주지 않는 방법을 공개 문서를 따라 설명합니다.</p>
 
-<div class="callout warn"><strong>먼저 요점: 키를 나눠 주는 대신 외부 서비스가 이름을 확인합니다</strong><ul><li>외부 서비스는 AWS 자격 증명 없이 공개 키로 토큰을 검증합니다. 다만 provider를 신뢰하고 어느 워크로드를 허용할지 <strong>미리 설정해야</strong> 합니다.</li><li>토큰을 받는 길은 AWS SDK와 Pod Identity Agent 두 가지입니다. 토큰을 한 번만 받는 서비스에는 AWS SDK를 씁니다.</li><li>JWT는 길어야 1시간 동안 유효합니다. 그 전에 취소하는 방법은 없으므로 수명을 짧게 정합니다.</li><li>외부 서비스가 JWT를 받지 않으면 이 방법을 쓸 수 없습니다.</li></ul></div>
+<div class="callout warn"><strong>먼저 요점: 키를 나눠 주는 대신 외부 서비스가 이름을 확인합니다</strong><ul><li>외부 서비스는 AWS 자격 증명 없이 공개 키로 토큰을 검증합니다. 다만 provider를 신뢰하고 어느 워크로드를 허용할지 <strong>미리 설정해야</strong> 합니다.</li><li>토큰을 받는 경로는 AWS SDK와 Pod Identity Agent 두 가지입니다. 토큰을 한 번만 받는 서비스에는 AWS SDK를 씁니다.</li><li>JWT는 길어야 1시간 동안 유효합니다. 그 전에 취소하는 방법은 없으므로 수명을 짧게 정합니다.</li><li>외부 서비스가 JWT를 받지 않으면 이 방법을 쓸 수 없습니다.</li></ul></div>
 
 <nav class="toc" markdown="1">
 
@@ -46,8 +46,8 @@ tags: eks, iam, pod-identity, security, jwt, spiffe
 | Pod에 주는 것 | 키 자체 | 요청할 때 발급하는 서명된 토큰 |
 | 클러스터에 저장되는 곳 | Secret. [같은 네임스페이스에 Pod를 만들 수 있는 사람은 읽을 수 있음](https://kubernetes.io/docs/concepts/configuration/secret/) | [클러스터에 정적 API 키를 두지 않음](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-external.html) |
 | 수명 | 키를 발급한 서비스가 정함 | [60~3,600초](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-authenticate-external.html) |
-| 값이 바뀔 때 | Secret을 환경 변수로 읽는 컨테이너는 [다시 시작해야 새 값을 봄](https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/) | 새 토큰을 요청. 에이전트는 캐시를 갱신하지만, 이미 받은 토큰은 Pod가 만료 전에 새로 받아야 함 |
-| 받는 쪽이 보는 것 | 키가 맞는지 | 어느 워크로드인지(`sub`)와 누구에게 주는 토큰인지(`aud`) |
+| 값이 바뀔 때 | Secret을 환경 변수로 읽는 컨테이너는 [다시 시작해야 새 값이 반영됨](https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/) | 새 토큰을 요청. 에이전트는 캐시를 갱신하지만, 이미 받은 토큰은 Pod가 만료 전에 새로 받아야 함 |
+| 외부 서비스가 확인하는 것 | 키가 맞는지 | 어느 워크로드인지(`sub`)와 누구에게 주는 토큰인지(`aud`) |
 
 JWT가 모든 위험을 없애지는 않습니다. SPIFFE 표준은 JWT-SVID가 [가진 사람이 그대로 쓸 수 있는 bearer 토큰](https://spiffe.io/docs/latest/spiffe-specs/jwt-svid/)이라 재사용 공격에 노출된다고 설명합니다. 그래서 유효 시간을 짧게 하고, 받는 대상을 하나로 좁히고, 암호화된 연결로 보내라고 권합니다.
 
@@ -58,12 +58,12 @@ JWT가 모든 위험을 없애지는 않습니다. SPIFFE 표준은 JWT-SVID가 
     <source media="(max-width: 820px)" srcset="../assets/eks-jwt-flow-mobile.svg" width="360" height="775">
     <img class="configmap-stale-figure" src="/assets/eks-jwt-flow.svg" width="960" height="430" loading="lazy" alt="EKS Pod는 저장된 API 키 없이 AWS SDK로 STS를 부르거나 Pod Identity Agent에 물어 JWT-SVID를 받습니다. AWS는 provider의 키로 토큰에 서명하고 공개 키를 공개 주소에 둡니다. Pod가 토큰을 보내면 외부 서비스는 공개 키를 가져와 서명, 발급자, 대상, 만료를 확인하고 sub로 허용할 워크로드인지 판단합니다.">
   </picture></a>
-  <figcaption>IAM과 EKS 사용 설명서의 설명을 옮긴 흐름입니다. 실선은 요청과 토큰, 점선은 공개 키가 가는 길입니다. <a href="/assets/eks-jwt-flow.svg">데스크톱 그림 확대</a> · <a href="/assets/eks-jwt-flow-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>IAM과 EKS 사용 설명서의 설명을 옮긴 흐름입니다. 실선은 요청과 토큰, 점선은 외부 서비스가 공개 주소에서 공개 키를 가져오는 흐름입니다. <a href="/assets/eks-jwt-flow.svg">데스크톱 그림 확대</a> · <a href="/assets/eks-jwt-flow-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 [EKS 자습서](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-external.html)의 순서를 요약하면 다음과 같습니다.
 
-1. Pod가 뜨면 EKS가 Pod의 사실을 확인하고, AWS가 SPIFFE ID를 발급합니다.
+1. Pod가 시작하면 EKS가 Pod의 사실을 확인하고, AWS가 SPIFFE ID를 발급합니다.
 2. Pod가 외부 서비스를 `aud`로 지정해 JWT-SVID를 받습니다.
 3. 외부 서비스에는 provider의 issuer와 허용할 워크로드를 미리 등록해 둡니다.
 4. Pod가 토큰을 보내면 외부 서비스가 검증합니다. 서비스에 따라 요청을 바로 받아들이거나, 짧게 쓰는 액세스 토큰으로 바꿔 줍니다.
@@ -85,7 +85,7 @@ JWT가 모든 위험을 없애지는 않습니다. SPIFFE 표준은 JWT-SVID가 
 
 <h2 id="paths">3. 토큰을 받는 두 경로</h2>
 
-어느 경로를 쓸지는 [토큰을 받는 쪽](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-authenticate-external.html#wi-ae-jwt-once)에 따라 정합니다.
+어느 경로를 쓸지는 [토큰을 받는 서비스](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-authenticate-external.html#wi-ae-jwt-once)에 따라 정합니다.
 
 | | AWS SDK로 STS 호출 | Pod Identity Agent |
 |---|---|---|
@@ -128,23 +128,23 @@ provider는 [공개 주소](https://docs.aws.amazon.com/IAM/latest/UserGuide/wor
 | `exp` | 만료되지 않았나 |
 | `sub` | 허용한 워크로드인가 |
 
-마지막 항목이 권한 판단입니다. 서명은 provider가 발급했다는 사실을 알려 줄 뿐, 그 워크로드를 들여도 되는지는 정하지 않습니다. EKS 자습서는 `sub`를 [가능한 한 좁게 지정하고 `aud`를 반드시 요구하라](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-external.html#pod-id-wi-external-step3)고 합니다. `aud`를 보지 않으면 다른 서비스에 주려고 만든 토큰까지 받아들일 수 있기 때문입니다.
+마지막 항목이 권한 판단입니다. 서명은 provider가 발급했다는 사실을 알려 줄 뿐, 그 워크로드의 요청을 허용할지는 정하지 않습니다. EKS 자습서는 `sub`를 [가능한 한 좁게 지정하고 `aud`를 반드시 요구하라](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-external.html#pod-id-wi-external-step3)고 합니다. `aud`를 확인하지 않으면 다른 서비스에 주려고 만든 토큰까지 받아들일 수 있기 때문입니다.
 
 서명 키는 IAM이 일정에 따라 교체합니다. [교체하는 동안](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-signing-trust-bundle.html#wi-sign-jwt-keys) JWKS에는 같은 알고리즘의 키가 두 개 있고 `kid`로 구분합니다. issuer 주소에서 키를 가져오게 하면 외부 서비스에 키를 직접 등록하거나 교체하지 않아도 됩니다.
 
 <h2 id="revoke">5. 수명과 발급 중단</h2>
 
-토큰을 막을 때는 **새 토큰을 받지 못하게 하는 일**과 **이미 나간 토큰이 끝나는 때**를 나눠 생각해야 합니다.
+토큰을 막을 때는 **새 토큰을 받지 못하게 하는 일**과 **이미 발급한 토큰이 만료되는 때**를 나눠 생각해야 합니다.
 
-새 JWT만 막으려면 역할에 `sts:GetWebIdentityToken`을 거부하는 문장을 넣고, 조건에 워크로드의 이름과 발급자를 적습니다. AWS 호출은 계속됩니다. attestation 정책에서 워크로드를 빼는 방법은 새 Pod에 적용됩니다. 실행 중인 Pod는 EKS가 역할 세션을 갱신할 때까지 [최대 6시간 동안 JWT를 계속 받을 수 있습니다](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke-running). association에 target role(Pod Identity가 이어서 맡는 두 번째 역할)을 지정했다면 59분입니다. Pod를 다시 시작하면 이 시간을 기다리지 않고 바로 적용됩니다. template 삭제를 포함한 전체 비교는 [Pod 단위 워크로드 ID의 7장](/eks-pod-workload-identity/#revoke)에 있습니다.
+새 JWT만 막으려면 역할에 `sts:GetWebIdentityToken`을 거부하는 문장을 넣고, 조건에 워크로드의 이름과 발급자를 적습니다. AWS 호출은 계속됩니다. attestation 정책에서 워크로드를 빼는 방법은 새 Pod에 적용되며, JWT만 막는 방법이 아닙니다. 제외한 뒤에 시작하는 Pod는 JWT-SVID와 X.509-SVID뿐 아니라 [AWS 자격 증명도 받지 못하므로](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke) 그 Pod의 AWS 호출은 실패할 수 있습니다. 실행 중인 Pod는 EKS가 역할 세션을 갱신할 때까지 지금의 자격 증명을 유지하며 [최대 6시간 동안 JWT를 계속 받을 수 있습니다](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke-running). association에 target role(Pod Identity가 이어서 맡는 두 번째 역할)을 지정했다면 59분입니다. 갱신할 때는 [attestation 정책을 다시 평가하므로](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html), 다시 시작하지 않은 Pod도 갱신 뒤에 AWS 호출이 계속된다고 가정하면 안 됩니다. Pod를 다시 시작하면 이 시간을 기다리지 않고 바로 적용되지만, 다시 시작한 Pod도 AWS 자격 증명을 받지 못합니다. AWS 호출을 유지해야 한다면 attestation 정책을 바꾸지 말고 위의 `sts:GetWebIdentityToken` 거부 문장을 씁니다. template 삭제를 포함한 전체 비교는 [Pod 단위 워크로드 ID의 7장](/eks-pod-workload-identity/#revoke)에 있습니다.
 
-어느 방법도 [이미 나간 JWT를 취소하지 않습니다](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke-running). 외부 서비스는 토큰이 만료될 때까지, 최대 1시간 동안 계속 받아들일 수 있습니다. 그래서 수명을 정하는 일이 곧 노출 시간을 정하는 일입니다.
+어느 방법도 [이미 발급한 JWT를 취소하지 않습니다](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke-running). 외부 서비스는 토큰이 만료될 때까지, 최대 1시간 동안 계속 받아들일 수 있습니다. 그래서 수명을 정하는 일이 곧 노출 시간을 정하는 일입니다.
 
 - AWS SDK 경로에서는 `DurationSeconds`로 수명을 짧게 요청합니다.
 - 역할 정책에서 [`sts:DurationSeconds` 조건 키](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-condition-keys.html#wi-ck-actions)로 요청할 수 있는 최대 수명을 제한합니다.
 - 외부 서비스가 토큰을 자체 액세스 토큰으로 바꿔 준다면 그 토큰의 수명과 폐기 방법도 해당 서비스 문서에서 확인합니다.
 
-provider 삭제는 급할 때 쓸 차단 수단으로 알맞지 않습니다. 문서에 따르면 삭제한 뒤에도 공개 키가 [12시간 동안 공개돼 있어](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-manage-providers.html#wi-mp-delete) 그 전에 발급한 토큰은 만료될 때까지 검증됩니다. 삭제한 provider는 되살릴 수 없습니다. 이 provider를 쓰는 template이 하나라도 남아 있으면 삭제 자체가 실패하므로, template부터 지워야 합니다.
+provider 삭제는 급할 때 쓸 차단 수단으로 알맞지 않습니다. 문서에 따르면 삭제한 뒤에도 공개 키가 [12시간 동안 공개돼 있어](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-manage-providers.html#wi-mp-delete) 그 전에 발급한 토큰은 만료될 때까지 검증됩니다. 삭제한 provider는 복구할 수 없습니다. 이 provider를 쓰는 template이 하나라도 남아 있으면 삭제 자체가 실패하므로, template부터 지워야 합니다.
 
 <h2 id="register">6. 외부 서비스에 등록할 것</h2>
 
@@ -164,13 +164,13 @@ provider 삭제는 급할 때 쓸 차단 수단으로 알맞지 않습니다. �
 
 <h2 id="audit">7. CloudTrail 기록과 토큰 추적</h2>
 
-Pod가 JWT를 요청하면 CloudTrail에 [`GetWebIdentityToken` 이벤트](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html#wi-lm-events)가 남아 어떤 세션이 요청했는지 알 수 있습니다. 외부 서비스 쪽에서는 토큰마다 고유한 `jti`를 기록할 수 있습니다. EKS 문서는 `jti`를 [재사용된 토큰을 찾거나 로그에서 특정 토큰을 추적하는 데](https://docs.aws.amazon.com/eks/latest/userguide/pod-identity-workload-identity.html#pod-id-wi-credentials) 쓸 수 있다고 설명합니다. 토큰 원문은 만료 전까지 그대로 쓸 수 있으니 로그에 남기지 않습니다.
+Pod가 JWT를 요청하면 CloudTrail에 [`GetWebIdentityToken` 이벤트](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html#wi-lm-events)가 남아 어떤 세션이 요청했는지 알 수 있습니다. 외부 서비스에서는 토큰마다 고유한 `jti`를 기록할 수 있습니다. EKS 문서는 `jti`를 [재사용된 토큰을 찾거나 로그에서 특정 토큰을 추적하는 데](https://docs.aws.amazon.com/eks/latest/userguide/pod-identity-workload-identity.html#pod-id-wi-credentials) 쓸 수 있다고 설명합니다. 토큰 원문은 만료 전까지 그대로 쓸 수 있으니 로그에 남기지 않습니다.
 
 <h2 id="broker">8. JWT를 받지 않는 서비스</h2>
 
 외부 서비스가 OAuth 클라이언트 시크릿이나 API 키만 받는다면 같은 프리뷰 단계의 [AWS IAM Credential Broker](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker.html)를 검토할 수 있습니다. 클라이언트 시크릿과 API 키를 AWS Secrets Manager에 보관하고, 워크로드가 IAM 자격 증명으로 요청하면 외부 서비스용 자격 증명을 돌려주는 서비스입니다.
 
-방식에 따라 Pod가 받는 것이 다릅니다. OAuth라면 짧게 쓰는 액세스 토큰을 받고 클라이언트 시크릿은 다루지 않습니다. API 키 방식이라면 [Pod가 그 키를 받습니다](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-api-keys.html). 키를 한곳에서 관리할 수는 있지만 시크릿이 Pod에 전혀 닿지 않는 구조는 아닙니다. 문서는 외부 서비스가 AWS의 JWT를 받을 수 있으면 Credential Broker 대신 [outbound identity federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_getting_started.html)을 쓰라고 안내합니다. 이는 이 글의 워크로드 ID와는 별도 기능이고, JWT-SVID를 받으려고 [켤 필요는 없습니다](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-authenticate-external.html).
+방식에 따라 Pod가 받는 것이 다릅니다. OAuth라면 짧게 쓰는 액세스 토큰을 받고 클라이언트 시크릿은 다루지 않습니다. API 키 방식이라면 [Pod가 그 키를 받습니다](https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker-api-keys.html). 키를 한곳에서 관리할 수는 있지만 Pod가 시크릿을 전혀 받지 않는 구조는 아닙니다. 문서는 외부 서비스가 AWS의 JWT를 받을 수 있으면 Credential Broker 대신 [outbound identity federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_getting_started.html)을 쓰라고 안내합니다. 이는 이 글의 워크로드 ID와는 별도 기능이고, JWT-SVID를 받으려고 [켤 필요는 없습니다](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-authenticate-external.html).
 
 <h2 id="refs">9. 참고 자료</h2>
 
