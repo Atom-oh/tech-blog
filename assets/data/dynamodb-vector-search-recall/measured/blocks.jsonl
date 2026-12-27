@@ -1,0 +1,114 @@
+{"t": "2026-12-26T10:10:04Z", "phase": "pilot10k", "from": 0, "attempt": 1, "load": [2.57, 2.61], "used": true}
+{"t": "2026-12-26T10:10:12Z", "phase": "pilot10k", "from": 100, "attempt": 1, "load": [2.61, 2.28], "used": true}
+{"t": "2026-12-26T10:10:19Z", "phase": "pilot10k", "from": 200, "attempt": 1, "load": [2.28, 2.18], "used": true}
+{"t": "2026-12-26T10:10:26Z", "phase": "pilot10k", "from": 300, "attempt": 1, "load": [2.18, 3.16], "used": true}
+{"t": "2026-12-26T10:10:34Z", "phase": "pilot10k", "from": 400, "attempt": 1, "load": [3.16, 3.23], "used": true}
+{"t": "2026-12-26T10:10:41Z", "phase": "pilot10k", "from": 500, "attempt": 1, "load": [3.23, 3.81], "used": true}
+{"t": "2026-12-26T10:10:48Z", "phase": "pilot10k", "from": 600, "attempt": 1, "load": [3.81, 3.98], "used": true}
+{"t": "2026-12-26T10:10:56Z", "phase": "pilot10k", "from": 700, "attempt": 1, "load": [3.98, 4.07], "used": true}
+{"t": "2026-12-26T10:11:03Z", "phase": "pilot10k", "from": 800, "attempt": 1, "load": [4.07, 3.98], "used": true}
+{"t": "2026-12-26T10:11:10Z", "phase": "pilot10k", "from": 900, "attempt": 1, "load": [3.98, 4.28], "used": true}
+{"t": "2026-12-26T10:49:45Z", "phase": "main", "from": 0, "attempt": 1, "load": [15.43, 15.53], "used": false}
+{"t": "2026-12-26T10:54:53Z", "phase": "main", "from": 0, "attempt": 2, "load": [18.89, 17.86], "used": false}
+{"t": "2026-12-26T10:56:31Z", "phase": "main", "from": 0, "attempt": 3, "load": [7.61, 6.44], "used": true}
+{"t": "2026-12-26T10:56:38Z", "phase": "main", "from": 100, "attempt": 1, "load": [6.44, 5.92], "used": true}
+{"t": "2026-12-26T10:56:46Z", "phase": "main", "from": 200, "attempt": 1, "load": [5.92, 6.21], "used": true}
+{"t": "2026-12-26T10:56:53Z", "phase": "main", "from": 300, "attempt": 1, "load": [6.21, 6.59], "used": true}
+{"t": "2026-12-26T10:57:01Z", "phase": "main", "from": 400, "attempt": 1, "load": [6.59, 6.94], "used": true}
+{"t": "2026-12-26T10:57:08Z", "phase": "main", "from": 500, "attempt": 1, "load": [6.94, 7.42], "used": true}
+{"t": "2026-12-26T10:57:16Z", "phase": "main", "from": 600, "attempt": 1, "load": [7.42, 6.36], "used": true}
+{"t": "2026-12-26T10:57:23Z", "phase": "main", "from": 700, "attempt": 1, "load": [6.36, 5.93], "used": true}
+{"t": "2026-12-26T10:57:31Z", "phase": "main", "from": 800, "attempt": 1, "load": [5.93, 5.17], "used": true}
+{"t": "2026-12-26T10:57:38Z", "phase": "main", "from": 900, "attempt": 1, "load": [5.17, 6.12], "used": true}
+{"t": "2026-12-26T10:57:46Z", "phase": "main", "from": 1000, "attempt": 1, "load": [6.12, 6.3], "used": true}
+{"t": "2026-12-26T10:57:53Z", "phase": "main", "from": 1100, "attempt": 1, "load": [6.3, 6.76], "used": true}
+{"t": "2026-12-26T10:58:01Z", "phase": "main", "from": 1200, "attempt": 1, "load": [6.76, 7.85], "used": true}
+{"t": "2026-12-26T10:58:08Z", "phase": "main", "from": 1300, "attempt": 1, "load": [7.85, 8.75], "used": false}
+{"t": "2026-12-26T11:03:16Z", "phase": "main", "from": 1300, "attempt": 2, "load": [13.29, 13.35], "used": false}
+{"t": "2026-12-26T11:08:23Z", "phase": "main", "from": 1300, "attempt": 3, "load": [19.8, 18.98], "used": true}
+{"t": "2026-12-26T11:12:46Z", "phase": "main", "from": 1400, "attempt": 1, "load": [7.51, 7.15], "used": true}
+{"t": "2026-12-26T11:12:53Z", "phase": "main", "from": 1500, "attempt": 1, "load": [7.15, 6.36], "used": true}
+{"t": "2026-12-26T11:13:01Z", "phase": "main", "from": 1600, "attempt": 1, "load": [6.36, 6.73], "used": true}
+{"t": "2026-12-26T11:13:08Z", "phase": "main", "from": 1700, "attempt": 1, "load": [6.73, 7.35], "used": true}
+{"t": "2026-12-26T11:13:16Z", "phase": "main", "from": 1800, "attempt": 1, "load": [7.35, 7.56], "used": true}
+{"t": "2026-12-26T11:13:23Z", "phase": "main", "from": 1900, "attempt": 1, "load": [7.56, 7.99], "used": true}
+{"t": "2026-12-26T11:13:31Z", "phase": "main", "from": 2000, "attempt": 1, "load": [7.99, 8.72], "used": false}
+{"t": "2026-12-26T11:15:53Z", "phase": "main", "from": 2000, "attempt": 2, "load": [7.28, 6.39], "used": true}
+{"t": "2026-12-26T11:16:01Z", "phase": "main", "from": 2100, "attempt": 1, "load": [6.39, 5.88], "used": true}
+{"t": "2026-12-26T11:16:08Z", "phase": "main", "from": 2200, "attempt": 1, "load": [5.88, 5.3], "used": true}
+{"t": "2026-12-26T11:16:16Z", "phase": "main", "from": 2300, "attempt": 1, "load": [5.3, 5.11], "used": true}
+{"t": "2026-12-26T11:16:23Z", "phase": "main", "from": 2400, "attempt": 1, "load": [5.11, 6.27], "used": true}
+{"t": "2026-12-26T11:16:31Z", "phase": "main", "from": 2500, "attempt": 1, "load": [6.27, 6.89], "used": true}
+{"t": "2026-12-26T11:16:38Z", "phase": "main", "from": 2600, "attempt": 1, "load": [6.89, 7.56], "used": true}
+{"t": "2026-12-26T11:16:46Z", "phase": "main", "from": 2700, "attempt": 1, "load": [7.56, 7.52], "used": true}
+{"t": "2026-12-26T11:16:53Z", "phase": "main", "from": 2800, "attempt": 1, "load": [7.52, 7.28], "used": true}
+{"t": "2026-12-26T11:17:01Z", "phase": "main", "from": 2900, "attempt": 1, "load": [7.28, 8.7], "used": false}
+{"t": "2026-12-26T11:22:08Z", "phase": "main", "from": 2900, "attempt": 2, "load": [18.02, 18.1], "used": false}
+{"t": "2026-12-26T11:27:16Z", "phase": "main", "from": 2900, "attempt": 3, "load": [17.55, 17.69], "used": true}
+{"t": "2026-12-26T11:30:23Z", "phase": "main", "from": 3000, "attempt": 1, "load": [7.25, 7.63], "used": true}
+{"t": "2026-12-26T11:30:31Z", "phase": "main", "from": 3100, "attempt": 1, "load": [7.63, 7.64], "used": true}
+{"t": "2026-12-26T11:30:38Z", "phase": "main", "from": 3200, "attempt": 1, "load": [7.64, 7.19], "used": true}
+{"t": "2026-12-26T11:30:46Z", "phase": "main", "from": 3300, "attempt": 1, "load": [7.19, 7.57], "used": true}
+{"t": "2026-12-26T11:30:53Z", "phase": "main", "from": 3400, "attempt": 1, "load": [7.57, 8.64], "used": false}
+{"t": "2026-12-26T11:32:16Z", "phase": "main", "from": 3400, "attempt": 2, "load": [7.8, 9.54], "used": false}
+{"t": "2026-12-26T11:37:23Z", "phase": "main", "from": 3400, "attempt": 3, "load": [14.95, 14.96], "used": true}
+{"t": "2026-12-26T11:42:31Z", "phase": "main", "from": 3500, "attempt": 1, "load": [14.7, 12.6], "used": false}
+{"t": "2026-12-26T11:47:38Z", "phase": "main", "from": 3500, "attempt": 2, "load": [10.79, 10.95], "used": false}
+{"t": "2026-12-26T11:52:46Z", "phase": "main", "from": 3500, "attempt": 3, "load": [12.37, 11.46], "used": true}
+{"t": "2026-12-26T11:57:53Z", "phase": "main", "from": 3600, "attempt": 1, "load": [21.94, 21.54], "used": false}
+{"t": "2026-12-26T12:03:01Z", "phase": "main", "from": 3600, "attempt": 2, "load": [11.86, 13.87], "used": false}
+{"t": "2026-12-26T12:08:09Z", "phase": "main", "from": 3600, "attempt": 3, "load": [10.73, 11.47], "used": true}
+{"t": "2026-12-26T12:13:16Z", "phase": "main", "from": 3700, "attempt": 1, "load": [21.0, 21.77], "used": false}
+{"t": "2026-12-26T12:18:24Z", "phase": "main", "from": 3700, "attempt": 2, "load": [14.14, 13.81], "used": false}
+{"t": "2026-12-26T12:20:41Z", "phase": "main", "from": 3700, "load": [13.71, 12.14], "quiet": false}
+{"t": "2026-12-26T12:20:48Z", "phase": "main", "from": 3800, "load": [12.14, 11.41], "quiet": false}
+{"t": "2026-12-26T12:20:56Z", "phase": "main", "from": 3900, "load": [11.41, 11.89], "quiet": false}
+{"t": "2026-12-26T12:21:03Z", "phase": "main", "from": 4000, "load": [11.89, 12.22], "quiet": false}
+{"t": "2026-12-26T12:21:11Z", "phase": "main", "from": 4100, "load": [12.22, 13.91], "quiet": false}
+{"t": "2026-12-26T12:21:18Z", "phase": "main", "from": 4200, "load": [13.91, 14.72], "quiet": false}
+{"t": "2026-12-26T12:21:26Z", "phase": "main", "from": 4300, "load": [14.72, 14.36], "quiet": false}
+{"t": "2026-12-26T12:21:33Z", "phase": "main", "from": 4400, "load": [14.36, 14.33], "quiet": false}
+{"t": "2026-12-26T12:21:41Z", "phase": "main", "from": 4500, "load": [14.33, 13.48], "quiet": false}
+{"t": "2026-12-26T12:21:48Z", "phase": "main", "from": 4600, "load": [13.48, 12.72], "quiet": false}
+{"t": "2026-12-26T12:21:56Z", "phase": "main", "from": 4700, "load": [12.72, 13.84], "quiet": false}
+{"t": "2026-12-26T12:22:03Z", "phase": "main", "from": 4800, "load": [13.84, 14.5], "quiet": false}
+{"t": "2026-12-26T12:22:11Z", "phase": "main", "from": 4900, "load": [14.5, 14.15], "quiet": false}
+{"t": "2026-12-26T12:22:19Z", "phase": "question", "from": 0, "load": [14.15, 14.54], "quiet": false}
+{"t": "2026-12-26T12:22:26Z", "phase": "question", "from": 100, "load": [14.54, 12.61], "quiet": false}
+{"t": "2026-12-26T12:22:33Z", "phase": "question", "from": 200, "load": [12.61, 12.96], "quiet": false}
+{"t": "2026-12-26T12:22:41Z", "phase": "question", "from": 300, "load": [12.96, 12.22], "quiet": false}
+{"t": "2026-12-26T12:22:48Z", "phase": "question", "from": 400, "load": [12.22, 11.8], "quiet": false}
+{"t": "2026-12-26T12:22:56Z", "phase": "question", "from": 500, "load": [11.8, 13.4], "quiet": false}
+{"t": "2026-12-26T12:23:04Z", "phase": "question", "from": 600, "load": [13.4, 13.93], "quiet": false}
+{"t": "2026-12-26T12:23:12Z", "phase": "question", "from": 700, "load": [13.93, 13.57], "quiet": false}
+{"t": "2026-12-26T12:24:18Z", "phase": "filter", "from": 0, "load": [13.57, 13.84], "quiet": false}
+{"t": "2026-12-26T12:25:25Z", "phase": "filter", "from": 100, "load": [13.84, 15.48], "quiet": false}
+{"t": "2026-12-26T12:26:32Z", "phase": "filter", "from": 200, "load": [15.48, 13.78], "quiet": false}
+{"t": "2026-12-26T12:27:39Z", "phase": "filter", "from": 300, "load": [13.78, 16.9], "quiet": false}
+{"t": "2026-12-26T12:28:46Z", "phase": "filter", "from": 400, "load": [16.9, 17.09], "quiet": false}
+{"t": "2026-12-26T12:29:52Z", "phase": "filter", "from": 500, "load": [17.09, 15.86], "quiet": false}
+{"t": "2026-12-26T12:30:58Z", "phase": "filter", "from": 600, "load": [15.86, 15.77], "quiet": false}
+{"t": "2026-12-26T12:32:04Z", "phase": "filter", "from": 700, "load": [15.77, 16.77], "quiet": false}
+{"t": "2026-12-26T12:33:10Z", "phase": "filter", "from": 800, "load": [16.77, 14.07], "quiet": false}
+{"t": "2026-12-26T12:34:17Z", "phase": "filter", "from": 900, "load": [14.07, 15.67], "quiet": false}
+{"t": "2026-12-26T12:34:47Z", "phase": "topk", "from": 0, "load": [16.9, 15.17], "quiet": false}
+{"t": "2026-12-26T12:34:55Z", "phase": "repeat", "from": 0, "load": [15.17, 13.96], "quiet": false}
+{"t": "2026-12-26T12:35:02Z", "phase": "repeat", "from": 100, "load": [13.96, 12.13], "quiet": false}
+{"t": "2026-12-26T12:35:10Z", "phase": "repeat", "from": 200, "load": [12.13, 11.15], "quiet": false}
+{"t": "2026-12-26T12:35:17Z", "phase": "repeat", "from": 300, "load": [11.15, 9.9], "quiet": false}
+{"t": "2026-12-26T12:35:25Z", "phase": "repeat", "from": 400, "load": [9.9, 10.47], "quiet": false}
+{"t": "2026-12-26T12:35:32Z", "phase": "repeat", "from": 500, "load": [10.47, 11.44], "quiet": false}
+{"t": "2026-12-26T12:35:40Z", "phase": "repeat", "from": 600, "load": [11.44, 13.17], "quiet": false}
+{"t": "2026-12-26T12:35:47Z", "phase": "repeat", "from": 700, "load": [13.17, 12.47], "quiet": false}
+{"t": "2026-12-26T12:35:55Z", "phase": "repeat", "from": 800, "load": [12.47, 11.63], "quiet": false}
+{"t": "2026-12-26T12:36:02Z", "phase": "repeat", "from": 900, "load": [11.63, 10.4], "quiet": false}
+{"t": "2026-12-26T13:00:03Z", "phase": "filter2", "from": 0, "load": [15.66, 16.49], "quiet": false}
+{"t": "2026-12-26T13:00:20Z", "phase": "filter2", "from": 100, "load": [16.49, 15.9], "quiet": false}
+{"t": "2026-12-26T13:00:37Z", "phase": "filter2", "from": 200, "load": [15.9, 18.67], "quiet": false}
+{"t": "2026-12-26T13:00:55Z", "phase": "filter2", "from": 300, "load": [18.67, 18.44], "quiet": false}
+{"t": "2026-12-26T13:01:12Z", "phase": "filter2", "from": 400, "load": [18.44, 16.28], "quiet": false}
+{"t": "2026-12-26T13:01:30Z", "phase": "filter2", "from": 500, "load": [16.28, 15.82], "quiet": false}
+{"t": "2026-12-26T13:01:47Z", "phase": "filter2", "from": 600, "load": [15.82, 16.34], "quiet": false}
+{"t": "2026-12-26T13:02:04Z", "phase": "filter2", "from": 700, "load": [16.34, 16.43], "quiet": false}
+{"t": "2026-12-26T13:02:21Z", "phase": "filter2", "from": 800, "load": [16.43, 15.68], "quiet": false}
+{"t": "2026-12-26T13:02:38Z", "phase": "filter2", "from": 900, "load": [15.68, 12.72], "quiet": false}

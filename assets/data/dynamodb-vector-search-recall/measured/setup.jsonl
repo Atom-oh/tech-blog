@@ -1,0 +1,11 @@
+{"t": "2026-12-26T10:00:31Z", "what": "s3 index", "dimension": 1024, "distanceMetric": "cosine", "dataType": "float32", "indexMode": "ENHANCED"}
+{"t": "2026-12-26T10:01:21Z", "what": "load 0-10000", "s3_s": 14.9, "ddb_s": 34.7, "ddb_wcu": 80000.0, "ddb_vector_write_bytes": 0.0, "unprocessed_rounds": 0}
+{"t": "2026-12-26T10:09:53Z", "what": "index all", "active_s": 512, "poll_s": 5}
+{"t": "2026-12-26T10:18:38Z", "what": "load 10000-100000", "s3_s": 131.6, "ddb_s": 315.1, "ddb_wcu": 450000.0, "ddb_vector_write_bytes": 371052774.0, "unprocessed_rounds": 0}
+{"t": "2026-12-26T10:19:34Z", "what": "verify", "expected": 100000, "ddb_count": 100000, "s3_count": 100000, "sample": 200, "ddb_value": 200, "s3_value": 200, "ddb_self": 200, "s3_self": 200, "max_distance_diff": {"ddb": 1.9375127224829924e-07, "s3": 0.0023217259049974626}}
+{"t": "2026-12-26T10:44:29Z", "what": "index by-grp", "active_s": 1494, "poll_s": 5}
+{"t": "2026-12-26T12:23:33Z", "what": "size", "table_bytes": 72692684, "items": 10000, "indexes": {"all": [0, 0], "by-grp": [0, 0]}}
+{"t": "2026-12-26T12:59:15Z", "what": "index all-late", "active_s": 993, "poll_s": 5}
+{"t": "2026-12-26T13:19:22Z", "what": "size", "table_bytes": 72692684, "items": 10000, "indexes": {"all": [0, 0], "by-grp": [0, 0], "all-late": [0, 0]}}
+{"t": "2026-12-26T15:04:08Z", "what": "size", "table_bytes": 446286509, "items": 100200, "indexes": {"all": [413098090, 100200], "by-grp-2": [0, 0], "by-grp": [412296490, 100200], "all-late": [413098090, 100200]}}
+{"t": "2026-12-26T15:28:10Z", "what": "size", "table_bytes": 446286509, "items": 100200, "indexes": {"all": [413098090, 100200], "by-grp-2": [0, 0], "by-grp": [412296490, 100200], "all-late": [413098090, 100200]}}

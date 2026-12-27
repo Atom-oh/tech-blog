@@ -1,0 +1,2146 @@
+{
+ "setup": [
+  {
+   "t": "2026-12-26T10:00:31Z",
+   "what": "s3 index",
+   "dimension": 1024,
+   "distanceMetric": "cosine",
+   "dataType": "float32",
+   "indexMode": "ENHANCED"
+  },
+  {
+   "t": "2026-12-26T10:01:21Z",
+   "what": "load 0-10000",
+   "s3_s": 14.9,
+   "ddb_s": 34.7,
+   "ddb_wcu": 80000.0,
+   "ddb_vector_write_bytes": 0.0,
+   "unprocessed_rounds": 0
+  },
+  {
+   "t": "2026-12-26T10:09:53Z",
+   "what": "index all",
+   "active_s": 512,
+   "poll_s": 5
+  },
+  {
+   "t": "2026-12-26T10:18:38Z",
+   "what": "load 10000-100000",
+   "s3_s": 131.6,
+   "ddb_s": 315.1,
+   "ddb_wcu": 450000.0,
+   "ddb_vector_write_bytes": 371052774.0,
+   "unprocessed_rounds": 0
+  },
+  {
+   "t": "2026-12-26T10:19:34Z",
+   "what": "verify",
+   "expected": 100000,
+   "ddb_count": 100000,
+   "s3_count": 100000,
+   "sample": 200,
+   "ddb_value": 200,
+   "s3_value": 200,
+   "ddb_self": 200,
+   "s3_self": 200,
+   "max_distance_diff": {
+    "ddb": 1.9375127224829924e-07,
+    "s3": 0.0023217259049974626
+   }
+  },
+  {
+   "t": "2026-12-26T10:44:29Z",
+   "what": "index by-grp",
+   "active_s": 1494,
+   "poll_s": 5
+  },
+  {
+   "t": "2026-12-26T12:23:33Z",
+   "what": "size",
+   "table_bytes": 72692684,
+   "items": 10000,
+   "indexes": {
+    "all": [
+     0,
+     0
+    ],
+    "by-grp": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "t": "2026-12-26T12:59:15Z",
+   "what": "index all-late",
+   "active_s": 993,
+   "poll_s": 5
+  },
+  {
+   "t": "2026-12-26T13:19:22Z",
+   "what": "size",
+   "table_bytes": 72692684,
+   "items": 10000,
+   "indexes": {
+    "all": [
+     0,
+     0
+    ],
+    "by-grp": [
+     0,
+     0
+    ],
+    "all-late": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "t": "2026-12-26T15:04:08Z",
+   "what": "size",
+   "table_bytes": 446286509,
+   "items": 100200,
+   "indexes": {
+    "all": [
+     413098090,
+     100200
+    ],
+    "by-grp-2": [
+     0,
+     0
+    ],
+    "by-grp": [
+     412296490,
+     100200
+    ],
+    "all-late": [
+     413098090,
+     100200
+    ]
+   }
+  },
+  {
+   "t": "2026-12-26T15:28:10Z",
+   "what": "size",
+   "table_bytes": 446286509,
+   "items": 100200,
+   "indexes": {
+    "all": [
+     413098090,
+     100200
+    ],
+    "by-grp-2": [
+     0,
+     0
+    ],
+    "by-grp": [
+     412296490,
+     100200
+    ],
+    "all-late": [
+     413098090,
+     100200
+    ]
+   }
+  }
+ ],
+ "pilot10k": {
+  "ddb": {
+   "n": 1000,
+   "errors": 0,
+   "recall": 1.0,
+   "recall_ci": [
+    1.0,
+    1.0
+   ],
+   "perfect_share": 1.0,
+   "hits_hist": {
+    "10": 1000
+   },
+   "returned": {
+    "10": 1000
+   },
+   "wrong_filter": 0,
+   "latency": {
+    "n": 1000,
+    "p50": 9.9,
+    "p99": 12.3,
+    "max": 14.1,
+    "p50_ci": [
+     9.9,
+     10.0
+    ],
+    "p99_ci": [
+     11.4,
+     12.7
+    ]
+   },
+   "latency_all_load": {
+    "n": 1000,
+    "p50": 9.9,
+    "p99": 12.3,
+    "max": 14.1,
+    "p50_ci": [
+     9.9,
+     10.0
+    ],
+    "p99_ci": [
+     11.4,
+     12.7
+    ]
+   },
+   "wire": {
+    "n": 1000,
+    "p50": 6.7,
+    "p99": 9.1,
+    "max": 10.6,
+    "p50_ci": [
+     6.6,
+     6.7
+    ],
+    "p99_ci": [
+     8.1,
+     9.3
+    ]
+   },
+   "bytes": {
+    "mean": 55275,
+    "min": 55266.0,
+    "median": 55275.0,
+    "max": 55284.0
+   },
+   "usd_per_million": 0.112
+  },
+  "s3": {
+   "n": 1000,
+   "errors": 0,
+   "recall": 0.9665,
+   "recall_ci": [
+    0.9621,
+    0.9707
+   ],
+   "perfect_share": 0.753,
+   "hits_hist": {
+    "5": 2,
+    "6": 5,
+    "7": 9,
+    "8": 47,
+    "9": 184,
+    "10": 753
+   },
+   "returned": {
+    "10": 1000
+   },
+   "wrong_filter": 0,
+   "latency": {
+    "n": 1000,
+    "p50": 62.5,
+    "p99": 104.0,
+    "max": 265.2,
+    "p50_ci": [
+     62.3,
+     63.0
+    ],
+    "p99_ci": [
+     67.5,
+     188.0
+    ]
+   },
+   "latency_all_load": {
+    "n": 1000,
+    "p50": 62.5,
+    "p99": 104.0,
+    "max": 265.2,
+    "p50_ci": [
+     62.3,
+     63.0
+    ],
+    "p99_ci": [
+     67.5,
+     188.0
+    ]
+   },
+   "wire": {
+    "n": 1000,
+    "p50": 61.3,
+    "p99": 102.7,
+    "max": 263.9,
+    "p50_ci": [
+     61.1,
+     61.7
+    ],
+    "p99_ci": [
+     66.2,
+     186.8
+    ]
+   }
+  },
+  "recall_diff": {
+   "mean": 0.0335,
+   "ci": [
+    0.0293,
+    0.0379
+   ],
+   "zero_inside": false
+  }
+ },
+ "main": {
+  "ddb": {
+   "n": 5000,
+   "errors": 0,
+   "recall": 0.99938,
+   "recall_ci": [
+    0.99914,
+    0.9996
+   ],
+   "perfect_share": 0.994,
+   "hits_hist": {
+    "8": 1,
+    "9": 29,
+    "10": 4970
+   },
+   "returned": {
+    "10": 5000
+   },
+   "wrong_filter": 0,
+   "latency": {
+    "n": 3200,
+    "p50": 11.4,
+    "p99": 16.4,
+    "max": 48.9,
+    "p50_ci": [
+     11.3,
+     11.4
+    ],
+    "p99_ci": [
+     13.9,
+     17.9
+    ]
+   },
+   "latency_all_load": {
+    "n": 5000,
+    "p50": 11.3,
+    "p99": 18.3,
+    "max": 49.6,
+    "p50_ci": [
+     11.3,
+     11.4
+    ],
+    "p99_ci": [
+     15.3,
+     22.8
+    ]
+   },
+   "wire": {
+    "n": 3200,
+    "p50": 8.1,
+    "p99": 13.0,
+    "max": 45.2,
+    "p50_ci": [
+     8.1,
+     8.2
+    ],
+    "p99_ci": [
+     10.6,
+     14.7
+    ]
+   },
+   "bytes": {
+    "mean": 68890,
+    "min": 68877.0,
+    "median": 68890.0,
+    "max": 68903.0
+   },
+   "usd_per_million": 0.139,
+   "misses": {
+    "questions_with_miss": 30,
+    "wrong_items": 31,
+    "true_first_missing": 1,
+    "true_rank_of_wrong": {
+     "p50": 11.0,
+     "p90": 11.0,
+     "max": 12.0
+    },
+    "share_rank_11_20": 1.0,
+    "distance_beyond_10th": {
+     "p50": 0.00057,
+     "p90": 0.00257,
+     "max": 0.00628
+    }
+   }
+  },
+  "s3": {
+   "n": 5000,
+   "errors": 0,
+   "recall": 0.96774,
+   "recall_ci": [
+    0.9659,
+    0.96954
+   ],
+   "perfect_share": 0.753,
+   "hits_hist": {
+    "4": 2,
+    "5": 6,
+    "6": 17,
+    "7": 56,
+    "8": 181,
+    "9": 973,
+    "10": 3765
+   },
+   "returned": {
+    "10": 5000
+   },
+   "wrong_filter": 0,
+   "latency": {
+    "n": 3200,
+    "p50": 62.0,
+    "p99": 68.3,
+    "max": 166.4,
+    "p50_ci": [
+     61.8,
+     62.2
+    ],
+    "p99_ci": [
+     67.6,
+     73.6
+    ]
+   },
+   "latency_all_load": {
+    "n": 5000,
+    "p50": 62.0,
+    "p99": 68.3,
+    "max": 302.5,
+    "p50_ci": [
+     61.9,
+     62.2
+    ],
+    "p99_ci": [
+     67.6,
+     73.3
+    ]
+   },
+   "wire": {
+    "n": 3200,
+    "p50": 60.8,
+    "p99": 67.0,
+    "max": 165.2,
+    "p50_ci": [
+     60.5,
+     61.0
+    ],
+    "p99_ci": [
+     66.3,
+     72.4
+    ]
+   },
+   "misses": {
+    "questions_with_miss": 1235,
+    "wrong_items": 1613,
+    "true_first_missing": 83,
+    "true_rank_of_wrong": {
+     "p50": 11.0,
+     "p90": 13.0,
+     "max": 20.0
+    },
+    "share_rank_11_20": 1.0,
+    "distance_beyond_10th": {
+     "p50": 0.00162,
+     "p90": 0.00678,
+     "max": 0.01753
+    }
+   }
+  },
+  "recall_diff": {
+   "mean": 0.03164,
+   "ci": [
+    0.02982,
+    0.03346
+   ],
+   "zero_inside": false
+  }
+ },
+ "repeat": {
+  "ddb": {
+   "n": 1000,
+   "errors": 0,
+   "recall": 0.999,
+   "recall_ci": [
+    0.9983,
+    0.9996
+   ],
+   "perfect_share": 0.99,
+   "hits_hist": {
+    "9": 10,
+    "10": 990
+   },
+   "returned": {
+    "10": 1000
+   },
+   "wrong_filter": 0,
+   "latency": {
+    "n": 0,
+    "note": "부하가 낮은 묶음이 모자람"
+   },
+   "latency_all_load": {
+    "n": 1000,
+    "p50": 11.6,
+    "p99": 13.5,
+    "max": 14.5,
+    "p50_ci": [
+     11.6,
+     11.7
+    ],
+    "p99_ci": [
+     13.1,
+     13.6
+    ]
+   },
+   "wire": {
+    "n": 0,
+    "note": "부하가 낮은 묶음이 모자람"
+   },
+   "bytes": {
+    "mean": 68889,
+    "min": 68878.0,
+    "median": 68890.0,
+    "max": 68900.0
+   },
+   "usd_per_million": 0.139
+  },
+  "s3": {
+   "n": 1000,
+   "errors": 0,
+   "recall": 0.9676,
+   "recall_ci": [
+    0.9629,
+    0.9721
+   ],
+   "perfect_share": 0.773,
+   "hits_hist": {
+    "4": 1,
+    "5": 3,
+    "6": 8,
+    "7": 11,
+    "8": 34,
+    "9": 170,
+    "10": 773
+   },
+   "returned": {
+    "10": 1000
+   },
+   "wrong_filter": 0,
+   "latency": {
+    "n": 0,
+    "note": "부하가 낮은 묶음이 모자람"
+   },
+   "latency_all_load": {
+    "n": 1000,
+    "p50": 61.6,
+    "p99": 67.0,
+    "max": 144.6,
+    "p50_ci": [
+     61.2,
+     61.9
+    ],
+    "p99_ci": [
+     67.0,
+     67.5
+    ]
+   },
+   "wire": {
+    "n": 0,
+    "note": "부하가 낮은 묶음이 모자람"
+   }
+  },
+  "recall_diff": {
+   "mean": 0.0314,
+   "ci": [
+    0.027,
+    0.036
+   ],
+   "zero_inside": false
+  },
+  "same_answer": {
+   "ddb": 999,
+   "s3": 1000
+  }
+ },
+ "question": {
+  "ddb": {
+   "n": 799,
+   "errors": 0,
+   "recall": 0.99612,
+   "recall_ci": [
+    0.99449,
+    0.99762
+   ],
+   "perfect_share": 0.96746,
+   "hits_hist": {
+    "7": 1,
+    "8": 3,
+    "9": 22,
+    "10": 773
+   },
+   "returned": {
+    "10": 799
+   },
+   "wrong_filter": 0,
+   "latency": {
+    "n": 0,
+    "note": "부하가 낮은 묶음이 모자람"
+   },
+   "latency_all_load": {
+    "n": 799,
+    "p50": 11.3,
+    "p99": 21.6,
+    "max": 31.4,
+    "p50_ci": [
+     11.2,
+     11.5
+    ],
+    "p99_ci": [
+     15.1,
+     22.2
+    ]
+   },
+   "wire": {
+    "n": 0,
+    "note": "부하가 낮은 묶음이 모자람"
+   },
+   "bytes": {
+    "mean": 68889,
+    "min": 68876.0,
+    "median": 68889.0,
+    "max": 68899.0
+   },
+   "usd_per_million": 0.139,
+   "misses": {
+    "questions_with_miss": 26,
+    "wrong_items": 31,
+    "true_first_missing": 0,
+    "true_rank_of_wrong": {
+     "p50": 11.0,
+     "p90": 12.0,
+     "max": 13.0
+    },
+    "share_rank_11_20": 1.0,
+    "distance_beyond_10th": {
+     "p50": 0.00124,
+     "p90": 0.00388,
+     "max": 0.00813
+    }
+   }
+  },
+  "s3": {
+   "n": 799,
+   "errors": 0,
+   "recall": 0.94593,
+   "recall_ci": [
+    0.93942,
+    0.95219
+   ],
+   "perfect_share": 0.6383,
+   "hits_hist": {
+    "3": 2,
+    "5": 3,
+    "6": 8,
+    "7": 20,
+    "8": 55,
+    "9": 201,
+    "10": 510
+   },
+   "returned": {
+    "10": 799
+   },
+   "wrong_filter": 0,
+   "latency": {
+    "n": 0,
+    "note": "부하가 낮은 묶음이 모자람"
+   },
+   "latency_all_load": {
+    "n": 799,
+    "p50": 61.9,
+    "p99": 73.2,
+    "max": 171.8,
+    "p50_ci": [
+     61.5,
+     62.4
+    ],
+    "p99_ci": [
+     67.3,
+     75.2
+    ]
+   },
+   "wire": {
+    "n": 0,
+    "note": "부하가 낮은 묶음이 모자람"
+   },
+   "misses": {
+    "questions_with_miss": 289,
+    "wrong_items": 432,
+    "true_first_missing": 28,
+    "true_rank_of_wrong": {
+     "p50": 11.0,
+     "p90": 14.0,
+     "max": 23.0
+    },
+    "share_rank_11_20": 0.9931,
+    "distance_beyond_10th": {
+     "p50": 0.00223,
+     "p90": 0.00786,
+     "max": 0.02887
+    }
+   }
+  },
+  "recall_diff": {
+   "mean": 0.05019,
+   "ci": [
+    0.0438,
+    0.0567
+   ],
+   "zero_inside": false
+  }
+ },
+ "filter": {
+  "g5": {
+   "inline-g5": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 0.2088,
+    "recall_ci": [
+     0.2062,
+     0.2116
+    ],
+    "perfect_share": 0.0,
+    "hits_hist": {
+     "1": 958,
+     "2": 40,
+     "3": 2
+    },
+    "returned": {
+     "1": 958,
+     "2": 40,
+     "3": 2
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 9.3,
+     "p99": 13.0,
+     "max": 42.5,
+     "p50_ci": [
+      9.2,
+      9.3
+     ],
+     "p99_ci": [
+      11.2,
+      15.9
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "bytes": {
+     "mean": 68120,
+     "min": 68116.0,
+     "median": 68116.0,
+     "max": 68284.0
+    },
+    "usd_per_million": 0.138
+   },
+   "s3-g5": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 1.0,
+    "recall_ci": [
+     1.0,
+     1.0
+    ],
+    "perfect_share": 1.0,
+    "hits_hist": {
+     "5": 1000
+    },
+    "returned": {
+     "5": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 61.1,
+     "p99": 66.6,
+     "max": 194.6,
+     "p50_ci": [
+      60.8,
+      61.4
+     ],
+     "p99_ci": [
+      66.1,
+      67.3
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    }
+   },
+   "recall_diff": {
+    "mean": -0.7912,
+    "ci": [
+     -0.7938,
+     -0.7884
+    ],
+    "zero_inside": false
+   },
+   "hash-g5": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 1.0,
+    "recall_ci": [
+     1.0,
+     1.0
+    ],
+    "perfect_share": 1.0,
+    "hits_hist": {
+     "5": 1000
+    },
+    "returned": {
+     "5": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 8.3,
+     "p99": 10.2,
+     "max": 13.3,
+     "p50_ci": [
+      8.2,
+      8.4
+     ],
+     "p99_ci": [
+      9.6,
+      10.9
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "bytes": {
+     "mean": 25150,
+     "min": 25150.0,
+     "median": 25150.0,
+     "max": 25150.0
+    },
+    "usd_per_million": 0.051
+   },
+   "recall_diff_hash": {
+    "mean": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "zero_inside": true
+   }
+  },
+  "g100": {
+   "inline-g100": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 0.1566,
+    "recall_ci": [
+     0.149,
+     0.1641
+    ],
+    "perfect_share": 0.0,
+    "hits_hist": {
+     "0": 206,
+     "1": 329,
+     "2": 251,
+     "3": 149,
+     "4": 43,
+     "5": 16,
+     "6": 6
+    },
+    "returned": {
+     "4": 148,
+     "5": 187,
+     "6": 197,
+     "7": 114,
+     "8": 88,
+     "9": 50,
+     "10": 216
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 9.6,
+     "p99": 12.0,
+     "max": 29.0,
+     "p50_ci": [
+      9.5,
+      9.7
+     ],
+     "p99_ci": [
+      11.3,
+      16.6
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "bytes": {
+     "mean": 68617,
+     "min": 68375.0,
+     "median": 68547.0,
+     "max": 68894.0
+    },
+    "usd_per_million": 0.139
+   },
+   "s3-g100": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 0.7919,
+    "recall_ci": [
+     0.7828,
+     0.8008
+    ],
+    "perfect_share": 0.132,
+    "hits_hist": {
+     "4": 12,
+     "5": 47,
+     "6": 103,
+     "7": 200,
+     "8": 256,
+     "9": 250,
+     "10": 132
+    },
+    "returned": {
+     "10": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 61.0,
+     "p99": 66.5,
+     "max": 123.0,
+     "p50_ci": [
+      60.7,
+      61.4
+     ],
+     "p99_ci": [
+      66.3,
+      66.9
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    }
+   },
+   "recall_diff": {
+    "mean": -0.6353,
+    "ci": [
+     -0.6458,
+     -0.6248
+    ],
+    "zero_inside": false
+   },
+   "hash-g100": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 1.0,
+    "recall_ci": [
+     1.0,
+     1.0
+    ],
+    "perfect_share": 1.0,
+    "hits_hist": {
+     "10": 1000
+    },
+    "returned": {
+     "10": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 9.0,
+     "p99": 10.9,
+     "max": 17.9,
+     "p50_ci": [
+      8.9,
+      9.0
+     ],
+     "p99_ci": [
+      10.0,
+      12.4
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "bytes": {
+     "mean": 28021,
+     "min": 28015.0,
+     "median": 28021.0,
+     "max": 28026.0
+    },
+    "usd_per_million": 0.057
+   },
+   "recall_diff_hash": {
+    "mean": 0.2081,
+    "ci": [
+     0.1992,
+     0.2172
+    ],
+    "zero_inside": false
+   }
+  },
+  "g1k": {
+   "inline-g1k": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 0.9675,
+    "recall_ci": [
+     0.9625,
+     0.972
+    ],
+    "perfect_share": 0.787,
+    "hits_hist": {
+     "4": 1,
+     "5": 4,
+     "6": 5,
+     "7": 21,
+     "8": 34,
+     "9": 148,
+     "10": 787
+    },
+    "returned": {
+     "10": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 38.7,
+     "p99": 62.3,
+     "max": 76.2,
+     "p50_ci": [
+      38.4,
+      39.1
+     ],
+     "p99_ci": [
+      50.2,
+      66.8
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "bytes": {
+     "mean": 68880,
+     "min": 68870.0,
+     "median": 68880.0,
+     "max": 68885.0
+    },
+    "usd_per_million": 0.139
+   },
+   "s3-g1k": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 0.8879,
+    "recall_ci": [
+     0.8807,
+     0.895
+    ],
+    "perfect_share": 0.376,
+    "hits_hist": {
+     "4": 2,
+     "5": 9,
+     "6": 26,
+     "7": 88,
+     "8": 197,
+     "9": 302,
+     "10": 376
+    },
+    "returned": {
+     "10": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 61.3,
+     "p99": 66.8,
+     "max": 238.6,
+     "p50_ci": [
+      60.9,
+      61.5
+     ],
+     "p99_ci": [
+      66.7,
+      80.9
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    }
+   },
+   "recall_diff": {
+    "mean": 0.0796,
+    "ci": [
+     0.071,
+     0.0882
+    ],
+    "zero_inside": false
+   },
+   "hash-g1k": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 1.0,
+    "recall_ci": [
+     1.0,
+     1.0
+    ],
+    "perfect_share": 1.0,
+    "hits_hist": {
+     "10": 1000
+    },
+    "returned": {
+     "10": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 10.8,
+     "p99": 13.0,
+     "max": 15.2,
+     "p50_ci": [
+      10.7,
+      10.9
+     ],
+     "p99_ci": [
+      12.1,
+      13.9
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "bytes": {
+     "mean": 41616,
+     "min": 41606.0,
+     "median": 41616.0,
+     "max": 41621.0
+    },
+    "usd_per_million": 0.084
+   },
+   "recall_diff_hash": {
+    "mean": 0.1121,
+    "ci": [
+     0.105,
+     0.1193
+    ],
+    "zero_inside": false
+   }
+  },
+  "g10k": {
+   "inline-g10k": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 1.0,
+    "recall_ci": [
+     1.0,
+     1.0
+    ],
+    "perfect_share": 1.0,
+    "hits_hist": {
+     "10": 1000
+    },
+    "returned": {
+     "10": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 37.5,
+     "p99": 58.0,
+     "max": 75.8,
+     "p50_ci": [
+      37.2,
+      37.9
+     ],
+     "p99_ci": [
+      48.4,
+      64.1
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "bytes": {
+     "mean": 68890,
+     "min": 68880.0,
+     "median": 68890.0,
+     "max": 68897.0
+    },
+    "usd_per_million": 0.139
+   },
+   "s3-g10k": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 0.9457,
+    "recall_ci": [
+     0.9403,
+     0.9509
+    ],
+    "perfect_share": 0.646,
+    "hits_hist": {
+     "5": 3,
+     "6": 9,
+     "7": 32,
+     "8": 86,
+     "9": 224,
+     "10": 646
+    },
+    "returned": {
+     "10": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 61.0,
+     "p99": 70.1,
+     "max": 169.4,
+     "p50_ci": [
+      60.7,
+      61.2
+     ],
+     "p99_ci": [
+      66.5,
+      94.8
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    }
+   },
+   "recall_diff": {
+    "mean": 0.0543,
+    "ci": [
+     0.0491,
+     0.0597
+    ],
+    "zero_inside": false
+   },
+   "hash-g10k": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 0.9998,
+    "recall_ci": [
+     0.9995,
+     1.0
+    ],
+    "perfect_share": 0.998,
+    "hits_hist": {
+     "9": 2,
+     "10": 998
+    },
+    "returned": {
+     "10": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 13.1,
+     "p99": 15.8,
+     "max": 32.4,
+     "p50_ci": [
+      13.0,
+      13.2
+     ],
+     "p99_ci": [
+      14.6,
+      16.9
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "bytes": {
+     "mean": 53874,
+     "min": 53864.0,
+     "median": 53874.0,
+     "max": 53881.0
+    },
+    "usd_per_million": 0.109
+   },
+   "recall_diff_hash": {
+    "mean": 0.0541,
+    "ci": [
+     0.0489,
+     0.0595
+    ],
+    "zero_inside": false
+   }
+  },
+  "g50k": {
+   "inline-g50k": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 0.9999,
+    "recall_ci": [
+     0.9997,
+     1.0
+    ],
+    "perfect_share": 0.999,
+    "hits_hist": {
+     "9": 1,
+     "10": 999
+    },
+    "returned": {
+     "10": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 23.1,
+     "p99": 30.1,
+     "max": 36.9,
+     "p50_ci": [
+      23.0,
+      23.4
+     ],
+     "p99_ci": [
+      26.5,
+      32.6
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "bytes": {
+     "mean": 68890,
+     "min": 68877.0,
+     "median": 68890.0,
+     "max": 68900.0
+    },
+    "usd_per_million": 0.139
+   },
+   "s3-g50k": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 0.9614,
+    "recall_ci": [
+     0.9567,
+     0.9659
+    ],
+    "perfect_share": 0.73,
+    "hits_hist": {
+     "5": 1,
+     "6": 6,
+     "7": 20,
+     "8": 54,
+     "9": 189,
+     "10": 730
+    },
+    "returned": {
+     "10": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 61.2,
+     "p99": 67.0,
+     "max": 143.8,
+     "p50_ci": [
+      60.9,
+      61.6
+     ],
+     "p99_ci": [
+      66.6,
+      69.1
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    }
+   },
+   "recall_diff": {
+    "mean": 0.0385,
+    "ci": [
+     0.034,
+     0.0432
+    ],
+    "zero_inside": false
+   },
+   "hash-g50k": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 0.9977,
+    "recall_ci": [
+     0.9967,
+     0.9986
+    ],
+    "perfect_share": 0.978,
+    "hits_hist": {
+     "8": 1,
+     "9": 21,
+     "10": 978
+    },
+    "returned": {
+     "10": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 15.5,
+     "p99": 19.7,
+     "max": 43.0,
+     "p50_ci": [
+      15.4,
+      15.6
+     ],
+     "p99_ci": [
+      17.2,
+      30.5
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "bytes": {
+     "mean": 64744,
+     "min": 64731.0,
+     "median": 64744.0,
+     "max": 64754.0
+    },
+    "usd_per_million": 0.131
+   },
+   "recall_diff_hash": {
+    "mean": 0.0363,
+    "ci": [
+     0.0319,
+     0.041
+    ],
+    "zero_inside": false
+   }
+  },
+  "far": {
+   "inline-far": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 0.4942,
+    "recall_ci": [
+     0.4742,
+     0.514
+    ],
+    "perfect_share": 0.119,
+    "hits_hist": {
+     "0": 133,
+     "1": 50,
+     "2": 78,
+     "3": 98,
+     "4": 107,
+     "5": 95,
+     "6": 86,
+     "7": 98,
+     "8": 77,
+     "9": 59,
+     "10": 119
+    },
+    "returned": {
+     "0": 35,
+     "1": 24,
+     "2": 16,
+     "3": 4,
+     "4": 5,
+     "5": 4,
+     "6": 5,
+     "7": 3,
+     "8": 5,
+     "9": 2,
+     "10": 897
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 26.4,
+     "p99": 45.4,
+     "max": 60.5,
+     "p50_ci": [
+      26.1,
+      26.7
+     ],
+     "p99_ci": [
+      37.2,
+      53.6
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "bytes": {
+     "mean": 68821,
+     "min": 68033.0,
+     "median": 68890.0,
+     "max": 68901.0
+    },
+    "usd_per_million": 0.139
+   },
+   "s3-far": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 0.6343,
+    "recall_ci": [
+     0.6196,
+     0.6487
+    ],
+    "perfect_share": 0.09,
+    "hits_hist": {
+     "0": 3,
+     "1": 17,
+     "2": 51,
+     "3": 70,
+     "4": 100,
+     "5": 112,
+     "6": 152,
+     "7": 125,
+     "8": 153,
+     "9": 127,
+     "10": 90
+    },
+    "returned": {
+     "10": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 61.1,
+     "p99": 73.8,
+     "max": 159.4,
+     "p50_ci": [
+      61.0,
+      61.3
+     ],
+     "p99_ci": [
+      66.5,
+      84.4
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    }
+   },
+   "recall_diff": {
+    "mean": -0.1401,
+    "ci": [
+     -0.163,
+     -0.1175
+    ],
+    "zero_inside": false
+   }
+  },
+  "near": {
+   "inline-near": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 0.9761,
+    "recall_ci": [
+     0.9703,
+     0.9815
+    ],
+    "perfect_share": 0.915,
+    "hits_hist": {
+     "3": 1,
+     "4": 4,
+     "5": 10,
+     "6": 8,
+     "7": 21,
+     "8": 22,
+     "9": 19,
+     "10": 915
+    },
+    "returned": {
+     "10": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 30.2,
+     "p99": 46.8,
+     "max": 59.5,
+     "p50_ci": [
+      29.9,
+      30.7
+     ],
+     "p99_ci": [
+      41.5,
+      49.8
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "bytes": {
+     "mean": 68889,
+     "min": 68877.0,
+     "median": 68890.0,
+     "max": 68900.0
+    },
+    "usd_per_million": 0.139
+   },
+   "s3-near": {
+    "n": 1000,
+    "errors": 0,
+    "recall": 0.9691,
+    "recall_ci": [
+     0.9649,
+     0.9732
+    ],
+    "perfect_share": 0.766,
+    "hits_hist": {
+     "4": 1,
+     "5": 1,
+     "6": 5,
+     "7": 12,
+     "8": 27,
+     "9": 188,
+     "10": 766
+    },
+    "returned": {
+     "10": 1000
+    },
+    "wrong_filter": 0,
+    "latency": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    },
+    "latency_all_load": {
+     "n": 1000,
+     "p50": 61.2,
+     "p99": 66.5,
+     "max": 153.8,
+     "p50_ci": [
+      61.0,
+      61.4
+     ],
+     "p99_ci": [
+      66.3,
+      67.6
+     ]
+    },
+    "wire": {
+     "n": 0,
+     "note": "부하가 낮은 묶음이 모자람"
+    }
+   },
+   "recall_diff": {
+    "mean": 0.007,
+    "ci": [
+     0.0002,
+     0.0137
+    ],
+    "zero_inside": false
+   }
+  }
+ },
+ "topk_bytes": {
+  "1": 68119,
+  "10": 68889,
+  "50": 72315,
+  "100": 76598
+ },
+ "s3_wider_net": {
+  "10": 0.965,
+  "50": 0.975,
+  "100": 0.975
+ },
+ "filter2": {
+  "late-g5": {
+   "n": 1000,
+   "recall": 0.0116,
+   "recall_ci": [
+    0.0088,
+    0.0146
+   ],
+   "returned_mean": 0.06,
+   "returned_min": 0,
+   "wrong_filter": 0,
+   "errors": 0
+  },
+  "k100-g5": {
+   "n": 1000,
+   "recall": 0.21,
+   "recall_ci": [
+    0.2074,
+    0.2128
+   ],
+   "returned_mean": 1.05,
+   "returned_min": 1,
+   "wrong_filter": 0,
+   "errors": 0
+  },
+  "late-g100": {
+   "n": 1000,
+   "recall": 0.1331,
+   "recall_ci": [
+    0.1257,
+    0.1406
+   ],
+   "returned_mean": 4.58,
+   "returned_min": 1,
+   "wrong_filter": 0,
+   "errors": 0
+  },
+  "k100-g100": {
+   "n": 1000,
+   "recall": 0.1536,
+   "recall_ci": [
+    0.1457,
+    0.1613
+   ],
+   "returned_mean": 7.39,
+   "returned_min": 4,
+   "wrong_filter": 0,
+   "errors": 0
+  },
+  "late-g1k": {
+   "n": 1000,
+   "recall": 0.9686,
+   "recall_ci": [
+    0.9642,
+    0.9726
+   ],
+   "returned_mean": 10.0,
+   "returned_min": 10,
+   "wrong_filter": 0,
+   "errors": 0
+  },
+  "k100-g1k": {
+   "n": 1000,
+   "recall": 0.9698,
+   "recall_ci": [
+    0.9652,
+    0.9742
+   ],
+   "returned_mean": 100.0,
+   "returned_min": 100,
+   "wrong_filter": 0,
+   "errors": 0
+  },
+  "late-far": {
+   "n": 995,
+   "recall": 0.49749,
+   "recall_ci": [
+    0.47698,
+    0.51779
+   ],
+   "returned_mean": 9.84,
+   "returned_min": 3,
+   "wrong_filter": 0,
+   "errors": 0
+  },
+  "k100-far": {
+   "n": 995,
+   "recall": 0.50111,
+   "recall_ci": [
+    0.4808,
+    0.52121
+   ],
+   "returned_mean": 77.91,
+   "returned_min": 0,
+   "wrong_filter": 0,
+   "errors": 0
+  }
+ },
+ "tcp_ms_median": {
+  "search-dynamodb.ap-northeast-2.api.aws": 3.42,
+  "dynamodb.ap-northeast-2.amazonaws.com": 3.58,
+  "s3vectors.ap-northeast-2.api.aws": 3.29
+ },
+ "cold": {
+  "ddb-idle0": {
+   "rounds": 20,
+   "first": {
+    "median": 37.56999999999999,
+    "max": 46.84
+   },
+   "later": {
+    "median": 10.65,
+    "max": 23.82
+   }
+  },
+  "s3-idle0": {
+   "rounds": 20,
+   "first": {
+    "median": 73.51,
+    "max": 80.22
+   },
+   "later": {
+    "median": 62.11,
+    "max": 69.09
+   }
+  },
+  "ddb-idle600": {
+   "rounds": 12,
+   "first": {
+    "median": 54.870000000000005,
+    "max": 79.46
+   },
+   "later": {
+    "median": 14.835,
+    "max": 45.34
+   }
+  },
+  "s3-idle600": {
+   "rounds": 12,
+   "first": {
+    "median": 78.44,
+    "max": 143.48
+   },
+   "later": {
+    "median": 62.92,
+    "max": 143.25
+   }
+  }
+ },
+ "fresh": {
+  "ddb": {
+   "n": 200,
+   "seen_on_first_search": 197,
+   "not_seen_120s": 0,
+   "visible_by_ms": {
+    "p50": 12.2,
+    "p90": 13.92,
+    "p99": 24.76,
+    "max": 42.37
+   },
+   "still_missing_ms_max": 0,
+   "poll_interval_ms_median": 12.0,
+   "write_ms_median": 12.6,
+   "write_start_to_visible_ms": {
+    "p50": 25.1,
+    "p99": 37.6
+   }
+  },
+  "s3": {
+   "n": 200,
+   "seen_on_first_search": 200,
+   "not_seen_120s": 0,
+   "visible_by_ms": {
+    "p50": 62.86,
+    "p90": 66.97,
+    "p99": 95.81,
+    "max": 103.13
+   },
+   "still_missing_ms_max": 0,
+   "poll_interval_ms_median": 62.8,
+   "write_ms_median": 176.055,
+   "write_start_to_visible_ms": {
+    "p50": 238.6,
+    "p99": 307.4
+   }
+  }
+ },
+ "blocks": {
+  "pilot10k": {
+   "blocks": 10,
+   "quiet": 10,
+   "load_max": 4.28
+  },
+  "main": {
+   "blocks": 50,
+   "quiet": 32,
+   "load_max": 19.8
+  },
+  "question": {
+   "blocks": 8,
+   "quiet": 0,
+   "load_max": 14.54
+  },
+  "filter": {
+   "blocks": 10,
+   "quiet": 0,
+   "load_max": 17.09
+  },
+  "topk": {
+   "blocks": 1,
+   "quiet": 0,
+   "load_max": 16.9
+  },
+  "repeat": {
+   "blocks": 10,
+   "quiet": 0,
+   "load_max": 15.17
+  },
+  "filter2": {
+   "blocks": 10,
+   "quiet": 0,
+   "load_max": 18.67
+  }
+ },
+ "cost": {
+  "prices_seoul": {
+   "ddb_search_gb": 0.00217,
+   "ddb_vwrite_gb": 0.56576,
+   "ddb_wru": 6.8e-07,
+   "ddb_storage_gb": 0.27075,
+   "ddb_rru": 1.355e-07,
+   "ddb_ia_search_gb": 0.00273,
+   "ddb_ia_storage_gb": 0.1083,
+   "s3_request": 2.7e-06,
+   "s3_gb_t1": 4.278e-06,
+   "s3_gb_t2": 2.139e-06,
+   "s3_gb_t3": 4.28e-07,
+   "s3_put_gb": 0.219,
+   "s3_storage_gb": 0.066
+  },
+  "s3_avg_vector_bytes": 4117.7,
+  "s3_usd_per_million_queries_calculated": {
+   "10000": 2.86,
+   "100000": 4.34,
+   "1000000": 11.72,
+   "10000000": 85.55,
+   "100000000": 233.27
+  },
+  "ddb_bytes_points": [
+   [
+    1000,
+    41616
+   ],
+   [
+    10000,
+    53874
+   ],
+   [
+    50000,
+    64744
+   ],
+   [
+    100000,
+    68890
+   ]
+  ],
+  "ddb_fit": {
+   "per_10x_bytes": 13730,
+   "intercept": -37,
+   "residual_max": 1008
+  },
+  "ddb_usd_per_million_queries_estimated": {
+   "1000000": 0.17,
+   "10000000": 0.19,
+   "100000000": 0.22
+  },
+  "scale": {
+   "100000": {
+    "ddb_storage_month": 0.208,
+    "of_which_index": 0.104,
+    "s3_storage_month": 0.025,
+    "ddb_per_million_queries": 0.139,
+    "s3_per_million_queries": 4.341,
+    "break_even_queries_per_month": 43572,
+    "ddb_storage_month_data_first": 0.287,
+    "break_even_data_first": 62340,
+    "break_even_index_only": 18717,
+    "total_month": {
+     "10000": [
+      0.21,
+      0.07
+     ],
+     "100000": [
+      0.22,
+      0.46
+     ],
+     "1000000": [
+      0.35,
+      4.37
+     ],
+     "10000000": [
+      1.6,
+      43.43
+     ]
+    }
+   },
+   "1000000": {
+    "ddb_storage_month": 2.084,
+    "of_which_index": 1.04,
+    "s3_storage_month": 0.253,
+    "ddb_per_million_queries": 0.166,
+    "s3_per_million_queries": 11.723,
+    "break_even_queries_per_month": 158424,
+    "ddb_storage_month_data_first": 2.873,
+    "break_even_data_first": 226661,
+    "break_even_index_only": 68054,
+    "total_month": {
+     "10000": [
+      2.09,
+      0.37
+     ],
+     "100000": [
+      2.1,
+      1.43
+     ],
+     "1000000": [
+      2.25,
+      11.98
+     ],
+     "10000000": [
+      3.75,
+      117.49
+     ]
+    }
+   },
+   "10000000": {
+    "ddb_storage_month": 20.84,
+    "of_which_index": 10.396,
+    "s3_storage_month": 2.531,
+    "ddb_per_million_queries": 0.194,
+    "s3_per_million_queries": 85.549,
+    "break_even_queries_per_month": 214500,
+    "ddb_storage_month_data_first": 28.726,
+    "break_even_data_first": 306890,
+    "break_even_index_only": 92142,
+    "total_month": {
+     "10000": [
+      20.84,
+      3.39
+     ],
+     "100000": [
+      20.86,
+      11.09
+     ],
+     "1000000": [
+      21.03,
+      88.08
+     ],
+     "10000000": [
+      22.78,
+      858.03
+     ]
+    }
+   }
+  },
+  "break_even_standard_ia": {
+   "100000": [
+    13933,
+    21505,
+    3906
+   ],
+   "1000000": [
+    50416,
+    77813,
+    14133
+   ],
+   "10000000": [
+    68048,
+    105026,
+    19076
+   ]
+  },
+  "break_even_10k_per_customer": {
+   "1000000": [
+    664520,
+    950744,
+    285456
+   ]
+  },
+  "write_per_million_vectors": {
+   "ddb_index_first": 5.57,
+   "ddb_load_then_backfill": 5.44,
+   "s3": 0.84,
+   "s3_one_by_one": 26.73
+  },
+  "bytes_per_vector": {
+   "ddb_table": 4142,
+   "ddb_table_before_index": 7269,
+   "ddb_index_write": 4123,
+   "s3": 4118
+  }
+ }
+}
