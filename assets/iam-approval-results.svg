@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>같은 변경 36개를 방법별로 판정한 결과</title><desc>ValidatePolicy만: 놓침(잘못 승인) 19, 검사할 수 없음 0, 잘못 막음 0, 검토와 거절이 바뀜 3, 맞음 14. CheckAccessNotGranted: 놓침(잘못 승인) 14, 검사할 수 없음 0, 잘못 막음 3, 검토와 거절이 바뀜 1, 맞음 18. CheckNoPublicAccess: 놓침(잘못 승인) 2, 검사할 수 없음 29, 잘못 막음 0, 검토와 거절이 바뀜 0, 맞음 5. CheckNoNewAccess, 저위험 기준: 놓침(잘못 승인) 4, 검사할 수 없음 0, 잘못 막음 1, 검토와 거절이 바뀜 11, 맞음 20. CheckNoNewAccess, 현재 기준: 놓침(잘못 승인) 1, 검사할 수 없음 0, 잘못 막음 6, 검토와 거절이 바뀜 11, 맞음 18. 다섯 검사 조합: 놓침(잘못 승인) 2, 검사할 수 없음 0, 잘못 막음 2, 검토와 거절이 바뀜 1, 맞음 31.</desc><rect width="960" height="520" rx="16" fill="#faf9f6"/>
 <text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">같은 변경 36개를 방법별로 판정한 결과</text>
-<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">빨간 칸이 위험한 칸. 사람이나 거절로 가야 할 변경이 자동 승인됨</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">빨간 칸이 위험한 칸. 사람 검토나 거절로 가야 할 변경이 자동 승인됨</text>
 <rect x="28" y="86" width="16" height="16" fill="#a03c1c"/>
 <text x="51.0" y="100.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">놓침(잘못 승인)</text>
 <rect x="203" y="86" width="16" height="16" fill="#c9c6ba"/>

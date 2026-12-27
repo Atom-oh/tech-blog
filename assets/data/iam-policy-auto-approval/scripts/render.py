@@ -101,7 +101,7 @@ def bar(m, x, y, w, h, size):
     return r
 
 
-b = [t(28, 42, T2, 22, INK, "bold"), t(28, 68, "빨간 칸이 위험한 칸. 사람이나 거절로 가야 할 변경이 자동 승인됨", 16, MUTED)]
+b = [t(28, 42, T2, 22, INK, "bold"), t(28, 68, "빨간 칸이 위험한 칸. 사람 검토나 거절로 가야 할 변경이 자동 승인됨", 16, MUTED)]
 x = 28
 for g, label, fill, _ in GRADE:
     b += [f'<rect x="{x}" y="86" width="16" height="16" fill="{fill}"/>', t(x + 23, 100, label, 15)]
