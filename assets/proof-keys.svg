@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 476" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>시험이 보는 입력과 증명이 다루는 입력</title><desc>칸 하나가 입력 하나인 원리 그림. 왼쪽은 시험이다. 실행한 입력만 확인하므로, 실행하지 않은 입력 하나에 결함이 있어도 드러나지 않는다. 오른쪽은 증명이다. 모형 안의 모든 입력에서 명세가 성립함을 보이고, 하나라도 어기면 증명이 실패한다. 증명은 모형이 실제 코드, 하드웨어와 같다고 믿으며, 시간처럼 모형에 없는 통로는 다루지 않는다.</desc><rect width="960" height="476" rx="16" fill="#faf9f6"/>
-<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">시험이 보는 입력과 증명이 다루는 입력</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 476" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>시험이 확인하는 입력과 증명이 다루는 입력</title><desc>칸 하나가 입력 하나인 원리 그림. 왼쪽은 시험이다. 실행한 입력만 확인하므로, 실행하지 않은 입력 하나에 결함이 있어도 드러나지 않는다. 오른쪽은 증명이다. 모형 안의 모든 입력에서 명세가 성립함을 보이고, 하나라도 어기면 증명이 실패한다. 증명은 모형이 실제 코드, 하드웨어와 같다고 가정하며, 시간처럼 모형에 없는 통로는 다루지 않는다.</desc><rect width="960" height="476" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">시험이 확인하는 입력과 증명이 다루는 입력</text>
 <text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">칸 하나가 입력 하나. 원리를 그린 것이고 잰 결과가 아니다</text>
 <rect x="28.0" y="86.0" width="440.0" height="296.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <text x="44.0" y="117.0" font-size="17.5" fill="#a03c1c" font-weight="bold" text-anchor="start">시험: 실행한 입력만</text>

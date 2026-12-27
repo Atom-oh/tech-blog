@@ -36,7 +36,7 @@ python3 check_annotations.py /tmp/v                   # 결함 패치가 약속�
 ./timing.sh /tmp/v 25                                 # 시간으로 비밀 1비트 맞히기
 JOBS=4 ./fuzz-all.sh /tmp/v 200000000 5 01-bug 02-bug 03-bug 04-bug 05-bug 06-bug 07-bug 08-bug 09-bug 10-bug base
 /tmp/v/bin/B-wrong-trust uniform32 1 20000000         # 32칸 페이지 시험. 시드는 1~5
-/tmp/v/bin/09-bug long 1 50000000                     # 한 판이 5,000번인 시험. 시드는 1~5
+/tmp/v/bin/09-bug long 1 50000000                     # uniform에서 한 판의 길이만 5,000번으로 늘린 시험(edge는 없음). 07-bug와 base도 돌렸다. 시드는 1~5
 ```
 
 끝나면 `docker rmi page-proof`로 지웁니다.
@@ -48,7 +48,7 @@ JOBS=4 ./fuzz-all.sh /tmp/v 200000000 5 01-bug 02-bug 03-bug 04-bug 05-bug 06-bu
 | `plan.md` | 결함, 횟수, 예상을 실행 전에 고정한 계획. 바꾼 점은 끝에 있음 |
 | `scripts/src/spec.rs` | 약속 |
 | `scripts/src/pages.rs` | 모형. 증명과 시험이 같은 파일을 쓴다 |
-| `scripts/src/main.rs` | 채점표, 무작위 시험, 재현 순서, 새는 경우. 증명 대상이 아님 |
+| `scripts/src/main.rs` | 기준 모형, 무작위 시험, 재현 순서, 새는 경우. 증명 대상이 아님 |
 | `scripts/variants/NN-bug.patch`, `NN-fixed.patch` | 결함과, 같은 약속을 가진 고친 짝 |
 | `scripts/variants/g*.patch` | 결함이 아닌 변경. `-reproved`는 힌트를 고친 것 |
 | `scripts/variants/A-*, B-*, C-*, E-*.patch` | 증명을 통과하지만 새거나(A, B, C) 곧 멈추는(E) 코드 |
