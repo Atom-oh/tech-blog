@@ -75,7 +75,7 @@
 <p>경우의 수가 왜 문제인지는 AWS 백서의 예가 잘 보여 줍니다. 64비트 숫자 3개를 받는 명령 하나의 입력은 2<sup>192</sup>가지입니다. 1초에 10억 번씩 시험하는 코어 10억 개로도 우주의 나이보다 오래 걸립니다. 증명은 값을 하나씩 넣지 않고 "어떤 값이든"을 한 번에 다룹니다.</p>
 <h2 id="engine">2. Nitro Isolation Engine이 하는 일</h2>
 
-<p>Nitro는 EC2 서버의 바탕이 되는 AWS의 가상화 시스템입니다. VM은 서버 한 대를 여럿이 나눠 쓰는 가상 컴퓨터이고, 하이퍼바이저는 그 사이의 벽을 세우는 프로그램입니다. <a href="https://docs.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel">컨테이너</a>와 VM의 차이는 <a href="../ai-code-isolation-microvm-nitro/index.html">앞 글</a>에서 다뤘습니다.</p>
+<p>Nitro는 EC2 서버의 바탕이 되는 AWS의 가상화 시스템입니다. VM은 서버 한 대를 나눠 만든 가상 컴퓨터이고, 하이퍼바이저는 그 사이의 벽을 세우는 프로그램입니다. <a href="https://docs.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel">컨테이너</a>와 VM의 차이는 <a href="../ai-code-isolation-microvm-nitro/index.html">앞 글</a>에서 다뤘습니다.</p>
 <p><strong>Nitro Isolation Engine</strong>은 하이퍼바이저에서 벽을 세우는 부분만 떼어 낸 작은 Rust 프로그램입니다. 나머지 하이퍼바이저는 VM의 메모리를 직접 만지지 못하고 이 엔진에 부탁해야 합니다. 2025년 re:Invent(AWS의 연례 행사)에서 처음 공개됐고, 2026년 6월 11일부터 <a href="https://aws.amazon.com/blogs/compute/aws-nitro-isolation-engine-formally-verifying-the-hypervisor-in-the-aws-nitro-system/">모든 Graviton5 인스턴스에 정식 제공</a>됩니다. Graviton5는 AWS가 만든 Arm CPU입니다. Amazon Science 글에 따르면 <a href="https://www.amazon.science/blog/ec2s-formally-verified-isolation-engine-provides-mathematical-assurance-of-virtual-machine-isolation">늘 켜져 있는 기능</a>입니다. 작게 떼어 낸 까닭도 증명입니다. 백서는 원래 하이퍼바이저가 전부 증명하기에는 너무 크다고 설명합니다.</p>
 <p>증명의 크기는 자료마다 다릅니다. 시점이 다르기 때문입니다.</p>
 <table>
@@ -117,7 +117,7 @@
   <figcaption>VM A가 쓰던 페이지가 VM B에게 가기까지. 3단계의 "0으로 지운 뒤"가 빠지면 비밀이 넘어갑니다. <a href="../assets/proof-model.svg">데스크톱 그림 확대</a> · <a href="../assets/proof-model-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-<p>약속 두 개는 백서의 Single ownership(주인은 하나)과 Scrub-before-reuse(다시 쓰기 전에 지움)를 본떴습니다. Rust 코드 약 90줄에 약속과 증명용 힌트가 약 110줄 붙었습니다. 작은 모형에서도 <strong>약속과 힌트가 코드보다 깁니다.</strong></p>
+<p>약속 두 개는 백서의 Single ownership(주인은 하나)과 Scrub-before-reuse(다시 쓰기 전에 지움)를 본떴습니다. Rust 코드 약 90줄에 약속과 증명용 힌트(도구가 따라올 수 있게 중간 단계를 적은 것)가 약 110줄 붙었습니다. 작은 모형에서도 <strong>약속과 힌트가 코드보다 깁니다.</strong></p>
 <p>약속은 이렇게 생겼습니다. 페이지를 받는 동작이 성공했을 때의 약속입니다.</p>
 <pre><code class="language-rust">if ok {
     &amp;&amp;&amp; valid(w, vm, slot)                              // 있는 VM, 있는 자리이고
@@ -150,7 +150,7 @@
 </tr>
 <tr>
 <td>믿어야 하는 것</td>
-<td>Verus와 Z3, 표준 라이브러리의 약속, Rust 컴파일러</td>
+<td>Verus와 Z3, 표준 라이브러리의 약속, Rust 컴파일러(코드를 실행 파일로 바꾸는 프로그램)</td>
 <td>작은 검사 핵심(커널)과 실행 환경, 사람이 옮긴 모형, Rust 컴파일러</td>
 </tr>
 <tr>
@@ -160,10 +160,10 @@
 </tr>
 </tbody>
 </table>
-<p>엔진 팀도 Verus를 썼습니다. 여러 CPU가 함께 쓰는 잠금 장치를 Verus와 Iris(동시에 도는 코드를 증명하는 틀)로 증명했다고 밝혔습니다. 정해 둔 크기 안에서 모든 경우를 따지는 Kani도 개발에 썼습니다. 여기서는 VM과 페이지가 <strong>몇 개든</strong> 성립하는지 보고 싶어 Verus를 골랐습니다.</p>
+<p>엔진 팀도 Verus를 썼습니다. 여러 CPU가 같은 데이터를 동시에 고치지 못하게 차례를 정하는 잠금 장치(lock)를 Verus와 Iris(동시에 도는 코드를 증명하는 틀)로 증명했다고 밝혔습니다. 정해 둔 크기 안에서 모든 경우를 따지는 Kani도 개발에 썼습니다. 여기서는 VM과 페이지가 <strong>몇 개든</strong> 성립하는지 보고 싶어 Verus를 골랐습니다.</p>
 <h2 id="run">4. 직접 돌려 보는 증명</h2>
 
-<p>git과 Docker만 있으면 됩니다. 이미지는 약 1GB입니다. AWS 계정은 필요 없습니다.</p>
+<p>git과 Docker만 있으면 됩니다. 이미지는 약 1GB이고, 끝나면 <code>docker rmi page-proof</code>로 지웁니다. x86에서는 실행해 보지 않았습니다. AWS 계정은 필요 없습니다.</p>
 <pre><code class="language-bash">git clone --depth 1 --filter=blob:none --sparse https://github.com/Atom-oh/tech-blog
 cd tech-blog &amp;&amp; git sparse-checkout set assets/data/verified-vm-isolation
 cd assets/data/verified-vm-isolation/scripts
@@ -293,7 +293,7 @@ $ patch -R -p1 &lt; variants/C-skip-clean.patch
 <p>어떤 VM이 메모리에 썼는지 아닌지를, 내용을 한 글자도 읽지 않고 25,000번 중 24,999번 맞혔습니다. A와는 이유가 다릅니다. Verus는 Rust 코드를 "어떤 값이 어떤 값으로 바뀐다"는 수학으로 옮겨 따지는데, 이 모형에는 <strong>시간이 아예 없습니다.</strong> 그래서 약속에 적고 싶어도 그대로는 적을 말이 없습니다. 내용만 견주는 시험도 조용했습니다.</p>
 <p>실제 VM 사이가 아니라 한 프로그램 안에서 잰 결과이고, 원리를 보이는 실험입니다. 늘 지우는 코드는 51.3%로 동전 던지기에 가까웠지만 정확히 50%는 아니었습니다. 우연으로 보기에는 조금 큰 차이인데 원인은 확인하지 못했습니다.</p>
 <div class="callout"><strong>확인 문제 2</strong>이번에는 결함이 없는 정상 코드입니다. 페이지가 하나뿐일 때 VM 0이 그것을 쥐거나 놓고, VM 1은 "페이지가 없습니다"라는 답이 오는지만 봅니다. 서로의 내용은 읽지 못합니다. 그래도 새는 것이 있을까요?
-<details><summary>답 보기</summary>있습니다. 쥐면 1, 놓으면 0으로 정하면 글자를 보낼 수 있습니다. 실제로 돌리니 VM 0이 보낸 <code>KEY</code>를 VM 1이 그대로 받았습니다. 제 약속은 "빈 페이지가 없으면 거절한다"를 허용했고, 그 답이 정보를 나릅니다. 두 약속을 지키는 것과 "아무 정보도 새지 않는다"는 다른 말입니다. 백서에 따르면 엔진은 관찰자가 볼 수 있는 것과 넘겨도 되는 정보를 정해 두고, 그 밖의 비밀은 관찰자에게 드러나지 않는다는 성질(비간섭)을 증명했습니다. 자원이 남았는지로 신호를 보내는 이런 길까지 막는다는 설명은 백서에서 찾지 못했습니다.</details></div>
+<details><summary>답 보기</summary>있습니다. 쥐면 1, 놓으면 0으로 정하면 글자를 보낼 수 있습니다. 실제로 돌리니 VM 0이 보낸 <code>KEY</code>를 VM 1이 그대로 받았습니다. 제 약속은 "빈 페이지가 없으면 거절한다"를 허용했고, 그 답이 정보를 나릅니다. 두 약속을 지키는 것과 "아무 정보도 새지 않는다"는 다른 말입니다. 백서에 따르면 엔진은 관찰자가 볼 수 있는 것과 넘겨도 되는 정보를 정해 두고, 그 밖의 비밀은 관찰자에게 드러나지 않는다는 성질(비간섭)을 증명했습니다. 자원이 남았는지로 신호를 보내는 이런 길까지 막는다는 설명은 백서에서 찾지 못했습니다. 이 문제의 명령은 <code>/tmp/ok stock KEY</code>입니다.</details></div>
 
 <h2 id="scope-engine">7. 엔진의 증명이 닿는 곳</h2>
 
@@ -327,20 +327,20 @@ $ patch -R -p1 &lt; variants/C-skip-clean.patch
 </tr>
 <tr>
 <td><strong>C. 모형 밖</strong></td>
-<td>캐시, 분기 예측, 추측 실행(CPU가 다음 일을 짐작해 미리 해 두는 것)은 모형에 없음. 이 통로로 새는 것은 증명이 다루지 않음</td>
+<td>캐시, 분기 예측(어느 갈래로 갈지 짐작하기), 추측 실행(짐작한 일을 미리 해 두기)은 모형에 없음. 이 통로로 새는 것은 증명이 다루지 않음</td>
 <td>평소에는 비밀을 엔진의 주소 공간에서 빼 두기(그 VM을 위해 실행하는 짧은 순간은 예외), L1 캐시(CPU 코어에 붙은 작은 기억 장치)를 다른 VM과 함께 쓰지 않기 등 설계로 막음</td>
 </tr>
 <tr>
 <td><strong>범위</strong></td>
 <td>VM 만들기와 설정, vCPU 관리, 메모리 관리까지. 메모리 접근 오류 같은 중단 처리는 일부만. 장치 관리, 가상 인터럽트(장치가 VM을 부르는 신호), 실행 중 업데이트와 이동은 아직. 여러 CPU의 동시 실행은 모형에 없음</td>
-<td>일반 시험, 잠금 규칙. 잠금 장치는 Iris와 Verus로 따로 증명. 다만 모형 밖 코드의 오류는 증명을 무효로 만들 수 있다고 백서가 밝힘</td>
+<td>일반 시험. 동시 실행은 잠금 규칙으로 보완(동시에 돌아도 차례로 돈 것과 결과가 같게 함). 잠금 장치는 Iris와 Verus로 따로 증명. 다만 모형 밖 코드의 오류는 증명을 무효로 만들 수 있다고 백서가 밝힘</td>
 </tr>
 </tbody>
 </table>
 <p>표의 A, B, C는 이 글 6장의 구분이고, 백서의 Gap A, B, C와는 나누는 기준이 다릅니다.</p>
-<p>C의 대책은 캐시와 추측 실행을 겨냥한 것입니다. 6장의 C처럼 <strong>처리 시간 자체</strong>로 새는 경우를 어떻게 다루는지는 백서에서 찾지 못했습니다. 다만 백서는 엔진이 페이지를 다시 쓰기 전에 언제나 지운다는 것을 증명했다고 적었습니다. 6장의 C처럼 지우기를 건너뛰지는 않는다는 뜻입니다.</p>
-<p>B를 메우는 방법이 눈에 띕니다. 33만 줄을 증명하고도 <strong>실제 실행 파일을 시험합니다.</strong> 증명은 모형을, 시험은 실물을 보기 때문입니다. AWS도 둘을 경쟁이 아니라 보완 관계라고 설명합니다.</p>
-<p>문서의 네 가지 성질(기밀성과 무결성, 명세대로 동작, 실행 오류 없음, 메모리 안전)에 <strong>가용성</strong>은 없습니다. 다룬 동작 하나하나가 끝나고, 잠금을 서로 기다리다 멈추지 않는다는 것까지는 증명했습니다. 하지만 이를 "서버가 멈추지 않는다"나 "옆 VM 때문에 느려지지 않는다"로 읽으면 안 됩니다. 내 VM 안의 취약한 프로그램이나 잘못 연 보안 그룹도 이 증명과 상관없습니다.</p>
+<p>C의 대책은 캐시와 추측 실행을 겨냥한 것입니다. 6장의 C처럼 <strong>처리 시간 자체</strong>로 새는 경우를 어떻게 다루는지는 백서에서 찾지 못했습니다. 백서는 "다시 쓰기 전에 지우기가 언제나 수행된다"를 증명했다고 적었습니다. 하지만 증명한 약속이 "새 주인이 볼 때 내용이 0이다"뿐이라면 6장의 C도 통과합니다. 이미 0인 페이지를 건너뛰는 일이 없는지는 백서만으로 알 수 없습니다.</p>
+<p>B를 메우는 방법이 눈에 띕니다. 약 33만 줄의 모형과 증명을 쓰고도 <strong>실제 실행 파일을 시험합니다.</strong> 증명은 모형을, 시험은 실물을 보기 때문입니다. AWS도 둘을 경쟁이 아니라 보완 관계라고 설명합니다.</p>
+<p>문서의 네 가지 성질(기밀성과 무결성, 명세대로 동작, 실행 오류 없음, 메모리 안전)에 <strong>가용성</strong>은 없습니다. 다룬 동작 하나하나가 끝나고, 잠금을 서로 기다리다 멈추지 않는다는 것까지는 증명했습니다. 하지만 이를 "서버가 멈추지 않는다"나 "옆 VM 때문에 느려지지 않는다"로 읽으면 안 됩니다. 내 VM 안의 취약한 프로그램이나 잘못 연 방화벽 규칙(보안 그룹)도 이 증명과 상관없습니다.</p>
 <div class="callout"><strong>확인 문제 3</strong>돌려준 페이지를 창고에 다시 넣지 않고 잃어버리는 코드가 있습니다. 3장의 약속을 모두 적은 채로 증명하면 통과할까요?
 <details><summary>답 보기</summary>통과합니다. 실제로 <code>13 verified, 0 errors</code>였습니다. 비밀은 새지 않지만 페이지 2개로 받고 돌려주기를 네 번 하니 <code>[true, true, false, false]</code>, 세 번째부터 받지 못했습니다. "돌려준 페이지는 다시 쓸 수 있다"는 약속을 적지 않았기 때문입니다. 안전하지만 곧 멈추는 시스템도 증명을 통과합니다. 무작위 시험은 두 가지 모두 122번째 동작 안에 잡았습니다.</details></div>
 
@@ -369,11 +369,11 @@ $ patch -R -p1 &lt; variants/C-skip-clean.patch
 <tbody>
 <tr>
 <td>직접 돌린 것</td>
-<td>코드 24벌의 증명, 무작위 시험(결함마다 두 가지, 시드 5개씩, 시드마다 2억 번), 결함마다 정해 둔 재현 순서, 시간으로 맞히기(코드마다 25,000번)</td>
+<td>코드 24벌의 증명, 무작위 시험(결함마다 두 가지, 시드 5개씩, 시드마다 최대 2억 번), 결함마다 정해 둔 재현 순서, 시간으로 맞히기(코드마다 25,000번)</td>
 </tr>
 <tr>
 <td>계획에 없다가 더한 것</td>
-<td>32칸 페이지 시험(시드 5개, 2,000만 번씩), 한 판이 긴 시험(시드 5개, 5,000만 번씩), 시간 측정의 시드 6~25</td>
+<td>32칸 페이지 시험(시드 5개, 2,000만 번씩), 한 판이 긴 시험(시드 5개, 5,000만 번씩), 시드 1~25로 다시 잰 시간(<a href="../assets/data/verified-vm-isolation/measured/timing-first.txt">처음 잰 시드 5개</a>는 늘 지우는 코드가 52.3%였고 본문 값에 넣지 않음)</td>
 </tr>
 <tr>
 <td>문서에서 인용한 것</td>
@@ -381,7 +381,7 @@ $ patch -R -p1 &lt; variants/C-skip-clean.patch
 </tr>
 <tr>
 <td>제 판단</td>
-<td>도구의 비교, 가용성에 대한 해석, 8장의 질문 4~6번</td>
+<td>도구의 비교, 가용성과 "언제나 지운다"에 대한 해석, 8장의 질문 4~6번</td>
 </tr>
 <tr>
 <td>확인하지 못한 것</td>
