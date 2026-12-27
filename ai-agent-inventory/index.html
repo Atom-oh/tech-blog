@@ -164,7 +164,7 @@
 </tbody>
 </table>
 <p>예외가 하나 있었습니다. <strong>자동 발견을 켜기 전부터 있던 자원 3개는 켠 지 22분이 지나서야 한꺼번에 나타났습니다.</strong> 켠 직후 목록이 비어 있다고 "에이전트가 없다"고 결론 내리면 안 됩니다. 한 번 켜서 본 값이라 다른 계정에서는 다를 수 있습니다. 시간은 모두 조회할 때마다 10초를 쉬며 쟀습니다. 그래서 실제 간격은 조회에 걸린 시간만큼 10초보다 조금 더 깁니다.</p>
-<p>"없음"이 "아직 안 보임"은 아닌지도 확인했습니다. 다른 주소로 부른 검색 도우미와 외부 모델 사용은 부른 뒤 30분 넘게(1,809~2,189초) 기다려도 호출 기록에 나타나지 않았습니다. 보인 것은 모두 2분 안에 나왔으니, 늦은 것이 아니라 남지 않는 것으로 봤습니다. 외부 모델 사용은 코드 안의 가짜 모델이라 남을 호출이 처음부터 없습니다. 의미가 있는 것은 검색 도우미 쪽입니다.</p>
+<p>"없음"이 "아직 안 보임"은 아닌지도 확인했습니다. 다른 주소로 부른 검색 도우미와 외부 모델 사용은 부른 뒤 30분 넘게(1,809~2,189초) 기다려도 <code>Converse</code> 기록에 나타나지 않았습니다. <code>Converse</code>로 한정해 말하는 것은 이 대기 시간을 잰 <a href="../assets/data/ai-agent-inventory/scripts/rounds.py">스크립트</a>가 조회한 이름이 그것 하나였기 때문입니다. 그래서 마지막 호출에서 1시간 넘게 지난 10:06(UTC)의 <a href="../assets/data/ai-agent-inventory/measured/article-find-before.txt">대조 결과</a>도 확인했습니다. <code>Converse</code>, <code>ConverseStream</code>, <code>InvokeModel</code>, <code>InvokeModelWithResponseStream</code>을 모두 읽었는데 두 함수(<code>re-09-mantle</code>, <code>re-09-outside</code>)는 없었습니다. 보인 것은 모두 2분 안에 나왔으니, 늦은 것이 아니라 남지 않는 것으로 봤습니다. 외부 모델 사용은 코드 안의 가짜 모델이라 남을 호출이 처음부터 없습니다. 의미가 있는 것은 검색 도우미 쪽입니다.</p>
 <h3>묶는 기준에 따라 달라지는 답</h3>
 <p>같은 호출 기록을 두 가지로 묶어 채점했습니다. 세 번 되풀이했고 회차마다 결과가 같았습니다.</p>
 <table>
@@ -219,9 +219,13 @@ jq '{eventTime, eventName,
 <pre><code class="language-python">if e[&quot;eventName&quot;] == &quot;AssumeRole&quot; and e[&quot;userIdentity&quot;].get(&quot;invokedBy&quot;) == &quot;bedrock-agentcore.amazonaws.com&quot;:
     issued.add((role, e[&quot;requestParameters&quot;][&quot;roleSessionName&quot;], e[&quot;eventTime&quot;]))
 …
-if g[&quot;function&quot;]: kind, … = &quot;Lambda&quot;, …
-elif (role, g[&quot;session&quot;], g[&quot;issued&quot;]) in runtime_sessions: …      # AgentCore가 직접 맡은 세션
-else: kind, … = &quot;모름&quot;, …
+rows = compare(attach(callers, runtimes, issued), records, by_hand)   # 모은 issued를 넘김
+…
+def attach(callers, runtimes, runtime_sessions):                       # issued를 이 이름으로 받음
+…
+    if g[&quot;function&quot;]: kind, … = &quot;Lambda&quot;, …
+    elif (role, g[&quot;session&quot;], g[&quot;issued&quot;]) in runtime_sessions: …  # AgentCore가 직접 맡은 세션
+    else: kind, … = &quot;모름&quot;, …
 </code></pre>
 <p>역할, 세션 이름, 발급 시각 셋이 모두 같아야 Runtime의 호출로 칩니다. 하나라도 다르면 "모름"입니다. 처음 만든 버전은 역할이나 세션 이름만 같으면 이어 붙였습니다. 그러면 등록된 Runtime의 역할을 다른 곳에서 빌려 쓴 호출까지 "등록됨"으로 가려집니다. 그래서 채점하기 전에 <a href="../assets/data/ai-agent-inventory/plan.md">고쳤습니다</a>.</p>
 <pre><code class="language-text">$ aws cloudtrail lookup-events --region ap-northeast-1 \

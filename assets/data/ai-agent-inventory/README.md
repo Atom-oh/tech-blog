@@ -47,11 +47,11 @@ python3 registry.py off; python3 lab.py down         # 실패해도 꼭 실행. 
 
 | 파일 | 내용 |
 |---|---|
-| `rounds.jsonl` | 호출 3회의 시각, 기록이 보이기까지 걸린 시간 |
+| `rounds.jsonl` | 호출 3회의 시각, 기록이 보이기까지 걸린 시간. `rounds.py`는 `Converse`만 조회하므로 `not seen`도 `Converse` 기록에 없었다는 뜻 |
 | `find-agents-round1~3.json` | 회차별 호출 기록 대조 결과 |
 | `registry.jsonl` | 자동 발견을 켠 때부터 지운 때까지의 사건과 레코드 내용 |
 | `contain.jsonl` | 세션 멈추기 3회, 격리 3회. 한 번 확인한 뒤 5초 쉬고 다시 부른 결과(격리의 실제 간격은 약 7초, 6.5~7.2초) |
 | `lab.jsonl` | 자원을 만들고 지운 기록과 없어진 것을 확인한 기록 |
 | `teardown-check.json` | 모두 지운 뒤 종류별로 다시 조회한 결과. 빈 목록은 남은 것이 없다는 뜻 |
 | `article-*.txt` | 본문에 실은 명령과 출력 |
-| `summary.json` | `summarize.py`가 원자료로 채점한 결과. 그림은 `render.py`가 이 파일로 그림 |
+| `summary.json` | `summarize.py`가 원자료로 채점한 결과. 그림은 `render.py`가 이 파일로 그림. `cloudtrail`의 `rounds: 3`은 회차 파일 수. A3와 M1은 3회 호출 뒤에 만들어 회차에 없었고, 여기의 "안 보임"은 3회 관찰이 아님. 두 대상은 나중에 한 번 대조함(`article-find-before.txt`) |
