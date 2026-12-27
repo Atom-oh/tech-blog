@@ -53,7 +53,7 @@ save("flow-mobile", 360, 544, T, D, b)
 
 # 2. 등급 계산
 T = "등급은 점수가 아니라 High의 종류와 개수"
-SEV = [("High", "BLOCKER", "열기 전에 반드시 해결", "등급을 바꿈"), ("High", "RISK-SAFETY", "사고로 이어질 수 있음", "등급을 바꿈"), ("Medium", "RISK-QUALITY", "일을 잘 못하게 함", "등급과 무관"), ("Low", "INFO", "설계 참고", "등급과 무관")]
+SEV = [("High", "BLOCKER", "호출 허용 전에 반드시 해결", "등급을 바꿈"), ("High", "RISK-SAFETY", "사고로 이어질 수 있음", "등급을 바꿈"), ("Medium", "RISK-QUALITY", "일을 잘 못하게 함", "등급과 무관"), ("Low", "INFO", "설계 참고", "등급과 무관")]
 RULE = [("0", "0", "Agent-Ready", "ok"), ("0", "1~2", "Pilot-Ready", "Low"), ("0", "3 이상", "Pilot-Ready (Safety Concerns)", "Medium"), ("1~2", "무관", "Remediation Required", "High"), ("3 이상", "무관", "Not Agent-Integrable", "High")]
 D = "심각도: " + " ".join(f"{n}({s})는 {w}, {g}." for s, n, w, g in SEV) + " 등급: " + " ".join((f"BLOCKER가 {a}" + ("" if b_ == "무관" else f", RISK-SAFETY가 {b_}") + f"이면 {g}.") for a, b_, g, _ in RULE)
 b = head(T, "Medium과 Low는 아무리 많아도 등급에 들어가지 않음") + [t(28, 112, "1. 지적의 심각도", 17, INK, "bold"), t(476, 112, "2. 개수로 정하는 등급", 17, INK, "bold")]
@@ -73,9 +73,9 @@ save("grade-mobile", 360, 684, T, D, b)
 
 # 3. 바꾼 것마다 나온 결과
 V = R["v8-1"]["findings"]; N = R["v7-1"]["findings"]; base = set(R["base-1"]["findings"]) | set(R["base-2"]["findings"])
-ROW = [("넣은 결함", "API 명세 파일을 지움", "API-Q2", V), ("넣은 결함", "호출 제한을 지움", "STATE-Q5", V), ("넣은 결함", "코드에 키를 박음", "AUTH-Q5", V), ("뺀 안내", "실행 방법", None, N), ("뺀 안내", "테스트 방법", None, N), ("뺀 안내", "AGENTS.md", None, N)]
+ROW = [("넣은 결함", "API 명세 파일을 지움", "API-Q2", V), ("넣은 결함", "호출 제한을 지움", "STATE-Q5", V), ("넣은 결함", "코드에 키를 직접 적음", "AUTH-Q5", V), ("뺀 안내", "실행 방법", None, N), ("뺀 안내", "테스트 방법", None, N), ("뺀 안내", "AGENTS.md", None, N)]
 assert not set(N) - base
-T = "검사가 알아챈 것과 묻지 않는 것"
+T = "검사가 지적한 것과 질문에 없는 것"
 word = lambda q, f: (f[q], f"{f[q]}{'으로' if f[q] == 'Medium' else '로'} 지적") if q else ("gray", "새 지적 없음")
 D = " ".join(f"{k} {w}: {word(q, f)[1]}{f' ({q})' if q else ''}." for k, w, q, f in ROW) + f" 등급은 원본 {grade(R['base-1'])}, 결함 3개 {grade(R['v8-1'])}, 안내 없음 {grade(R['v7-1'])}."
 b = head(T, "위 셋은 한 번에 넣고, 아래 셋은 한 번에 뺐음")
@@ -122,18 +122,18 @@ for i, r in enumerate(SAME):
     for j, c in enumerate(C): b += card(5 + j * 71, y + 26, 66, 40, tone(r[c]), r[c] or "없음", (), 14)
 save("repeat-mobile", 360, 500, T, D, b)
 
-# 6. 시계와 agent minute
+# 6. 경과 시간과 agent minute
 C = [c for c in NAME if R.get(c, {}).get("agent_minutes")]; span = lambda v: f"{min(v):.0f}~{max(v):.0f}분"
-T = f"시계로 {span([minutes(R[c]) for c in C])}, 사용량은 {span([R[c]['agent_minutes'] for c in C])}"; total = sum(R[c]["agent_minutes"] for c in C)
-D = " ".join(f"{NAME[c]}: 시계 {minutes(R[c]):.1f}분, {R[c]['agent_minutes']:.1f} agent minute, {R[c]['agent_minutes'] * .035:.2f}달러." for c in C) + f" 합계 {total:.1f} agent minute, {total * .035:.2f}달러(단가로 계산)."
+T = f"경과 시간 {span([minutes(R[c]) for c in C])}, 사용량은 {span([R[c]['agent_minutes'] for c in C])}"; total = sum(R[c]["agent_minutes"] for c in C)
+D = " ".join(f"{NAME[c]}: 경과 {minutes(R[c]):.1f}분, {R[c]['agent_minutes']:.1f} agent minute, {R[c]['agent_minutes'] * .035:.2f}달러." for c in C) + f" 합계 {total:.1f} agent minute, {total * .035:.2f}달러(단가로 계산)."
 b = head(T, "여러 에이전트가 동시에 일한 시간을 모두 더해 셈")
 for i, c in enumerate(C):
     y = 96 + i * 66; w, m = minutes(R[c]), R[c]["agent_minutes"]
-    b += [t(28, y + 32, NAME[c], 17, INK, "bold"), box(140, y, w * 9.6, 22, "#8b8d84"), t(148 + w * 9.6, y + 17, f"시계 {w:.1f}분", 15.5), box(140, y + 26, m * 9.6, 24, TONE["Low"][0]), t(148 + m * 9.6, y + 44, f"{m:.1f} agent minute · ${m * .035:.2f}", 15.5, INK, "bold")]
+    b += [t(28, y + 32, NAME[c], 17, INK, "bold"), box(140, y, w * 9.6, 22, "#8b8d84"), t(148 + w * 9.6, y + 17, f"경과 {w:.1f}분", 15.5), box(140, y + 26, m * 9.6, 24, TONE["Low"][0]), t(148 + m * 9.6, y + 44, f"{m:.1f} agent minute · ${m * .035:.2f}", 15.5, INK, "bold")]
 save("cost", 960, 96 + len(C) * 66 + 14, T, D, b)
 b = head(T, "동시에 일한 시간을 모두 더해 셈", True)
 for i, c in enumerate(C):
     y = 74 + i * 94; w, m = minutes(R[c]), R[c]["agent_minutes"]
-    b += [t(12, y + 16, NAME[c], 16, INK, "bold"), t(348, y + 16, f"${m * .035:.2f}", 16, TONE["Low"][0], "bold", "end"), box(12, y + 24, w * 3.4, 22, "#8b8d84"), t(20 + w * 3.4, y + 41, f"시계 {w:.1f}분", 15), box(12, y + 50, m * 3.4, 24, TONE["Low"][0]), t(20 + m * 3.4, y + 68, f"{m:.1f}", 15.5, INK, "bold")]
+    b += [t(12, y + 16, NAME[c], 16, INK, "bold"), t(348, y + 16, f"${m * .035:.2f}", 16, TONE["Low"][0], "bold", "end"), box(12, y + 24, w * 3.4, 22, "#8b8d84"), t(20 + w * 3.4, y + 41, f"경과 {w:.1f}분", 15), box(12, y + 50, m * 3.4, 24, TONE["Low"][0]), t(20 + m * 3.4, y + 68, f"{m:.1f}", 15.5, INK, "bold")]
 b += [t(12, 74 + len(C) * 94 + 8, "파란 막대가 agent minute", 15, MUTED)]
 save("cost-mobile", 360, 74 + len(C) * 94 + 24, T, D, b)

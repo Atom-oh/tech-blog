@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 684" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>등급은 점수가 아니라 High의 종류와 개수</title><desc>심각도: BLOCKER(High)는 열기 전에 반드시 해결, 등급을 바꿈. RISK-SAFETY(High)는 사고로 이어질 수 있음, 등급을 바꿈. RISK-QUALITY(Medium)는 일을 잘 못하게 함, 등급과 무관. INFO(Low)는 설계 참고, 등급과 무관. 등급: BLOCKER가 0, RISK-SAFETY가 0이면 Agent-Ready. BLOCKER가 0, RISK-SAFETY가 1~2이면 Pilot-Ready. BLOCKER가 0, RISK-SAFETY가 3 이상이면 Pilot-Ready (Safety Concerns). BLOCKER가 1~2이면 Remediation Required. BLOCKER가 3 이상이면 Not Agent-Integrable.</desc><rect width="360" height="684" rx="16" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 684" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>등급은 점수가 아니라 High의 종류와 개수</title><desc>심각도: BLOCKER(High)는 호출 허용 전에 반드시 해결, 등급을 바꿈. RISK-SAFETY(High)는 사고로 이어질 수 있음, 등급을 바꿈. RISK-QUALITY(Medium)는 일을 잘 못하게 함, 등급과 무관. INFO(Low)는 설계 참고, 등급과 무관. 등급: BLOCKER가 0, RISK-SAFETY가 0이면 Agent-Ready. BLOCKER가 0, RISK-SAFETY가 1~2이면 Pilot-Ready. BLOCKER가 0, RISK-SAFETY가 3 이상이면 Pilot-Ready (Safety Concerns). BLOCKER가 1~2이면 Remediation Required. BLOCKER가 3 이상이면 Not Agent-Integrable.</desc><rect width="360" height="684" rx="16" fill="#faf9f6"/>
 <text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">등급은 High의 종류와 개수</text>
 <text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">Medium과 Low는 등급과 무관</text>
 <rect x="8.0" y="70.0" width="344.0" height="52.0" rx="9" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
 <text x="20.0" y="92.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">BLOCKER (High)</text>
-<text x="20.0" y="113.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">열기 전에 반드시 해결</text>
+<text x="20.0" y="113.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">호출 허용 전에 반드시 해결</text>
 <text x="340.0" y="102.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="end">등급을 바꿈</text>
 <rect x="8.0" y="130.0" width="344.0" height="52.0" rx="9" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
 <text x="20.0" y="152.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">RISK-SAFETY (High)</text>
