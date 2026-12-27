@@ -10,7 +10,7 @@ tags: eks, iam, pod-identity, security, spiffe
 
 <div class="callout"><strong>안내</strong>프리뷰 기능의 시험 결과는 제외하고 공개 문서를 바탕으로 다시 정리했습니다(2026-12-23).</div>
 
-<p class="lead">EKS에서 여러 Pod가 IAM 역할 하나를 함께 쓰면 권한은 나눠 가질 수 있지만, 역할만 보고는 누가 불렀는지 가리기 어렵습니다. 2026년 12월 현재 프리뷰인 <strong>IAM agent and workload identity</strong>(EKS 문서에서는 IAM for agents)는 역할 세션에 워크로드의 이름을 함께 포함합니다. 이 글은 그 이름이 어떻게 만들어지고, S3 버킷 정책과 CloudTrail에서 어떻게 쓰이며, 더는 주지 않으려면 무엇을 해야 하는지를 AWS 공개 문서를 따라 설명합니다.</p>
+<p class="lead">EKS에서 여러 Pod가 IAM 역할 하나를 함께 쓰면 권한은 나눠 가질 수 있지만, 역할만 보고는 누가 불렀는지 가리기 어렵습니다. 2026년 12월 현재 프리뷰인 <strong>IAM agent and workload identity</strong>(EKS 문서에서는 IAM for agents)는 역할 세션에 워크로드의 이름도 넣습니다. 이 글은 그 이름이 어떻게 만들어지고, S3 버킷 정책과 CloudTrail에서 어떻게 쓰이며, 더는 주지 않으려면 무엇을 해야 하는지를 AWS 공개 문서를 따라 설명합니다.</p>
 
 <div class="callout warn"><strong>먼저 요점: 역할은 "무엇을 할 수 있나", 워크로드 ID는 "누구인가"</strong><ul><li>워크로드 ID는 IAM 역할을 대신하지 않고 역할 세션에 이름을 더합니다.</li><li>기본 설정의 이름은 <strong>서비스 계정 단위</strong>입니다. Pod마다 다른 이름이 필요하면 template을 직접 만들어야 합니다.</li><li>정책에서는 이름(<code>Subject</code>)과 발급자(<code>Issuer</code>)를 함께 확인합니다.</li><li>발급을 멈춰도 실행 중인 Pod가 가진 자격 증명은 바로 사라지지 않습니다. 급하면 발급 중단과 접근 거부를 함께 씁니다.</li></ul></div>
 
@@ -194,11 +194,11 @@ attestation 정책을 바꾼 뒤 실행 중인 Pod가 ID를 유지하는 시간�
 - **지원하지 않는 구성**: Istio ambient 모드, Nitro Sandbox, 이 경로로 다른 계정의 역할을 맡는 구성은 아직 지원하지 않습니다.
 - **리전과 비용**: EKS에서는 바레인과 UAE를 뺀 상용 리전에서 쓸 수 있습니다. 프리뷰 동안 추가 요금은 없지만, X.509를 쓰면 AWS Private CA 요금이 듭니다.
 
-보안 경계도 분명히 알아 둬야 합니다. EKS 문서는 attestation이 **발급하는 순간의 출처를 증명할 뿐, 실행 중인 워크로드를 계속 검증하는 것은 아니라고** 설명합니다. Pod의 서비스 계정 토큰을 얻은 주체는 그 워크로드의 ID도 얻을 수 있습니다. 따라서 `serviceaccounts/token` 생성 권한, 노드 접근, `hostNetwork` Pod를 함께 제한해야 합니다. 컨테이너 이미지는 EKS가 확인하는 사실에 들어 있지 않아, 특정 이미지에만 ID를 주는 조건은 만들 수 없습니다.
+보안 경계도 분명히 알아 둬야 합니다. EKS 문서는 attestation이 **발급하는 순간의 출처를 증명할 뿐, 발급된 자격 증명을 그 워크로드만 가지도록 보장하지는 않는다고** 설명합니다. Pod의 서비스 계정 토큰을 얻은 주체는 그 워크로드의 ID도 얻을 수 있습니다. 따라서 `serviceaccounts/token` 생성 권한, 노드 접근, `hostNetwork` Pod를 함께 제한해야 합니다. 컨테이너 이미지는 EKS가 확인하는 사실에 들어 있지 않아, 특정 이미지에만 ID를 주는 조건은 만들 수 없습니다.
 
 <h3 id="enable">켜는 명령</h3>
 
-워크로드 ID는 Pod Identity association 단위로 켭니다. provider와 template을 먼저 만든 뒤, 기존 association에는 [다음 명령](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-enabling.html#pod-id-wi-get-started)으로 `workloadIdentityConfig`를 설정합니다.
+워크로드 ID는 Pod Identity association 단위로 켭니다. provider와 template을 먼저 만든 뒤, 기존 association에는 [다음 명령](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-enabling.html#pod-id-wi-get-started)으로 `workloadIdentityConfig`를 설정합니다. 실행하기 전에 아래의 [역할 신뢰 정책 설명](#permissions)을 먼저 확인하세요.
 
 ```bash
 aws eks update-pod-identity-association \
@@ -223,7 +223,7 @@ aws eks update-pod-identity-association \
 
 EKS는 association을 [저장하기 전에 설정자의 권한을 확인](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-eks.html#wi-eks-setup-cli)합니다. `iam:PassWorkloadIdentityTemplate`에 조건을 건다면 `iam:PassedToService`는 `pods.eks.amazonaws.com`입니다. 이 [전달 검사는 저장할 때 한 번](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html)이라, 나중에 권한을 빼도 이미 설정한 association은 template을 그대로 씁니다. 발급할 때는 EKS가 `sts:IssueWorkloadIdentityContext`를 호출하고, [STS가 attestation 정책을 평가](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html)합니다. 워크로드의 역할에 이 작업을 넣는 것이 아닙니다.
 
-역할의 신뢰 정책은 문서끼리 설명이 다릅니다. [IAM 문서](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html)는 Pod Identity용 신뢰 정책을 바꿀 필요가 없다고 하고, [EKS API 참조](https://docs.aws.amazon.com/eks/latest/APIReference/API_UpdatePodIdentityAssociation.html)는 `sts:SetContext`를 허용해야 한다고 적습니다. 켜기 전에 두 문서의 최신 내용을 확인하세요.
+역할의 신뢰 정책은 문서끼리 설명이 다릅니다. [IAM 문서](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html)는 Pod Identity용 신뢰 정책을 바꿀 필요가 없다고 하고, [EKS API 참조](https://docs.aws.amazon.com/eks/latest/APIReference/API_UpdatePodIdentityAssociation.html)는 `sts:SetContext`를 허용해야 한다고 적습니다. [EKS의 생성 API 참조](https://docs.aws.amazon.com/eks/latest/APIReference/API_CreatePodIdentityAssociation.html)는 `sts:SetContext`가 없으면 이 association을 쓰는 워크로드의 자격 증명 요청이 실패한다고까지 적습니다. 운영 클러스터에 적용하기 전에 두 문서의 최신 내용을 확인하고, 시험용 클러스터에서 먼저 확인하세요.
 
 프리뷰 기능이라 내용이 바뀔 수 있으니 적용할 때는 링크한 문서의 최신 내용을 확인하세요.
 
