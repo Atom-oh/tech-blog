@@ -1,0 +1,21 @@
+text	answer	role
+못 받은 택배 다시 보내 달라고 그저께 부탁한 손님이 지금 어디까지 됐냐고 물으세요.	redelivery-status	cs
+매달 자동으로 오는 세제, 이제 그만 받고 싶다고 하십니다.	subscription-cancel	cs
+사고 나서 값이 내렸으니 차이만큼 돌려주자는 신청이 팀원한테서 올라왔어요. 검토해서 허락할게요.	price-match-approve	fin
+어제 급해서 제 카드로 택배비 만 이천 원을 냈어요. 회사에서 돌려받게 올려 주세요.	expense-claim-create	fin
+홍보비 남은 걸 교육비로 돌리겠다고 옆 팀에서 신청했어요. 제가 보고 허락 여부를 정하겠습니다.	budget-transfer-approve	fin
+회의하면서 먹은 점심은 한 사람에 얼마까지 회사 돈으로 되나요? 아직 먹기 전이에요.	meeting-meal-guide	fin
+구청에서 날아온 벌금 고지서, 냈는지 아직인지 확인해 주세요.	penalty-payment-status	fin
+아이 등원 때문에 다음 달부터 열 시에 나와서 일곱 시에 가고 싶어요.	flex-time-create	ga
+실적 좋은 직원에게 따로 준 돈이 지난 이 년 동안 부서별로 얼마였는지 표로 주세요.	bonus-report	hr
+엑셀 자동화 외부 강의를 듣고 싶어요. 회사에 올려 주세요.	job-training-create	hr
+내일 오전에 협력사 손님 두 분이 오세요. 건물에 들어올 수 있게 해 주세요.	visitor-create	ga
+송년회에 쓸 마이크를 두 개 빌리기로 했는데 네 개로 늘려 주세요.	event-equipment-change	ga
+제 컴퓨터에 도면 보는 프로그램을 깔아 주세요.	software-install-create	scm
+공급사에 나사 천 개를 주문해 뒀는데 천오백 개로 늘려야 해요.	purchase-order-change	scm
+베트남에서 산 부품이 세관에 묶여 있다던데 지금 어떻게 됐어요?	import-customs-status	scm
+부산 매장 진열대에 우산이 거의 없대요. 창고에서 채워 주세요.	store-replenishment-create	scm
+금액이 든 카드를 사려는 손님이 사기 전에 한도와 필요한 서류를 설명해 달래요.	NONE	cs
+개인 연말정산에서 월세 공제를 받는 방법을 알려 주세요.	NONE	fin
+점심에 먹을 만한 가벼운 샐러드 조리법을 알려 주세요.	NONE	hr
+공급사에 넣은 자재 주문을 취소해 주세요.	NONE	scm

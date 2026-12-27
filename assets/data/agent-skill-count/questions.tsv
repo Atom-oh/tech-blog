@@ -1,0 +1,151 @@
+dept	slug	action	text
+cs	refund	cancel	어제 돈 돌려 달라고 하신 손님이 마음을 바꿔서 그냥 쓰시겠대요. 그 요청 거둬 주세요.
+cs	exchange	create	손님이 받은 신발이 작아서 한 치수 큰 걸로 받고 싶다고 하세요. 아직 따로 말씀하신 적은 없어요.
+cs	return-pickup	change	돌려보낼 상자 가지러 기사님이 화요일에 가기로 했는데 목요일로 미뤄 주세요.
+cs	redelivery	status	못 받은 택배 다시 보내 달라고 그저께 부탁한 손님이 지금 어디까지 됐냐고 물으세요.
+cs	home-repair	guide	집으로 기사님을 부르면 출장비가 얼마고 어떤 고장까지 봐 주는지 손님이 부르기 전에 알고 싶어 해요.
+cs	mail-repair	create	제주도 손님이 고장 난 청소기를 상자에 담아 수리 센터로 보내서 고치고 싶대요. 처음 요청하시는 거예요.
+cs	installation	change	벽걸이 텔레비전 달러 오는 날을 이번 주 금요일에서 다음 주 월요일로 옮겨 달래요.
+cs	part-sale	cancel	정수기 필터만 따로 사겠다고 하신 분이 집에 남은 게 있다고 없던 일로 해 달래요.
+cs	warranty-extension	guide	무상 수리 기간을 늘리려면 산 지 몇 달 안에 해야 하고 얼마를 내야 하는지 알려 주세요.
+cs	point-correction	status	지난주에 적립이 빠졌다고 말씀드린 손님인데 채워지는 중인지 궁금해하세요.
+cs	coupon-reissue	create	할인권 기한이 하루 지나서 못 썼다는 손님께 한 장 다시 드리고 싶어요.
+cs	gift-wrap	change	생일 카드 문구를 '축하해'에서 '늘 고마워'로 고쳐 달래요. 포장 부탁은 이미 들어가 있어요.
+cs	subscription	cancel	매달 자동으로 오는 세제, 이제 그만 받고 싶다고 하십니다.
+cs	preorder	status	아직 안 나온 새 모델을 미리 사 두신 손님이 자기 순서가 어떻게 됐는지 물으세요.
+cs	cash-receipt	create	어제 매장에서 만 원짜리로 계산하신 분이 소득공제 받을 증빙을 이제 끊어 달라고 하세요.
+cs	store-consult	change	토요일 두 시에 매장으로 상담받으러 오시기로 한 분이 네 시로 늦추고 싶대요.
+cs	callback	cancel	오후 세 시에 상담원이 전화 드리기로 한 거, 해결됐으니 안 하셔도 된대요.
+cs	complaint	report	올해 상반기에 직원 말투 때문에 들어온 항의가 달마다 몇 건이었는지 표로 뽑아 줘요.
+cs	lost-item	create	손님이 강남 매장 탈의실에 목도리를 두고 가셨대요. 찾아 달라고 올려 주세요.
+cs	damage-compensation	approve	깨진 접시 받은 손님께 물어 드리자고 후배가 올린 건, 제가 보고 통과시킬지 정하려고요.
+cs	delay-compensation	status	약속보다 닷새 늦게 받은 손님께 드리기로 한 보상이 지금 어느 단계예요?
+cs	price-match	approve	사고 나서 값이 내렸으니 차이만큼 돌려주자는 신청이 팀원한테서 올라왔어요. 검토해서 허락할게요.
+cs	trial-group	report	작년에 신제품 먼저 써 보신 분이 분기별로 몇 명이었는지 모아 주세요.
+cs	review-takedown	create	상품평에 욕이 잔뜩 적힌 글이 있어요. 안 보이게 해 달라고 새로 올려 주세요.
+cs	data-erasure	status	자기 전화번호랑 주소를 회사 기록에서 지워 달라던 손님 건, 다 지워졌나요?
+cs	dormant-account	guide	오래 안 들어와서 잠긴 회원을 되살리려면 손님이 뭘 준비해야 해요?
+cs	trade-in	guide	쓰던 냉장고를 주고 새걸 싸게 사려면 어떤 상태여야 받아 주는지 손님이 미리 물으세요.
+cs	overseas-delivery	guide	뉴질랜드 주소로도 물건을 보낼 수 있는지, 무게 제한은 얼마인지 알려 주세요.
+cs	membership-tier	approve	단골손님을 골드로 올려 달라는 신청을 매장 직원이 냈네요. 제가 확인하고 처리할 차례예요.
+cs	disposal	create	새 세탁기 산 손님이 낡은 세탁기를 집에서 가져가 버려 달라고 하세요. 신청 좀 넣어 주세요.
+fin	expense-claim	create	어제 급해서 제 카드로 택배비 만 이천 원을 냈어요. 회사에서 돌려받게 올려 주세요.
+fin	corporate-card	report	회사 이름으로 만든 신용카드가 부서마다 몇 장씩 나갔는지 올해 치를 표로 보고 싶어요.
+fin	card-limit	create	다음 달에 큰 결제가 있어서 회사 카드로 쓸 수 있는 금액을 이백만 원 더 늘려야 해요. 신청 부탁해요.
+fin	travel-advance	cancel	부산 출장이 없어졌어요. 미리 받기로 신청한 여비는 없던 걸로 해 주세요.
+fin	tax-invoice	create	거래처에 의자 스무 개를 팔았어요. 부가세 증빙을 끊어 줘야 합니다.
+fin	invoice-correction	create	지난주에 거래처로 끊어 준 부가세 증빙에 금액이 0 하나 더 붙었어요. 바로잡아야 해요.
+fin	vendor-payment	status	납품한 업체에서 물건값이 언제 들어오냐고 전화 왔어요. 지금 어디까지 갔는지 봐 주세요.
+fin	receivable	report	기한이 지났는데 거래처가 안 낸 돈이 달마다 얼마씩 쌓였는지 정리해 줘요.
+fin	overpayment-return	create	거래처가 실수로 같은 금액을 두 번 보냈네요. 하나는 돌려줘야 하니 새로 올려 주세요.
+fin	budget-transfer	approve	홍보비 남은 걸 교육비로 돌리겠다고 옆 팀에서 신청했어요. 제가 보고 허락 여부를 정하겠습니다.
+fin	budget-extra	create	올해 계획에 없던 전시회가 생겨서 우리 부서에 돈이 오백만 원 더 필요해요.
+fin	bank-account	status	회사 명의로 새 은행 계좌를 트는 일, 은행 심사는 끝났나요?
+fin	fixed-asset	create	삼천만 원짜리 절단기를 새로 들였어요. 회사 재산 장부에 넣어 주세요.
+fin	asset-writeoff	approve	망가진 기계를 장부에서 지우자는 신청이 올라와 있던데, 제가 검토하고 결정할게요.
+fin	donation	report	회사가 최근 삼 년 동안 어느 단체에 얼마를 기부했는지 표로 만들어 주세요.
+fin	foreign-remittance	change	독일 업체에 유로로 보내기로 올려 둔 돈, 받는 은행을 잘못 적었어요. 고쳐 주세요.
+fin	insurance-claim	status	창고 화재로 보험사에 달라고 한 돈, 심사가 어디까지 됐는지 알고 싶어요.
+fin	loan	status	은행에서 사업 자금 빌리는 건, 지금 무슨 단계인지 알려 주세요.
+fin	meeting-meal	guide	회의하면서 먹은 점심은 한 사람에 얼마까지 회사 돈으로 되나요? 아직 먹기 전이에요.
+fin	client-gift	guide	거래처 손님께 저녁을 대접하려는데 한도랑 필요한 서류를 먼저 알고 싶어요.
+fin	lost-receipt	create	택시비 영수증이 없어졌어요. 대신 사유를 적어서 내는 걸 새로 해야 해요.
+fin	discount-approval	approve	큰손 거래처에 정가보다 팔 퍼센트 싸게 팔겠다고 영업 담당이 올렸네요. 제가 허락할지 볼게요.
+fin	credit-limit	change	그 거래처가 외상으로 살 수 있는 금액을 천만 원으로 잡아 달라고 올려 뒀는데, 천오백으로 고칠게요.
+fin	telecom-allowance	guide	개인 휴대폰으로 업무 전화를 하는데 요금을 보태 준다면서요. 누가 받을 수 있어요?
+fin	fuel-allowance	create	오늘 제 차로 수원까지 외근 다녀왔어요. 달린 거리만큼 기름값을 받고 싶어요.
+fin	month-close	approve	십일월 장부를 닫겠다고 담당자가 올린 걸 제가 확인하고 통과시켜야 해요.
+fin	project-code	create	새 프로젝트가 시작돼서 수입이랑 지출을 따로 모을 번호가 필요해요.
+fin	penalty-payment	status	구청에서 날아온 벌금 고지서, 냈는지 아직인지 확인해 주세요.
+fin	price-list	change	제품별 거래처 판매가를 새로 올려 둔 게 있는데 그중 하나를 만 구천 원으로 고쳐야 해요.
+fin	software-license-fee	report	부서마다 유료 프로그램 사용료로 매달 얼마를 내는지 모아서 보여 주세요.
+hr	annual-leave	cancel	다음 주 수요일에 쉬겠다고 올린 거, 일이 생겨서 그냥 출근할게요. 지워 주세요.
+hr	sick-leave	create	허리를 다쳐서 진단서 받았어요. 내일부터 사흘 쉬어야 할 것 같아요.
+hr	parental-leave	guide	아이가 곧 태어나는데 몇 달까지 쉴 수 있고 언제까지 말해야 하는지 궁금해요.
+hr	family-event-leave	create	할머니가 돌아가셔서 장례를 치러야 해요. 따로 주는 휴가를 쓰고 싶습니다.
+hr	family-event-money	status	지난달 결혼해서 회사에서 주는 축하금을 신청했는데 언제 들어오나요?
+hr	remote-work	change	금요일에 집에서 일하기로 올려 뒀는데 목요일로 바꿀게요.
+hr	flex-time	create	아이 등원 때문에 다음 달부터 열 시에 나와서 일곱 시에 가고 싶어요.
+hr	overtime	cancel	오늘 저녁까지 남아서 일한다고 올렸는데 일찍 끝났어요. 없애 주세요.
+hr	holiday-work	guide	일요일에 나와서 일하면 대신 쉬는 날을 주나요, 돈으로 주나요? 나가기 전에 알려 주세요.
+hr	attendance-fix	create	아침에 카드를 안 찍고 들어와서 어제 출근 시각이 비어 있어요. 채워 주세요.
+hr	employment-cert	create	은행에서 지금 이 회사에 다니는 게 맞다는 서류를 떼 오래요.
+hr	career-cert	guide	작년에 그만둔 사람인데, 예전에 무슨 일을 얼마나 했는지 나오는 서류를 받으려면 뭘 내야 하나요?
+hr	income-cert	status	작년 급여랑 낸 세금이 적힌 서류를 월요일에 부탁했는데 다 됐나요?
+hr	payroll-account	change	월급 받을 통장을 등록해 달라고 올렸는데 번호 끝자리를 잘못 썼어요. 고쳐 주세요.
+hr	salary-raise	approve	팀장들이 올린 내년 연봉안을 제가 보고 통과시키거나 돌려보내야 합니다.
+hr	bonus	report	실적 좋은 직원에게 따로 준 돈이 지난 이 년 동안 부서별로 얼마였는지 표로 주세요.
+hr	promotion	approve	대리에서 과장으로 올려 달라는 신청이 세 건 왔어요. 하나씩 보고 결정하겠습니다.
+hr	transfer	create	지금 영업팀인데 기획팀으로 가고 싶어요. 정식으로 올리고 싶습니다.
+hr	job-posting	create	개발자를 한 명 더 뽑아야 해요. 채용 사이트에 글을 올려 주세요.
+hr	interview	change	지원자랑 만나기로 한 날을 이십 일에서 이십이 일로 옮겨야 해요.
+hr	referral	guide	대학 후배를 우리 회사에 소개하면 저한테 뭐가 있나요? 아직 소개한 건 아니에요.
+hr	internship	report	여름마다 학생을 몇 명씩 뽑아 일을 가르쳤는지 최근 삼 년 치를 정리해 줘요.
+hr	resignation	cancel	그만두겠다고 낸 서류, 마음이 바뀌어서 거두고 싶어요.
+hr	severance	status	지난달에 회사를 나왔는데 근무 기간만큼 준다는 목돈이 지금 어디까지 처리됐나요?
+hr	job-training	create	엑셀 자동화 외부 강의를 듣고 싶어요. 회사에 올려 주세요.
+hr	tuition	guide	딸이 고등학교에 들어가는데 등록금을 보태 주는 조건이 뭐예요?
+hr	health-check	change	해마다 병원에서 받는 검사, 삼월로 잡아 뒀는데 오월로 미룰게요.
+hr	club	create	퇴근하고 배드민턴 치는 모임을 만들고 싶어요. 활동비도 받고 싶고요.
+hr	harassment-report	status	상사가 폭언한 일을 두 주 전에 알렸는데 조사가 어디까지 갔나요?
+hr	concurrent-job	create	퇴근 뒤에 주말 카페에서 일해도 되는지 회사 허락을 받고 싶어요.
+ga	meeting-room	change	세 시에 잡아 둔 방을 네 시로 옮겨 주세요. 사람 수는 그대로예요.
+ga	parking	guide	회사에 차를 가져오려면 자리는 누구한테 먼저 주나요? 한 달에 얼마예요?
+ga	company-car	create	내일 용인 공장에 가야 하는데 회사 차 한 대 빌리고 싶어요.
+ga	visitor	create	내일 오전에 협력사 손님 두 분이 오세요. 건물에 들어올 수 있게 해 주세요.
+ga	access-badge	status	문 여는 사원 카드를 잃어버려서 새로 달라고 했는데 언제 나와요?
+ga	seat-move	cancel	제 책상을 오 층으로 옮기기로 한 거, 그냥 여기 있을게요. 안 하셔도 돼요.
+ga	facility-repair	create	탕비실 수도꼭지에서 물이 계속 새요. 고쳐 주세요.
+ga	aircon	create	토요일에 열 명이 나와서 일하는데 에어컨을 켜 둘 수 있을까요? 신청할게요.
+ga	cleaning	status	카펫에 커피 쏟은 자국 닦아 달라고 한 거, 언제 하기로 됐나요?
+ga	stationery	create	프린터 종이랑 볼펜이 다 떨어졌어요. 우리 팀으로 좀 보내 주세요.
+ga	name-card	change	이름이랑 연락처 찍힌 카드를 주문해 뒀는데 직함이 틀렸어요. 과장으로 고쳐 주세요.
+ga	courier	create	지금 바로 오토바이로 강남 사무소에 서류 봉투를 보내야 해요.
+ga	event-equipment	change	송년회에 쓸 마이크를 두 개 빌리기로 했는데 네 개로 늘려 주세요.
+ga	company-housing	guide	지방에서 올라온 직원은 회사 숙소에 살 수 있다던데 자격이 어떻게 돼요?
+ga	shuttle	cancel	아침마다 타는 회사 버스 좌석, 이사 가서 이제 필요 없어요. 빼 주세요.
+ga	seal	approve	계약서에 찍을 회사 인감을 빌려 달라는 신청이 와 있어요. 제가 보고 내줄지 정할게요.
+ga	document-destruction	create	오 년 지난 인사 서류가 세 상자 있어요. 밖에 새지 않게 갈아서 없애 주세요.
+ga	laptop-loan	create	다음 주 교육 때 사흘만 쓸 노트북이 필요해요.
+ga	pc-replacement	guide	제 컴퓨터가 산 지 오 년 돼서 너무 느려요. 몇 년 되면 새것으로 바꿔 주나요?
+ga	pc-repair	status	노트북 화면이 깨져서 월요일에 맡겼는데 다 고쳐졌나요?
+ga	monitor	cancel	책상에 화면 하나 더 놓아 달라고 했는데 자리가 좁네요. 안 주셔도 돼요.
+ga	software-install	create	제 컴퓨터에 도면 보는 프로그램을 깔아 주세요.
+ga	password-reset	create	휴가 다녀왔더니 사내 시스템 암호가 기억이 안 나요. 새로 만들어 주세요.
+ga	account-create	approve	협력사 직원 로그인 아이디를 만들어 달라고 팀원이 올렸어요. 제가 확인하고 통과시킬게요.
+ga	shared-folder	create	디자인팀 파일 보관함을 열어 봐야 하는데 막혀 있어요. 볼 수 있게 해 주세요.
+ga	vpn	guide	집에서 회사 전산망에 들어오려면 뭐가 필요해요? 쓰기 전에 알고 싶어요.
+ga	wifi-guest	create	오늘 오신 손님이 인터넷을 쓰고 싶어 하세요. 하루만 열어 주세요.
+ga	usb-permit	status	USB 메모리를 회사 컴퓨터에 꽂아 쓰게 해 달라고 한 거, 허락 났나요?
+ga	file-recovery	create	방금 발표 자료를 실수로 지웠어요. 어제 백업에서 살려 주세요.
+ga	phishing-report	report	직원들이 사기 메일 같다고 알려 온 게 올해 달마다 몇 건인지 표로 만들어 주세요.
+scm	purchase-order	change	공급사에 나사 천 개를 주문해 뒀는데 천오백 개로 늘려야 해요.
+scm	recurring-order	create	매달 같은 공급사에서 같은 접착제를 사요. 이제 자동으로 주문되게 해 주세요.
+scm	urgent-order	create	나사가 바닥났어요. 공급사에 오늘 안으로 가져다 달라고 해야 해요.
+scm	vendor-registration	approve	새 납품업체를 회사 명부에 넣자고 담당자가 올렸어요. 제가 서류를 보고 결정합니다.
+scm	vendor-evaluation	report	납품업체마다 품질이랑 납기 점수가 분기별로 어땠는지 모아 주세요.
+scm	quote-request	create	포스터 인쇄기를 사려는데 업체 세 곳에 값을 물어봐 주세요.
+scm	bidding	status	창고 선반 공사를 두고 업체들이 가격을 겨루는 건, 지금 몇 단계예요?
+scm	supply-contract	change	납품업체랑 맺으려고 올린 약정에서 기간을 일 년에서 이 년으로 고쳐 주세요.
+scm	sample-request	create	새 원단을 사기 전에 조금만 받아서 만져 보고 싶어요. 공급사에 부탁해 주세요.
+scm	import-customs	status	베트남에서 산 부품이 세관에 묶여 있다던데 지금 어떻게 됐어요?
+scm	inbound	report	공급사에서 창고로 들어온 물건이 지난달 하루에 몇 상자씩이었는지 표로 주세요.
+scm	outbound	change	내일 대전 매장으로 내보낼 물건을 오십 상자에서 칠십 상자로 바꿔 주세요.
+scm	quality-inspection	create	오늘 들어온 유리컵에 금이 간 게 섞였는지 뜯어서 봐 달라고 맡기고 싶어요.
+scm	defect-return	create	공급사가 보낸 철판에 녹이 슬어 있어요. 그쪽으로 돌려보내야겠어요.
+scm	carrier-claim	create	운송회사가 화물을 떨어뜨려서 다 부서졌어요. 그 회사에 물어내라고 해야 합니다.
+scm	stock-count	status	창고 물건을 하나하나 세는 작업, 몇 구역까지 끝났나요?
+scm	stock-adjustment	approve	장부에는 백 개인데 실제로는 아흔 개라 숫자를 고치겠다고 창고에서 올렸어요. 제가 보고 허락하면 되죠?
+scm	warehouse-transfer	create	이천 창고에 있는 선풍기 이백 대를 김해 창고로 보내 주세요.
+scm	store-replenishment	create	부산 매장 진열대에 우산이 거의 없대요. 창고에서 채워 주세요.
+scm	safety-stock	change	건전지는 늘 오백 개는 남겨 두자고 올려 뒀는데 팔백 개로 고치고 싶어요.
+scm	expiry-disposal	report	날짜가 지나서 버린 음료가 올해 달마다 얼마어치인지 정리해 주세요.
+scm	truck-dispatch	status	내일 새벽에 상품 싣고 갈 트럭이랑 기사님, 정해졌어요?
+scm	route-plan	change	트럭이 내일 도는 순서에서 수원을 맨 앞으로 옮겨 주세요. 순서는 이미 짜 뒀어요.
+scm	cold-chain	create	아이스크림 삼십 상자를 녹지 않게 광주까지 날라야 해요.
+scm	air-freight	create	미국 거래처가 급하대요. 부품을 비행기로 부쳐야겠어요.
+scm	warehouse-lease	approve	연말에 물건이 넘쳐서 바깥 창고를 석 달 빌리겠다는 신청이 왔어요. 제가 검토할 차례예요.
+scm	barcode-label	create	새로 들어온 양말에 붙일 바코드 스티커를 삼천 장 찍어 주세요.
+scm	item-code	create	다음 달부터 텀블러를 팔아요. 관리 번호를 하나 붙여 주세요.
+scm	discontinue	approve	안 팔리는 전기방석을 이제 그만 팔자는 신청이 올라왔어요. 제가 정하겠습니다.
+scm	inventory-hold	create	이 분유에 문제가 있다는 말이 있어요. 확인될 때까지 창고에서 못 나가게 묶어 주세요.

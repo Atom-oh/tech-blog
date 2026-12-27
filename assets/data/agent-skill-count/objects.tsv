@@ -1,0 +1,201 @@
+dept	slug	name	kind	what
+cs	refund	환불	A	고객이 산 물건값을 고객에게 돌려주는 일
+cs	exchange	교환	A	고객이 받은 물건을 다른 색이나 크기로 바꿔 주는 일
+cs	return-pickup	반품 수거	A	고객 집에 기사를 보내 돌려보낼 물건을 가져오는 일
+cs	redelivery	재배송	A	고객이 집에 없어 못 받은 물건을 다시 보내는 일
+cs	home-repair	방문 수리	A	기사가 고객 집에 가서 고장 난 제품을 고치는 일
+cs	mail-repair	택배 수리	A	고장 난 제품을 고객에게 우편으로 받아 수리 센터에서 고치는 일
+cs	installation	설치	A	고객이 산 제품을 기사가 집에 달거나 조립해 주는 일
+cs	part-sale	부품 판매	A	고객에게 나사, 필터 같은 교체용 부품만 따로 파는 일
+cs	warranty-extension	보증 연장	A	고객 제품의 무상 수리 기간을 돈을 받고 늘려 주는 일
+cs	point-correction	포인트 보정	A	구매했는데 빠진 적립 포인트를 고객에게 채워 주는 일
+cs	coupon-reissue	쿠폰 재발급	A	기한이 지났거나 잘못 쓴 할인 쿠폰을 고객에게 다시 주는 일
+cs	gift-wrap	선물 포장	A	고객 주문을 포장지와 카드로 꾸며 보내는 일
+cs	subscription	정기배송	A	고객에게 같은 상품을 매달 자동으로 보내는 일
+cs	preorder	예약 구매	A	아직 나오지 않은 신제품을 고객이 미리 사 두는 일
+cs	group-order	단체 주문	B	학교나 모임이 같은 상품을 한꺼번에 많이 사는 일
+cs	cash-receipt	현금영수증	A	현금으로 산 고객에게 소득공제용 영수증을 끊어 주는 일
+cs	store-consult	매장 상담	A	고객이 날짜를 정해 매장에 와서 상담받는 일
+cs	callback	전화 회신	A	상담원이 고객이 원하는 시간에 전화를 거는 일
+cs	complaint	불만 처리	B	직원 태도나 서비스에 대한 고객의 불만을 맡아 답하는 일
+cs	lost-item	매장 분실물	B	고객이 매장에 두고 간 물건을 찾아 돌려주는 일
+cs	damage-compensation	파손 보상	B	배송 중 깨진 물건을 받은 고객에게 보상하는 일
+cs	delay-compensation	지연 보상	B	약속한 날보다 늦게 받은 고객에게 보상하는 일
+cs	price-match	차액 보상	B	산 뒤에 값이 내려간 상품의 차액을 고객에게 주는 일
+cs	trial-group	체험단	B	고객을 뽑아 신제품을 먼저 써 보게 하는 일
+cs	review-takedown	후기 숨김	B	욕설이나 허위 내용이 든 상품 후기를 보이지 않게 하는 일
+cs	data-erasure	고객 정보 삭제	B	고객이 요구한 개인정보를 회사 기록에서 지우는 일
+cs	dormant-account	휴면 회원 복구	A	오래 로그인하지 않아 잠든 고객 회원을 되살리는 일
+cs	ad-optout	광고 수신 거부	A	고객에게 가는 광고 문자와 메일을 멈추는 일
+cs	store-pickup	매장 수령	A	온라인으로 산 물건을 고객이 매장에서 찾아가는 일
+cs	display-sale	전시품 판매	B	매장에 진열했던 제품을 고객에게 싸게 파는 일
+cs	trade-in	보상 판매	A	고객이 쓰던 제품을 받고 새 제품 값을 깎아 주는 일
+cs	product-rental	제품 대여	A	고객에게 행사용 제품을 며칠 빌려주는 일
+cs	gift-card	선물카드	B	고객에게 금액이 든 선물카드를 파는 일
+cs	interpreter	외국어 상담	A	한국어가 서툰 고객에게 통역사를 붙여 상담하는 일
+cs	user-class	사용법 강좌	A	고객이 매장에 모여 제품 쓰는 법을 배우는 일
+cs	membership-tier	회원 등급 조정	B	구매 실적에 따라 고객의 회원 등급을 올리거나 내리는 일
+cs	overseas-delivery	해외 배송	A	고객 주문을 외국 주소로 보내는 일
+cs	recall	리콜	B	결함이 밝혀진 제품을 고객에게서 거둬 무상으로 고치는 일
+cs	photo-proof	배송 사진 확인	A	물건을 어디에 두었는지 기사가 찍은 사진을 고객에게 보내는 일
+cs	disposal	폐가전 수거	A	고객이 버릴 낡은 가전을 집에서 가져와 처리하는 일
+fin	expense-claim	개인 경비 정산	A	직원이 자기 돈으로 먼저 낸 업무 비용을 돌려받는 일
+fin	corporate-card	법인카드	B	직원에게 회사 이름의 신용카드를 만들어 주는 일
+fin	card-limit	카드 한도 상향	A	법인카드로 한 달에 쓸 수 있는 금액을 늘리는 일
+fin	travel-advance	출장비 선지급	A	출장 가기 전에 쓸 돈을 직원에게 미리 주는 일
+fin	tax-invoice	세금계산서	B	거래처에 물건을 팔고 부가세 증빙을 끊어 주는 일
+fin	vendor-payment	거래처 대금 지급	B	납품한 거래처에 물건값을 보내는 일
+fin	receivable	미수금 독촉	B	거래처가 기한이 지나도록 내지 않은 돈을 받아 내는 일
+fin	overpayment-return	과입금 반환	B	거래처가 실수로 더 보낸 돈을 돌려주는 일
+fin	budget-transfer	예산 이동	B	한 항목에 남은 부서 예산을 다른 항목으로 옮기는 일
+fin	budget-extra	추가 예산	B	연간 계획에 없던 돈을 부서에 더 배정하는 일
+fin	bank-account	회사 통장	B	회사 이름으로 은행 계좌를 여닫고 관리하는 일
+fin	fixed-asset	고정자산 등재	B	비싼 기계나 가구를 회사 재산 장부에 올리는 일
+fin	asset-writeoff	자산 폐기 처리	B	더는 못 쓰는 회사 재산을 장부에서 지우는 일
+fin	donation	기부금	B	회사가 외부 단체에 돈을 기부하는 일
+fin	petty-cash	소액 현금	B	사무실 금고에 두고 쓰는 잔돈을 채우고 쓰는 일
+fin	foreign-remittance	해외 송금	B	외국 거래처에 외화로 돈을 보내는 일
+fin	audit-document	회계 감사 자료	B	외부 회계사가 요구한 장부와 증빙을 내주는 일
+fin	insurance-claim	회사 보험금 청구	A	화재나 도난으로 입은 회사 손해를 보험사에 청구하는 일
+fin	guarantee-deposit	보증금 회수	B	빌린 사무실을 비우고 맡겨 둔 돈을 돌려받는 일
+fin	loan	회사 대출	B	회사가 은행에서 사업 자금을 빌리는 일
+fin	meeting-meal	회의 식대	A	회의 중에 먹은 밥값을 회사 돈으로 처리하는 일
+fin	client-gift	접대비	A	거래처 손님을 대접한 식사와 선물값을 처리하는 일
+fin	lost-receipt	영수증 분실 소명	A	영수증을 잃어버린 지출을 사유서로 대신 증명하는 일
+fin	vat-filing	부가세 신고	B	분기마다 부가가치세를 계산해 세무서에 내는 일
+fin	withholding-tax	원천세 신고	B	외부 강사나 프리랜서에게 줄 돈에서 뗀 세금을 내는 일
+fin	exchange-rate	기준 환율	B	외화 거래에 쓸 회사 내부 환율을 정하는 일
+fin	cost-center	비용 부서 코드	B	지출을 어느 부서 몫으로 적을지 나타내는 번호를 만드는 일
+fin	price-list	판매 단가표	B	제품별로 거래처에 파는 값을 정해 두는 일
+fin	discount-approval	특별 할인	B	큰 거래처에 정해진 값보다 싸게 파는 일
+fin	credit-limit	거래처 외상 한도	B	거래처가 돈을 나중에 내기로 하고 살 수 있는 최대 금액을 정하는 일
+fin	software-license-fee	구독료 납부	B	부서가 쓰는 유료 프로그램의 매달 사용료를 내는 일
+fin	telecom-allowance	통신비 지원	A	업무에 개인 휴대전화를 쓰는 직원에게 요금을 보태 주는 일
+fin	fuel-allowance	유류비 정산	A	직원이 자기 차로 외근한 거리만큼 기름값을 돌려받는 일
+fin	refund-tax	세금 환급	B	회사가 더 낸 세금을 세무서에서 돌려받는 일
+fin	dividend	배당금	B	주주에게 회사 이익을 나눠 주는 일
+fin	invoice-correction	세금계산서 정정	B	금액이나 날짜가 틀린 채 이미 끊은 부가세 증빙을 바로잡는 일
+fin	month-close	월 마감	B	한 달 장부를 닫고 더 고치지 못하게 하는 일
+fin	project-code	사업 코드	B	프로젝트마다 수입과 지출을 따로 모으는 번호를 만드는 일
+fin	penalty-payment	과태료 납부	B	회사가 관공서에서 받은 벌금 고지서를 내는 일
+fin	sponsor-fee	행사 후원금	B	외부 행사에 회사 이름을 걸고 돈을 대는 일
+hr	annual-leave	연차	A	직원이 해마다 받는 유급 휴가를 쓰는 일
+hr	sick-leave	병가	A	아픈 직원이 진단서를 내고 쉬는 일
+hr	parental-leave	육아휴직	A	아이를 키우려고 직원이 몇 달 이상 쉬는 일
+hr	family-event-leave	경조 휴가	A	결혼이나 장례 때 직원이 따로 받는 휴가를 쓰는 일
+hr	family-event-money	경조금	A	결혼하거나 상을 당한 직원에게 회사가 돈을 주는 일
+hr	remote-work	재택근무	A	직원이 정한 날에 집에서 일하는 일
+hr	flex-time	시차 출퇴근	A	직원이 출근과 퇴근 시각을 앞뒤로 옮기는 일
+hr	overtime	연장근무	A	정해진 근무 시간을 넘겨 저녁까지 일하는 일
+hr	holiday-work	휴일 근무	A	직원이 주말이나 공휴일에 나와 일하는 일
+hr	attendance-fix	출퇴근 기록 정정	A	출입증을 안 찍어 빠진 출근이나 퇴근 시각을 바로잡는 일
+hr	employment-cert	재직증명서	A	지금 회사에 다니고 있음을 증명하는 서류를 떼어 주는 일
+hr	career-cert	경력증명서	A	퇴사한 사람이 예전에 다닌 기간과 업무를 증명하는 서류를 떼어 주는 일
+hr	income-cert	소득증명서	A	작년에 받은 급여와 낸 세금을 증명하는 서류를 떼어 주는 일
+hr	payroll-account	급여 계좌	B	직원 월급이 들어갈 은행 계좌를 회사에 등록하는 일
+hr	payslip	급여명세서	B	직원에게 이번 달 월급의 항목별 내역을 보내는 일
+hr	salary-raise	연봉 조정	B	직원의 다음 해 연봉을 정하는 일
+hr	bonus	성과급	B	실적이 좋은 직원에게 따로 돈을 주는 일
+hr	performance-review	인사 평가	B	상사가 직원의 한 해 업무를 점수로 매기는 일
+hr	promotion	승진	B	직원의 직급을 한 단계 올리는 일
+hr	transfer	부서 이동	A	직원이 다른 팀으로 자리를 옮기는 일
+hr	job-posting	채용 공고	B	새 직원을 뽑는 글을 채용 사이트에 올리는 일
+hr	interview	면접 일정	B	지원자와 면접관이 만날 날짜와 방을 잡는 일
+hr	referral	직원 추천 채용	A	직원이 아는 사람을 지원자로 추천하고 보상을 받는 일
+hr	internship	인턴	B	학생을 몇 달 동안 뽑아 일을 배우게 하는 일
+hr	onboarding	신입 입사 준비	B	새 직원의 첫날에 맞춰 서류와 자리를 챙기는 일
+hr	resignation	퇴사	A	직원이 회사를 그만두는 절차를 밟는 일
+hr	severance	퇴직금	A	그만둔 직원이 근무 기간만큼 목돈을 받는 일
+hr	pension	퇴직연금	A	직원이 노후 자금의 운용 상품을 고르는 일
+hr	job-training	직무 교육	A	직원이 업무 기술을 배우는 외부 강의를 듣는 일
+hr	language-course	어학 수강	A	직원이 외국어 학원비를 지원받아 배우는 일
+hr	tuition	자녀 학자금	A	직원 자녀의 학교 등록금을 회사가 보태 주는 일
+hr	health-check	건강검진	A	직원이 해마다 병원에서 몸 상태를 검사받는 일
+hr	counseling	심리 상담	A	마음이 힘든 직원이 전문 상담사를 만나는 일
+hr	gym	운동비 지원	A	직원이 헬스장이나 수영장에 낸 돈을 보태 주는 일
+hr	club	사내 동호회	B	직원들이 취미 모임을 만들고 활동비를 받는 일
+hr	award	우수 사원 포상	B	본보기가 되는 직원을 뽑아 상을 주는 일
+hr	discipline	징계	B	규칙을 어긴 직원에게 벌을 정하는 일
+hr	harassment-report	괴롭힘 신고	B	직장 안의 따돌림이나 폭언 피해를 조사하는 일
+hr	work-injury	산업재해	B	일하다 다친 직원의 치료비를 나라 보험으로 처리하는 일
+hr	concurrent-job	겸업	A	직원이 퇴근 뒤에 다른 돈벌이를 해도 되는지 허락받는 일
+ga	meeting-room	회의실 예약	A	회사 안에서 모일 방을 시간을 정해 잡는 일
+ga	parking	주차	A	직원이 회사 주차장에 자기 차를 댈 자리를 받는 일
+ga	company-car	업무용 차량	A	외근 갈 때 회사 차를 빌려 타는 일
+ga	visitor	방문객 출입	A	외부 손님이 건물에 들어올 수 있게 미리 올리는 일
+ga	access-badge	출입증	A	직원이 문을 여는 사원 카드를 받는 일
+ga	seat-move	자리 이전	A	직원의 책상과 짐을 다른 층이나 구역으로 옮기는 일
+ga	facility-repair	시설 수리	A	고장 난 사무실 조명, 문, 수도를 고치는 일
+ga	aircon	냉난방 연장	A	밤이나 주말에도 사무실 에어컨과 난방을 켜 두는 일
+ga	cleaning	특별 청소	A	카펫 얼룩처럼 평소 청소로 안 지는 곳을 따로 닦는 일
+ga	stationery	사무용품	A	펜, 종이, 파일 같은 소모품을 부서에 나눠 주는 일
+ga	name-card	명함	A	직원의 이름과 연락처가 찍힌 카드를 인쇄하는 일
+ga	courier	사내 퀵	A	급한 서류를 오토바이로 다른 회사에 보내는 일
+ga	mailroom	우편물 보관	A	회사로 온 직원 앞 편지와 소포를 맡아 두는 일
+ga	event-equipment	행사 장비	A	사내 행사에 쓸 마이크, 의자, 현수막을 빌려주는 일
+ga	company-housing	사택	A	먼 곳에서 온 직원이 회사 숙소에 사는 일
+ga	shuttle	통근 버스	A	직원이 아침저녁 회사 버스의 좌석을 받는 일
+ga	cafeteria	구내식당 식권	A	직원이 회사 식당에서 먹을 끼니를 미리 사는 일
+ga	seal	회사 도장	B	계약서에 찍을 법인 인감을 내주는 일
+ga	contract-storage	계약서 보관	B	서명이 끝난 계약서 원본을 금고에 넣고 관리하는 일
+ga	document-destruction	문서 파쇄	A	보관 기한이 지난 비밀 서류를 업체에 맡겨 없애는 일
+ga	laptop-loan	노트북 대여	A	출장이나 교육 때 며칠 쓸 컴퓨터를 빌려주는 일
+ga	pc-replacement	업무용 PC 교체	A	오래돼 느린 직원 컴퓨터를 새것으로 바꿔 주는 일
+ga	pc-repair	업무용 PC 수리	A	직원 컴퓨터의 깨진 화면이나 안 눌리는 자판을 고치는 일
+ga	monitor	추가 모니터	A	직원 책상에 화면을 하나 더 놓아 주는 일
+ga	software-install	프로그램 설치	A	직원 컴퓨터에 허가된 프로그램을 깔아 주는 일
+ga	password-reset	비밀번호 초기화	A	직원이 사내 시스템 암호를 잊었을 때 새로 만들어 주는 일
+ga	account-create	사내 계정	B	새 직원이나 협력사 직원의 로그인 아이디를 만드는 일
+ga	shared-mailbox	공용 메일함	B	팀이 함께 쓰는 대표 메일 주소를 만드는 일
+ga	mailing-list	메일 묶음 주소	B	한 번에 여러 직원에게 가는 메일 주소를 관리하는 일
+ga	shared-folder	공유 폴더 권한	A	다른 팀의 파일 보관함을 열어 볼 수 있게 되는 일
+ga	vpn	사외 접속	A	집이나 출장지에서 회사 전산망에 들어오게 하는 일
+ga	wifi-guest	손님용 와이파이	A	회사를 찾은 외부인에게 며칠짜리 무선 인터넷을 열어 주는 일
+ga	printer	복합기	A	층마다 있는 인쇄기를 새로 놓거나 옮기는 일
+ga	desk-phone	내선 전화	A	직원 책상의 사내 전화번호를 받는 일
+ga	company-phone	업무용 휴대전화	A	회사 명의의 스마트폰을 직원에게 주는 일
+ga	video-conference	화상회의 계정	A	큰 온라인 회의를 여는 유료 계정을 며칠 쓰는 일
+ga	usb-permit	외부 저장장치 허용	A	막혀 있는 USB 메모리를 회사 컴퓨터에 꽂아 쓰게 하는 일
+ga	file-recovery	파일 복구	A	실수로 지운 업무 파일을 백업에서 되살리는 일
+ga	phishing-report	수상한 메일 신고	B	직원이 받은 사기 메일을 보안 담당이 조사하는 일
+ga	security-training	보안 교육	B	모든 직원이 해마다 정보 보호 강의를 듣게 하는 일
+scm	purchase-order	발주	B	공급사에 자재와 상품을 주문하는 일
+scm	recurring-order	정기 발주	B	공급사에 같은 자재를 매달 자동으로 주문하는 일
+scm	urgent-order	긴급 발주	B	재고가 바닥나 공급사에 당일 납품을 주문하는 일
+scm	vendor-registration	공급사 등록	B	새로 거래할 납품업체를 회사 명부에 올리는 일
+scm	vendor-evaluation	공급사 평가	B	납품업체의 품질과 납기를 점수로 매기는 일
+scm	quote-request	견적 요청	B	여러 납품업체에 값을 물어 비교하는 일
+scm	bidding	입찰	B	큰 구매를 두고 납품업체들이 가격을 겨루게 하는 일
+scm	supply-contract	공급 계약	B	납품업체와 단가와 기간을 정해 약정을 맺는 일
+scm	sample-request	자재 견본	B	사기 전에 품질을 보려고 공급사에서 견본을 받는 일
+scm	import-customs	수입 통관	B	외국에서 산 자재를 세관을 거쳐 들여오는 일
+scm	export-customs	수출 신고	B	외국 거래처로 나가는 상품을 세관에 알리는 일
+scm	inbound	입고	B	공급사가 보낸 물건을 창고에 들이고 수량을 맞추는 일
+scm	outbound	출고	B	창고의 물건을 거래처나 매장으로 내보내는 일
+scm	quality-inspection	입고 검사	B	들어온 자재를 뜯어 불량이 있는지 살피는 일
+scm	defect-return	불량 자재 반송	B	품질이 나쁜 자재를 공급사에 돌려보내는 일
+scm	carrier-claim	운송사 배상 청구	B	화물을 부순 운송회사에 물어내라고 요구하는 일
+scm	stock-count	재고 실사	B	창고의 실제 수량을 세어 장부와 맞추는 일
+scm	stock-adjustment	재고 수량 보정	B	장부와 다른 창고 수량을 실제에 맞게 고쳐 적는 일
+scm	warehouse-transfer	창고 간 이동	B	한 창고의 물건을 다른 창고로 옮기는 일
+scm	store-replenishment	매장 보충	B	매장 진열대에 모자란 상품을 창고에서 채워 주는 일
+scm	safety-stock	안전 재고	B	떨어지지 않게 늘 남겨 둘 최소 수량을 정하는 일
+scm	expiry-disposal	유통기한 폐기	B	기한이 지난 창고 상품을 골라 버리는 일
+scm	pallet	팰릿 회수	B	거래처에 물건과 함께 나간 나무 받침대를 돌려받는 일
+scm	truck-dispatch	화물차 배차	B	상품을 실어 나를 트럭과 기사를 정하는 일
+scm	route-plan	배송 경로	B	트럭이 하루에 도는 거래처의 순서를 짜는 일
+scm	cold-chain	냉장 운송	B	온도를 지켜야 하는 상품을 냉장차로 나르는 일
+scm	air-freight	항공 화물	B	급한 수출품을 비행기로 부치는 일
+scm	sea-freight	해상 화물	B	컨테이너를 배에 실어 보내는 일
+scm	warehouse-lease	임시 창고	B	성수기에 물건을 둘 외부 창고를 몇 달 빌리는 일
+scm	forklift	지게차 점검	B	창고에서 쓰는 지게차의 안전을 정기로 살피는 일
+scm	barcode-label	바코드 라벨	B	상품에 붙일 바코드 스티커를 찍어 내는 일
+scm	packaging-material	포장 자재	B	출고에 쓸 상자와 완충재를 들여놓는 일
+scm	item-code	품목 코드	B	새로 취급할 상품에 관리 번호를 붙이는 일
+scm	discontinue	단종	B	더는 팔지 않을 상품의 구매와 판매를 끝내는 일
+scm	hazardous	위험물 보관	B	불이 붙기 쉬운 자재를 허가된 칸에 두는 일
+scm	outsourcing	외주 가공	B	자재를 다른 공장에 보내 조립이나 도색을 맡기는 일
+scm	mold	금형	B	부품을 찍어 내는 쇠틀을 협력 공장에 맡기고 관리하는 일
+scm	demand-forecast	수요 예측	B	다음 달에 얼마나 팔릴지 상품별로 셈하는 일
+scm	delivery-slot	하역 시간	B	납품 트럭이 창고 앞에 짐을 내릴 시각을 정하는 일
+scm	inventory-hold	출하 보류	B	문제가 의심되는 창고 상품을 나가지 못하게 묶는 일

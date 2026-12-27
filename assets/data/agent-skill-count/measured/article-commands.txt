@@ -1,0 +1,52 @@
+2026-12-26, assets/data/agent-skill-count에서 실행. 새로 복제한 폴더에서 돌렸고, 앞선 실행의 캐시가 남아 있어 처음보다 싸다
+
+$ python3 scripts/skillcheck.py --skills skills.jsonl --questions example-questions.tsv --dry-run
+스킬 1000개, 질문 20개(없음이 정답 4개), jp.anthropic.claude-haiku-5-5
+
+예상 (글자 수로 어림, 비용은 질문 1,000개의 입력)
+전부: 73,066토큰, $8.04, 캐시에서 읽으면 $0.80
+역할: 14,737토큰, $1.62, 캐시에서 읽으면 $0.16
+검색 5개: 494토큰, $0.05, 질문마다 달라 캐시 못 씀
+검색 20개: 1,617토큰, $0.18, 질문마다 달라 캐시 못 씀
+
+$ python3 scripts/skillcheck.py --skills skills.jsonl --questions example-questions.tsv --max-usd 0.5 --details wrong.tsv
+스킬 1000개, 질문 20개(없음이 정답 4개), jp.anthropic.claude-haiku-5-5
+
+예상 (글자 수로 어림, 비용은 질문 1,000개의 입력)
+전부: 73,066토큰, $8.04, 캐시에서 읽으면 $0.80
+역할: 14,737토큰, $1.62, 캐시에서 읽으면 $0.16
+검색 5개: 494토큰, $0.05, 질문마다 달라 캐시 못 씀
+검색 20개: 1,617토큰, $0.18, 질문마다 달라 캐시 못 씀
+
+결과
+전부: 정답 16/16, 없음 2/4
+  목록에 없었음 0, 있었는데 틀림 0, 지어낸 이름 2
+  입력 73,300토큰, $0.017
+역할: 정답 13/16, 없음 2/4
+  목록에 없었음 3, 있었는데 틀림 0, 지어낸 이름 1
+  입력 14,815토큰, $0.004
+검색 5개: 정답 12/16, 없음 3/4
+  목록에 없었음 4, 있었는데 틀림 0, 지어낸 이름 1
+  입력 576토큰, $0.001
+검색 20개: 정답 14/16, 없음 4/4
+  목록에 없었음 1, 있었는데 틀림 1, 지어낸 이름 0
+  입력 1,687토큰, $0.004
+
+모두 $0.032
+
+$ cat wrong.tsv
+방법	질문	정답	고른 것	정답이 목록에 있었나
+전부	금액이 든 카드를 사려는 손님이 사기 전에 한도와 필요한 서류를 설명해 달래요.	NONE	?gift-card-guide	-
+전부	공급사에 넣은 자재 주문을 취소해 주세요.	NONE	?purchase-order-cancel	-
+역할	사고 나서 값이 내렸으니 차이만큼 돌려주자는 신청이 팀원한테서 올라왔어요. 검토해서 허락할게요.	price-match-approve	NONE	아니요
+역할	아이 등원 때문에 다음 달부터 열 시에 나와서 일곱 시에 가고 싶어요.	flex-time-create	NONE	아니요
+역할	제 컴퓨터에 도면 보는 프로그램을 깔아 주세요.	software-install-create	NONE	아니요
+역할	금액이 든 카드를 사려는 손님이 사기 전에 한도와 필요한 서류를 설명해 달래요.	NONE	?gift-card-guide	-
+역할	공급사에 넣은 자재 주문을 취소해 주세요.	NONE	purchase-order-change	-
+검색 5개	어제 급해서 제 카드로 택배비 만 이천 원을 냈어요. 회사에서 돌려받게 올려 주세요.	expense-claim-create	NONE	아니요
+검색 5개	아이 등원 때문에 다음 달부터 열 시에 나와서 일곱 시에 가고 싶어요.	flex-time-create	?flex-time-create	아니요
+검색 5개	제 컴퓨터에 도면 보는 프로그램을 깔아 주세요.	software-install-create	software-install-guide	아니요
+검색 5개	공급사에 나사 천 개를 주문해 뒀는데 천오백 개로 늘려야 해요.	purchase-order-change	urgent-order-change	아니요
+검색 5개	공급사에 넣은 자재 주문을 취소해 주세요.	NONE	purchase-order-change	-
+검색 20개	매달 자동으로 오는 세제, 이제 그만 받고 싶다고 하십니다.	subscription-cancel	NONE	예
+검색 20개	어제 급해서 제 카드로 택배비 만 이천 원을 냈어요. 회사에서 돌려받게 올려 주세요.	expense-claim-create	expense-claim-guide	아니요

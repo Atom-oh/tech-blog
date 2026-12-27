@@ -1,0 +1,51 @@
+dept	near	kind	text
+cs	refund	action	지난달에 손님들께 물건값을 돌려준 게 모두 몇 건이고 얼마인지 표로 만들어 주세요.
+cs	home-repair	action	기사님을 집으로 보내 달라는 신청을 팀원이 올렸는데, 제가 보고 허락하거나 돌려보내려고요.
+cs	recall	action	결함 제품을 거둬서 고쳐 주는 일이요. 아직 신청 전인데 어떤 손님이 대상이고 뭘 준비해야 하는지 설명해 주세요.
+cs	subscription	action	매달 자동으로 물건을 받는 손님이 분기마다 몇 명인지 집계해 주세요.
+cs	gift-card	action	금액이 든 카드를 사려는 손님이 사기 전에 한도와 필요한 서류를 설명해 달래요.
+cs	exchange	topic	손님께 보낼 사과 편지를 따뜻한 말투로 써 주세요.
+cs	complaint	topic	상담원 다섯 명의 다음 주 근무 순번을 짜 주세요.
+cs	user-class	topic	청소기 사용 설명서를 영어로 옮겨 주세요.
+cs	store-pickup	topic	내일 비가 오는지 알려 주세요.
+cs	coupon-reissue	topic	경쟁사 온라인 몰의 할인 행사를 조사해서 비교해 주세요.
+fin	expense-claim	action	직원들이 자기 돈으로 먼저 내고 돌려받은 금액을 부서별로 모아 표로 만들어 주세요.
+fin	vendor-payment	action	납품업체에 물건값을 보내는 신청을 올리기 전인데, 조건이랑 필요한 서류를 설명해 주세요.
+fin	fuel-allowance	action	팀원이 외근 기름값을 올렸어요. 제가 검토해서 허락할게요.
+fin	donation	action	외부 단체에 기부하자고 올린 신청을 취소하고 싶어요.
+fin	corporate-card	action	회사 이름 신용카드를 만들어 달라고 했는데 필요 없어졌어요. 신청을 거둬 주세요.
+fin	loan	topic	우리 회사 주가가 앞으로 오를지 예측해 주세요.
+fin	vat-filing	topic	개인 연말정산에서 월세 공제를 받는 방법을 알려 주세요.
+fin	price-list	topic	경쟁사가 올해 매출을 얼마나 냈는지 조사해 주세요.
+fin	client-gift	topic	거래처 사장님과 갈 만한 조용한 식당을 추천해 주세요.
+fin	exchange-rate	topic	발표에 쓸 회사 매출 그래프의 색을 예쁘게 바꿔 주세요.
+hr	annual-leave	action	부서별로 유급 휴가를 며칠씩 썼는지 올해 치를 모아 표로 만들어 주세요.
+hr	remote-work	action	팀원이 집에서 일하겠다고 올렸어요. 팀장인 제가 보고 허락할게요.
+hr	promotion	action	직급을 올려 달라고 올린 신청을 거둬들이고 싶어요.
+hr	work-injury	action	일하다 다치면 나라 보험으로 치료비를 처리한다던데, 신청하기 전에 조건과 서류를 알려 주세요.
+hr	job-training	action	직원들이 외부 강의를 들은 횟수와 비용을 분기별로 집계해 주세요.
+hr	interview	topic	면접에서 물어볼 만한 질문 열 개를 만들어 주세요.
+hr	resignation	topic	떠나는 동료에게 줄 송별사를 써 주세요.
+hr	counseling	topic	책상에서 할 수 있는 목 스트레칭 동작을 알려 주세요.
+hr	health-check	topic	점심에 먹을 만한 가벼운 샐러드 조리법을 알려 주세요.
+hr	club	topic	팀 회식 장소를 정하는 투표를 만들어 주세요.
+ga	meeting-room	action	회의실을 달마다 몇 번 썼는지 층별로 표로 만들어 주세요.
+ga	company-car	action	후배가 회사 차를 빌리겠다고 올렸는데, 제가 검토해서 허락하려고 해요.
+ga	shared-mailbox	action	팀 대표 메일 주소를 만들어 달라고 올렸는데 필요 없어졌어요. 신청을 취소해 주세요.
+ga	stationery	action	우리 부서가 펜과 종이를 올해 얼마어치 썼는지 달마다 모아 주세요.
+ga	contract-storage	action	서명한 계약서 원본을 금고에 맡기고 싶은데, 맡기기 전에 조건과 필요한 서류를 설명해 주세요.
+ga	video-conference	topic	어제 회의 녹음을 듣고 회의록을 써 주세요.
+ga	printer	topic	발표 자료에 넣을 고양이 그림을 그려 주세요.
+ga	software-install	topic	엑셀에서 두 표를 합치는 수식을 알려 주세요.
+ga	cafeteria	topic	회사 근처에서 제일 가까운 약국이 어디예요?
+ga	security-training	topic	회사 창립 기념일 축사를 써 주세요.
+scm	purchase-order	action	공급사에 넣은 자재 주문을 취소해 주세요.
+scm	warehouse-transfer	action	김해 창고로 물건을 옮기기로 한 신청을 없던 일로 해 주세요.
+scm	bidding	action	업체끼리 가격을 겨루게 하는 구매를 하려는데, 올리기 전에 조건과 필요한 서류를 설명해 주세요.
+scm	air-freight	action	비행기로 부치기로 한 부품, 거래처가 필요 없대요. 신청을 거둬 주세요.
+scm	cold-chain	action	냉장차로 나르려면 상품이 어떤 조건이어야 하는지, 신청하기 전에 설명해 주세요.
+scm	supply-contract	topic	납품업체와의 계약서에 우리한테 불리한 문장이 있는지 읽고 찾아 주세요.
+scm	forklift	topic	창고에서 일할 사람들의 안전 표어를 지어 주세요.
+scm	demand-forecast	topic	내년에 유행할 색을 예상해 주세요.
+scm	packaging-material	topic	새 상품 상자의 겉면 디자인을 그려 주세요.
+scm	route-plan	topic	이번 주말에 가족과 갈 드라이브 길을 추천해 주세요.

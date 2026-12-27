@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 624" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>목록이 길어지면 못 고를까</title><desc>Haiku 5.5, 반복해서 물어 다수결. 정답이 있는 질문에서 맞힌 수: 10개 150개 중 150개, 50개 150개 중 150개, 200개 150개 중 150개, 1,000개 150개 중 148개. 맞는 스킬이 없을 때 “없음”이라고 답한 수: 10개 50개 중 42개, 50개 50개 중 43개, 200개 50개 중 41개, 1,000개 50개 중 38개.</desc><rect width="960" height="624" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">목록이 길어지면 못 고를까</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">Haiku 5.5, 반복해서 물어 다수결</text>
+<text x="28.0" y="108.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">정답이 있는 질문에서 맞힌 수</text>
+<text x="28.0" y="141.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">10개</text>
+<text x="28.0" y="162.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">이웃 5개 포함</text>
+<rect x="330.0" y="131.0" width="480.0" height="24.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="330.0" y="131.0" width="480.0" height="24.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M798.0 143.0H810.0M798.0 137.0v12M810.0 137.0v12" stroke="#fff" stroke-width="5"/><path d="M798.0 143.0H810.0M798.0 137.0v12M810.0 137.0v12" stroke="#262724" stroke-width="2"/>
+<text x="932.0" y="150.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="end">150 / 150</text>
+<text x="28.0" y="193.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">50개</text>
+<text x="28.0" y="214.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">이웃 5개 포함</text>
+<rect x="330.0" y="183.0" width="480.0" height="24.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="330.0" y="183.0" width="480.0" height="24.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M798.0 195.0H810.0M798.0 189.0v12M810.0 189.0v12" stroke="#fff" stroke-width="5"/><path d="M798.0 195.0H810.0M798.0 189.0v12M810.0 189.0v12" stroke="#262724" stroke-width="2"/>
+<text x="932.0" y="202.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="end">150 / 150</text>
+<text x="28.0" y="245.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">200개</text>
+<text x="28.0" y="266.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">부서 전체</text>
+<rect x="330.0" y="235.0" width="480.0" height="24.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="330.0" y="235.0" width="480.0" height="24.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M798.0 247.0H810.0M798.0 241.0v12M810.0 241.0v12" stroke="#fff" stroke-width="5"/><path d="M798.0 247.0H810.0M798.0 241.0v12M810.0 241.0v12" stroke="#262724" stroke-width="2"/>
+<text x="932.0" y="254.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="end">150 / 150</text>
+<text x="28.0" y="297.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">1,000개</text>
+<text x="28.0" y="318.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">전부</text>
+<rect x="330.0" y="287.0" width="480.0" height="24.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="330.0" y="287.0" width="473.6" height="24.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<path d="M787.3 299.0H808.2M787.3 293.0v12M808.2 293.0v12" stroke="#fff" stroke-width="5"/><path d="M787.3 299.0H808.2M787.3 293.0v12M808.2 293.0v12" stroke="#262724" stroke-width="2"/>
+<text x="932.0" y="306.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="end">148 / 150</text>
+<text x="28.0" y="360.0" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="start">맞는 스킬이 없을 때 “없음”이라고 답한 수</text>
+<text x="28.0" y="393.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">10개</text>
+<text x="28.0" y="414.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">이웃 5개 포함</text>
+<rect x="330.0" y="383.0" width="480.0" height="24.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="330.0" y="383.0" width="403.2" height="24.0" rx="4" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<path d="M673.2 395.0H770.0M673.2 389.0v12M770.0 389.0v12" stroke="#fff" stroke-width="5"/><path d="M673.2 395.0H770.0M673.2 389.0v12M770.0 389.0v12" stroke="#262724" stroke-width="2"/>
+<text x="932.0" y="402.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="end">42 / 50</text>
+<text x="28.0" y="445.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">50개</text>
+<text x="28.0" y="466.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">이웃 5개 포함</text>
+<rect x="330.0" y="435.0" width="480.0" height="24.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="330.0" y="435.0" width="412.8" height="24.0" rx="4" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<path d="M684.3 447.0H776.6M684.3 441.0v12M776.6 441.0v12" stroke="#fff" stroke-width="5"/><path d="M684.3 447.0H776.6M684.3 441.0v12M776.6 441.0v12" stroke="#262724" stroke-width="2"/>
+<text x="932.0" y="454.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="end">43 / 50</text>
+<text x="28.0" y="497.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">200개</text>
+<text x="28.0" y="518.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">부서 전체</text>
+<rect x="330.0" y="487.0" width="480.0" height="24.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="330.0" y="487.0" width="393.6" height="24.0" rx="4" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<path d="M662.2 499.0H763.1M662.2 493.0v12M763.1 493.0v12" stroke="#fff" stroke-width="5"/><path d="M662.2 499.0H763.1M662.2 493.0v12M763.1 493.0v12" stroke="#262724" stroke-width="2"/>
+<text x="932.0" y="506.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="end">41 / 50</text>
+<text x="28.0" y="549.0" font-size="16.5" fill="#262724" font-weight="bold" text-anchor="start">1,000개</text>
+<text x="28.0" y="570.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">전부</text>
+<rect x="330.0" y="539.0" width="480.0" height="24.0" rx="4" fill="#e6e3da" stroke="none" stroke-width="2"/>
+<rect x="330.0" y="539.0" width="364.8" height="24.0" rx="4" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<path d="M630.4 551.0H741.4M630.4 545.0v12M741.4 545.0v12" stroke="#fff" stroke-width="5"/><path d="M630.4 551.0H741.4M630.4 545.0v12M741.4 545.0v12" stroke="#262724" stroke-width="2"/>
+<text x="932.0" y="558.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="end">38 / 50</text>
+<text x="28.0" y="604.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">가로선은 95% 신뢰 구간</text>
+</svg>

@@ -1,0 +1,1000 @@
+{"name": "refund-create", "dept": "cs", "family": "refund", "action": "create", "description": "고객이 산 물건값을 고객에게 돌려주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "refund-change", "dept": "cs", "family": "refund", "action": "change", "description": "고객이 산 물건값을 고객에게 돌려주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "refund-cancel", "dept": "cs", "family": "refund", "action": "cancel", "description": "고객이 산 물건값을 고객에게 돌려주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "refund-status", "dept": "cs", "family": "refund", "action": "status", "description": "고객이 산 물건값을 고객에게 돌려주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "refund-guide", "dept": "cs", "family": "refund", "action": "guide", "description": "고객이 산 물건값을 고객에게 돌려주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "exchange-create", "dept": "cs", "family": "exchange", "action": "create", "description": "고객이 받은 물건을 다른 색이나 크기로 바꿔 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "exchange-change", "dept": "cs", "family": "exchange", "action": "change", "description": "고객이 받은 물건을 다른 색이나 크기로 바꿔 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "exchange-cancel", "dept": "cs", "family": "exchange", "action": "cancel", "description": "고객이 받은 물건을 다른 색이나 크기로 바꿔 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "exchange-status", "dept": "cs", "family": "exchange", "action": "status", "description": "고객이 받은 물건을 다른 색이나 크기로 바꿔 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "exchange-guide", "dept": "cs", "family": "exchange", "action": "guide", "description": "고객이 받은 물건을 다른 색이나 크기로 바꿔 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "return-pickup-create", "dept": "cs", "family": "return-pickup", "action": "create", "description": "고객 집에 기사를 보내 돌려보낼 물건을 가져오는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "return-pickup-change", "dept": "cs", "family": "return-pickup", "action": "change", "description": "고객 집에 기사를 보내 돌려보낼 물건을 가져오는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "return-pickup-cancel", "dept": "cs", "family": "return-pickup", "action": "cancel", "description": "고객 집에 기사를 보내 돌려보낼 물건을 가져오는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "return-pickup-status", "dept": "cs", "family": "return-pickup", "action": "status", "description": "고객 집에 기사를 보내 돌려보낼 물건을 가져오는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "return-pickup-guide", "dept": "cs", "family": "return-pickup", "action": "guide", "description": "고객 집에 기사를 보내 돌려보낼 물건을 가져오는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "redelivery-create", "dept": "cs", "family": "redelivery", "action": "create", "description": "고객이 집에 없어 못 받은 물건을 다시 보내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "redelivery-change", "dept": "cs", "family": "redelivery", "action": "change", "description": "고객이 집에 없어 못 받은 물건을 다시 보내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "redelivery-cancel", "dept": "cs", "family": "redelivery", "action": "cancel", "description": "고객이 집에 없어 못 받은 물건을 다시 보내는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "redelivery-status", "dept": "cs", "family": "redelivery", "action": "status", "description": "고객이 집에 없어 못 받은 물건을 다시 보내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "redelivery-guide", "dept": "cs", "family": "redelivery", "action": "guide", "description": "고객이 집에 없어 못 받은 물건을 다시 보내는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "home-repair-create", "dept": "cs", "family": "home-repair", "action": "create", "description": "기사가 고객 집에 가서 고장 난 제품을 고치는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "home-repair-change", "dept": "cs", "family": "home-repair", "action": "change", "description": "기사가 고객 집에 가서 고장 난 제품을 고치는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "home-repair-cancel", "dept": "cs", "family": "home-repair", "action": "cancel", "description": "기사가 고객 집에 가서 고장 난 제품을 고치는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "home-repair-status", "dept": "cs", "family": "home-repair", "action": "status", "description": "기사가 고객 집에 가서 고장 난 제품을 고치는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "home-repair-guide", "dept": "cs", "family": "home-repair", "action": "guide", "description": "기사가 고객 집에 가서 고장 난 제품을 고치는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "mail-repair-create", "dept": "cs", "family": "mail-repair", "action": "create", "description": "고장 난 제품을 고객에게 우편으로 받아 수리 센터에서 고치는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "mail-repair-change", "dept": "cs", "family": "mail-repair", "action": "change", "description": "고장 난 제품을 고객에게 우편으로 받아 수리 센터에서 고치는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "mail-repair-cancel", "dept": "cs", "family": "mail-repair", "action": "cancel", "description": "고장 난 제품을 고객에게 우편으로 받아 수리 센터에서 고치는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "mail-repair-status", "dept": "cs", "family": "mail-repair", "action": "status", "description": "고장 난 제품을 고객에게 우편으로 받아 수리 센터에서 고치는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "mail-repair-guide", "dept": "cs", "family": "mail-repair", "action": "guide", "description": "고장 난 제품을 고객에게 우편으로 받아 수리 센터에서 고치는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "installation-create", "dept": "cs", "family": "installation", "action": "create", "description": "고객이 산 제품을 기사가 집에 달거나 조립해 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "installation-change", "dept": "cs", "family": "installation", "action": "change", "description": "고객이 산 제품을 기사가 집에 달거나 조립해 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "installation-cancel", "dept": "cs", "family": "installation", "action": "cancel", "description": "고객이 산 제품을 기사가 집에 달거나 조립해 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "installation-status", "dept": "cs", "family": "installation", "action": "status", "description": "고객이 산 제품을 기사가 집에 달거나 조립해 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "installation-guide", "dept": "cs", "family": "installation", "action": "guide", "description": "고객이 산 제품을 기사가 집에 달거나 조립해 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "part-sale-create", "dept": "cs", "family": "part-sale", "action": "create", "description": "고객에게 나사, 필터 같은 교체용 부품만 따로 파는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "part-sale-change", "dept": "cs", "family": "part-sale", "action": "change", "description": "고객에게 나사, 필터 같은 교체용 부품만 따로 파는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "part-sale-cancel", "dept": "cs", "family": "part-sale", "action": "cancel", "description": "고객에게 나사, 필터 같은 교체용 부품만 따로 파는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "part-sale-status", "dept": "cs", "family": "part-sale", "action": "status", "description": "고객에게 나사, 필터 같은 교체용 부품만 따로 파는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "part-sale-guide", "dept": "cs", "family": "part-sale", "action": "guide", "description": "고객에게 나사, 필터 같은 교체용 부품만 따로 파는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "warranty-extension-create", "dept": "cs", "family": "warranty-extension", "action": "create", "description": "고객 제품의 무상 수리 기간을 돈을 받고 늘려 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "warranty-extension-change", "dept": "cs", "family": "warranty-extension", "action": "change", "description": "고객 제품의 무상 수리 기간을 돈을 받고 늘려 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "warranty-extension-cancel", "dept": "cs", "family": "warranty-extension", "action": "cancel", "description": "고객 제품의 무상 수리 기간을 돈을 받고 늘려 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "warranty-extension-status", "dept": "cs", "family": "warranty-extension", "action": "status", "description": "고객 제품의 무상 수리 기간을 돈을 받고 늘려 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "warranty-extension-guide", "dept": "cs", "family": "warranty-extension", "action": "guide", "description": "고객 제품의 무상 수리 기간을 돈을 받고 늘려 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "point-correction-create", "dept": "cs", "family": "point-correction", "action": "create", "description": "구매했는데 빠진 적립 포인트를 고객에게 채워 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "point-correction-change", "dept": "cs", "family": "point-correction", "action": "change", "description": "구매했는데 빠진 적립 포인트를 고객에게 채워 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "point-correction-cancel", "dept": "cs", "family": "point-correction", "action": "cancel", "description": "구매했는데 빠진 적립 포인트를 고객에게 채워 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "point-correction-status", "dept": "cs", "family": "point-correction", "action": "status", "description": "구매했는데 빠진 적립 포인트를 고객에게 채워 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "point-correction-guide", "dept": "cs", "family": "point-correction", "action": "guide", "description": "구매했는데 빠진 적립 포인트를 고객에게 채워 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "coupon-reissue-create", "dept": "cs", "family": "coupon-reissue", "action": "create", "description": "기한이 지났거나 잘못 쓴 할인 쿠폰을 고객에게 다시 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "coupon-reissue-change", "dept": "cs", "family": "coupon-reissue", "action": "change", "description": "기한이 지났거나 잘못 쓴 할인 쿠폰을 고객에게 다시 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "coupon-reissue-cancel", "dept": "cs", "family": "coupon-reissue", "action": "cancel", "description": "기한이 지났거나 잘못 쓴 할인 쿠폰을 고객에게 다시 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "coupon-reissue-status", "dept": "cs", "family": "coupon-reissue", "action": "status", "description": "기한이 지났거나 잘못 쓴 할인 쿠폰을 고객에게 다시 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "coupon-reissue-guide", "dept": "cs", "family": "coupon-reissue", "action": "guide", "description": "기한이 지났거나 잘못 쓴 할인 쿠폰을 고객에게 다시 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "gift-wrap-create", "dept": "cs", "family": "gift-wrap", "action": "create", "description": "고객 주문을 포장지와 카드로 꾸며 보내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "gift-wrap-change", "dept": "cs", "family": "gift-wrap", "action": "change", "description": "고객 주문을 포장지와 카드로 꾸며 보내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "gift-wrap-cancel", "dept": "cs", "family": "gift-wrap", "action": "cancel", "description": "고객 주문을 포장지와 카드로 꾸며 보내는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "gift-wrap-status", "dept": "cs", "family": "gift-wrap", "action": "status", "description": "고객 주문을 포장지와 카드로 꾸며 보내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "gift-wrap-guide", "dept": "cs", "family": "gift-wrap", "action": "guide", "description": "고객 주문을 포장지와 카드로 꾸며 보내는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "subscription-create", "dept": "cs", "family": "subscription", "action": "create", "description": "고객에게 같은 상품을 매달 자동으로 보내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "subscription-change", "dept": "cs", "family": "subscription", "action": "change", "description": "고객에게 같은 상품을 매달 자동으로 보내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "subscription-cancel", "dept": "cs", "family": "subscription", "action": "cancel", "description": "고객에게 같은 상품을 매달 자동으로 보내는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "subscription-status", "dept": "cs", "family": "subscription", "action": "status", "description": "고객에게 같은 상품을 매달 자동으로 보내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "subscription-guide", "dept": "cs", "family": "subscription", "action": "guide", "description": "고객에게 같은 상품을 매달 자동으로 보내는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "preorder-create", "dept": "cs", "family": "preorder", "action": "create", "description": "아직 나오지 않은 신제품을 고객이 미리 사 두는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "preorder-change", "dept": "cs", "family": "preorder", "action": "change", "description": "아직 나오지 않은 신제품을 고객이 미리 사 두는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "preorder-cancel", "dept": "cs", "family": "preorder", "action": "cancel", "description": "아직 나오지 않은 신제품을 고객이 미리 사 두는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "preorder-status", "dept": "cs", "family": "preorder", "action": "status", "description": "아직 나오지 않은 신제품을 고객이 미리 사 두는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "preorder-guide", "dept": "cs", "family": "preorder", "action": "guide", "description": "아직 나오지 않은 신제품을 고객이 미리 사 두는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "group-order-create", "dept": "cs", "family": "group-order", "action": "create", "description": "학교나 모임이 같은 상품을 한꺼번에 많이 사는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "group-order-change", "dept": "cs", "family": "group-order", "action": "change", "description": "학교나 모임이 같은 상품을 한꺼번에 많이 사는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "group-order-approve", "dept": "cs", "family": "group-order", "action": "approve", "description": "학교나 모임이 같은 상품을 한꺼번에 많이 사는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "group-order-status", "dept": "cs", "family": "group-order", "action": "status", "description": "학교나 모임이 같은 상품을 한꺼번에 많이 사는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "group-order-report", "dept": "cs", "family": "group-order", "action": "report", "description": "학교나 모임이 같은 상품을 한꺼번에 많이 사는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "cash-receipt-create", "dept": "cs", "family": "cash-receipt", "action": "create", "description": "현금으로 산 고객에게 소득공제용 영수증을 끊어 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "cash-receipt-change", "dept": "cs", "family": "cash-receipt", "action": "change", "description": "현금으로 산 고객에게 소득공제용 영수증을 끊어 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "cash-receipt-cancel", "dept": "cs", "family": "cash-receipt", "action": "cancel", "description": "현금으로 산 고객에게 소득공제용 영수증을 끊어 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "cash-receipt-status", "dept": "cs", "family": "cash-receipt", "action": "status", "description": "현금으로 산 고객에게 소득공제용 영수증을 끊어 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "cash-receipt-guide", "dept": "cs", "family": "cash-receipt", "action": "guide", "description": "현금으로 산 고객에게 소득공제용 영수증을 끊어 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "store-consult-create", "dept": "cs", "family": "store-consult", "action": "create", "description": "고객이 날짜를 정해 매장에 와서 상담받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "store-consult-change", "dept": "cs", "family": "store-consult", "action": "change", "description": "고객이 날짜를 정해 매장에 와서 상담받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "store-consult-cancel", "dept": "cs", "family": "store-consult", "action": "cancel", "description": "고객이 날짜를 정해 매장에 와서 상담받는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "store-consult-status", "dept": "cs", "family": "store-consult", "action": "status", "description": "고객이 날짜를 정해 매장에 와서 상담받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "store-consult-guide", "dept": "cs", "family": "store-consult", "action": "guide", "description": "고객이 날짜를 정해 매장에 와서 상담받는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "callback-create", "dept": "cs", "family": "callback", "action": "create", "description": "상담원이 고객이 원하는 시간에 전화를 거는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "callback-change", "dept": "cs", "family": "callback", "action": "change", "description": "상담원이 고객이 원하는 시간에 전화를 거는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "callback-cancel", "dept": "cs", "family": "callback", "action": "cancel", "description": "상담원이 고객이 원하는 시간에 전화를 거는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "callback-status", "dept": "cs", "family": "callback", "action": "status", "description": "상담원이 고객이 원하는 시간에 전화를 거는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "callback-guide", "dept": "cs", "family": "callback", "action": "guide", "description": "상담원이 고객이 원하는 시간에 전화를 거는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "complaint-create", "dept": "cs", "family": "complaint", "action": "create", "description": "직원 태도나 서비스에 대한 고객의 불만을 맡아 답하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "complaint-change", "dept": "cs", "family": "complaint", "action": "change", "description": "직원 태도나 서비스에 대한 고객의 불만을 맡아 답하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "complaint-approve", "dept": "cs", "family": "complaint", "action": "approve", "description": "직원 태도나 서비스에 대한 고객의 불만을 맡아 답하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "complaint-status", "dept": "cs", "family": "complaint", "action": "status", "description": "직원 태도나 서비스에 대한 고객의 불만을 맡아 답하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "complaint-report", "dept": "cs", "family": "complaint", "action": "report", "description": "직원 태도나 서비스에 대한 고객의 불만을 맡아 답하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "lost-item-create", "dept": "cs", "family": "lost-item", "action": "create", "description": "고객이 매장에 두고 간 물건을 찾아 돌려주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "lost-item-change", "dept": "cs", "family": "lost-item", "action": "change", "description": "고객이 매장에 두고 간 물건을 찾아 돌려주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "lost-item-approve", "dept": "cs", "family": "lost-item", "action": "approve", "description": "고객이 매장에 두고 간 물건을 찾아 돌려주는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "lost-item-status", "dept": "cs", "family": "lost-item", "action": "status", "description": "고객이 매장에 두고 간 물건을 찾아 돌려주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "lost-item-report", "dept": "cs", "family": "lost-item", "action": "report", "description": "고객이 매장에 두고 간 물건을 찾아 돌려주는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "damage-compensation-create", "dept": "cs", "family": "damage-compensation", "action": "create", "description": "배송 중 깨진 물건을 받은 고객에게 보상하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "damage-compensation-change", "dept": "cs", "family": "damage-compensation", "action": "change", "description": "배송 중 깨진 물건을 받은 고객에게 보상하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "damage-compensation-approve", "dept": "cs", "family": "damage-compensation", "action": "approve", "description": "배송 중 깨진 물건을 받은 고객에게 보상하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "damage-compensation-status", "dept": "cs", "family": "damage-compensation", "action": "status", "description": "배송 중 깨진 물건을 받은 고객에게 보상하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "damage-compensation-report", "dept": "cs", "family": "damage-compensation", "action": "report", "description": "배송 중 깨진 물건을 받은 고객에게 보상하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "delay-compensation-create", "dept": "cs", "family": "delay-compensation", "action": "create", "description": "약속한 날보다 늦게 받은 고객에게 보상하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "delay-compensation-change", "dept": "cs", "family": "delay-compensation", "action": "change", "description": "약속한 날보다 늦게 받은 고객에게 보상하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "delay-compensation-approve", "dept": "cs", "family": "delay-compensation", "action": "approve", "description": "약속한 날보다 늦게 받은 고객에게 보상하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "delay-compensation-status", "dept": "cs", "family": "delay-compensation", "action": "status", "description": "약속한 날보다 늦게 받은 고객에게 보상하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "delay-compensation-report", "dept": "cs", "family": "delay-compensation", "action": "report", "description": "약속한 날보다 늦게 받은 고객에게 보상하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "price-match-create", "dept": "cs", "family": "price-match", "action": "create", "description": "산 뒤에 값이 내려간 상품의 차액을 고객에게 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "price-match-change", "dept": "cs", "family": "price-match", "action": "change", "description": "산 뒤에 값이 내려간 상품의 차액을 고객에게 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "price-match-approve", "dept": "cs", "family": "price-match", "action": "approve", "description": "산 뒤에 값이 내려간 상품의 차액을 고객에게 주는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "price-match-status", "dept": "cs", "family": "price-match", "action": "status", "description": "산 뒤에 값이 내려간 상품의 차액을 고객에게 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "price-match-report", "dept": "cs", "family": "price-match", "action": "report", "description": "산 뒤에 값이 내려간 상품의 차액을 고객에게 주는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "trial-group-create", "dept": "cs", "family": "trial-group", "action": "create", "description": "고객을 뽑아 신제품을 먼저 써 보게 하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "trial-group-change", "dept": "cs", "family": "trial-group", "action": "change", "description": "고객을 뽑아 신제품을 먼저 써 보게 하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "trial-group-approve", "dept": "cs", "family": "trial-group", "action": "approve", "description": "고객을 뽑아 신제품을 먼저 써 보게 하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "trial-group-status", "dept": "cs", "family": "trial-group", "action": "status", "description": "고객을 뽑아 신제품을 먼저 써 보게 하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "trial-group-report", "dept": "cs", "family": "trial-group", "action": "report", "description": "고객을 뽑아 신제품을 먼저 써 보게 하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "review-takedown-create", "dept": "cs", "family": "review-takedown", "action": "create", "description": "욕설이나 허위 내용이 든 상품 후기를 보이지 않게 하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "review-takedown-change", "dept": "cs", "family": "review-takedown", "action": "change", "description": "욕설이나 허위 내용이 든 상품 후기를 보이지 않게 하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "review-takedown-approve", "dept": "cs", "family": "review-takedown", "action": "approve", "description": "욕설이나 허위 내용이 든 상품 후기를 보이지 않게 하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "review-takedown-status", "dept": "cs", "family": "review-takedown", "action": "status", "description": "욕설이나 허위 내용이 든 상품 후기를 보이지 않게 하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "review-takedown-report", "dept": "cs", "family": "review-takedown", "action": "report", "description": "욕설이나 허위 내용이 든 상품 후기를 보이지 않게 하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "data-erasure-create", "dept": "cs", "family": "data-erasure", "action": "create", "description": "고객이 요구한 개인정보를 회사 기록에서 지우는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "data-erasure-change", "dept": "cs", "family": "data-erasure", "action": "change", "description": "고객이 요구한 개인정보를 회사 기록에서 지우는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "data-erasure-approve", "dept": "cs", "family": "data-erasure", "action": "approve", "description": "고객이 요구한 개인정보를 회사 기록에서 지우는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "data-erasure-status", "dept": "cs", "family": "data-erasure", "action": "status", "description": "고객이 요구한 개인정보를 회사 기록에서 지우는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "data-erasure-report", "dept": "cs", "family": "data-erasure", "action": "report", "description": "고객이 요구한 개인정보를 회사 기록에서 지우는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "dormant-account-create", "dept": "cs", "family": "dormant-account", "action": "create", "description": "오래 로그인하지 않아 잠든 고객 회원을 되살리는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "dormant-account-change", "dept": "cs", "family": "dormant-account", "action": "change", "description": "오래 로그인하지 않아 잠든 고객 회원을 되살리는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "dormant-account-cancel", "dept": "cs", "family": "dormant-account", "action": "cancel", "description": "오래 로그인하지 않아 잠든 고객 회원을 되살리는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "dormant-account-status", "dept": "cs", "family": "dormant-account", "action": "status", "description": "오래 로그인하지 않아 잠든 고객 회원을 되살리는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "dormant-account-guide", "dept": "cs", "family": "dormant-account", "action": "guide", "description": "오래 로그인하지 않아 잠든 고객 회원을 되살리는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "ad-optout-create", "dept": "cs", "family": "ad-optout", "action": "create", "description": "고객에게 가는 광고 문자와 메일을 멈추는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "ad-optout-change", "dept": "cs", "family": "ad-optout", "action": "change", "description": "고객에게 가는 광고 문자와 메일을 멈추는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "ad-optout-cancel", "dept": "cs", "family": "ad-optout", "action": "cancel", "description": "고객에게 가는 광고 문자와 메일을 멈추는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "ad-optout-status", "dept": "cs", "family": "ad-optout", "action": "status", "description": "고객에게 가는 광고 문자와 메일을 멈추는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "ad-optout-guide", "dept": "cs", "family": "ad-optout", "action": "guide", "description": "고객에게 가는 광고 문자와 메일을 멈추는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "store-pickup-create", "dept": "cs", "family": "store-pickup", "action": "create", "description": "온라인으로 산 물건을 고객이 매장에서 찾아가는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "store-pickup-change", "dept": "cs", "family": "store-pickup", "action": "change", "description": "온라인으로 산 물건을 고객이 매장에서 찾아가는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "store-pickup-cancel", "dept": "cs", "family": "store-pickup", "action": "cancel", "description": "온라인으로 산 물건을 고객이 매장에서 찾아가는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "store-pickup-status", "dept": "cs", "family": "store-pickup", "action": "status", "description": "온라인으로 산 물건을 고객이 매장에서 찾아가는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "store-pickup-guide", "dept": "cs", "family": "store-pickup", "action": "guide", "description": "온라인으로 산 물건을 고객이 매장에서 찾아가는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "display-sale-create", "dept": "cs", "family": "display-sale", "action": "create", "description": "매장에 진열했던 제품을 고객에게 싸게 파는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "display-sale-change", "dept": "cs", "family": "display-sale", "action": "change", "description": "매장에 진열했던 제품을 고객에게 싸게 파는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "display-sale-approve", "dept": "cs", "family": "display-sale", "action": "approve", "description": "매장에 진열했던 제품을 고객에게 싸게 파는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "display-sale-status", "dept": "cs", "family": "display-sale", "action": "status", "description": "매장에 진열했던 제품을 고객에게 싸게 파는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "display-sale-report", "dept": "cs", "family": "display-sale", "action": "report", "description": "매장에 진열했던 제품을 고객에게 싸게 파는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "trade-in-create", "dept": "cs", "family": "trade-in", "action": "create", "description": "고객이 쓰던 제품을 받고 새 제품 값을 깎아 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "trade-in-change", "dept": "cs", "family": "trade-in", "action": "change", "description": "고객이 쓰던 제품을 받고 새 제품 값을 깎아 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "trade-in-cancel", "dept": "cs", "family": "trade-in", "action": "cancel", "description": "고객이 쓰던 제품을 받고 새 제품 값을 깎아 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "trade-in-status", "dept": "cs", "family": "trade-in", "action": "status", "description": "고객이 쓰던 제품을 받고 새 제품 값을 깎아 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "trade-in-guide", "dept": "cs", "family": "trade-in", "action": "guide", "description": "고객이 쓰던 제품을 받고 새 제품 값을 깎아 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "product-rental-create", "dept": "cs", "family": "product-rental", "action": "create", "description": "고객에게 행사용 제품을 며칠 빌려주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "product-rental-change", "dept": "cs", "family": "product-rental", "action": "change", "description": "고객에게 행사용 제품을 며칠 빌려주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "product-rental-cancel", "dept": "cs", "family": "product-rental", "action": "cancel", "description": "고객에게 행사용 제품을 며칠 빌려주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "product-rental-status", "dept": "cs", "family": "product-rental", "action": "status", "description": "고객에게 행사용 제품을 며칠 빌려주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "product-rental-guide", "dept": "cs", "family": "product-rental", "action": "guide", "description": "고객에게 행사용 제품을 며칠 빌려주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "gift-card-create", "dept": "cs", "family": "gift-card", "action": "create", "description": "고객에게 금액이 든 선물카드를 파는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "gift-card-change", "dept": "cs", "family": "gift-card", "action": "change", "description": "고객에게 금액이 든 선물카드를 파는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "gift-card-approve", "dept": "cs", "family": "gift-card", "action": "approve", "description": "고객에게 금액이 든 선물카드를 파는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "gift-card-status", "dept": "cs", "family": "gift-card", "action": "status", "description": "고객에게 금액이 든 선물카드를 파는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "gift-card-report", "dept": "cs", "family": "gift-card", "action": "report", "description": "고객에게 금액이 든 선물카드를 파는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "interpreter-create", "dept": "cs", "family": "interpreter", "action": "create", "description": "한국어가 서툰 고객에게 통역사를 붙여 상담하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "interpreter-change", "dept": "cs", "family": "interpreter", "action": "change", "description": "한국어가 서툰 고객에게 통역사를 붙여 상담하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "interpreter-cancel", "dept": "cs", "family": "interpreter", "action": "cancel", "description": "한국어가 서툰 고객에게 통역사를 붙여 상담하는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "interpreter-status", "dept": "cs", "family": "interpreter", "action": "status", "description": "한국어가 서툰 고객에게 통역사를 붙여 상담하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "interpreter-guide", "dept": "cs", "family": "interpreter", "action": "guide", "description": "한국어가 서툰 고객에게 통역사를 붙여 상담하는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "user-class-create", "dept": "cs", "family": "user-class", "action": "create", "description": "고객이 매장에 모여 제품 쓰는 법을 배우는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "user-class-change", "dept": "cs", "family": "user-class", "action": "change", "description": "고객이 매장에 모여 제품 쓰는 법을 배우는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "user-class-cancel", "dept": "cs", "family": "user-class", "action": "cancel", "description": "고객이 매장에 모여 제품 쓰는 법을 배우는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "user-class-status", "dept": "cs", "family": "user-class", "action": "status", "description": "고객이 매장에 모여 제품 쓰는 법을 배우는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "user-class-guide", "dept": "cs", "family": "user-class", "action": "guide", "description": "고객이 매장에 모여 제품 쓰는 법을 배우는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "membership-tier-create", "dept": "cs", "family": "membership-tier", "action": "create", "description": "구매 실적에 따라 고객의 회원 등급을 올리거나 내리는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "membership-tier-change", "dept": "cs", "family": "membership-tier", "action": "change", "description": "구매 실적에 따라 고객의 회원 등급을 올리거나 내리는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "membership-tier-approve", "dept": "cs", "family": "membership-tier", "action": "approve", "description": "구매 실적에 따라 고객의 회원 등급을 올리거나 내리는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "membership-tier-status", "dept": "cs", "family": "membership-tier", "action": "status", "description": "구매 실적에 따라 고객의 회원 등급을 올리거나 내리는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "membership-tier-report", "dept": "cs", "family": "membership-tier", "action": "report", "description": "구매 실적에 따라 고객의 회원 등급을 올리거나 내리는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "overseas-delivery-create", "dept": "cs", "family": "overseas-delivery", "action": "create", "description": "고객 주문을 외국 주소로 보내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "overseas-delivery-change", "dept": "cs", "family": "overseas-delivery", "action": "change", "description": "고객 주문을 외국 주소로 보내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "overseas-delivery-cancel", "dept": "cs", "family": "overseas-delivery", "action": "cancel", "description": "고객 주문을 외국 주소로 보내는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "overseas-delivery-status", "dept": "cs", "family": "overseas-delivery", "action": "status", "description": "고객 주문을 외국 주소로 보내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "overseas-delivery-guide", "dept": "cs", "family": "overseas-delivery", "action": "guide", "description": "고객 주문을 외국 주소로 보내는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "recall-create", "dept": "cs", "family": "recall", "action": "create", "description": "결함이 밝혀진 제품을 고객에게서 거둬 무상으로 고치는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "recall-change", "dept": "cs", "family": "recall", "action": "change", "description": "결함이 밝혀진 제품을 고객에게서 거둬 무상으로 고치는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "recall-approve", "dept": "cs", "family": "recall", "action": "approve", "description": "결함이 밝혀진 제품을 고객에게서 거둬 무상으로 고치는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "recall-status", "dept": "cs", "family": "recall", "action": "status", "description": "결함이 밝혀진 제품을 고객에게서 거둬 무상으로 고치는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "recall-report", "dept": "cs", "family": "recall", "action": "report", "description": "결함이 밝혀진 제품을 고객에게서 거둬 무상으로 고치는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "photo-proof-create", "dept": "cs", "family": "photo-proof", "action": "create", "description": "물건을 어디에 두었는지 기사가 찍은 사진을 고객에게 보내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "photo-proof-change", "dept": "cs", "family": "photo-proof", "action": "change", "description": "물건을 어디에 두었는지 기사가 찍은 사진을 고객에게 보내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "photo-proof-cancel", "dept": "cs", "family": "photo-proof", "action": "cancel", "description": "물건을 어디에 두었는지 기사가 찍은 사진을 고객에게 보내는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "photo-proof-status", "dept": "cs", "family": "photo-proof", "action": "status", "description": "물건을 어디에 두었는지 기사가 찍은 사진을 고객에게 보내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "photo-proof-guide", "dept": "cs", "family": "photo-proof", "action": "guide", "description": "물건을 어디에 두었는지 기사가 찍은 사진을 고객에게 보내는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "disposal-create", "dept": "cs", "family": "disposal", "action": "create", "description": "고객이 버릴 낡은 가전을 집에서 가져와 처리하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "disposal-change", "dept": "cs", "family": "disposal", "action": "change", "description": "고객이 버릴 낡은 가전을 집에서 가져와 처리하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "disposal-cancel", "dept": "cs", "family": "disposal", "action": "cancel", "description": "고객이 버릴 낡은 가전을 집에서 가져와 처리하는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "disposal-status", "dept": "cs", "family": "disposal", "action": "status", "description": "고객이 버릴 낡은 가전을 집에서 가져와 처리하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "disposal-guide", "dept": "cs", "family": "disposal", "action": "guide", "description": "고객이 버릴 낡은 가전을 집에서 가져와 처리하는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "expense-claim-create", "dept": "fin", "family": "expense-claim", "action": "create", "description": "직원이 자기 돈으로 먼저 낸 업무 비용을 돌려받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "expense-claim-change", "dept": "fin", "family": "expense-claim", "action": "change", "description": "직원이 자기 돈으로 먼저 낸 업무 비용을 돌려받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "expense-claim-cancel", "dept": "fin", "family": "expense-claim", "action": "cancel", "description": "직원이 자기 돈으로 먼저 낸 업무 비용을 돌려받는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "expense-claim-status", "dept": "fin", "family": "expense-claim", "action": "status", "description": "직원이 자기 돈으로 먼저 낸 업무 비용을 돌려받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "expense-claim-guide", "dept": "fin", "family": "expense-claim", "action": "guide", "description": "직원이 자기 돈으로 먼저 낸 업무 비용을 돌려받는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "corporate-card-create", "dept": "fin", "family": "corporate-card", "action": "create", "description": "직원에게 회사 이름의 신용카드를 만들어 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "corporate-card-change", "dept": "fin", "family": "corporate-card", "action": "change", "description": "직원에게 회사 이름의 신용카드를 만들어 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "corporate-card-approve", "dept": "fin", "family": "corporate-card", "action": "approve", "description": "직원에게 회사 이름의 신용카드를 만들어 주는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "corporate-card-status", "dept": "fin", "family": "corporate-card", "action": "status", "description": "직원에게 회사 이름의 신용카드를 만들어 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "corporate-card-report", "dept": "fin", "family": "corporate-card", "action": "report", "description": "직원에게 회사 이름의 신용카드를 만들어 주는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "card-limit-create", "dept": "fin", "family": "card-limit", "action": "create", "description": "법인카드로 한 달에 쓸 수 있는 금액을 늘리는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "card-limit-change", "dept": "fin", "family": "card-limit", "action": "change", "description": "법인카드로 한 달에 쓸 수 있는 금액을 늘리는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "card-limit-cancel", "dept": "fin", "family": "card-limit", "action": "cancel", "description": "법인카드로 한 달에 쓸 수 있는 금액을 늘리는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "card-limit-status", "dept": "fin", "family": "card-limit", "action": "status", "description": "법인카드로 한 달에 쓸 수 있는 금액을 늘리는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "card-limit-guide", "dept": "fin", "family": "card-limit", "action": "guide", "description": "법인카드로 한 달에 쓸 수 있는 금액을 늘리는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "travel-advance-create", "dept": "fin", "family": "travel-advance", "action": "create", "description": "출장 가기 전에 쓸 돈을 직원에게 미리 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "travel-advance-change", "dept": "fin", "family": "travel-advance", "action": "change", "description": "출장 가기 전에 쓸 돈을 직원에게 미리 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "travel-advance-cancel", "dept": "fin", "family": "travel-advance", "action": "cancel", "description": "출장 가기 전에 쓸 돈을 직원에게 미리 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "travel-advance-status", "dept": "fin", "family": "travel-advance", "action": "status", "description": "출장 가기 전에 쓸 돈을 직원에게 미리 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "travel-advance-guide", "dept": "fin", "family": "travel-advance", "action": "guide", "description": "출장 가기 전에 쓸 돈을 직원에게 미리 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "tax-invoice-create", "dept": "fin", "family": "tax-invoice", "action": "create", "description": "거래처에 물건을 팔고 부가세 증빙을 끊어 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "tax-invoice-change", "dept": "fin", "family": "tax-invoice", "action": "change", "description": "거래처에 물건을 팔고 부가세 증빙을 끊어 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "tax-invoice-approve", "dept": "fin", "family": "tax-invoice", "action": "approve", "description": "거래처에 물건을 팔고 부가세 증빙을 끊어 주는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "tax-invoice-status", "dept": "fin", "family": "tax-invoice", "action": "status", "description": "거래처에 물건을 팔고 부가세 증빙을 끊어 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "tax-invoice-report", "dept": "fin", "family": "tax-invoice", "action": "report", "description": "거래처에 물건을 팔고 부가세 증빙을 끊어 주는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "vendor-payment-create", "dept": "fin", "family": "vendor-payment", "action": "create", "description": "납품한 거래처에 물건값을 보내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "vendor-payment-change", "dept": "fin", "family": "vendor-payment", "action": "change", "description": "납품한 거래처에 물건값을 보내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "vendor-payment-approve", "dept": "fin", "family": "vendor-payment", "action": "approve", "description": "납품한 거래처에 물건값을 보내는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "vendor-payment-status", "dept": "fin", "family": "vendor-payment", "action": "status", "description": "납품한 거래처에 물건값을 보내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "vendor-payment-report", "dept": "fin", "family": "vendor-payment", "action": "report", "description": "납품한 거래처에 물건값을 보내는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "receivable-create", "dept": "fin", "family": "receivable", "action": "create", "description": "거래처가 기한이 지나도록 내지 않은 돈을 받아 내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "receivable-change", "dept": "fin", "family": "receivable", "action": "change", "description": "거래처가 기한이 지나도록 내지 않은 돈을 받아 내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "receivable-approve", "dept": "fin", "family": "receivable", "action": "approve", "description": "거래처가 기한이 지나도록 내지 않은 돈을 받아 내는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "receivable-status", "dept": "fin", "family": "receivable", "action": "status", "description": "거래처가 기한이 지나도록 내지 않은 돈을 받아 내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "receivable-report", "dept": "fin", "family": "receivable", "action": "report", "description": "거래처가 기한이 지나도록 내지 않은 돈을 받아 내는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "overpayment-return-create", "dept": "fin", "family": "overpayment-return", "action": "create", "description": "거래처가 실수로 더 보낸 돈을 돌려주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "overpayment-return-change", "dept": "fin", "family": "overpayment-return", "action": "change", "description": "거래처가 실수로 더 보낸 돈을 돌려주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "overpayment-return-approve", "dept": "fin", "family": "overpayment-return", "action": "approve", "description": "거래처가 실수로 더 보낸 돈을 돌려주는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "overpayment-return-status", "dept": "fin", "family": "overpayment-return", "action": "status", "description": "거래처가 실수로 더 보낸 돈을 돌려주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "overpayment-return-report", "dept": "fin", "family": "overpayment-return", "action": "report", "description": "거래처가 실수로 더 보낸 돈을 돌려주는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "budget-transfer-create", "dept": "fin", "family": "budget-transfer", "action": "create", "description": "한 항목에 남은 부서 예산을 다른 항목으로 옮기는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "budget-transfer-change", "dept": "fin", "family": "budget-transfer", "action": "change", "description": "한 항목에 남은 부서 예산을 다른 항목으로 옮기는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "budget-transfer-approve", "dept": "fin", "family": "budget-transfer", "action": "approve", "description": "한 항목에 남은 부서 예산을 다른 항목으로 옮기는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "budget-transfer-status", "dept": "fin", "family": "budget-transfer", "action": "status", "description": "한 항목에 남은 부서 예산을 다른 항목으로 옮기는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "budget-transfer-report", "dept": "fin", "family": "budget-transfer", "action": "report", "description": "한 항목에 남은 부서 예산을 다른 항목으로 옮기는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "budget-extra-create", "dept": "fin", "family": "budget-extra", "action": "create", "description": "연간 계획에 없던 돈을 부서에 더 배정하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "budget-extra-change", "dept": "fin", "family": "budget-extra", "action": "change", "description": "연간 계획에 없던 돈을 부서에 더 배정하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "budget-extra-approve", "dept": "fin", "family": "budget-extra", "action": "approve", "description": "연간 계획에 없던 돈을 부서에 더 배정하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "budget-extra-status", "dept": "fin", "family": "budget-extra", "action": "status", "description": "연간 계획에 없던 돈을 부서에 더 배정하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "budget-extra-report", "dept": "fin", "family": "budget-extra", "action": "report", "description": "연간 계획에 없던 돈을 부서에 더 배정하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "bank-account-create", "dept": "fin", "family": "bank-account", "action": "create", "description": "회사 이름으로 은행 계좌를 여닫고 관리하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "bank-account-change", "dept": "fin", "family": "bank-account", "action": "change", "description": "회사 이름으로 은행 계좌를 여닫고 관리하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "bank-account-approve", "dept": "fin", "family": "bank-account", "action": "approve", "description": "회사 이름으로 은행 계좌를 여닫고 관리하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "bank-account-status", "dept": "fin", "family": "bank-account", "action": "status", "description": "회사 이름으로 은행 계좌를 여닫고 관리하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "bank-account-report", "dept": "fin", "family": "bank-account", "action": "report", "description": "회사 이름으로 은행 계좌를 여닫고 관리하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "fixed-asset-create", "dept": "fin", "family": "fixed-asset", "action": "create", "description": "비싼 기계나 가구를 회사 재산 장부에 올리는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "fixed-asset-change", "dept": "fin", "family": "fixed-asset", "action": "change", "description": "비싼 기계나 가구를 회사 재산 장부에 올리는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "fixed-asset-approve", "dept": "fin", "family": "fixed-asset", "action": "approve", "description": "비싼 기계나 가구를 회사 재산 장부에 올리는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "fixed-asset-status", "dept": "fin", "family": "fixed-asset", "action": "status", "description": "비싼 기계나 가구를 회사 재산 장부에 올리는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "fixed-asset-report", "dept": "fin", "family": "fixed-asset", "action": "report", "description": "비싼 기계나 가구를 회사 재산 장부에 올리는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "asset-writeoff-create", "dept": "fin", "family": "asset-writeoff", "action": "create", "description": "더는 못 쓰는 회사 재산을 장부에서 지우는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "asset-writeoff-change", "dept": "fin", "family": "asset-writeoff", "action": "change", "description": "더는 못 쓰는 회사 재산을 장부에서 지우는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "asset-writeoff-approve", "dept": "fin", "family": "asset-writeoff", "action": "approve", "description": "더는 못 쓰는 회사 재산을 장부에서 지우는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "asset-writeoff-status", "dept": "fin", "family": "asset-writeoff", "action": "status", "description": "더는 못 쓰는 회사 재산을 장부에서 지우는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "asset-writeoff-report", "dept": "fin", "family": "asset-writeoff", "action": "report", "description": "더는 못 쓰는 회사 재산을 장부에서 지우는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "donation-create", "dept": "fin", "family": "donation", "action": "create", "description": "회사가 외부 단체에 돈을 기부하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "donation-change", "dept": "fin", "family": "donation", "action": "change", "description": "회사가 외부 단체에 돈을 기부하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "donation-approve", "dept": "fin", "family": "donation", "action": "approve", "description": "회사가 외부 단체에 돈을 기부하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "donation-status", "dept": "fin", "family": "donation", "action": "status", "description": "회사가 외부 단체에 돈을 기부하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "donation-report", "dept": "fin", "family": "donation", "action": "report", "description": "회사가 외부 단체에 돈을 기부하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "petty-cash-create", "dept": "fin", "family": "petty-cash", "action": "create", "description": "사무실 금고에 두고 쓰는 잔돈을 채우고 쓰는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "petty-cash-change", "dept": "fin", "family": "petty-cash", "action": "change", "description": "사무실 금고에 두고 쓰는 잔돈을 채우고 쓰는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "petty-cash-approve", "dept": "fin", "family": "petty-cash", "action": "approve", "description": "사무실 금고에 두고 쓰는 잔돈을 채우고 쓰는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "petty-cash-status", "dept": "fin", "family": "petty-cash", "action": "status", "description": "사무실 금고에 두고 쓰는 잔돈을 채우고 쓰는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "petty-cash-report", "dept": "fin", "family": "petty-cash", "action": "report", "description": "사무실 금고에 두고 쓰는 잔돈을 채우고 쓰는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "foreign-remittance-create", "dept": "fin", "family": "foreign-remittance", "action": "create", "description": "외국 거래처에 외화로 돈을 보내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "foreign-remittance-change", "dept": "fin", "family": "foreign-remittance", "action": "change", "description": "외국 거래처에 외화로 돈을 보내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "foreign-remittance-approve", "dept": "fin", "family": "foreign-remittance", "action": "approve", "description": "외국 거래처에 외화로 돈을 보내는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "foreign-remittance-status", "dept": "fin", "family": "foreign-remittance", "action": "status", "description": "외국 거래처에 외화로 돈을 보내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "foreign-remittance-report", "dept": "fin", "family": "foreign-remittance", "action": "report", "description": "외국 거래처에 외화로 돈을 보내는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "audit-document-create", "dept": "fin", "family": "audit-document", "action": "create", "description": "외부 회계사가 요구한 장부와 증빙을 내주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "audit-document-change", "dept": "fin", "family": "audit-document", "action": "change", "description": "외부 회계사가 요구한 장부와 증빙을 내주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "audit-document-approve", "dept": "fin", "family": "audit-document", "action": "approve", "description": "외부 회계사가 요구한 장부와 증빙을 내주는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "audit-document-status", "dept": "fin", "family": "audit-document", "action": "status", "description": "외부 회계사가 요구한 장부와 증빙을 내주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "audit-document-report", "dept": "fin", "family": "audit-document", "action": "report", "description": "외부 회계사가 요구한 장부와 증빙을 내주는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "insurance-claim-create", "dept": "fin", "family": "insurance-claim", "action": "create", "description": "화재나 도난으로 입은 회사 손해를 보험사에 청구하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "insurance-claim-change", "dept": "fin", "family": "insurance-claim", "action": "change", "description": "화재나 도난으로 입은 회사 손해를 보험사에 청구하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "insurance-claim-cancel", "dept": "fin", "family": "insurance-claim", "action": "cancel", "description": "화재나 도난으로 입은 회사 손해를 보험사에 청구하는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "insurance-claim-status", "dept": "fin", "family": "insurance-claim", "action": "status", "description": "화재나 도난으로 입은 회사 손해를 보험사에 청구하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "insurance-claim-guide", "dept": "fin", "family": "insurance-claim", "action": "guide", "description": "화재나 도난으로 입은 회사 손해를 보험사에 청구하는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "guarantee-deposit-create", "dept": "fin", "family": "guarantee-deposit", "action": "create", "description": "빌린 사무실을 비우고 맡겨 둔 돈을 돌려받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "guarantee-deposit-change", "dept": "fin", "family": "guarantee-deposit", "action": "change", "description": "빌린 사무실을 비우고 맡겨 둔 돈을 돌려받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "guarantee-deposit-approve", "dept": "fin", "family": "guarantee-deposit", "action": "approve", "description": "빌린 사무실을 비우고 맡겨 둔 돈을 돌려받는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "guarantee-deposit-status", "dept": "fin", "family": "guarantee-deposit", "action": "status", "description": "빌린 사무실을 비우고 맡겨 둔 돈을 돌려받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "guarantee-deposit-report", "dept": "fin", "family": "guarantee-deposit", "action": "report", "description": "빌린 사무실을 비우고 맡겨 둔 돈을 돌려받는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "loan-create", "dept": "fin", "family": "loan", "action": "create", "description": "회사가 은행에서 사업 자금을 빌리는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "loan-change", "dept": "fin", "family": "loan", "action": "change", "description": "회사가 은행에서 사업 자금을 빌리는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "loan-approve", "dept": "fin", "family": "loan", "action": "approve", "description": "회사가 은행에서 사업 자금을 빌리는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "loan-status", "dept": "fin", "family": "loan", "action": "status", "description": "회사가 은행에서 사업 자금을 빌리는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "loan-report", "dept": "fin", "family": "loan", "action": "report", "description": "회사가 은행에서 사업 자금을 빌리는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "meeting-meal-create", "dept": "fin", "family": "meeting-meal", "action": "create", "description": "회의 중에 먹은 밥값을 회사 돈으로 처리하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "meeting-meal-change", "dept": "fin", "family": "meeting-meal", "action": "change", "description": "회의 중에 먹은 밥값을 회사 돈으로 처리하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "meeting-meal-cancel", "dept": "fin", "family": "meeting-meal", "action": "cancel", "description": "회의 중에 먹은 밥값을 회사 돈으로 처리하는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "meeting-meal-status", "dept": "fin", "family": "meeting-meal", "action": "status", "description": "회의 중에 먹은 밥값을 회사 돈으로 처리하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "meeting-meal-guide", "dept": "fin", "family": "meeting-meal", "action": "guide", "description": "회의 중에 먹은 밥값을 회사 돈으로 처리하는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "client-gift-create", "dept": "fin", "family": "client-gift", "action": "create", "description": "거래처 손님을 대접한 식사와 선물값을 처리하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "client-gift-change", "dept": "fin", "family": "client-gift", "action": "change", "description": "거래처 손님을 대접한 식사와 선물값을 처리하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "client-gift-cancel", "dept": "fin", "family": "client-gift", "action": "cancel", "description": "거래처 손님을 대접한 식사와 선물값을 처리하는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "client-gift-status", "dept": "fin", "family": "client-gift", "action": "status", "description": "거래처 손님을 대접한 식사와 선물값을 처리하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "client-gift-guide", "dept": "fin", "family": "client-gift", "action": "guide", "description": "거래처 손님을 대접한 식사와 선물값을 처리하는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "lost-receipt-create", "dept": "fin", "family": "lost-receipt", "action": "create", "description": "영수증을 잃어버린 지출을 사유서로 대신 증명하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "lost-receipt-change", "dept": "fin", "family": "lost-receipt", "action": "change", "description": "영수증을 잃어버린 지출을 사유서로 대신 증명하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "lost-receipt-cancel", "dept": "fin", "family": "lost-receipt", "action": "cancel", "description": "영수증을 잃어버린 지출을 사유서로 대신 증명하는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "lost-receipt-status", "dept": "fin", "family": "lost-receipt", "action": "status", "description": "영수증을 잃어버린 지출을 사유서로 대신 증명하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "lost-receipt-guide", "dept": "fin", "family": "lost-receipt", "action": "guide", "description": "영수증을 잃어버린 지출을 사유서로 대신 증명하는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "vat-filing-create", "dept": "fin", "family": "vat-filing", "action": "create", "description": "분기마다 부가가치세를 계산해 세무서에 내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "vat-filing-change", "dept": "fin", "family": "vat-filing", "action": "change", "description": "분기마다 부가가치세를 계산해 세무서에 내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "vat-filing-approve", "dept": "fin", "family": "vat-filing", "action": "approve", "description": "분기마다 부가가치세를 계산해 세무서에 내는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "vat-filing-status", "dept": "fin", "family": "vat-filing", "action": "status", "description": "분기마다 부가가치세를 계산해 세무서에 내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "vat-filing-report", "dept": "fin", "family": "vat-filing", "action": "report", "description": "분기마다 부가가치세를 계산해 세무서에 내는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "withholding-tax-create", "dept": "fin", "family": "withholding-tax", "action": "create", "description": "외부 강사나 프리랜서에게 줄 돈에서 뗀 세금을 내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "withholding-tax-change", "dept": "fin", "family": "withholding-tax", "action": "change", "description": "외부 강사나 프리랜서에게 줄 돈에서 뗀 세금을 내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "withholding-tax-approve", "dept": "fin", "family": "withholding-tax", "action": "approve", "description": "외부 강사나 프리랜서에게 줄 돈에서 뗀 세금을 내는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "withholding-tax-status", "dept": "fin", "family": "withholding-tax", "action": "status", "description": "외부 강사나 프리랜서에게 줄 돈에서 뗀 세금을 내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "withholding-tax-report", "dept": "fin", "family": "withholding-tax", "action": "report", "description": "외부 강사나 프리랜서에게 줄 돈에서 뗀 세금을 내는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "exchange-rate-create", "dept": "fin", "family": "exchange-rate", "action": "create", "description": "외화 거래에 쓸 회사 내부 환율을 정하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "exchange-rate-change", "dept": "fin", "family": "exchange-rate", "action": "change", "description": "외화 거래에 쓸 회사 내부 환율을 정하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "exchange-rate-approve", "dept": "fin", "family": "exchange-rate", "action": "approve", "description": "외화 거래에 쓸 회사 내부 환율을 정하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "exchange-rate-status", "dept": "fin", "family": "exchange-rate", "action": "status", "description": "외화 거래에 쓸 회사 내부 환율을 정하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "exchange-rate-report", "dept": "fin", "family": "exchange-rate", "action": "report", "description": "외화 거래에 쓸 회사 내부 환율을 정하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "cost-center-create", "dept": "fin", "family": "cost-center", "action": "create", "description": "지출을 어느 부서 몫으로 적을지 나타내는 번호를 만드는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "cost-center-change", "dept": "fin", "family": "cost-center", "action": "change", "description": "지출을 어느 부서 몫으로 적을지 나타내는 번호를 만드는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "cost-center-approve", "dept": "fin", "family": "cost-center", "action": "approve", "description": "지출을 어느 부서 몫으로 적을지 나타내는 번호를 만드는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "cost-center-status", "dept": "fin", "family": "cost-center", "action": "status", "description": "지출을 어느 부서 몫으로 적을지 나타내는 번호를 만드는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "cost-center-report", "dept": "fin", "family": "cost-center", "action": "report", "description": "지출을 어느 부서 몫으로 적을지 나타내는 번호를 만드는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "price-list-create", "dept": "fin", "family": "price-list", "action": "create", "description": "제품별로 거래처에 파는 값을 정해 두는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "price-list-change", "dept": "fin", "family": "price-list", "action": "change", "description": "제품별로 거래처에 파는 값을 정해 두는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "price-list-approve", "dept": "fin", "family": "price-list", "action": "approve", "description": "제품별로 거래처에 파는 값을 정해 두는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "price-list-status", "dept": "fin", "family": "price-list", "action": "status", "description": "제품별로 거래처에 파는 값을 정해 두는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "price-list-report", "dept": "fin", "family": "price-list", "action": "report", "description": "제품별로 거래처에 파는 값을 정해 두는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "discount-approval-create", "dept": "fin", "family": "discount-approval", "action": "create", "description": "큰 거래처에 정해진 값보다 싸게 파는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "discount-approval-change", "dept": "fin", "family": "discount-approval", "action": "change", "description": "큰 거래처에 정해진 값보다 싸게 파는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "discount-approval-approve", "dept": "fin", "family": "discount-approval", "action": "approve", "description": "큰 거래처에 정해진 값보다 싸게 파는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "discount-approval-status", "dept": "fin", "family": "discount-approval", "action": "status", "description": "큰 거래처에 정해진 값보다 싸게 파는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "discount-approval-report", "dept": "fin", "family": "discount-approval", "action": "report", "description": "큰 거래처에 정해진 값보다 싸게 파는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "credit-limit-create", "dept": "fin", "family": "credit-limit", "action": "create", "description": "거래처가 돈을 나중에 내기로 하고 살 수 있는 최대 금액을 정하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "credit-limit-change", "dept": "fin", "family": "credit-limit", "action": "change", "description": "거래처가 돈을 나중에 내기로 하고 살 수 있는 최대 금액을 정하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "credit-limit-approve", "dept": "fin", "family": "credit-limit", "action": "approve", "description": "거래처가 돈을 나중에 내기로 하고 살 수 있는 최대 금액을 정하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "credit-limit-status", "dept": "fin", "family": "credit-limit", "action": "status", "description": "거래처가 돈을 나중에 내기로 하고 살 수 있는 최대 금액을 정하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "credit-limit-report", "dept": "fin", "family": "credit-limit", "action": "report", "description": "거래처가 돈을 나중에 내기로 하고 살 수 있는 최대 금액을 정하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "software-license-fee-create", "dept": "fin", "family": "software-license-fee", "action": "create", "description": "부서가 쓰는 유료 프로그램의 매달 사용료를 내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "software-license-fee-change", "dept": "fin", "family": "software-license-fee", "action": "change", "description": "부서가 쓰는 유료 프로그램의 매달 사용료를 내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "software-license-fee-approve", "dept": "fin", "family": "software-license-fee", "action": "approve", "description": "부서가 쓰는 유료 프로그램의 매달 사용료를 내는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "software-license-fee-status", "dept": "fin", "family": "software-license-fee", "action": "status", "description": "부서가 쓰는 유료 프로그램의 매달 사용료를 내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "software-license-fee-report", "dept": "fin", "family": "software-license-fee", "action": "report", "description": "부서가 쓰는 유료 프로그램의 매달 사용료를 내는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "telecom-allowance-create", "dept": "fin", "family": "telecom-allowance", "action": "create", "description": "업무에 개인 휴대전화를 쓰는 직원에게 요금을 보태 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "telecom-allowance-change", "dept": "fin", "family": "telecom-allowance", "action": "change", "description": "업무에 개인 휴대전화를 쓰는 직원에게 요금을 보태 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "telecom-allowance-cancel", "dept": "fin", "family": "telecom-allowance", "action": "cancel", "description": "업무에 개인 휴대전화를 쓰는 직원에게 요금을 보태 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "telecom-allowance-status", "dept": "fin", "family": "telecom-allowance", "action": "status", "description": "업무에 개인 휴대전화를 쓰는 직원에게 요금을 보태 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "telecom-allowance-guide", "dept": "fin", "family": "telecom-allowance", "action": "guide", "description": "업무에 개인 휴대전화를 쓰는 직원에게 요금을 보태 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "fuel-allowance-create", "dept": "fin", "family": "fuel-allowance", "action": "create", "description": "직원이 자기 차로 외근한 거리만큼 기름값을 돌려받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "fuel-allowance-change", "dept": "fin", "family": "fuel-allowance", "action": "change", "description": "직원이 자기 차로 외근한 거리만큼 기름값을 돌려받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "fuel-allowance-cancel", "dept": "fin", "family": "fuel-allowance", "action": "cancel", "description": "직원이 자기 차로 외근한 거리만큼 기름값을 돌려받는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "fuel-allowance-status", "dept": "fin", "family": "fuel-allowance", "action": "status", "description": "직원이 자기 차로 외근한 거리만큼 기름값을 돌려받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "fuel-allowance-guide", "dept": "fin", "family": "fuel-allowance", "action": "guide", "description": "직원이 자기 차로 외근한 거리만큼 기름값을 돌려받는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "refund-tax-create", "dept": "fin", "family": "refund-tax", "action": "create", "description": "회사가 더 낸 세금을 세무서에서 돌려받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "refund-tax-change", "dept": "fin", "family": "refund-tax", "action": "change", "description": "회사가 더 낸 세금을 세무서에서 돌려받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "refund-tax-approve", "dept": "fin", "family": "refund-tax", "action": "approve", "description": "회사가 더 낸 세금을 세무서에서 돌려받는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "refund-tax-status", "dept": "fin", "family": "refund-tax", "action": "status", "description": "회사가 더 낸 세금을 세무서에서 돌려받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "refund-tax-report", "dept": "fin", "family": "refund-tax", "action": "report", "description": "회사가 더 낸 세금을 세무서에서 돌려받는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "dividend-create", "dept": "fin", "family": "dividend", "action": "create", "description": "주주에게 회사 이익을 나눠 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "dividend-change", "dept": "fin", "family": "dividend", "action": "change", "description": "주주에게 회사 이익을 나눠 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "dividend-approve", "dept": "fin", "family": "dividend", "action": "approve", "description": "주주에게 회사 이익을 나눠 주는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "dividend-status", "dept": "fin", "family": "dividend", "action": "status", "description": "주주에게 회사 이익을 나눠 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "dividend-report", "dept": "fin", "family": "dividend", "action": "report", "description": "주주에게 회사 이익을 나눠 주는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "invoice-correction-create", "dept": "fin", "family": "invoice-correction", "action": "create", "description": "금액이나 날짜가 틀린 채 이미 끊은 부가세 증빙을 바로잡는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "invoice-correction-change", "dept": "fin", "family": "invoice-correction", "action": "change", "description": "금액이나 날짜가 틀린 채 이미 끊은 부가세 증빙을 바로잡는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "invoice-correction-approve", "dept": "fin", "family": "invoice-correction", "action": "approve", "description": "금액이나 날짜가 틀린 채 이미 끊은 부가세 증빙을 바로잡는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "invoice-correction-status", "dept": "fin", "family": "invoice-correction", "action": "status", "description": "금액이나 날짜가 틀린 채 이미 끊은 부가세 증빙을 바로잡는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "invoice-correction-report", "dept": "fin", "family": "invoice-correction", "action": "report", "description": "금액이나 날짜가 틀린 채 이미 끊은 부가세 증빙을 바로잡는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "month-close-create", "dept": "fin", "family": "month-close", "action": "create", "description": "한 달 장부를 닫고 더 고치지 못하게 하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "month-close-change", "dept": "fin", "family": "month-close", "action": "change", "description": "한 달 장부를 닫고 더 고치지 못하게 하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "month-close-approve", "dept": "fin", "family": "month-close", "action": "approve", "description": "한 달 장부를 닫고 더 고치지 못하게 하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "month-close-status", "dept": "fin", "family": "month-close", "action": "status", "description": "한 달 장부를 닫고 더 고치지 못하게 하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "month-close-report", "dept": "fin", "family": "month-close", "action": "report", "description": "한 달 장부를 닫고 더 고치지 못하게 하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "project-code-create", "dept": "fin", "family": "project-code", "action": "create", "description": "프로젝트마다 수입과 지출을 따로 모으는 번호를 만드는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "project-code-change", "dept": "fin", "family": "project-code", "action": "change", "description": "프로젝트마다 수입과 지출을 따로 모으는 번호를 만드는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "project-code-approve", "dept": "fin", "family": "project-code", "action": "approve", "description": "프로젝트마다 수입과 지출을 따로 모으는 번호를 만드는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "project-code-status", "dept": "fin", "family": "project-code", "action": "status", "description": "프로젝트마다 수입과 지출을 따로 모으는 번호를 만드는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "project-code-report", "dept": "fin", "family": "project-code", "action": "report", "description": "프로젝트마다 수입과 지출을 따로 모으는 번호를 만드는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "penalty-payment-create", "dept": "fin", "family": "penalty-payment", "action": "create", "description": "회사가 관공서에서 받은 벌금 고지서를 내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "penalty-payment-change", "dept": "fin", "family": "penalty-payment", "action": "change", "description": "회사가 관공서에서 받은 벌금 고지서를 내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "penalty-payment-approve", "dept": "fin", "family": "penalty-payment", "action": "approve", "description": "회사가 관공서에서 받은 벌금 고지서를 내는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "penalty-payment-status", "dept": "fin", "family": "penalty-payment", "action": "status", "description": "회사가 관공서에서 받은 벌금 고지서를 내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "penalty-payment-report", "dept": "fin", "family": "penalty-payment", "action": "report", "description": "회사가 관공서에서 받은 벌금 고지서를 내는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "sponsor-fee-create", "dept": "fin", "family": "sponsor-fee", "action": "create", "description": "외부 행사에 회사 이름을 걸고 돈을 대는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "sponsor-fee-change", "dept": "fin", "family": "sponsor-fee", "action": "change", "description": "외부 행사에 회사 이름을 걸고 돈을 대는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "sponsor-fee-approve", "dept": "fin", "family": "sponsor-fee", "action": "approve", "description": "외부 행사에 회사 이름을 걸고 돈을 대는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "sponsor-fee-status", "dept": "fin", "family": "sponsor-fee", "action": "status", "description": "외부 행사에 회사 이름을 걸고 돈을 대는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "sponsor-fee-report", "dept": "fin", "family": "sponsor-fee", "action": "report", "description": "외부 행사에 회사 이름을 걸고 돈을 대는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "annual-leave-create", "dept": "hr", "family": "annual-leave", "action": "create", "description": "직원이 해마다 받는 유급 휴가를 쓰는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "annual-leave-change", "dept": "hr", "family": "annual-leave", "action": "change", "description": "직원이 해마다 받는 유급 휴가를 쓰는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "annual-leave-cancel", "dept": "hr", "family": "annual-leave", "action": "cancel", "description": "직원이 해마다 받는 유급 휴가를 쓰는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "annual-leave-status", "dept": "hr", "family": "annual-leave", "action": "status", "description": "직원이 해마다 받는 유급 휴가를 쓰는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "annual-leave-guide", "dept": "hr", "family": "annual-leave", "action": "guide", "description": "직원이 해마다 받는 유급 휴가를 쓰는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "sick-leave-create", "dept": "hr", "family": "sick-leave", "action": "create", "description": "아픈 직원이 진단서를 내고 쉬는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "sick-leave-change", "dept": "hr", "family": "sick-leave", "action": "change", "description": "아픈 직원이 진단서를 내고 쉬는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "sick-leave-cancel", "dept": "hr", "family": "sick-leave", "action": "cancel", "description": "아픈 직원이 진단서를 내고 쉬는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "sick-leave-status", "dept": "hr", "family": "sick-leave", "action": "status", "description": "아픈 직원이 진단서를 내고 쉬는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "sick-leave-guide", "dept": "hr", "family": "sick-leave", "action": "guide", "description": "아픈 직원이 진단서를 내고 쉬는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "parental-leave-create", "dept": "hr", "family": "parental-leave", "action": "create", "description": "아이를 키우려고 직원이 몇 달 이상 쉬는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "parental-leave-change", "dept": "hr", "family": "parental-leave", "action": "change", "description": "아이를 키우려고 직원이 몇 달 이상 쉬는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "parental-leave-cancel", "dept": "hr", "family": "parental-leave", "action": "cancel", "description": "아이를 키우려고 직원이 몇 달 이상 쉬는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "parental-leave-status", "dept": "hr", "family": "parental-leave", "action": "status", "description": "아이를 키우려고 직원이 몇 달 이상 쉬는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "parental-leave-guide", "dept": "hr", "family": "parental-leave", "action": "guide", "description": "아이를 키우려고 직원이 몇 달 이상 쉬는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "family-event-leave-create", "dept": "hr", "family": "family-event-leave", "action": "create", "description": "결혼이나 장례 때 직원이 따로 받는 휴가를 쓰는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "family-event-leave-change", "dept": "hr", "family": "family-event-leave", "action": "change", "description": "결혼이나 장례 때 직원이 따로 받는 휴가를 쓰는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "family-event-leave-cancel", "dept": "hr", "family": "family-event-leave", "action": "cancel", "description": "결혼이나 장례 때 직원이 따로 받는 휴가를 쓰는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "family-event-leave-status", "dept": "hr", "family": "family-event-leave", "action": "status", "description": "결혼이나 장례 때 직원이 따로 받는 휴가를 쓰는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "family-event-leave-guide", "dept": "hr", "family": "family-event-leave", "action": "guide", "description": "결혼이나 장례 때 직원이 따로 받는 휴가를 쓰는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "family-event-money-create", "dept": "hr", "family": "family-event-money", "action": "create", "description": "결혼하거나 상을 당한 직원에게 회사가 돈을 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "family-event-money-change", "dept": "hr", "family": "family-event-money", "action": "change", "description": "결혼하거나 상을 당한 직원에게 회사가 돈을 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "family-event-money-cancel", "dept": "hr", "family": "family-event-money", "action": "cancel", "description": "결혼하거나 상을 당한 직원에게 회사가 돈을 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "family-event-money-status", "dept": "hr", "family": "family-event-money", "action": "status", "description": "결혼하거나 상을 당한 직원에게 회사가 돈을 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "family-event-money-guide", "dept": "hr", "family": "family-event-money", "action": "guide", "description": "결혼하거나 상을 당한 직원에게 회사가 돈을 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "remote-work-create", "dept": "hr", "family": "remote-work", "action": "create", "description": "직원이 정한 날에 집에서 일하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "remote-work-change", "dept": "hr", "family": "remote-work", "action": "change", "description": "직원이 정한 날에 집에서 일하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "remote-work-cancel", "dept": "hr", "family": "remote-work", "action": "cancel", "description": "직원이 정한 날에 집에서 일하는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "remote-work-status", "dept": "hr", "family": "remote-work", "action": "status", "description": "직원이 정한 날에 집에서 일하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "remote-work-guide", "dept": "hr", "family": "remote-work", "action": "guide", "description": "직원이 정한 날에 집에서 일하는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "flex-time-create", "dept": "hr", "family": "flex-time", "action": "create", "description": "직원이 출근과 퇴근 시각을 앞뒤로 옮기는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "flex-time-change", "dept": "hr", "family": "flex-time", "action": "change", "description": "직원이 출근과 퇴근 시각을 앞뒤로 옮기는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "flex-time-cancel", "dept": "hr", "family": "flex-time", "action": "cancel", "description": "직원이 출근과 퇴근 시각을 앞뒤로 옮기는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "flex-time-status", "dept": "hr", "family": "flex-time", "action": "status", "description": "직원이 출근과 퇴근 시각을 앞뒤로 옮기는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "flex-time-guide", "dept": "hr", "family": "flex-time", "action": "guide", "description": "직원이 출근과 퇴근 시각을 앞뒤로 옮기는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "overtime-create", "dept": "hr", "family": "overtime", "action": "create", "description": "정해진 근무 시간을 넘겨 저녁까지 일하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "overtime-change", "dept": "hr", "family": "overtime", "action": "change", "description": "정해진 근무 시간을 넘겨 저녁까지 일하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "overtime-cancel", "dept": "hr", "family": "overtime", "action": "cancel", "description": "정해진 근무 시간을 넘겨 저녁까지 일하는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "overtime-status", "dept": "hr", "family": "overtime", "action": "status", "description": "정해진 근무 시간을 넘겨 저녁까지 일하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "overtime-guide", "dept": "hr", "family": "overtime", "action": "guide", "description": "정해진 근무 시간을 넘겨 저녁까지 일하는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "holiday-work-create", "dept": "hr", "family": "holiday-work", "action": "create", "description": "직원이 주말이나 공휴일에 나와 일하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "holiday-work-change", "dept": "hr", "family": "holiday-work", "action": "change", "description": "직원이 주말이나 공휴일에 나와 일하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "holiday-work-cancel", "dept": "hr", "family": "holiday-work", "action": "cancel", "description": "직원이 주말이나 공휴일에 나와 일하는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "holiday-work-status", "dept": "hr", "family": "holiday-work", "action": "status", "description": "직원이 주말이나 공휴일에 나와 일하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "holiday-work-guide", "dept": "hr", "family": "holiday-work", "action": "guide", "description": "직원이 주말이나 공휴일에 나와 일하는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "attendance-fix-create", "dept": "hr", "family": "attendance-fix", "action": "create", "description": "출입증을 안 찍어 빠진 출근이나 퇴근 시각을 바로잡는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "attendance-fix-change", "dept": "hr", "family": "attendance-fix", "action": "change", "description": "출입증을 안 찍어 빠진 출근이나 퇴근 시각을 바로잡는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "attendance-fix-cancel", "dept": "hr", "family": "attendance-fix", "action": "cancel", "description": "출입증을 안 찍어 빠진 출근이나 퇴근 시각을 바로잡는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "attendance-fix-status", "dept": "hr", "family": "attendance-fix", "action": "status", "description": "출입증을 안 찍어 빠진 출근이나 퇴근 시각을 바로잡는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "attendance-fix-guide", "dept": "hr", "family": "attendance-fix", "action": "guide", "description": "출입증을 안 찍어 빠진 출근이나 퇴근 시각을 바로잡는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "employment-cert-create", "dept": "hr", "family": "employment-cert", "action": "create", "description": "지금 회사에 다니고 있음을 증명하는 서류를 떼어 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "employment-cert-change", "dept": "hr", "family": "employment-cert", "action": "change", "description": "지금 회사에 다니고 있음을 증명하는 서류를 떼어 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "employment-cert-cancel", "dept": "hr", "family": "employment-cert", "action": "cancel", "description": "지금 회사에 다니고 있음을 증명하는 서류를 떼어 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "employment-cert-status", "dept": "hr", "family": "employment-cert", "action": "status", "description": "지금 회사에 다니고 있음을 증명하는 서류를 떼어 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "employment-cert-guide", "dept": "hr", "family": "employment-cert", "action": "guide", "description": "지금 회사에 다니고 있음을 증명하는 서류를 떼어 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "career-cert-create", "dept": "hr", "family": "career-cert", "action": "create", "description": "퇴사한 사람이 예전에 다닌 기간과 업무를 증명하는 서류를 떼어 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "career-cert-change", "dept": "hr", "family": "career-cert", "action": "change", "description": "퇴사한 사람이 예전에 다닌 기간과 업무를 증명하는 서류를 떼어 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "career-cert-cancel", "dept": "hr", "family": "career-cert", "action": "cancel", "description": "퇴사한 사람이 예전에 다닌 기간과 업무를 증명하는 서류를 떼어 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "career-cert-status", "dept": "hr", "family": "career-cert", "action": "status", "description": "퇴사한 사람이 예전에 다닌 기간과 업무를 증명하는 서류를 떼어 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "career-cert-guide", "dept": "hr", "family": "career-cert", "action": "guide", "description": "퇴사한 사람이 예전에 다닌 기간과 업무를 증명하는 서류를 떼어 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "income-cert-create", "dept": "hr", "family": "income-cert", "action": "create", "description": "작년에 받은 급여와 낸 세금을 증명하는 서류를 떼어 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "income-cert-change", "dept": "hr", "family": "income-cert", "action": "change", "description": "작년에 받은 급여와 낸 세금을 증명하는 서류를 떼어 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "income-cert-cancel", "dept": "hr", "family": "income-cert", "action": "cancel", "description": "작년에 받은 급여와 낸 세금을 증명하는 서류를 떼어 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "income-cert-status", "dept": "hr", "family": "income-cert", "action": "status", "description": "작년에 받은 급여와 낸 세금을 증명하는 서류를 떼어 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "income-cert-guide", "dept": "hr", "family": "income-cert", "action": "guide", "description": "작년에 받은 급여와 낸 세금을 증명하는 서류를 떼어 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "payroll-account-create", "dept": "hr", "family": "payroll-account", "action": "create", "description": "직원 월급이 들어갈 은행 계좌를 회사에 등록하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "payroll-account-change", "dept": "hr", "family": "payroll-account", "action": "change", "description": "직원 월급이 들어갈 은행 계좌를 회사에 등록하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "payroll-account-approve", "dept": "hr", "family": "payroll-account", "action": "approve", "description": "직원 월급이 들어갈 은행 계좌를 회사에 등록하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "payroll-account-status", "dept": "hr", "family": "payroll-account", "action": "status", "description": "직원 월급이 들어갈 은행 계좌를 회사에 등록하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "payroll-account-report", "dept": "hr", "family": "payroll-account", "action": "report", "description": "직원 월급이 들어갈 은행 계좌를 회사에 등록하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "payslip-create", "dept": "hr", "family": "payslip", "action": "create", "description": "직원에게 이번 달 월급의 항목별 내역을 보내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "payslip-change", "dept": "hr", "family": "payslip", "action": "change", "description": "직원에게 이번 달 월급의 항목별 내역을 보내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "payslip-approve", "dept": "hr", "family": "payslip", "action": "approve", "description": "직원에게 이번 달 월급의 항목별 내역을 보내는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "payslip-status", "dept": "hr", "family": "payslip", "action": "status", "description": "직원에게 이번 달 월급의 항목별 내역을 보내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "payslip-report", "dept": "hr", "family": "payslip", "action": "report", "description": "직원에게 이번 달 월급의 항목별 내역을 보내는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "salary-raise-create", "dept": "hr", "family": "salary-raise", "action": "create", "description": "직원의 다음 해 연봉을 정하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "salary-raise-change", "dept": "hr", "family": "salary-raise", "action": "change", "description": "직원의 다음 해 연봉을 정하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "salary-raise-approve", "dept": "hr", "family": "salary-raise", "action": "approve", "description": "직원의 다음 해 연봉을 정하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "salary-raise-status", "dept": "hr", "family": "salary-raise", "action": "status", "description": "직원의 다음 해 연봉을 정하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "salary-raise-report", "dept": "hr", "family": "salary-raise", "action": "report", "description": "직원의 다음 해 연봉을 정하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "bonus-create", "dept": "hr", "family": "bonus", "action": "create", "description": "실적이 좋은 직원에게 따로 돈을 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "bonus-change", "dept": "hr", "family": "bonus", "action": "change", "description": "실적이 좋은 직원에게 따로 돈을 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "bonus-approve", "dept": "hr", "family": "bonus", "action": "approve", "description": "실적이 좋은 직원에게 따로 돈을 주는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "bonus-status", "dept": "hr", "family": "bonus", "action": "status", "description": "실적이 좋은 직원에게 따로 돈을 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "bonus-report", "dept": "hr", "family": "bonus", "action": "report", "description": "실적이 좋은 직원에게 따로 돈을 주는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "performance-review-create", "dept": "hr", "family": "performance-review", "action": "create", "description": "상사가 직원의 한 해 업무를 점수로 매기는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "performance-review-change", "dept": "hr", "family": "performance-review", "action": "change", "description": "상사가 직원의 한 해 업무를 점수로 매기는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "performance-review-approve", "dept": "hr", "family": "performance-review", "action": "approve", "description": "상사가 직원의 한 해 업무를 점수로 매기는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "performance-review-status", "dept": "hr", "family": "performance-review", "action": "status", "description": "상사가 직원의 한 해 업무를 점수로 매기는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "performance-review-report", "dept": "hr", "family": "performance-review", "action": "report", "description": "상사가 직원의 한 해 업무를 점수로 매기는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "promotion-create", "dept": "hr", "family": "promotion", "action": "create", "description": "직원의 직급을 한 단계 올리는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "promotion-change", "dept": "hr", "family": "promotion", "action": "change", "description": "직원의 직급을 한 단계 올리는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "promotion-approve", "dept": "hr", "family": "promotion", "action": "approve", "description": "직원의 직급을 한 단계 올리는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "promotion-status", "dept": "hr", "family": "promotion", "action": "status", "description": "직원의 직급을 한 단계 올리는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "promotion-report", "dept": "hr", "family": "promotion", "action": "report", "description": "직원의 직급을 한 단계 올리는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "transfer-create", "dept": "hr", "family": "transfer", "action": "create", "description": "직원이 다른 팀으로 자리를 옮기는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "transfer-change", "dept": "hr", "family": "transfer", "action": "change", "description": "직원이 다른 팀으로 자리를 옮기는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "transfer-cancel", "dept": "hr", "family": "transfer", "action": "cancel", "description": "직원이 다른 팀으로 자리를 옮기는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "transfer-status", "dept": "hr", "family": "transfer", "action": "status", "description": "직원이 다른 팀으로 자리를 옮기는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "transfer-guide", "dept": "hr", "family": "transfer", "action": "guide", "description": "직원이 다른 팀으로 자리를 옮기는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "job-posting-create", "dept": "hr", "family": "job-posting", "action": "create", "description": "새 직원을 뽑는 글을 채용 사이트에 올리는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "job-posting-change", "dept": "hr", "family": "job-posting", "action": "change", "description": "새 직원을 뽑는 글을 채용 사이트에 올리는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "job-posting-approve", "dept": "hr", "family": "job-posting", "action": "approve", "description": "새 직원을 뽑는 글을 채용 사이트에 올리는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "job-posting-status", "dept": "hr", "family": "job-posting", "action": "status", "description": "새 직원을 뽑는 글을 채용 사이트에 올리는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "job-posting-report", "dept": "hr", "family": "job-posting", "action": "report", "description": "새 직원을 뽑는 글을 채용 사이트에 올리는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "interview-create", "dept": "hr", "family": "interview", "action": "create", "description": "지원자와 면접관이 만날 날짜와 방을 잡는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "interview-change", "dept": "hr", "family": "interview", "action": "change", "description": "지원자와 면접관이 만날 날짜와 방을 잡는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "interview-approve", "dept": "hr", "family": "interview", "action": "approve", "description": "지원자와 면접관이 만날 날짜와 방을 잡는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "interview-status", "dept": "hr", "family": "interview", "action": "status", "description": "지원자와 면접관이 만날 날짜와 방을 잡는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "interview-report", "dept": "hr", "family": "interview", "action": "report", "description": "지원자와 면접관이 만날 날짜와 방을 잡는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "referral-create", "dept": "hr", "family": "referral", "action": "create", "description": "직원이 아는 사람을 지원자로 추천하고 보상을 받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "referral-change", "dept": "hr", "family": "referral", "action": "change", "description": "직원이 아는 사람을 지원자로 추천하고 보상을 받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "referral-cancel", "dept": "hr", "family": "referral", "action": "cancel", "description": "직원이 아는 사람을 지원자로 추천하고 보상을 받는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "referral-status", "dept": "hr", "family": "referral", "action": "status", "description": "직원이 아는 사람을 지원자로 추천하고 보상을 받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "referral-guide", "dept": "hr", "family": "referral", "action": "guide", "description": "직원이 아는 사람을 지원자로 추천하고 보상을 받는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "internship-create", "dept": "hr", "family": "internship", "action": "create", "description": "학생을 몇 달 동안 뽑아 일을 배우게 하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "internship-change", "dept": "hr", "family": "internship", "action": "change", "description": "학생을 몇 달 동안 뽑아 일을 배우게 하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "internship-approve", "dept": "hr", "family": "internship", "action": "approve", "description": "학생을 몇 달 동안 뽑아 일을 배우게 하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "internship-status", "dept": "hr", "family": "internship", "action": "status", "description": "학생을 몇 달 동안 뽑아 일을 배우게 하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "internship-report", "dept": "hr", "family": "internship", "action": "report", "description": "학생을 몇 달 동안 뽑아 일을 배우게 하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "onboarding-create", "dept": "hr", "family": "onboarding", "action": "create", "description": "새 직원의 첫날에 맞춰 서류와 자리를 챙기는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "onboarding-change", "dept": "hr", "family": "onboarding", "action": "change", "description": "새 직원의 첫날에 맞춰 서류와 자리를 챙기는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "onboarding-approve", "dept": "hr", "family": "onboarding", "action": "approve", "description": "새 직원의 첫날에 맞춰 서류와 자리를 챙기는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "onboarding-status", "dept": "hr", "family": "onboarding", "action": "status", "description": "새 직원의 첫날에 맞춰 서류와 자리를 챙기는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "onboarding-report", "dept": "hr", "family": "onboarding", "action": "report", "description": "새 직원의 첫날에 맞춰 서류와 자리를 챙기는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "resignation-create", "dept": "hr", "family": "resignation", "action": "create", "description": "직원이 회사를 그만두는 절차를 밟는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "resignation-change", "dept": "hr", "family": "resignation", "action": "change", "description": "직원이 회사를 그만두는 절차를 밟는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "resignation-cancel", "dept": "hr", "family": "resignation", "action": "cancel", "description": "직원이 회사를 그만두는 절차를 밟는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "resignation-status", "dept": "hr", "family": "resignation", "action": "status", "description": "직원이 회사를 그만두는 절차를 밟는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "resignation-guide", "dept": "hr", "family": "resignation", "action": "guide", "description": "직원이 회사를 그만두는 절차를 밟는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "severance-create", "dept": "hr", "family": "severance", "action": "create", "description": "그만둔 직원이 근무 기간만큼 목돈을 받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "severance-change", "dept": "hr", "family": "severance", "action": "change", "description": "그만둔 직원이 근무 기간만큼 목돈을 받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "severance-cancel", "dept": "hr", "family": "severance", "action": "cancel", "description": "그만둔 직원이 근무 기간만큼 목돈을 받는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "severance-status", "dept": "hr", "family": "severance", "action": "status", "description": "그만둔 직원이 근무 기간만큼 목돈을 받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "severance-guide", "dept": "hr", "family": "severance", "action": "guide", "description": "그만둔 직원이 근무 기간만큼 목돈을 받는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "pension-create", "dept": "hr", "family": "pension", "action": "create", "description": "직원이 노후 자금의 운용 상품을 고르는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "pension-change", "dept": "hr", "family": "pension", "action": "change", "description": "직원이 노후 자금의 운용 상품을 고르는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "pension-cancel", "dept": "hr", "family": "pension", "action": "cancel", "description": "직원이 노후 자금의 운용 상품을 고르는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "pension-status", "dept": "hr", "family": "pension", "action": "status", "description": "직원이 노후 자금의 운용 상품을 고르는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "pension-guide", "dept": "hr", "family": "pension", "action": "guide", "description": "직원이 노후 자금의 운용 상품을 고르는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "job-training-create", "dept": "hr", "family": "job-training", "action": "create", "description": "직원이 업무 기술을 배우는 외부 강의를 듣는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "job-training-change", "dept": "hr", "family": "job-training", "action": "change", "description": "직원이 업무 기술을 배우는 외부 강의를 듣는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "job-training-cancel", "dept": "hr", "family": "job-training", "action": "cancel", "description": "직원이 업무 기술을 배우는 외부 강의를 듣는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "job-training-status", "dept": "hr", "family": "job-training", "action": "status", "description": "직원이 업무 기술을 배우는 외부 강의를 듣는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "job-training-guide", "dept": "hr", "family": "job-training", "action": "guide", "description": "직원이 업무 기술을 배우는 외부 강의를 듣는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "language-course-create", "dept": "hr", "family": "language-course", "action": "create", "description": "직원이 외국어 학원비를 지원받아 배우는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "language-course-change", "dept": "hr", "family": "language-course", "action": "change", "description": "직원이 외국어 학원비를 지원받아 배우는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "language-course-cancel", "dept": "hr", "family": "language-course", "action": "cancel", "description": "직원이 외국어 학원비를 지원받아 배우는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "language-course-status", "dept": "hr", "family": "language-course", "action": "status", "description": "직원이 외국어 학원비를 지원받아 배우는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "language-course-guide", "dept": "hr", "family": "language-course", "action": "guide", "description": "직원이 외국어 학원비를 지원받아 배우는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "tuition-create", "dept": "hr", "family": "tuition", "action": "create", "description": "직원 자녀의 학교 등록금을 회사가 보태 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "tuition-change", "dept": "hr", "family": "tuition", "action": "change", "description": "직원 자녀의 학교 등록금을 회사가 보태 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "tuition-cancel", "dept": "hr", "family": "tuition", "action": "cancel", "description": "직원 자녀의 학교 등록금을 회사가 보태 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "tuition-status", "dept": "hr", "family": "tuition", "action": "status", "description": "직원 자녀의 학교 등록금을 회사가 보태 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "tuition-guide", "dept": "hr", "family": "tuition", "action": "guide", "description": "직원 자녀의 학교 등록금을 회사가 보태 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "health-check-create", "dept": "hr", "family": "health-check", "action": "create", "description": "직원이 해마다 병원에서 몸 상태를 검사받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "health-check-change", "dept": "hr", "family": "health-check", "action": "change", "description": "직원이 해마다 병원에서 몸 상태를 검사받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "health-check-cancel", "dept": "hr", "family": "health-check", "action": "cancel", "description": "직원이 해마다 병원에서 몸 상태를 검사받는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "health-check-status", "dept": "hr", "family": "health-check", "action": "status", "description": "직원이 해마다 병원에서 몸 상태를 검사받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "health-check-guide", "dept": "hr", "family": "health-check", "action": "guide", "description": "직원이 해마다 병원에서 몸 상태를 검사받는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "counseling-create", "dept": "hr", "family": "counseling", "action": "create", "description": "마음이 힘든 직원이 전문 상담사를 만나는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "counseling-change", "dept": "hr", "family": "counseling", "action": "change", "description": "마음이 힘든 직원이 전문 상담사를 만나는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "counseling-cancel", "dept": "hr", "family": "counseling", "action": "cancel", "description": "마음이 힘든 직원이 전문 상담사를 만나는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "counseling-status", "dept": "hr", "family": "counseling", "action": "status", "description": "마음이 힘든 직원이 전문 상담사를 만나는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "counseling-guide", "dept": "hr", "family": "counseling", "action": "guide", "description": "마음이 힘든 직원이 전문 상담사를 만나는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "gym-create", "dept": "hr", "family": "gym", "action": "create", "description": "직원이 헬스장이나 수영장에 낸 돈을 보태 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "gym-change", "dept": "hr", "family": "gym", "action": "change", "description": "직원이 헬스장이나 수영장에 낸 돈을 보태 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "gym-cancel", "dept": "hr", "family": "gym", "action": "cancel", "description": "직원이 헬스장이나 수영장에 낸 돈을 보태 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "gym-status", "dept": "hr", "family": "gym", "action": "status", "description": "직원이 헬스장이나 수영장에 낸 돈을 보태 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "gym-guide", "dept": "hr", "family": "gym", "action": "guide", "description": "직원이 헬스장이나 수영장에 낸 돈을 보태 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "club-create", "dept": "hr", "family": "club", "action": "create", "description": "직원들이 취미 모임을 만들고 활동비를 받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "club-change", "dept": "hr", "family": "club", "action": "change", "description": "직원들이 취미 모임을 만들고 활동비를 받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "club-approve", "dept": "hr", "family": "club", "action": "approve", "description": "직원들이 취미 모임을 만들고 활동비를 받는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "club-status", "dept": "hr", "family": "club", "action": "status", "description": "직원들이 취미 모임을 만들고 활동비를 받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "club-report", "dept": "hr", "family": "club", "action": "report", "description": "직원들이 취미 모임을 만들고 활동비를 받는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "award-create", "dept": "hr", "family": "award", "action": "create", "description": "본보기가 되는 직원을 뽑아 상을 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "award-change", "dept": "hr", "family": "award", "action": "change", "description": "본보기가 되는 직원을 뽑아 상을 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "award-approve", "dept": "hr", "family": "award", "action": "approve", "description": "본보기가 되는 직원을 뽑아 상을 주는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "award-status", "dept": "hr", "family": "award", "action": "status", "description": "본보기가 되는 직원을 뽑아 상을 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "award-report", "dept": "hr", "family": "award", "action": "report", "description": "본보기가 되는 직원을 뽑아 상을 주는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "discipline-create", "dept": "hr", "family": "discipline", "action": "create", "description": "규칙을 어긴 직원에게 벌을 정하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "discipline-change", "dept": "hr", "family": "discipline", "action": "change", "description": "규칙을 어긴 직원에게 벌을 정하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "discipline-approve", "dept": "hr", "family": "discipline", "action": "approve", "description": "규칙을 어긴 직원에게 벌을 정하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "discipline-status", "dept": "hr", "family": "discipline", "action": "status", "description": "규칙을 어긴 직원에게 벌을 정하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "discipline-report", "dept": "hr", "family": "discipline", "action": "report", "description": "규칙을 어긴 직원에게 벌을 정하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "harassment-report-create", "dept": "hr", "family": "harassment-report", "action": "create", "description": "직장 안의 따돌림이나 폭언 피해를 조사하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "harassment-report-change", "dept": "hr", "family": "harassment-report", "action": "change", "description": "직장 안의 따돌림이나 폭언 피해를 조사하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "harassment-report-approve", "dept": "hr", "family": "harassment-report", "action": "approve", "description": "직장 안의 따돌림이나 폭언 피해를 조사하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "harassment-report-status", "dept": "hr", "family": "harassment-report", "action": "status", "description": "직장 안의 따돌림이나 폭언 피해를 조사하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "harassment-report-report", "dept": "hr", "family": "harassment-report", "action": "report", "description": "직장 안의 따돌림이나 폭언 피해를 조사하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "work-injury-create", "dept": "hr", "family": "work-injury", "action": "create", "description": "일하다 다친 직원의 치료비를 나라 보험으로 처리하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "work-injury-change", "dept": "hr", "family": "work-injury", "action": "change", "description": "일하다 다친 직원의 치료비를 나라 보험으로 처리하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "work-injury-approve", "dept": "hr", "family": "work-injury", "action": "approve", "description": "일하다 다친 직원의 치료비를 나라 보험으로 처리하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "work-injury-status", "dept": "hr", "family": "work-injury", "action": "status", "description": "일하다 다친 직원의 치료비를 나라 보험으로 처리하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "work-injury-report", "dept": "hr", "family": "work-injury", "action": "report", "description": "일하다 다친 직원의 치료비를 나라 보험으로 처리하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "concurrent-job-create", "dept": "hr", "family": "concurrent-job", "action": "create", "description": "직원이 퇴근 뒤에 다른 돈벌이를 해도 되는지 허락받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "concurrent-job-change", "dept": "hr", "family": "concurrent-job", "action": "change", "description": "직원이 퇴근 뒤에 다른 돈벌이를 해도 되는지 허락받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "concurrent-job-cancel", "dept": "hr", "family": "concurrent-job", "action": "cancel", "description": "직원이 퇴근 뒤에 다른 돈벌이를 해도 되는지 허락받는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "concurrent-job-status", "dept": "hr", "family": "concurrent-job", "action": "status", "description": "직원이 퇴근 뒤에 다른 돈벌이를 해도 되는지 허락받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "concurrent-job-guide", "dept": "hr", "family": "concurrent-job", "action": "guide", "description": "직원이 퇴근 뒤에 다른 돈벌이를 해도 되는지 허락받는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "meeting-room-create", "dept": "ga", "family": "meeting-room", "action": "create", "description": "회사 안에서 모일 방을 시간을 정해 잡는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "meeting-room-change", "dept": "ga", "family": "meeting-room", "action": "change", "description": "회사 안에서 모일 방을 시간을 정해 잡는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "meeting-room-cancel", "dept": "ga", "family": "meeting-room", "action": "cancel", "description": "회사 안에서 모일 방을 시간을 정해 잡는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "meeting-room-status", "dept": "ga", "family": "meeting-room", "action": "status", "description": "회사 안에서 모일 방을 시간을 정해 잡는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "meeting-room-guide", "dept": "ga", "family": "meeting-room", "action": "guide", "description": "회사 안에서 모일 방을 시간을 정해 잡는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "parking-create", "dept": "ga", "family": "parking", "action": "create", "description": "직원이 회사 주차장에 자기 차를 댈 자리를 받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "parking-change", "dept": "ga", "family": "parking", "action": "change", "description": "직원이 회사 주차장에 자기 차를 댈 자리를 받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "parking-cancel", "dept": "ga", "family": "parking", "action": "cancel", "description": "직원이 회사 주차장에 자기 차를 댈 자리를 받는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "parking-status", "dept": "ga", "family": "parking", "action": "status", "description": "직원이 회사 주차장에 자기 차를 댈 자리를 받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "parking-guide", "dept": "ga", "family": "parking", "action": "guide", "description": "직원이 회사 주차장에 자기 차를 댈 자리를 받는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "company-car-create", "dept": "ga", "family": "company-car", "action": "create", "description": "외근 갈 때 회사 차를 빌려 타는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "company-car-change", "dept": "ga", "family": "company-car", "action": "change", "description": "외근 갈 때 회사 차를 빌려 타는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "company-car-cancel", "dept": "ga", "family": "company-car", "action": "cancel", "description": "외근 갈 때 회사 차를 빌려 타는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "company-car-status", "dept": "ga", "family": "company-car", "action": "status", "description": "외근 갈 때 회사 차를 빌려 타는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "company-car-guide", "dept": "ga", "family": "company-car", "action": "guide", "description": "외근 갈 때 회사 차를 빌려 타는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "visitor-create", "dept": "ga", "family": "visitor", "action": "create", "description": "외부 손님이 건물에 들어올 수 있게 미리 올리는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "visitor-change", "dept": "ga", "family": "visitor", "action": "change", "description": "외부 손님이 건물에 들어올 수 있게 미리 올리는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "visitor-cancel", "dept": "ga", "family": "visitor", "action": "cancel", "description": "외부 손님이 건물에 들어올 수 있게 미리 올리는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "visitor-status", "dept": "ga", "family": "visitor", "action": "status", "description": "외부 손님이 건물에 들어올 수 있게 미리 올리는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "visitor-guide", "dept": "ga", "family": "visitor", "action": "guide", "description": "외부 손님이 건물에 들어올 수 있게 미리 올리는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "access-badge-create", "dept": "ga", "family": "access-badge", "action": "create", "description": "직원이 문을 여는 사원 카드를 받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "access-badge-change", "dept": "ga", "family": "access-badge", "action": "change", "description": "직원이 문을 여는 사원 카드를 받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "access-badge-cancel", "dept": "ga", "family": "access-badge", "action": "cancel", "description": "직원이 문을 여는 사원 카드를 받는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "access-badge-status", "dept": "ga", "family": "access-badge", "action": "status", "description": "직원이 문을 여는 사원 카드를 받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "access-badge-guide", "dept": "ga", "family": "access-badge", "action": "guide", "description": "직원이 문을 여는 사원 카드를 받는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "seat-move-create", "dept": "ga", "family": "seat-move", "action": "create", "description": "직원의 책상과 짐을 다른 층이나 구역으로 옮기는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "seat-move-change", "dept": "ga", "family": "seat-move", "action": "change", "description": "직원의 책상과 짐을 다른 층이나 구역으로 옮기는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "seat-move-cancel", "dept": "ga", "family": "seat-move", "action": "cancel", "description": "직원의 책상과 짐을 다른 층이나 구역으로 옮기는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "seat-move-status", "dept": "ga", "family": "seat-move", "action": "status", "description": "직원의 책상과 짐을 다른 층이나 구역으로 옮기는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "seat-move-guide", "dept": "ga", "family": "seat-move", "action": "guide", "description": "직원의 책상과 짐을 다른 층이나 구역으로 옮기는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "facility-repair-create", "dept": "ga", "family": "facility-repair", "action": "create", "description": "고장 난 사무실 조명, 문, 수도를 고치는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "facility-repair-change", "dept": "ga", "family": "facility-repair", "action": "change", "description": "고장 난 사무실 조명, 문, 수도를 고치는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "facility-repair-cancel", "dept": "ga", "family": "facility-repair", "action": "cancel", "description": "고장 난 사무실 조명, 문, 수도를 고치는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "facility-repair-status", "dept": "ga", "family": "facility-repair", "action": "status", "description": "고장 난 사무실 조명, 문, 수도를 고치는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "facility-repair-guide", "dept": "ga", "family": "facility-repair", "action": "guide", "description": "고장 난 사무실 조명, 문, 수도를 고치는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "aircon-create", "dept": "ga", "family": "aircon", "action": "create", "description": "밤이나 주말에도 사무실 에어컨과 난방을 켜 두는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "aircon-change", "dept": "ga", "family": "aircon", "action": "change", "description": "밤이나 주말에도 사무실 에어컨과 난방을 켜 두는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "aircon-cancel", "dept": "ga", "family": "aircon", "action": "cancel", "description": "밤이나 주말에도 사무실 에어컨과 난방을 켜 두는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "aircon-status", "dept": "ga", "family": "aircon", "action": "status", "description": "밤이나 주말에도 사무실 에어컨과 난방을 켜 두는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "aircon-guide", "dept": "ga", "family": "aircon", "action": "guide", "description": "밤이나 주말에도 사무실 에어컨과 난방을 켜 두는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "cleaning-create", "dept": "ga", "family": "cleaning", "action": "create", "description": "카펫 얼룩처럼 평소 청소로 안 지는 곳을 따로 닦는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "cleaning-change", "dept": "ga", "family": "cleaning", "action": "change", "description": "카펫 얼룩처럼 평소 청소로 안 지는 곳을 따로 닦는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "cleaning-cancel", "dept": "ga", "family": "cleaning", "action": "cancel", "description": "카펫 얼룩처럼 평소 청소로 안 지는 곳을 따로 닦는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "cleaning-status", "dept": "ga", "family": "cleaning", "action": "status", "description": "카펫 얼룩처럼 평소 청소로 안 지는 곳을 따로 닦는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "cleaning-guide", "dept": "ga", "family": "cleaning", "action": "guide", "description": "카펫 얼룩처럼 평소 청소로 안 지는 곳을 따로 닦는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "stationery-create", "dept": "ga", "family": "stationery", "action": "create", "description": "펜, 종이, 파일 같은 소모품을 부서에 나눠 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "stationery-change", "dept": "ga", "family": "stationery", "action": "change", "description": "펜, 종이, 파일 같은 소모품을 부서에 나눠 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "stationery-cancel", "dept": "ga", "family": "stationery", "action": "cancel", "description": "펜, 종이, 파일 같은 소모품을 부서에 나눠 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "stationery-status", "dept": "ga", "family": "stationery", "action": "status", "description": "펜, 종이, 파일 같은 소모품을 부서에 나눠 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "stationery-guide", "dept": "ga", "family": "stationery", "action": "guide", "description": "펜, 종이, 파일 같은 소모품을 부서에 나눠 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "name-card-create", "dept": "ga", "family": "name-card", "action": "create", "description": "직원의 이름과 연락처가 찍힌 카드를 인쇄하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "name-card-change", "dept": "ga", "family": "name-card", "action": "change", "description": "직원의 이름과 연락처가 찍힌 카드를 인쇄하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "name-card-cancel", "dept": "ga", "family": "name-card", "action": "cancel", "description": "직원의 이름과 연락처가 찍힌 카드를 인쇄하는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "name-card-status", "dept": "ga", "family": "name-card", "action": "status", "description": "직원의 이름과 연락처가 찍힌 카드를 인쇄하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "name-card-guide", "dept": "ga", "family": "name-card", "action": "guide", "description": "직원의 이름과 연락처가 찍힌 카드를 인쇄하는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "courier-create", "dept": "ga", "family": "courier", "action": "create", "description": "급한 서류를 오토바이로 다른 회사에 보내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "courier-change", "dept": "ga", "family": "courier", "action": "change", "description": "급한 서류를 오토바이로 다른 회사에 보내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "courier-cancel", "dept": "ga", "family": "courier", "action": "cancel", "description": "급한 서류를 오토바이로 다른 회사에 보내는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "courier-status", "dept": "ga", "family": "courier", "action": "status", "description": "급한 서류를 오토바이로 다른 회사에 보내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "courier-guide", "dept": "ga", "family": "courier", "action": "guide", "description": "급한 서류를 오토바이로 다른 회사에 보내는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "mailroom-create", "dept": "ga", "family": "mailroom", "action": "create", "description": "회사로 온 직원 앞 편지와 소포를 맡아 두는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "mailroom-change", "dept": "ga", "family": "mailroom", "action": "change", "description": "회사로 온 직원 앞 편지와 소포를 맡아 두는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "mailroom-cancel", "dept": "ga", "family": "mailroom", "action": "cancel", "description": "회사로 온 직원 앞 편지와 소포를 맡아 두는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "mailroom-status", "dept": "ga", "family": "mailroom", "action": "status", "description": "회사로 온 직원 앞 편지와 소포를 맡아 두는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "mailroom-guide", "dept": "ga", "family": "mailroom", "action": "guide", "description": "회사로 온 직원 앞 편지와 소포를 맡아 두는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "event-equipment-create", "dept": "ga", "family": "event-equipment", "action": "create", "description": "사내 행사에 쓸 마이크, 의자, 현수막을 빌려주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "event-equipment-change", "dept": "ga", "family": "event-equipment", "action": "change", "description": "사내 행사에 쓸 마이크, 의자, 현수막을 빌려주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "event-equipment-cancel", "dept": "ga", "family": "event-equipment", "action": "cancel", "description": "사내 행사에 쓸 마이크, 의자, 현수막을 빌려주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "event-equipment-status", "dept": "ga", "family": "event-equipment", "action": "status", "description": "사내 행사에 쓸 마이크, 의자, 현수막을 빌려주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "event-equipment-guide", "dept": "ga", "family": "event-equipment", "action": "guide", "description": "사내 행사에 쓸 마이크, 의자, 현수막을 빌려주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "company-housing-create", "dept": "ga", "family": "company-housing", "action": "create", "description": "먼 곳에서 온 직원이 회사 숙소에 사는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "company-housing-change", "dept": "ga", "family": "company-housing", "action": "change", "description": "먼 곳에서 온 직원이 회사 숙소에 사는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "company-housing-cancel", "dept": "ga", "family": "company-housing", "action": "cancel", "description": "먼 곳에서 온 직원이 회사 숙소에 사는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "company-housing-status", "dept": "ga", "family": "company-housing", "action": "status", "description": "먼 곳에서 온 직원이 회사 숙소에 사는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "company-housing-guide", "dept": "ga", "family": "company-housing", "action": "guide", "description": "먼 곳에서 온 직원이 회사 숙소에 사는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "shuttle-create", "dept": "ga", "family": "shuttle", "action": "create", "description": "직원이 아침저녁 회사 버스의 좌석을 받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "shuttle-change", "dept": "ga", "family": "shuttle", "action": "change", "description": "직원이 아침저녁 회사 버스의 좌석을 받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "shuttle-cancel", "dept": "ga", "family": "shuttle", "action": "cancel", "description": "직원이 아침저녁 회사 버스의 좌석을 받는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "shuttle-status", "dept": "ga", "family": "shuttle", "action": "status", "description": "직원이 아침저녁 회사 버스의 좌석을 받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "shuttle-guide", "dept": "ga", "family": "shuttle", "action": "guide", "description": "직원이 아침저녁 회사 버스의 좌석을 받는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "cafeteria-create", "dept": "ga", "family": "cafeteria", "action": "create", "description": "직원이 회사 식당에서 먹을 끼니를 미리 사는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "cafeteria-change", "dept": "ga", "family": "cafeteria", "action": "change", "description": "직원이 회사 식당에서 먹을 끼니를 미리 사는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "cafeteria-cancel", "dept": "ga", "family": "cafeteria", "action": "cancel", "description": "직원이 회사 식당에서 먹을 끼니를 미리 사는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "cafeteria-status", "dept": "ga", "family": "cafeteria", "action": "status", "description": "직원이 회사 식당에서 먹을 끼니를 미리 사는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "cafeteria-guide", "dept": "ga", "family": "cafeteria", "action": "guide", "description": "직원이 회사 식당에서 먹을 끼니를 미리 사는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "seal-create", "dept": "ga", "family": "seal", "action": "create", "description": "계약서에 찍을 법인 인감을 내주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "seal-change", "dept": "ga", "family": "seal", "action": "change", "description": "계약서에 찍을 법인 인감을 내주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "seal-approve", "dept": "ga", "family": "seal", "action": "approve", "description": "계약서에 찍을 법인 인감을 내주는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "seal-status", "dept": "ga", "family": "seal", "action": "status", "description": "계약서에 찍을 법인 인감을 내주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "seal-report", "dept": "ga", "family": "seal", "action": "report", "description": "계약서에 찍을 법인 인감을 내주는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "contract-storage-create", "dept": "ga", "family": "contract-storage", "action": "create", "description": "서명이 끝난 계약서 원본을 금고에 넣고 관리하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "contract-storage-change", "dept": "ga", "family": "contract-storage", "action": "change", "description": "서명이 끝난 계약서 원본을 금고에 넣고 관리하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "contract-storage-approve", "dept": "ga", "family": "contract-storage", "action": "approve", "description": "서명이 끝난 계약서 원본을 금고에 넣고 관리하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "contract-storage-status", "dept": "ga", "family": "contract-storage", "action": "status", "description": "서명이 끝난 계약서 원본을 금고에 넣고 관리하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "contract-storage-report", "dept": "ga", "family": "contract-storage", "action": "report", "description": "서명이 끝난 계약서 원본을 금고에 넣고 관리하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "document-destruction-create", "dept": "ga", "family": "document-destruction", "action": "create", "description": "보관 기한이 지난 비밀 서류를 업체에 맡겨 없애는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "document-destruction-change", "dept": "ga", "family": "document-destruction", "action": "change", "description": "보관 기한이 지난 비밀 서류를 업체에 맡겨 없애는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "document-destruction-cancel", "dept": "ga", "family": "document-destruction", "action": "cancel", "description": "보관 기한이 지난 비밀 서류를 업체에 맡겨 없애는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "document-destruction-status", "dept": "ga", "family": "document-destruction", "action": "status", "description": "보관 기한이 지난 비밀 서류를 업체에 맡겨 없애는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "document-destruction-guide", "dept": "ga", "family": "document-destruction", "action": "guide", "description": "보관 기한이 지난 비밀 서류를 업체에 맡겨 없애는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "laptop-loan-create", "dept": "ga", "family": "laptop-loan", "action": "create", "description": "출장이나 교육 때 며칠 쓸 컴퓨터를 빌려주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "laptop-loan-change", "dept": "ga", "family": "laptop-loan", "action": "change", "description": "출장이나 교육 때 며칠 쓸 컴퓨터를 빌려주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "laptop-loan-cancel", "dept": "ga", "family": "laptop-loan", "action": "cancel", "description": "출장이나 교육 때 며칠 쓸 컴퓨터를 빌려주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "laptop-loan-status", "dept": "ga", "family": "laptop-loan", "action": "status", "description": "출장이나 교육 때 며칠 쓸 컴퓨터를 빌려주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "laptop-loan-guide", "dept": "ga", "family": "laptop-loan", "action": "guide", "description": "출장이나 교육 때 며칠 쓸 컴퓨터를 빌려주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "pc-replacement-create", "dept": "ga", "family": "pc-replacement", "action": "create", "description": "오래돼 느린 직원 컴퓨터를 새것으로 바꿔 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "pc-replacement-change", "dept": "ga", "family": "pc-replacement", "action": "change", "description": "오래돼 느린 직원 컴퓨터를 새것으로 바꿔 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "pc-replacement-cancel", "dept": "ga", "family": "pc-replacement", "action": "cancel", "description": "오래돼 느린 직원 컴퓨터를 새것으로 바꿔 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "pc-replacement-status", "dept": "ga", "family": "pc-replacement", "action": "status", "description": "오래돼 느린 직원 컴퓨터를 새것으로 바꿔 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "pc-replacement-guide", "dept": "ga", "family": "pc-replacement", "action": "guide", "description": "오래돼 느린 직원 컴퓨터를 새것으로 바꿔 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "pc-repair-create", "dept": "ga", "family": "pc-repair", "action": "create", "description": "직원 컴퓨터의 깨진 화면이나 안 눌리는 자판을 고치는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "pc-repair-change", "dept": "ga", "family": "pc-repair", "action": "change", "description": "직원 컴퓨터의 깨진 화면이나 안 눌리는 자판을 고치는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "pc-repair-cancel", "dept": "ga", "family": "pc-repair", "action": "cancel", "description": "직원 컴퓨터의 깨진 화면이나 안 눌리는 자판을 고치는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "pc-repair-status", "dept": "ga", "family": "pc-repair", "action": "status", "description": "직원 컴퓨터의 깨진 화면이나 안 눌리는 자판을 고치는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "pc-repair-guide", "dept": "ga", "family": "pc-repair", "action": "guide", "description": "직원 컴퓨터의 깨진 화면이나 안 눌리는 자판을 고치는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "monitor-create", "dept": "ga", "family": "monitor", "action": "create", "description": "직원 책상에 화면을 하나 더 놓아 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "monitor-change", "dept": "ga", "family": "monitor", "action": "change", "description": "직원 책상에 화면을 하나 더 놓아 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "monitor-cancel", "dept": "ga", "family": "monitor", "action": "cancel", "description": "직원 책상에 화면을 하나 더 놓아 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "monitor-status", "dept": "ga", "family": "monitor", "action": "status", "description": "직원 책상에 화면을 하나 더 놓아 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "monitor-guide", "dept": "ga", "family": "monitor", "action": "guide", "description": "직원 책상에 화면을 하나 더 놓아 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "software-install-create", "dept": "ga", "family": "software-install", "action": "create", "description": "직원 컴퓨터에 허가된 프로그램을 깔아 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "software-install-change", "dept": "ga", "family": "software-install", "action": "change", "description": "직원 컴퓨터에 허가된 프로그램을 깔아 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "software-install-cancel", "dept": "ga", "family": "software-install", "action": "cancel", "description": "직원 컴퓨터에 허가된 프로그램을 깔아 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "software-install-status", "dept": "ga", "family": "software-install", "action": "status", "description": "직원 컴퓨터에 허가된 프로그램을 깔아 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "software-install-guide", "dept": "ga", "family": "software-install", "action": "guide", "description": "직원 컴퓨터에 허가된 프로그램을 깔아 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "password-reset-create", "dept": "ga", "family": "password-reset", "action": "create", "description": "직원이 사내 시스템 암호를 잊었을 때 새로 만들어 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "password-reset-change", "dept": "ga", "family": "password-reset", "action": "change", "description": "직원이 사내 시스템 암호를 잊었을 때 새로 만들어 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "password-reset-cancel", "dept": "ga", "family": "password-reset", "action": "cancel", "description": "직원이 사내 시스템 암호를 잊었을 때 새로 만들어 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "password-reset-status", "dept": "ga", "family": "password-reset", "action": "status", "description": "직원이 사내 시스템 암호를 잊었을 때 새로 만들어 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "password-reset-guide", "dept": "ga", "family": "password-reset", "action": "guide", "description": "직원이 사내 시스템 암호를 잊었을 때 새로 만들어 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "account-create-create", "dept": "ga", "family": "account-create", "action": "create", "description": "새 직원이나 협력사 직원의 로그인 아이디를 만드는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "account-create-change", "dept": "ga", "family": "account-create", "action": "change", "description": "새 직원이나 협력사 직원의 로그인 아이디를 만드는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "account-create-approve", "dept": "ga", "family": "account-create", "action": "approve", "description": "새 직원이나 협력사 직원의 로그인 아이디를 만드는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "account-create-status", "dept": "ga", "family": "account-create", "action": "status", "description": "새 직원이나 협력사 직원의 로그인 아이디를 만드는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "account-create-report", "dept": "ga", "family": "account-create", "action": "report", "description": "새 직원이나 협력사 직원의 로그인 아이디를 만드는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "shared-mailbox-create", "dept": "ga", "family": "shared-mailbox", "action": "create", "description": "팀이 함께 쓰는 대표 메일 주소를 만드는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "shared-mailbox-change", "dept": "ga", "family": "shared-mailbox", "action": "change", "description": "팀이 함께 쓰는 대표 메일 주소를 만드는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "shared-mailbox-approve", "dept": "ga", "family": "shared-mailbox", "action": "approve", "description": "팀이 함께 쓰는 대표 메일 주소를 만드는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "shared-mailbox-status", "dept": "ga", "family": "shared-mailbox", "action": "status", "description": "팀이 함께 쓰는 대표 메일 주소를 만드는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "shared-mailbox-report", "dept": "ga", "family": "shared-mailbox", "action": "report", "description": "팀이 함께 쓰는 대표 메일 주소를 만드는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "mailing-list-create", "dept": "ga", "family": "mailing-list", "action": "create", "description": "한 번에 여러 직원에게 가는 메일 주소를 관리하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "mailing-list-change", "dept": "ga", "family": "mailing-list", "action": "change", "description": "한 번에 여러 직원에게 가는 메일 주소를 관리하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "mailing-list-approve", "dept": "ga", "family": "mailing-list", "action": "approve", "description": "한 번에 여러 직원에게 가는 메일 주소를 관리하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "mailing-list-status", "dept": "ga", "family": "mailing-list", "action": "status", "description": "한 번에 여러 직원에게 가는 메일 주소를 관리하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "mailing-list-report", "dept": "ga", "family": "mailing-list", "action": "report", "description": "한 번에 여러 직원에게 가는 메일 주소를 관리하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "shared-folder-create", "dept": "ga", "family": "shared-folder", "action": "create", "description": "다른 팀의 파일 보관함을 열어 볼 수 있게 되는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "shared-folder-change", "dept": "ga", "family": "shared-folder", "action": "change", "description": "다른 팀의 파일 보관함을 열어 볼 수 있게 되는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "shared-folder-cancel", "dept": "ga", "family": "shared-folder", "action": "cancel", "description": "다른 팀의 파일 보관함을 열어 볼 수 있게 되는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "shared-folder-status", "dept": "ga", "family": "shared-folder", "action": "status", "description": "다른 팀의 파일 보관함을 열어 볼 수 있게 되는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "shared-folder-guide", "dept": "ga", "family": "shared-folder", "action": "guide", "description": "다른 팀의 파일 보관함을 열어 볼 수 있게 되는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "vpn-create", "dept": "ga", "family": "vpn", "action": "create", "description": "집이나 출장지에서 회사 전산망에 들어오게 하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "vpn-change", "dept": "ga", "family": "vpn", "action": "change", "description": "집이나 출장지에서 회사 전산망에 들어오게 하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "vpn-cancel", "dept": "ga", "family": "vpn", "action": "cancel", "description": "집이나 출장지에서 회사 전산망에 들어오게 하는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "vpn-status", "dept": "ga", "family": "vpn", "action": "status", "description": "집이나 출장지에서 회사 전산망에 들어오게 하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "vpn-guide", "dept": "ga", "family": "vpn", "action": "guide", "description": "집이나 출장지에서 회사 전산망에 들어오게 하는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "wifi-guest-create", "dept": "ga", "family": "wifi-guest", "action": "create", "description": "회사를 찾은 외부인에게 며칠짜리 무선 인터넷을 열어 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "wifi-guest-change", "dept": "ga", "family": "wifi-guest", "action": "change", "description": "회사를 찾은 외부인에게 며칠짜리 무선 인터넷을 열어 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "wifi-guest-cancel", "dept": "ga", "family": "wifi-guest", "action": "cancel", "description": "회사를 찾은 외부인에게 며칠짜리 무선 인터넷을 열어 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "wifi-guest-status", "dept": "ga", "family": "wifi-guest", "action": "status", "description": "회사를 찾은 외부인에게 며칠짜리 무선 인터넷을 열어 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "wifi-guest-guide", "dept": "ga", "family": "wifi-guest", "action": "guide", "description": "회사를 찾은 외부인에게 며칠짜리 무선 인터넷을 열어 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "printer-create", "dept": "ga", "family": "printer", "action": "create", "description": "층마다 있는 인쇄기를 새로 놓거나 옮기는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "printer-change", "dept": "ga", "family": "printer", "action": "change", "description": "층마다 있는 인쇄기를 새로 놓거나 옮기는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "printer-cancel", "dept": "ga", "family": "printer", "action": "cancel", "description": "층마다 있는 인쇄기를 새로 놓거나 옮기는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "printer-status", "dept": "ga", "family": "printer", "action": "status", "description": "층마다 있는 인쇄기를 새로 놓거나 옮기는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "printer-guide", "dept": "ga", "family": "printer", "action": "guide", "description": "층마다 있는 인쇄기를 새로 놓거나 옮기는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "desk-phone-create", "dept": "ga", "family": "desk-phone", "action": "create", "description": "직원 책상의 사내 전화번호를 받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "desk-phone-change", "dept": "ga", "family": "desk-phone", "action": "change", "description": "직원 책상의 사내 전화번호를 받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "desk-phone-cancel", "dept": "ga", "family": "desk-phone", "action": "cancel", "description": "직원 책상의 사내 전화번호를 받는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "desk-phone-status", "dept": "ga", "family": "desk-phone", "action": "status", "description": "직원 책상의 사내 전화번호를 받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "desk-phone-guide", "dept": "ga", "family": "desk-phone", "action": "guide", "description": "직원 책상의 사내 전화번호를 받는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "company-phone-create", "dept": "ga", "family": "company-phone", "action": "create", "description": "회사 명의의 스마트폰을 직원에게 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "company-phone-change", "dept": "ga", "family": "company-phone", "action": "change", "description": "회사 명의의 스마트폰을 직원에게 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "company-phone-cancel", "dept": "ga", "family": "company-phone", "action": "cancel", "description": "회사 명의의 스마트폰을 직원에게 주는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "company-phone-status", "dept": "ga", "family": "company-phone", "action": "status", "description": "회사 명의의 스마트폰을 직원에게 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "company-phone-guide", "dept": "ga", "family": "company-phone", "action": "guide", "description": "회사 명의의 스마트폰을 직원에게 주는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "video-conference-create", "dept": "ga", "family": "video-conference", "action": "create", "description": "큰 온라인 회의를 여는 유료 계정을 며칠 쓰는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "video-conference-change", "dept": "ga", "family": "video-conference", "action": "change", "description": "큰 온라인 회의를 여는 유료 계정을 며칠 쓰는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "video-conference-cancel", "dept": "ga", "family": "video-conference", "action": "cancel", "description": "큰 온라인 회의를 여는 유료 계정을 며칠 쓰는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "video-conference-status", "dept": "ga", "family": "video-conference", "action": "status", "description": "큰 온라인 회의를 여는 유료 계정을 며칠 쓰는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "video-conference-guide", "dept": "ga", "family": "video-conference", "action": "guide", "description": "큰 온라인 회의를 여는 유료 계정을 며칠 쓰는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "usb-permit-create", "dept": "ga", "family": "usb-permit", "action": "create", "description": "막혀 있는 USB 메모리를 회사 컴퓨터에 꽂아 쓰게 하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "usb-permit-change", "dept": "ga", "family": "usb-permit", "action": "change", "description": "막혀 있는 USB 메모리를 회사 컴퓨터에 꽂아 쓰게 하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "usb-permit-cancel", "dept": "ga", "family": "usb-permit", "action": "cancel", "description": "막혀 있는 USB 메모리를 회사 컴퓨터에 꽂아 쓰게 하는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "usb-permit-status", "dept": "ga", "family": "usb-permit", "action": "status", "description": "막혀 있는 USB 메모리를 회사 컴퓨터에 꽂아 쓰게 하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "usb-permit-guide", "dept": "ga", "family": "usb-permit", "action": "guide", "description": "막혀 있는 USB 메모리를 회사 컴퓨터에 꽂아 쓰게 하는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "file-recovery-create", "dept": "ga", "family": "file-recovery", "action": "create", "description": "실수로 지운 업무 파일을 백업에서 되살리는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "file-recovery-change", "dept": "ga", "family": "file-recovery", "action": "change", "description": "실수로 지운 업무 파일을 백업에서 되살리는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "file-recovery-cancel", "dept": "ga", "family": "file-recovery", "action": "cancel", "description": "실수로 지운 업무 파일을 백업에서 되살리는 일. 이미 낸 신청이나 받고 있는 서비스를 거둬들여 그만둔다."}
+{"name": "file-recovery-status", "dept": "ga", "family": "file-recovery", "action": "status", "description": "실수로 지운 업무 파일을 백업에서 되살리는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "file-recovery-guide", "dept": "ga", "family": "file-recovery", "action": "guide", "description": "실수로 지운 업무 파일을 백업에서 되살리는 일. 신청하기 전에 조건, 한도, 필요한 서류를 설명한다."}
+{"name": "phishing-report-create", "dept": "ga", "family": "phishing-report", "action": "create", "description": "직원이 받은 사기 메일을 보안 담당이 조사하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "phishing-report-change", "dept": "ga", "family": "phishing-report", "action": "change", "description": "직원이 받은 사기 메일을 보안 담당이 조사하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "phishing-report-approve", "dept": "ga", "family": "phishing-report", "action": "approve", "description": "직원이 받은 사기 메일을 보안 담당이 조사하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "phishing-report-status", "dept": "ga", "family": "phishing-report", "action": "status", "description": "직원이 받은 사기 메일을 보안 담당이 조사하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "phishing-report-report", "dept": "ga", "family": "phishing-report", "action": "report", "description": "직원이 받은 사기 메일을 보안 담당이 조사하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "security-training-create", "dept": "ga", "family": "security-training", "action": "create", "description": "모든 직원이 해마다 정보 보호 강의를 듣게 하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "security-training-change", "dept": "ga", "family": "security-training", "action": "change", "description": "모든 직원이 해마다 정보 보호 강의를 듣게 하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "security-training-approve", "dept": "ga", "family": "security-training", "action": "approve", "description": "모든 직원이 해마다 정보 보호 강의를 듣게 하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "security-training-status", "dept": "ga", "family": "security-training", "action": "status", "description": "모든 직원이 해마다 정보 보호 강의를 듣게 하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "security-training-report", "dept": "ga", "family": "security-training", "action": "report", "description": "모든 직원이 해마다 정보 보호 강의를 듣게 하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "purchase-order-create", "dept": "scm", "family": "purchase-order", "action": "create", "description": "공급사에 자재와 상품을 주문하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "purchase-order-change", "dept": "scm", "family": "purchase-order", "action": "change", "description": "공급사에 자재와 상품을 주문하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "purchase-order-approve", "dept": "scm", "family": "purchase-order", "action": "approve", "description": "공급사에 자재와 상품을 주문하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "purchase-order-status", "dept": "scm", "family": "purchase-order", "action": "status", "description": "공급사에 자재와 상품을 주문하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "purchase-order-report", "dept": "scm", "family": "purchase-order", "action": "report", "description": "공급사에 자재와 상품을 주문하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "recurring-order-create", "dept": "scm", "family": "recurring-order", "action": "create", "description": "공급사에 같은 자재를 매달 자동으로 주문하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "recurring-order-change", "dept": "scm", "family": "recurring-order", "action": "change", "description": "공급사에 같은 자재를 매달 자동으로 주문하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "recurring-order-approve", "dept": "scm", "family": "recurring-order", "action": "approve", "description": "공급사에 같은 자재를 매달 자동으로 주문하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "recurring-order-status", "dept": "scm", "family": "recurring-order", "action": "status", "description": "공급사에 같은 자재를 매달 자동으로 주문하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "recurring-order-report", "dept": "scm", "family": "recurring-order", "action": "report", "description": "공급사에 같은 자재를 매달 자동으로 주문하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "urgent-order-create", "dept": "scm", "family": "urgent-order", "action": "create", "description": "재고가 바닥나 공급사에 당일 납품을 주문하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "urgent-order-change", "dept": "scm", "family": "urgent-order", "action": "change", "description": "재고가 바닥나 공급사에 당일 납품을 주문하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "urgent-order-approve", "dept": "scm", "family": "urgent-order", "action": "approve", "description": "재고가 바닥나 공급사에 당일 납품을 주문하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "urgent-order-status", "dept": "scm", "family": "urgent-order", "action": "status", "description": "재고가 바닥나 공급사에 당일 납품을 주문하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "urgent-order-report", "dept": "scm", "family": "urgent-order", "action": "report", "description": "재고가 바닥나 공급사에 당일 납품을 주문하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "vendor-registration-create", "dept": "scm", "family": "vendor-registration", "action": "create", "description": "새로 거래할 납품업체를 회사 명부에 올리는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "vendor-registration-change", "dept": "scm", "family": "vendor-registration", "action": "change", "description": "새로 거래할 납품업체를 회사 명부에 올리는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "vendor-registration-approve", "dept": "scm", "family": "vendor-registration", "action": "approve", "description": "새로 거래할 납품업체를 회사 명부에 올리는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "vendor-registration-status", "dept": "scm", "family": "vendor-registration", "action": "status", "description": "새로 거래할 납품업체를 회사 명부에 올리는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "vendor-registration-report", "dept": "scm", "family": "vendor-registration", "action": "report", "description": "새로 거래할 납품업체를 회사 명부에 올리는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "vendor-evaluation-create", "dept": "scm", "family": "vendor-evaluation", "action": "create", "description": "납품업체의 품질과 납기를 점수로 매기는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "vendor-evaluation-change", "dept": "scm", "family": "vendor-evaluation", "action": "change", "description": "납품업체의 품질과 납기를 점수로 매기는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "vendor-evaluation-approve", "dept": "scm", "family": "vendor-evaluation", "action": "approve", "description": "납품업체의 품질과 납기를 점수로 매기는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "vendor-evaluation-status", "dept": "scm", "family": "vendor-evaluation", "action": "status", "description": "납품업체의 품질과 납기를 점수로 매기는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "vendor-evaluation-report", "dept": "scm", "family": "vendor-evaluation", "action": "report", "description": "납품업체의 품질과 납기를 점수로 매기는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "quote-request-create", "dept": "scm", "family": "quote-request", "action": "create", "description": "여러 납품업체에 값을 물어 비교하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "quote-request-change", "dept": "scm", "family": "quote-request", "action": "change", "description": "여러 납품업체에 값을 물어 비교하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "quote-request-approve", "dept": "scm", "family": "quote-request", "action": "approve", "description": "여러 납품업체에 값을 물어 비교하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "quote-request-status", "dept": "scm", "family": "quote-request", "action": "status", "description": "여러 납품업체에 값을 물어 비교하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "quote-request-report", "dept": "scm", "family": "quote-request", "action": "report", "description": "여러 납품업체에 값을 물어 비교하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "bidding-create", "dept": "scm", "family": "bidding", "action": "create", "description": "큰 구매를 두고 납품업체들이 가격을 겨루게 하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "bidding-change", "dept": "scm", "family": "bidding", "action": "change", "description": "큰 구매를 두고 납품업체들이 가격을 겨루게 하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "bidding-approve", "dept": "scm", "family": "bidding", "action": "approve", "description": "큰 구매를 두고 납품업체들이 가격을 겨루게 하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "bidding-status", "dept": "scm", "family": "bidding", "action": "status", "description": "큰 구매를 두고 납품업체들이 가격을 겨루게 하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "bidding-report", "dept": "scm", "family": "bidding", "action": "report", "description": "큰 구매를 두고 납품업체들이 가격을 겨루게 하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "supply-contract-create", "dept": "scm", "family": "supply-contract", "action": "create", "description": "납품업체와 단가와 기간을 정해 약정을 맺는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "supply-contract-change", "dept": "scm", "family": "supply-contract", "action": "change", "description": "납품업체와 단가와 기간을 정해 약정을 맺는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "supply-contract-approve", "dept": "scm", "family": "supply-contract", "action": "approve", "description": "납품업체와 단가와 기간을 정해 약정을 맺는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "supply-contract-status", "dept": "scm", "family": "supply-contract", "action": "status", "description": "납품업체와 단가와 기간을 정해 약정을 맺는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "supply-contract-report", "dept": "scm", "family": "supply-contract", "action": "report", "description": "납품업체와 단가와 기간을 정해 약정을 맺는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "sample-request-create", "dept": "scm", "family": "sample-request", "action": "create", "description": "사기 전에 품질을 보려고 공급사에서 견본을 받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "sample-request-change", "dept": "scm", "family": "sample-request", "action": "change", "description": "사기 전에 품질을 보려고 공급사에서 견본을 받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "sample-request-approve", "dept": "scm", "family": "sample-request", "action": "approve", "description": "사기 전에 품질을 보려고 공급사에서 견본을 받는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "sample-request-status", "dept": "scm", "family": "sample-request", "action": "status", "description": "사기 전에 품질을 보려고 공급사에서 견본을 받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "sample-request-report", "dept": "scm", "family": "sample-request", "action": "report", "description": "사기 전에 품질을 보려고 공급사에서 견본을 받는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "import-customs-create", "dept": "scm", "family": "import-customs", "action": "create", "description": "외국에서 산 자재를 세관을 거쳐 들여오는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "import-customs-change", "dept": "scm", "family": "import-customs", "action": "change", "description": "외국에서 산 자재를 세관을 거쳐 들여오는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "import-customs-approve", "dept": "scm", "family": "import-customs", "action": "approve", "description": "외국에서 산 자재를 세관을 거쳐 들여오는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "import-customs-status", "dept": "scm", "family": "import-customs", "action": "status", "description": "외국에서 산 자재를 세관을 거쳐 들여오는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "import-customs-report", "dept": "scm", "family": "import-customs", "action": "report", "description": "외국에서 산 자재를 세관을 거쳐 들여오는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "export-customs-create", "dept": "scm", "family": "export-customs", "action": "create", "description": "외국 거래처로 나가는 상품을 세관에 알리는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "export-customs-change", "dept": "scm", "family": "export-customs", "action": "change", "description": "외국 거래처로 나가는 상품을 세관에 알리는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "export-customs-approve", "dept": "scm", "family": "export-customs", "action": "approve", "description": "외국 거래처로 나가는 상품을 세관에 알리는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "export-customs-status", "dept": "scm", "family": "export-customs", "action": "status", "description": "외국 거래처로 나가는 상품을 세관에 알리는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "export-customs-report", "dept": "scm", "family": "export-customs", "action": "report", "description": "외국 거래처로 나가는 상품을 세관에 알리는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "inbound-create", "dept": "scm", "family": "inbound", "action": "create", "description": "공급사가 보낸 물건을 창고에 들이고 수량을 맞추는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "inbound-change", "dept": "scm", "family": "inbound", "action": "change", "description": "공급사가 보낸 물건을 창고에 들이고 수량을 맞추는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "inbound-approve", "dept": "scm", "family": "inbound", "action": "approve", "description": "공급사가 보낸 물건을 창고에 들이고 수량을 맞추는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "inbound-status", "dept": "scm", "family": "inbound", "action": "status", "description": "공급사가 보낸 물건을 창고에 들이고 수량을 맞추는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "inbound-report", "dept": "scm", "family": "inbound", "action": "report", "description": "공급사가 보낸 물건을 창고에 들이고 수량을 맞추는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "outbound-create", "dept": "scm", "family": "outbound", "action": "create", "description": "창고의 물건을 거래처나 매장으로 내보내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "outbound-change", "dept": "scm", "family": "outbound", "action": "change", "description": "창고의 물건을 거래처나 매장으로 내보내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "outbound-approve", "dept": "scm", "family": "outbound", "action": "approve", "description": "창고의 물건을 거래처나 매장으로 내보내는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "outbound-status", "dept": "scm", "family": "outbound", "action": "status", "description": "창고의 물건을 거래처나 매장으로 내보내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "outbound-report", "dept": "scm", "family": "outbound", "action": "report", "description": "창고의 물건을 거래처나 매장으로 내보내는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "quality-inspection-create", "dept": "scm", "family": "quality-inspection", "action": "create", "description": "들어온 자재를 뜯어 불량이 있는지 살피는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "quality-inspection-change", "dept": "scm", "family": "quality-inspection", "action": "change", "description": "들어온 자재를 뜯어 불량이 있는지 살피는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "quality-inspection-approve", "dept": "scm", "family": "quality-inspection", "action": "approve", "description": "들어온 자재를 뜯어 불량이 있는지 살피는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "quality-inspection-status", "dept": "scm", "family": "quality-inspection", "action": "status", "description": "들어온 자재를 뜯어 불량이 있는지 살피는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "quality-inspection-report", "dept": "scm", "family": "quality-inspection", "action": "report", "description": "들어온 자재를 뜯어 불량이 있는지 살피는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "defect-return-create", "dept": "scm", "family": "defect-return", "action": "create", "description": "품질이 나쁜 자재를 공급사에 돌려보내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "defect-return-change", "dept": "scm", "family": "defect-return", "action": "change", "description": "품질이 나쁜 자재를 공급사에 돌려보내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "defect-return-approve", "dept": "scm", "family": "defect-return", "action": "approve", "description": "품질이 나쁜 자재를 공급사에 돌려보내는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "defect-return-status", "dept": "scm", "family": "defect-return", "action": "status", "description": "품질이 나쁜 자재를 공급사에 돌려보내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "defect-return-report", "dept": "scm", "family": "defect-return", "action": "report", "description": "품질이 나쁜 자재를 공급사에 돌려보내는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "carrier-claim-create", "dept": "scm", "family": "carrier-claim", "action": "create", "description": "화물을 부순 운송회사에 물어내라고 요구하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "carrier-claim-change", "dept": "scm", "family": "carrier-claim", "action": "change", "description": "화물을 부순 운송회사에 물어내라고 요구하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "carrier-claim-approve", "dept": "scm", "family": "carrier-claim", "action": "approve", "description": "화물을 부순 운송회사에 물어내라고 요구하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "carrier-claim-status", "dept": "scm", "family": "carrier-claim", "action": "status", "description": "화물을 부순 운송회사에 물어내라고 요구하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "carrier-claim-report", "dept": "scm", "family": "carrier-claim", "action": "report", "description": "화물을 부순 운송회사에 물어내라고 요구하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "stock-count-create", "dept": "scm", "family": "stock-count", "action": "create", "description": "창고의 실제 수량을 세어 장부와 맞추는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "stock-count-change", "dept": "scm", "family": "stock-count", "action": "change", "description": "창고의 실제 수량을 세어 장부와 맞추는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "stock-count-approve", "dept": "scm", "family": "stock-count", "action": "approve", "description": "창고의 실제 수량을 세어 장부와 맞추는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "stock-count-status", "dept": "scm", "family": "stock-count", "action": "status", "description": "창고의 실제 수량을 세어 장부와 맞추는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "stock-count-report", "dept": "scm", "family": "stock-count", "action": "report", "description": "창고의 실제 수량을 세어 장부와 맞추는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "stock-adjustment-create", "dept": "scm", "family": "stock-adjustment", "action": "create", "description": "장부와 다른 창고 수량을 실제에 맞게 고쳐 적는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "stock-adjustment-change", "dept": "scm", "family": "stock-adjustment", "action": "change", "description": "장부와 다른 창고 수량을 실제에 맞게 고쳐 적는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "stock-adjustment-approve", "dept": "scm", "family": "stock-adjustment", "action": "approve", "description": "장부와 다른 창고 수량을 실제에 맞게 고쳐 적는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "stock-adjustment-status", "dept": "scm", "family": "stock-adjustment", "action": "status", "description": "장부와 다른 창고 수량을 실제에 맞게 고쳐 적는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "stock-adjustment-report", "dept": "scm", "family": "stock-adjustment", "action": "report", "description": "장부와 다른 창고 수량을 실제에 맞게 고쳐 적는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "warehouse-transfer-create", "dept": "scm", "family": "warehouse-transfer", "action": "create", "description": "한 창고의 물건을 다른 창고로 옮기는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "warehouse-transfer-change", "dept": "scm", "family": "warehouse-transfer", "action": "change", "description": "한 창고의 물건을 다른 창고로 옮기는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "warehouse-transfer-approve", "dept": "scm", "family": "warehouse-transfer", "action": "approve", "description": "한 창고의 물건을 다른 창고로 옮기는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "warehouse-transfer-status", "dept": "scm", "family": "warehouse-transfer", "action": "status", "description": "한 창고의 물건을 다른 창고로 옮기는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "warehouse-transfer-report", "dept": "scm", "family": "warehouse-transfer", "action": "report", "description": "한 창고의 물건을 다른 창고로 옮기는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "store-replenishment-create", "dept": "scm", "family": "store-replenishment", "action": "create", "description": "매장 진열대에 모자란 상품을 창고에서 채워 주는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "store-replenishment-change", "dept": "scm", "family": "store-replenishment", "action": "change", "description": "매장 진열대에 모자란 상품을 창고에서 채워 주는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "store-replenishment-approve", "dept": "scm", "family": "store-replenishment", "action": "approve", "description": "매장 진열대에 모자란 상품을 창고에서 채워 주는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "store-replenishment-status", "dept": "scm", "family": "store-replenishment", "action": "status", "description": "매장 진열대에 모자란 상품을 창고에서 채워 주는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "store-replenishment-report", "dept": "scm", "family": "store-replenishment", "action": "report", "description": "매장 진열대에 모자란 상품을 창고에서 채워 주는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "safety-stock-create", "dept": "scm", "family": "safety-stock", "action": "create", "description": "떨어지지 않게 늘 남겨 둘 최소 수량을 정하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "safety-stock-change", "dept": "scm", "family": "safety-stock", "action": "change", "description": "떨어지지 않게 늘 남겨 둘 최소 수량을 정하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "safety-stock-approve", "dept": "scm", "family": "safety-stock", "action": "approve", "description": "떨어지지 않게 늘 남겨 둘 최소 수량을 정하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "safety-stock-status", "dept": "scm", "family": "safety-stock", "action": "status", "description": "떨어지지 않게 늘 남겨 둘 최소 수량을 정하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "safety-stock-report", "dept": "scm", "family": "safety-stock", "action": "report", "description": "떨어지지 않게 늘 남겨 둘 최소 수량을 정하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "expiry-disposal-create", "dept": "scm", "family": "expiry-disposal", "action": "create", "description": "기한이 지난 창고 상품을 골라 버리는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "expiry-disposal-change", "dept": "scm", "family": "expiry-disposal", "action": "change", "description": "기한이 지난 창고 상품을 골라 버리는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "expiry-disposal-approve", "dept": "scm", "family": "expiry-disposal", "action": "approve", "description": "기한이 지난 창고 상품을 골라 버리는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "expiry-disposal-status", "dept": "scm", "family": "expiry-disposal", "action": "status", "description": "기한이 지난 창고 상품을 골라 버리는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "expiry-disposal-report", "dept": "scm", "family": "expiry-disposal", "action": "report", "description": "기한이 지난 창고 상품을 골라 버리는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "pallet-create", "dept": "scm", "family": "pallet", "action": "create", "description": "거래처에 물건과 함께 나간 나무 받침대를 돌려받는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "pallet-change", "dept": "scm", "family": "pallet", "action": "change", "description": "거래처에 물건과 함께 나간 나무 받침대를 돌려받는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "pallet-approve", "dept": "scm", "family": "pallet", "action": "approve", "description": "거래처에 물건과 함께 나간 나무 받침대를 돌려받는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "pallet-status", "dept": "scm", "family": "pallet", "action": "status", "description": "거래처에 물건과 함께 나간 나무 받침대를 돌려받는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "pallet-report", "dept": "scm", "family": "pallet", "action": "report", "description": "거래처에 물건과 함께 나간 나무 받침대를 돌려받는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "truck-dispatch-create", "dept": "scm", "family": "truck-dispatch", "action": "create", "description": "상품을 실어 나를 트럭과 기사를 정하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "truck-dispatch-change", "dept": "scm", "family": "truck-dispatch", "action": "change", "description": "상품을 실어 나를 트럭과 기사를 정하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "truck-dispatch-approve", "dept": "scm", "family": "truck-dispatch", "action": "approve", "description": "상품을 실어 나를 트럭과 기사를 정하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "truck-dispatch-status", "dept": "scm", "family": "truck-dispatch", "action": "status", "description": "상품을 실어 나를 트럭과 기사를 정하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "truck-dispatch-report", "dept": "scm", "family": "truck-dispatch", "action": "report", "description": "상품을 실어 나를 트럭과 기사를 정하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "route-plan-create", "dept": "scm", "family": "route-plan", "action": "create", "description": "트럭이 하루에 도는 거래처의 순서를 짜는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "route-plan-change", "dept": "scm", "family": "route-plan", "action": "change", "description": "트럭이 하루에 도는 거래처의 순서를 짜는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "route-plan-approve", "dept": "scm", "family": "route-plan", "action": "approve", "description": "트럭이 하루에 도는 거래처의 순서를 짜는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "route-plan-status", "dept": "scm", "family": "route-plan", "action": "status", "description": "트럭이 하루에 도는 거래처의 순서를 짜는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "route-plan-report", "dept": "scm", "family": "route-plan", "action": "report", "description": "트럭이 하루에 도는 거래처의 순서를 짜는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "cold-chain-create", "dept": "scm", "family": "cold-chain", "action": "create", "description": "온도를 지켜야 하는 상품을 냉장차로 나르는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "cold-chain-change", "dept": "scm", "family": "cold-chain", "action": "change", "description": "온도를 지켜야 하는 상품을 냉장차로 나르는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "cold-chain-approve", "dept": "scm", "family": "cold-chain", "action": "approve", "description": "온도를 지켜야 하는 상품을 냉장차로 나르는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "cold-chain-status", "dept": "scm", "family": "cold-chain", "action": "status", "description": "온도를 지켜야 하는 상품을 냉장차로 나르는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "cold-chain-report", "dept": "scm", "family": "cold-chain", "action": "report", "description": "온도를 지켜야 하는 상품을 냉장차로 나르는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "air-freight-create", "dept": "scm", "family": "air-freight", "action": "create", "description": "급한 수출품을 비행기로 부치는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "air-freight-change", "dept": "scm", "family": "air-freight", "action": "change", "description": "급한 수출품을 비행기로 부치는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "air-freight-approve", "dept": "scm", "family": "air-freight", "action": "approve", "description": "급한 수출품을 비행기로 부치는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "air-freight-status", "dept": "scm", "family": "air-freight", "action": "status", "description": "급한 수출품을 비행기로 부치는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "air-freight-report", "dept": "scm", "family": "air-freight", "action": "report", "description": "급한 수출품을 비행기로 부치는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "sea-freight-create", "dept": "scm", "family": "sea-freight", "action": "create", "description": "컨테이너를 배에 실어 보내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "sea-freight-change", "dept": "scm", "family": "sea-freight", "action": "change", "description": "컨테이너를 배에 실어 보내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "sea-freight-approve", "dept": "scm", "family": "sea-freight", "action": "approve", "description": "컨테이너를 배에 실어 보내는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "sea-freight-status", "dept": "scm", "family": "sea-freight", "action": "status", "description": "컨테이너를 배에 실어 보내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "sea-freight-report", "dept": "scm", "family": "sea-freight", "action": "report", "description": "컨테이너를 배에 실어 보내는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "warehouse-lease-create", "dept": "scm", "family": "warehouse-lease", "action": "create", "description": "성수기에 물건을 둘 외부 창고를 몇 달 빌리는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "warehouse-lease-change", "dept": "scm", "family": "warehouse-lease", "action": "change", "description": "성수기에 물건을 둘 외부 창고를 몇 달 빌리는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "warehouse-lease-approve", "dept": "scm", "family": "warehouse-lease", "action": "approve", "description": "성수기에 물건을 둘 외부 창고를 몇 달 빌리는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "warehouse-lease-status", "dept": "scm", "family": "warehouse-lease", "action": "status", "description": "성수기에 물건을 둘 외부 창고를 몇 달 빌리는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "warehouse-lease-report", "dept": "scm", "family": "warehouse-lease", "action": "report", "description": "성수기에 물건을 둘 외부 창고를 몇 달 빌리는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "forklift-create", "dept": "scm", "family": "forklift", "action": "create", "description": "창고에서 쓰는 지게차의 안전을 정기로 살피는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "forklift-change", "dept": "scm", "family": "forklift", "action": "change", "description": "창고에서 쓰는 지게차의 안전을 정기로 살피는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "forklift-approve", "dept": "scm", "family": "forklift", "action": "approve", "description": "창고에서 쓰는 지게차의 안전을 정기로 살피는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "forklift-status", "dept": "scm", "family": "forklift", "action": "status", "description": "창고에서 쓰는 지게차의 안전을 정기로 살피는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "forklift-report", "dept": "scm", "family": "forklift", "action": "report", "description": "창고에서 쓰는 지게차의 안전을 정기로 살피는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "barcode-label-create", "dept": "scm", "family": "barcode-label", "action": "create", "description": "상품에 붙일 바코드 스티커를 찍어 내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "barcode-label-change", "dept": "scm", "family": "barcode-label", "action": "change", "description": "상품에 붙일 바코드 스티커를 찍어 내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "barcode-label-approve", "dept": "scm", "family": "barcode-label", "action": "approve", "description": "상품에 붙일 바코드 스티커를 찍어 내는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "barcode-label-status", "dept": "scm", "family": "barcode-label", "action": "status", "description": "상품에 붙일 바코드 스티커를 찍어 내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "barcode-label-report", "dept": "scm", "family": "barcode-label", "action": "report", "description": "상품에 붙일 바코드 스티커를 찍어 내는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "packaging-material-create", "dept": "scm", "family": "packaging-material", "action": "create", "description": "출고에 쓸 상자와 완충재를 들여놓는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "packaging-material-change", "dept": "scm", "family": "packaging-material", "action": "change", "description": "출고에 쓸 상자와 완충재를 들여놓는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "packaging-material-approve", "dept": "scm", "family": "packaging-material", "action": "approve", "description": "출고에 쓸 상자와 완충재를 들여놓는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "packaging-material-status", "dept": "scm", "family": "packaging-material", "action": "status", "description": "출고에 쓸 상자와 완충재를 들여놓는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "packaging-material-report", "dept": "scm", "family": "packaging-material", "action": "report", "description": "출고에 쓸 상자와 완충재를 들여놓는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "item-code-create", "dept": "scm", "family": "item-code", "action": "create", "description": "새로 취급할 상품에 관리 번호를 붙이는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "item-code-change", "dept": "scm", "family": "item-code", "action": "change", "description": "새로 취급할 상품에 관리 번호를 붙이는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "item-code-approve", "dept": "scm", "family": "item-code", "action": "approve", "description": "새로 취급할 상품에 관리 번호를 붙이는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "item-code-status", "dept": "scm", "family": "item-code", "action": "status", "description": "새로 취급할 상품에 관리 번호를 붙이는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "item-code-report", "dept": "scm", "family": "item-code", "action": "report", "description": "새로 취급할 상품에 관리 번호를 붙이는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "discontinue-create", "dept": "scm", "family": "discontinue", "action": "create", "description": "더는 팔지 않을 상품의 구매와 판매를 끝내는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "discontinue-change", "dept": "scm", "family": "discontinue", "action": "change", "description": "더는 팔지 않을 상품의 구매와 판매를 끝내는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "discontinue-approve", "dept": "scm", "family": "discontinue", "action": "approve", "description": "더는 팔지 않을 상품의 구매와 판매를 끝내는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "discontinue-status", "dept": "scm", "family": "discontinue", "action": "status", "description": "더는 팔지 않을 상품의 구매와 판매를 끝내는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "discontinue-report", "dept": "scm", "family": "discontinue", "action": "report", "description": "더는 팔지 않을 상품의 구매와 판매를 끝내는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "hazardous-create", "dept": "scm", "family": "hazardous", "action": "create", "description": "불이 붙기 쉬운 자재를 허가된 칸에 두는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "hazardous-change", "dept": "scm", "family": "hazardous", "action": "change", "description": "불이 붙기 쉬운 자재를 허가된 칸에 두는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "hazardous-approve", "dept": "scm", "family": "hazardous", "action": "approve", "description": "불이 붙기 쉬운 자재를 허가된 칸에 두는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "hazardous-status", "dept": "scm", "family": "hazardous", "action": "status", "description": "불이 붙기 쉬운 자재를 허가된 칸에 두는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "hazardous-report", "dept": "scm", "family": "hazardous", "action": "report", "description": "불이 붙기 쉬운 자재를 허가된 칸에 두는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "outsourcing-create", "dept": "scm", "family": "outsourcing", "action": "create", "description": "자재를 다른 공장에 보내 조립이나 도색을 맡기는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "outsourcing-change", "dept": "scm", "family": "outsourcing", "action": "change", "description": "자재를 다른 공장에 보내 조립이나 도색을 맡기는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "outsourcing-approve", "dept": "scm", "family": "outsourcing", "action": "approve", "description": "자재를 다른 공장에 보내 조립이나 도색을 맡기는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "outsourcing-status", "dept": "scm", "family": "outsourcing", "action": "status", "description": "자재를 다른 공장에 보내 조립이나 도색을 맡기는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "outsourcing-report", "dept": "scm", "family": "outsourcing", "action": "report", "description": "자재를 다른 공장에 보내 조립이나 도색을 맡기는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "mold-create", "dept": "scm", "family": "mold", "action": "create", "description": "부품을 찍어 내는 쇠틀을 협력 공장에 맡기고 관리하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "mold-change", "dept": "scm", "family": "mold", "action": "change", "description": "부품을 찍어 내는 쇠틀을 협력 공장에 맡기고 관리하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "mold-approve", "dept": "scm", "family": "mold", "action": "approve", "description": "부품을 찍어 내는 쇠틀을 협력 공장에 맡기고 관리하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "mold-status", "dept": "scm", "family": "mold", "action": "status", "description": "부품을 찍어 내는 쇠틀을 협력 공장에 맡기고 관리하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "mold-report", "dept": "scm", "family": "mold", "action": "report", "description": "부품을 찍어 내는 쇠틀을 협력 공장에 맡기고 관리하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "demand-forecast-create", "dept": "scm", "family": "demand-forecast", "action": "create", "description": "다음 달에 얼마나 팔릴지 상품별로 셈하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "demand-forecast-change", "dept": "scm", "family": "demand-forecast", "action": "change", "description": "다음 달에 얼마나 팔릴지 상품별로 셈하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "demand-forecast-approve", "dept": "scm", "family": "demand-forecast", "action": "approve", "description": "다음 달에 얼마나 팔릴지 상품별로 셈하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "demand-forecast-status", "dept": "scm", "family": "demand-forecast", "action": "status", "description": "다음 달에 얼마나 팔릴지 상품별로 셈하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "demand-forecast-report", "dept": "scm", "family": "demand-forecast", "action": "report", "description": "다음 달에 얼마나 팔릴지 상품별로 셈하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "delivery-slot-create", "dept": "scm", "family": "delivery-slot", "action": "create", "description": "납품 트럭이 창고 앞에 짐을 내릴 시각을 정하는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "delivery-slot-change", "dept": "scm", "family": "delivery-slot", "action": "change", "description": "납품 트럭이 창고 앞에 짐을 내릴 시각을 정하는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "delivery-slot-approve", "dept": "scm", "family": "delivery-slot", "action": "approve", "description": "납품 트럭이 창고 앞에 짐을 내릴 시각을 정하는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "delivery-slot-status", "dept": "scm", "family": "delivery-slot", "action": "status", "description": "납품 트럭이 창고 앞에 짐을 내릴 시각을 정하는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "delivery-slot-report", "dept": "scm", "family": "delivery-slot", "action": "report", "description": "납품 트럭이 창고 앞에 짐을 내릴 시각을 정하는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
+{"name": "inventory-hold-create", "dept": "scm", "family": "inventory-hold", "action": "create", "description": "문제가 의심되는 창고 상품을 나가지 못하게 묶는 일. 아직 낸 신청이 없을 때 새로 신청한다."}
+{"name": "inventory-hold-change", "dept": "scm", "family": "inventory-hold", "action": "change", "description": "문제가 의심되는 창고 상품을 나가지 못하게 묶는 일. 이미 낸 신청이 처리되기 전에 날짜나 수량 같은 내용만 고친다."}
+{"name": "inventory-hold-approve", "dept": "scm", "family": "inventory-hold", "action": "approve", "description": "문제가 의심되는 창고 상품을 나가지 못하게 묶는 일. 다른 직원이 낸 신청을 검토해 승인하거나 돌려보낸다."}
+{"name": "inventory-hold-status", "dept": "scm", "family": "inventory-hold", "action": "status", "description": "문제가 의심되는 창고 상품을 나가지 못하게 묶는 일. 이미 낸 신청이 어디까지 처리됐는지 알려 준다. 내용은 바꾸지 않는다."}
+{"name": "inventory-hold-report", "dept": "scm", "family": "inventory-hold", "action": "report", "description": "문제가 의심되는 창고 상품을 나가지 못하게 묶는 일. 정한 기간의 건수나 금액을 모아 표로 만든다."}
