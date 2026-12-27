@@ -10,7 +10,7 @@
 python3 scripts/check-egress.py <방화벽 이름>   # 종료 코드 0 = 찾은 틈 없음, 10 = 틈 있음, 30 = 확인하지 못한 것이 있음
 ```
 
-규칙의 순서와 실제 라우팅, 관리형 규칙 그룹의 내용, Next Generation 정책은 보지 않습니다. 0이 나와도 안전하다는 증명은 아닙니다.
+규칙의 순서와 실제 라우팅은 보지 않습니다. stateless 규칙, 관리형 규칙 그룹, 예외 범위, Next Generation 정책이 있으면 30으로 끝나니 직접 확인하세요. 기본 동작, 예외 범위, 넓은 통과 규칙을 보는 부분은 실험 방화벽을 지운 뒤에 더해 테스트로만 확인했습니다. 0이 나와도 안전하다는 증명은 아닙니다.
 
 ## 다시 측정하기
 
@@ -49,7 +49,7 @@ python3 race.py make 200 > batch.json   # zone에 넣고, 시험 서버에서 py
 | `scripts/rules.tmpl` | 출발 IP마다 다른 Suricata 규칙 |
 | `scripts/host/probe.py`, `ech.go` | 서버에서 도는 탐침. TLS 악수까지만 한다 |
 | `scripts/run.sh`, `steps.sh`, `pre.sh`, `late.sh`, `race.py`, `switch.sh` | 실험 순서 |
-| `scripts/article-commands.sh` | 본문 7장의 명령 |
+| `scripts/article-commands.sh` | 본문 7장의 절차를 방화벽에서 실행한 것. 그 뒤 다듬은 명령의 확인은 `measured/commands-recheck.txt` |
 | `scripts/summarize.py`, `render.py`, `sanitize.py` | 집계, 그림, 공개용으로 가리기 |
 | `measured/matrix-1.jsonl.gz`, `shared-1.jsonl` | 정답표. `badssl.com`의 5a, 5b는 대조군에서도 느리거나 끊겨 집계에서 뺐다 |
 | `measured/pre-*.jsonl` | 켜기 전에 조회해 둔 IP. `-off`는 검증을 끈 상태 |

@@ -1,0 +1,28 @@
+# 방화벽에 붙이지 않은 정책과 규칙 그룹(요금 없음)으로 본문의 set_validation, edit_types를 확인. 2026-12-27T07:15:17Z
+ACTIVE
+{"Action":"ALERT","DNSFirewallRuleGroupId":"rslvr-frg-EXAMPLE","DNSExpiryExceptionPolicy":"CONTINUE"}
+null
+ACTIVE
+{"Action":"REJECT","DNSFirewallRuleGroupId":"rslvr-frg-EXAMPLE","DNSExpiryExceptionPolicy":"CONTINUE","BypassDestinationValidationIPRanges":[{"AddressDefinition":"203.0.113.10/32"}],"SourceIPRanges":[{"AddressDefinition":"10.0.x.x/16"}]}
+ACTIVE
+{"Action":"ALERT","DNSFirewallRuleGroupId":"rslvr-frg-EXAMPLE","DNSExpiryExceptionPolicy":"CONTINUE","BypassDestinationValidationIPRanges":[{"AddressDefinition":"203.0.113.10/32"}],"SourceIPRanges":[{"AddressDefinition":"10.0.x.x/16"}]}
+edit_types: 조건 더하기 두 번, 빼기
+["TLS_SNI"]
+ACTIVE
+["AWS_ROUTE_53_RESOLVED_DOMAIN","TLS_SNI"]
+ACTIVE
+["AWS_ROUTE_53_RESOLVED_DOMAIN","TLS_SNI"]
+ACTIVE
+["TLS_SNI"]
+# 켜기 전 확인의 jq를 위 정책의 실제 응답으로 실행
+{
+  "NumberOfAssociations": 0,
+  "StatefulEngineOptions": {
+    "RuleOrder": "STRICT_ORDER"
+  },
+  "StatefulDefaultActions": [
+    "aws:drop_established_app_layer_to_server",
+    "aws:alert_established_app_layer_to_server"
+  ]
+}
+남은 것: 0 0 0

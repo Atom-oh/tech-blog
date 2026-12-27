@@ -142,7 +142,7 @@ curl -sS -m 5 -o /dev/null --resolve example.com:443:34.71.45.200 https://exampl
   &quot;DNSExpiryExceptionPolicy&quot;: &quot;CONTINUE&quot;
 }
 </code></pre>
-<p><code>Action</code>은 <code>ALERT</code>(기록만), <code>DROP</code>(조용히 버림), <code>REJECT</code>(버리고 RST를 보냄)입니다. <code>DNSExpiryExceptionPolicy</code>는 조회 기록이 만료된 IP를 어떻게 할지 정합니다. <code>CONTINUE</code>는 만료돼도 유효하게 봅니다. 이 실험은 모두 <code>CONTINUE</code>로 쟀습니다. DNS Firewall 규칙 그룹은 조회 기록을 받아 오는 통로라서 <strong>비어 있어도 되지만, VPC에 연결돼 있어야</strong> 합니다.</p>
+<p><code>Action</code>은 <code>ALERT</code>(기록만), <code>DROP</code>(조용히 버림), <code>REJECT</code>(버리고 RST를 보냄)입니다. <code>DNSExpiryExceptionPolicy</code>는 조회 기록이 만료된 IP를 어떻게 할지 정합니다. <code>CONTINUE</code>는 만료돼도 유효하게 봅니다. 이미 열린 연결에만 해당한다고 읽히는 문서도 있습니다. 이 실험은 모두 <code>CONTINUE</code>로 쟀습니다. DNS Firewall 규칙 그룹은 조회 기록을 받아 오는 통로라서 <strong>비어 있어도 되지만, VPC에 연결돼 있어야</strong> 합니다.</p>
 <p><strong>규칙의 조회 이름 조건</strong>은 SNI와 IP를 함께 봅니다. Suricata 규칙에서는 <code>aws_route_53_resolved_domain</code>입니다.</p>
 <pre><code class="language-text"># 전: 이름만
 pass tls $HOME_NET any -&gt; any 443 (tls.sni; content:&quot;example.com&quot;; nocase; startswith; endswith; flow:to_server,established; sid:10;)
@@ -235,7 +235,7 @@ pass tls $HOME_NET any -&gt; any 443 (tls.sni; content:&quot;example.com&quot;; 
 <h2 id="limits">6. 막지 못하는 연결</h2>
 
 <h3>허용한 도메인 안의 다른 사용자</h3>
-<p><code>s3.ap-northeast-2.amazonaws.com</code>을 허용한 상태에서 제 버킷 두 개에 자격 증명 없이 요청했습니다. 네 조건 모두 결과가 같았습니다. 하나는 업무용, 하나는 "남의 버킷" 역할입니다.</p>
+<p><code>s3.ap-northeast-2.amazonaws.com</code>을 허용한 상태에서 제 버킷 두 개에 자격 증명 없이 요청했습니다. "조회 이름만"을 뺀 네 조건의 결과가 같았습니다. 하나는 업무용, 하나는 "남의 버킷" 역할입니다.</p>
 <pre><code class="language-text">업무용 버킷     HTTP 403  10/10
 다른 버킷       HTTP 403  10/10
 </code></pre>
@@ -281,9 +281,15 @@ aws network-firewall describe-logging-configuration --firewall-name &quot;$FW&qu
 POLICY=$(aws network-firewall describe-firewall --firewall-name &quot;$FW&quot; \
   --query Firewall.FirewallPolicyArn --output text)
 aws network-firewall describe-firewall-policy --firewall-policy-arn &quot;$POLICY&quot; \
-  | jq '.FirewallPolicy | {StatefulEngineOptions, StatefulDefaultActions}'
+  | jq '(.FirewallPolicyResponse | {NumberOfAssociations})
+      + (.FirewallPolicy | {StatefulEngineOptions, StatefulDefaultActions})'
+# 고칠 규칙 그룹을 쓰는 정책의 수
+aws network-firewall describe-rule-group --type STATEFUL --rule-group-name &lt;규칙 그룹 이름&gt; \
+  --query RuleGroupResponse.NumberOfAssociations --output text
 </code></pre>
 <ul>
+<li><strong>공유하는 정책과 규칙 그룹</strong>인지 보세요. 두 수가 모두 1이어야 이 절차가 그대로 맞습니다. 정책을 여러 방화벽이 쓰면 설정이 모두에 적용되고, 규칙 그룹을 검증이 꺼진 다른 정책도 쓰면 그쪽에서는 이름 조건 규칙이 꺼집니다.</li>
+<li><strong>서버가 다른 VPC에 있다면</strong> 1단계의 규칙 그룹을 그 VPC들에도 모두 연결해야 합니다. 조회는 연결된 VPC의 것만 기록됩니다.</li>
 <li><strong>점검 시간에 켜세요.</strong> 처음 켜거나 끌 때는 <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/route53-resolved-ip-validation-policy-setting.html">엔진이 다시 시작될 수 있고</a>, 그때 기존 연결은 <code>StreamExceptionPolicy</code>를 따릅니다. <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/stream-exception-policy.html">API나 CLI로 만들며 정하지 않았다면 <code>DROP</code></a>이라 기존 연결이 끊길 수 있습니다. <code>ALERT</code>에서 <code>REJECT</code>로 바꿀 때는 다시 시작하지 않습니다.</li>
 <li><strong>기본 동작</strong>에 <code>aws:drop_established_app_layer_to_server</code> 같은 거부와 <code>aws:alert_established_app_layer_to_server</code>가 함께 있어야 합니다. strict order에서는 도메인 목록이 거부 규칙을 자동으로 만들지 않습니다. alert가 없으면 막힌 연결의 로그도 없습니다.</li>
 </ul>
@@ -302,11 +308,11 @@ aws route53resolver associate-firewall-rule-group --firewall-rule-group-id &quot
 <p>정책 전체를 읽어 설정 하나만 바꾸고 다시 씁니다. 이미 정해 둔 예외 범위는 그대로 둡니다.</p>
 <pre><code class="language-bash">set_validation() {   # set_validation ALERT|DROP|REJECT
   POLICY=$(aws network-firewall describe-firewall --firewall-name &quot;$FW&quot; \
-    --query Firewall.FirewallPolicyArn --output text)
-  aws network-firewall describe-firewall-policy --firewall-policy-arn &quot;$POLICY&quot; &gt; policy.json
+    --query Firewall.FirewallPolicyArn --output text) &amp;&amp;
+  aws network-firewall describe-firewall-policy --firewall-policy-arn &quot;$POLICY&quot; &gt; policy.json &amp;&amp;
   jq --arg g &quot;$G&quot; --arg a &quot;$1&quot; '.FirewallPolicy | .Route53ResolvedIPValidation =
     ((.Route53ResolvedIPValidation // {DNSFirewallRuleGroupId: $g,
-      DNSExpiryExceptionPolicy: &quot;CONTINUE&quot;}) + {Action: $a})' policy.json &gt; new.json
+      DNSExpiryExceptionPolicy: &quot;CONTINUE&quot;}) + {Action: $a})' policy.json &gt; new.json &amp;&amp;
   aws network-firewall update-firewall-policy --firewall-policy-arn &quot;$POLICY&quot; \
     --update-token &quot;$(jq -r .UpdateToken policy.json)&quot; --firewall-policy file://new.json \
     --query FirewallPolicyResponse.FirewallPolicyStatus --output text
@@ -327,26 +333,23 @@ set_validation ALERT
 <p>고칠 수 없는 정상 연결은 설정에 예외로 적습니다. 예외가 많으면 틈도 커집니다.</p>
 <ul>
 <li><code>BypassDestinationValidationIPRanges</code>: IP로 직접 접속해야 하는 목적지</li>
-<li><code>SourceIPRanges</code>: 검증할 출발지. 비워 두면 <strong>방화벽 VPC의 대역만</strong> 검증합니다. 다른 VPC의 연결도 지나는 중앙 방화벽이라면 직접 적어야 합니다</li>
+<li><code>SourceIPRanges</code>: 검증할 출발지. 항목을 <strong>적지 않으면</strong> 방화벽 VPC의 대역을 검증합니다. 다른 VPC의 연결도 지나는 중앙 방화벽이라면 직접 적어야 합니다. <strong>빈 목록 <code>[]</code>은 <a href="https://docs.aws.amazon.com/network-firewall/latest/APIReference/API_Route53ResolvedIPValidation.html">아무것도 검증하지 않습니다</a></strong></li>
 </ul>
-<p>둘 다 정책 검증에만 해당하고, 이름별 규칙은 예외 없이 검사합니다.</p>
+<p>형식은 둘 다 <code>[{"AddressDefinition": "203.0.113.10/32"}]</code>입니다. 정책 검증에만 해당하고, 이름별 규칙은 예외 없이 검사합니다.</p>
 <div class="callout warn"><strong>3단계로 가기 전에 지표 하나</strong>CloudWatch의 <code>DnsAzUnavailableFlows</code>가 0인지 보세요. 0이 아니면 이 기능을 지원하지 않는 가용 영역입니다. 그곳에서는 정책이 ALERT여도 이름별 규칙이 <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/route53-resolved-ip-validation-troubleshooting.html">트래픽을 버린다고</a> 문서는 적습니다. 이 실험에서는 0이었습니다.</div>
 
 <h3>3단계. 허용 목록에 조회 이름 조건 더하기</h3>
+<p>하루 뒤에 새 터미널에서 이어 한다면 <code>FW</code>와 <code>set_validation</code>부터 다시 정의합니다.</p>
 <pre><code class="language-bash">RULES=&lt;도메인 목록 규칙 그룹 이름&gt;
-set_rules() {   # set_rules &lt;규칙 파일&gt;. 토큰은 매번 새로 받는다
-  TOKEN=$(aws network-firewall describe-rule-group --type STATEFUL \
-    --rule-group-name &quot;$RULES&quot; --query UpdateToken --output text)
+edit_types() {   # edit_types &lt;jq 식&gt;: 지금 규칙을 읽어 TargetTypes만 고쳐 쓴다
+  aws network-firewall describe-rule-group --type STATEFUL \
+    --rule-group-name &quot;$RULES&quot; &gt; rules.json &amp;&amp;
+  jq &quot;.RuleGroup | .RulesSource.RulesSourceList.TargetTypes |= ($1)&quot; rules.json &gt; rules-new.json &amp;&amp;
   aws network-firewall update-rule-group --type STATEFUL --rule-group-name &quot;$RULES&quot; \
-    --update-token &quot;$TOKEN&quot; --rule-group &quot;file://$1&quot; \
+    --update-token &quot;$(jq -r .UpdateToken rules.json)&quot; --rule-group file://rules-new.json \
     --query RuleGroupResponse.RuleGroupStatus --output text
 }
-# 원본은 한 번만 저장
-[ -e rules-backup.json ] || aws network-firewall describe-rule-group --type STATEFUL \
-  --rule-group-name &quot;$RULES&quot; --query RuleGroup --output json &gt; rules-backup.json
-jq '.RulesSource.RulesSourceList.TargetTypes |=
-  (. + [&quot;AWS_ROUTE_53_RESOLVED_DOMAIN&quot;] | unique)' rules-backup.json &gt; rules-new.json
-set_rules rules-new.json
+edit_types '. + [&quot;AWS_ROUTE_53_RESOLVED_DOMAIN&quot;] | unique'
 </code></pre>
 <p><strong>아직 ALERT인데도</strong> 위조한 연결은 여기서 끊겼습니다.</p>
 <pre><code class="language-text"># 위조, 조회된 IP
@@ -370,9 +373,8 @@ curl: (7) Failed to connect to example.com:443 after 1 ms: Could not connect to 
 </code></pre>
 <p>점검 스크립트를 다시 실행하면 <code>찾은 틈 없음</code>이 나옵니다. 방화벽 상태(<code>IN_SYNC</code>)만 믿지 말고 <strong>실제 연결로 확인하세요.</strong> 따로 두 번 쟀을 때는 요청 후 8초와 10초에 막히기 시작했지만, 위 명령을 처음 실행했을 때는 <code>IN_SYNC</code>가 나온 직후에도 첫 패킷이 통과했습니다(3단계의 규칙이 막아 시간 초과). 켠 지 8초 만에는 방금 조회한 IP가 한 번 막히기도 했습니다. 바꾼 직후에는 양쪽으로 어긋날 수 있습니다.</p>
 <h3>되돌리기</h3>
-<p>새 터미널이라면 <code>FW</code>, <code>RULES</code>와 위의 두 함수부터 다시 정의합니다.</p>
-<pre><code class="language-bash">set_validation ALERT          # 정책 검증만 풀림
-set_rules rules-backup.json   # 이름 조건까지 풀림
+<pre><code class="language-bash">set_validation ALERT                               # 정책 검증만 풀림
+edit_types '. - [&quot;AWS_ROUTE_53_RESOLVED_DOMAIN&quot;]'   # 이름 조건까지 풀림
 </code></pre>
 <p><strong>검증 설정을 정책에서 아예 지우려면 규칙부터 되돌리세요.</strong> 설정이 없으면 이름 조건을 쓰는 규칙이 꺼지고, 허용한 연결까지 기본 동작에 걸려 막힐 수 있습니다.</p>
 <h3>막힌 연결 찾기</h3>
@@ -399,7 +401,7 @@ set_rules rules-backup.json   # 이름 조건까지 풀림
 </tbody>
 </table>
 <p>alert 로그만 모으면 정책 검증이 막은 연결은 보이지 않습니다. flow 로그도 바로 나오지 않았습니다. 막은 지 10분 넘게 비어 있다가 나타났습니다. 빠른 경보는 CloudWatch 지표 <code>DnsUnresolvedFlows</code>에 거세요.</p>
-<p>DNS 쪽도 함께 닫아야 합니다. <code>8.8.8.8</code> 같은 외부 DNS와 DoH로 나가는 길을 막고, <a href="../dns-exfiltration-firewall/index.html#lists">13편의 허용 목록</a>으로 조회할 수 있는 이름을 줄이면 기록에 들어가는 IP도 줄어듭니다. DNS의 목록에는 CNAME이 가리키는 이름까지 필요하고, 이 글의 규칙에는 묻는 이름만 필요하다는 점이 다릅니다.</p>
+<p>DNS 쪽도 함께 닫아야 합니다. <code>8.8.8.8</code> 같은 외부 DNS와 DoH로 나가는 길을 막고, <a href="../dns-exfiltration-firewall/index.html#lists">13편의 허락 목록</a>으로 조회할 수 있는 이름을 줄이면 기록에 들어가는 IP도 줄어듭니다. DNS의 목록에는 CNAME이 가리키는 이름까지 필요하고, 이 글의 규칙에는 묻는 이름만 필요하다는 점이 다릅니다.</p>
 <div class="callout"><strong>확인 문제 3</strong>정책 검증을 아직 ALERT로 두고 3단계의 규칙만 넣었습니다. 위조한 TLS 연결은 막힐까요?
 <details><summary>답 보기</summary>막힙니다. ALERT는 정책 검증에만 해당합니다. 이름 조건을 넣은 규칙은 맞지 않는 연결을 통과시키지 않고, 기본 동작이 버립니다. 그래서 3단계 전에 로그의 <code>false</code>를 정리해야 합니다.</details></div>
 
@@ -438,7 +440,7 @@ set_rules rules-backup.json   # 이름 조건까지 풀림
 </tr>
 <tr>
 <td>로그와 대조</td>
-<td>탐침의 연결 7,926건 중 7,886건을 방화벽 로그에서 찾았고 판정이 모두 맞았습니다. 나머지 40건은 ECH 도구가 출발 포트를 남기지 않아 대조하지 못했습니다</td>
+<td>대조한 연결 7,926건 중 7,886건을 방화벽 로그에서 찾았고 판정이 모두 맞았습니다. 나머지 40건은 ECH 도구가 출발 포트를 남기지 않아 대조하지 못했습니다</td>
 </tr>
 <tr>
 <td>문서로만 확인한 것</td>

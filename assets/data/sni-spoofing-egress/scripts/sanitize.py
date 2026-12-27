@@ -22,7 +22,7 @@ def main():
         if len(t) > 100_000:
             with open(M / (f.name + ".gz"), "wb") as o, gzip.GzipFile(fileobj=o, mode="wb", mtime=0, filename="") as g: g.write(t.encode())
         else: (M / f.name).write_text(t, encoding="utf-8")
-    for n in ("article-commands.txt", "teardown.txt", "clock.txt", "metrics.txt"):
+    for n in ("article-commands.txt", "commands-recheck.txt", "teardown.txt", "clock.txt", "metrics.txt"):
         if (W / n).exists(): (M / n).write_text(clean((W / n).read_text(encoding="utf-8")), encoding="utf-8")
     s = subprocess.run([sys.executable, D / "scripts/summarize.py", W / "raw", W / "fwlogs"], capture_output=True, text=True, check=True).stdout
     (M / "summary.json").write_text(clean(s) + "\n", encoding="utf-8")
