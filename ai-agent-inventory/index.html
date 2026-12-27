@@ -279,7 +279,7 @@ arn:aws:bedrock-agentcore:ap-northeast-1:&lt;ACCOUNT_ID&gt;:runtime/re_09_report
                     &quot;source_arn&quot;: &quot;arn:aws:lambda:ap-northeast-1:&lt;ACCOUNT_ID&gt;:function:re-09-ticket&quot;}}
 </code></pre>
 <p>이렇게 등록한 것은 <strong>적은 사람의 말</strong>이므로, 승인된 것만 치고 "직접 등록됨"으로 따로 표시했습니다. 등록하면 처음에는 초안(<code>DRAFT</code>)이라, <strong>승인 요청과 승인까지 마쳐야</strong> 스크립트 결과가 바뀝니다.</p>
-<p>손으로 등록할 때 부른 API는 세 개입니다(<code>…</code>는 줄인 곳, 기록용 <code>show</code> 호출은 뺌).</p>
+<p>손으로 등록할 때 부른 API는 세 개입니다(<code>…</code>는 줄인 곳). 원본은 호출할 때마다 상태가 <code>CREATING</code>이나 <code>UPDATING</code>에서 벗어나기를 기다리는데, 그 부분(<code>show</code>)은 뺐습니다.</p>
 <pre><code class="language-python">new = self.c.create_registry_record(registryId=self.id_, name=fn, recordType=&quot;CUSTOM&quot;, …, customMetadata={&quot;owner&quot;: &quot;support-team&quot;, &quot;source_arn&quot;: arn})
 …
 self.c.submit_registry_record_for_approval(registryId=self.id_, recordId=i)

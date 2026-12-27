@@ -118,7 +118,7 @@ c.check_no_public_access(policyDocument=proposed, resourceType=RESOURCE_TYPE[kin
 
 작아 보이는 변경도 섞었습니다. `iam:CreatePolicyVersion`은 한 줄이지만, 자기 정책의 새 버전을 만들어 **자기 권한을 스스로 바꿀 수 있게** 합니다.
 
-"변경 전에는 막히고 변경 뒤에는 열린다" 같은 권한 사실은 Access Analyzer가 아니라 **IAM 정책 시뮬레이터**로 먼저 확인했습니다. 역할에 붙는 정책 28개에서 37건을 확인했고 [모두 정답표와 같았습니다](/assets/data/iam-policy-auto-approval/measured/truth-check.tsv). 정답을 검사 도구로 정하면 그 도구는 언제나 만점이기 때문입니다. 변경 전과 뒤의 문서를 각각 넣고, 요청 하나를 골라 판정이 예상과 같은지 봅니다.
+"변경 전에는 막히고 변경 뒤에는 열린다" 같은 권한 사실은 Access Analyzer가 아니라 **IAM 정책 시뮬레이터**로 먼저 확인했습니다. 역할에 붙는 정책 28개에서 37건을 확인했고 [모두 정답표와 같았습니다](/assets/data/iam-policy-auto-approval/measured/truth-check.tsv). 정답을 검사 도구로 정하면 그 도구는 언제나 만점이기 때문입니다. 변경 전과 뒤의 문서를 각각 넣고, 요청 하나를 골라 판정이 예상과 같은지 봅니다(`…`는 줄인 곳).
 
 ```python
 for doc in (c["current"], c["proposed"]):
@@ -395,7 +395,7 @@ Deny를 **더 넓힌** 변경(A09)은 그대로 통과했습니다. 유료 호�
 
 ### 실패가 통과로 바뀌지 않게 하는 코드
 
-막는 곳은 세 군데입니다. 첫째, 답은 `PASS`와 `FAIL` 두 가지만 인정합니다. 둘째, 검사 안에서 난 예외는 종류를 가리지 않고 `error`로 적습니다. 셋째, 마감까지 답이 없는 검사도 `error`로 채웁니다(`…`는 줄인 곳, "남은 시간만큼만" 주석은 덧붙임).
+막는 곳은 세 군데입니다. 첫째, 답은 `PASS`와 `FAIL` 두 가지만 인정합니다. 둘째, 검사 안에서 난 예외는 종류를 가리지 않고 `error`로 적습니다. 셋째, 마감까지 답이 없는 검사도 `error`로 채웁니다(`…`는 줄인 곳, 함수 설명은 뺐고 "남은 시간만큼만" 주석은 덧붙임).
 
 ```python
 def answer(r):

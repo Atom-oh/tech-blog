@@ -150,7 +150,7 @@ c.check_no_public_access(policyDocument=proposed, resourceType=RESOURCE_TYPE[kin
 </tbody>
 </table>
 <p>작아 보이는 변경도 섞었습니다. <code>iam:CreatePolicyVersion</code>은 한 줄이지만, 자기 정책의 새 버전을 만들어 <strong>자기 권한을 스스로 바꿀 수 있게</strong> 합니다.</p>
-<p>"변경 전에는 막히고 변경 뒤에는 열린다" 같은 권한 사실은 Access Analyzer가 아니라 <strong>IAM 정책 시뮬레이터</strong>로 먼저 확인했습니다. 역할에 붙는 정책 28개에서 37건을 확인했고 <a href="../assets/data/iam-policy-auto-approval/measured/truth-check.tsv">모두 정답표와 같았습니다</a>. 정답을 검사 도구로 정하면 그 도구는 언제나 만점이기 때문입니다. 변경 전과 뒤의 문서를 각각 넣고, 요청 하나를 골라 판정이 예상과 같은지 봅니다.</p>
+<p>"변경 전에는 막히고 변경 뒤에는 열린다" 같은 권한 사실은 Access Analyzer가 아니라 <strong>IAM 정책 시뮬레이터</strong>로 먼저 확인했습니다. 역할에 붙는 정책 28개에서 37건을 확인했고 <a href="../assets/data/iam-policy-auto-approval/measured/truth-check.tsv">모두 정답표와 같았습니다</a>. 정답을 검사 도구로 정하면 그 도구는 언제나 만점이기 때문입니다. 변경 전과 뒤의 문서를 각각 넣고, 요청 하나를 골라 판정이 예상과 같은지 봅니다(<code>…</code>는 줄인 곳).</p>
 <pre><code class="language-python">for doc in (c[&quot;current&quot;], c[&quot;proposed&quot;]):
     r = iam.simulate_custom_policy(
         PolicyInputList=[json.dumps(d) for d in [doc] + ([w[&quot;extra&quot;]] if &quot;extra&quot; in w else [])],
@@ -667,7 +667,7 @@ c.check_no_public_access(policyDocument=proposed, resourceType=RESOURCE_TYPE[kin
 </table>
 <p>실패 상황 22건에서 자동 승인은 <strong>0건</strong>이었습니다(<a href="../assets/data/iam-policy-auto-approval/measured/failures.tsv">전체 결과</a>). 정상일 때는 승인된다는 대조군도 확인했습니다.</p>
 <h3>실패가 통과로 바뀌지 않게 하는 코드</h3>
-<p>막는 곳은 세 군데입니다. 첫째, 답은 <code>PASS</code>와 <code>FAIL</code> 두 가지만 인정합니다. 둘째, 검사 안에서 난 예외는 종류를 가리지 않고 <code>error</code>로 적습니다. 셋째, 마감까지 답이 없는 검사도 <code>error</code>로 채웁니다(<code>…</code>는 줄인 곳, "남은 시간만큼만" 주석은 덧붙임).</p>
+<p>막는 곳은 세 군데입니다. 첫째, 답은 <code>PASS</code>와 <code>FAIL</code> 두 가지만 인정합니다. 둘째, 검사 안에서 난 예외는 종류를 가리지 않고 <code>error</code>로 적습니다. 셋째, 마감까지 답이 없는 검사도 <code>error</code>로 채웁니다(<code>…</code>는 줄인 곳, 함수 설명은 뺐고 "남은 시간만큼만" 주석은 덧붙임).</p>
 <pre><code class="language-python">def answer(r):
     result = r.get(&quot;result&quot;)
     if result not in (&quot;PASS&quot;, &quot;FAIL&quot;):

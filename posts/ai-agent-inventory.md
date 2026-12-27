@@ -247,7 +247,7 @@ arn:aws:bedrock-agentcore:ap-northeast-1:<ACCOUNT_ID>:runtime/re_09_report-<ID>	
 
 이렇게 등록한 것은 **적은 사람의 말**이므로, 승인된 것만 치고 "직접 등록됨"으로 따로 표시했습니다. 등록하면 처음에는 초안(`DRAFT`)이라, **승인 요청과 승인까지 마쳐야** 스크립트 결과가 바뀝니다.
 
-손으로 등록할 때 부른 API는 세 개입니다(`…`는 줄인 곳, 기록용 `show` 호출은 뺌).
+손으로 등록할 때 부른 API는 세 개입니다(`…`는 줄인 곳). 원본은 호출할 때마다 상태가 `CREATING`이나 `UPDATING`에서 벗어나기를 기다리는데, 그 부분(`show`)은 뺐습니다.
 
 ```python
 new = self.c.create_registry_record(registryId=self.id_, name=fn, recordType="CUSTOM", …, customMetadata={"owner": "support-team", "source_arn": arn})
