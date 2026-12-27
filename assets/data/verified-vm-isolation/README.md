@@ -36,7 +36,7 @@ python3 check_annotations.py /tmp/v                   # 결함 패치가 약속�
 ./timing.sh /tmp/v 25                                 # 시간으로 비밀 1비트 맞히기
 JOBS=4 ./fuzz-all.sh /tmp/v 200000000 5 01-bug 02-bug 03-bug 04-bug 05-bug 06-bug 07-bug 08-bug 09-bug 10-bug base
 /tmp/v/bin/B-wrong-trust uniform32 1 20000000         # 32칸 페이지 시험. 시드는 1~5
-/tmp/v/bin/09-bug long 1 50000000                     # uniform에서 한 판의 길이만 5,000번으로 늘린 시험(edge는 없음). 시드는 1~5
+/tmp/v/bin/09-bug long 1 50000000                     # uniform에서 한 판의 길이만 5,000번으로 늘린 시험(edge는 없음). 07-bug와 base도 돌렸다. 시드는 1~5
 ```
 
 끝나면 `docker rmi page-proof`로 지웁니다.
