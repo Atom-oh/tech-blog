@@ -1,34 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 568" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>시계로 7~11분, 사용량은 48~60분</title><desc>원본 1회: 시계 7.0분, 48.1 agent minute, 1.68달러. 원본 2회: 시계 8.2분, 50.3 agent minute, 1.76달러. 결함 3개: 시계 7.7분, 50.5 agent minute, 1.77달러. 안내 없음: 시계 7.7분, 56.0 agent minute, 1.96달러. 고친 뒤: 시계 10.9분, 59.5 agent minute, 2.08달러. 합계 264.5 agent minute, 9.26달러(단가로 계산).</desc><rect width="360" height="568" rx="16" fill="#faf9f6"/>
-<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">시계로 7~11분, 사용량은 48~60분</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 568" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>경과 7~11분, 48~60 agent minute</title><desc>원본 1회: 경과 7.0분, 48.1 agent minute, 1.68달러. 원본 2회: 경과 8.2분, 50.3 agent minute, 1.76달러. 결함 3개: 경과 7.7분, 50.5 agent minute, 1.77달러. 안내 없음: 경과 7.7분, 56.0 agent minute, 1.96달러. 고친 뒤: 경과 10.9분, 59.5 agent minute, 2.08달러. 합계 264.5 agent minute, 9.26달러(단가로 계산).</desc><rect width="360" height="568" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">경과 7~11분, 48~60 agent minute</text>
 <text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">동시에 일한 시간을 모두 더해 셈</text>
 <text x="12.0" y="90.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">원본 1회</text>
 <text x="348.0" y="90.0" font-size="16" fill="#3d5a80" font-weight="bold" text-anchor="end">$1.68</text>
 <rect x="12.0" y="98.0" width="23.6" height="22.0" rx="9" fill="#8b8d84" stroke="none" stroke-width="2"/>
-<text x="43.6" y="115.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">시계 7.0분</text>
+<text x="43.6" y="115.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">경과 7.0분</text>
 <rect x="12.0" y="124.0" width="163.7" height="24.0" rx="9" fill="#3d5a80" stroke="none" stroke-width="2"/>
 <text x="183.7" y="142.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">48.1</text>
 <text x="12.0" y="184.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">원본 2회</text>
 <text x="348.0" y="184.0" font-size="16" fill="#3d5a80" font-weight="bold" text-anchor="end">$1.76</text>
 <rect x="12.0" y="192.0" width="27.9" height="22.0" rx="9" fill="#8b8d84" stroke="none" stroke-width="2"/>
-<text x="47.9" y="209.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">시계 8.2분</text>
+<text x="47.9" y="209.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">경과 8.2분</text>
 <rect x="12.0" y="218.0" width="171.1" height="24.0" rx="9" fill="#3d5a80" stroke="none" stroke-width="2"/>
 <text x="191.1" y="236.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">50.3</text>
 <text x="12.0" y="278.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">결함 3개</text>
 <text x="348.0" y="278.0" font-size="16" fill="#3d5a80" font-weight="bold" text-anchor="end">$1.77</text>
 <rect x="12.0" y="286.0" width="26.2" height="22.0" rx="9" fill="#8b8d84" stroke="none" stroke-width="2"/>
-<text x="46.2" y="303.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">시계 7.7분</text>
+<text x="46.2" y="303.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">경과 7.7분</text>
 <rect x="12.0" y="312.0" width="171.7" height="24.0" rx="9" fill="#3d5a80" stroke="none" stroke-width="2"/>
 <text x="191.7" y="330.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">50.5</text>
 <text x="12.0" y="372.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">안내 없음</text>
 <text x="348.0" y="372.0" font-size="16" fill="#3d5a80" font-weight="bold" text-anchor="end">$1.96</text>
 <rect x="12.0" y="380.0" width="26.3" height="22.0" rx="9" fill="#8b8d84" stroke="none" stroke-width="2"/>
-<text x="46.3" y="397.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">시계 7.7분</text>
+<text x="46.3" y="397.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">경과 7.7분</text>
 <rect x="12.0" y="406.0" width="190.5" height="24.0" rx="9" fill="#3d5a80" stroke="none" stroke-width="2"/>
 <text x="210.5" y="424.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">56.0</text>
 <text x="12.0" y="466.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">고친 뒤</text>
 <text x="348.0" y="466.0" font-size="16" fill="#3d5a80" font-weight="bold" text-anchor="end">$2.08</text>
 <rect x="12.0" y="474.0" width="37.2" height="22.0" rx="9" fill="#8b8d84" stroke="none" stroke-width="2"/>
-<text x="57.2" y="491.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">시계 10.9분</text>
+<text x="57.2" y="491.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">경과 10.9분</text>
 <rect x="12.0" y="500.0" width="202.3" height="24.0" rx="9" fill="#3d5a80" stroke="none" stroke-width="2"/>
 <text x="222.3" y="518.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">59.5</text>
 <text x="12.0" y="552.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">파란 막대가 agent minute</text>
