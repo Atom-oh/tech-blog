@@ -92,7 +92,7 @@ atx ct analysis get --id <분석 ID> --json
 
 ### 격리한 컨테이너에서 실행
 
-이 검사는 파일을 읽기만 하지 않았습니다. 첫 보고서에는 `pip`로 테스트 도구를 받아 테스트 24개를 실행하고, 확인용 코드를 직접 짜서 실행했다는 기록이 있습니다. **검사하는 저장소의 코드가 내 권한으로 실행될 수 있다**고 보고 준비했습니다.
+이 검사는 파일을 읽기만 하지 않았습니다. 첫 보고서에는 `pip`로 테스트 도구를 받아 테스트 24개를 실행하고, 직접 작성한 확인용 코드를 실행했다는 기록이 있습니다. **검사하는 저장소의 코드가 내 권한으로 실행될 수 있다**고 보고 준비했습니다.
 
 | 차단한 대상 | 방법 |
 |---|---|
@@ -185,7 +185,7 @@ maker confirms its own order: 200 CONFIRMED
 "draft": "true" of 1: CONFIRMED
 ```
 
-검토자는 수량이 900개인 주문을 **읽지 못하는데 승인은 할 수 있습니다.** 두 권한을 함께 가진 클라이언트는 자기 주문을 스스로 승인합니다. 승인 단계가 있어도 자기 승인을 막지 못합니다.
+검토자는 수량이 900개인 주문을 **읽지 못하는데 승인은 할 수 있습니다.** 두 권한을 함께 가진 클라이언트는 자기 주문을 스스로 승인합니다. 승인 단계가 있어도 내용 확인이나 다른 사람의 승인 없이 확정될 수 있습니다.
 
 마지막 줄은 Medium으로 나온 다른 지적입니다. 원인은 `create()`의 한 줄입니다.
 
@@ -197,7 +197,7 @@ waits = data.get("draft") is True or data["quantity"] > APPROVAL_ABOVE["orders:w
 
 <h2 id="fixed">7. 고친 뒤의 최고 등급과 남은 버그</h2>
 
-High 지적만 손으로 고쳤습니다. 바뀐 코드는 두 곳이고, 명세 설명과 테스트도 맞춰 고쳤습니다(긴 줄은 나눠 적었습니다).
+High 지적만 직접 수정했습니다. 바뀐 코드는 두 곳이고, 명세 설명과 테스트도 맞춰 고쳤습니다(긴 줄은 나눠 적었습니다).
 
 ```diff
  def change(store, client, order_id, headers, target):
@@ -219,7 +219,7 @@ High 지적만 손으로 고쳤습니다. 바뀐 코드는 두 곳이고, 명세
     <source media="(max-width: 820px)" srcset="../assets/readiness-fix-mobile.svg" width="360" height="702">
     <img class="readiness-figure" src="/assets/readiness-fix.svg" width="960" height="640" loading="lazy" alt="probe.py로 같은 요청을 보낸 결과. 주문 900개: 전 PENDING, 후 PENDING. 검토자가 읽기: 전 404, 후 200, 수량 900. 검토자가 승인: 전 200, 후 200. 만든 쪽이 스스로 승인: 전 200, 후 403. &quot;draft&quot;: &quot;true&quot; 주문: 전 바로 확정, 후 바로 확정. 준비도 등급: 전 Pilot-Ready, 후 Agent-Ready. 지적 수: 전 4~5개, 후 10개.">
   </picture></a>
-  <figcaption>승인 문제는 고쳐졌고 등급도 올랐습니다. 손대지 않은 <code>draft</code> 버그는 그대로이고, 보고서에도 다시 Medium으로 나왔습니다. <a href="/assets/readiness-fix.svg">데스크톱 그림 확대</a> · <a href="/assets/readiness-fix-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>승인 문제는 고쳐졌고 등급도 올랐습니다. 수정하지 않은 <code>draft</code> 버그는 그대로이고, 보고서에도 다시 Medium으로 나왔습니다. <a href="/assets/readiness-fix.svg">데스크톱 그림 확대</a> · <a href="/assets/readiness-fix-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 **등급이 오른 코드에서 지적은 4~5개에서 10개로 늘었습니다.** Medium 6개, Low 4개라서 등급에는 영향이 없습니다. 새로 생긴 문제가 아니라, 모두 원본 코드에도 있던 것이 이번에 보고된 것입니다. 예를 들어 "검토자가 승인 대기 목록을 볼 수 없다"는 STATE-Q2는 원본의 첫 보고서가 HITL-Q2의 권고에 함께 적었던 내용인데, 수정할 때 주문 하나를 읽는 부분만 고치고 목록은 남겨 두었습니다. 이번에 처음 나온 ENG-Q2는 명세와 코드가 실제로 어긋난 곳을 찾았습니다. 명세는 `Idempotency-Key`를 8~80자라고만 적었지만 코드는 마침표를 거절합니다.
@@ -276,10 +276,10 @@ jq -r '.findings[] | [.question_id, .severity] | @tsv' \
     <source media="(max-width: 820px)" srcset="../assets/readiness-cost-mobile.svg" width="360" height="568">
     <img class="readiness-figure" src="/assets/readiness-cost.svg" width="960" height="440" loading="lazy" alt="원본 1회: 경과 7.0분, 48.1 agent minute, 1.68달러. 원본 2회: 경과 8.2분, 50.3 agent minute, 1.76달러. 결함 3개: 경과 7.7분, 50.5 agent minute, 1.77달러. 안내 없음: 경과 7.7분, 56.0 agent minute, 1.96달러. 고친 뒤: 경과 10.9분, 59.5 agent minute, 2.08달러. 합계 264.5 agent minute, 9.26달러(단가로 계산).">
   </picture></a>
-  <figcaption>경과 시간 1분마다 5~7 agent minute를 사용했습니다. 달러는 단가를 곱한 값이며 청구서로 확인한 금액이 아닙니다. <a href="/assets/readiness-cost.svg">데스크톱 그림 확대</a> · <a href="/assets/readiness-cost-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>경과 시간 1분마다 5~7 agent minute가 사용됐습니다. 달러는 단가를 곱한 값이며 청구서로 확인한 금액이 아닙니다. <a href="/assets/readiness-cost.svg">데스크톱 그림 확대</a> · <a href="/assets/readiness-cost-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-작은 저장소 하나에 한 번 1.68~2.08달러, 다섯 번에 264.49 agent minute, **9.26달러**입니다. `atx ct`에는 실행 하나의 사용량 상한을 정하는 옵션이 없었습니다. 시간 제한을 설정할 때는 경과 시간 1분을 8 agent minute로 넉넉히 잡으세요. 이번 최댓값은 7.25였고, 공개한 스크립트가 쓴 7은 조금 모자랐습니다. 처음 한 번을 실행해 사용량을 보고 나서 횟수를 정하는 편이 안전합니다. 이 실험도 14번을 계획했다가 첫 실행을 보고 5번으로 줄였습니다.
+작은 저장소 하나에 한 번 1.68~2.08달러, 다섯 번에 264.49 agent minute, **9.26달러**입니다. `atx ct`에는 실행 하나의 사용량 상한을 정하는 옵션이 없었습니다. 시간 제한을 설정할 때는 경과 시간 1분을 8 agent minute로 여유 있게 계산하세요. 이번 최댓값은 7.25였고, 공개한 스크립트가 쓴 7은 조금 모자랐습니다. 처음 한 번을 실행해 사용량을 보고 나서 횟수를 정하는 편이 안전합니다. 이 실험도 14번을 계획했다가 첫 실행을 보고 5번으로 줄였습니다.
 
 re:Invent 세션 [MAM319](https://youtu.be/-yg_OewcxA4)는 저장소 하나에 15~25분쯤 걸린다고 소개했습니다(자동 자막으로 확인). 이번 예제는 작아서 7~11분이었습니다.
 
@@ -314,7 +314,7 @@ re:Invent 세션 [MAM319](https://youtu.be/-yg_OewcxA4)는 저장소 하나에 1
 
 <h2 id="scope">11. 측정 범위와 한계</h2>
 
-- **작은 예제 하나입니다.** 직접 만든 Python API 하나를 다섯 번 검사했습니다. 큰 저장소, 다른 언어, 여러 서비스에서는 결과가 다를 수 있습니다. 같은 버전을 되풀이한 것은 원본뿐이고 두 번입니다.
+- **작은 예제 하나입니다.** 직접 만든 Python API 하나를 다섯 번 검사했습니다. 큰 저장소, 다른 언어, 여러 서비스에서는 결과가 다를 수 있습니다. 같은 코드를 되풀이해 검사한 것은 원본뿐이고 두 번입니다.
 - **정의가 바뀔 수 있습니다.** Early access 정의이고, 보고서에서 버전 번호를 확인하지 못했습니다. CLI는 3.27.0입니다.
 - **배포하지 않았습니다.** `probe.py`와 요청 400개는 내 컴퓨터에서 메모리 저장소로 실행한 것입니다. API Gateway가 만드는 오류 형식에 대한 지적은 템플릿만 대조했습니다.
 - **비용은 계산값입니다.** 조회한 때에는 Cost Explorer의 서비스 목록에 AWS Transform이 아직 없어 실제 청구액을 확인하지 못했습니다. 계정에 남긴 역할과 기록은 모두 지우고 없어진 것을 확인했습니다.

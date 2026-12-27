@@ -75,7 +75,7 @@ save("grade-mobile", 360, 684, T, D, b)
 V = R["v8-1"]["findings"]; N = R["v7-1"]["findings"]; base = set(R["base-1"]["findings"]) | set(R["base-2"]["findings"])
 ROW = [("넣은 결함", "API 명세 파일을 지움", "API-Q2", V), ("넣은 결함", "호출 제한을 지움", "STATE-Q5", V), ("넣은 결함", "코드에 키를 직접 적음", "AUTH-Q5", V), ("뺀 안내", "실행 방법", None, N), ("뺀 안내", "테스트 방법", None, N), ("뺀 안내", "AGENTS.md", None, N)]
 assert not set(N) - base
-T = "검사가 지적한 것과 질문에 없는 것"
+T = "검사가 지적한 결함과 묻지 않는 문서"
 word = lambda q, f: (f[q], f"{f[q]}{'으로' if f[q] == 'Medium' else '로'} 지적") if q else ("gray", "새 지적 없음")
 D = " ".join(f"{k} {w}: {word(q, f)[1]}{f' ({q})' if q else ''}." for k, w, q, f in ROW) + f" 등급은 원본 {grade(R['base-1'])}, 결함 3개 {grade(R['v8-1'])}, 안내 없음 {grade(R['v7-1'])}."
 b = head(T, "위 셋은 한 번에 넣고, 아래 셋은 한 번에 뺐음")
@@ -124,7 +124,7 @@ save("repeat-mobile", 360, 500, T, D, b)
 
 # 6. 경과 시간과 agent minute
 C = [c for c in NAME if R.get(c, {}).get("agent_minutes")]; span = lambda v: f"{min(v):.0f}~{max(v):.0f}분"
-T = f"경과 시간 {span([minutes(R[c]) for c in C])}, 사용량은 {span([R[c]['agent_minutes'] for c in C])}"; total = sum(R[c]["agent_minutes"] for c in C)
+T = f"경과 {span([minutes(R[c]) for c in C])}, {span([R[c]['agent_minutes'] for c in C])[:-1]} agent minute"; total = sum(R[c]["agent_minutes"] for c in C)
 D = " ".join(f"{NAME[c]}: 경과 {minutes(R[c]):.1f}분, {R[c]['agent_minutes']:.1f} agent minute, {R[c]['agent_minutes'] * .035:.2f}달러." for c in C) + f" 합계 {total:.1f} agent minute, {total * .035:.2f}달러(단가로 계산)."
 b = head(T, "여러 에이전트가 동시에 일한 시간을 모두 더해 셈")
 for i, c in enumerate(C):
