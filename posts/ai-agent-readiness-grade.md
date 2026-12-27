@@ -8,9 +8,9 @@ tags: reinvent, aws-transform, ai-agent, api
 
 # AI 에이전트 준비도 등급이 재는 것과 재지 않는 것
 
-<p class="lead">AWS Transform은 AI 에이전트로 코드를 분석하고 고치는 AWS 서비스입니다. 그 가운데 <strong>에이전트 준비도 검사</strong>(agentic readiness)는 저장소를 읽고 "AI 에이전트가 이 시스템을 호출해도 안전한가"를 등급으로 답합니다. 이 등급을 어디까지 믿을지 알아보려고, 정답을 아는 작은 주문 API를 만들어 다섯 번 검사했습니다. 결함을 심은 판, 안내 문서를 뺀 판, 지적을 고친 판이 들어 있습니다. 숫자는 2026년 12월 27일 서울 리전에서 쟀습니다.</p>
+<p class="lead">AWS Transform은 AI 에이전트로 코드를 분석하고 고치는 AWS 서비스입니다. 그 가운데 <strong>에이전트 준비도 검사</strong>(agentic readiness)는 저장소를 읽고 "AI 에이전트가 이 시스템을 호출해도 안전한가"를 등급으로 답합니다. 이 등급을 어디까지 믿을지 알아보려고, 정답을 아는 작은 주문 API를 만들어 다섯 번 검사했습니다. 결함을 심은 판, 안내 문서를 뺀 판, 지적을 고친 판이 들어 있습니다. 검사 숫자는 2026년 12월 27일 서울 리전에서 쟀고, 4장의 요청 400개는 12월 26일에 내 컴퓨터에서 보냈습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 등급은 High 지적의 개수이고, 고칠 순서는 직접 정해야 함</strong>심은 결함 3개는 예상한 심각도로 모두 찾았고 등급도 내려갔습니다. 심지 않은 진짜 결함까지 찾아 주었습니다. 그런데 High를 고쳐 <strong>최고 등급인 Agent-Ready를 받은 코드에도 승인을 요청한 주문을 바로 확정하는 버그가 남아 있었습니다.</strong> Medium과 Low는 몇 개든 등급에 들어가지 않기 때문입니다. 같은 코드도 검사할 때마다 지적이 달랐습니다. 원본을 두 번 검사했더니 여섯 문항 가운데 세 개만 겹쳤습니다. <strong>등급보다 지적 목록을 보고, 재현되는 것 가운데 데이터를 바꾸거나 승인이 빠지는 것부터 고치세요</strong>(<a href="#order">고치는 순서</a>).</div>
+<div class="callout warn"><strong>먼저 결론: 등급은 High 지적의 개수이고, 고칠 순서는 직접 정해야 함</strong>심은 결함 3개는 예상한 심각도로 모두 찾았고, 등급에는 <code>(Safety Concerns)</code>가 붙었습니다(<code>tier</code> 값은 <code>Pilot-Ready</code> 그대로). 심지 않은 진짜 결함까지 찾아 주었습니다. 그런데 High를 고쳐 <strong>최고 등급인 Agent-Ready를 받은 코드에도 수량 100개 이하 주문의 승인을 문자열 <code>"draft": "true"</code>로 요청하면 바로 확정하는 버그가 남아 있었습니다.</strong> Medium과 Low는 몇 개든 등급에 들어가지 않기 때문입니다. 같은 코드도 검사할 때마다 지적이 달랐습니다. 원본을 두 번 검사했더니 여섯 문항 가운데 세 개만 겹쳤습니다. <strong>등급보다 지적 목록을 보고, 재현되는 것 가운데 데이터를 바꾸거나 승인이 빠지는 것부터 고치세요</strong>(<a href="#order">고치는 순서</a>).</div>
 
 <nav class="toc" markdown="1">
 
@@ -67,7 +67,7 @@ tags: reinvent, aws-transform, ai-agent, api
 <figure class="diagram" id="fig-flow">
   <a href="/assets/readiness-flow.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/readiness-flow-mobile.svg" width="360" height="544">
-    <img class="readiness-figure" src="/assets/readiness-flow.svg" width="960" height="420" loading="lazy" alt="내 컴퓨터의 컨테이너 안에서 atx ct의 에이전트가 저장소 폴더를 읽고, 테스트와 작은 확인 코드를 실행한다. 읽은 코드를 AWS Transform으로 보내 모델의 판단을 받는다. 43개 질문의 결과가 보고서(JSON, Markdown, HTML)로 폴더에 남고, 심각도를 세어 등급이 나온다. 계정에는 소스, 저장소, 분석, 지적 기록이 생긴다.">
+    <img class="readiness-figure" src="/assets/readiness-flow.svg" width="960" height="420" loading="lazy" alt="내 컴퓨터의 컨테이너 안에서 atx ct의 에이전트가 저장소 폴더를 읽고, 테스트와 작은 확인 코드를 실행한다. 읽은 코드를 AWS Transform으로 보내 모델의 판단을 받는다. 모델 추론은 다른 상용 리전에서 처리될 수 있다. 43개 질문의 결과가 보고서(JSON, Markdown, HTML)로 폴더에 남고, 심각도를 세어 등급이 나온다. 계정에는 소스, 저장소, 분석, 지적 기록이 생긴다.">
   </picture></a>
   <figcaption>코드가 나가는 곳과 기록이 남는 곳이 다릅니다. 보고서는 폴더에, 사용량은 계정의 분석 기록에 남습니다. <a href="/assets/readiness-flow.svg">데스크톱 그림 확대</a> · <a href="/assets/readiness-flow-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -121,7 +121,7 @@ atx ct analysis get --id <분석 ID> --json
 
 <h2 id="planted">4. 심은 결함 3개</h2>
 
-세 결함을 한꺼번에 넣은 판에서 **셋 모두 예상한 문항과 심각도로** 나왔습니다. 등급은 `Pilot-Ready`에서 `Pilot-Ready (Safety Concerns)`로 내려갔습니다.
+세 결함을 한꺼번에 넣은 판에서 **셋 모두 예상한 문항과 심각도로** 나왔습니다. 등급은 `Pilot-Ready`에서 `Pilot-Ready (Safety Concerns)`로 내려갔습니다. 다만 보고서의 `classification.tier`는 두 판 모두 `Pilot-Ready`이고, 결함 3개 판에서만 `sub_qualifier`와 `rule_matched`에 `(Safety Concerns)`가 붙었습니다. 공개 채점 기준은 둘을 서로 다른 준비도 프로필(readiness profile)로 나누고, 뒤의 것에 더 강한 안전 감독을 요구합니다. 이 글의 '등급'은 이 프로필을 가리킵니다.
 
 등급이 내려간 까닭은 따져 봐야 합니다. RISK-SAFETY 3개는 호출 제한(STATE-Q5), 박아 넣은 키(AUTH-Q5), 그리고 그 키를 따로 정지할 수 없다는 AUTH-Q7입니다. **키 하나가 두 문항으로 세어졌고**, 원본에서 나온 High인 HITL-Q2는 이번에 통과로 나왔습니다. 키가 한 번만 세어졌다면 2개라서 등급은 그대로였습니다.
 
@@ -133,7 +133,7 @@ atx ct analysis get --id <분석 ID> --json
   <figcaption>위쪽은 심은 결함, 아래쪽은 뺀 안내입니다. 셋씩 한꺼번에 바꿨고, 하나씩만 바꿨을 때의 등급은 재지 않았습니다. <a href="/assets/readiness-detect.svg">데스크톱 그림 확대</a> · <a href="/assets/readiness-detect-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-지적 하나는 이렇게 생겼습니다. 호출 제한을 지운 판의 보고서에서 필요한 칸만 옮겼습니다.
+지적 하나는 이렇게 생겼습니다. 결함 3개를 심은 판의 보고서에서 호출 제한 지적의 필요한 칸만 옮겼습니다.
 
 ```json
 {
@@ -192,7 +192,7 @@ maker confirms its own order: 200 CONFIRMED
 waits = data.get("draft") is True or data["quantity"] > APPROVAL_ABOVE["orders:write"]
 ```
 
-`true` 대신 문자열 `"true"`를 보내면 `is True`가 거짓이 됩니다. 오류도 나지 않고, **승인을 받겠다고 보낸 주문이 바로 확정됩니다.** 값의 형식을 자주 틀리는 호출자라면 겪기 쉬운 문제입니다.
+`true` 대신 문자열 `"true"`를 보내면 `is True`가 거짓이 됩니다. 오류도 나지 않고, **수량 100개 이하이면 승인을 받겠다고 보낸 주문이 바로 확정됩니다.** 값의 형식을 자주 틀리는 호출자라면 겪기 쉬운 문제입니다.
 
 <h2 id="fixed">7. 고친 뒤의 최고 등급과 남은 버그</h2>
 
@@ -211,7 +211,7 @@ High 지적만 손으로 고쳤습니다. 바뀐 코드는 두 곳이고, 명세
              raise Problem(404, "not_found", "no such order")
 ```
 
-다시 검사하니 등급은 **Pilot-Ready에서 Agent-Ready로** 올랐고, HITL-Q2는 통과로 바뀌었습니다. 통과한 까닭으로 새로 넣은 `403 self_approval`과 그 테스트를 들었습니다. **등급에 대한 제 예상은 틀렸습니다.** 검사 전 [정답표](/assets/data/ai-agent-readiness-grade/key.tsv)에는 등급이 그대로일 것이라고 적었습니다. 하나뿐이던 RISK-SAFETY가 사라지면 규칙상 Agent-Ready가 된다는 점을 놓쳤습니다.
+다시 검사하니 등급은 **Pilot-Ready에서 Agent-Ready로** 올랐고, HITL-Q2는 통과로 바뀌었습니다. 통과한 까닭으로 새로 넣은 `403 self_approval`과 그 테스트를 들었습니다. **등급에 대한 검사 전 예상은 틀렸습니다.** 검사 전 [정답표](/assets/data/ai-agent-readiness-grade/key.tsv)에는 등급이 그대로일 것이라고 적었습니다. 하나뿐이던 RISK-SAFETY가 사라지면 규칙상 Agent-Ready가 된다는 점을 놓쳤습니다.
 
 <figure class="diagram" id="fig-fix">
   <a href="/assets/readiness-fix.svg"><picture>
@@ -221,7 +221,7 @@ High 지적만 손으로 고쳤습니다. 바뀐 코드는 두 곳이고, 명세
   <figcaption>승인 문제는 고쳐졌고 등급도 올랐습니다. 손대지 않은 <code>draft</code> 버그는 그대로이고, 보고서에도 다시 Medium으로 나왔습니다. <a href="/assets/readiness-fix.svg">데스크톱 그림 확대</a> · <a href="/assets/readiness-fix-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-**등급이 오른 코드에서 지적은 4~5개에서 10개로 늘었습니다.** Medium 6개, Low 4개라서 등급에는 영향이 없습니다. 새로 생긴 문제가 아니라, 모두 원본 코드에도 있던 것이 이번에 보고된 것입니다. 예를 들어 "검토자가 승인 대기 목록을 볼 수 없다"는 STATE-Q2는 원본의 첫 보고서가 HITL-Q2의 권고에 함께 적었던 내용인데, 제가 주문 하나를 읽는 부분만 고치고 목록은 남겨 두었습니다. 이번에 처음 나온 ENG-Q2는 명세와 코드가 실제로 어긋난 곳을 찾았습니다. 명세는 `Idempotency-Key`를 8~80자라고만 적었지만 코드는 마침표를 거절합니다.
+**등급이 오른 코드에서 지적은 4~5개에서 10개로 늘었습니다.** Medium 6개, Low 4개라서 등급에는 영향이 없습니다. 새로 생긴 문제가 아니라, 모두 원본 코드에도 있던 것이 이번에 보고된 것입니다. 예를 들어 "검토자가 승인 대기 목록을 볼 수 없다"는 STATE-Q2는 원본의 첫 보고서가 HITL-Q2의 권고에 함께 적었던 내용인데, 수정할 때 주문 하나를 읽는 부분만 고치고 목록은 남겨 두었습니다. 이번에 처음 나온 ENG-Q2는 명세와 코드가 실제로 어긋난 곳을 찾았습니다. 명세는 `Idempotency-Key`를 8~80자라고만 적었지만 코드는 마침표를 거절합니다.
 
 ```text
 reviewer lists status=PENDING: 200 0
