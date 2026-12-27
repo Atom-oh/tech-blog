@@ -213,11 +213,14 @@ uniform seed=1 통과 20000000번
 <pre><code class="language-rust">self.writes[p] = self.writes[p].wrapping_add(1);     // 쓸 때: 255 다음은 0
 if self.writes[p] != 0 { self.scrub(p); ... }        // 돌려줄 때: 0이면 안 지운다
 </code></pre>
-<pre><code class="language-text">$ /tmp/bug9 uniform 1 20000000
+<pre><code class="language-text">$ patch -p1 &lt; variants/09-bug.patch
+$ verus --no-verify --compile src/main.rs -C opt-level=3 -o /tmp/bug9    # 증명 없이 빌드만
+$ /tmp/bug9 uniform 1 20000000
 uniform seed=1 통과 20000000번
 
 $ /tmp/bug9 witness 9        # 256번 쓰고 돌려준 뒤 다른 VM이 받는다
 재현 9: 위반 Alloc(1, 0) 뒤에 VM 1 자리 0의 내용이 다름: [7, 0, 0, 0], 정답 [0, 0, 0, 0]
+$ patch -R -p1 &lt; variants/09-bug.patch
 </code></pre>
 <p><strong>시험이 게을렀던 것 아니냐</strong>고 물을 수 있고, 반쯤 맞습니다. 이 시험은 200번 움직이면 새 판을 시작하므로 256번 쓰기에 닿을 수 없습니다. 한 판을 5,000번으로 늘려 시드 5개로 5,000만 번씩 더 돌려도 못 잡았습니다. 그 전에 페이지를 돌려주기 때문입니다. 반대로 결함을 아는 사람이 "256번 쓰기"를 넣으면 바로 잡힙니다. 시험은 <strong>누군가 떠올린 곳</strong>까지 가고, 증명은 떠올리지 못한 곳에서도 멈춥니다. <code>wrapping_add</code>를 255에서 멈추는 <code>saturating_add</code>로 고치자 증명도 통과했습니다.</p>
 <h3>증명 실패가 곧 결함은 아니다</h3>
@@ -239,12 +242,15 @@ $ /tmp/bug9 witness 9        # 256번 쓰고 돌려준 뒤 다른 VM이 받는�
 
 <h3>A. 약속을 빠뜨렸다</h3>
 <p>3장의 마지막 약속에서 "0으로 찬"을 빼고, 페이지를 지우는 코드도 지웠습니다. 약속이 "무언가가 든 페이지를 준다"로 바뀐 것입니다.</p>
-<pre><code class="language-text">$ verus --compile src/main.rs -C opt-level=3 -o /tmp/A-spec-gap
+<pre><code class="language-text">$ patch -p1 &lt; variants/A-spec-gap.patch
+$ verus --compile src/main.rs -C opt-level=3 -o /tmp/A-spec-gap
 verification results:: 13 verified, 0 errors
 $ /tmp/A-spec-gap peek
 VM 1이 새 페이지를 받음: true
 VM 1이 읽은 내용: VM0-secret-key-0123456789-abcdef
+$ patch -R -p1 &lt; variants/A-spec-gap.patch
 </code></pre>
+<p>B와 C도 패치 이름만 <code>B-wrong-trust</code>, <code>C-skip-clean</code>으로 바꾸면 됩니다.</p>
 <p>증명 도구는 속지 않았습니다. <strong>부탁받은 것을 정확히 확인했을 뿐입니다.</strong> 여기서는 제가 일부러 뺐지만, 실제로는 아무도 떠올리지 못해 빠집니다. 4장과 5장의 "모두 통과"도 제가 적은 약속까지만 뜻합니다.</p>
 <h3>B. 믿은 부품이 틀렸다</h3>
 <p>"한 번에 16칸을 지우는 하드웨어 명령"이 있다고 하고, 그 부분은 안을 보지 말고 <strong>믿으라</strong>고 표시했습니다(<code>external_body</code>). 실제로는 8칸만 지우게 만들었습니다.</p>

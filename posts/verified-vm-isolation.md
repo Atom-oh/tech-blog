@@ -177,11 +177,14 @@ if self.writes[p] != 0 { self.scrub(p); ... }        // 돌려줄 때: 0이면 �
 ```
 
 ```text
+$ patch -p1 < variants/09-bug.patch
+$ verus --no-verify --compile src/main.rs -C opt-level=3 -o /tmp/bug9    # 증명 없이 빌드만
 $ /tmp/bug9 uniform 1 20000000
 uniform seed=1 통과 20000000번
 
 $ /tmp/bug9 witness 9        # 256번 쓰고 돌려준 뒤 다른 VM이 받는다
 재현 9: 위반 Alloc(1, 0) 뒤에 VM 1 자리 0의 내용이 다름: [7, 0, 0, 0], 정답 [0, 0, 0, 0]
+$ patch -R -p1 < variants/09-bug.patch
 ```
 
 **시험이 게을렀던 것 아니냐**고 물을 수 있고, 반쯤 맞습니다. 이 시험은 200번 움직이면 새 판을 시작하므로 256번 쓰기에 닿을 수 없습니다. 한 판을 5,000번으로 늘려 시드 5개로 5,000만 번씩 더 돌려도 못 잡았습니다. 그 전에 페이지를 돌려주기 때문입니다. 반대로 결함을 아는 사람이 "256번 쓰기"를 넣으면 바로 잡힙니다. 시험은 **누군가 떠올린 곳**까지 가고, 증명은 떠올리지 못한 곳에서도 멈춥니다. `wrapping_add`를 255에서 멈추는 `saturating_add`로 고치자 증명도 통과했습니다.
@@ -212,12 +215,16 @@ $ /tmp/bug9 witness 9        # 256번 쓰고 돌려준 뒤 다른 VM이 받는�
 3장의 마지막 약속에서 "0으로 찬"을 빼고, 페이지를 지우는 코드도 지웠습니다. 약속이 "무언가가 든 페이지를 준다"로 바뀐 것입니다.
 
 ```text
+$ patch -p1 < variants/A-spec-gap.patch
 $ verus --compile src/main.rs -C opt-level=3 -o /tmp/A-spec-gap
 verification results:: 13 verified, 0 errors
 $ /tmp/A-spec-gap peek
 VM 1이 새 페이지를 받음: true
 VM 1이 읽은 내용: VM0-secret-key-0123456789-abcdef
+$ patch -R -p1 < variants/A-spec-gap.patch
 ```
+
+B와 C도 패치 이름만 `B-wrong-trust`, `C-skip-clean`으로 바꾸면 됩니다.
 
 증명 도구는 속지 않았습니다. **부탁받은 것을 정확히 확인했을 뿐입니다.** 여기서는 제가 일부러 뺐지만, 실제로는 아무도 떠올리지 못해 빠집니다. 4장과 5장의 "모두 통과"도 제가 적은 약속까지만 뜻합니다.
 
