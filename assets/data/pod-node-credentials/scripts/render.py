@@ -55,12 +55,12 @@ def stop(x, y, r=13):
     return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{NO[1]}" stroke="{c}" stroke-width="2.5"/><path d="M{x-5} {y-5}l10 10M{x+5} {y-5}l-10 10" stroke="{c}" stroke-width="3"/>'
 
 
-# ---- 1. hop limit: 답장이 갈 수 있는 구간
-T = "메타데이터의 답장이 어디까지 가나"
-D = ("파드가 메타데이터 서비스에 토큰을 달라고 한다. hop limit이 1이면 답장이 노드에서 멈춰 일반 파드는 받지 못한다. hop limit이 2면 답장이 노드를 지나 파드까지 간다. "
+# ---- 1. hop limit: 응답이 갈 수 있는 구간
+T = "메타데이터의 응답이 어디까지 가나"
+D = ("파드가 메타데이터 서비스에 토큰을 달라고 한다. hop limit이 1이면 응답이 노드에서 멈춰 일반 파드는 받지 못한다. hop limit이 2면 응답이 노드를 지나 파드까지 간다. "
      "hostNetwork 파드는 노드의 네트워크를 그대로 쓰므로 hop limit이 1이어도 받는다.")
 CASES = [("hop limit 1", "일반 파드", False, "못 받음", OK), ("hop limit 2", "일반 파드", True, "받음", NO), ("hop limit 1", "hostNetwork 파드", None, "받음", NO)]
-b = [t(28, 42, T, 22, INK, "bold"), t(28, 68, "파드가 토큰을 달라고 한 뒤, 돌아오는 답장의 길", 16, MUTED)]
+b = [t(28, 42, T, 22, INK, "bold"), t(28, 68, "파드가 토큰을 달라고 한 뒤, 돌아오는 응답의 경로", 16, MUTED)]
 for i, (hop, pod, reach, result, c) in enumerate(CASES):
     y = 92 + i * 122
     b += [box(24, y, 912, 108, PANEL), t(44, y + 48, hop, 20, INK, "bold"), t(44, y + 76, pod, 17, MUTED)]
@@ -74,7 +74,7 @@ for i, (hop, pod, reach, result, c) in enumerate(CASES):
         b += [arrow(610, y + 54, 728, y + 54, c[0]), t(668, y + 42, "2구간", 16, c[0], "bold", "middle")] if reach else [line(610, y + 54, 728, y + 54, LINE, 2.4, "6 6"), stop(650, y + 54)]
     b.append(t(874, y + 60, result, 19, c[0], "bold", "middle"))
 save("node-cred-hop.svg", 960, 472, T, D, b)
-b = [t(16, 32, T, 19, INK, "bold"), t(16, 56, "토큰을 담은 답장의 길", 15, MUTED)]
+b = [t(16, 32, T, 19, INK, "bold"), t(16, 56, "토큰을 담은 응답의 경로", 15, MUTED)]
 for i, (hop, pod, reach, result, c) in enumerate(CASES):
     y = 70 + i * 142
     b += [box(8, y, 344, 132, PANEL), t(20, y + 28, f"{hop} · {pod}", 16, INK, "bold"), t(340, y + 28, result, 16, c[0], "bold", "end")]
@@ -153,8 +153,8 @@ if S.get("held", {}).get("denied"):
     ok = lambda a, s: 100 * (1 - next(f for b, f, _ in S["held"]["denied"][a] if b == s))
     D = f"노드 역할에 세션 끊기 정책을 붙인 뒤 옛 자격 증명으로 부른 호출이 성공한 비율. {S['held']['runs']}번, 노드 2대, 30초 묶음. " + " ".join(f"{n}: " + ", ".join(f"{lab} {ok(a, s):.0f}%" for s, lab in ((0, "처음 30초"), (30, "30초~1분"), (120, "2분~2분 30초"), (300, "5분~5분 30초"), (600, "10분~10분 30초"))) + "." for a, n, *_ in SERIES)
     key = lambda x, y, size: sum(([line(x + i * size * 9, y - 5, x + 30 + i * size * 9, y - 5, c, 3, d), t(x + 38 + i * size * 9, y, n, size)] for i, (_, n, c, d) in enumerate(SERIES)), [])
-    save("node-cred-cut.svg", 960, 440, T, D, [t(28, 42, T, 22, INK, "bold"), t(28, 68, "가로는 정책을 붙이는 명령부터 지난 시간. 0%에 붙어야 다 끊긴 것", 16, MUTED)] + key(28, 100, 16) + curve_plot(90, 130, 830, 250, 15))
-    save("node-cred-cut-mobile.svg", 360, 380, T, D, [t(16, 32, "끊은 뒤에도 통한 호출의 비율", 19, INK, "bold"), t(16, 56, "0%에 붙어야 다 끊긴 것", 15, MUTED)] + key(16, 84, 14) + curve_plot(60, 104, 280, 220, 14))
+    save("node-cred-cut.svg", 960, 440, T, D, [t(28, 42, T, 22, INK, "bold"), t(28, 68, "가로는 정책을 붙이는 명령부터 지난 시간. 0%가 돼야 다 끊긴 것", 16, MUTED)] + key(28, 100, 16) + curve_plot(90, 130, 830, 250, 15))
+    save("node-cred-cut-mobile.svg", 360, 380, T, D, [t(16, 32, "끊은 뒤에도 통한 호출의 비율", 19, INK, "bold"), t(16, 56, "0%가 돼야 다 끊긴 것", 15, MUTED)] + key(16, 84, 14) + curve_plot(60, 104, 280, 220, 14))
 
 # ---- 5. 끊은 뒤 정상 노드가 회복한 때
 FUNCS = [("ready", "노드 상태", "Ready"), ("irsa", "IRSA 앱", "버킷 읽기"), ("fill", "새 파드", "IP 받기"), ("podid", "Pod Identity 앱", "버킷 읽기"), ("eks-image", "이미지 받기", "로그인해 둔 저장소")]

@@ -60,9 +60,9 @@ COBOL은 1959년에 설계를 시작한 프로그래밍 언어입니다. 은행�
 <figure class="diagram" id="fig-setup">
   <a href="/assets/cobol-spec-setup.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/cobol-spec-setup-mobile.svg" width="360" height="638">
-    <img class="cobol-spec-figure" src="/assets/cobol-spec-setup.svg" width="960" height="410" loading="lazy" alt="숨겨 둔 입력 48건을 원본 COBOL과 AI가 옮긴 Java에 똑같이 넣고, 나온 파일을 한 바이트씩 견준다. AI 에이전트의 작업 폴더에는 원본 코드와 연습용 입력 한 건만 있고 숨겨 둔 입력과 정답은 없다.">
+    <img class="cobol-spec-figure" src="/assets/cobol-spec-setup.svg" width="960" height="410" loading="lazy" alt="숨겨 둔 입력 48건을 원본 COBOL과 AI가 옮긴 Java에 똑같이 넣고, 나온 파일을 한 바이트씩 견준다. AI 에이전트의 작업 폴더에는 원본 코드(‘문서만 보고’ 방법은 원본 코드 대신 문서), 연습용 입력 한 건과 그 입력의 예시 정답이 있고, 숨겨 둔 입력 48건과 그 정답은 없다.">
   </picture></a>
-  <figcaption>AI는 원본 코드와 연습용 입력 한 건만 봅니다. 채점용 입력과 정답은 AI가 볼 수 있는 곳에 두지 않았습니다. <a href="/assets/cobol-spec-setup.svg">데스크톱 그림 확대</a> · <a href="/assets/cobol-spec-setup-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>AI에게는 원본 코드, 연습용 입력 한 건과 그 입력의 예시 정답을 줬습니다. 아래 표의 "문서만 보고" 방법에는 원본 코드 대신 "문서 먼저"가 쓴 문서를 줬습니다. 채점용 입력 48건과 그 정답은 AI가 볼 수 있는 곳에 두지 않았습니다. <a href="/assets/cobol-spec-setup.svg">데스크톱 그림 확대</a> · <a href="/assets/cobol-spec-setup-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 채점용 입력은 옮기기 전에 두 묶음으로 만들어 고정했습니다.
@@ -368,7 +368,7 @@ wsWdCnt = Math.abs(wsWdCnt - 1) % 10;
 
 1. **원본을 실행해 정답을 만듭니다.** 입력 파일과 그때 나온 출력 파일을 함께 보관합니다. 실제 고객 자료라면 이름과 번호를 가린 뒤에 씁니다.
 2. **경계 입력을 만듭니다.** 숫자 칸마다 0, 최댓값, 최댓값 더하기 1, 음수를 넣어 봅니다. 날짜는 거꾸로, 윤년, 해가 바뀌는 날을 넣습니다. 파일은 비워 보고, 순서를 섞어 봅니다.
-3. **AI에게는 일부만 줍니다.** 연습용 입력만 주고 채점용은 숨깁니다. 다 주면 그 입력에만 맞춘 코드인지 알 수 없습니다.
+3. **AI에게는 일부만 줍니다.** 연습용 입력과 그 입력의 예시 정답만 주고, 채점용 입력과 정답은 숨깁니다. 다 주면 그 입력에만 맞춘 코드인지 알 수 없습니다.
 4. **출력을 바이트로 견줍니다.** 종료 코드도 봅니다.
 5. **다른 칸마다 까닭을 적고 고칩니다.** 문서가 있으면 문서도 고칩니다. 일부러 다르게 만들기로 한 것이라면 그 결정을 적어 둡니다.
 
