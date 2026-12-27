@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 544" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>둘이 함께 고친 파일의 결말</title><desc>폴더와 S3에서 같은 파일을 1분 안에 고치면 S3의 것이 남고 폴더의 것은 lost+found 폴더로 간다. 10번 중 10번. 폴더를 마운트한 서버 두 대가 2초 간격으로 고치면 나중 것만 남고 먼저 것은 폴더, S3의 옛 버전, lost+found 어디에도 없다. 10번 중 10번.</desc><rect width="360" height="544" rx="16" fill="#faf9f6"/>
-<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">둘이 함께 고친 파일의 결말</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 544" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>함께 고친 파일에 남는 내용</title><desc>폴더와 S3에서 같은 파일을 1분 안에 고치면 S3의 것이 남고 폴더의 것은 lost+found 폴더로 간다. 10번 중 10번. 폴더를 마운트한 서버 두 대가 2초 간격으로 고치면 나중 것만 남고 먼저 것은 폴더, S3의 옛 버전, lost+found 어디에도 없다. 10번 중 10번.</desc><rect width="360" height="544" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">함께 고친 파일에 남는 내용</text>
 <text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">10번씩 모두 같은 결과</text>
 <rect x="8.0" y="72.0" width="344.0" height="220.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <text x="20.0" y="100.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">폴더와 S3에서</text>

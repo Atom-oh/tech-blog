@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>세션을 끊은 뒤에도 통한 호출의 비율</title><desc>노드 역할에 세션 끊기 정책을 붙인 뒤 옛 자격 증명으로 부른 호출이 성공한 비율. 4번, 노드 2대, 30초 묶음. S3 읽기: 처음 30초 81%, 30초~1분 30%, 2분~2분 30초 12%, 5분~5분 30초 5%, 10분~10분 30초 0%. EC2 조회: 처음 30초 93%, 30초~1분 22%, 2분~2분 30초 0%, 5분~5분 30초 0%, 10분~10분 30초 0%.</desc><rect width="960" height="440" rx="16" fill="#faf9f6"/>
 <text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">세션을 끊은 뒤에도 통한 호출의 비율</text>
-<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">가로는 정책을 붙이는 명령부터 지난 시간. 0%에 붙어야 다 끊긴 것</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">가로는 정책을 붙이는 명령부터 지난 시간. 0%가 돼야 다 끊긴 것</text>
 <path d="M28.0 95.0L58.0 95.0" stroke="#a03c1c" stroke-width="3"/>
 <text x="66.0" y="100.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="start">S3 읽기</text>
 <path d="M172.0 95.0L202.0 95.0" stroke="#2b5d8a" stroke-width="3" stroke-dasharray="7 5"/>
