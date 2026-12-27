@@ -7,7 +7,7 @@
   <title>심각도 점수만 본 패치 순서의 빈틈</title>
   <meta name="description" content="취약점 목록에서 &#x27;심각&#x27;부터 고치고 &#x27;보통&#x27;은 다음 달로 미뤘습니다. 18개월치 공개 자료로 그 순서를 채점해, 심각도 점수가 놓치는 것과 순서를 다시 정하는 방법을 정리했습니다.">
   <link rel="canonical" href="https://blog.atomai.click/patch-order/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/patch-order/#article","mainEntityOfPage":"https://blog.atomai.click/patch-order/","url":"https://blog.atomai.click/patch-order/","headline":"심각도 점수만 본 패치 순서의 빈틈","description":"취약점 목록에서 \u0027심각\u0027부터 고치고 \u0027보통\u0027은 다음 달로 미뤘습니다. 18개월치 공개 자료로 그 순서를 채점해, 심각도 점수가 놓치는 것과 순서를 다시 정하는 방법을 정리했습니다.","datePublished":"2026-12-26","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/patch-order.svg"],"keywords":["security","inspector"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/patch-order/#article","mainEntityOfPage":"https://blog.atomai.click/patch-order/","url":"https://blog.atomai.click/patch-order/","headline":"심각도 점수만 본 패치 순서의 빈틈","description":"취약점 목록에서 \u0027심각\u0027부터 고치고 \u0027보통\u0027은 다음 달로 미뤘습니다. 18개월치 공개 자료로 그 순서를 채점해, 심각도 점수가 놓치는 것과 순서를 다시 정하는 방법을 정리했습니다.","datePublished":"2026-12-26","dateModified":"2026-12-27","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/patch-order.svg"],"keywords":["security","inspector"]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="심각도 점수만 본 패치 순서의 빈틈">
   <meta property="og:description" content="취약점 목록에서 &#x27;심각&#x27;부터 고치고 &#x27;보통&#x27;은 다음 달로 미뤘습니다. 18개월치 공개 자료로 그 순서를 채점해, 심각도 점수가 놓치는 것과 순서를 다시 정하는 방법을 정리했습니다.">
@@ -113,7 +113,7 @@
 <li>남은 취약점을 CVSS 높은 순과 EPSS 높은 순으로 각각 줄 세우고, 같은 수만큼 고칩니다.</li>
 <li>다음 달 1일까지 KEV에 <strong>새로 오른 것</strong>을 몇 개나 미리 고쳤는지 셉니다.</li>
 </ol>
-<p>2025년 7월부터 2026년 12월까지 18번 되풀이했습니다. 매번 줄 세운 취약점은 28만~41만 개입니다. 공개된 CVE 거의 전부라서 한 회사의 목록보다 훨씬 큽니다.</p>
+<p>2025년 7월부터 2026년 12월까지 18번 되풀이했습니다. 마지막 달은 2026년 12월 23일까지만 셌습니다. 매번 줄 세운 취약점은 28만~41만 개입니다. 공개된 CVE 거의 전부라서 한 회사의 목록보다 훨씬 큽니다.</p>
 <p>CVSS도 그날의 것을 써야 합니다. CVSS 기록을 모아 두는 NVD는 <a href="https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth">KEV에 오른 것을 우선해서 분석</a>합니다. 지금의 점수로 과거를 채점하면 악용이 알려진 뒤에 붙은 점수가 섞입니다.</p>
 <p>'같은 수'는 그날 '심각' 등급의 개수로 잡았습니다. 규칙과 판정 기준은 결과를 보기 전에 <a href="../assets/data/patch-order/plan.md">파일로 고정</a>했습니다.</p>
 <h2 id="results">4. 결과</h2>
@@ -235,7 +235,7 @@
 <p>18개월 동안 새로 KEV에 오른 494개 중 <strong>251개(51%)는 1일에 아직 공개되지 않은 취약점</strong>이었습니다. 순서를 아무리 잘 정해도 표에 없는 것은 고칠 수 없습니다. 494개 중 143개는 공개된 날이나 그다음 날까지 KEV에 올랐습니다. 월 1회 패치 주기로는 순서와 상관없이 늦습니다.</p>
 <p>반대쪽도 있습니다. 99개는 공개된 지 1년이 넘은 것이었습니다. 오래 미뤄 둔 '다음 달'도 언젠가 악용 목록에 오를 수 있습니다.</p>
 <div class="callout"><strong>확인 문제 1</strong>팀장이 "이제 CVSS는 버리고 EPSS 순서로만 고치자"고 합니다. 이 결과로 찬성할 수 있을까요?
-<details><summary>정답 보기</summary>아닙니다. 아주 조금만 고칠 때 EPSS가 더 많이 잡았지만 최근 모델에서는 확인되지 않았습니다. '심각'만큼 고칠 때는 차이를 말할 수 없었고 최근 6개월은 CVSS가 앞섰습니다. 한쪽만 잡은 것이 각각 58개와 47개이니, 하나를 버리기보다 함께 보는 편이 낫습니다.</details></div>
+<details><summary>정답 보기</summary>아닙니다. 아주 조금만 고칠 때 EPSS가 더 많이 잡았지만 최근 모델에서는 확인되지 않았습니다. '심각' 등급의 수만큼 고칠 때는 18개월 전체로는 차이를 말할 수 없었고, 최근 6개월만 보면 CVSS가 앞섰습니다. 한쪽만 잡은 것이 각각 58개와 47개이니, 하나를 버리기보다 함께 보는 편이 낫습니다.</details></div>
 
 <h2 id="order">5. 순서 다시 정하기</h2>
 
