@@ -112,6 +112,13 @@ ID가 실린 역할 세션에는 조건 키가 붙습니다. 정책에서 주로
 }
 ```
 
+`Subject`의 `payments-prod.111122223333.aws.internal`이 trust domain입니다. 접두어 `payments-prod`는 이 EKS 예시에서 만든 provider의 이름이며, `Issuer` ARN 끝의 이름과 같습니다. 하지만 trust domain이 항상 provider 이름으로 시작하는 것은 아닙니다. [IAM 시작하기 문서](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-getting-started.html)는 같은 이름 `payments-prod`로 provider를 만들고 기본값을 두면 콘솔이 `111122223333.aws.internal`을 생성한다고 적어, EKS 예시와 다릅니다. trust domain은 provider를 만들 때 [기본값을 두거나 직접 입력해 정하고 나중에 바꿀 수 없으므로](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-manage-providers.html#wi-mp-scheme-domain), 정책에는 자기 provider의 실제 값을 적습니다. 다음 명령의 응답에서 [`WorkloadIdentityDomain`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html) 값입니다.
+
+```bash
+aws iam get-workload-identity-provider \
+  --workload-identity-provider-arn arn:aws:iam::111122223333:workload-identity-provider/payments-prod
+```
+
 이 예시를 쓸 때는 두 가지를 확인해야 합니다.
 
 - **`aws:PrincipalAccount`를 빼지 않습니다.** 이 조건이 없으면 S3 퍼블릭 액세스 차단이 `"Principal": "*"`인 정책을 공개 정책으로 보고 거부합니다.
@@ -186,6 +193,23 @@ attestation 정책을 바꾼 뒤 실행 중인 Pod가 ID를 유지하는 시간�
 - **리전과 비용**: EKS에서는 바레인과 UAE를 뺀 상용 리전에서 쓸 수 있습니다. 프리뷰 동안 추가 요금은 없지만, X.509를 쓰면 AWS Private CA 요금이 듭니다.
 
 보안 경계도 분명히 알아 둬야 합니다. EKS 문서는 attestation이 **발급하는 순간의 출처를 증명할 뿐, 실행 중인 워크로드에 계속 묶여 있는 것은 아니라고** 설명합니다. Pod의 서비스 계정 토큰을 얻은 주체는 그 워크로드의 ID도 얻을 수 있습니다. 따라서 `serviceaccounts/token` 생성 권한, 노드 접근, `hostNetwork` Pod를 함께 제한해야 합니다. 컨테이너 이미지는 EKS가 확인하는 사실에 들어 있지 않아, 특정 이미지에만 ID를 주는 조건은 만들 수 없습니다.
+
+<h3 id="enable">켜는 명령</h3>
+
+워크로드 ID는 Pod Identity association 단위로 켭니다. provider와 template을 먼저 만든 뒤, 기존 association에는 [다음 명령](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-enabling.html#pod-id-wi-get-started)으로 `workloadIdentityConfig`를 설정합니다.
+
+```bash
+aws eks update-pod-identity-association \
+  --cluster-name prod-cluster-1 \
+  --association-id <association-id> \
+  --workload-identity-config '{
+    "enabled": true,
+    "templateArn": "arn:aws:iam::111122223333:workload-identity-template/eks-prod-1",
+    "providerArn": "arn:aws:iam::111122223333:workload-identity-provider/payments-prod"
+  }'
+```
+
+켤 때는 `templateArn`과 `providerArn`을 함께 보냅니다. association을 새로 만든다면 `create-pod-identity-association`에 [같은 옵션](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-eks.html)을 붙입니다. 명령을 실행하는 주체에게는 [template, provider, 역할을 읽고 전달하는 권한](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-enabling.html#pod-id-wi-prereqs)이 필요합니다. 이미 떠 있는 Pod에는 적용되지 않으므로 `kubectl rollout restart deployment checkout -n payments`처럼 다시 시작합니다.
 
 프리뷰 기능이라 내용이 바뀔 수 있으니 적용할 때는 링크한 문서의 최신 내용을 확인하세요.
 
