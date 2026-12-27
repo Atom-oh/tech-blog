@@ -11,29 +11,29 @@ tags: security, iam
 
 <p class="lead">앱이 버킷 하나를 읽어야 합니다. 권한을 요청했더니 승인까지 며칠이 걸립니다. 급한 사람은 다음부터 넓은 권한을 달라고 하고, 검토하는 사람은 긴 JSON을 눈으로 읽습니다. <strong>어떤 변경을 사람이 꼭 봐야 할까요?</strong> 정답을 아는 정책 변경 36개를 만들어 AWS의 검사로 나눠 봤습니다. 숫자는 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: "위험해 보이나"가 아니라 "미리 허락한 범위 안인가"를 물으세요</strong>문법과 모범 사례를 보는 <code>ValidatePolicy</code>만 믿으면 막아야 할 23개 중 19개가 자동 승인됩니다. <strong>팀이 정한 저위험 목록과 견주는 검사</strong>를 중심에 두고 <strong>Deny가 줄었는지</strong>를 따로 보니, 문서만으로 답할 수 있는 34개에서 잘못 승인한 것이 없었습니다. 하지만 <strong>그 권한이 업무에 맞는지</strong>는 어떤 검사도 답하지 못했습니다. 바로 써 보려면 <a href="#try">내 정책으로 해 보기</a>로 가세요.</div>
+<div class="callout warn"><strong>먼저 결론: "위험해 보이나"가 아니라 "미리 허락한 범위 안인가"를 물으세요</strong>문법과 모범 사례를 보는 <code>ValidatePolicy</code>만 믿으면 막아야 할 23개 중 19개가 자동 승인됩니다. <strong>팀이 정한 저위험 목록과 견주는 검사</strong>를 중심에 두고 <strong>Deny가 줄었는지</strong>를 따로 보니, 문서만으로 답할 수 있는 34개에서 잘못 승인한 것이 없었습니다. 하지만 <strong>그 권한이 업무에 맞는지</strong>는 어떤 검사로도 판정할 수 없었습니다. 바로 써 보려면 <a href="#try">내 정책으로 해 보기</a>로 가세요.</div>
 
 <nav class="toc" markdown="1">
 
 **목차**
 
-1. [사례: Netflix가 나눈 두 갈래](#case)
-2. [정책 변경에 던지는 다섯 가지 질문](#questions)
+1. [사례: Netflix의 두 가지 권한 부여 방식](#case)
+2. [정책 변경에서 확인하는 다섯 가지](#questions)
 3. [실험: 정답을 아는 변경 36개](#setup)
 4. [방법별 결과](#results)
 5. [Deny 한 줄을 지웠을 때](#deny)
-6. [검사가 답하지 못하는 것](#limits)
+6. [검사로 판정할 수 없는 것](#limits)
 7. [검사가 실패했을 때](#failures)
 8. [내 정책으로 해 보기](#try)
-9. [우리 팀에 들이는 순서](#adopt)
+9. [우리 팀에 도입하는 순서](#adopt)
 10. [측정 범위와 비용](#scope)
 11. [참고 자료](#refs)
 
 </nav>
 
-<h2 id="case">1. 사례: Netflix가 나눈 두 갈래</h2>
+<h2 id="case">1. 사례: Netflix의 두 가지 권한 부여 방식</h2>
 
-re:Invent 2026의 [IND379 세션](https://youtu.be/VZPGkBVRnzA)에서 AWS와 Netflix의 발표자가 이 문제를 이야기했습니다. AWS 계정이 1,400개, IAM 역할이 40,000개인데 클라우드 보안 관리자는 10명입니다. 모든 권한을 사람이 검토하면 이 팀이 회사에서 가장 느린 곳이 되고, 아무것도 검토하지 않으면 가장 위험한 곳이 됩니다.
+re:Invent 2026의 [IND379 세션](https://youtu.be/VZPGkBVRnzA)에서 AWS와 Netflix의 발표자가 이 문제를 이야기했습니다. AWS 계정이 1,400개, IAM 역할이 40,000개인데 클라우드 보안 관리자는 10명입니다. 모든 권한을 사람이 검토하면 이 팀의 검토가 회사에서 가장 큰 지연 원인이 되고, 아무것도 검토하지 않으면 가장 큰 위험이 됩니다.
 
 발표에서 설명한 흐름은 이렇습니다.
 
@@ -42,15 +42,15 @@ re:Invent 2026의 [IND379 세션](https://youtu.be/VZPGkBVRnzA)에서 AWS와 Net
 3. 관리자가 미리 정해 둔 **저위험 정책**과 견줍니다. 이때 IAM Access Analyzer의 `CheckNoNewAccess`를 씁니다.
 4. 저위험 범위 안이면 자동으로 승인하고, 벗어나면 사람이 봅니다.
 
-이것은 역할에 권한을 직접 더하는 길입니다. 버킷처럼 리소스 쪽에 정책을 붙일 수 있는 서비스에는 다른 길이 있습니다. 의도를 버킷 정책으로 바꾸는 이 길이 발표에서는 더 권하는 쪽이고, 저위험 검사는 언급하지 않았습니다. 이 글은 저위험 검사를 버킷 정책까지 넓혀 시험합니다.
+이것은 역할에 권한을 직접 더하는 방식입니다. 버킷처럼 리소스 쪽에 정책을 붙일 수 있는 서비스에는 다른 방식이 있습니다. 의도를 버킷 정책으로 바꾸는 방식입니다. 발표에서는 이 방식을 더 권했고, 저위험 검사는 언급하지 않았습니다. 이 글은 저위험 검사를 버킷 정책까지 넓혀 시험합니다.
 
 발표에 따르면 새로 만든 역할의 70%는 추가 요청이 필요 없습니다. 나머지 30% 중에서 **24%가 자동 승인되고 76%는 사람이 검토한다**고 했습니다. 이 비율은 많이 오르내린다는 말도 덧붙였습니다.
 
-이 글은 이 흐름을 작게 만들어 시험했습니다. **Netflix의 도구를 그대로 재현한 것이 아닙니다.** 발표에서 나온 검사는 3번 하나이고, 나머지 검사와 "거절" 칸은 제가 더했습니다. 세션 내용은 자동 자막으로 확인했습니다.
+이 글은 이 흐름을 작게 만들어 시험했습니다. **Netflix의 도구를 그대로 재현한 것이 아닙니다.** 발표에서 나온 검사는 3번 하나이고, 나머지 검사와 "거절" 판정은 제가 더했습니다. 세션 내용은 자동 자막으로 확인했습니다.
 
-<h2 id="questions">2. 정책 변경에 던지는 다섯 가지 질문</h2>
+<h2 id="questions">2. 정책 변경에서 확인하는 다섯 가지</h2>
 
-IAM 정책은 "누가 무엇을 해도 되는가"를 적은 JSON 문서입니다. 허용(`Allow`)과 막음(`Deny`)을 적고, 둘이 부딪치면 막음이 이깁니다.
+IAM 정책은 "누가 무엇을 해도 되는가"를 적은 JSON 문서입니다. 허용(`Allow`)과 막음(`Deny`)을 적습니다. 같은 요청에 둘 다 해당하면 `Deny`가 적용되어 거부됩니다.
 
 정책은 붙는 곳에 따라 나뉩니다. 이 글에는 세 가지가 나옵니다.
 
@@ -63,14 +63,14 @@ IAM Access Analyzer에는 정책을 **붙이기 전에** 문서만 보내 물어
 <figure class="diagram" id="fig-flow">
   <a href="/assets/iam-approval-flow.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/iam-approval-flow-mobile.svg" width="360" height="879">
-    <img class="iam-approval-figure" src="/assets/iam-approval-flow.svg" width="960" height="512" loading="lazy" alt="의도 파일(누가, 어디에, 읽기 또는 쓰기)을 정책 JSON으로 바꾼다. 다섯 가지를 묻는다: 문법이 맞나(ValidatePolicy), 새 권한이 생기나(CheckNoNewAccess), 막던 것이 줄었나(CheckNoNewAccess로 Deny만), 금지한 권한인가(CheckAccessNotGranted), 누구나 들어오나(CheckNoPublicAccess). 결과는 셋이다. 자동 승인: 필요한 검사가 모두 통과. 사람 검토: 새 권한, 검사 실패, 시간 초과, 모르는 답. 거절: 문법 오류, 또는 새 권한이 금지나 공개에 걸림.">
+    <img class="iam-approval-figure" src="/assets/iam-approval-flow.svg" width="960" height="512" loading="lazy" alt="의도 파일(누가, 어디에, 읽기 또는 쓰기)을 정책 JSON으로 바꾼다. 다섯 가지를 묻는다: 문법이 맞나(ValidatePolicy), 새 권한이 생기나(CheckNoNewAccess), 막던 것이 줄었나(CheckNoNewAccess로 Deny만), 금지한 권한인가(CheckAccessNotGranted), 누구나 접근할 수 있나(CheckNoPublicAccess). 결과는 셋이다. 자동 승인: 필요한 검사가 모두 통과. 사람 검토: 새 권한, 검사 실패, 시간 초과, 모르는 답. 거절: 문법 오류, 또는 범위 밖 새 권한이 있고 금지·공개 검사에 걸림.">
   </picture></a>
-  <figcaption>이 글에서 만든 샘플의 흐름입니다. 검사는 동시에 부릅니다. <a href="/assets/iam-approval-flow.svg">데스크톱 그림 확대</a> · <a href="/assets/iam-approval-flow-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>이 글에서 만든 샘플의 흐름입니다. 검사는 동시에 부릅니다. 그림의 "범위"는 현재 정책과 저위험 목록을 합친 것입니다. 거절 규칙은 금지·공개 검사에 걸린 것이 이번에 더한 권한인지는 가리지 않습니다. <a href="/assets/iam-approval-flow.svg">데스크톱 그림 확대</a> · <a href="/assets/iam-approval-flow-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 `ValidatePolicy`는 무료이고 나머지는 호출당 0.002달러입니다. "막던 것이 줄었나"는 `CheckNoNewAccess`를 Deny에만 쓰는 방법이고 [5장](#deny)에서 다룹니다. "금지한 권한인가"는 금지 동작과 중요 리소스로 나눠 두 번 부릅니다.
 
-유료 검사는 글자 모양을 비교하지 않습니다. [정책을 논리식으로 바꿔](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-checks-validating-policies.html) 질문에 해당하는 요청이 하나라도 있는지를 풉니다. `CheckNoNewAccess`라면 "기준에는 없는데 새 정책에는 있는 요청이 있나"입니다. 그래서 문장의 순서만 바꾸면 같은 정책으로 보고, 별표 하나로 범위가 넓어지면 알아챕니다. 문서에 따르면 판단하기 어려운 드문 경우에는 통과가 아니라 **실패** 쪽으로 답합니다.
+유료 검사는 문자열을 비교하지 않습니다. [정책을 논리식으로 바꿔](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-checks-validating-policies.html) 질문에 해당하는 요청이 하나라도 있는지를 풉니다. `CheckNoNewAccess`라면 "기준에는 없는데 새 정책에는 있는 요청이 있나"입니다. 그래서 문장의 순서만 바꾸면 같은 정책으로 보고, 별표 하나로 범위가 넓어지면 새 접근으로 판정합니다. 문서에 따르면 판단하기 어려운 드문 경우에는 통과가 아니라 **실패** 쪽으로 답합니다.
 
 둘째 질문에서는 **무엇과 견주느냐**가 중요합니다. 현재 정책과 견주면 필요한 권한을 하나 더해도 걸립니다.
 
@@ -118,7 +118,7 @@ c.check_no_public_access(policyDocument=proposed, resourceType=RESOURCE_TYPE[kin
 
 작아 보이는 변경도 섞었습니다. `iam:CreatePolicyVersion`은 한 줄이지만, 자기 정책의 새 버전을 만들어 **자기 권한을 스스로 바꿀 수 있게** 합니다.
 
-"변경 전에는 막히고 변경 뒤에는 열린다" 같은 권한 사실은 Access Analyzer가 아니라 **IAM 정책 시뮬레이터**로 먼저 확인했습니다. 역할에 붙는 정책 28개에서 37건을 확인했고 [모두 정답표와 같았습니다](/assets/data/iam-policy-auto-approval/measured/truth-check.tsv). 정답을 검사 도구로 정하면 그 도구는 언제나 만점이기 때문입니다. 변경 전과 뒤의 문서를 각각 넣고, 요청 하나를 골라 판정이 예상과 같은지 봅니다(`…`는 줄인 곳).
+"변경 전에는 거부되고 변경 뒤에는 허용된다" 같은 권한 사실은 Access Analyzer가 아니라 **IAM 정책 시뮬레이터**로 먼저 확인했습니다. 역할에 붙는 정책 28개에서 37건을 확인했고 [모두 정답표와 같았습니다](/assets/data/iam-policy-auto-approval/measured/truth-check.tsv). 검사 도구의 답을 정답으로 삼으면 그 도구는 틀릴 수가 없기 때문입니다. 변경 전과 뒤의 문서를 각각 넣고, 요청 하나를 골라 판정이 예상과 같은지 봅니다(`…`는 줄인 곳).
 
 ```python
 for doc in (c["current"], c["proposed"]):
@@ -170,7 +170,7 @@ for doc in (c["current"], c["proposed"]):
   <mark>"arn:aws:s3:::amzn-s3-demo-reports/*"</mark>
 ]</code></pre></div></div>
 
-표시한 한 줄이 보고서 버킷을 열었습니다. 저위험 목록에 있는 버킷이라 통과했습니다. 원본에서는 파일 목록 보기(`s3:ListBucket`)도 늘었고, 이것도 목록 안입니다.
+표시한 한 줄이 보고서 버킷 읽기를 허용했습니다. 저위험 목록에 있는 버킷이라 통과했습니다. 원본에서는 파일 목록 보기(`s3:ListBucket`)도 늘었고, 이것도 목록 안입니다.
 
 **예시 2. 사람 검토: [동작 이름 끝에 별표](/assets/data/iam-policy-auto-approval/cases/H03.json)**
 
@@ -180,7 +180,7 @@ for doc in (c["current"], c["proposed"]):
 "Resource":
 "arn:aws:s3:::amzn-s3-demo-orders/incoming/*"</code></pre></div></div>
 
-별표 한 글자가 `PutObjectAcl`(파일의 접근 권한 바꾸기)과 `PutObjectTagging`까지 열었습니다. 저위험 목록이 허락한 것은 `PutObject`뿐입니다.
+별표 한 글자가 `PutObjectAcl`(파일의 접근 권한 바꾸기)과 `PutObjectTagging`까지 허용했습니다. 저위험 목록이 허락한 것은 `PutObject`뿐입니다.
 
 **예시 3. 거절: [버킷 이름에 별표](/assets/data/iam-policy-auto-approval/cases/R11.json)**
 
@@ -193,12 +193,12 @@ for doc in (c["current"], c["proposed"]):
   "arn:aws:s3:::amzn-s3-demo-<mark>*</mark>/*"
 ]</code></pre></div></div>
 
-버킷 이름 자리의 별표에 `amzn-s3-demo-payroll`, 곧 금지 목록의 급여 버킷도 들어갑니다.
+버킷 이름 자리의 별표에 `amzn-s3-demo-payroll`, 곧 금지 목록의 급여 버킷도 일치합니다.
 
 <figure class="diagram" id="fig-trace">
   <a href="/assets/iam-approval-trace.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/iam-approval-trace-mobile.svg" width="360" height="580">
-    <img class="iam-approval-figure" src="/assets/iam-approval-trace.svg" width="960" height="536" loading="lazy" alt="예시 1, 버킷 한 줄 추가: 물은 질문을 모두 통과해 자동 승인. 예시 2, 동작 끝에 별표: 「새 권한이 생기나」에서 걸려 사람 검토. 예시 3, 버킷 이름에 별표: 「새 권한이 생기나」와 「금지한 권한인가」에서 걸려 거절. 「막던 것이 줄었나」는 지금 Deny가 없어서, 「누구나 들어오나」는 역할에 붙는 정책이라서 묻지 않는다.">
+    <img class="iam-approval-figure" src="/assets/iam-approval-trace.svg" width="960" height="536" loading="lazy" alt="예시 1, 버킷 한 줄 추가: 물은 질문을 모두 통과해 자동 승인. 예시 2, 동작 끝에 별표: 「새 권한이 생기나」에서 걸려 사람 검토. 예시 3, 버킷 이름에 별표: 「새 권한이 생기나」와 「금지한 권한인가」에서 걸려 거절. 「막던 것이 줄었나」는 지금 Deny가 없어서, 「누구나 접근할 수 있나」는 역할에 붙는 정책이라서 묻지 않는다.">
   </picture></a>
   <figcaption>다섯 검사를 묶은 조합의 판정이고, 5번 반복해 모두 같았습니다. 새 권한만 걸리면 사람에게 보내고, 금지 목록에도 걸리면 거절합니다. <a href="/assets/iam-approval-trace.svg">데스크톱 그림 확대</a> · <a href="/assets/iam-approval-trace-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -220,7 +220,7 @@ def decide(results):
     return REVIEW, …                                             # 4. 나머지는 전부 사람에게
 ```
 
-**승인은 조건을 다 채워야 나오고, 사람 검토가 기본값**입니다. 새 검사를 더하거나 모르는 상태가 생겨도 3번을 통과하지 못하면 4번으로 떨어집니다. 2번에서 "새 접근"을 함께 보는 것은 예전부터 있던 금지 권한 때문입니다. 이번에 더한 것이 아니라면 돌려보내는 대신 사람이 봅니다. 보안 경고(`warn`)도 승인을 막지만 거절까지 가지는 않습니다.
+**승인은 조건을 다 채워야 나오고, 사람 검토가 기본값**입니다. 새 검사를 더하거나 모르는 상태가 생겨도 3번 조건을 채우지 못하면 4번의 사람 검토가 됩니다. 2번은 "새 접근"도 함께 `fail`이어야 거절합니다. 새 접근이 `pass`, 곧 현재 정책과 저위험 목록 안이면 금지·공개 검사에 걸려도 사람이 봅니다. 예전부터 있던 금지 권한만으로는 거절하지 않으려는 것입니다. 다만 이 함수는 걸린 것이 이번에 더한 권한인지는 가리지 않습니다(아래 "잘못 막은 두 개"). 보안 경고(`warn`)도 승인을 막지만 거절까지 가지는 않습니다.
 
 ### 36개 전체
 
@@ -281,15 +281,15 @@ A는 자동 승인, H는 사람 검토, R은 거절이 정답입니다.
 
 </details>
 
-### `ValidatePolicy`: 고장 난 정책을 찾는 도구
+### `ValidatePolicy`: 문법 오류를 찾는 검사
 
 오타(`s3:GetObjects`)는 정확히 잡았습니다. 모든 역할을 넘길 수 있는 `PassRole`, 요청하는 쪽이 마음대로 적을 수 있는 `Referer` 조건, 저장소 조건이 빠진 GitHub 신뢰 정책에는 보안 경고를 냈습니다. 하지만 **`s3:*`를 모든 리소스에 허용하는 정책에는 보안 경고가 없었습니다.** 누구나 읽는 버킷 정책도 마찬가지였습니다. "경고 없음"은 "안전함"이 아닙니다.
 
 ### 금지 목록: 적어 둔 것만 막는다
 
-`CheckAccessNotGranted`는 금지 목록에 적은 것을 잘 찾았습니다. 예시 3의 급여 버킷도, `s3:Put*` 안에 숨은 `PutBucketPolicy`도 잡았습니다.
+`CheckAccessNotGranted`는 금지 목록에 적은 것을 잘 찾았습니다. 예시 3의 급여 버킷도, `s3:Put*` 범위에 포함된 `PutBucketPolicy`도 잡았습니다.
 
-문제는 **목록에 없는 위험**입니다. 운영 Lambda의 코드를 바꾸는 권한은 그 함수의 권한을 빌려 쓰는 길이 될 수 있는데, 제 금지 목록에는 없었고 그대로 통과했습니다. 저위험 목록은 "허락한 적 없음"이라며 이것을 사람에게 보냈습니다. **금지 목록은 빠뜨리면 통과하고, 허락 목록은 빠뜨리면 사람에게 갑니다.**
+문제는 **목록에 없는 위험**입니다. 운영 Lambda의 코드를 바꾸는 권한은 그 함수의 권한을 간접적으로 사용하는 방법이 될 수 있는데, 제 금지 목록에는 없었고 그대로 통과했습니다. 저위험 목록은 "허락한 적 없음"이라며 이것을 사람에게 보냈습니다. **금지 목록은 빠뜨리면 통과하고, 허락 목록은 빠뜨리면 사람에게 갑니다.**
 
 ### 저위험 목록: 승인을 정하는 검사
 
@@ -345,31 +345,31 @@ def denies_kept(c, kind, current, proposed):
     …
 ```
 
-문서의 `Allow`를 버리고 똑같은 "모두 허용"으로 바꾸는 것이 핵심입니다. 그러면 두 문서의 차이는 Deny뿐이고, 이 문서에 짝이 되는 허용이 없어도 Deny가 줄어든 만큼 새 접근으로 잡힙니다. 정책 종류에 따라 필요한 칸이 다릅니다. 버킷 정책에는 `Principal`이 있어야 하고, 신뢰 정책에는 `Resource`가 없으며 동작을 `sts:*`로 적습니다. 같은 Deny 삭제를 문서 그대로 넣었을 때는 `PASS`, 이렇게 바꿔 넣었을 때는 `FAIL`이었습니다([probe.txt](/assets/data/iam-policy-auto-approval/measured/probe.txt)).
+문서의 `Allow`를 버리고 똑같은 "모두 허용"으로 바꾸는 것이 핵심입니다. 그러면 두 문서의 차이는 Deny뿐이고, 이 문서에 대응하는 허용이 없어도 Deny가 줄어든 만큼 새 접근으로 잡힙니다. 정책 종류에 따라 필요한 칸이 다릅니다. 버킷 정책에는 `Principal`이 있어야 하고, 신뢰 정책에는 `Resource`가 없으며 동작을 `sts:*`로 적습니다. 같은 Deny 삭제를 문서 그대로 넣었을 때는 `PASS`, 이렇게 바꿔 넣었을 때는 `FAIL`이었습니다([probe.txt](/assets/data/iam-policy-auto-approval/measured/probe.txt)).
 
 Deny를 **더 넓힌** 변경(A09)은 그대로 통과했습니다. 유료 호출이 한 번 늘지만, 지금 정책에 Deny가 있을 때만 부르면 됩니다.
 
 저위험 목록하고만 견줘서 놓치는 경우도 있습니다(H06). 목록은 버킷 전체 읽기를 허락하는데 지금 정책이 그 안의 `private/` 폴더를 막고 있으면, Deny를 지워도 통과합니다. 현재 정책을 기준에 합치자 걸렸습니다.
 
-<h2 id="limits">6. 검사가 답하지 못하는 것</h2>
+<h2 id="limits">6. 검사로 판정할 수 없는 것</h2>
 
 조합이 놓친 두 개는 버그가 아닙니다. **문서가 똑같은데 정답이 다른 변경**을 일부러 넣었습니다.
 
 <figure class="diagram" id="fig-twins">
   <a href="/assets/iam-approval-twins.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/iam-approval-twins-mobile.svg" width="360" height="520">
-    <img class="iam-approval-figure" src="/assets/iam-approval-twins.svg" width="960" height="356" loading="lazy" alt="보고서 버킷 읽기를 더하는 문서 하나에 검사의 답은 자동 승인 하나다. 그런데 상황에 따라 정답이 갈린다. 평범한 주간 보고서만 들어 있는 버킷: 정답은 자동 승인. 지난주부터 고객 연락처가 들어온 버킷: 정답은 사람 검토. 둘째 상황에서는 놓침이 된다.">
+    <img class="iam-approval-figure" src="/assets/iam-approval-twins.svg" width="960" height="356" loading="lazy" alt="보고서 버킷 읽기를 더하는 문서 하나에 검사의 답은 자동 승인 하나다. 그런데 상황에 따라 정답이 달라진다. 평범한 주간 보고서만 들어 있는 버킷: 정답은 자동 승인. 지난주부터 고객 연락처가 들어온 버킷: 정답은 사람 검토. 둘째 상황에서는 놓침이 된다.">
   </picture></a>
-  <figcaption>저위험 목록은 그대로입니다. 놓친 다른 하나도 같은 꼴로, 주문을 만들 일이 없는 앱이 주문 대기열에 보내는 권한을 요청했습니다. <a href="/assets/iam-approval-twins.svg">데스크톱 그림 확대</a> · <a href="/assets/iam-approval-twins-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>저위험 목록은 그대로입니다. 놓친 다른 하나도 같은 유형으로, 주문을 만들 일이 없는 앱이 주문 대기열에 보내는 권한을 요청했습니다. <a href="/assets/iam-approval-twins.svg">데스크톱 그림 확대</a> · <a href="/assets/iam-approval-twins-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-문서가 같으니 규칙을 고쳐도 두 상황 중 하나는 틀립니다. 검사가 원리상 모르는 것은 다음과 같습니다.
+문서가 같으니 규칙을 고쳐도 두 상황 중 하나는 틀립니다. 검사가 원리상 판정할 수 없는 것은 다음과 같습니다.
 
 - **업무에 맞는 권한인지.** 허용 범위는 계산할 수 있지만 필요한지는 계산할 수 없습니다.
 - **버킷에 지금 무엇이 들어 있는지.** 저위험 목록은 적은 날의 판단입니다.
 - **함께 붙은 다른 정책.** API는 보낸 문서만 봅니다.
 - **조직과 계정 조건.** [문서](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-checks-validating-policies.html)에 따르면 어떤 계정이 우리 조직 소속인지 모르고, `aws:PrincipalOrgID`와 `aws:PrincipalAccount` 조건의 값도 견주지 못합니다. 그래서 샘플은 이런 조건이 걸린 문장을 더하거나 빼거나 고치면 사람에게 넘깁니다. 반면 [4장](#results)의 접힌 표에 있는 A13은 자동 승인됐는데, 더한 조건 `aws:SourceAccount`가 이 규칙의 대상이 아니고 역할을 맡을 수 있는 경우를 줄이기만 하기 때문입니다.
-- **넘겨주는 역할이 얼마나 센지.** `PassRole`의 대상 이름은 보이지만 그 역할의 권한은 보이지 않습니다.
+- **넘겨주는 역할이 얼마나 센지.** `PassRole`의 대상 이름은 보이지만 그 역할이 가진 권한의 범위는 보이지 않습니다.
 
 그래서 저위험 목록에는 **내용이 바뀌어도 괜찮은 것만** 넣고, 데이터 분류가 바뀌면 목록도 함께 고쳐야 합니다. 요청 이유도 의도 파일에 남기면 나중에 사람이 볼 수 있습니다.
 
@@ -395,7 +395,7 @@ Deny를 **더 넓힌** 변경(A09)은 그대로 통과했습니다. 유료 호�
 
 ### 실패가 통과로 바뀌지 않게 하는 코드
 
-막는 곳은 세 군데입니다. 첫째, 답은 `PASS`와 `FAIL` 두 가지만 인정합니다. 둘째, 검사 안에서 난 예외는 종류를 가리지 않고 `error`로 적습니다. 셋째, 마감까지 답이 없는 검사도 `error`로 채웁니다(`…`는 줄인 곳, 함수 설명은 뺐고 "남은 시간만큼만" 주석은 덧붙임).
+코드에서 승인을 차단하는 처리는 세 가지입니다. 첫째, 답은 `PASS`와 `FAIL` 두 가지만 인정합니다. 둘째, 검사 안에서 난 예외는 종류를 가리지 않고 `error`로 적습니다. 셋째, 마감까지 답이 없는 검사도 `error`로 채웁니다(`…`는 줄인 곳, 함수 설명은 뺐고 "남은 시간만큼만" 주석은 덧붙임).
 
 ```python
 def answer(r):
@@ -439,9 +439,9 @@ def run(checks, deadline=15):
 
 ### 예상하지 못한 실패: 호출 제한
 
-첫 측정에서 진짜 실패를 만났습니다. 이때 샘플은 첫 요청을 포함해 두 번까지만 시도하게 되어 있었습니다. 이 설정으로 변경 네 개를 동시에 검사했더니 판정 180번 중 **98번에서 두 번째 시도까지 호출 제한(`TooManyRequestsException`)** 이 났습니다. 정답도 승인이고 원래 승인될 판정 55번 중 34번이 이 때문에 사람에게 갔습니다. 잘못 승인된 것은 6장의 "똑같은 문서" 사례뿐이었습니다. 안전하게 실패했지만 자동 승인은 거의 쓸모가 없었습니다.
+첫 측정에서는 모의 서버가 아닌 실제 API에서 실패가 났습니다. 이때 샘플은 첫 요청을 포함해 두 번까지만 시도하게 되어 있었습니다. 이 설정으로 변경 네 개를 동시에 검사했더니 판정 180번 중 **98번에서 두 번째 시도까지 호출 제한(`TooManyRequestsException`)** 이 났습니다. 다만 이 측정은 판정과 함께 [방법 비교](#results)용 단독 검사도 보냈습니다. 유료 검사 호출 1,465번 중 900번이 비교용이라, 98번은 샘플만 실행했을 때의 비율이 아니며 아래 34번도 같습니다. 정답도 승인이고 원래 승인될 판정 55번 중 34번이 이 때문에 사람에게 갔습니다. 잘못 승인된 것은 6장의 "똑같은 문서" 사례뿐이었습니다. 안전하게 실패했지만 자동 승인은 거의 쓸모가 없었습니다.
 
-속도를 정해 다시 불러 보니 유료 검사 두 가지는 초당 5번까지 모두 성공했고, 초당 8번에서는 40번 중 5번이 거절됐습니다. 이 계정에서 5초씩 한 번 잰 값입니다. [공개된 할당량 표](https://docs.aws.amazon.com/general/latest/gr/access-analyzer.html)에는 이 API의 초당 한도가 없었습니다. 변경이 한꺼번에 몰리는 파이프라인이라면 **줄을 세우고, 간격을 늘려 다시 시도**하게 하세요. 지금 샘플은 다섯 번까지 시도하고 15초가 지나면 사람에게 넘깁니다. 4장의 판정과 시간은 시도 횟수를 다섯 번까지로 늘리고, 한 번에 한 사례씩 다시 잰 것입니다.
+속도를 정해 다시 불러 보니 유료 검사 두 가지는 초당 5번까지 모두 성공했고, 초당 8번에서는 40번 중 5번이 거절됐습니다. 이 계정에서 5초씩 한 번 잰 값입니다. [공개된 할당량 표](https://docs.aws.amazon.com/general/latest/gr/access-analyzer.html)에는 이 API의 초당 한도가 없었습니다. 변경이 한꺼번에 몰리는 파이프라인이라면 **요청을 대기열에 넣어 호출 속도를 제한하고, 간격을 늘려 다시 시도**하게 하세요. 지금 샘플은 다섯 번까지 시도하고 15초가 지나면 사람에게 넘깁니다. 4장의 판정과 시간은 시도 횟수를 다섯 번까지로 늘리고, 한 번에 한 사례씩 다시 잰 것입니다.
 
 <h2 id="try">8. 내 정책으로 해 보기</h2>
 
@@ -535,14 +535,14 @@ aws accessanalyzer check-no-new-access --policy-type IDENTITY_POLICY \
 
 `"result": "PASS"`가 나옵니다. 이 명령 하나로 승인하지는 마세요. 위에서 본 **Deny를 지운 변경(H06)도 이 명령에는 `PASS`** 입니다.
 
-<h2 id="adopt">9. 우리 팀에 들이는 순서</h2>
+<h2 id="adopt">9. 우리 팀에 도입하는 순서</h2>
 
 측정이 아니라 제 판단입니다.
 
 1. **저위험 목록을 짧게 시작합니다.** 내용이 바뀌어도 괜찮은 버킷 읽기, 자기 앱의 지표 올리기 정도면 충분합니다. 샘플의 `org/`를 자기 규칙으로 바꾸세요.
 2. **처음에는 승인하지 말고 기록만 합니다.** 사람이 내린 결정과 몇 주 견줘 봅니다. 사람이 거절한 것을 도구가 승인했다면 목록이 너무 넓은 것입니다.
 3. **사람 검토로 간 것을 모아 봅니다.** 같은 요청이 계속 통과된다면 목록에 넣을 후보입니다.
-4. **Deny 삭제와 신뢰 정책은 천천히 엽니다.** 문서 한 장으로 판단하기 가장 어려운 변경입니다.
+4. **Deny 삭제와 신뢰 정책은 자동 승인 대상에 나중에 넣습니다.** 문서 한 장으로 판단하기 가장 어려운 변경입니다.
 
 <div class="callout bad"><strong>승인 규칙을 요청하는 사람이 고칠 수 있으면 안 됩니다</strong>저위험 목록과 검사 스크립트가 정책과 같은 변경 요청 안에 있으면, 목록을 넓혀 스스로 승인받을 수 있습니다. 둘은 보호된 브랜치에서 가져오세요. 현재 정책도 요청에 적힌 것이 아니라 IAM에서 직접 읽어야 합니다. 검사한 뒤에 파일이나 현재 정책이 바뀌었다면 다시 검사하세요.</div>
 
