@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
-  <title>출석부를 든 손 옆에 로봇 셋이 서 있는데, 이름표가 없는 붉은 로봇 하나가 명단에 없는 그림</title>
+  <title>등록 목록 옆에 에이전트 셋이 있고, 붉은 에이전트 하나는 목록에 없는 그림</title>
   <defs>
     <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
       <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>

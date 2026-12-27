@@ -81,16 +81,16 @@ def ccm():
         "2. 라이터가 리더에 없는 페이지 가운데 자주 쓴 것의 주소만 보낸다. 3. 리더가 그 페이지를 저장소에서 직접 읽어 캐시에 올린다. 이 일을 되풀이한다.")
     def wide():
         b = [box(24, 66, 270, 236, PANEL), box(666, 66, 270, 236, PANEL)]
-        b += [t(159, 96, "라이터", 19, INK, "bold", "middle"), t(159, 120, "단골을 외우는 점원", 16, MUTED, "normal", "middle"), t(801, 96, "지정 리더", 19, INK, "bold", "middle"), t(801, 120, "교대할 점원", 16, MUTED, "normal", "middle")]
+        b += [t(159, 96, "라이터", 19, INK, "bold", "middle"), t(159, 120, "자주 쓴 페이지가 캐시에 있음", 16, MUTED, "normal", "middle"), t(801, 96, "지정 리더", 19, INK, "bold", "middle"), t(801, 120, "다음 라이터", 16, MUTED, "normal", "middle")]
         b += shelf(48, 138, 222, 144, 24, 22, OK, 6) + shelf(690, 138, 222, 144, 24, 13, OK, 6)
         b += [t(480, 98, "1. 내가 가진 페이지의 요약", 18, INK, "bold", "middle"), t(480, 121, "블룸 필터", 15, MUTED, "normal", "middle"), arrow(656, 136, 304, 136)]
         b += [t(480, 206, "2. 없는 것 중 자주 쓴 페이지의 주소", 18, OK[0], "bold", "middle"), t(480, 229, "내용은 보내지 않음", 15, MUTED, "normal", "middle"), arrow(304, 244, 656, 244, OK[0])]
         b += [box(24, 348, 912, 62, GRAY[1], MUTED), t(48, 386, "클러스터 저장소", 18, INK, "bold"), t(636, 386, "3. 리더가 직접 읽어 채움", 18, MID[0], "bold", "end"), arrow(801, 346, 801, 308, MID[0])]
         return b, 430
     def narrow():
-        b = [box(8, 50, 344, 128, PANEL), t(20, 78, "라이터", 17, INK, "bold"), t(340, 78, "단골을 외우는 점원", 15, MUTED, "normal", "end")] + shelf(18, 90, 324, 76, 24, 22, OK, 12)
+        b = [box(8, 50, 344, 128, PANEL), t(20, 78, "라이터", 17, INK, "bold"), t(340, 78, "자주 쓴 페이지가 캐시에 있음", 15, MUTED, "normal", "end")] + shelf(18, 90, 324, 76, 24, 22, OK, 12)
         b += [arrow(40, 304, 40, 188), t(54, 218, "1. 가진 페이지", 16, INK, "bold"), t(54, 240, "요약", 16, INK, "bold"), arrow(196, 188, 196, 304, OK[0]), t(210, 252, "2. 자주 쓴", 16, OK[0], "bold"), t(210, 274, "페이지의 주소", 16, OK[0], "bold")]
-        b += [box(8, 314, 344, 128, PANEL), t(20, 342, "지정 리더", 17, INK, "bold"), t(340, 342, "교대할 점원", 15, MUTED, "normal", "end")] + shelf(18, 354, 324, 76, 24, 13, OK, 12)
+        b += [box(8, 314, 344, 128, PANEL), t(20, 342, "지정 리더", 17, INK, "bold"), t(340, 342, "다음 라이터", 15, MUTED, "normal", "end")] + shelf(18, 354, 324, 76, 24, 13, OK, 12)
         b += [arrow(40, 506, 40, 452, MID[0]), t(54, 486, "3. 리더가 직접 읽어 채움", 16, MID[0], "bold"), box(8, 514, 344, 48, GRAY[1], MUTED), t(180, 544, "클러스터 저장소", 17, INK, "bold", "middle")]
         return b, 576
     both("cold-cache-ccm", wide, narrow, T, D)

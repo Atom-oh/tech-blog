@@ -1,6 +1,7 @@
 ---
 title: "ConfigMap 변경 후에도 남아 있는 이전 설정값의 정체"
 date: 2026-12-22
+updated: 2026-12-27
 description: "ConfigMap을 바꿔 Pod 안의 파일까지 새 값인데 앱만 이전 값으로 동작하는 이유를 심볼릭 링크, inode, 파일 디스크립터로 추적했습니다. 읽기 방식 다섯 가지를 kind와 서울 리전 EKS에서 재고, 재시작이 필요한지 고르는 판단표로 정리했습니다."
 tags: eks, kubernetes, configmap, linux
 ---
@@ -9,7 +10,7 @@ tags: eks, kubernetes, configmap, linux
 
 <p class="lead">로그 레벨을 <code>INFO</code>에서 <code>DEBUG</code>로 바꿨습니다. <code>kubectl get configmap</code>으로 봐도 <code>DEBUG</code>, Pod에 들어가 파일을 열어 봐도 <code>DEBUG</code>입니다. 그런데 애플리케이션은 여전히 <code>INFO</code>로 동작합니다. API에도 파일에도 없는 <code>INFO</code>를 누가 기억하고 있을까요? 같은 ConfigMap을 다섯 가지 방법으로 읽는 프로그램을 한 Pod에 띄우고, 값이 바뀌는 순간 각자가 무엇을 붙잡고 있는지 들여다봤습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 파일 내용이 아니라 앱이 값을 읽는 방법과 마운트 방식을 보세요</strong>ConfigMap 볼륨은 파일 내용을 고치는 것이 아니라 <strong>새 파일을 만들고 이름표만 옮깁니다</strong>. 그래서 경로를 다시 여는 앱만 새 값을 봅니다. 열어 둔 파일, <code>subPath</code> 마운트, 환경변수, 메모리에 저장한 값은 이전 값에 머뭅니다. EKS에서 새 파일이 보인 뒤 5~95초를 기다렸다가 다시 바꾸기를 30번 반복하니 새 파일이 보이기까지 중앙값 42초, 최대 82초가 걸렸습니다. 그러니 <strong>디렉터리로 마운트한 파일을 매번 다시 열면 기다리면 되고, 메모리에 저장했거나 파일을 열어 둔 앱은 리로드가 필요하고(기능이 없으면 재시작), 환경변수와 <code>subPath</code>는 재시작이 필요합니다.</strong> 자세한 기준은 <a href="#decision">판단표</a>에 있습니다.</div>
+<div class="callout warn"><strong>먼저 결론: 파일 내용이 아니라 앱이 값을 읽는 방법과 마운트 방식을 보세요</strong>ConfigMap 볼륨은 파일 내용을 고치는 것이 아니라 <strong>새 파일을 만들고 <code>..data</code> 링크가 가리키는 곳만 바꿉니다</strong>. 그래서 경로를 다시 여는 앱만 새 값을 봅니다. 열어 둔 파일, <code>subPath</code> 마운트, 환경변수, 메모리에 저장한 값은 이전 값에 머뭅니다. EKS에서 새 파일이 보인 뒤 5~95초를 기다렸다가 다시 바꾸기를 30번 반복하니 새 파일이 보이기까지 중앙값 42초, 최대 82초가 걸렸습니다. 그러니 <strong>디렉터리로 마운트한 파일을 매번 다시 열면 기다리면 되고, 메모리에 저장했거나 파일을 열어 둔 앱은 리로드가 필요하고(기능이 없으면 재시작), 환경변수와 <code>subPath</code>는 재시작이 필요합니다.</strong> 자세한 기준은 <a href="#decision">판단표</a>에 있습니다.</div>
 
 <nav class="toc" markdown="1">
 
@@ -102,7 +103,7 @@ $ kubectl get --raw /api/v1/nodes/<노드>/proxy/configz \
 3. `..data_tmp`의 이름을 `..data`로 바꿉니다. 이름 바꾸기는 한 번에 끝나므로 반쯤 쓰인 파일이 보이지는 않습니다. 다만 키가 여러 개라 파일을 차례로 연다면, 교체 전에 연 파일과 교체 후에 연 파일이 섞일 수 있습니다.
 4. 옛 디렉터리와 그 안의 파일을 지웁니다.
 
-책을 고쳐 쓴 것이 아니라 새 책을 꽂고 안내판을 돌린 뒤 옛 책을 서가에서 뺀 셈입니다. EKS에서 변경 전후를 비교하면 파일의 번호인 **inode**까지 달라졌습니다.
+기존 파일에는 쓰기가 한 번도 일어나지 않습니다. 경로는 그대로인데 `..data` 링크를 따라가면 닿는 파일이 바뀝니다. EKS에서 변경 전후를 비교하면 파일의 번호인 **inode**까지 달라졌습니다.
 
 | | 변경 전 | 변경 후 |
 |---|---|---|
@@ -110,7 +111,7 @@ $ kubectl get --raw /api/v1/nodes/<노드>/proxy/configz \
 | `/config/log_level`의 inode | 35718116 | 18943584 |
 | 내용 | `INFO` | `DEBUG` |
 
-방식 B는 매번 경로를 처음부터 따라가므로 돌아간 안내판을 보고 새 파일에 닿습니다. 나머지는 안내판을 다시 보지 않습니다.
+방식 B는 매번 경로를 처음부터 따라가므로 바뀐 `..data` 링크를 거쳐 새 파일에 닿습니다. 나머지는 이 링크를 다시 따라가지 않습니다.
 
 <figure class="diagram" id="flow">
   <a href="/assets/configmap-stale-flow.svg"><picture>

@@ -3,9 +3,9 @@
 <rect x="24.0" y="66.0" width="270.0" height="236.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <rect x="666.0" y="66.0" width="270.0" height="236.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <text x="159.0" y="96.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="middle">라이터</text>
-<text x="159.0" y="120.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="middle">단골을 외우는 점원</text>
+<text x="159.0" y="120.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="middle">자주 쓴 페이지가 캐시에 있음</text>
 <text x="801.0" y="96.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="middle">지정 리더</text>
-<text x="801.0" y="120.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="middle">교대할 점원</text>
+<text x="801.0" y="120.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="middle">다음 라이터</text>
 <rect x="50.0" y="140.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
 <rect x="87.0" y="140.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
 <rect x="124.0" y="140.0" width="33.0" height="32.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>

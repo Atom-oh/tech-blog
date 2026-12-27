@@ -1,34 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 374" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>요리법 옮기기와 먹어 보기</title><desc>할머니의 쪽지에 물 두 대접이라고 적혀 있다. 바로 옮기면 물 두 그릇이 된다. 까닭을 먼저 적으면 대접은 할머니의 국그릇이고 한 대접이 600밀리리터라서 물 1.2리터가 된다. 까닭을 잘못 적으면 틀린 채로 옮겨진다. 어느 쪽이든 맛이 같은지는 끓여서 먹어 봐야 안다.</desc><rect width="960" height="374" rx="16" fill="#faf9f6"/>
-<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">요리법 옮기기와 먹어 보기</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 374" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>PIC 9 칸의 0 빼기 1을 옮기는 세 갈래</title><desc>COBOL의 WS-WD-CNT는 PIC 9, 곧 부호 없는 한 자리 칸이다. 0에서 1을 뺀 값을 넣을 때 옮긴 코드의 값은 세 갈래로 갈린다. 개념도이고 잰 결과가 아니다. int 뺄셈으로 그대로 옮겨 부호 규칙을 놓치면 -1이 된다. 부호가 사라진다는 규칙을 문서에 맞게 적고 옮기면 1이 된다. mod 10으로 돌아간다고 잘못 적고 옮기면 9가 된다. 원본의 값은 1이고, 어느 쪽인지는 원본과 출력을 비교해야 안다.</desc><rect width="960" height="374" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">PIC 9 칸의 0 빼기 1을 옮기는 세 갈래</text>
 <rect x="28.0" y="150.0" width="180.0" height="110.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
-<text x="118.0" y="199.0" font-size="18" fill="#5f615a" font-weight="bold" text-anchor="middle">할머니의 쪽지</text>
-<text x="118.0" y="223.6" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">물 두 대접</text>
+<text x="118.0" y="188.8" font-size="20" fill="#5f615a" font-weight="bold" text-anchor="middle">PIC 9</text>
+<text x="118.0" y="212.0" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">부호 없는 한 자리</text>
+<text x="118.0" y="235.2" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">0에서 1을 뺌</text>
 <path d="M208 205L262 112H470" fill="none" stroke="#5f615a" stroke-width="2.4" stroke-dasharray="6 6"/>
 <path d="M468.0 112.0L513.0 112.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M522.0 112.0L512.3 106.7L512.3 117.3z" fill="#5f615a"/>
-<text x="365.0" y="100.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="middle">까닭 없이</text>
+<text x="365.0" y="100.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="middle">int로 그대로</text>
 <rect x="528.0" y="74.0" width="180.0" height="76.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
-<text x="618.0" y="107.4" font-size="18" fill="#5f615a" font-weight="bold" text-anchor="middle">물 두 그릇</text>
-<text x="618.0" y="129.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">바로 옮기기</text>
+<text x="618.0" y="108.8" font-size="22" fill="#5f615a" font-weight="bold" text-anchor="middle">-1</text>
+<text x="618.0" y="130.6" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">규칙을 놓침</text>
 <path d="M708.0 112.0L751.9 197.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M756.0 205.0L756.3 194.0L746.9 198.8z" fill="#5f615a"/>
 <path d="M208.0 205.0L253.0 209.2" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M262.0 210.0L252.9 203.9L251.9 214.4z" fill="#5f615a"/>
 <rect x="268.0" y="172.0" width="200.0" height="76.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
-<text x="368.0" y="204.3" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">대접 = 국그릇</text>
-<text x="368.0" y="227.5" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">600mL</text>
+<text x="368.0" y="204.3" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">부호가 사라짐</text>
+<text x="368.0" y="227.5" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">절댓값만 남음</text>
 <path d="M468.0 210.0L513.0 210.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M522.0 210.0L512.3 204.7L512.3 215.3z" fill="#5f615a"/>
 <rect x="528.0" y="172.0" width="180.0" height="76.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
-<text x="618.0" y="205.4" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">물 1.2L</text>
-<text x="618.0" y="227.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">까닭을 먼저 적기</text>
+<text x="618.0" y="206.8" font-size="22" fill="#2f5f51" font-weight="bold" text-anchor="middle">1</text>
+<text x="618.0" y="228.6" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">규칙을 맞게 적음</text>
 <path d="M708.0 210.0L747.0 205.9" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M756.0 205.0L745.9 200.8L746.9 211.2z" fill="#5f615a"/>
 <path d="M208.0 205.0L257.8 300.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M262.0 308.0L262.2 297.0L252.8 301.9z" fill="#5f615a"/>
 <rect x="268.0" y="270.0" width="200.0" height="76.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
-<text x="368.0" y="302.3" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">대접 = 밥그릇</text>
-<text x="368.0" y="325.5" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">300mL</text>
+<text x="368.0" y="302.3" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">9로 돌아감</text>
+<text x="368.0" y="325.5" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">mod 10</text>
 <path d="M468.0 308.0L513.0 308.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M522.0 308.0L512.3 302.7L512.3 313.3z" fill="#5f615a"/>
 <rect x="528.0" y="270.0" width="180.0" height="76.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
-<text x="618.0" y="303.4" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">물 0.6L</text>
-<text x="618.0" y="325.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">까닭을 잘못 적기</text>
+<text x="618.0" y="304.8" font-size="22" fill="#a03c1c" font-weight="bold" text-anchor="middle">9</text>
+<text x="618.0" y="326.6" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">규칙을 잘못 적음</text>
 <path d="M708.0 308.0L752.2 213.2" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M756.0 205.0L747.1 211.5L756.7 216.0z" fill="#5f615a"/>
 <rect x="762.0" y="150.0" width="170.0" height="110.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
-<text x="847.0" y="199.3" font-size="19" fill="#7a5a00" font-weight="bold" text-anchor="middle">먹어 보기</text>
-<text x="847.0" y="224.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">맛이 같은가?</text>
+<text x="847.0" y="199.3" font-size="19" fill="#7a5a00" font-weight="bold" text-anchor="middle">출력 비교</text>
+<text x="847.0" y="224.0" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">원본의 값은 1</text>
 </svg>

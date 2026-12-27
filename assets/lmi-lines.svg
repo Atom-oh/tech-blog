@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 484" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>바쁠수록 일반 Lambda의 요금은 오르고, 빌린 서버의 요금은 그대로</title><desc>가로축은 평균 동시 실행 수, 세로축은 한 시간 요금이다. Managed Instances 3대는 바쁘든 한가하든 시간당 0.38달러다. 일반 Lambda 2,048 MB는 동시 실행 하나마다 0.096달러씩 올라 4.0개에서 만난다. 512 MB로 충분한 일은 15.9개에서야 만난다. 공개 가격으로 계산했고 요청 요금은 같아서 뺐다.</desc><rect width="960" height="484" rx="16" fill="#faf9f6"/>
-<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">바쁠수록 일반 Lambda의 요금은 오르고, 빌린 서버의 요금은 그대로</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 484" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>바쁠수록 일반 Lambda의 요금은 오르고, 인스턴스 요금은 그대로</title><desc>가로축은 평균 동시 실행 수, 세로축은 한 시간 요금이다. Managed Instances 3대는 바쁘든 한가하든 시간당 0.38달러다. 일반 Lambda 2,048 MB는 동시 실행 하나마다 0.096달러씩 올라 4.0개에서 만난다. 512 MB로 충분한 일은 15.9개에서야 만난다. 공개 가격으로 계산했고 요청 요금은 같아서 뺐다.</desc><rect width="960" height="484" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">바쁠수록 일반 Lambda의 요금은 오르고, 인스턴스 요금은 그대로</text>
 <text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">한 시간 요금. 세로 점선이 손익분기</text>
 <path d="M84.0 412.0L924.0 412.0" stroke="#262724" stroke-width="2.0" fill="none"/>
 <path d="M84.0 92.0L84.0 412.0" stroke="#262724" stroke-width="2.0" fill="none"/>
@@ -22,8 +22,8 @@
 <path d="M750.1 259.7L750.1 412.0" stroke="#7a5a00" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
 <circle cx="750.1" cy="259.7" r="8" fill="#ffffff" stroke="#7a5a00" stroke-width="1.6"/>
 <circle cx="750.1" cy="259.7" r="4.5" fill="#7a5a00" stroke="none" stroke-width="1.6"/>
-<text x="428.4" y="124.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">일반 Lambda 2,048 MB: 탈 때마다 내는 요금</text>
-<text x="302.4" y="244.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">Managed Instances 3대: 빌린 값</text>
+<text x="428.4" y="124.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">일반 Lambda 2,048 MB: 실행 시간만큼 내는 요금</text>
+<text x="302.4" y="244.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="start">Managed Instances 3대: 떠 있는 시간의 요금</text>
 <text x="445.2" y="360.0" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="start">일반 Lambda 512 MB</text>
 <text x="257.5" y="402.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="start">4.0개</text>
 <text x="757.1" y="402.0" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="start">15.9개</text>

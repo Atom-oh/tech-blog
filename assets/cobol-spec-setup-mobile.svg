@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 638" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>정답은 원본을 실행한 출력</title><desc>숨겨 둔 입력 48건을 원본 COBOL과 AI가 옮긴 Java에 똑같이 넣고, 나온 파일을 한 바이트씩 견준다. AI 에이전트의 방에는 원본 코드와 연습용 입력 한 건만 있고 숨겨 둔 입력과 정답은 없다.</desc><rect width="360" height="638" rx="16" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 638" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>정답은 원본을 실행한 출력</title><desc>숨겨 둔 입력 48건을 원본 COBOL과 AI가 옮긴 Java에 똑같이 넣고, 나온 파일을 한 바이트씩 견준다. AI 에이전트의 작업 폴더에는 원본 코드와 연습용 입력 한 건만 있고 숨겨 둔 입력과 정답은 없다.</desc><rect width="360" height="638" rx="16" fill="#faf9f6"/>
 <text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">정답은 원본을 실행한 출력</text>
 <rect x="8.0" y="50.0" width="344.0" height="218.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <rect x="8.0" y="296.0" width="344.0" height="330.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
-<text x="20.0" y="78.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">AI 에이전트의 방</text>
-<text x="20.0" y="324.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">채점하는 방</text>
+<text x="20.0" y="78.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">AI 에이전트의 작업 폴더</text>
+<text x="20.0" y="324.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">채점 환경</text>
 <rect x="18.0" y="92.0" width="156.0" height="68.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
 <text x="96.0" y="120.7" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">원본 COBOL</text>
 <text x="96.0" y="142.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">코드만, 실행 불가</text>

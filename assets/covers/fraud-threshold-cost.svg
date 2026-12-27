@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
-  <title>공항 검색대 문 아래로 여행 가방이 지나가고, 옆의 다이얼이 민감도를 가리키는 그림</title>
+  <title>정상 거래와 사기 거래의 점수 분포가 겹치고, 세로 점선의 기준값이 둘을 가르는 그림</title>
   <defs>
     <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
       <circle cx="8" cy="8" r="1" fill="#2b3a45" opacity=".15"/>
@@ -8,24 +8,16 @@
   <rect x="-500" y="-300" width="1320" height="900" fill="#dfe6ea"/>
   <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
   <g stroke="#2b3a45" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-    <!-- gate -->
-    <path d="M36 252V52h148v200h-26V80H62v172z" fill="#fffdf4"/>
-    <circle cx="92" cy="66" r="6" fill="#d9694a"/>
-    <circle cx="128" cy="66" r="6" fill="#8fc0a5"/>
-    <!-- suitcase -->
-    <path d="M94 152v-20h32v20" fill="none"/>
-    <path d="M76 152h68v84H76z" fill="#f0bf4c"/>
-    <path d="M92 152v84M128 152v84"/>
-    <circle cx="88" cy="244" r="7" fill="#fffdf4"/>
-    <circle cx="132" cy="244" r="7" fill="#fffdf4"/>
-    <!-- dial -->
-    <path d="M250 200v52" stroke-width="8"/>
-    <circle cx="250" cy="148" r="52" fill="#fffdf4"/>
-    <path d="M214 162a38 38 0 0 1 22-49" stroke="#8fc0a5" stroke-width="10"/>
-    <path d="M264 113a38 38 0 0 1 22 49" stroke="#d9694a" stroke-width="10"/>
-    <path d="M250 148l20-22" stroke-width="6"/>
-    <circle cx="250" cy="148" r="7" fill="#2b3a45"/>
-    <!-- floor -->
-    <path d="M18 252h284" stroke-width="6"/>
+    <!-- normal transactions: many, low scores -->
+    <path d="M36 240V84h28v156zM64 240V112h28v128zM92 240v-84h28v84zM120 240v-46h28v46zM148 240v-24h28v24z" fill="#8fc0a5"/>
+    <!-- normal transactions above the threshold -->
+    <path d="M176 240v-14h28v14z" fill="#8fc0a5"/>
+    <!-- fraud: few, high scores -->
+    <path d="M204 240v-30h28v30zM232 240v-50h28v50zM260 240v-72h28v72z" fill="#d9694a"/>
+    <path d="M148 216v-16h28v16zM176 226v-22h28v22z" fill="#d9694a"/>
+    <!-- threshold -->
+    <path d="M176 44v212" stroke-width="6" stroke-dasharray="12 10"/>
+    <path d="M176 60h52M216 48l14 12-14 12" stroke-width="6"/>
+    <path d="M22 240h276" stroke-width="6"/>
   </g>
 </svg>

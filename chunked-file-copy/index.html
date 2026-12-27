@@ -60,7 +60,7 @@
 
 <p>먼저 이 글에 나오는 말입니다.</p>
 <ul>
-<li><strong>S3</strong>: 파일을 통째로 넣어 두는 창고. 넣어 둔 파일 하나를 <strong>객체</strong>, 객체를 담는 통을 <strong>버킷</strong>이라고 부릅니다</li>
+<li><strong>S3</strong>: 파일을 통째로 저장하고 HTTP 요청으로 주고받는 저장소. 저장한 파일 하나를 <strong>객체</strong>, 객체를 담는 단위를 <strong>버킷</strong>이라고 부릅니다</li>
 <li><strong>DynamoDB</strong>: 짧은 기록을 이름으로 찾는 표</li>
 <li><strong>PUT, GET</strong>: 올리기 요청 한 번, 받기 요청 한 번. 요청마다 요금이 붙습니다</li>
 <li><strong>KiB, MiB, GiB, TiB</strong>: 1,024배씩 커지는 크기. 1GiB는 약 10억 7천만 바이트이고, 영어 글자 하나가 1바이트입니다. KB, GB, TB는 1,000배씩 커지는 비슷한 크기입니다</li>
@@ -75,7 +75,7 @@
 <p>이 글은 Lore를 재현한 것이 <strong>아닙니다.</strong> 같은 원리를 Python 파일 두 개로 작게 만들어, 정말 그런지와 대신 무엇을 내야 하는지를 잰 기록입니다. "80바이트"도 Epic의 수치이고, 우리 샘플의 값은 <a href="#copy">5장</a>에 따로 적었습니다.</p>
 <h2 id="name">2. 조각의 이름은 내용에서</h2>
 
-<p>책을 여러 장으로 뜯어 봉투에 한 장씩 넣는다고 생각해 보세요. 봉투에 "3쪽"이라고 적는 대신 <strong>그 장의 내용으로 계산한 지문</strong>을 적습니다. 컴퓨터에서는 SHA-256 같은 해시가 그 지문입니다.</p>
+<p>파일을 조각으로 나눠 조각마다 객체 하나로 저장합니다. 이때 객체의 이름을 "3번째 조각"처럼 순서로 짓지 않고 <strong>조각의 내용으로 계산한 해시값</strong>으로 짓습니다. 여기서는 SHA-256을 쓰고, 이 값을 <strong>지문</strong>이라고 부르겠습니다. 이름이 내용에서 나오는 저장 방식을 내용 주소 지정(content addressing)이라고 합니다.</p>
 <pre><code class="language-text">조각의 내용(약 64KiB)  →  SHA-256  →  S3의 이름
 &quot;...hero.mesh...&quot;                      c/9b02d7…
 </code></pre>
@@ -98,7 +98,7 @@
   <figcaption>세 글자마다 자르면 자리는 그대로이고 글자가 밀립니다. 내용을 보고 자르면 자리가 글자를 따라갑니다. <a href="../assets/chunk-copy-cut.svg">데스크톱 그림 확대</a> · <a href="../assets/chunk-copy-cut-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-<p>책에 비유하면 이렇습니다. "300글자마다" 자른 책의 첫 쪽에 한 글자를 끼우면 모든 쪽의 시작이 한 글자씩 밀립니다. "문단이 끝나는 곳마다" 자른 책이라면 첫 문단만 달라집니다. 파일에는 문단이 없으므로 <strong>최근 32바이트로 계산한 값이 아주 작아지는 자리</strong>를 문단의 끝처럼 씁니다. 그 자리는 앞에 무엇이 끼어들든 같은 내용을 따라다닙니다. 이것을 내용 기준 분할(content-defined chunking)이라고 합니다.</p>
+<p>64KiB마다 자르면 자르는 자리가 파일 앞에서 센 거리로 정해집니다. 앞에 1바이트를 끼우면 뒤의 모든 조각이 1바이트씩 밀리고 해시도 모두 바뀝니다. 그래서 거리 대신 내용으로 자리를 정합니다. 파일을 한 바이트씩 읽으며 <strong>최근 32바이트로 계산한 값이 아주 작아지는 자리</strong>에서 자릅니다. 그 자리는 앞에 무엇이 끼어들든 같은 내용을 따라다닙니다. 이것을 내용 기준 분할(content-defined chunking)이라고 합니다.</p>
 <p>40KB짜리 파일 앞에 <code>!</code> 하나를 끼우고 조각 이름의 앞 네 글자를 찍어 봤습니다. <code>*</code>가 새 조각입니다.</p>
 <pre><code class="language-text">고정 크기(4KiB)
   전: 2b31 404e f5b3 7d80 c9f3 e75c c408 f409 751e 2b97

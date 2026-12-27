@@ -9,7 +9,7 @@ tags: lambda, serverless, nodejs
 
 # 요청 200개를 받는 Lambda 실행 환경의 수
 
-<p class="lead">손님 200명이 한꺼번에 들어온 식당이 있습니다. 한 가게는 손님마다 요리사를 한 명씩 붙입니다. 옆 가게는 요리사 한 명이 냄비 여러 개를 함께 봅니다. 기본 Lambda 함수가 앞의 가게라면, 2026년 10월에 나온 <strong>Lambda Web Functions</strong>는 뒤의 가게입니다. 쓰던 웹 앱을 그대로 옮기면 요리사는 몇 명으로 줄고, 돈은 얼마나 줄고, 코드는 어디가 깨질까요? 같은 앱을 양쪽에 올려 서울 리전에서 재 봤습니다.</p>
+<p class="lead">기본 Lambda 함수는 실행 환경 하나가 한 번에 요청 하나만 처리합니다. 2026년 10월에 나온 <strong>Lambda Web Functions</strong>는 실행 환경 하나가 여러 요청을 동시에 받습니다(기본 상한 64). 요청이 DB나 API의 답을 기다리는 동안 같은 환경이 다른 요청을 처리하는 방식입니다. 쓰던 웹 앱을 그대로 옮기면 동시 요청 200개를 받는 환경은 몇 개로 줄고, 요금은 얼마나 달라지고, 코드는 어디가 깨질까요? 같은 Express 앱을 양쪽에 올려 서울 리전에서 쟀습니다.</p>
 
 <div class="callout warn"><strong>먼저 결론: 옮기기 전에 전역 변수부터 고치세요</strong>동시 요청 200개를 받은 실행 환경은 이벤트 함수가 191~198개, 갓 만든 Web Function이 59~73개, <strong>한동안 부하를 겪은 Web Function이 2~3개</strong>였습니다. 전역 변수에 사용자 값을 넣는 코드는 갓 만든 함수에서 <strong>40명 중 20~22명</strong>, 부하를 겪은 뒤에는 <strong>33~36명</strong>에게 남의 값을 보냈습니다. 그런데 환경이 140여 개 떠 있을 때 시험하면 <strong>0명</strong>이라 버그가 숨습니다. 요금은 오래 열린 연결에서는 크게 줄고, 가끔 몰리는 짧은 요청에서는 오히려 늘었습니다.</div>
 
@@ -17,7 +17,7 @@ tags: lambda, serverless, nodejs
 
 **목차**
 
-1. [요리사 한 명이 냄비 여러 개를 볼 때](#idea)
+1. [한 환경이 여러 요청을 받을 때](#idea)
 2. [실험: 같은 앱을 두 곳에](#setup)
 3. [환경의 수: 190여 개, 71개, 3개](#envs)
 4. [시험에서 숨는 전역 변수 버그](#globals)
@@ -30,16 +30,16 @@ tags: lambda, serverless, nodejs
 
 </nav>
 
-<h2 id="idea">1. 요리사 한 명이 냄비 여러 개를 볼 때</h2>
+<h2 id="idea">1. 한 환경이 여러 요청을 받을 때</h2>
 
-Lambda는 코드를 **실행 환경**이라는 작은 컴퓨터에 올려 돌립니다. 기존 함수, 즉 **이벤트 함수**는 실행 환경 하나가 한 번에 요청 하나만 받습니다. 요청이 200개 몰리면 환경도 200개가 필요합니다. 대부분의 웹 요청은 DB나 다른 API의 답을 **기다리는 시간**이 깁니다. 그동안 요리사 200명이 냄비 앞에 서 있는 셈입니다.
+Lambda는 코드를 **실행 환경**이라는 작은 컴퓨터에 올려 돌립니다. 기존 함수, 즉 **이벤트 함수**는 실행 환경 하나가 한 번에 요청 하나만 받습니다. 요청이 200개 몰리면 환경도 200개가 필요합니다. 대부분의 웹 요청은 DB나 다른 API의 답을 **기다리는 시간**이 깁니다. 그동안 환경 200개는 CPU를 거의 쓰지 않으면서도 다른 요청을 받지 못합니다.
 
 <figure class="diagram">
   <a href="/assets/webfn-kitchen.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/webfn-kitchen-mobile.svg" width="360" height="490">
-    <img class="webfn-figure" src="/assets/webfn-kitchen.svg" width="960" height="300" alt="왼쪽은 이벤트 함수다. 냄비 6개에 요리사 6명이 한 명씩 붙어 끓는 동안 서서 기다린다. 오른쪽은 Web Function이다. 요리사 한 명이 냄비 6개를 함께 보며, 한 냄비가 끓는 동안 다른 냄비를 살핀다.">
+    <img class="webfn-figure" src="/assets/webfn-kitchen.svg" width="960" height="300" alt="요청 6개를 처리하는 개념도다. 요청마다 짧은 CPU 실행, 긴 응답 대기, 짧은 CPU 실행이 이어진다. 왼쪽 이벤트 함수는 실행 환경 6개가 요청을 하나씩 맡고, 대기하는 동안에도 다른 요청을 받지 않는다. 오른쪽 Web Function은 실행 환경 1개가 요청 6개를 함께 받고, 한 요청이 대기하는 동안 다른 요청의 CPU 실행을 처리한다.">
   </picture></a>
-  <figcaption>손님은 요청, 요리사는 실행 환경입니다. <a href="/assets/webfn-kitchen.svg">데스크톱 그림 확대</a> · <a href="/assets/webfn-kitchen-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>가로는 시간이고 칸의 길이는 잰 값이 아닙니다. 대기 시간이 겹칠 수 있어야 환경 하나로 여러 요청을 처리할 수 있습니다. <a href="/assets/webfn-kitchen.svg">데스크톱 그림 확대</a> · <a href="/assets/webfn-kitchen-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 **Web Function**은 실행 환경 하나가 여러 요청을 함께 받습니다. Express 같은 일반 웹 서버를 그대로 올리고, 한 환경이 동시에 받을 수의 **상한**을 1~128 사이에서 정합니다. 기본값은 64입니다([확장 문서](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-scaling.html)). 환경은 2 vCPU([설정 문서](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-configuration.html)), 메모리 2 GB([모범 사례](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-best-practices.html))입니다.
@@ -65,7 +65,7 @@ app.listen(Number(port), host);
 
 <h2 id="envs">3. 환경의 수: 190여 개, 71개, 3개</h2>
 
-요청을 1개, 40개, 200개 순서로 보내고, 답한 환경이 몇 개인지 셌습니다. 답마다 환경의 이름표를 붙여 두었습니다.
+요청을 1개, 40개, 200개 순서로 보내고, 답한 환경이 몇 개인지 셌습니다. 답마다 환경의 ID를 함께 돌려주게 해 두었습니다.
 
 <figure class="diagram">
   <a href="/assets/webfn-burst.svg"><picture>
@@ -87,7 +87,7 @@ app.listen(Number(port), host);
 
 ### 상한 64는 약속이 아닙니다
 
-[문서](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-scaling.html)에 이유가 있습니다. 실제로 몇 개를 함께 받을지는 Lambda가 정하는 **동적 한도**입니다. 새 함수에서는 낮게 시작하고, 자원 사용량을 보며 올리고, 환경이 모두 사라진 뒤에도 배운 값을 기억합니다. 새로 온 요리사에게 처음부터 냄비 64개를 맡기지 않는 것과 같습니다.
+[문서](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-scaling.html)에 이유가 있습니다. 실제로 몇 개를 함께 받을지는 Lambda가 정하는 **동적 한도**입니다. 새 함수에서는 낮게 시작하고, 자원 사용량을 보며 올리고, 환경이 모두 사라진 뒤에도 배운 값을 기억합니다. 그래서 설정한 64는 도달을 보장하는 값이 아니라 넘지 않는 상한입니다.
 
 그럼 언제 배울까요? 여러 번 부르면 줄어들 줄 알았는데 **틀렸습니다.** 1개, 40개, 200개에 4장의 섞임 시험 160개를 더한 401개를 한 **회차**로 묶어 네 번 되풀이해도 200개를 받는 환경은 매번 71개 안팎이었습니다. 그런데 90초짜리 연결 200개와 이어진 CPU 시험을 겪자, 다음번에는 다섯 스택 모두 **2~3개**로 줄었습니다.
 
@@ -200,7 +200,7 @@ scripts/local.sh
 
 <h2 id="cost">5. 요금: 기다림이 길수록 유리</h2>
 
-둘은 세는 것이 다릅니다. 이벤트 함수는 요청 수와 **요청마다 걸린 시간 × 정해 둔 메모리**를 셉니다. 기다리는 시간도 요금에 들어갑니다. Web Function은 요청 수, **실제로 쓴 CPU 시간**, 그리고 **환경이 떠 있는 동안 쓴 메모리**를 셉니다. 요리사가 냄비를 볼 때만 품삯을 주지만, 가게에 나와 있는 동안의 자릿세는 계속 내는 셈입니다.
+둘은 세는 것이 다릅니다. 이벤트 함수는 요청 수와 **요청마다 걸린 시간 × 정해 둔 메모리**를 셉니다. 기다리는 시간도 요금에 들어갑니다. Web Function은 요청 수, **실제로 쓴 CPU 시간**, 그리고 **환경이 떠 있는 동안 쓴 메모리**를 셉니다. 요청이 응답을 기다리는 동안 CPU 요금은 거의 늘지 않지만, 메모리 요금은 마지막 요청이 끝난 뒤에도 환경이 사라질 때까지 붙습니다.
 
 <figure class="diagram">
   <a href="/assets/webfn-cost.svg"><picture>
@@ -218,7 +218,7 @@ scripts/local.sh
 
 <h2 id="cpu">6. CPU를 오래 쓰는 요청</h2>
 
-요리사가 채소를 써느라 손을 못 떼면 다른 냄비가 넘칩니다. Node.js도 계산 하나가 길어지면 같은 환경의 다른 요청이 기다립니다. 암호 계산 요청 40개를 보내고 0.05초 뒤 가벼운 요청 10개를 보냈습니다. 답한 환경은 5~6개였습니다. 표는 가벼운 요청의 응답 시간이고, 스택별 가운데값의 범위입니다.
+Node.js는 자바스크립트 코드를 이벤트 루프 스레드 하나에서 실행합니다. 동기 계산 하나가 이 스레드를 오래 잡으면 같은 환경에 들어온 다른 요청은 계산이 끝날 때까지 기다립니다. 암호 계산 요청 40개를 보내고 0.05초 뒤 가벼운 요청 10개를 보냈습니다. 답한 환경은 5~6개였습니다. 표는 가벼운 요청의 응답 시간이고, 스택별 가운데값의 범위입니다.
 
 | 계산하는 코드 | 가벼운 요청의 응답 |
 |---|---|

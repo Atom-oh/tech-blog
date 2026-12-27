@@ -54,22 +54,22 @@ def sec(v):
     return f"{v:.2f}초" if v < 10 else f"{v:.1f}초"
 
 
-# ---- 1. 진열대와 창고
-T = "진열대와 창고 사이의 세 가지 길"
-D = ("EC2와 Lambda는 마운트한 폴더로 진열대(S3 Files의 고성능 저장소)에 저장하고 작은 파일을 읽는다. 진열대의 새 파일은 고치기를 멈추고 60초 뒤에 창고(S3 버킷)로 옮겨진다. "
-     "창고에서 바뀐 것은 보통 1~2초 뒤 진열대에 보인다. 1MiB 이상을 읽을 때는 진열대를 거치지 않고 창고에서 바로 온다.")
+# ---- 1. 고성능 저장소와 S3 버킷
+T = "고성능 저장소와 S3 버킷의 경로"
+D = ("EC2와 Lambda는 마운트한 폴더로 S3 Files의 고성능 저장소에 저장하고 작은 파일을 읽는다. 고성능 저장소의 새 파일은 고치기를 멈추고 60초 뒤에 S3 버킷으로 복사된다. "
+     "S3 버킷에서 바뀐 것은 보통 1~2초 뒤 폴더에 보인다. 1MiB 이상을 읽을 때는 고성능 저장소를 거치지 않고 S3 버킷에서 바로 온다.")
 b = [t(28, 42, T, 22, INK, "bold"), t(28, 68, "마운트: S3 버킷을 서버의 폴더로 붙이는 일", 16, MUTED)]
 b += card(28, 104, 200, 190, GRAY, "EC2, Lambda", ("폴더 열기", "파일 읽고 쓰기"), 20, 16)
-b += card(400, 104, 210, 190, OK, "진열대", ("고성능 저장소", "작은 파일과 새 파일"), 22, 16) + card(772, 104, 160, 190, MID, "창고", ("S3 버킷", "모든 파일의 원본"), 22, 16)
+b += card(400, 104, 210, 190, OK, "고성능 저장소", ("S3 Files", "작은 파일과 새 파일"), 22, 16) + card(772, 104, 160, 190, MID, "S3 버킷", ("객체 저장소", "모든 파일의 원본"), 22, 16)
 b += [arrow(228, 170, 398, 170, OK[0]), t(313, 158, "저장", 17, OK[0], "bold", "middle"), arrow(400, 240, 230, 240, OK[0]), t(315, 228, "작은 읽기", 17, OK[0], "bold", "middle")]
 b += [arrow(610, 160, 770, 160, NO[0]), t(690, 148, "멈춘 뒤 60초", 17, NO[0], "bold", "middle"), arrow(772, 240, 612, 240, OK[0]), t(692, 228, "보통 1~2초", 17, OK[0], "bold", "middle")]
-b += [f'<path d="M852 294V352H128V306" stroke="{MID[0]}" stroke-width="2.4" fill="none"/>', arrow(128, 330, 128, 296, MID[0]), t(490, 380, "1MiB 이상 읽기는 진열대를 거치지 않음", 18, MID[0], "bold", "middle")]
+b += [f'<path d="M852 294V352H128V306" stroke="{MID[0]}" stroke-width="2.4" fill="none"/>', arrow(128, 330, 128, 296, MID[0]), t(490, 380, "1MiB 이상 읽기는 고성능 저장소를 거치지 않음", 18, MID[0], "bold", "middle")]
 save("s3files-shelf.svg", 960, 404, T, D, b)
 b = [t(16, 32, T, 19, INK, "bold")]
-b += card(76, 52, 268, 70, GRAY, "EC2, Lambda", ("폴더로 읽고 쓰기",), 18) + card(76, 206, 268, 76, OK, "진열대", ("고성능 저장소",), 19) + card(76, 366, 268, 76, MID, "창고", ("S3 버킷, 원본",), 19)
+b += card(76, 52, 268, 70, GRAY, "EC2, Lambda", ("폴더로 읽고 쓰기",), 18) + card(76, 206, 268, 76, OK, "고성능 저장소", ("S3 Files",), 19) + card(76, 366, 268, 76, MID, "S3 버킷", ("모든 파일의 원본",), 19)
 b += [arrow(140, 122, 140, 204, OK[0]), t(150, 168, "저장", 16, OK[0], "bold"), arrow(230, 206, 230, 124, OK[0]), t(240, 168, "작은 읽기", 16, OK[0], "bold")]
 b += [arrow(140, 282, 140, 364, NO[0]), t(150, 318, "멈춘 뒤", 16, NO[0], "bold"), t(150, 338, "60초", 16, NO[0], "bold"), arrow(230, 366, 230, 284, OK[0]), t(240, 328, "보통 1~2초", 16, OK[0], "bold")]
-b += [f'<path d="M76 404H38V87H64" stroke="{MID[0]}" stroke-width="2.4" fill="none"/>', arrow(50, 87, 74, 87, MID[0]), t(180, 474, "왼쪽 긴 길: 1MiB 이상 읽기는", 16, MID[0], "bold", "middle"), t(180, 496, "진열대를 거치지 않음", 16, MID[0], "bold", "middle")]
+b += [f'<path d="M76 404H38V87H64" stroke="{MID[0]}" stroke-width="2.4" fill="none"/>', arrow(50, 87, 74, 87, MID[0]), t(180, 474, "왼쪽 경로: 1MiB 이상 읽기는", 16, MID[0], "bold", "middle"), t(180, 496, "고성능 저장소를 거치지 않음", 16, MID[0], "bold", "middle")]
 save("s3files-shelf-mobile.svg", 360, 514, T, D, b)
 
 # ---- 2. 크기별 읽기
@@ -84,8 +84,8 @@ def bars(size):
 
 
 T = "파일 크기별 읽는 시간"
-D = "중앙값 20회. " + " ".join(f"{n}: " + ", ".join(f"{a} {ms(v)}" for a, v, _ in bars(s)) + "." for s, n in SIZES) + " 두 번째 읽기는 128KiB까지 진열대에서, 1MiB부터는 창고인 S3에서 왔다."
-SRC = {s: ("두 번째는 진열대에서" if s < 1 << 20 else "두 번째도 창고(S3)에서") for s, _ in SIZES}
+D = "중앙값 20회. " + " ".join(f"{n}: " + ", ".join(f"{a} {ms(v)}" for a, v, _ in bars(s)) + "." for s, n in SIZES) + " 두 번째 읽기는 128KiB까지 고성능 저장소에서, 1MiB부터는 S3에서 왔다."
+SRC = {s: ("두 번째: 고성능 저장소" if s < 1 << 20 else "두 번째: S3 버킷") for s, _ in SIZES}
 b = [t(28, 42, T, 22, INK, "bold"), t(28, 68, "페이지 캐시를 비운 뒤 20회씩 잰 중앙값. 칸마다 눈금이 다름", 16, MUTED)]
 for i, (s, n) in enumerate(SIZES):
     x, y = 24 + (i % 2) * 462, 88 + (i // 2) * 196
@@ -142,7 +142,7 @@ def rep(g):
 
 
 assert all(len(S["repeat"][f"every {g}"]["versions"]) == 1 for g in GAPS)
-T = "60초를 쉬어야 창고로 떠나는 파일"
+T = "고치기를 멈추고 60초 뒤에 S3로 나가는 파일"
 D = "5분 동안 같은 파일을 고친 결과. " + " ".join(f"{g}초마다 {rep(g)[0]}번 고치면 S3 버전 {rep(g)[1]}개." for g in GAPS) + " 50초 이하 간격에서는 5분 내내 S3에 파일이 없었고, 고치기를 멈추고 약 1분 뒤 마지막 내용만 나타났다."
 def lane(x, y, w, g, r):
     """작은 막대가 고친 때, 동그라미가 S3에 버전이 생긴 때"""
@@ -160,14 +160,14 @@ for i, g in enumerate(GAPS):
     b += [t(28, y + 6, f"{g}초마다", 18, INK, "bold")] + lane(128, y, 610, g, 9) + [t(932, y + 6, f"{n}번 → 버전 {v}개", 18, (OK if v == n else NO)[0], "bold", "end")]
 b += [f'<path d="M{128 + 610 * 300 / 380:.1f} 92V356" stroke="{INK}" stroke-width="1.6" stroke-dasharray="6 5"/>', t(128, 380, "0분", 16, MUTED, "normal", "middle"), t(128 + 610 * 300 / 380, 380, "5분", 16, INK, "normal", "middle")]
 save("s3files-quiet.svg", 960, 400, T, D, b)
-b = [t(16, 32, "60초를 쉬어야 떠나는 파일", 20, INK, "bold"), t(16, 56, "막대: 고친 때, 동그라미: S3에 새 버전", 15, MUTED),
+b = [t(16, 32, "멈추고 60초 뒤 S3로 나가는 파일", 20, INK, "bold"), t(16, 56, "막대: 고친 때, 동그라미: S3에 새 버전", 15, MUTED),
      f'<path d="M{20 + 320 * 300 / 380:.1f} 96V384" stroke="{INK}" stroke-width="1.4" stroke-dasharray="5 5" opacity=".55"/>']
 for i, g in enumerate(GAPS):
     y = 88 + i * 64
     n, v, _ = rep(g)
     b += [box(180, y - 16, 170, 22, BG), t(16, y, f"{g}초마다", 16, INK, "bold"), t(344, y, f"{n}번 → 버전 {v}개", 16, (OK if v == n else NO)[0], "bold", "end")] + lane(20, y + 24, 320, g, 7)
 b += [t(20 + 320 * 300 / 380, 404, "5분", 15, INK, "normal", "middle"), t(20, 404, "0분", 15, MUTED)]
-save("s3files-quiet-mobile.svg", 360, 420, "60초를 쉬어야 떠나는 파일", D, b)
+save("s3files-quiet-mobile.svg", 360, 420, "멈추고 60초 뒤 S3로 나가는 파일", D, b)
 
 # ---- 5. 둘이 함께 고치면
 def conf(c):
@@ -180,9 +180,9 @@ c1, n1 = conf("folder-then-s3")
 (c2, n2), = S["pair"]["both"].items(); c2 = json.loads(c2)
 assert c1["folder_end"] == "S3" and c1["lost_found"] == ["폴더"] and c2["folder_end"] == "second" and c2["lost_found"] == [] and "first" not in c2["s3_history"] and n1 == n2 == 10
 T = "둘이 함께 고친 파일의 결말"
-D = ("폴더와 S3에서 같은 파일을 1분 안에 고치면 S3의 것이 남고 폴더의 것은 분실물 보관함(lost+found)으로 간다. 10번 중 10번. "
-     "폴더를 마운트한 서버 두 대가 2초 간격으로 고치면 나중 것만 남고 먼저 것은 폴더, S3의 옛 버전, 분실물 보관함 어디에도 없다. 10번 중 10번.")
-ROWS = [("폴더와 S3에서", "폴더에서 고침", "S3에서 고침", "S3의 것", "폴더의 것", "분실물 보관함", MID), ("서버 두 대의 폴더에서", "서버 1이 고침", "2초 뒤 서버 2가 고침", "서버 2의 것", "서버 1의 것", "어디에도 없음", NO)]
+D = ("폴더와 S3에서 같은 파일을 1분 안에 고치면 S3의 것이 남고 폴더의 것은 lost+found 폴더로 간다. 10번 중 10번. "
+     "폴더를 마운트한 서버 두 대가 2초 간격으로 고치면 나중 것만 남고 먼저 것은 폴더, S3의 옛 버전, lost+found 어디에도 없다. 10번 중 10번.")
+ROWS = [("폴더와 S3에서", "폴더에서 고침", "S3에서 고침", "S3의 것", "폴더의 것", "lost+found 폴더", MID), ("서버 두 대의 폴더에서", "서버 1이 고침", "2초 뒤 서버 2가 고침", "서버 2의 것", "서버 1의 것", "어디에도 없음", NO)]
 b = [t(28, 42, T, 22, INK, "bold"), t(28, 68, "왼쪽부터 고친 순서, 남은 것, 밀려난 것. 10번씩 모두 같은 결과", 16, MUTED)]
 for i, (h, a, a2, win, lose, where, c) in enumerate(ROWS):
     y = 88 + i * 168

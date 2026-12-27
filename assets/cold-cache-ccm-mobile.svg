@@ -2,7 +2,7 @@
 <text x="16.0" y="32.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">CCM이 켜졌을 때 오가는 것</text>
 <rect x="8.0" y="50.0" width="344.0" height="128.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <text x="20.0" y="78.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">라이터</text>
-<text x="340.0" y="78.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="end">단골을 외우는 점원</text>
+<text x="340.0" y="78.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="end">자주 쓴 페이지가 캐시에 있음</text>
 <rect x="20.0" y="92.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
 <rect x="47.0" y="92.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
 <rect x="74.0" y="92.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
@@ -35,7 +35,7 @@
 <text x="210.0" y="274.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="start">페이지의 주소</text>
 <rect x="8.0" y="314.0" width="344.0" height="128.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <text x="20.0" y="342.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">지정 리더</text>
-<text x="340.0" y="342.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="end">교대할 점원</text>
+<text x="340.0" y="342.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="end">다음 라이터</text>
 <rect x="20.0" y="356.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
 <rect x="47.0" y="356.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
 <rect x="74.0" y="356.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>

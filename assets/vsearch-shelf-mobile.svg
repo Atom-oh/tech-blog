@@ -1,259 +1,224 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1130" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>빨리 찾은 10권을 정답지로 채점하기</title><desc>1. 정답지: 모든 책을 펼쳐 비교해 진짜 가까운 10권을 고른다. 2. 빠른 검색: 일부만 펼쳐 비교해 10권을 받는다. 3. 채점: 받은 책을 정답지와 대조한다. 10권 중 9권이 맞으면 recall 90%다. 한 권은 놓쳤고 그 자리에 다른 책이 들어왔다.</desc><rect width="360" height="1130" rx="16" fill="#faf9f6"/>
-<text x="16.0" y="34.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">빨리 찾은 10권을 정답지로 채점하기</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1130" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>전부 비교한 답으로 채점하기</title><desc>점 하나가 벡터 하나인 원리 그림. 1. 정답: 질문과 저장한 벡터를 전부 비교해 가장 가까운 10개를 고른다. 2. 벡터 검색: 가까울 법한 구역의 벡터만 비교해 10개를 받는다. 3. 채점: 받은 10개를 정답과 대조한다. 10개 중 9개가 맞으면 recall 90%다. 살피지 않은 구역에 있던 하나를 놓쳤고 그 자리에 더 먼 벡터가 들어왔다.</desc><rect width="360" height="1130" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="34.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">전부 비교한 답으로 채점하기</text>
 <rect x="16.0" y="52.0" width="328.0" height="334.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <circle cx="42" cy="82" r="15" fill="#262724"/>
 <text x="42.0" y="88.0" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">1</text>
-<text x="66.0" y="89.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">정답지</text>
-<text x="32.0" y="120.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">모든 책을 펼쳐 비교</text>
-<rect x="35.0" y="144.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="51.2" y="138.8" width="14.2" height="35.2" rx="1.5" fill="#b9b4a5"/>
-<rect x="67.4" y="133.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="83.7" y="141.4" width="14.2" height="32.6" rx="1.5" fill="#b9b4a5"/>
-<rect x="99.9" y="136.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="116.1" y="144.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="132.3" y="138.8" width="14.2" height="35.2" rx="1.5" fill="#b9b4a5"/>
-<rect x="148.6" y="133.6" width="14.2" height="40.4" rx="1.5" fill="#2f5f51"/>
-<rect x="164.8" y="141.4" width="14.2" height="32.6" rx="1.5" fill="#b9b4a5"/>
-<rect x="181.0" y="136.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="197.2" y="144.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="213.4" y="138.8" width="14.2" height="35.2" rx="1.5" fill="#b9b4a5"/>
-<rect x="229.7" y="133.6" width="14.2" height="40.4" rx="1.5" fill="#2f5f51"/>
-<rect x="245.9" y="141.4" width="14.2" height="32.6" rx="1.5" fill="#b9b4a5"/>
-<rect x="262.1" y="136.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="278.3" y="144.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="294.6" y="138.8" width="14.2" height="35.2" rx="1.5" fill="#b9b4a5"/>
-<rect x="310.8" y="133.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="35.0" y="193.4" width="14.2" height="32.6" rx="1.5" fill="#2f5f51"/>
-<rect x="51.2" y="188.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="67.4" y="196.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="83.7" y="190.8" width="14.2" height="35.2" rx="1.5" fill="#b9b4a5"/>
-<rect x="99.9" y="185.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="116.1" y="193.4" width="14.2" height="32.6" rx="1.5" fill="#2f5f51"/>
-<rect x="132.3" y="188.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="148.6" y="196.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="164.8" y="190.8" width="14.2" height="35.2" rx="1.5" fill="#b9b4a5"/>
-<rect x="181.0" y="185.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="197.2" y="193.4" width="14.2" height="32.6" rx="1.5" fill="#b9b4a5"/>
-<rect x="213.4" y="188.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="229.7" y="196.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="245.9" y="190.8" width="14.2" height="35.2" rx="1.5" fill="#2f5f51"/>
-<rect x="262.1" y="185.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="278.3" y="193.4" width="14.2" height="32.6" rx="1.5" fill="#b9b4a5"/>
-<rect x="294.6" y="188.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="310.8" y="196.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="35.0" y="242.8" width="14.2" height="35.2" rx="1.5" fill="#2f5f51"/>
-<rect x="51.2" y="237.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="67.4" y="245.4" width="14.2" height="32.6" rx="1.5" fill="#b9b4a5"/>
-<rect x="83.7" y="240.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="99.9" y="248.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="116.1" y="242.8" width="14.2" height="35.2" rx="1.5" fill="#2f5f51"/>
-<rect x="132.3" y="237.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="148.6" y="245.4" width="14.2" height="32.6" rx="1.5" fill="#b9b4a5"/>
-<rect x="164.8" y="240.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="181.0" y="248.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="197.2" y="242.8" width="14.2" height="35.2" rx="1.5" fill="#b9b4a5"/>
-<rect x="213.4" y="237.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="229.7" y="245.4" width="14.2" height="32.6" rx="1.5" fill="#b9b4a5"/>
-<rect x="245.9" y="240.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="262.1" y="248.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="278.3" y="242.8" width="14.2" height="35.2" rx="1.5" fill="#b9b4a5"/>
-<rect x="294.6" y="237.6" width="14.2" height="40.4" rx="1.5" fill="#2f5f51"/>
-<rect x="310.8" y="245.4" width="14.2" height="32.6" rx="1.5" fill="#b9b4a5"/>
-<rect x="35.0" y="292.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="51.2" y="300.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="67.4" y="294.8" width="14.2" height="35.2" rx="1.5" fill="#b9b4a5"/>
-<rect x="83.7" y="289.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="99.9" y="297.4" width="14.2" height="32.6" rx="1.5" fill="#2f5f51"/>
-<rect x="116.1" y="292.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="132.3" y="300.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="148.6" y="294.8" width="14.2" height="35.2" rx="1.5" fill="#b9b4a5"/>
-<rect x="164.8" y="289.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="181.0" y="297.4" width="14.2" height="32.6" rx="1.5" fill="#b9b4a5"/>
-<rect x="197.2" y="292.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="213.4" y="300.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="229.7" y="294.8" width="14.2" height="35.2" rx="1.5" fill="#2f5f51"/>
-<rect x="245.9" y="289.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="262.1" y="297.4" width="14.2" height="32.6" rx="1.5" fill="#b9b4a5"/>
-<rect x="278.3" y="292.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="294.6" y="300.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="310.8" y="294.8" width="14.2" height="35.2" rx="1.5" fill="#b9b4a5"/>
-<rect x="30.0" y="174.0" width="300.0" height="4.0" rx="1" fill="#8c8472" stroke="none" stroke-width="2"/>
-<rect x="30.0" y="226.0" width="300.0" height="4.0" rx="1" fill="#8c8472" stroke="none" stroke-width="2"/>
-<rect x="30.0" y="278.0" width="300.0" height="4.0" rx="1" fill="#8c8472" stroke="none" stroke-width="2"/>
-<rect x="30.0" y="330.0" width="300.0" height="4.0" rx="1" fill="#8c8472" stroke="none" stroke-width="2"/>
-<text x="180.0" y="370.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">진짜 가까운 10권</text>
+<text x="66.0" y="89.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">정답</text>
+<text x="32.0" y="120.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">저장한 벡터를 전부 비교</text>
+<rect x="52.0" y="134.0" width="256.0" height="210.0" rx="6" fill="#ffffff" stroke="#d9d6cc" stroke-width="1.4"/>
+<circle cx="289.4" cy="325.9" r="4.5" fill="#b9b4a5"/>
+<circle cx="73.6" cy="158.5" r="4.5" fill="#b9b4a5"/>
+<circle cx="260.5" cy="284.8" r="4.5" fill="#b9b4a5"/>
+<circle cx="220.7" cy="201.8" r="7" fill="#2f5f51"/>
+<circle cx="205.4" cy="259.7" r="7" fill="#2f5f51"/>
+<circle cx="199.5" cy="172.7" r="4.5" fill="#b9b4a5"/>
+<circle cx="233.5" cy="335.0" r="4.5" fill="#b9b4a5"/>
+<circle cx="287.9" cy="247.6" r="4.5" fill="#b9b4a5"/>
+<circle cx="166.8" cy="194.0" r="7" fill="#2f5f51"/>
+<circle cx="151.2" cy="315.0" r="4.5" fill="#b9b4a5"/>
+<circle cx="186.2" cy="250.7" r="7" fill="#2f5f51"/>
+<circle cx="116.7" cy="146.6" r="4.5" fill="#b9b4a5"/>
+<circle cx="138.0" cy="168.5" r="4.5" fill="#b9b4a5"/>
+<circle cx="182.5" cy="335.7" r="4.5" fill="#b9b4a5"/>
+<circle cx="221.9" cy="177.3" r="4.5" fill="#b9b4a5"/>
+<circle cx="274.5" cy="296.6" r="4.5" fill="#b9b4a5"/>
+<circle cx="236.3" cy="317.9" r="4.5" fill="#b9b4a5"/>
+<circle cx="243.1" cy="295.2" r="4.5" fill="#b9b4a5"/>
+<circle cx="144.9" cy="332.3" r="4.5" fill="#b9b4a5"/>
+<circle cx="290.9" cy="173.3" r="4.5" fill="#b9b4a5"/>
+<circle cx="180.2" cy="303.3" r="4.5" fill="#b9b4a5"/>
+<circle cx="275.9" cy="231.4" r="4.5" fill="#b9b4a5"/>
+<circle cx="196.2" cy="320.5" r="4.5" fill="#b9b4a5"/>
+<circle cx="233.7" cy="236.4" r="4.5" fill="#b9b4a5"/>
+<circle cx="113.2" cy="205.0" r="4.5" fill="#b9b4a5"/>
+<circle cx="277.9" cy="194.0" r="4.5" fill="#b9b4a5"/>
+<circle cx="289.8" cy="279.0" r="4.5" fill="#b9b4a5"/>
+<circle cx="209.6" cy="156.6" r="4.5" fill="#b9b4a5"/>
+<circle cx="238.7" cy="153.4" r="4.5" fill="#b9b4a5"/>
+<circle cx="114.4" cy="311.8" r="4.5" fill="#b9b4a5"/>
+<circle cx="85.5" cy="243.3" r="4.5" fill="#b9b4a5"/>
+<circle cx="161.5" cy="281.1" r="7" fill="#2f5f51"/>
+<circle cx="67.6" cy="212.3" r="4.5" fill="#b9b4a5"/>
+<circle cx="101.3" cy="272.5" r="4.5" fill="#b9b4a5"/>
+<circle cx="79.9" cy="327.2" r="4.5" fill="#b9b4a5"/>
+<circle cx="66.1" cy="283.5" r="4.5" fill="#b9b4a5"/>
+<circle cx="65.1" cy="191.6" r="4.5" fill="#b9b4a5"/>
+<circle cx="255.2" cy="172.5" r="4.5" fill="#b9b4a5"/>
+<circle cx="152.5" cy="150.4" r="4.5" fill="#b9b4a5"/>
+<circle cx="207.7" cy="286.0" r="4.5" fill="#b9b4a5"/>
+<circle cx="87.1" cy="207.4" r="4.5" fill="#b9b4a5"/>
+<circle cx="67.4" cy="229.0" r="4.5" fill="#b9b4a5"/>
+<circle cx="200.4" cy="218.2" r="7" fill="#2f5f51"/>
+<circle cx="183.6" cy="169.9" r="4.5" fill="#b9b4a5"/>
+<circle cx="64.3" cy="250.2" r="4.5" fill="#b9b4a5"/>
+<circle cx="93.7" cy="153.0" r="4.5" fill="#b9b4a5"/>
+<circle cx="83.0" cy="265.2" r="4.5" fill="#b9b4a5"/>
+<circle cx="115.8" cy="228.3" r="7" fill="#2f5f51"/>
+<circle cx="120.2" cy="256.7" r="7" fill="#2f5f51"/>
+<circle cx="233.7" cy="188.7" r="4.5" fill="#b9b4a5"/>
+<circle cx="83.9" cy="177.3" r="4.5" fill="#b9b4a5"/>
+<circle cx="115.6" cy="184.2" r="4.5" fill="#b9b4a5"/>
+<circle cx="134.3" cy="266.5" r="7" fill="#2f5f51"/>
+<circle cx="252.6" cy="213.0" r="4.5" fill="#b9b4a5"/>
+<circle cx="296.0" cy="214.2" r="4.5" fill="#b9b4a5"/>
+<circle cx="79.3" cy="306.9" r="4.5" fill="#b9b4a5"/>
+<circle cx="213.8" cy="328.2" r="4.5" fill="#b9b4a5"/>
+<circle cx="145.8" cy="230.7" r="7" fill="#2f5f51"/>
+<circle cx="251.7" cy="194.2" r="4.5" fill="#b9b4a5"/>
+<circle cx="95.2" cy="222.9" r="4.5" fill="#b9b4a5"/>
+<path d="M170.0 223l9 9l-9 9l-9 -9z" fill="#262724"/>
+<text x="180.0" y="370.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">가장 가까운 10개</text>
 <rect x="16.0" y="396.0" width="328.0" height="334.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <circle cx="42" cy="426" r="15" fill="#262724"/>
 <text x="42.0" y="432.0" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">2</text>
-<text x="66.0" y="433.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">빠른 검색</text>
-<text x="32.0" y="464.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">일부만 펼쳐 비교</text>
-<rect x="35.0" y="488.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="51.2" y="482.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="67.4" y="477.6" width="14.2" height="40.4" rx="1.5" fill="#e7e3d8"/>
-<rect x="83.7" y="485.4" width="14.2" height="32.6" rx="1.5" fill="#b9b4a5"/>
-<rect x="99.9" y="480.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="116.1" y="488.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="132.3" y="482.8" width="14.2" height="35.2" rx="1.5" fill="#b9b4a5"/>
-<rect x="148.6" y="477.6" width="14.2" height="40.4" rx="1.5" fill="#2b5f8a"/>
-<rect x="164.8" y="485.4" width="14.2" height="32.6" rx="1.5" fill="#b9b4a5"/>
-<rect x="181.0" y="480.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="197.2" y="488.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="213.4" y="482.8" width="14.2" height="35.2" rx="1.5" fill="#b9b4a5"/>
-<rect x="229.7" y="477.6" width="14.2" height="40.4" rx="1.5" fill="#2b5f8a"/>
-<rect x="245.9" y="485.4" width="14.2" height="32.6" rx="1.5" fill="#b9b4a5"/>
-<rect x="262.1" y="480.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="278.3" y="488.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="294.6" y="482.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="310.8" y="477.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="35.0" y="537.4" width="14.2" height="32.6" rx="1.5" fill="#2b5f8a"/>
-<rect x="51.2" y="532.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="67.4" y="540.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="83.7" y="534.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="99.9" y="529.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="116.1" y="537.4" width="14.2" height="32.6" rx="1.5" fill="#2b5f8a"/>
-<rect x="132.3" y="532.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="148.6" y="540.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="164.8" y="534.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="181.0" y="529.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="197.2" y="537.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="213.4" y="532.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="229.7" y="540.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="245.9" y="534.8" width="14.2" height="35.2" rx="1.5" fill="#2b5f8a"/>
-<rect x="262.1" y="529.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="278.3" y="537.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="294.6" y="532.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="310.8" y="540.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="35.0" y="586.8" width="14.2" height="35.2" rx="1.5" fill="#2b5f8a"/>
-<rect x="51.2" y="581.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="67.4" y="589.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="83.7" y="584.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="99.9" y="592.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="116.1" y="586.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="132.3" y="581.6" width="14.2" height="40.4" rx="1.5" fill="#e7e3d8"/>
-<rect x="148.6" y="589.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="164.8" y="584.2" width="14.2" height="37.8" rx="1.5" fill="#2b5f8a"/>
-<rect x="181.0" y="592.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="197.2" y="586.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="213.4" y="581.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="229.7" y="589.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="245.9" y="584.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="262.1" y="592.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="278.3" y="586.8" width="14.2" height="35.2" rx="1.5" fill="#b9b4a5"/>
-<rect x="294.6" y="581.6" width="14.2" height="40.4" rx="1.5" fill="#2b5f8a"/>
-<rect x="310.8" y="589.4" width="14.2" height="32.6" rx="1.5" fill="#b9b4a5"/>
-<rect x="35.0" y="636.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="51.2" y="644.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="67.4" y="638.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="83.7" y="633.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="99.9" y="641.4" width="14.2" height="32.6" rx="1.5" fill="#2b5f8a"/>
-<rect x="116.1" y="636.2" width="14.2" height="37.8" rx="1.5" fill="#b9b4a5"/>
-<rect x="132.3" y="644.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="148.6" y="638.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="164.8" y="633.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="181.0" y="641.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="197.2" y="636.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="213.4" y="644.0" width="14.2" height="30.0" rx="1.5" fill="#b9b4a5"/>
-<rect x="229.7" y="638.8" width="14.2" height="35.2" rx="1.5" fill="#2b5f8a"/>
-<rect x="245.9" y="633.6" width="14.2" height="40.4" rx="1.5" fill="#b9b4a5"/>
-<rect x="262.1" y="641.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="278.3" y="636.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="294.6" y="644.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="310.8" y="638.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="30.0" y="518.0" width="300.0" height="4.0" rx="1" fill="#8c8472" stroke="none" stroke-width="2"/>
-<rect x="30.0" y="570.0" width="300.0" height="4.0" rx="1" fill="#8c8472" stroke="none" stroke-width="2"/>
-<rect x="30.0" y="622.0" width="300.0" height="4.0" rx="1" fill="#8c8472" stroke="none" stroke-width="2"/>
-<rect x="30.0" y="674.0" width="300.0" height="4.0" rx="1" fill="#8c8472" stroke="none" stroke-width="2"/>
-<text x="180.0" y="714.0" font-size="17" fill="#2b5f8a" font-weight="bold" text-anchor="middle">받은 10권</text>
+<text x="66.0" y="433.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">벡터 검색</text>
+<text x="32.0" y="464.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">가까울 법한 구역만 비교</text>
+<rect x="52.0" y="478.0" width="256.0" height="210.0" rx="6" fill="#ffffff" stroke="#d9d6cc" stroke-width="1.4"/>
+<rect x="52.0" y="548.0" width="64.0" height="70.0" rx="0" fill="#dbe7f1" stroke="#b7cde0" stroke-width="1"/>
+<rect x="116.0" y="478.0" width="64.0" height="70.0" rx="0" fill="#dbe7f1" stroke="#b7cde0" stroke-width="1"/>
+<rect x="116.0" y="548.0" width="64.0" height="70.0" rx="0" fill="#dbe7f1" stroke="#b7cde0" stroke-width="1"/>
+<rect x="116.0" y="618.0" width="64.0" height="70.0" rx="0" fill="#dbe7f1" stroke="#b7cde0" stroke-width="1"/>
+<rect x="180.0" y="548.0" width="64.0" height="70.0" rx="0" fill="#dbe7f1" stroke="#b7cde0" stroke-width="1"/>
+<circle cx="289.4" cy="669.9" r="4.5" fill="#dedacd"/>
+<circle cx="73.6" cy="502.5" r="4.5" fill="#dedacd"/>
+<circle cx="260.5" cy="628.8" r="4.5" fill="#dedacd"/>
+<circle cx="220.7" cy="545.8" r="4.5" fill="#dedacd"/>
+<circle cx="205.4" cy="603.7" r="7" fill="#2b5f8a"/>
+<circle cx="199.5" cy="516.7" r="4.5" fill="#dedacd"/>
+<circle cx="233.5" cy="679.0" r="4.5" fill="#dedacd"/>
+<circle cx="287.9" cy="591.6" r="4.5" fill="#dedacd"/>
+<circle cx="166.8" cy="538.0" r="7" fill="#2b5f8a"/>
+<circle cx="151.2" cy="659.0" r="4.5" fill="#8f8a7c"/>
+<circle cx="186.2" cy="594.7" r="7" fill="#2b5f8a"/>
+<circle cx="116.7" cy="490.6" r="4.5" fill="#8f8a7c"/>
+<circle cx="138.0" cy="512.5" r="4.5" fill="#8f8a7c"/>
+<circle cx="182.5" cy="679.7" r="4.5" fill="#dedacd"/>
+<circle cx="221.9" cy="521.3" r="4.5" fill="#dedacd"/>
+<circle cx="274.5" cy="640.6" r="4.5" fill="#dedacd"/>
+<circle cx="236.3" cy="661.9" r="4.5" fill="#dedacd"/>
+<circle cx="243.1" cy="639.2" r="4.5" fill="#dedacd"/>
+<circle cx="144.9" cy="676.3" r="4.5" fill="#8f8a7c"/>
+<circle cx="290.9" cy="517.3" r="4.5" fill="#dedacd"/>
+<circle cx="180.2" cy="647.3" r="4.5" fill="#dedacd"/>
+<circle cx="275.9" cy="575.4" r="4.5" fill="#dedacd"/>
+<circle cx="196.2" cy="664.5" r="4.5" fill="#dedacd"/>
+<circle cx="233.7" cy="580.4" r="4.5" fill="#8f8a7c"/>
+<circle cx="113.2" cy="549.0" r="7" fill="#2b5f8a"/>
+<circle cx="277.9" cy="538.0" r="4.5" fill="#dedacd"/>
+<circle cx="289.8" cy="623.0" r="4.5" fill="#dedacd"/>
+<circle cx="209.6" cy="500.6" r="4.5" fill="#dedacd"/>
+<circle cx="238.7" cy="497.4" r="4.5" fill="#dedacd"/>
+<circle cx="114.4" cy="655.8" r="4.5" fill="#dedacd"/>
+<circle cx="85.5" cy="587.3" r="4.5" fill="#8f8a7c"/>
+<circle cx="161.5" cy="625.1" r="7" fill="#2b5f8a"/>
+<circle cx="67.6" cy="556.3" r="4.5" fill="#8f8a7c"/>
+<circle cx="101.3" cy="616.5" r="4.5" fill="#8f8a7c"/>
+<circle cx="79.9" cy="671.2" r="4.5" fill="#dedacd"/>
+<circle cx="66.1" cy="627.5" r="4.5" fill="#dedacd"/>
+<circle cx="65.1" cy="535.6" r="4.5" fill="#dedacd"/>
+<circle cx="255.2" cy="516.5" r="4.5" fill="#dedacd"/>
+<circle cx="152.5" cy="494.4" r="4.5" fill="#8f8a7c"/>
+<circle cx="207.7" cy="630.0" r="4.5" fill="#dedacd"/>
+<circle cx="87.1" cy="551.4" r="4.5" fill="#8f8a7c"/>
+<circle cx="67.4" cy="573.0" r="4.5" fill="#8f8a7c"/>
+<circle cx="200.4" cy="562.2" r="7" fill="#2b5f8a"/>
+<circle cx="183.6" cy="513.9" r="4.5" fill="#dedacd"/>
+<circle cx="64.3" cy="594.2" r="4.5" fill="#8f8a7c"/>
+<circle cx="93.7" cy="497.0" r="4.5" fill="#dedacd"/>
+<circle cx="83.0" cy="609.2" r="4.5" fill="#8f8a7c"/>
+<circle cx="115.8" cy="572.3" r="7" fill="#2b5f8a"/>
+<circle cx="120.2" cy="600.7" r="7" fill="#2b5f8a"/>
+<circle cx="233.7" cy="532.7" r="4.5" fill="#dedacd"/>
+<circle cx="83.9" cy="521.3" r="4.5" fill="#dedacd"/>
+<circle cx="115.6" cy="528.2" r="4.5" fill="#dedacd"/>
+<circle cx="134.3" cy="610.5" r="7" fill="#2b5f8a"/>
+<circle cx="252.6" cy="557.0" r="4.5" fill="#dedacd"/>
+<circle cx="296.0" cy="558.2" r="4.5" fill="#dedacd"/>
+<circle cx="79.3" cy="650.9" r="4.5" fill="#dedacd"/>
+<circle cx="213.8" cy="672.2" r="4.5" fill="#dedacd"/>
+<circle cx="145.8" cy="574.7" r="7" fill="#2b5f8a"/>
+<circle cx="251.7" cy="538.2" r="4.5" fill="#dedacd"/>
+<circle cx="95.2" cy="566.9" r="4.5" fill="#8f8a7c"/>
+<path d="M170.0 567l9 9l-9 9l-9 -9z" fill="#262724"/>
+<text x="180.0" y="714.0" font-size="17" fill="#2b5f8a" font-weight="bold" text-anchor="middle">받은 10개</text>
 <rect x="16.0" y="740.0" width="328.0" height="334.0" rx="12" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <circle cx="42" cy="770" r="15" fill="#262724"/>
 <text x="42.0" y="776.0" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">3</text>
 <text x="66.0" y="777.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">채점</text>
-<text x="32.0" y="808.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">받은 책을 정답지와 대조</text>
-<rect x="35.0" y="832.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="51.2" y="826.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="67.4" y="821.6" width="14.2" height="40.4" rx="1.5" fill="#e7e3d8"/>
-<rect x="83.7" y="829.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="99.9" y="824.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="116.1" y="832.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="132.3" y="826.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="148.6" y="821.6" width="14.2" height="40.4" rx="1.5" fill="#2f5f51"/>
-<rect x="164.8" y="829.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="181.0" y="824.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="197.2" y="832.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="213.4" y="826.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="229.7" y="821.6" width="14.2" height="40.4" rx="1.5" fill="#2f5f51"/>
-<rect x="245.9" y="829.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="262.1" y="824.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="278.3" y="832.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="294.6" y="826.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="310.8" y="821.6" width="14.2" height="40.4" rx="1.5" fill="#e7e3d8"/>
-<rect x="35.0" y="881.4" width="14.2" height="32.6" rx="1.5" fill="#2f5f51"/>
-<rect x="51.2" y="876.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="67.4" y="884.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="83.7" y="878.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="99.9" y="873.6" width="14.2" height="40.4" rx="1.5" fill="#e7e3d8"/>
-<rect x="116.1" y="881.4" width="14.2" height="32.6" rx="1.5" fill="#2f5f51"/>
-<rect x="132.3" y="876.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="148.6" y="884.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="164.8" y="878.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="181.0" y="873.6" width="14.2" height="40.4" rx="1.5" fill="#e7e3d8"/>
-<rect x="197.2" y="881.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="213.4" y="876.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="229.7" y="884.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="245.9" y="878.8" width="14.2" height="35.2" rx="1.5" fill="#2f5f51"/>
-<rect x="262.1" y="873.6" width="14.2" height="40.4" rx="1.5" fill="#e7e3d8"/>
-<rect x="278.3" y="881.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="294.6" y="876.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="310.8" y="884.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="35.0" y="930.8" width="14.2" height="35.2" rx="1.5" fill="#2f5f51"/>
-<rect x="51.2" y="925.6" width="14.2" height="40.4" rx="1.5" fill="#e7e3d8"/>
-<rect x="67.4" y="933.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="83.7" y="928.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="99.9" y="936.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="116.1" y="930.8" width="14.2" height="35.2" rx="1.5" fill="#fdf3ee" stroke="#a03c1c" stroke-width="2" stroke-dasharray="4 3"/>
-<rect x="132.3" y="925.6" width="14.2" height="40.4" rx="1.5" fill="#e7e3d8"/>
-<rect x="148.6" y="933.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="164.8" y="928.2" width="14.2" height="37.8" rx="1.5" fill="#a03c1c"/>
-<path d="M166.8 943.1l10.2 8m0 -8l-10.2 8" stroke="#fff" stroke-width="2.2"/>
-<rect x="181.0" y="936.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="197.2" y="930.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="213.4" y="925.6" width="14.2" height="40.4" rx="1.5" fill="#e7e3d8"/>
-<rect x="229.7" y="933.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="245.9" y="928.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="262.1" y="936.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="278.3" y="930.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="294.6" y="925.6" width="14.2" height="40.4" rx="1.5" fill="#2f5f51"/>
-<rect x="310.8" y="933.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="35.0" y="980.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="51.2" y="988.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="67.4" y="982.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="83.7" y="977.6" width="14.2" height="40.4" rx="1.5" fill="#e7e3d8"/>
-<rect x="99.9" y="985.4" width="14.2" height="32.6" rx="1.5" fill="#2f5f51"/>
-<rect x="116.1" y="980.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="132.3" y="988.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="148.6" y="982.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="164.8" y="977.6" width="14.2" height="40.4" rx="1.5" fill="#e7e3d8"/>
-<rect x="181.0" y="985.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="197.2" y="980.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="213.4" y="988.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="229.7" y="982.8" width="14.2" height="35.2" rx="1.5" fill="#2f5f51"/>
-<rect x="245.9" y="977.6" width="14.2" height="40.4" rx="1.5" fill="#e7e3d8"/>
-<rect x="262.1" y="985.4" width="14.2" height="32.6" rx="1.5" fill="#e7e3d8"/>
-<rect x="278.3" y="980.2" width="14.2" height="37.8" rx="1.5" fill="#e7e3d8"/>
-<rect x="294.6" y="988.0" width="14.2" height="30.0" rx="1.5" fill="#e7e3d8"/>
-<rect x="310.8" y="982.8" width="14.2" height="35.2" rx="1.5" fill="#e7e3d8"/>
-<rect x="30.0" y="862.0" width="300.0" height="4.0" rx="1" fill="#8c8472" stroke="none" stroke-width="2"/>
-<rect x="30.0" y="914.0" width="300.0" height="4.0" rx="1" fill="#8c8472" stroke="none" stroke-width="2"/>
-<rect x="30.0" y="966.0" width="300.0" height="4.0" rx="1" fill="#8c8472" stroke="none" stroke-width="2"/>
-<rect x="30.0" y="1018.0" width="300.0" height="4.0" rx="1" fill="#8c8472" stroke="none" stroke-width="2"/>
-<text x="180.0" y="1058.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">10권 중 9권 = recall 90%</text>
-<rect x="24.0" y="1096.0" width="14.0" height="18.0" rx="2" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="32.0" y="808.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">받은 10개를 정답과 대조</text>
+<rect x="52.0" y="822.0" width="256.0" height="210.0" rx="6" fill="#ffffff" stroke="#d9d6cc" stroke-width="1.4"/>
+<circle cx="289.4" cy="1013.9" r="4.5" fill="#dedacd"/>
+<circle cx="73.6" cy="846.5" r="4.5" fill="#dedacd"/>
+<circle cx="260.5" cy="972.8" r="4.5" fill="#dedacd"/>
+<circle cx="220.7" cy="889.8" r="7" fill="#fdf3ee" stroke="#a03c1c" stroke-width="2.4" stroke-dasharray="4 3"/>
+<circle cx="205.4" cy="947.7" r="7" fill="#2f5f51"/>
+<circle cx="199.5" cy="860.7" r="4.5" fill="#dedacd"/>
+<circle cx="233.5" cy="1023.0" r="4.5" fill="#dedacd"/>
+<circle cx="287.9" cy="935.6" r="4.5" fill="#dedacd"/>
+<circle cx="166.8" cy="882.0" r="7" fill="#2f5f51"/>
+<circle cx="151.2" cy="1003.0" r="4.5" fill="#dedacd"/>
+<circle cx="186.2" cy="938.7" r="7" fill="#2f5f51"/>
+<circle cx="116.7" cy="834.6" r="4.5" fill="#dedacd"/>
+<circle cx="138.0" cy="856.5" r="4.5" fill="#dedacd"/>
+<circle cx="182.5" cy="1023.7" r="4.5" fill="#dedacd"/>
+<circle cx="221.9" cy="865.3" r="4.5" fill="#dedacd"/>
+<circle cx="274.5" cy="984.6" r="4.5" fill="#dedacd"/>
+<circle cx="236.3" cy="1005.9" r="4.5" fill="#dedacd"/>
+<circle cx="243.1" cy="983.2" r="4.5" fill="#dedacd"/>
+<circle cx="144.9" cy="1020.3" r="4.5" fill="#dedacd"/>
+<circle cx="290.9" cy="861.3" r="4.5" fill="#dedacd"/>
+<circle cx="180.2" cy="991.3" r="4.5" fill="#dedacd"/>
+<circle cx="275.9" cy="919.4" r="4.5" fill="#dedacd"/>
+<circle cx="196.2" cy="1008.5" r="4.5" fill="#dedacd"/>
+<circle cx="233.7" cy="924.4" r="4.5" fill="#dedacd"/>
+<circle cx="113.2" cy="893.0" r="7" fill="#a03c1c"/>
+<path d="M110.2 890.0l6 6m0 -6l-6 6" stroke="#fff" stroke-width="2"/>
+<circle cx="277.9" cy="882.0" r="4.5" fill="#dedacd"/>
+<circle cx="289.8" cy="967.0" r="4.5" fill="#dedacd"/>
+<circle cx="209.6" cy="844.6" r="4.5" fill="#dedacd"/>
+<circle cx="238.7" cy="841.4" r="4.5" fill="#dedacd"/>
+<circle cx="114.4" cy="999.8" r="4.5" fill="#dedacd"/>
+<circle cx="85.5" cy="931.3" r="4.5" fill="#dedacd"/>
+<circle cx="161.5" cy="969.1" r="7" fill="#2f5f51"/>
+<circle cx="67.6" cy="900.3" r="4.5" fill="#dedacd"/>
+<circle cx="101.3" cy="960.5" r="4.5" fill="#dedacd"/>
+<circle cx="79.9" cy="1015.2" r="4.5" fill="#dedacd"/>
+<circle cx="66.1" cy="971.5" r="4.5" fill="#dedacd"/>
+<circle cx="65.1" cy="879.6" r="4.5" fill="#dedacd"/>
+<circle cx="255.2" cy="860.5" r="4.5" fill="#dedacd"/>
+<circle cx="152.5" cy="838.4" r="4.5" fill="#dedacd"/>
+<circle cx="207.7" cy="974.0" r="4.5" fill="#dedacd"/>
+<circle cx="87.1" cy="895.4" r="4.5" fill="#dedacd"/>
+<circle cx="67.4" cy="917.0" r="4.5" fill="#dedacd"/>
+<circle cx="200.4" cy="906.2" r="7" fill="#2f5f51"/>
+<circle cx="183.6" cy="857.9" r="4.5" fill="#dedacd"/>
+<circle cx="64.3" cy="938.2" r="4.5" fill="#dedacd"/>
+<circle cx="93.7" cy="841.0" r="4.5" fill="#dedacd"/>
+<circle cx="83.0" cy="953.2" r="4.5" fill="#dedacd"/>
+<circle cx="115.8" cy="916.3" r="7" fill="#2f5f51"/>
+<circle cx="120.2" cy="944.7" r="7" fill="#2f5f51"/>
+<circle cx="233.7" cy="876.7" r="4.5" fill="#dedacd"/>
+<circle cx="83.9" cy="865.3" r="4.5" fill="#dedacd"/>
+<circle cx="115.6" cy="872.2" r="4.5" fill="#dedacd"/>
+<circle cx="134.3" cy="954.5" r="7" fill="#2f5f51"/>
+<circle cx="252.6" cy="901.0" r="4.5" fill="#dedacd"/>
+<circle cx="296.0" cy="902.2" r="4.5" fill="#dedacd"/>
+<circle cx="79.3" cy="994.9" r="4.5" fill="#dedacd"/>
+<circle cx="213.8" cy="1016.2" r="4.5" fill="#dedacd"/>
+<circle cx="145.8" cy="918.7" r="7" fill="#2f5f51"/>
+<circle cx="251.7" cy="882.2" r="4.5" fill="#dedacd"/>
+<circle cx="95.2" cy="910.9" r="4.5" fill="#dedacd"/>
+<path d="M170.0 911l9 9l-9 9l-9 -9z" fill="#262724"/>
+<text x="180.0" y="1058.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">10개 중 9개 = recall 90%</text>
+<path d="M31 1096l9 9l-9 9l-9 -9z" fill="#262724"/>
+<text x="45.0" y="1111.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">질문</text>
+<circle cx="97" cy="1105" r="7" fill="#2f5f51"/>
 
-<text x="45.0" y="1111.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">맞힌 책</text>
-<rect x="124.0" y="1096.0" width="14.0" height="18.0" rx="2" fill="#a03c1c" stroke="none" stroke-width="2"/>
-<path d="M126.5 1101l9 8m0 -8l-9 8" stroke="#fff" stroke-width="2.2"/>
-<text x="145.0" y="1111.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">틀린 책</text>
-<rect x="224" y="1096" width="14" height="18" rx="2" fill="#fdf3ee" stroke="#a03c1c" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="111.0" y="1111.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">맞힘</text>
+<circle cx="169" cy="1105" r="7" fill="#a03c1c"/>
+<path d="M166 1102l6 6m0 -6l-6 6" stroke="#fff" stroke-width="2"/>
+<text x="183.0" y="1111.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">틀림</text>
+<circle cx="241" cy="1105" r="7" fill="#fdf3ee" stroke="#a03c1c" stroke-width="2.4" stroke-dasharray="4 3"/>
 
-<text x="245.0" y="1111.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">놓친 책</text>
+<text x="255.0" y="1111.0" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">놓침</text>
 </svg>

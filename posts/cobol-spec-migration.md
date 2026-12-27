@@ -9,7 +9,7 @@ tags: ai, cobol, mainframe, testing, reinvent
 
 # AI에게 옛 COBOL을 옮기게 할 때, 요구사항 문서의 효과와 확인 방법
 
-<p class="lead">할머니의 요리법을 다른 나라 말로 옮긴다고 합시다. 쪽지의 "물 두 대접"을 바로 옮길 수도 있고, 대접이 얼마나 큰지부터 적어 두고 옮길 수도 있습니다. 오래된 프로그램을 AI로 새 언어에 옮길 때도 같은 갈림길이 있습니다. <strong>요구사항 문서를 먼저 쓰게 하면 정말 더 정확할까요?</strong> 작은 COBOL 프로그램을 여러 번 옮기게 하고, 원본과 출력을 한 바이트씩 견줬습니다.</p>
+<p class="lead">COBOL의 <code>PIC 9</code>는 부호 없는 한 자리 숫자 칸입니다. 0에서 1을 빼서 넣으면 -1이 아니라 1이 남습니다. Java의 <code>int</code>로 그대로 옮기면 사라지는 규칙입니다. AI에게 코드를 바로 옮기게 할 수도 있고, 이런 규칙을 요구사항 문서로 먼저 쓰게 할 수도 있습니다. <strong>문서를 먼저 쓰게 하면 정말 더 정확할까요?</strong> 392줄짜리 COBOL 프로그램을 여러 번 옮기게 하고, 원본과 출력을 한 바이트씩 견줬습니다.</p>
 
 <div class="callout"><strong>먼저 결론</strong>이 실험에서는 요구사항 문서를 먼저 쓴 쪽이 더 정확하다는 차이가 <b>보이지 않았습니다</b>. 까다로운 입력 28건 중 원본과 같은 건수는 바로 옮기면 평균 23.4건, 문서를 먼저 쓰면 24.5건이었고, 열 번씩으로는 우연과 가릴 수 없는 차이입니다. 같은 AI에게 더 오래 생각하게 한 쪽이 훨씬 크게 움직였습니다. 평범한 입력은 두 방법 모두 200건이 전부 맞아서, <b>평범한 입력만 시험했다면 다 된 줄 알았을 것</b>입니다. 문서에 틀리게 적힌 규칙은 틀린 채로 코드가 됐습니다. 그래서 확인은 문서나 코드를 읽는 일이 아니라 <b>원본과 새 프로그램에 같은 입력을 넣고 출력을 견주는 일</b>이어야 합니다. 내 프로그램에 써 볼 순서와 스크립트는 <a href="#try">8장</a>에 있습니다.</div>
 
@@ -17,7 +17,7 @@ tags: ai, cobol, mainframe, testing, reinvent
 
 **목차**
 
-1. [물 두 대접](#why)
+1. [칸의 규칙과 요구사항 문서](#why)
 2. [정답을 정하는 방법](#setup)
 3. [원본에 숨은 규칙](#rules)
 4. [결과: 문서가 있을 때와 없을 때](#result)
@@ -30,14 +30,14 @@ tags: ai, cobol, mainframe, testing, reinvent
 
 </nav>
 
-<h2 id="why">1. 물 두 대접</h2>
+<h2 id="why">1. 칸의 규칙과 요구사항 문서</h2>
 
 <figure class="diagram" id="fig-recipe">
   <a href="/assets/cobol-spec-recipe.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/cobol-spec-recipe-mobile.svg" width="360" height="434">
-    <img class="cobol-spec-figure" src="/assets/cobol-spec-recipe.svg" width="960" height="374" loading="lazy" alt="할머니의 쪽지에 물 두 대접이라고 적혀 있다. 바로 옮기면 물 두 그릇이 된다. 까닭을 먼저 적으면 대접은 할머니의 국그릇이고 한 대접이 600밀리리터라서 물 1.2리터가 된다. 까닭을 잘못 적으면 틀린 채로 옮겨진다. 어느 쪽이든 맛이 같은지는 끓여서 먹어 봐야 안다.">
+    <img class="cobol-spec-figure" src="/assets/cobol-spec-recipe.svg" width="960" height="374" loading="lazy" alt="COBOL의 WS-WD-CNT는 PIC 9, 곧 부호 없는 한 자리 칸이다. 0에서 1을 뺀 값을 넣을 때 옮긴 코드의 값은 세 갈래로 갈린다. 개념도이고 잰 결과가 아니다. int 뺄셈으로 그대로 옮겨 부호 규칙을 놓치면 -1이 된다. 부호가 사라진다는 규칙을 문서에 맞게 적고 옮기면 1이 된다. mod 10으로 돌아간다고 잘못 적고 옮기면 9가 된다. 원본의 값은 1이고, 어느 쪽인지는 원본과 출력을 비교해야 안다.">
   </picture></a>
-  <figcaption>까닭을 먼저 적으면 더 정확해질 수 있지만, 까닭을 잘못 적으면 틀린 채로 옮겨집니다. 어느 쪽인지는 먹어 봐야 압니다. <a href="/assets/cobol-spec-recipe.svg">데스크톱 그림 확대</a> · <a href="/assets/cobol-spec-recipe-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>갈래를 설명하는 개념도이고 잰 결과가 아닙니다. 규칙을 먼저 적으면 더 정확해질 수 있지만, 잘못 적으면 틀린 채로 옮겨집니다. 어느 쪽인지는 원본과 출력을 비교해야 압니다. 세 값이 나오는 까닭은 3장과 5장에 있습니다. <a href="/assets/cobol-spec-recipe.svg">데스크톱 그림 확대</a> · <a href="/assets/cobol-spec-recipe-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 COBOL은 1959년에 설계를 시작한 프로그래밍 언어입니다. 은행과 보험사의 큰 컴퓨터(메인프레임)에서 지금도 돌아가지만, 쓴 사람은 대개 떠났고 설명서는 없거나 낡았습니다. 그래서 요즘은 AI에게 읽히고 Java 같은 언어로 옮기게 합니다.
@@ -60,7 +60,7 @@ COBOL은 1959년에 설계를 시작한 프로그래밍 언어입니다. 은행�
 <figure class="diagram" id="fig-setup">
   <a href="/assets/cobol-spec-setup.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/cobol-spec-setup-mobile.svg" width="360" height="638">
-    <img class="cobol-spec-figure" src="/assets/cobol-spec-setup.svg" width="960" height="410" loading="lazy" alt="숨겨 둔 입력 48건을 원본 COBOL과 AI가 옮긴 Java에 똑같이 넣고, 나온 파일을 한 바이트씩 견준다. AI 에이전트의 방에는 원본 코드와 연습용 입력 한 건만 있고 숨겨 둔 입력과 정답은 없다.">
+    <img class="cobol-spec-figure" src="/assets/cobol-spec-setup.svg" width="960" height="410" loading="lazy" alt="숨겨 둔 입력 48건을 원본 COBOL과 AI가 옮긴 Java에 똑같이 넣고, 나온 파일을 한 바이트씩 견준다. AI 에이전트의 작업 폴더에는 원본 코드와 연습용 입력 한 건만 있고 숨겨 둔 입력과 정답은 없다.">
   </picture></a>
   <figcaption>AI는 원본 코드와 연습용 입력 한 건만 봅니다. 채점용 입력과 정답은 AI가 볼 수 있는 곳에 두지 않았습니다. <a href="/assets/cobol-spec-setup.svg">데스크톱 그림 확대</a> · <a href="/assets/cobol-spec-setup-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -316,7 +316,7 @@ diff -r cases/boundary ~/cobol-lab/cases/boundary && echo same
 
 **나중에 덧붙인 분석.** 틀린 까닭의 분류, "재검토"의 첫 차례 채점, low와 medium의 비교, "문서만 보고"와 "문서 먼저"의 비교는 측정 뒤에 더한 것입니다.
 
-**숨긴 입력.** 채점용 입력은 AI가 볼 수 있는 파일 시스템에 아예 두지 않았고, 70회의 도구 사용 기록을 검사해 폴더 밖을 읽은 흔적이 없음을 확인했습니다. 시험 삼아 폴더 밖에 둔 파일은 이 도구의 기본 자동 모드가 읽어 버렸습니다. 그래서 바깥에 bubblewrap이라는 울타리를 하나 더 쳤습니다.
+**숨긴 입력.** 채점용 입력은 AI가 볼 수 있는 파일 시스템에 아예 두지 않았고, 70회의 도구 사용 기록을 검사해 폴더 밖을 읽은 흔적이 없음을 확인했습니다. 시험 삼아 폴더 밖에 둔 파일은 이 도구의 기본 자동 모드가 읽어 버렸습니다. 그래서 리눅스 샌드박스 도구인 bubblewrap으로 에이전트가 볼 수 있는 파일 시스템을 한 번 더 제한했습니다.
 
 **비용.** 실제로 청구된 돈은 0원입니다. 이미 내고 있던 구독의 포함량으로 돌렸고 추가 과금은 꺼 뒀습니다. 쓴 토큰을 [공개된 API 단가](https://ai.google.dev/gemini-api/docs/pricing)로 환산하면 약 22달러이고, 이 가운데 문서 판정에 쓴 약 4달러는 기록이 없어 추정한 값입니다. 같은 날 확인한 단가(100만 토큰당 Gemini는 입력 1.50, 출력 7.50, 캐시 0.075달러, 연습 실행 1회에 쓴 Claude Sonnet 5.5는 2, 10, 0.10달러)를 썼고, 도중에 끈 연습 실행 1회와 짧은 확인 호출은 빠져 있습니다. "바로" 한 번은 약 0.16달러, "문서 먼저" 한 번은 약 0.24달러어치였습니다. AWS 자원은 만들지 않았습니다.
 

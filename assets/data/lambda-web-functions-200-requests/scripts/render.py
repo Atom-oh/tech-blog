@@ -49,38 +49,30 @@ def between(d, digits=0, scale=1):
     return lo if lo == hi else f'{lo}~{hi}'
 
 
-# ---- 1. 식당 비유
-def cook(x, y, c):
-    return [f'<circle cx="{x}" cy="{y}" r="11" fill="{WHITE}" stroke="{c}" stroke-width="2.4"/>', f'<path d="M{x - 11} {y - 9}q-3 -15 11 -14q14 -1 11 14z" fill="{WHITE}" stroke="{c}" stroke-width="2.4"/>',
-            f'<path d="M{x - 15} {y + 34}q0 -21 15 -21t15 21z" fill="{c}"/>']
-
-
-def pot(x, y, c):
-    return [f'<path d="M{x - 13} {y}h26v10q0 6 -6 6h-14q-6 0 -6 -6z" fill="{c}"/><path d="M{x - 17} {y + 4}h4M{x + 13} {y + 4}h4M{x - 14} {y - 4}h28" stroke="{c}" stroke-width="3"/>']
-
-
-def kitchen(x, y, w, tone, title, note, solo):
+# ---- 1. 요청과 실행 환경
+def lanes(x, y, w, tone, title, note, solo):
     c, b = tone
     out = [box(x, y, w, 196, b, c), t(x + w / 2, y + 30, title, 17, c, 'bold', 'middle')]
-    step = w / 7
-    for i in range(6):
-        px = x + step * (i + 1)
-        out += pot(px, y + 122, c)
-        if solo:
-            out += cook(px, y + 74, c)
+    x0, full = x + 20, w - 40
     if not solo:
-        out += cook(x + w / 2, y + 66, c)
-        out += [f'<path d="M{x + step} {y + 112}H{x + step * 6}" stroke="{c}" stroke-width="2" stroke-dasharray="4 5"/>']
-    return out + [t(x + w / 2, y + 164, note[0], 15.5, INK, 'bold', 'middle'), t(x + w / 2, y + 185, note[1], 14.5, MUTED, 'normal', 'middle')]
+        out += [box(x0 - 6, y + 42, full + 12, 104, WHITE, c, 6)]
+    for i in range(6):
+        yy, cpu = y + 45 + i * 17, full * .06
+        at = x0 + 4 + (0 if solo else i * cpu)      # 한 환경에서는 CPU 실행이 겹치지 않게 차례로 놓는다
+        wait = full * .52
+        if solo:
+            out += [box(x0 - 6, yy - 2, full + 12, 15, WHITE, c, 4, 1.6)]
+        out += [box(at, yy + 1, cpu, 9, c, rx=1), box(at + cpu, yy + 3.5, wait, 4, '#b9b7ae', rx=1), box(at + cpu + wait, yy + 1, cpu, 9, c, rx=1)]
+    return out + [t(x + w / 2, y + 168, note[0], 15.5, INK, 'bold', 'middle'), t(x + w / 2, y + 187, note[1], 14.5, MUTED, 'normal', 'middle')]
 
 
-T = '손님 6명, 요리사는 몇 명?'
-D = '왼쪽은 이벤트 함수다. 손님마다 요리사 한 명이 붙어 냄비 6개에 요리사 6명이 있고, 물이 끓기를 기다리는 동안에도 다른 냄비를 보지 않는다. 오른쪽은 Web Function이다. 요리사 한 명이 냄비 6개를 함께 보며, 한 냄비가 끓기를 기다리는 동안 다른 냄비를 살핀다.'
-A = ('이벤트 함수', ('냄비 6개에 요리사 6명', '끓는 동안 서서 기다린다'))
-B = ('Web Function', ('냄비 6개에 요리사 1명', '끓는 동안 다른 냄비를 본다'))
-SUB = '손님 = 요청, 요리사 = 실행 환경'
-save('webfn-kitchen.svg', 960, 300, T, D, head(T, SUB, False) + kitchen(28, 88, 440, RED, *A, True) + kitchen(492, 88, 440, GREEN, *B, False))
-save('webfn-kitchen-mobile.svg', 360, 490, T, D, head(T, SUB, True) + kitchen(8, 72, 344, RED, *A, True) + kitchen(8, 280, 344, GREEN, *B, False))
+T = '요청 6개를 받는 실행 환경'
+D = '요청 6개를 처리하는 개념도다. 요청마다 짧은 CPU 실행, 긴 응답 대기, 짧은 CPU 실행이 이어진다. 왼쪽 이벤트 함수는 실행 환경 6개가 요청을 하나씩 맡고, 대기하는 동안에도 다른 요청을 받지 않는다. 오른쪽 Web Function은 실행 환경 1개가 요청 6개를 함께 받고, 한 요청이 대기하는 동안 다른 요청의 CPU 실행을 처리한다.'
+A = ('이벤트 함수', ('요청 6개에 환경 6개', '대기 중에도 다른 요청을 받지 않음'))
+B = ('Web Function', ('요청 6개에 환경 1개', '대기하는 동안 다른 요청을 처리'))
+SUB = '흰 칸 = 환경, 진한 막대 = CPU, 회색 선 = 대기'
+save('webfn-kitchen.svg', 960, 300, T, D, head(T, SUB, False) + lanes(28, 88, 440, RED, *A, True) + lanes(492, 88, 440, GREEN, *B, False))
+save('webfn-kitchen-mobile.svg', 360, 490, T, D, head(T, SUB, True) + lanes(8, 72, 344, RED, *A, True) + lanes(8, 280, 344, GREEN, *B, False))
 
 
 # ---- 2. 200개를 받은 환경 수

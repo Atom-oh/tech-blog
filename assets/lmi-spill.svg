@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 482" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>자리가 없다는 답(429)을 받았을 때</title><desc>요청은 Managed Instances로 먼저 간다. 429를 받으면 잠깐 쉬고 다시 시도하고, 그래도 자리가 없으면 일반 Lambda로 넘긴다. 측정: 다시 시도만: 한 번에 40.9%, 재시도 28.8%, 실패 30.3%, p50 216ms, p99 464ms. 바로 넘기기: 한 번에 68.7%, 넘김 31.3%, p50 216ms, p99 233ms. 다시 시도 뒤 넘기기: 한 번에 41.7%, 재시도 28.3%, 넘김 30.0%, p50 284ms, p99 496ms. 일반 Lambda만: 일반 100.0%, p50 215ms, p99 229ms.</desc><rect width="960" height="482" rx="16" fill="#faf9f6"/>
 <text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">자리가 없다는 답(429)을 받았을 때</text>
-<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">먼저 빌린 서버에 물어보고, 자리가 없을 때만 탈 때마다 내는 쪽으로</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">먼저 Managed Instances를 부르고, 429가 오면 일반 Lambda로</text>
 <rect x="28.0" y="92.0" width="120.0" height="76.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
 <text x="88.0" y="135.9" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">요청</text>
 <path d="M148 130L182 130" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M190 130l-10 -6v12z" fill="#5f615a"/>

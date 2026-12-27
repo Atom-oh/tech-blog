@@ -5,7 +5,7 @@
 ## 내 답변만 검사하려면
 
 ```bash
-pip install 'boto3>=1.45.8'
+pip install 'boto3>=1.45.8'                             # Python 3.10 이상(3.12.13에서 확인)
 python scripts/grounding.py manual.txt reply.txt              # 문장마다 근거 대조(Claude Opus 5.5, 서울)
 python scripts/grounding.py manual.txt reply.txt --code-only  # 메뉴와 숫자만. AWS를 부르지 않음
 ```

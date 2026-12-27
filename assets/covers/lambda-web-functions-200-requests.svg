@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
-  <title>요리사 한 명이 김이 나는 냄비 네 개를 함께 보고 있는 그림</title>
+  <title>실행 환경 하나가 대기 시간이 겹친 요청 네 개를 함께 처리하는 그림</title>
   <defs>
     <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
       <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
@@ -8,24 +8,8 @@
   <rect x="-500" y="-300" width="1320" height="900" fill="#e4eadb"/>
   <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
   <g stroke="#433425" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-    <!-- cook -->
-    <path d="M112 176q0 -52 48 -52t48 52z" fill="#fffdf4"/>
-    <circle cx="160" cy="96" r="28" fill="#f3dccb"/>
-    <path d="M132 82q-14 -40 14 -40q14 -18 28 0q28 0 14 40z" fill="#fffdf4"/>
-    <path d="M150 96v4M170 96v4M152 110q8 6 16 0"/>
-    <path d="M160 132v30" stroke="#2f5f51"/>
-    <!-- stove -->
-    <path d="M22 236h276v40H22z" fill="#9fb5a6"/>
-    <path d="M56 256h8M122 256h8M190 256h8M256 256h8" stroke-width="8"/>
-    <!-- pots -->
-    <g fill="#c65f3b">
-      <path d="M34 196h52v32q0 8 -8 8H42q-8 0 -8 -8z"/>
-      <path d="M100 196h52v32q0 8 -8 8h-36q-8 0 -8 -8z"/>
-      <path d="M168 196h52v32q0 8 -8 8h-36q-8 0 -8 -8z"/>
-      <path d="M234 196h52v32q0 8 -8 8h-36q-8 0 -8 -8z"/>
-    </g>
-    <path d="M28 196h64M94 196h64M162 196h64M228 196h64" stroke-width="6"/>
-    <!-- steam -->
-    <path d="M60 180q-8 -9 0 -18t0 -18M260 180q-8 -9 0 -18t0 -18" stroke="#7f8d83"/>
+    <rect x="66" y="58" width="226" height="186" rx="12" fill="#fffdf4"/>
+    <path d="M102 98h96" stroke="#b9b7ae" stroke-width="6"/><rect x="88" y="88" width="22" height="20" rx="3" fill="#b44824"/><rect x="182" y="88" width="22" height="20" rx="3" fill="#b44824"/><path d="M124 136h96" stroke="#b9b7ae" stroke-width="6"/><rect x="110" y="126" width="22" height="20" rx="3" fill="#b44824"/><rect x="204" y="126" width="22" height="20" rx="3" fill="#b44824"/><path d="M146 174h96" stroke="#b9b7ae" stroke-width="6"/><rect x="132" y="164" width="22" height="20" rx="3" fill="#b44824"/><rect x="226" y="164" width="22" height="20" rx="3" fill="#b44824"/><path d="M168 212h96" stroke="#b9b7ae" stroke-width="6"/><rect x="154" y="202" width="22" height="20" rx="3" fill="#b44824"/><rect x="248" y="202" width="22" height="20" rx="3" fill="#b44824"/>
+    <path d="M18 98h32M18 136h32M18 174h32M18 212h32M42 90l8 8-8 8M42 128l8 8-8 8M42 166l8 8-8 8M42 204l8 8-8 8" stroke="#4f8a76" stroke-width="5"/>
   </g>
 </svg>

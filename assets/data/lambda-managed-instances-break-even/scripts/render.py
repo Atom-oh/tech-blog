@@ -72,7 +72,7 @@ def save(name, w, h, title, desc, body):
 
 
 # ---- 1. 두 요금이 만나는 곳
-T1 = "바쁠수록 일반 Lambda의 요금은 오르고, 빌린 서버의 요금은 그대로"
+T1 = "바쁠수록 일반 Lambda의 요금은 오르고, 인스턴스 요금은 그대로"
 D1 = (f"가로축은 평균 동시 실행 수, 세로축은 한 시간 요금이다. Managed Instances 3대는 바쁘든 한가하든 시간당 {FLEET:.2f}달러다. "
       f"일반 Lambda 2,048 MB는 동시 실행 하나마다 {PER[2048]:.3f}달러씩 올라 {CROSS[2048]:.1f}개에서 만난다. 512 MB로 충분한 일은 {CROSS[512]:.1f}개에서야 만난다. 공개 가격으로 계산했고 요청 요금은 같아서 뺐다.")
 
@@ -86,16 +86,16 @@ def lines(x0, y0, w, h, s, mobile):
     for m, c in ((2048, RED), (512, GOLD)):
         b += [line(X(CROSS[m]), Y(FLEET), X(CROSS[m]), y0 + h, c, 2, "5 5"), dot(X(CROSS[m]), Y(FLEET), 8, WHITE, c), dot(X(CROSS[m]), Y(FLEET), 4.5, c)]
     if mobile:
-        b += [t(X(8.7), Y(.70), "일반 2,048 MB", 14.5, RED, "bold"), t(X(6.6), Y(.42), "빌린 서버 3대", 14.5, GREEN, "bold"), t(X(9.2), Y(.105), "일반 512 MB", 14.5, GOLD, "bold")]
+        b += [t(X(8.7), Y(.70), "일반 2,048 MB", 14.5, RED, "bold"), t(X(6.6), Y(.42), "인스턴스 3대", 14.5, GREEN, "bold"), t(X(9.2), Y(.105), "일반 512 MB", 14.5, GOLD, "bold")]
     else:
-        b += [t(X(8.2), Y(.72), "일반 Lambda 2,048 MB: 탈 때마다 내는 요금", 17, RED, "bold"), t(X(5.2), Y(.42), "Managed Instances 3대: 빌린 값", 17, GREEN, "bold"), t(X(8.6), Y(.13), "일반 Lambda 512 MB", 17, GOLD, "bold")]
+        b += [t(X(8.2), Y(.72), "일반 Lambda 2,048 MB: 실행 시간만큼 내는 요금", 17, RED, "bold"), t(X(5.2), Y(.42), "Managed Instances 3대: 떠 있는 시간의 요금", 17, GREEN, "bold"), t(X(8.6), Y(.13), "일반 Lambda 512 MB", 17, GOLD, "bold")]
     b += [t(X(CROSS[2048]) + 7, y0 + h - 10, f"{CROSS[2048]:.1f}개", s + 2, RED, "bold"), t(X(CROSS[512]) + 7, y0 + h - 10, f"{CROSS[512]:.1f}개", s + 2, GOLD, "bold")]
     return b
 
 
 b = [t(28, 42, T1, 22, INK, "bold"), t(28, 68, "한 시간 요금. 세로 점선이 손익분기", 16, MUTED)] + lines(84, 92, 840, 320, 15, False) + [t(504, 460, "평균 동시 실행 수(지금 이 순간 평균 몇 개가 실행 중인가)", 16, INK, "bold", "middle")]
 save("lmi-lines.svg", 960, 484, T1, D1, b)
-b = [t(16, 32, "빌린 서버의 요금은 그대로", 20, INK, "bold"), t(16, 56, "한 시간 요금. 점선이 손익분기", 15, MUTED)] + lines(50, 76, 294, 300, 14, True) + [t(180, 424, "평균 동시 실행 수", 15.5, INK, "bold", "middle")]
+b = [t(16, 32, "인스턴스 요금은 그대로", 20, INK, "bold"), t(16, 56, "한 시간 요금. 점선이 손익분기", 15, MUTED)] + lines(50, 76, 294, 300, 14, True) + [t(180, 424, "평균 동시 실행 수", 15.5, INK, "bold", "middle")]
 save("lmi-lines-mobile.svg", 360, 442, T1, D1, b)
 
 # ---- 2. 사용률의 분모
@@ -242,7 +242,7 @@ def stack(p, x, y, w, h, s):
     return b
 
 
-b = [t(28, 42, T5, 22, INK, "bold"), t(28, 68, "먼저 빌린 서버에 물어보고, 자리가 없을 때만 탈 때마다 내는 쪽으로", 16, MUTED)]
+b = [t(28, 42, T5, 22, INK, "bold"), t(28, 68, "먼저 Managed Instances를 부르고, 429가 오면 일반 Lambda로", 16, MUTED)]
 b += card(28, 92, 120, 76, "gray", "요청") + [arrow(148, 130, 190, 130)] + card(194, 92, 230, 76, "ok", "Managed Instances", ("자리 48개",)) + [arrow(424, 130, 510, 130, RED), t(466, 118, "429", 16, RED, "bold", "middle")]
 b += card(514, 92, 176, 76, "mid", "다시 시도", ("0~100 ms 쉬고 3번",)) + [arrow(690, 130, 752, 130, RED), t(720, 118, "429", 16, RED, "bold", "middle")] + card(756, 92, 176, 76, "mid", "일반 Lambda", ("넘친 것만",))
 b += [t(300, 208, "요청을 누가 처리했나", 15.5, MUTED), t(932, 208, "p50 / p99 (ms)", 15.5, MUTED, "normal", "end")]
