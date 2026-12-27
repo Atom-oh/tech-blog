@@ -233,7 +233,7 @@ ECH(Encrypted Client Hello)는 진짜 이름을 암호화하고, 평문 SNI에�
   <figcaption>5장의 오탐은 대부분 2단계의 로그에서 미리 찾을 수 있습니다. <a href="/assets/sniegress-order.svg">데스크톱 그림 확대</a> · <a href="/assets/sniegress-order-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-아래 절차를 도메인 목록 하나로 `example.com`과 S3를 허용한 방화벽에서 실행했습니다. 그 뒤 예외 범위 보존과 되돌리기를 더해 다듬은 아래 명령은, 방화벽에 붙이지 않은 정책과 규칙 그룹으로 다시 확인했습니다. Classic 정책, strict order 기준이고 `jq`와 **최신 AWS CLI**가 필요합니다.
+아래 절차를 도메인 목록 하나로 `example.com`과 S3를 허용한 방화벽에서 실행했습니다. 그 뒤 검증 범위 보존과 되돌리기를 더해 다듬은 아래 명령은, 방화벽에 붙이지 않은 정책과 규칙 그룹으로 다시 확인했습니다. Classic 정책, strict order 기준이고 `jq`와 **최신 AWS CLI**가 필요합니다.
 
 <div class="callout bad"><strong>옛 AWS CLI로 정책을 수정하지 마세요</strong>2.35.11은 이 설정을 모릅니다. 2.44.8에서 확인했습니다. <code>update-firewall-policy</code>는 정책 전체를 덮어쓰므로, 설정을 모르는 도구로 읽어서 다시 쓰면 켜 둔 검증이 사라질 수 있습니다. Terraform 같은 도구도 지원하는 버전인지 먼저 확인하세요.</div>
 
@@ -336,7 +336,7 @@ set_validation ALERT '{BypassDestinationValidationIPRanges: [
   {AddressDefinition: "203.0.113.10/32"}]}'
 ```
 
-넣은 값은 다음 `set_validation`에서도 남고, 같은 항목을 다시 넣으면 목록 전체가 바뀝니다. 뺄 목적지는 `[]`로 비우면 되지만, `SourceIPRanges`를 `[]`로 비우면 검증이 꺼집니다. 두 항목은 정책 검증에만 해당하고, 이름별 규칙은 이 범위와 상관없이 검사합니다.
+넣은 값은 다음 `set_validation`에서도 남고, 같은 항목을 다시 넣으면 목록 전체가 바뀝니다. 뺄 목적지는 `[]`로 비우면 되지만, `SourceIPRanges`를 `[]`로 비우면 검증이 꺼집니다. 기본값으로 되돌리려면 정책에서 그 항목 자체를 지워야 합니다. 두 항목은 정책 검증에만 해당하고, 이름별 규칙은 이 범위와 상관없이 검사합니다.
 
 <div class="callout warn"><strong>3단계로 가기 전에 지표 하나</strong>CloudWatch의 <code>DnsAzUnavailableFlows</code>가 0인지 보세요. 0이 아니면 이 기능을 지원하지 않는 가용 영역입니다. 그곳에서는 정책이 ALERT여도 이름별 규칙이 <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/route53-resolved-ip-validation-troubleshooting.html">트래픽을 버린다고</a> 문서는 적습니다. 이 실험에서는 0이었습니다.</div>
 
@@ -443,7 +443,7 @@ Resolved IP Validation은 AWS 발표자가 소개했습니다. IP가 조회됐�
 |---|---|
 | 직접 잰 것 | 위조와 정상 연결의 결과(경우마다 10~30번), 켜기 전 조회 15개, 다른 리졸버 50번, 다른 가용 영역, CNAME, ECH(각 10번, 조회 상태를 바꿔 3회), 조회 직후 연결(S3 200번, 조회된 적 없는 IP 200개), 3시간 동안의 재연결, 7장의 명령 |
 | 로그와 대조 | 대조한 연결 7,926건 중 7,886건을 방화벽 로그에서 찾았고 판정이 모두 맞았습니다. 나머지 40건은 ECH 도구가 출발 포트를 남기지 않아 대조하지 못했습니다 |
-| 문서로만 확인한 것 | 조회 기록을 여러 VPC가 함께 쓴다는 것, Transit Gateway 연결 방식, 24시간 관찰, 지원하지 않는 가용 영역의 동작, 기록이 만료된 뒤의 동작 |
+| 문서로만 확인한 것 | 조회 기록을 여러 VPC가 함께 쓴다는 것, Transit Gateway 연결 방식, 24시간 관찰, 지원하지 않는 가용 영역의 동작, 기록이 만료된 뒤의 동작, 검증 범위 두 항목이 실제 연결에 미치는 효과(설정이 저장되는 것만 확인) |
 | 추정한 것 | flow 로그가 늦은 까닭(연결의 유휴 시간과 전달 지연), 설정을 바꾼 직후 어긋난 까닭(여러 장비에 차례로 반영), 비용 |
 | 확인하지 못한 것 | 조회 기록이 사라지는 때와 `CONTINUE`가 아닌 설정, 엔진이 다시 시작될 때의 기존 연결, DoH, 운영 트래픽의 오탐 비율, 중앙 집중 구성, IPv6와 QUIC, Next Generation 정책, 다른 리전, 실제 악성 코드 |
 
