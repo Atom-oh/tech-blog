@@ -118,7 +118,7 @@ for turn in range(4):
 
 예외가 하나 있었습니다. **자동 발견을 켜기 전부터 있던 자원 3개는 켠 지 22분이 지나서야 한꺼번에 나타났습니다.** 켠 직후 목록이 비어 있다고 "에이전트가 없다"고 결론 내리면 안 됩니다. 한 번 켜서 본 값이라 다른 계정에서는 다를 수 있습니다. 시간은 모두 조회할 때마다 10초를 쉬며 쟀습니다. 그래서 실제 간격은 조회에 걸린 시간만큼 10초보다 조금 더 깁니다.
 
-"없음"이 "아직 안 보임"은 아닌지도 확인했습니다. 다른 주소로 부른 검색 도우미와 외부 모델 사용은 부른 뒤 30분 넘게(1,809~2,189초) 기다려도 `Converse` 기록에 나타나지 않았습니다. `Converse`로 한정해 말하는 것은 이 대기 시간을 잰 [스크립트](/assets/data/ai-agent-inventory/scripts/rounds.py)가 조회한 이름이 그것 하나였기 때문입니다. 그래서 마지막 호출에서 1시간 넘게 지난 10:06(UTC)의 [대조 결과](/assets/data/ai-agent-inventory/measured/article-find-before.txt)도 확인했습니다. `Converse`, `ConverseStream`, `InvokeModel`, `InvokeModelWithResponseStream`을 모두 읽었는데 두 함수(`re-09-mantle`, `re-09-outside`)는 없었습니다. 보인 것은 모두 2분 안에 나왔으니, 늦은 것이 아니라 남지 않는 것으로 봤습니다. 외부 모델 사용은 코드 안의 가짜 모델이라 남을 호출이 처음부터 없습니다. 의미가 있는 것은 검색 도우미 쪽입니다.
+"없음"이 "아직 안 보임"은 아닌지도 확인했습니다. 다른 주소로 부른 검색 도우미와 외부 모델 사용은 부른 뒤 30분 넘게(1,809~2,189초) 기다려도 `Converse` 기록에 나타나지 않았습니다. 이 대기 시간을 잰 [스크립트](/assets/data/ai-agent-inventory/scripts/rounds.py)는 `Converse`만 조회했습니다. 마지막 호출에서 1시간 넘게 지난 10:06(UTC)의 [대조 결과](/assets/data/ai-agent-inventory/measured/article-find-before.txt)는 `Converse`, `ConverseStream`, `InvokeModel`, `InvokeModelWithResponseStream`을 모두 읽었는데, 여기에도 두 함수(`re-09-mantle`, `re-09-outside`)는 없었습니다. 다만 네 가지는 모두 `bedrock-runtime` 호출의 이름입니다. `bedrock-mantle`로 부른 검색 도우미가 기본 기록에 남지 않는다는 판단은 이 조회가 아니라, 그 호출이 데이터 이벤트라는 [문서](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-cloudtrail-mantle.html)에 근거합니다. 다른 이름으로 남았는지는 조회하지 않았습니다. 외부 모델 사용은 코드 안의 가짜 모델이라 남을 호출이 처음부터 없습니다.
 
 ### 묶는 기준에 따라 달라지는 답
 
@@ -165,7 +165,7 @@ AgentCore Runtime에는 `function`처럼 바로 적힌 칸이 없어서 스크�
 if e["eventName"] == "AssumeRole" and e["userIdentity"].get("invokedBy") == "bedrock-agentcore.amazonaws.com":
     issued.add((role, e["requestParameters"]["roleSessionName"], e["eventTime"]))
 …
-rows = compare(attach(callers, runtimes, issued), records, by_hand)   # 모은 issued를 넘김
+rows = compare(attach(callers, runtimes, issued), records, by_hand); … # 모은 issued를 넘김
 …
 def attach(callers, runtimes, runtime_sessions):                       # issued를 이 이름으로 받음
 …
@@ -404,10 +404,10 @@ ValidationException: The agent runtime endpoint is not available for invocation.
 | 직접 잰 것 | 13개를 두 목록이 보는지(호출 기록은 11개를 3회), 나타나고 사라지는 시간(5회), 호출 기록의 지연(7개 대상, 3회), 레코드에 책임자가 있는지, 세션 멈추기와 격리(각 3회) |
 | 한 번만 본 것 | 나중에 만든 감사 도우미와 도구 서버가 호출 기록에 있는지, 자동 발견을 켜기 전부터 있던 자원이 나타나는 시간, 책임자를 필수로 정하고 채우기, 직접 등록하기 |
 | 대역으로 본 것 | AWS 밖의 모델을 쓰는 에이전트. 실제로 밖에 부르지 않고 코드 안의 가짜 모델이 답함. 서버의 cron은 서버 대신 제 작업 컴퓨터에서 역할을 빌려 부름 |
-| 문서와 발표로만 확인한 것 | `LookupEvents`의 초당 호출 한도, EKS 라벨, Lambda 멈추기, 격리가 모두에게 적용되는 시간, Continuum for agents(프리뷰) |
+| 문서와 발표로만 확인한 것 | `LookupEvents`의 초당 호출 한도, EKS 라벨, Lambda 멈추기, `bedrock-mantle` 호출이 기본 기록에 남지 않는 것, 격리가 모두에게 적용되는 시간, Continuum for agents(프리뷰) |
 | 추정한 것 | 비용, 호출 10만 건을 조회할 때 쉬는 시간 |
 | 제 판단 | 6장의 순서, 7장의 "찾는 방법" |
-| 확인하지 못한 것 | 여러 계정을 묶은 조직 범위의 자동 발견, 자원이 수백 개일 때의 시간, 데이터 이벤트를 켰을 때의 결과, 다른 클라우드 |
+| 확인하지 못한 것 | 여러 계정을 묶은 조직 범위의 자동 발견, 자원이 수백 개일 때의 시간, 데이터 이벤트를 켰을 때의 결과, `bedrock-mantle` 호출이 네 가지 이름이 아닌 이름으로 기본 기록에 남는지, 다른 클라우드 |
 
 도쿄에서 잰 이유는 Agent Registry의 [지원 리전](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html)에 서울이 없기 때문입니다. 호출 기록 대조는 서울에서도 같은 방법으로 할 수 있지만 시험은 도쿄에서만 했습니다. 에이전트의 모델은 Amazon Nova 2 Lite와 gpt-oss-20b이고, AWS CLI 2.44.8과 boto3 1.45.8을 썼습니다. 오래된 CLI에는 `agent-registry-control` 명령이 없습니다.
 
