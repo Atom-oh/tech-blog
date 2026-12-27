@@ -1,0 +1,51 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 18 * * *"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install "moto[dynamodb]==5.*" "openapi-spec-validator==0.7.*"
+      - run: python3 -m unittest discover -s tests -v
+      - run: openapi-spec-validator openapi.yaml
+      - name: Stop on breaking API changes
+        if: github.event_name == 'pull_request'
+        run: |
+          git show origin/${{ github.base_ref }}:openapi.yaml > /tmp/base.yaml
+          docker run --rm -v /tmp:/base -v "$PWD:/new" tufin/oasdiff breaking /base/base.yaml /new/openapi.yaml --fail-on ERR
+  change-set:                  # reviewed code on main only; pull requests never reach AWS
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    needs: test
+    environment: staging-plan  # main only; the role can create change sets for orders-staging and nothing else
+    permissions: { contents: read, id-token: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sam build
+      - uses: aws-actions/configure-aws-credentials@v4
+        with: { role-to-assume: "${{ vars.PLAN_ROLE }}", aws-region: ap-northeast-2 }
+      - name: Print the change set
+        run: sam deploy --stack-name orders-staging --no-execute-changeset --no-fail-on-empty-changeset --resolve-s3 --capabilities CAPABILITY_IAM
+  drift:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    environment: production-drift  # main only; a separate role that can only detect drift
+    permissions: { id-token: write }
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with: { role-to-assume: "${{ vars.DRIFT_ROLE }}", aws-region: ap-northeast-2 }
+      - name: Check drift
+        run: |
+          id=$(aws cloudformation detect-stack-drift --stack-name orders-production --query StackDriftDetectionId --output text)
+          until s=$(aws cloudformation describe-stack-drift-detection-status --stack-drift-detection-id "$id"); [ "$(jq -r .DetectionStatus <<<"$s")" != DETECTION_IN_PROGRESS ]; do sleep 10; done
+          [ "$(jq -r .StackDriftStatus <<<"$s")" = IN_SYNC ]

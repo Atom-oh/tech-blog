@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 684" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>등급은 점수가 아니라 High의 종류와 개수</title><desc>심각도: BLOCKER(High)는 열기 전에 반드시 해결, 등급을 바꿈. RISK-SAFETY(High)는 사고로 이어질 수 있음, 등급을 바꿈. RISK-QUALITY(Medium)는 일을 잘 못하게 함, 등급과 무관. INFO(Low)는 설계 참고, 등급과 무관. 등급: BLOCKER가 0, RISK-SAFETY가 0이면 Agent-Ready. BLOCKER가 0, RISK-SAFETY가 1~2이면 Pilot-Ready. BLOCKER가 0, RISK-SAFETY가 3 이상이면 Pilot-Ready (Safety Concerns). BLOCKER가 1~2이면 Remediation Required. BLOCKER가 3 이상이면 Not Agent-Integrable.</desc><rect width="360" height="684" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">등급은 High의 종류와 개수</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">Medium과 Low는 등급과 무관</text>
+<rect x="8.0" y="70.0" width="344.0" height="52.0" rx="9" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="20.0" y="92.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">BLOCKER (High)</text>
+<text x="20.0" y="113.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">열기 전에 반드시 해결</text>
+<text x="340.0" y="102.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="end">등급을 바꿈</text>
+<rect x="8.0" y="130.0" width="344.0" height="52.0" rx="9" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="20.0" y="152.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">RISK-SAFETY (High)</text>
+<text x="20.0" y="173.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">사고로 이어질 수 있음</text>
+<text x="340.0" y="162.0" font-size="15" fill="#a03c1c" font-weight="bold" text-anchor="end">등급을 바꿈</text>
+<rect x="8.0" y="190.0" width="344.0" height="52.0" rx="9" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="20.0" y="212.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="start">RISK-QUALITY (Medium)</text>
+<text x="20.0" y="233.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">일을 잘 못하게 함</text>
+<text x="340.0" y="222.0" font-size="15" fill="#7a5a00" font-weight="bold" text-anchor="end">등급과 무관</text>
+<rect x="8.0" y="250.0" width="344.0" height="52.0" rx="9" fill="#e1e9f2" stroke="#3d5a80" stroke-width="2"/>
+<text x="20.0" y="272.0" font-size="16" fill="#3d5a80" font-weight="bold" text-anchor="start">INFO (Low)</text>
+<text x="20.0" y="293.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">설계 참고</text>
+<text x="340.0" y="282.0" font-size="15" fill="#3d5a80" font-weight="bold" text-anchor="end">등급과 무관</text>
+<text x="16.0" y="334.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">개수로 정하는 등급</text>
+<rect x="8.0" y="346.0" width="344.0" height="59.0" rx="9" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<text x="20.0" y="371.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="start">Agent-Ready</text>
+<text x="20.0" y="393.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">BLOCKER 0, RISK-SAFETY 0</text>
+<rect x="8.0" y="412.0" width="344.0" height="59.0" rx="9" fill="#e1e9f2" stroke="none" stroke-width="2"/>
+<text x="20.0" y="437.0" font-size="16" fill="#3d5a80" font-weight="bold" text-anchor="start">Pilot-Ready</text>
+<text x="20.0" y="459.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">BLOCKER 0, RISK-SAFETY 1~2</text>
+<rect x="8.0" y="478.0" width="344.0" height="59.0" rx="9" fill="#f7edcf" stroke="none" stroke-width="2"/>
+<text x="20.0" y="503.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="start">Pilot-Ready (Safety Concerns)</text>
+<text x="20.0" y="525.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">BLOCKER 0, RISK-SAFETY 3 이상</text>
+<rect x="8.0" y="544.0" width="344.0" height="59.0" rx="9" fill="#f6e7de" stroke="none" stroke-width="2"/>
+<text x="20.0" y="569.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">Remediation Required</text>
+<text x="20.0" y="591.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">BLOCKER 1~2</text>
+<rect x="8.0" y="610.0" width="344.0" height="59.0" rx="9" fill="#f6e7de" stroke="none" stroke-width="2"/>
+<text x="20.0" y="635.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">Not Agent-Integrable</text>
+<text x="20.0" y="657.0" font-size="14.5" fill="#262724" font-weight="normal" text-anchor="start">BLOCKER 3 이상</text>
+</svg>

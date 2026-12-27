@@ -1,0 +1,8 @@
+<PATH>
+Source "shop" added (local, shop)
+Found 1 repos
+  shop/orders-api                                                
+Cloning shop::orders-api for agentic readiness assessment...
+Analyzing orders-api with AWS/agentic-readiness-analysis...
+Still analyzing orders-api... (2m elapsed)
+Still analyzing orders-api... (7m elapsed)

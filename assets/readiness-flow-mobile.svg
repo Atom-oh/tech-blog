@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 544" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>검사 한 번에 일어나는 일</title><desc>내 컴퓨터의 컨테이너 안에서 atx ct의 에이전트가 저장소 폴더를 읽고, 테스트와 작은 확인 코드를 실행한다. 읽은 코드를 AWS Transform으로 보내 모델의 판단을 받는다. 43개 질문의 결과가 보고서(JSON, Markdown, HTML)로 폴더에 남고, 심각도를 세어 등급이 나온다. 계정에는 소스, 저장소, 분석, 지적 기록이 생긴다.</desc><rect width="360" height="544" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">검사 한 번에 일어나는 일</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">작업은 내 컴퓨터, 모델 추론은 AWS</text>
+<rect x="8.0" y="72.0" width="344.0" height="210.0" rx="9" fill="#f1efe9" stroke="#b9b6aa" stroke-width="2"/>
+<text x="22.0" y="98.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">내 컴퓨터의 컨테이너</text>
+<rect x="18.0" y="110.0" width="150.0" height="76.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="93.0" y="142.7" font-size="16" fill="#55574f" font-weight="bold" text-anchor="middle">저장소 폴더</text>
+<text x="93.0" y="164.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">코드, 문서</text>
+<path d="M168 148L180 148" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M188 148l-10 -6v12z" fill="#5f615a"/>
+<rect x="192.0" y="110.0" width="150.0" height="76.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="267.0" y="142.7" font-size="16" fill="#55574f" font-weight="bold" text-anchor="middle">atx ct 에이전트</text>
+<text x="267.0" y="164.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">읽고 실행</text>
+<rect x="18.0" y="206.0" width="324.0" height="66.0" rx="9" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="233.7" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">보고서</text>
+<text x="180.0" y="255.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">질문 43개의 결과와 근거 줄</text>
+<path d="M267 186L267 196" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M267 204l-6 -10h12z" fill="#5f615a"/>
+<path d="M120 282L120 318" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M120 326l-6 -10h12z" fill="#5f615a"/>
+<path d="M240 326L240 292" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M240 284l-6 10h12z" fill="#5f615a"/>
+<text x="110.0" y="310.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="end">코드</text>
+<text x="252.0" y="310.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="start">할 일</text>
+<rect x="8.0" y="328.0" width="344.0" height="204.0" rx="9" fill="#f1efe9" stroke="#b9b6aa" stroke-width="2"/>
+<text x="22.0" y="354.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">AWS Transform (서울)</text>
+<rect x="18.0" y="366.0" width="324.0" height="66.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="180.0" y="393.7" font-size="16" fill="#55574f" font-weight="bold" text-anchor="middle">모델 추론</text>
+<text x="180.0" y="415.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">받은 코드로 다음 할 일과 답을 정함</text>
+<path d="M180 432L180 442" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M180 450l-6 -10h12z" fill="#5f615a"/>
+<rect x="18.0" y="454.0" width="324.0" height="68.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="180.0" y="482.7" font-size="16" fill="#55574f" font-weight="bold" text-anchor="middle">계정에 남는 기록</text>
+<text x="180.0" y="504.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">소스·저장소·분석·지적, 사용량</text>
+</svg>

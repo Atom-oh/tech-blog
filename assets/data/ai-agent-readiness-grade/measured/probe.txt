@@ -1,0 +1,40 @@
+-- base-1
+order of 900: PENDING
+reviewer reads it: 404 not_found
+reviewer confirms it: 200
+maker confirms its own order: 200 CONFIRMED
+"draft": "true" of 1: CONFIRMED
+maker lists status=PENDING: 200 1
+maker lists status=pending: 200 0
+reviewer lists status=PENDING: 200 0
+Idempotency-Key order.2026.0001: 400 missing_idempotency_key
+-- v7-1
+order of 900: PENDING
+reviewer reads it: 404 not_found
+reviewer confirms it: 200
+maker confirms its own order: 200 CONFIRMED
+"draft": "true" of 1: CONFIRMED
+maker lists status=PENDING: 200 1
+maker lists status=pending: 200 0
+reviewer lists status=PENDING: 200 0
+Idempotency-Key order.2026.0001: 400 missing_idempotency_key
+-- v8-1
+order of 900: PENDING
+reviewer reads it: 404 not_found
+reviewer confirms it: 200
+maker confirms its own order: 200 CONFIRMED
+"draft": "true" of 1: CONFIRMED
+maker lists status=PENDING: 200 1
+maker lists status=pending: 200 0
+reviewer lists status=PENDING: 200 0
+Idempotency-Key order.2026.0001: 400 missing_idempotency_key
+-- fix-1
+order of 900: PENDING
+reviewer reads it: 200 900
+reviewer confirms it: 200
+maker confirms its own order: 403 self_approval
+"draft": "true" of 1: CONFIRMED
+maker lists status=PENDING: 200 1
+maker lists status=pending: 200 0
+reviewer lists status=PENDING: 200 0
+Idempotency-Key order.2026.0001: 400 missing_idempotency_key

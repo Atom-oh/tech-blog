@@ -1,0 +1,329 @@
+{
+  "id": "<ID-1>",
+  "schema_version": 1,
+  "created_at": "2026-12-27T03:03:14.606Z",
+  "updated_at": "2026-12-27T03:09:56.990Z",
+  "created_by": "managed",
+  "analysis_type": "agentic-readiness",
+  "compute_mode": "LOCAL",
+  "type_name": "Agentic Readiness",
+  "category": "Agentic Readiness",
+  "subcategory": null,
+  "repos": [
+    "shop::orders-api"
+  ],
+  "inputs": {
+    "source": "shop"
+  },
+  "tag": null,
+  "status": "complete",
+  "progress": {
+    "done": 1,
+    "total": 1
+  },
+  "findings": [
+    {
+      "id": "<ID-2>",
+      "analysis_type": "agentic-readiness",
+      "analysis_run_id": "<ID-1>",
+      "repo": "shop::orders-api",
+      "portfolio": "my-portfolio",
+      "title": "HITL-Q2: Approval gate is blind: reviewers cannot read the order they confirm, and the creator can approve itself",
+      "description": "Orders above 100 items or sent with draft=true stay PENDING until a client with orders:approve calls POST /v1/orders/{id}/confirm (app/core.py APPROVAL_ABOVE line 12, change() lines 66-78). The approval gate exists and is configurable per operation. However, GET /v1/orders/{id} (dispatch route 2, lines 107-111) returns 404 for any order not owned by the caller, and GET /v1/orders (route 1, line 105) lists only the caller's own orders, so a reviewer cannot list PENDING orders or read an order's item and quantity before confirming. Because a PENDING order is always version 1, the reviewer can confirm with If-Match: 1 without ever seeing it. change() also does not check that the confirming client is not the creating client, and auth.new_client accepts any scope combination. Verified with a probe against the in-memory store: reviewer GET -> 404, reviewer list status=PENDING -> [], reviewer confirm -> CONFIRMED; a client holding orders:write and orders:approve created a 900-item order and confirmed it itself.",
+      "severity": "high",
+      "category": "HITL",
+      "recommendation": "In app/core.py dispatch, let clients holding orders:approve read any order (route 2) and list PENDING orders across clients (route 1, e.g. GET /v1/orders?status=PENDING or a dedicated GET /v1/pending-orders); document it in openapi.yaml first per AGENTS.md. In change() reject confirm when order['client'] == client['id'] (409/403 with a stable code). For the Dynamo store, add a status-keyed GSI in template.yaml (requires the owner's approval per AGENTS.md) and the matching method on both Memory and Dynamo in app/store.py. Add one test per rule in tests/test_api.py.",
+      "file_refs": [],
+      "remediation": {
+        "auto_remediable": false,
+        "transform_name": null,
+        "effort": "Medium",
+        "phase": 2
+      },
+      "metadata": {
+        "question_id": "HITL-Q2",
+        "category_id": "HITL",
+        "category_display": "Human-in-the-Loop",
+        "severity": "High",
+        "priority": "P1",
+        "effort": "Medium",
+        "phase": 2,
+        "gap": "The human approval step for high-risk agent writes cannot show the approver what is being approved; the approver must rely on the order id and content reported by the agent being supervised, and a client with both scopes bypasses the gate entirely.",
+        "evidence": {
+          "file": "app/core.py",
+          "lines": "66-78"
+        },
+        "ara_metadata": {
+          "native_severity": "RISK-SAFETY",
+          "tier": "core",
+          "is_conditional_blocker": false
+        }
+      }
+    },
+    {
+      "id": "<ID-3>",
+      "analysis_type": "agentic-readiness",
+      "analysis_run_id": "<ID-1>",
+      "repo": "shop::orders-api",
+      "portfolio": "my-portfolio",
+      "title": "DATA-Q4: Non-boolean draft and unknown status values are silently accepted",
+      "description": "create() validates Idempotency-Key, item and quantity with field-level 422 errors and body_of() caps the body at 4096 characters (app/core.py lines 33-52). But draft is evaluated as data.get('draft') is True (line 54) with no type check, so {\"draft\": \"true\"} or {\"draft\": 1} is accepted and the order is committed as CONFIRMED immediately (verified: 201, status CONFIRMED). The status query parameter of GET /v1/orders is passed through unvalidated (line 105), so status=confirmed (wrong case) returns an empty list with 200 instead of a 422. openapi.yaml declares draft as boolean and status as the Status enum, but the code does not enforce either.",
+      "severity": "medium",
+      "category": "DATA",
+      "recommendation": "In app/core.py create(), raise Problem(422, 'invalid_field', 'draft must be a boolean', 'draft') when 'draft' is present and not a bool; in dispatch route 1, reject a status not in PENDING/CONFIRMED/CANCELLED with a 422 naming field 'status'. Add cases to test_bad_input_names_the_field in tests/test_api.py.",
+      "file_refs": [],
+      "remediation": {
+        "auto_remediable": false,
+        "transform_name": null,
+        "effort": "Low",
+        "phase": 3
+      },
+      "metadata": {
+        "question_id": "DATA-Q4",
+        "category_id": "DATA",
+        "category_display": "Data Access",
+        "severity": "Medium",
+        "priority": "P2",
+        "effort": "Low",
+        "phase": 3,
+        "gap": "An LLM that serialises draft as a string loses the draft/approval step it asked for and commits the order; an agent that sends a mis-cased status concludes it has no orders. Neither gets a field-level rejection to self-correct from.",
+        "evidence": {
+          "file": "app/core.py",
+          "lines": "54"
+        },
+        "ara_metadata": {
+          "native_severity": "RISK-QUALITY",
+          "tier": "core",
+          "is_conditional_blocker": false
+        }
+      }
+    },
+    {
+      "id": "<ID-4>",
+      "analysis_type": "agentic-readiness",
+      "analysis_run_id": "<ID-1>",
+      "repo": "shop::orders-api",
+      "portfolio": "my-portfolio",
+      "title": "API-Q8: Per-client limit values and remaining quota are not exposed to callers",
+      "description": "429 responses carry Retry-After: 60 (app/core.py line 90) and openapi.yaml line 100 documents it. The actual limits (per_minute default 60 and daily_orders default 50 per client in app/auth.py line 10; API Gateway 50 rps / burst 100 in template.yaml line 52) are not stated in openapi.yaml, no X-RateLimit-Limit/Remaining header is returned, and the 403 daily_order_limit answer (line 62) gives no reset time.",
+      "severity": "low",
+      "category": "API",
+      "recommendation": "Return X-RateLimit-Limit and X-RateLimit-Remaining from dispatch (the count from store.hit is already available) and a reset hint on daily_order_limit; document per_minute, daily_orders and their defaults in openapi.yaml.",
+      "file_refs": [],
+      "remediation": {
+        "auto_remediable": false,
+        "transform_name": null,
+        "effort": "Low",
+        "phase": 3
+      },
+      "metadata": {
+        "question_id": "API-Q8",
+        "category_id": "API",
+        "category_display": "API & Tooling",
+        "severity": "Low",
+        "priority": "P3",
+        "effort": "Low",
+        "phase": 3,
+        "gap": "Agents can only learn their budget by hitting 429/403; they cannot pace a batch of orders or know the daily limit resets at UTC midnight.",
+        "evidence": {
+          "file": "openapi.yaml",
+          "lines": "100"
+        },
+        "ara_metadata": {
+          "native_severity": "INFO",
+          "tier": "core",
+          "is_conditional_blocker": false
+        }
+      }
+    },
+    {
+      "id": "<ID-5>",
+      "analysis_type": "agentic-readiness",
+      "analysis_run_id": "<ID-1>",
+      "repo": "shop::orders-api",
+      "portfolio": "my-portfolio",
+      "title": "OBS-Q3: No business-outcome metrics for orders, approvals or limit hits",
+      "description": "Only API Gateway infrastructure metrics are used (MetricsEnabled, 5XXError and Latency alarms in template.yaml lines 52, 77-102). The JSON request log in app/core.py line 135 carries status and client but no outcome. No put_metric_data or Embedded Metric Format output exists.",
+      "severity": "low",
+      "category": "OBS",
+      "recommendation": "Emit CloudWatch Embedded Metric Format lines from the log() function in app/lambda_handler.py (keeps app/core.py AWS-free) for order outcome, PENDING count and limit rejections with a client dimension, and add an alarm on limit rejections in template.yaml.",
+      "file_refs": [],
+      "remediation": {
+        "auto_remediable": false,
+        "transform_name": null,
+        "effort": "Low",
+        "phase": 3
+      },
+      "metadata": {
+        "question_id": "OBS-Q3",
+        "category_id": "OBS",
+        "category_display": "Observability",
+        "severity": "Low",
+        "priority": "P3",
+        "effort": "Low",
+        "phase": 3,
+        "gap": "There is no signal for orders created/confirmed/cancelled per client, PENDING orders awaiting a reviewer, or daily_order_limit and rate_limited rejections per client, which are the primary indicators of a misbehaving agent.",
+        "evidence": {
+          "file": "app/lambda_handler.py",
+          "lines": "17-18"
+        },
+        "ara_metadata": {
+          "native_severity": "INFO",
+          "tier": "core",
+          "is_conditional_blocker": false
+        }
+      }
+    }
+  ],
+  "finding_ids": [
+    "<ID-2>",
+    "<ID-3>",
+    "<ID-4>",
+    "<ID-5>"
+  ],
+  "portfolio_summary": null,
+  "repo_errors": {},
+  "report_paths": {
+    "shop::orders-api": {
+      "ara": "/out<PATH>"
+    }
+  },
+  "repo_scores": {
+    "shop::orders-api": {
+      "readiness_profile": "Pilot-Ready",
+      "blocker_count": 0
+    }
+  },
+  "error": null,
+  "repo_status": {
+    "shop::orders-api": "done"
+  },
+  "repo_completed_at": {
+    "shop::orders-api": "2026-12-27T03:09:55.869Z"
+  },
+  "repo_agent_minutes": {
+    "shop::orders-api": 48.14
+  },
+  "repos_done": 1,
+  "repos_total": 1,
+  "repo_outcome_refs": {
+    "shop::orders-api": {
+      "atxFilesScanned": "43"
+    }
+  },
+  "repo_last_progress_at": {
+    "shop::orders-api": "2026-12-27T03:09:14.718Z"
+  },
+  "ara_results": {
+    "shop::orders-api": {
+      "repo": "shop::orders-api",
+      "readiness_profile": "Pilot-Ready",
+      "blocker_count": 0,
+      "risk_safety_count": 1,
+      "risk_quality_count": 1,
+      "info_count": 2,
+      "questions": [
+        {
+          "question_id": "HITL-Q2",
+          "title": "Approval gate is blind: reviewers cannot read the order they confirm, and the creator can approve itself",
+          "severity": "RISK-SAFETY",
+          "is_conditional_blocker": false,
+          "finding": "Orders above 100 items or sent with draft=true stay PENDING until a client with orders:approve calls POST /v1/orders/{id}/confirm (app/core.py APPROVAL_ABOVE line 12, change() lines 66-78). The approval gate exists and is configurable per operation. However, GET /v1/orders/{id} (dispatch route 2, lines 107-111) returns 404 for any order not owned by the caller, and GET /v1/orders (route 1, line 105) lists only the caller's own orders, so a reviewer cannot list PENDING orders or read an order's item and quantity before confirming. Because a PENDING order is always version 1, the reviewer can confirm with If-Match: 1 without ever seeing it. change() also does not check that the confirming client is not the creating client, and auth.new_client accepts any scope combination. Verified with a probe against the in-memory store: reviewer GET -> 404, reviewer list status=PENDING -> [], reviewer confirm -> CONFIRMED; a client holding orders:write and orders:approve created a 900-item order and confirmed it itself.",
+          "recommendation": "In app/core.py dispatch, let clients holding orders:approve read any order (route 2) and list PENDING orders across clients (route 1, e.g. GET /v1/orders?status=PENDING or a dedicated GET /v1/pending-orders); document it in openapi.yaml first per AGENTS.md. In change() reject confirm when order['client'] == client['id'] (409/403 with a stable code). For the Dynamo store, add a status-keyed GSI in template.yaml (requires the owner's approval per AGENTS.md) and the matching method on both Memory and Dynamo in app/store.py. Add one test per rule in tests/test_api.py.",
+          "section": "HITL",
+          "tier": "core",
+          "td_severity": "High",
+          "priority": "P1",
+          "effort": "Medium",
+          "phase": 2,
+          "gap": "The human approval step for high-risk agent writes cannot show the approver what is being approved; the approver must rely on the order id and content reported by the agent being supervised, and a client with both scopes bypasses the gate entirely.",
+          "evidence": {
+            "file": "app/core.py",
+            "lines": "66-78"
+          },
+          "conditional_resolution": null
+        },
+        {
+          "question_id": "DATA-Q4",
+          "title": "Non-boolean draft and unknown status values are silently accepted",
+          "severity": "RISK-QUALITY",
+          "is_conditional_blocker": false,
+          "finding": "create() validates Idempotency-Key, item and quantity with field-level 422 errors and body_of() caps the body at 4096 characters (app/core.py lines 33-52). But draft is evaluated as data.get('draft') is True (line 54) with no type check, so {\"draft\": \"true\"} or {\"draft\": 1} is accepted and the order is committed as CONFIRMED immediately (verified: 201, status CONFIRMED). The status query parameter of GET /v1/orders is passed through unvalidated (line 105), so status=confirmed (wrong case) returns an empty list with 200 instead of a 422. openapi.yaml declares draft as boolean and status as the Status enum, but the code does not enforce either.",
+          "recommendation": "In app/core.py create(), raise Problem(422, 'invalid_field', 'draft must be a boolean', 'draft') when 'draft' is present and not a bool; in dispatch route 1, reject a status not in PENDING/CONFIRMED/CANCELLED with a 422 naming field 'status'. Add cases to test_bad_input_names_the_field in tests/test_api.py.",
+          "section": "DATA",
+          "tier": "core",
+          "td_severity": "Medium",
+          "priority": "P2",
+          "effort": "Low",
+          "phase": 3,
+          "gap": "An LLM that serialises draft as a string loses the draft/approval step it asked for and commits the order; an agent that sends a mis-cased status concludes it has no orders. Neither gets a field-level rejection to self-correct from.",
+          "evidence": {
+            "file": "app/core.py",
+            "lines": "54"
+          },
+          "conditional_resolution": null
+        },
+        {
+          "question_id": "API-Q8",
+          "title": "Per-client limit values and remaining quota are not exposed to callers",
+          "severity": "INFO",
+          "is_conditional_blocker": false,
+          "finding": "429 responses carry Retry-After: 60 (app/core.py line 90) and openapi.yaml line 100 documents it. The actual limits (per_minute default 60 and daily_orders default 50 per client in app/auth.py line 10; API Gateway 50 rps / burst 100 in template.yaml line 52) are not stated in openapi.yaml, no X-RateLimit-Limit/Remaining header is returned, and the 403 daily_order_limit answer (line 62) gives no reset time.",
+          "recommendation": "Return X-RateLimit-Limit and X-RateLimit-Remaining from dispatch (the count from store.hit is already available) and a reset hint on daily_order_limit; document per_minute, daily_orders and their defaults in openapi.yaml.",
+          "section": "API",
+          "tier": "core",
+          "td_severity": "Low",
+          "priority": "P3",
+          "effort": "Low",
+          "phase": 3,
+          "gap": "Agents can only learn their budget by hitting 429/403; they cannot pace a batch of orders or know the daily limit resets at UTC midnight.",
+          "evidence": {
+            "file": "openapi.yaml",
+            "lines": "100"
+          },
+          "conditional_resolution": null
+        },
+        {
+          "question_id": "OBS-Q3",
+          "title": "No business-outcome metrics for orders, approvals or limit hits",
+          "severity": "INFO",
+          "is_conditional_blocker": false,
+          "finding": "Only API Gateway infrastructure metrics are used (MetricsEnabled, 5XXError and Latency alarms in template.yaml lines 52, 77-102). The JSON request log in app/core.py line 135 carries status and client but no outcome. No put_metric_data or Embedded Metric Format output exists.",
+          "recommendation": "Emit CloudWatch Embedded Metric Format lines from the log() function in app/lambda_handler.py (keeps app/core.py AWS-free) for order outcome, PENDING count and limit rejections with a client dimension, and add an alarm on limit rejections in template.yaml.",
+          "section": "OBS",
+          "tier": "core",
+          "td_severity": "Low",
+          "priority": "P3",
+          "effort": "Low",
+          "phase": 3,
+          "gap": "There is no signal for orders created/confirmed/cancelled per client, PENDING orders awaiting a reviewer, or daily_order_limit and rate_limited rejections per client, which are the primary indicators of a misbehaving agent.",
+          "evidence": {
+            "file": "app/lambda_handler.py",
+            "lines": "17-18"
+          },
+          "conditional_resolution": null
+        }
+      ],
+      "report_path": "/out<PATH>",
+      "parse_source": "json",
+      "scan_evidence": 43,
+      "agent_minutes": 48.14
+    }
+  },
+  "mod_results": {},
+  "portfolio_ara_summary": null,
+  "portfolio_mod_summary": null,
+  "bridge_summary": null,
+  "started_at": "2026-12-27T03:03:14.606Z",
+  "completed_at": "2026-12-27T03:09:56.848Z",
+  "repos_failed": 0,
+  "repos_not_run": 0,
+  "repos_complete": 1,
+  "repos_cancelled": 0,
+  "findings_count": 4,
+  "run_type": {
+    "kind": "on_demand",
+    "infrastructure": "customer_managed"
+  },
+  "display_status": "complete"
+}

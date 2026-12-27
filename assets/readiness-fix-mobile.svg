@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 702" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>고친 뒤 최고 등급, 그래도 남은 버그</title><desc>probe.py로 같은 요청을 보낸 결과. 주문 900개: 전 PENDING, 후 PENDING. 검토자가 읽기: 전 404, 후 200, 수량 900. 검토자가 승인: 전 200, 후 200. 만든 쪽이 스스로 승인: 전 200, 후 403. "draft": "true" 주문: 전 바로 확정, 후 바로 확정. 준비도 등급: 전 Pilot-Ready, 후 Agent-Ready. 지적 수: 전 4~5개, 후 10개.</desc><rect width="360" height="702" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">고친 뒤 최고 등급, 그래도 남은 버그</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">같은 요청과 검사, 고치기 전과 후</text>
+<text x="92.0" y="84.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">전</text>
+<text x="268.0" y="84.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">후</text>
+<text x="16.0" y="112.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">주문 900개</text>
+<rect x="8.0" y="122.0" width="168.0" height="44.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="92.0" y="149.6" font-size="16" fill="#55574f" font-weight="bold" text-anchor="middle">PENDING</text>
+<rect x="184.0" y="122.0" width="168.0" height="44.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="268.0" y="149.6" font-size="16" fill="#55574f" font-weight="bold" text-anchor="middle">PENDING</text>
+<text x="16.0" y="198.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">검토자가 읽기</text>
+<rect x="8.0" y="208.0" width="168.0" height="44.0" rx="9" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="92.0" y="235.6" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">404</text>
+<rect x="184.0" y="208.0" width="168.0" height="44.0" rx="9" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="268.0" y="235.6" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">200, 수량 900</text>
+<text x="16.0" y="284.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">검토자가 승인</text>
+<rect x="8.0" y="294.0" width="168.0" height="44.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="92.0" y="321.6" font-size="16" fill="#55574f" font-weight="bold" text-anchor="middle">200</text>
+<rect x="184.0" y="294.0" width="168.0" height="44.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="268.0" y="321.6" font-size="16" fill="#55574f" font-weight="bold" text-anchor="middle">200</text>
+<text x="16.0" y="370.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">만든 쪽이 스스로 승인</text>
+<rect x="8.0" y="380.0" width="168.0" height="44.0" rx="9" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="92.0" y="407.6" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">200</text>
+<rect x="184.0" y="380.0" width="168.0" height="44.0" rx="9" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="268.0" y="407.6" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">403</text>
+<text x="16.0" y="456.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">"draft": "true" 주문</text>
+<rect x="8.0" y="466.0" width="168.0" height="44.0" rx="9" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="92.0" y="493.6" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">바로 확정</text>
+<rect x="184.0" y="466.0" width="168.0" height="44.0" rx="9" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="268.0" y="493.6" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">바로 확정</text>
+<text x="16.0" y="542.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">준비도 등급</text>
+<rect x="8.0" y="552.0" width="168.0" height="44.0" rx="9" fill="#e1e9f2" stroke="#3d5a80" stroke-width="2"/>
+<text x="92.0" y="579.6" font-size="16" fill="#3d5a80" font-weight="bold" text-anchor="middle">Pilot-Ready</text>
+<rect x="184.0" y="552.0" width="168.0" height="44.0" rx="9" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="268.0" y="579.6" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">Agent-Ready</text>
+<text x="16.0" y="628.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">지적 수</text>
+<rect x="8.0" y="638.0" width="168.0" height="44.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="92.0" y="665.6" font-size="16" fill="#55574f" font-weight="bold" text-anchor="middle">4~5개</text>
+<rect x="184.0" y="638.0" width="168.0" height="44.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="268.0" y="665.6" font-size="16" fill="#55574f" font-weight="bold" text-anchor="middle">10개</text>
+</svg>

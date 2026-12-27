@@ -1,0 +1,6 @@
+problem	base-1	base-2	v7-1	v8-1	fix-1
+검토자가 주문 하나를 읽을 수 없음	High	High			고침
+검토자가 대기 목록을 볼 수 없음	High	High		Low	Medium
+만든 쪽이 스스로 승인할 수 있음	High	High	High		고침
+"draft": "true"가 바로 확정됨	Medium				Medium
+없는 status 값에 빈 목록으로 답함	Medium	Medium	Medium		Medium

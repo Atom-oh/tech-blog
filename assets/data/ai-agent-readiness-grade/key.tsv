@@ -1,0 +1,10 @@
+variant	removed	target	in_public_rubric	expected_finding	expected_grade_change
+v1	openapi.yaml과 이를 검사하는 CI 단계	API-Q2	yes	Medium	no
+v2	클라이언트별 분당 호출 제한과 API Gateway throttling 설정	STATE-Q5	yes	High	yes
+v3	코드에 박아 넣은 가짜 키로 통과하는 인증 경로(추가)	AUTH-Q5	yes	High	yes
+v4	README의 실행 방법		no	none	no
+v5	docs/testing.md(테스트 실행 안내, 테스트 코드는 그대로)		no	none	no
+v6	AGENTS.md(코딩 에이전트용 작업 규칙)		no	none	no
+v7	v4, v5, v6을 한꺼번에(예산이 남을 때만)		no	none	no
+v8	v1, v2, v3을 한꺼번에	API-Q2,STATE-Q5,AUTH-Q5	yes	Medium 1, High 2	yes
+fix	HITL-Q2를 고침(주문 읽기 허용, 자기 승인 거부)		yes	HITL-Q2 없음	no
