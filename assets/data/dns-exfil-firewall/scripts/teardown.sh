@@ -6,7 +6,8 @@ none(){ local l=$1 o i; shift; for i in $(seq 60); do o=$("$@" --output text 2>&
 gone(){ local l=$1 c=$2 o i; shift 2; for i in $(seq 60); do o=$("$@" 2>&1) || { grep -q "$c" <<<"$o" && { say "$l NOT_FOUND"; return; }; }; sleep 5; done; say "$l STILL PRESENT"; fail=1; }
 ours(){ [ "$(r53r list-tags-for-resource --resource-arn "arn:aws:route53resolver:$AWS_REGION:$EXPECTED_ACCOUNT:$1" --query "Tags[?Key=='Project'].Value | [0]" --output text 2>/dev/null)" = "$TAG" ]; }
 tagged(){ [ "$("$@" --output text 2>/dev/null)" = "$TAG" ]; }
-[ -z "${CLOSED:-}" ] || "$HERE/detach.sh" | tee -a "$L"                       # also checks ordinary lookups while a server still exists
+# Also checks ordinary lookups while a server still exists (exit 4 if that check fails, as it does when run again). Any other failure: delete nothing.
+[ -z "${CLOSED:-}" ] || "$HERE/detach.sh" | tee -a "$L" || [ $? = 4 ] || { say "detach not confirmed: nothing deleted"; exit 1; }
 ids=$(aws ec2 describe-instances --filters "$F" Name=instance-state-name,Values=pending,running,stopping,stopped --query 'Reservations[].Instances[].InstanceId' --output text)
 [ -z "$ids" ] || aws ec2 terminate-instances --instance-ids $ids >/dev/null
 for v in $(compgen -v RG_); do g=${!v}; ours "firewall-rule-group/$g" || continue

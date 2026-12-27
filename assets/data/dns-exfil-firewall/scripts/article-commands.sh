@@ -18,4 +18,5 @@ A=$(aws route53resolver associate-firewall-rule-group --firewall-rule-group-id "
 until [ "$(aws route53resolver get-firewall-rule-group-association --firewall-rule-group-association-id "$A" --query FirewallRuleGroupAssociation.Status --output text)" = COMPLETE ]; do sleep 3; done; echo COMPLETE; sleep 15
 "$HERE/run.sh" demo-ARTICLE-1 "$HERE/../conditions.example.json" "$(date +%s)" >/dev/null
 aws route53resolver disassociate-firewall-rule-group --firewall-rule-group-association-id "$A" --query FirewallRuleGroupAssociation.Status --output text
-until ! aws route53resolver get-firewall-rule-group-association --firewall-rule-group-association-id "$A" >/dev/null 2>&1; do sleep 3; done; echo "detached"
+while o=$(aws route53resolver get-firewall-rule-group-association --firewall-rule-group-association-id "$A" 2>&1); do sleep 3; done   # only "not found" means detached
+grep -q ResourceNotFound <<<"$o" || { echo "lookup failed, so this may still be attached: $o" >&2; exit 1; }; echo "detached"
