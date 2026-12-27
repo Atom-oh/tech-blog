@@ -69,10 +69,10 @@ save("patchorder-budget-mobile.svg", 360, 616, T2, D2, b)
 
 # 3. 새로 오른 KEV가 순서표의 어디에 있었나
 A_, L, m = S["new_kev_in_rounds"], S["published_after_cut"], M["crit"]
-T3 = f"새로 악용이 확인된 {A_}개의 자리"
+T3 = f"새로 악용이 확인된 {A_}개의 분류"
 P = [(m["both"] + m["only_cvss"] + m["only_epss"], "둘 중 하나는 위로 올림", f"둘 다 {m['both']}, CVSS만 {m['only_cvss']}, EPSS만 {m['only_epss']}", GREEN, GREENB, "두 순서를 함께 보기"),
      (m["neither"], "둘 다 아래에 둠", "점수로는 급해 보이지 않던 것", GOLD, GOLDB, "KEV에 오르면 바로 올리기"),
-     (L, "순서표에 없었음", "1일 뒤에 공개된 취약점", RED, REDB, "매달이 아니라 매일 보기")]
+     (L, "정렬 목록에 없었음", "1일 뒤에 공개된 취약점", RED, REDB, "매달이 아니라 매일 보기")]
 assert sum(p[0] for p in P) == A_
 D3 = f"18개월 동안 매달 1일에 '심각'과 같은 수를 고른 결과. " + " ".join(f"{n}개: {a}({s}). 할 일: {w}." for n, a, s, _, _, w in P)
 b = [t(28, 42, T3, 22, INK, "bold"), t(28, 69, "18개월 동안 매달 1일에 '심각'과 같은 수만 골랐을 때", 16, MUTED)]; x = 24
