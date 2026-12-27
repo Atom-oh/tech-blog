@@ -1,28 +1,29 @@
-# 방화벽에 붙이지 않은 정책과 규칙 그룹(요금 없음)으로 본문의 set_validation, edit_types를 확인. 2026-12-27T07:15:17Z
+# 본문 7장의 명령을 방화벽에 붙이지 않은 정책과 규칙 그룹(요금 없음)으로 확인. 2026-12-27T07:32:45Z, aws-cli/2.44.8
+# 방화벽이 없으므로 describe-firewall만 시험용 정책 ARN을 돌려주는 함수로 바꿨다. 나머지는 실제 AWS 호출이다.
+$ aws network-firewall describe-firewall-policy --firewall-policy-arn "$PARN" | jq -c '(.FirewallPolicyResponse | {NumberOfAssociations}) + (.FirewallPolicy | {StatefulEngineOptions, StatefulDefaultActions})'
+{"NumberOfAssociations":0,"StatefulEngineOptions":{"RuleOrder":"STRICT_ORDER"},"StatefulDefaultActions":["aws:drop_established_app_layer_to_server","aws:alert_established_app_layer_to_server"]}
+$ aws network-firewall describe-rule-group --type STATEFUL --rule-group-name "$RULES" --query RuleGroupResponse.NumberOfAssociations --output text
+1
+$ set_validation ALERT
 ACTIVE
-{"Action":"ALERT","DNSFirewallRuleGroupId":"rslvr-frg-EXAMPLE","DNSExpiryExceptionPolicy":"CONTINUE"}
-null
+  검증 설정: {"Action":"ALERT","DNSFirewallRuleGroupId":"rslvr-frg-EXAMPLE","DNSExpiryExceptionPolicy":"CONTINUE"}
+$ set_validation ALERT '{BypassDestinationValidationIPRanges: [{AddressDefinition: "203.0.113.10/32"}]}'
 ACTIVE
-{"Action":"REJECT","DNSFirewallRuleGroupId":"rslvr-frg-EXAMPLE","DNSExpiryExceptionPolicy":"CONTINUE","BypassDestinationValidationIPRanges":[{"AddressDefinition":"203.0.113.10/32"}],"SourceIPRanges":[{"AddressDefinition":"10.0.x.x/16"}]}
+  검증 설정: {"Action":"ALERT","DNSFirewallRuleGroupId":"rslvr-frg-EXAMPLE","DNSExpiryExceptionPolicy":"CONTINUE","BypassDestinationValidationIPRanges":[{"AddressDefinition":"203.0.113.10/32"}]}
+$ set_validation REJECT
 ACTIVE
-{"Action":"ALERT","DNSFirewallRuleGroupId":"rslvr-frg-EXAMPLE","DNSExpiryExceptionPolicy":"CONTINUE","BypassDestinationValidationIPRanges":[{"AddressDefinition":"203.0.113.10/32"}],"SourceIPRanges":[{"AddressDefinition":"10.0.x.x/16"}]}
-edit_types: 조건 더하기 두 번, 빼기
-["TLS_SNI"]
+  검증 설정: {"Action":"REJECT","DNSFirewallRuleGroupId":"rslvr-frg-EXAMPLE","DNSExpiryExceptionPolicy":"CONTINUE","BypassDestinationValidationIPRanges":[{"AddressDefinition":"203.0.113.10/32"}]}
+$ set_validation ALERT
 ACTIVE
-["AWS_ROUTE_53_RESOLVED_DOMAIN","TLS_SNI"]
+  검증 설정: {"Action":"ALERT","DNSFirewallRuleGroupId":"rslvr-frg-EXAMPLE","DNSExpiryExceptionPolicy":"CONTINUE","BypassDestinationValidationIPRanges":[{"AddressDefinition":"203.0.113.10/32"}]}
+  TargetTypes: ["TLS_SNI"]
+$ edit_types '. + ["AWS_ROUTE_53_RESOLVED_DOMAIN"] | unique'
 ACTIVE
-["AWS_ROUTE_53_RESOLVED_DOMAIN","TLS_SNI"]
+  TargetTypes: ["AWS_ROUTE_53_RESOLVED_DOMAIN","TLS_SNI"]
+$ edit_types '. + ["AWS_ROUTE_53_RESOLVED_DOMAIN"] | unique'
 ACTIVE
-["TLS_SNI"]
-# 켜기 전 확인의 jq를 위 정책의 실제 응답으로 실행
-{
-  "NumberOfAssociations": 0,
-  "StatefulEngineOptions": {
-    "RuleOrder": "STRICT_ORDER"
-  },
-  "StatefulDefaultActions": [
-    "aws:drop_established_app_layer_to_server",
-    "aws:alert_established_app_layer_to_server"
-  ]
-}
-남은 것: 0 0 0
+  TargetTypes: ["AWS_ROUTE_53_RESOLVED_DOMAIN","TLS_SNI"]
+$ edit_types '. - ["AWS_ROUTE_53_RESOLVED_DOMAIN"]'
+ACTIVE
+  TargetTypes: ["TLS_SNI"]
+삭제 뒤 남은 것(정책, 규칙 그룹, DNS 규칙 그룹): 0 0 0

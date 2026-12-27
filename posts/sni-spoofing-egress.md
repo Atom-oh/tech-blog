@@ -164,7 +164,7 @@ SNI만 본 규칙은 위조한 연결을 60번 중 60번 통과시켰습니다. 
 `route53_resolved_ip`가 **`true`인데 막혔습니다.** 이 필드는 "아무 이름으로든 조회됐나"의 답이라, `true`만 보고 정상 연결이라고 판단하면 안 됩니다.
 
 <div class="callout"><strong>확인 문제 1</strong>정책 검증을 REJECT로 켰고, 규칙은 SNI만 봅니다. 악성 코드가 자기 서버의 이름을 VPC 기본 DNS로 먼저 조회한 뒤, SNI에 <code>example.com</code>을 적고 그 IP로 접속하면 막힐까요?
-<details><summary>답 보기</summary>안 막힙니다. 자기가 조회했으므로 IP가 기록에 있고, SNI도 허용한 이름입니다. 규칙에 <code>aws_route_53_resolved_domain</code>을 더하거나, DNS Firewall의 허용 목록으로 그 이름의 조회 자체를 막아야 합니다.</details></div>
+<details><summary>답 보기</summary>안 막힙니다. 자기가 조회했으므로 IP가 기록에 있고, SNI도 허용한 이름입니다. 규칙에 <code>aws_route_53_resolved_domain</code>을 더하거나, DNS Firewall의 허락 목록으로 그 이름의 조회 자체를 막아야 합니다.</details></div>
 
 <h2 id="false">5. 정상인데 막히는 연결</h2>
 
@@ -292,13 +292,13 @@ aws route53resolver associate-firewall-rule-group --firewall-rule-group-id "$G" 
 정책 전체를 읽어 설정 하나만 바꾸고 다시 씁니다. 이미 정해 둔 예외 범위는 그대로 둡니다.
 
 ```bash
-set_validation() {   # set_validation ALERT|DROP|REJECT
+set_validation() {   # set_validation ALERT|DROP|REJECT ['{예외}']
   POLICY=$(aws network-firewall describe-firewall --firewall-name "$FW" \
     --query Firewall.FirewallPolicyArn --output text) &&
   aws network-firewall describe-firewall-policy --firewall-policy-arn "$POLICY" > policy.json &&
   jq --arg g "$G" --arg a "$1" '.FirewallPolicy | .Route53ResolvedIPValidation =
     ((.Route53ResolvedIPValidation // {DNSFirewallRuleGroupId: $g,
-      DNSExpiryExceptionPolicy: "CONTINUE"}) + {Action: $a})' policy.json > new.json &&
+      DNSExpiryExceptionPolicy: "CONTINUE"}) + {Action: $a} + '"${2:-null}"')' policy.json > new.json &&
   aws network-firewall update-firewall-policy --firewall-policy-arn "$POLICY" \
     --update-token "$(jq -r .UpdateToken policy.json)" --firewall-policy file://new.json \
     --query FirewallPolicyResponse.FirewallPolicyStatus --output text
@@ -326,9 +326,15 @@ find fwlogs -path '*flow*' -name '*.gz' -exec zcat {} + \
 고칠 수 없는 정상 연결은 설정에 예외로 적습니다. 예외가 많으면 틈도 커집니다.
 
 - `BypassDestinationValidationIPRanges`: IP로 직접 접속해야 하는 목적지
-- `SourceIPRanges`: 검증할 출발지. 항목을 **적지 않으면** 방화벽 VPC의 대역을 검증합니다. 다른 VPC의 연결도 지나는 중앙 방화벽이라면 직접 적어야 합니다. **빈 목록 `[]`은 [아무것도 검증하지 않습니다](https://docs.aws.amazon.com/network-firewall/latest/APIReference/API_Route53ResolvedIPValidation.html)**
+- `SourceIPRanges`: 검증할 출발지. 항목을 **적지 않으면** 방화벽의 VPC와 방화벽에 추가로 붙인 VPC의 대역만 검증합니다. Transit Gateway로 다른 VPC의 연결까지 받는 중앙 방화벽이라면 직접 적어야 합니다. **빈 목록 `[]`은 [아무것도 검증하지 않습니다](https://docs.aws.amazon.com/network-firewall/latest/APIReference/API_Route53ResolvedIPValidation.html)**
 
-형식은 둘 다 `[{"AddressDefinition": "203.0.113.10/32"}]`입니다. 정책 검증에만 해당하고, 이름별 규칙은 예외 없이 검사합니다.
+둘째 인자로 넣습니다. 한 번 넣은 예외는 다음 `set_validation`에서도 남고, 같은 항목을 다시 넣으면 목록 전체가 바뀝니다.
+
+```bash
+set_validation ALERT '{BypassDestinationValidationIPRanges: [{AddressDefinition: "203.0.113.10/32"}]}'
+```
+
+두 예외는 정책 검증에만 해당합니다. 이름별 규칙은 예외로 적은 연결도 검사합니다.
 
 <div class="callout warn"><strong>3단계로 가기 전에 지표 하나</strong>CloudWatch의 <code>DnsAzUnavailableFlows</code>가 0인지 보세요. 0이 아니면 이 기능을 지원하지 않는 가용 영역입니다. 그곳에서는 정책이 ALERT여도 이름별 규칙이 <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/route53-resolved-ip-validation-troubleshooting.html">트래픽을 버린다고</a> 문서는 적습니다. 이 실험에서는 0이었습니다.</div>
 
@@ -379,9 +385,11 @@ $ curl -sS -m 5 -o /dev/null --resolve example.com:443:3.5.254.214 https://examp
 curl: (7) Failed to connect to example.com:443 after 1 ms: Could not connect to server
 ```
 
-점검 스크립트를 다시 실행하면 `찾은 틈 없음`이 나옵니다. 방화벽 상태(`IN_SYNC`)만 믿지 말고 **실제 연결로 확인하세요.** 따로 두 번 쟀을 때는 요청 후 8초와 10초에 막히기 시작했지만, 위 명령을 처음 실행했을 때는 `IN_SYNC`가 나온 직후에도 첫 패킷이 통과했습니다(3단계의 규칙이 막아 시간 초과). 켠 지 8초 만에는 방금 조회한 IP가 한 번 막히기도 했습니다. 바꾼 직후에는 양쪽으로 어긋날 수 있습니다.
+점검 스크립트를 다시 실행하면 `찾은 틈 없음`이 나옵니다. 예외를 넣었다면 스크립트가 그 범위의 옳고 그름을 알 수 없어 `확인하지 못한 것이 있음`이 나옵니다. 방화벽 상태(`IN_SYNC`)만 믿지 말고 **실제 연결로 확인하세요.** 따로 두 번 쟀을 때는 요청 후 8초와 10초에 막히기 시작했지만, 위 명령을 처음 실행했을 때는 `IN_SYNC`가 나온 직후에도 첫 패킷이 통과했습니다(3단계의 규칙이 막아 시간 초과). 켠 지 8초 만에는 방금 조회한 IP가 한 번 막히기도 했습니다. 바꾼 직후에는 양쪽으로 어긋날 수 있습니다.
 
 ### 되돌리기
+
+새 터미널이라면 `FW`, `RULES`와 두 함수부터 다시 정의합니다.
 
 ```bash
 set_validation ALERT                               # 정책 검증만 풀림
