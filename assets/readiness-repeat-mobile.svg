@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>같은 코드인데 검사마다 다른 답</title><desc>다섯 문제가 든 코드는 고친 두 칸을 빼고 모두 같았다. 검토자가 주문 하나를 읽을 수 없음: 원본 1회 High, 원본 2회 High, 안내 없음 지적 없음, 결함 3개 지적 없음, 고친 뒤 고침. 검토자가 대기 목록을 볼 수 없음: 원본 1회 High, 원본 2회 High, 안내 없음 지적 없음, 결함 3개 Low, 고친 뒤 Medium. 만든 쪽이 스스로 승인할 수 있음: 원본 1회 High, 원본 2회 High, 안내 없음 High, 결함 3개 지적 없음, 고친 뒤 고침. "draft": "true"가 바로 확정됨: 원본 1회 Medium, 원본 2회 지적 없음, 안내 없음 지적 없음, 결함 3개 지적 없음, 고친 뒤 Medium. 없는 status 값에 빈 목록으로 답함: 원본 1회 Medium, 원본 2회 Medium, 안내 없음 Medium, 결함 3개 지적 없음, 고친 뒤 Medium.</desc><rect width="360" height="500" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">같은 코드인데 검사마다 다른 답</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">'고침' 두 칸 말고는 해당 코드가 같음</text>
+<text x="38.0" y="84.0" font-size="13.5" fill="#262724" font-weight="bold" text-anchor="middle">원본 1회</text>
+<text x="109.0" y="84.0" font-size="13.5" fill="#262724" font-weight="bold" text-anchor="middle">원본 2회</text>
+<text x="180.0" y="84.0" font-size="13.5" fill="#262724" font-weight="bold" text-anchor="middle">안내 없음</text>
+<text x="251.0" y="84.0" font-size="13.5" fill="#262724" font-weight="bold" text-anchor="middle">결함 3개</text>
+<text x="322.0" y="84.0" font-size="13.5" fill="#262724" font-weight="bold" text-anchor="middle">고친 뒤</text>
+<text x="12.0" y="112.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">검토자가 주문 하나를 읽을 수 없음</text>
+<rect x="5.0" y="120.0" width="66.0" height="40.0" rx="9" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="38.0" y="144.9" font-size="14" fill="#a03c1c" font-weight="bold" text-anchor="middle">High</text>
+<rect x="76.0" y="120.0" width="66.0" height="40.0" rx="9" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="109.0" y="144.9" font-size="14" fill="#a03c1c" font-weight="bold" text-anchor="middle">High</text>
+<rect x="147.0" y="120.0" width="66.0" height="40.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="180.0" y="144.9" font-size="14" fill="#55574f" font-weight="bold" text-anchor="middle">없음</text>
+<rect x="218.0" y="120.0" width="66.0" height="40.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="251.0" y="144.9" font-size="14" fill="#55574f" font-weight="bold" text-anchor="middle">없음</text>
+<rect x="289.0" y="120.0" width="66.0" height="40.0" rx="9" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="322.0" y="144.9" font-size="14" fill="#2f5f51" font-weight="bold" text-anchor="middle">고침</text>
+<text x="12.0" y="192.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">검토자가 대기 목록을 볼 수 없음</text>
+<rect x="5.0" y="200.0" width="66.0" height="40.0" rx="9" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="38.0" y="224.9" font-size="14" fill="#a03c1c" font-weight="bold" text-anchor="middle">High</text>
+<rect x="76.0" y="200.0" width="66.0" height="40.0" rx="9" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="109.0" y="224.9" font-size="14" fill="#a03c1c" font-weight="bold" text-anchor="middle">High</text>
+<rect x="147.0" y="200.0" width="66.0" height="40.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="180.0" y="224.9" font-size="14" fill="#55574f" font-weight="bold" text-anchor="middle">없음</text>
+<rect x="218.0" y="200.0" width="66.0" height="40.0" rx="9" fill="#e1e9f2" stroke="#3d5a80" stroke-width="2"/>
+<text x="251.0" y="224.9" font-size="14" fill="#3d5a80" font-weight="bold" text-anchor="middle">Low</text>
+<rect x="289.0" y="200.0" width="66.0" height="40.0" rx="9" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="322.0" y="224.9" font-size="14" fill="#7a5a00" font-weight="bold" text-anchor="middle">Medium</text>
+<text x="12.0" y="272.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">만든 쪽이 스스로 승인할 수 있음</text>
+<rect x="5.0" y="280.0" width="66.0" height="40.0" rx="9" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="38.0" y="304.9" font-size="14" fill="#a03c1c" font-weight="bold" text-anchor="middle">High</text>
+<rect x="76.0" y="280.0" width="66.0" height="40.0" rx="9" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="109.0" y="304.9" font-size="14" fill="#a03c1c" font-weight="bold" text-anchor="middle">High</text>
+<rect x="147.0" y="280.0" width="66.0" height="40.0" rx="9" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="180.0" y="304.9" font-size="14" fill="#a03c1c" font-weight="bold" text-anchor="middle">High</text>
+<rect x="218.0" y="280.0" width="66.0" height="40.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="251.0" y="304.9" font-size="14" fill="#55574f" font-weight="bold" text-anchor="middle">없음</text>
+<rect x="289.0" y="280.0" width="66.0" height="40.0" rx="9" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="322.0" y="304.9" font-size="14" fill="#2f5f51" font-weight="bold" text-anchor="middle">고침</text>
+<text x="12.0" y="352.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">"draft": "true"가 바로 확정됨</text>
+<rect x="5.0" y="360.0" width="66.0" height="40.0" rx="9" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="38.0" y="384.9" font-size="14" fill="#7a5a00" font-weight="bold" text-anchor="middle">Medium</text>
+<rect x="76.0" y="360.0" width="66.0" height="40.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="109.0" y="384.9" font-size="14" fill="#55574f" font-weight="bold" text-anchor="middle">없음</text>
+<rect x="147.0" y="360.0" width="66.0" height="40.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="180.0" y="384.9" font-size="14" fill="#55574f" font-weight="bold" text-anchor="middle">없음</text>
+<rect x="218.0" y="360.0" width="66.0" height="40.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="251.0" y="384.9" font-size="14" fill="#55574f" font-weight="bold" text-anchor="middle">없음</text>
+<rect x="289.0" y="360.0" width="66.0" height="40.0" rx="9" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="322.0" y="384.9" font-size="14" fill="#7a5a00" font-weight="bold" text-anchor="middle">Medium</text>
+<text x="12.0" y="432.0" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">없는 status 값에 빈 목록으로 답함</text>
+<rect x="5.0" y="440.0" width="66.0" height="40.0" rx="9" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="38.0" y="464.9" font-size="14" fill="#7a5a00" font-weight="bold" text-anchor="middle">Medium</text>
+<rect x="76.0" y="440.0" width="66.0" height="40.0" rx="9" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="109.0" y="464.9" font-size="14" fill="#7a5a00" font-weight="bold" text-anchor="middle">Medium</text>
+<rect x="147.0" y="440.0" width="66.0" height="40.0" rx="9" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="180.0" y="464.9" font-size="14" fill="#7a5a00" font-weight="bold" text-anchor="middle">Medium</text>
+<rect x="218.0" y="440.0" width="66.0" height="40.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="251.0" y="464.9" font-size="14" fill="#55574f" font-weight="bold" text-anchor="middle">없음</text>
+<rect x="289.0" y="440.0" width="66.0" height="40.0" rx="9" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="322.0" y="464.9" font-size="14" fill="#7a5a00" font-weight="bold" text-anchor="middle">Medium</text>
+</svg>

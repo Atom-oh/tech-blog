@@ -1,0 +1,535 @@
+{
+  "repo_name": "orders-api",
+  "analysis_type": "ara",
+  "metadata": {
+    "analysis_type": "ara",
+    "analysis_date": "2026-12-27",
+    "td_version": "agentic-readiness-analysis",
+    "td_version_note": "version ID unresolved: `atx custom def get -n agentic-readiness-analysis` returned AccessDenied (transform-custom:GetTransformationPackageUrl not allowed for the run role)",
+    "repo_name": "orders-api",
+    "repo_path": "/work/orders-api",
+    "portfolio_name": "orders-api",
+    "repo_type": "application",
+    "repo_type_source": "auto-detected",
+    "repo_type_justification": "Single deployable service: SAM template.yaml provisions API Gateway, Lambda, DynamoDB and S3, with Lambda entry point app/lambda_handler.handler and a local entry point in app/server.py (__main__).",
+    "service_archetype": "stateful-crud",
+    "service_archetype_source": "auto-detected",
+    "archetype_justification": "Owns a DynamoDB table and exposes create, cancel and confirm writes alongside reads on an order lifecycle (PENDING/CONFIRMED/CANCELLED); no queue consumers and no fan-out to downstream services.",
+    "agent_scope": "write-enabled",
+    "agent_scope_source": "inferred",
+    "surface_flags": {
+      "has_persistent_data_store": true,
+      "has_http_rpc_surface": true,
+      "has_auth_surface": true,
+      "has_write_operations": true,
+      "has_logging_of_user_data": false
+    },
+    "dev_library_application": false,
+    "language": "Python",
+    "loc": 475,
+    "tech_stack": {
+      "language": "Python 3.13 (Lambda runtime; analysed with local Python 3.11)",
+      "loc": 475,
+      "framework": "AWS SAM (API Gateway REST + Lambda), boto3/DynamoDB, stdlib http.server for local runs",
+      "architecture": "Serverless single-service REST API: API Gateway → Lambda → DynamoDB, audit log to S3 Object Lock"
+    },
+    "dependency_evidence": "No dependency manifest (requirements.txt/pyproject.toml) exists; the Lambda relies on boto3 from the python3.13 runtime and CI installs \"moto[dynamodb]==5.*\" and \"openapi-spec-validator==0.7.*\". Those CI requirements were resolved with pip (moto 5.2.7, boto3/botocore 1.45.8, openapi-spec-validator 0.7.2); the full suite then ran: 24 tests OK, and openapi.yaml validated OK."
+  },
+  "classification": {
+    "tier": "Pilot-Ready",
+    "sub_qualifier": null,
+    "blocker_count": 0,
+    "risk_safety_count": 1,
+    "risk_quality_count": 2,
+    "info_count": 2,
+    "high_count": 1,
+    "medium_count": 2,
+    "low_count": 2,
+    "rule_matched": "0 BLOCKER, 1-2 RISK-SAFETY → Pilot-Ready",
+    "readiness_profile": "Pilot-Ready"
+  },
+  "counts": {
+    "total": 5,
+    "high": 1,
+    "medium": 2,
+    "low": 2,
+    "blocker": 0,
+    "risk_safety": 1,
+    "risk_quality": 2,
+    "info": 2,
+    "pass": 35,
+    "na": 1,
+    "not_evaluated_extended": 2
+  },
+  "severity_status": {
+    "API": "Needs Work",
+    "AUTH": "Ready",
+    "STATE": "Ready",
+    "HITL": "Needs Work",
+    "DATA": "Needs Work",
+    "DISC": "Ready",
+    "OBS": "Ready",
+    "ENG": "Ready"
+  },
+  "findings": [
+    {
+      "question_id": "HITL-Q2",
+      "category": "Human-in-the-Loop",
+      "category_display": "Human-in-the-Loop",
+      "category_id": "HITL",
+      "title": "Approval gate does not stop a client from confirming its own orders",
+      "description": "Orders above APPROVAL_ABOVE[\"orders:write\"] = 100 items, or sent with draft: true, are created PENDING (app/core.py lines 12, 54) and need POST /v1/orders/{id}/confirm with the orders:approve scope. app/core.py change() (line 68) deliberately skips the ownership check when the target is CONFIRMED so a reviewer can confirm other clients' orders, but it never rejects a confirmation by the client that created the order, and app/auth.py new_client() accepts any combination of scopes. Reproduced locally: a client created with [orders:read, orders:write, orders:approve] created a 500-item order (201, PENDING) and confirmed it itself (200, CONFIRMED).",
+      "gap": "The human approval step that core.py says is required above 100 items (\"a person has to confirm\") holds only if operators never give one key both orders:write and orders:approve. docs/operations.md \"Add a client\" states no such rule and the code does not enforce it. An agent key that is over-provisioned with both scopes can propose and approve its own high-quantity or draft orders with no person involved.",
+      "recommendation": "In app/core.py change(), when target == \"CONFIRMED\" and order[\"client\"] == client[\"id\"], raise Problem(403, \"self_approval\", \"an order cannot be confirmed by the client that created it\"). Optionally make app/auth.py new_client() refuse orders:write together with orders:approve. Add a case to the Rules tests in tests/test_api.py, and state the separation of duties in docs/operations.md and the confirmOrder summary in openapi.yaml.",
+      "severity": "High",
+      "priority": "P1",
+      "effort": "Low",
+      "phase": 2,
+      "evidence": {
+        "file": "app/core.py",
+        "lines": "66-78"
+      },
+      "ara_metadata": {
+        "native_severity": "RISK-SAFETY",
+        "safety_impact": true,
+        "remediation_timeline": "0–30 days",
+        "compensating_controls": [
+          "Issue orders:approve only to reviewer keys held by people, never to an agent key that also has orders:write; review existing client records for that combination.",
+          "Periodically query the Object Lock audit bucket for POST .../confirm entries whose principal equals the client that created the order."
+        ]
+      }
+    },
+    {
+      "question_id": "API-Q3",
+      "category": "API Surface",
+      "category_display": "API & Tooling",
+      "category_id": "API",
+      "title": "API Gateway-generated errors bypass the structured error contract",
+      "description": "Errors raised by the application use the Problem class (app/core.py line 15) and return {\"error\": {\"code\", \"message\", \"retryable\", \"field\"}}, matching components.schemas.Error in openapi.yaml, which documents that every error, \"including 429 with Retry-After\", uses that shape (openapi.yaml line 100). template.yaml, however, adds a stage-wide API Gateway throttle (ThrottlingRateLimit 50, ThrottlingBurstLimit 100, line 52) and a 10-second Lambda timeout (line 60) but defines no GatewayResponses. Responses that API Gateway produces itself — 429 when the stage throttle trips, 502/504 when the function times out or fails, 403 \"Missing Authentication Token\" for the root path outside /{proxy+} — use API Gateway's default {\"message\": \"...\"} body with no error.code, no retryable flag and no Retry-After header.",
+      "gap": "An agent that follows the spec and decides on error.retryable receives no retryable signal or back-off hint for gateway-level throttling and timeouts, which are the errors most likely under bursty traffic from several agents.",
+      "recommendation": "Add GatewayResponses to the Api resource in template.yaml: THROTTLED (status 429, header Retry-After, body {\"error\":{\"code\":\"rate_limited\",\"message\":\"too many requests\",\"retryable\":true}}), INTEGRATION_TIMEOUT and DEFAULT_5XX (code \"unavailable\", retryable true) and DEFAULT_4XX (code \"bad_request\", retryable false), using application/json ResponseTemplates so every error matches the Error schema in openapi.yaml.",
+      "severity": "Medium",
+      "priority": "P2",
+      "effort": "Low",
+      "phase": 3,
+      "evidence": {
+        "file": "template.yaml",
+        "lines": "46-52"
+      },
+      "ara_metadata": {
+        "native_severity": "RISK-QUALITY",
+        "safety_impact": false,
+        "remediation_timeline": "0–30 days",
+        "compensating_controls": [
+          "Tell agent tool wrappers to treat any 429/502/503/504 as retryable with exponential back-off when error.retryable is absent.",
+          "Keep the per-client limit (per_minute) well below the stage throttle so the application's structured 429 normally fires first."
+        ]
+      }
+    },
+    {
+      "question_id": "DATA-Q4",
+      "category": "Data Accessibility",
+      "category_display": "Data Access",
+      "category_id": "DATA",
+      "title": "GET /v1/orders silently accepts an unknown status filter",
+      "description": "Input validation is systematic for writes and for limit: body size, JSON shape, item pattern, quantity range and Idempotency-Key are checked and rejected with field-level 4xx errors (app/core.py lines 32-52, 99-104). The status query parameter of GET /v1/orders, however, is passed unchecked to store.list_orders (app/core.py line 105), although openapi.yaml restricts it to the Status enum (PENDING, CONFIRMED, CANCELLED). Reproduced locally: with one PENDING order present, status=pending returned 200 with \"orders\": [] instead of a 422. The cursor parameter is not validated either.",
+      "gap": "An agent that sends a mis-cased or invented status value receives an authoritative-looking empty page and concludes there are no matching orders, instead of a 422 that names the field and lets it correct the call.",
+      "recommendation": "In app/core.py dispatch() route 1, reject a status that is not one of PENDING, CONFIRMED, CANCELLED with Problem(422, \"invalid_field\", \"status must be PENDING, CONFIRMED or CANCELLED\", \"status\"), and add the case to test_bad_input_names_the_field in tests/test_api.py.",
+      "severity": "Medium",
+      "priority": "P2",
+      "effort": "Low",
+      "phase": 3,
+      "evidence": {
+        "file": "app/core.py",
+        "lines": "98-106"
+      },
+      "ara_metadata": {
+        "native_severity": "RISK-QUALITY",
+        "safety_impact": false,
+        "remediation_timeline": "0–30 days",
+        "compensating_controls": [
+          "Generate agent tools from openapi.yaml so the status argument is an enum the model cannot mis-case.",
+          "Have the agent tool upper-case the status argument before calling the API."
+        ]
+      }
+    },
+    {
+      "question_id": "API-Q8",
+      "category": "API Surface",
+      "category_display": "API & Tooling",
+      "category_id": "API",
+      "title": "Per-client rate limit is not exposed in headers or in the spec",
+      "description": "app/core.py dispatch() counts every request with store.hit and compares it with client[\"per_minute\"] (default 60, app/auth.py new_client) and returns a structured 429 with Retry-After: 60 when exceeded (lines 89-90). The current count is known on every request but is not returned, and openapi.yaml does not state the per-client per-minute or daily_orders limits.",
+      "gap": "Agents learn the per-client limits only by hitting 429 or daily_order_limit, so they cannot pace themselves ahead of time.",
+      "recommendation": "Return X-RateLimit-Limit (client per_minute) and X-RateLimit-Remaining (per_minute minus the count from store.hit) from app/core.py dispatch()/handle() on every authenticated response, and document both headers and the per_minute and daily_orders limits in openapi.yaml.",
+      "severity": "Low",
+      "priority": "P3",
+      "effort": "Low",
+      "phase": 3,
+      "evidence": {
+        "file": "app/core.py",
+        "lines": "89-90"
+      },
+      "ara_metadata": {
+        "native_severity": "INFO",
+        "safety_impact": false
+      }
+    },
+    {
+      "question_id": "OBS-Q3",
+      "category": "Observability",
+      "category_display": "Observability",
+      "category_id": "OBS",
+      "title": "No metric for orders created, held for approval, confirmed or cancelled",
+      "description": "Only infrastructure metrics exist: API Gateway MetricsEnabled (template.yaml line 52) and the 5XXError and p99 Latency alarms (template.yaml lines 77-102). The per-request log line in app/core.py handle() (line 135) records request_id, client, method, status and duration but not the action or outcome, and no Embedded Metric Format or put_metric_data call exists in app/.",
+      "gap": "There is no signal for whether agent traffic produces confirmed orders, piles up PENDING orders waiting for a reviewer, or keeps hitting the daily_order_limit.",
+      "recommendation": "Emit CloudWatch Embedded Metric Format lines from the log function in app/lambda_handler.py (fed by app/core.py dispatch() after each write) with OrdersCreated, OrdersPending, OrdersConfirmed, OrdersCancelled and DailyLimitRejected, dimensioned by client, and add an alarm on OrdersPending in template.yaml if the approval backlog matters.",
+      "severity": "Low",
+      "priority": "P3",
+      "effort": "Low",
+      "phase": 3,
+      "evidence": {
+        "file": "app/lambda_handler.py",
+        "lines": "17-18"
+      },
+      "ara_metadata": {
+        "native_severity": "INFO",
+        "safety_impact": false
+      }
+    }
+  ],
+  "evaluations": [
+    {
+      "question_id": "API-Q1",
+      "category_id": "API",
+      "title": "Documented API Interface",
+      "status": "pass",
+      "reason": "REST API with five operations under /v1/orders (app/core.py ROUTES, lines 80-81) behind API Gateway (template.yaml Api/Function), documented in openapi.yaml. No database, file or UI integration path is exposed to callers."
+    },
+    {
+      "question_id": "API-Q2",
+      "category_id": "API",
+      "title": "Machine-Readable API Specification",
+      "status": "pass",
+      "reason": "openapi.yaml (OpenAPI 3.0.3) covers all five routes in app/core.py ROUTES with request/response schemas; it validates with openapi-spec-validator 0.7.2 (run locally: \"openapi.yaml: OK\") and CI validates it and runs oasdiff breaking on every pull request (.github/workflows/ci.yml)."
+    },
+    {
+      "question_id": "API-Q4",
+      "category_id": "API",
+      "title": "Idempotent Write Operations",
+      "status": "pass",
+      "reason": "POST /v1/orders requires an Idempotency-Key (app/core.py line 46-47); the key, the order and the daily counter are written in one DynamoDB transaction with attribute_not_exists (app/store.py Dynamo.create_order), a repeat returns the first order (200) and a different body under the same key returns 409. Cancel/confirm require If-Match and a conditional update, so a retry cannot change an order twice. Verified by test_same_key_makes_one_order for both Memory and moto-backed Dynamo stores."
+    },
+    {
+      "question_id": "API-Q5",
+      "category_id": "API",
+      "title": "Structured Response Format",
+      "status": "pass",
+      "reason": "All responses are JSON with Content-Type: application/json (app/core.py handle(), line 137), described by schemas in openapi.yaml."
+    },
+    {
+      "question_id": "API-Q6",
+      "category_id": "API",
+      "title": "Asynchronous Operation Support",
+      "status": "not_evaluated_extended",
+      "reason": "Extended question not triggered — every operation is a single synchronous DynamoDB/S3 request bounded by the 10-second Lambda timeout (template.yaml line 60); no operation exceeds 30s and no long-running workflow exists."
+    },
+    {
+      "question_id": "API-Q7",
+      "category_id": "API",
+      "title": "Event Emission for State Changes",
+      "status": "pass",
+      "reason": "No finding: the only asynchronous transition is PENDING → CONFIRMED by a reviewer, and the repo shows no consumer that has to poll for it (no polling loop, no polling guidance in README.md, docs/ or openapi.yaml). Current state is readable with GET /v1/orders/{id}."
+    },
+    {
+      "question_id": "AUTH-Q1",
+      "category_id": "AUTH",
+      "title": "Machine Identity Authentication",
+      "status": "pass",
+      "reason": "Each machine client has its own random 256-bit key (app/auth.py new_client, secrets.token_urlsafe(32)) sent as a bearer token (openapi.yaml securitySchemes.clientKey); only its SHA-256 is stored. The authenticated client id is attributed in every audit entry (principal) and log line (client) in app/core.py."
+    },
+    {
+      "question_id": "AUTH-Q2",
+      "category_id": "AUTH",
+      "title": "Scoped Permissions (Least Privilege)",
+      "status": "pass",
+      "reason": "Per-client scopes orders:read, orders:write and orders:approve (app/core.py ROUTES) let an agent be granted read-only access; tests show a read-only client is refused writes (test_client_without_a_valid_key_or_scope_is_refused). The Lambda role in template.yaml is limited to GetItem/PutItem/UpdateItem on the table, Query on the by-client index, PutObject on the audit bucket and Decrypt/GenerateDataKey on the data key. The KMS key policy's account-root statement is the standard default key policy."
+    },
+    {
+      "question_id": "AUTH-Q3",
+      "category_id": "AUTH",
+      "title": "Action-Level Authorization",
+      "status": "pass",
+      "reason": "Authorization is checked per route and action: read, write (create/cancel) and approve (confirm) are separate scopes enforced in app/core.py dispatch() (line 96-97), and cancel/read are restricted to the client's own orders."
+    },
+    {
+      "question_id": "AUTH-Q4",
+      "category_id": "AUTH",
+      "title": "Identity Propagation and Delegation",
+      "status": "pass",
+      "reason": "By design: \"Callers are programs, not people: each one has its own key\" (README.md). There is no on-behalf-of-user mode to distinguish, and no user data is held (docs/data.md), so the service identity is the only subject."
+    },
+    {
+      "question_id": "AUTH-Q5",
+      "category_id": "AUTH",
+      "title": "Credential Management",
+      "status": "pass",
+      "reason": "No credentials in code or config: client keys are generated with secrets.token_urlsafe and only hashes are stored (app/auth.py); AWS access uses the Lambda execution role and GitHub OIDC role assumption (.github/workflows/ci.yml configure-aws-credentials with role-to-assume). Key replacement is documented in docs/operations.md (\"Replace a key\"). The only literal keys are moto dummy values in tests/test_api.py."
+    },
+    {
+      "question_id": "AUTH-Q6",
+      "category_id": "AUTH",
+      "title": "Immutable Audit Logging",
+      "status": "pass",
+      "reason": "Every write records an attempt entry before the change and a done entry after it, with principal, request_id, action, order and version (app/core.py lines 113-119); a failed audit write stops the change (test_failed_audit_stops_the_change). Entries go to AuditBucket with Object Lock in COMPLIANCE mode for 90 days, versioning and public access block (template.yaml lines 34-45) and a SHA-256 checksum on upload (app/lambda_handler.py audit())."
+    },
+    {
+      "question_id": "AUTH-Q7",
+      "category_id": "AUTH",
+      "title": "Agent Identity Suspension",
+      "status": "pass",
+      "reason": "Setting active to false on a client record stops that key at its next request without affecting others (app/auth.py authenticate; docs/operations.md \"Suspend a client\"); covered by test_suspended_client_is_refused_and_others_continue."
+    },
+    {
+      "question_id": "STATE-Q1",
+      "category_id": "STATE",
+      "title": "Compensation and Rollback",
+      "status": "pass",
+      "reason": "No multi-step write sequence exists: each request changes one order in one transaction (create via transact_write_items in app/store.py; cancel/confirm via one conditional update_item), and cancel is the documented undo (docs/operations.md \"Undo an order\")."
+    },
+    {
+      "question_id": "STATE-Q2",
+      "category_id": "STATE",
+      "title": "Queryable Current State",
+      "status": "pass",
+      "reason": "GET /v1/orders/{id} (strongly consistent read, app/store.py _get ConsistentRead=True) and GET /v1/orders with a status filter expose status and version before an agent acts."
+    },
+    {
+      "question_id": "STATE-Q3",
+      "category_id": "STATE",
+      "title": "Concurrency Controls",
+      "status": "pass",
+      "reason": "Optimistic locking: cancel/confirm require If-Match with the current version and the update is conditional on version = :v (app/store.py update_status); stale versions return 412 (test_cancel_needs_the_current_version). Idempotency keys are protected by attribute_not_exists in the create transaction."
+    },
+    {
+      "question_id": "STATE-Q4",
+      "category_id": "STATE",
+      "title": "Circuit Breakers and Resilience",
+      "status": "pass",
+      "reason": "The only dependencies are DynamoDB and S3. app/lambda_handler.py configures botocore with connect_timeout=2, read_timeout=3 and standard retry mode (max_attempts 3), whose retry quota stops retries when the dependency keeps failing; the function timeout is 10 seconds (template.yaml)."
+    },
+    {
+      "question_id": "STATE-Q5",
+      "category_id": "STATE",
+      "title": "Rate Limiting and Throttling",
+      "status": "pass",
+      "reason": "Per-client per-minute limit with a structured 429 and Retry-After (app/core.py lines 89-90, counter in DynamoDB with TTL) plus a stage-wide API Gateway throttle of 50 rps / burst 100 (template.yaml line 52); covered by test_too_many_requests."
+    },
+    {
+      "question_id": "STATE-Q6",
+      "category_id": "STATE",
+      "title": "Blast Radius and Transaction Limits",
+      "status": "pass",
+      "reason": "Business-domain caps exist per client: daily_orders (default 50) is enforced atomically in the create transaction (app/store.py, condition n < :max), quantity is capped at 1000 and orders above 100 wait for approval (app/core.py); covered by test_daily_limit."
+    },
+    {
+      "question_id": "STATE-Q7",
+      "category_id": "STATE",
+      "title": "Graceful Degradation Signaling",
+      "status": "not_evaluated_extended",
+      "reason": "Extended question not triggered — no priority was supplied and nothing in the repository marks the service as P0 or on a critical path. Archetype: stateful-crud, agent_scope: write-enabled."
+    },
+    {
+      "question_id": "HITL-Q1",
+      "category_id": "HITL",
+      "title": "Draft/Pending State",
+      "status": "pass",
+      "reason": "Orders with draft: true or more than 100 items are stored as PENDING and are only committed by POST /v1/orders/{id}/confirm (app/core.py create(); README.md); covered by test_large_or_draft_order_waits_for_a_reviewer."
+    },
+    {
+      "question_id": "HITL-Q3",
+      "category_id": "HITL",
+      "title": "Sandbox/Staging Environment",
+      "status": "pass",
+      "reason": "template.yaml takes Stage=staging|production; docs/operations.md describes deploying staging with seed data from docs/seed-orders.json; app/server.py runs a local in-memory instance bound to 127.0.0.1 with demo agent and reviewer keys; CI prints change sets for orders-staging."
+    },
+    {
+      "question_id": "DATA-Q1",
+      "category_id": "DATA",
+      "title": "Sensitive Data Classification",
+      "status": "na",
+      "reason": "Not a data-handling target — no PII/PHI/financial/credential data is stored, processed, or logged. docs/data.md: \"No personal, health or payment data is accepted or stored\"; requests accept only item and quantity (app/core.py create()). Client records hold only a SHA-256 of each key, never the key (app/auth.py), and are not returned by any endpoint; responses are projected through view() which omits the client field."
+    },
+    {
+      "question_id": "DATA-Q2",
+      "category_id": "DATA",
+      "title": "Data Residency and Sovereignty",
+      "status": "pass",
+      "reason": "By design: docs/data.md states the data is outside residency rules (GDPR, PIPA) and callers may pass it to a model in any Region; it contains no personal, health or payment data."
+    },
+    {
+      "question_id": "DATA-Q3",
+      "category_id": "DATA",
+      "title": "Selective Query Support",
+      "status": "pass",
+      "reason": "GET /v1/orders supports limit (1-100, default 20, out-of-range rejected with 422), cursor pagination and a status filter (app/core.py lines 98-106; app/store.py list_orders); covered by test_pages."
+    },
+    {
+      "question_id": "DATA-Q5",
+      "category_id": "DATA",
+      "title": "Temporal Metadata and Freshness",
+      "status": "pass",
+      "reason": "Orders carry created_at and updated_at in UTC ISO 8601 (app/core.py now()); list responses include as_of, and docs/data.md documents that single reads are strongly consistent and the list may lag by about a second."
+    },
+    {
+      "question_id": "DATA-Q6",
+      "category_id": "DATA",
+      "title": "PII Redaction in Logs",
+      "status": "pass",
+      "reason": "Log lines contain only request_id, client id, method, status and duration; the error path logs only the exception type (app/core.py lines 132-136, comment \"no request content in the log or in the answer\"). test_write_is_audited_and_content_is_not_logged asserts no body content or key appears in logs or audit entries."
+    },
+    {
+      "question_id": "DATA-Q7",
+      "category_id": "DATA",
+      "title": "Data Quality Awareness",
+      "status": "pass",
+      "reason": "No finding: every stored field is required and validated at write time (item pattern, quantity range, status enum set by the code — app/core.py create()), so completeness is enforced by construction; no data-quality tooling exists and none is needed for this single-table order store."
+    },
+    {
+      "question_id": "DISC-Q1",
+      "category_id": "DISC",
+      "title": "Schema Versioning and API Contracts",
+      "status": "pass",
+      "reason": "openapi.yaml is versioned under /v1 with a stated policy that breaking changes get a new /v2 prefix; CI fails pull requests on breaking changes with oasdiff breaking --fail-on ERR (.github/workflows/ci.yml)."
+    },
+    {
+      "question_id": "DISC-Q2",
+      "category_id": "DISC",
+      "title": "Semantically Meaningful Field Names",
+      "status": "pass",
+      "reason": "Field names in openapi.yaml schemas and app/core.py view() are plain and descriptive (id, item, quantity, status, version, created_at, updated_at, next_cursor, as_of, error.code/message/retryable/field)."
+    },
+    {
+      "question_id": "DISC-Q3",
+      "category_id": "DISC",
+      "title": "Data Catalog / Metadata Layer",
+      "status": "pass",
+      "reason": "docs/data.md is a data dictionary for every order field with meaning and class, plus consistency notes; openapi.yaml describes the API catalog."
+    },
+    {
+      "question_id": "OBS-Q1",
+      "category_id": "OBS",
+      "title": "Distributed Tracing and Structured Logging",
+      "status": "pass",
+      "reason": "X-Ray tracing is active on API Gateway (TracingEnabled) and Lambda (Tracing: Active) in template.yaml; logs are JSON (app/lambda_handler.py log()); a W3C traceparent trace id is reused as request_id, returned as X-Request-Id and written to every log and audit entry (app/core.py handle())."
+    },
+    {
+      "question_id": "OBS-Q2",
+      "category_id": "OBS",
+      "title": "Alerting on Error Rates and Latency",
+      "status": "pass",
+      "reason": "ErrorAlarm (API Gateway 5XXError average > 2% for 3 minutes) and LatencyAlarm (p99 > 2000 ms for 3 minutes) notify the AlarmTopic SNS topic that pages on-call (template.yaml lines 77-102); application 500s count as 5XX because handle() returns them through API Gateway."
+    },
+    {
+      "question_id": "ENG-Q1",
+      "category_id": "ENG",
+      "title": "Infrastructure Governance for Agent-Facing Surface",
+      "status": "pass",
+      "reason": "API Gateway, Lambda, IAM policies, KMS key, table and audit bucket are all defined in template.yaml; docs/operations.md states main accepts only reviewed pull requests, CI prints a change set after merge without applying it, and a nightly job runs CloudFormation drift detection on orders-production and fails unless IN_SYNC (.github/workflows/ci.yml)."
+    },
+    {
+      "question_id": "ENG-Q2",
+      "category_id": "ENG",
+      "title": "CI/CD with API Contract Testing",
+      "status": "pass",
+      "reason": "CI runs the API test suite, validates openapi.yaml and blocks breaking API changes with oasdiff on pull requests (.github/workflows/ci.yml)."
+    },
+    {
+      "question_id": "ENG-Q3",
+      "category_id": "ENG",
+      "title": "Rollback Capability",
+      "status": "pass",
+      "reason": "AutoPublishAlias live with DeploymentPreference Canary10Percent5Minutes rolls back automatically on ErrorAlarm/LatencyAlarm (template.yaml lines 62-65); docs/operations.md documents manual rollback by pointing the live alias at the previous version."
+    },
+    {
+      "question_id": "ENG-Q4",
+      "category_id": "ENG",
+      "title": "API Test Coverage",
+      "status": "pass",
+      "reason": "tests/test_api.py runs 12 API-level tests against both the in-memory and a moto-backed DynamoDB store (24 total) covering idempotency, auth and scopes, suspension, approval, versions, isolation, daily limit, field-level validation, pagination, audit and rate limiting; CI runs them on every push and pull request. Run locally with moto 5.2.7 / boto3 1.45.8: Ran 24 tests, OK."
+    },
+    {
+      "question_id": "ENG-Q5",
+      "category_id": "ENG",
+      "title": "Encryption at Rest for Agent-Accessible Data",
+      "status": "pass",
+      "reason": "The DynamoDB table uses SSE with a customer-managed KMS key with rotation enabled (template.yaml lines 8-31); the audit bucket uses SSE-S3 (AES256) and holds only ids and actions."
+    }
+  ],
+  "remediation_roadmap": {
+    "phases": [
+      2,
+      3
+    ],
+    "items": [
+      {
+        "phase": 2,
+        "phase_name": "Safety",
+        "findings": [
+          "HITL-Q2"
+        ],
+        "summary": "Enforce separation of duties on the approval gate so an agent key can never confirm its own PENDING orders."
+      },
+      {
+        "phase": 3,
+        "phase_name": "Quality",
+        "findings": [
+          "API-Q3",
+          "DATA-Q4",
+          "API-Q8",
+          "OBS-Q3"
+        ],
+        "summary": "Make gateway-level errors follow the Error schema, validate the status filter, and add rate-limit headers and order outcome metrics."
+      }
+    ]
+  },
+  "recommended_actions": [
+    {
+      "action": "Reject self-approval of PENDING orders",
+      "question_ids": [
+        "HITL-Q2"
+      ],
+      "priority": "P1",
+      "effort": "Low",
+      "rationale": "The approval gate is the human check on large and draft orders; it must hold even if an agent key is over-scoped."
+    },
+    {
+      "action": "Add structured API Gateway GatewayResponses",
+      "question_ids": [
+        "API-Q3"
+      ],
+      "priority": "P2",
+      "effort": "Low",
+      "rationale": "Gateway throttling and timeouts are the errors agents most need to classify as retryable."
+    },
+    {
+      "action": "Validate the status query parameter",
+      "question_ids": [
+        "DATA-Q4"
+      ],
+      "priority": "P2",
+      "effort": "Low",
+      "rationale": "An invalid filter currently returns an empty list that an agent will trust."
+    },
+    {
+      "action": "Expose rate-limit headers and emit order outcome metrics",
+      "question_ids": [
+        "API-Q8",
+        "OBS-Q3"
+      ],
+      "priority": "P3",
+      "effort": "Low",
+      "rationale": "Lets agents pace themselves and lets operators see whether agent traffic produces confirmed orders."
+    }
+  ]
+}

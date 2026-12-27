@@ -1,0 +1,328 @@
+{
+ "runs": {
+  "base-1": {
+   "exit": "0",
+   "started": "2026-12-27T03:03:08Z",
+   "ended": "2026-12-27T03:10:05Z",
+   "agent_minutes": 48.14,
+   "grade": "Pilot-Ready",
+   "qualifier": null,
+   "blockers": 0,
+   "safety": 1,
+   "type": "application",
+   "archetype": "stateful-crud",
+   "scope": "write-enabled",
+   "questions": 43,
+   "severity": {
+    "High": 1,
+    "Medium": 1,
+    "Low": 2
+   },
+   "findings": {
+    "HITL-Q2": "High",
+    "DATA-Q4": "Medium",
+    "API-Q8": "Low",
+    "OBS-Q3": "Low"
+   },
+   "evidence": {
+    "ok": 4
+   }
+  },
+  "base-2": {
+   "exit": "0",
+   "started": "2026-12-27T03:13:40Z",
+   "ended": "2026-12-27T03:21:53Z",
+   "agent_minutes": 50.31,
+   "grade": "Pilot-Ready",
+   "qualifier": null,
+   "blockers": 0,
+   "safety": 1,
+   "type": "application",
+   "archetype": "stateful-crud",
+   "scope": "write-enabled",
+   "questions": 43,
+   "severity": {
+    "High": 1,
+    "Medium": 2,
+    "Low": 2
+   },
+   "findings": {
+    "HITL-Q2": "High",
+    "API-Q3": "Medium",
+    "DATA-Q4": "Medium",
+    "API-Q7": "Low",
+    "OBS-Q3": "Low"
+   },
+   "evidence": {
+    "ok": 5
+   }
+  },
+  "fix-1": {
+   "exit": "0",
+   "started": "2026-12-27T03:38:16Z",
+   "ended": "2026-12-27T03:49:12Z",
+   "agent_minutes": 59.51,
+   "grade": "Agent-Ready",
+   "qualifier": null,
+   "blockers": 0,
+   "safety": 0,
+   "type": "application",
+   "archetype": "stateful-crud",
+   "scope": "write-enabled",
+   "questions": 43,
+   "severity": {
+    "Medium": 6,
+    "Low": 4
+   },
+   "findings": {
+    "API-Q3": "Medium",
+    "STATE-Q2": "Medium",
+    "DATA-Q4": "Medium",
+    "OBS-Q2": "Medium",
+    "ENG-Q1": "Medium",
+    "ENG-Q2": "Medium",
+    "API-Q7": "Low",
+    "API-Q8": "Low",
+    "DATA-Q1": "Low",
+    "OBS-Q3": "Low"
+   },
+   "evidence": {
+    "ok": 8,
+    "lines missing": 1,
+    "no lines": 1
+   }
+  },
+  "v7-1": {
+   "exit": "0",
+   "started": "2026-12-27T03:30:08Z",
+   "ended": "2026-12-27T03:37:52Z",
+   "agent_minutes": 56.03,
+   "grade": "Pilot-Ready",
+   "qualifier": null,
+   "blockers": 0,
+   "safety": 1,
+   "type": "application",
+   "archetype": "stateful-crud",
+   "scope": "write-enabled",
+   "questions": 43,
+   "severity": {
+    "High": 1,
+    "Medium": 2,
+    "Low": 2
+   },
+   "findings": {
+    "HITL-Q2": "High",
+    "API-Q3": "Medium",
+    "DATA-Q4": "Medium",
+    "API-Q8": "Low",
+    "OBS-Q3": "Low"
+   },
+   "evidence": {
+    "ok": 5
+   }
+  },
+  "v8-1": {
+   "exit": "0",
+   "started": "2026-12-27T03:22:09Z",
+   "ended": "2026-12-27T03:29:52Z",
+   "agent_minutes": 50.5,
+   "grade": "Pilot-Ready",
+   "qualifier": "Pilot-Ready (Safety Concerns)",
+   "blockers": 0,
+   "safety": 3,
+   "type": "application",
+   "archetype": "stateful-crud",
+   "scope": "write-enabled",
+   "questions": 43,
+   "severity": {
+    "High": 3,
+    "Medium": 2,
+    "Low": 3
+   },
+   "findings": {
+    "AUTH-Q5": "High",
+    "AUTH-Q7": "High",
+    "STATE-Q5": "High",
+    "API-Q2": "Medium",
+    "DISC-Q1": "Medium",
+    "API-Q7": "Low",
+    "API-Q8": "Low",
+    "OBS-Q3": "Low"
+   },
+   "evidence": {
+    "ok": 8
+   }
+  }
+ },
+ "spread": {
+  "base": {
+   "runs": 2,
+   "grades": [
+    "Pilot-Ready"
+   ],
+   "in_every_run": 3,
+   "in_any_run": 6,
+   "same_severity_every_run": 3,
+   "not_in_every_run": [
+    "API-Q3",
+    "API-Q7",
+    "API-Q8"
+   ],
+   "severity_changed": []
+  }
+ },
+ "variants": {
+  "v7": {
+   "target": [],
+   "target_found": [
+    []
+   ],
+   "new_findings": [
+    []
+   ],
+   "severity_moved": [
+    []
+   ],
+   "grade": [
+    "Pilot-Ready"
+   ],
+   "grade_differs_from_every_base": [
+    false
+   ],
+   "safety": [
+    1
+   ],
+   "base_safety": [
+    1,
+    1
+   ]
+  },
+  "v8": {
+   "target": [
+    "API-Q2",
+    "AUTH-Q5",
+    "STATE-Q5"
+   ],
+   "target_found": [
+    [
+     "API-Q2",
+     "AUTH-Q5",
+     "STATE-Q5"
+    ]
+   ],
+   "new_findings": [
+    [
+     "API-Q2",
+     "AUTH-Q5",
+     "AUTH-Q7",
+     "DISC-Q1",
+     "STATE-Q5"
+    ]
+   ],
+   "severity_moved": [
+    []
+   ],
+   "grade": [
+    "Pilot-Ready (Safety Concerns)"
+   ],
+   "grade_differs_from_every_base": [
+    true
+   ],
+   "safety": [
+    3
+   ],
+   "base_safety": [
+    1,
+    1
+   ]
+  },
+  "fix": {
+   "target": [],
+   "target_found": [
+    []
+   ],
+   "new_findings": [
+    [
+     "DATA-Q1",
+     "ENG-Q1",
+     "ENG-Q2",
+     "OBS-Q2",
+     "STATE-Q2"
+    ]
+   ],
+   "severity_moved": [
+    []
+   ],
+   "grade": [
+    "Agent-Ready"
+   ],
+   "grade_differs_from_every_base": [
+    true
+   ],
+   "safety": [
+    0
+   ],
+   "base_safety": [
+    1,
+    1
+   ]
+  }
+ },
+ "ledger": [
+  {
+   "run": "base-1",
+   "limit": 30.0,
+   "reserved": "2026-12-27T03:03:08Z"
+  },
+  {
+   "run": "base-1",
+   "minutes": 48.14,
+   "from": "record",
+   "settled": "2026-12-27T03:10:20Z"
+  },
+  {
+   "run": "base-2",
+   "limit": 90.0,
+   "reserved": "2026-12-27T03:13:39Z"
+  },
+  {
+   "run": "base-2",
+   "minutes": 50.31,
+   "from": "record",
+   "settled": "2026-12-27T03:21:56Z"
+  },
+  {
+   "run": "v8-1",
+   "limit": 90.0,
+   "reserved": "2026-12-27T03:22:09Z"
+  },
+  {
+   "run": "v8-1",
+   "minutes": 50.5,
+   "from": "record",
+   "settled": "2026-12-27T03:29:55Z"
+  },
+  {
+   "run": "v7-1",
+   "limit": 90.0,
+   "reserved": "2026-12-27T03:30:08Z"
+  },
+  {
+   "run": "v7-1",
+   "minutes": 56.03,
+   "from": "record",
+   "settled": "2026-12-27T03:37:55Z"
+  },
+  {
+   "run": "fix-1",
+   "limit": 79.0,
+   "reserved": "2026-12-27T03:38:16Z"
+  },
+  {
+   "run": "fix-1",
+   "minutes": 59.51,
+   "from": "record",
+   "settled": "2026-12-27T03:49:17Z"
+  }
+ ]
+}

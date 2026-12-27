@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>최고 등급 도장이 찍힌 검사 보고서에서 돋보기가 남은 버그 한 줄을 비추는 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#433425" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e4ebe2"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#433425" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M62 34h150l40 40v192H62z" fill="#fffdf4"/>
+    <path d="M212 34v40h40" fill="#efe6d3"/>
+    <circle cx="112" cy="88" r="30" fill="#8fb8a6"/>
+    <path d="M98 88l10 11 19-22" stroke-width="7"/>
+    <path d="M158 80h36M158 100h60"/>
+    <path d="M84 144h16M84 176h16M84 240h16" stroke="#8fb8a6" stroke-width="10"/>
+    <path d="M116 144h104M116 176h70M116 240h60"/>
+    <path d="M84 208h16" stroke="#b44824" stroke-width="10"/>
+    <path d="M116 208h50"/>
+    <circle cx="206" cy="206" r="42" fill="#fffdf4" stroke-width="7"/>
+    <ellipse cx="206" cy="210" rx="14" ry="18" fill="#b44824" stroke-width="4"/>
+    <path d="M206 192v36M192 202l-10-6M192 213h-12M194 222l-9 8M220 202l10-6M220 213h12M218 222l9 8M200 192l-5-9M212 192l5-9" stroke-width="4"/>
+    <path d="M237 237l36 38" stroke-width="13"/>
+  </g>
+</svg>

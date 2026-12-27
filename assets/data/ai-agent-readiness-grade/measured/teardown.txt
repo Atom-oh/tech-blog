@@ -1,0 +1,6 @@
+
+aws: [ERROR]: An error occurred (NoSuchEntity) when calling the GetServiceLinkedRoleDeletionStatus operation: Cannot find deletion status for given id.
+service-linked role: SUCCEEDED
+/aws/TransformCustom is gone
+re-31-atx-run is gone
+AWSServiceRoleForAWSTransformCustom is gone

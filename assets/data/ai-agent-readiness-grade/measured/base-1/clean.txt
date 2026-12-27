@@ -1,0 +1,7 @@
+Deleted: <ID-1> (findings deleted)
+Deleted: shop::orders-api
+Removed: shop
+left source: 0
+left repository: 0
+left analysis: 0
+left findings: 0

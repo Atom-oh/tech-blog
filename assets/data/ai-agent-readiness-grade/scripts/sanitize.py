@@ -9,7 +9,8 @@ SECRET = r"""(?i)((?:secret[_-]?(?:access[_-]?)?key|aws[_-]?secret|(?:session|se
 LEFT = r"(?<![A-Za-z0-9/+])(?=[A-Za-z0-9/+]*[a-z])(?=[A-Za-z0-9/+]*[A-Z])(?=[A-Za-z0-9/+]*\d)[A-Za-z0-9+/]{40}(?![A-Za-z0-9/+])|(?:IQoJ|FwoG)[A-Za-z0-9/+=%_-]{20,}"
 SUBS = [(SECRET, r"\1<SECRET>"), (re.escape(os.environ["EXPECTED_ACCOUNT"]), "<ACCOUNT_ID>"), (r"\b(?:A[SK]IA|AROA)[A-Z0-9]{16,17}\b", "<KEY_ID>"),
         (r"\b(?:10|172|192)\.\d{1,3}\.\d{1,3}\.\d{1,3}\b", "<PRIVATE_IP>"), (r"/home/[^\s\"']+", "<PATH>"), (r"\b[\w.+-]+@(?!example\.com)[\w-]+(?:\.[\w-]+)+", "<EMAIL>"),
-        (r"\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b", lambda m: f"<UUID-{seen.setdefault(m[0], len(seen) + 1)}>")]
+        (r"\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b", lambda m: f"<UUID-{seen.setdefault(m[0], len(seen) + 1)}>"),
+        (r"\b01[0-9A-HJKMNP-TV-Z]{24}\b", lambda m: f"<ID-{seen.setdefault(m[0], len(seen) + 1)}>")]  # record IDs of AWS Transform
 
 
 def clean(t):

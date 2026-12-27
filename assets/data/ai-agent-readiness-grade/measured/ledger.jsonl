@@ -1,0 +1,10 @@
+{"run": "base-1", "limit": 30.0, "reserved": "2026-12-27T03:03:08Z"}
+{"run": "base-1", "minutes": 48.14, "from": "record", "settled": "2026-12-27T03:10:20Z"}
+{"run": "base-2", "limit": 90.0, "reserved": "2026-12-27T03:13:39Z"}
+{"run": "base-2", "minutes": 50.31, "from": "record", "settled": "2026-12-27T03:21:56Z"}
+{"run": "v8-1", "limit": 90.0, "reserved": "2026-12-27T03:22:09Z"}
+{"run": "v8-1", "minutes": 50.5, "from": "record", "settled": "2026-12-27T03:29:55Z"}
+{"run": "v7-1", "limit": 90.0, "reserved": "2026-12-27T03:30:08Z"}
+{"run": "v7-1", "minutes": 56.03, "from": "record", "settled": "2026-12-27T03:37:55Z"}
+{"run": "fix-1", "limit": 79.0, "reserved": "2026-12-27T03:38:16Z"}
+{"run": "fix-1", "minutes": 59.51, "from": "record", "settled": "2026-12-27T03:49:17Z"}

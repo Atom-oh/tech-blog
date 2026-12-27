@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>검사 한 번에 일어나는 일</title><desc>내 컴퓨터의 컨테이너 안에서 atx ct의 에이전트가 저장소 폴더를 읽고, 테스트와 작은 확인 코드를 실행한다. 읽은 코드를 AWS Transform으로 보내 모델의 판단을 받는다. 43개 질문의 결과가 보고서(JSON, Markdown, HTML)로 폴더에 남고, 심각도를 세어 등급이 나온다. 계정에는 소스, 저장소, 분석, 지적 기록이 생긴다.</desc><rect width="960" height="420" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="23" fill="#262724" font-weight="bold" text-anchor="start">검사 한 번에 일어나는 일</text>
+<text x="28.0" y="69.0" font-size="16.5" fill="#5f615a" font-weight="normal" text-anchor="start">에이전트의 작업은 내 컴퓨터에서, 모델 추론은 AWS에서</text>
+<rect x="28.0" y="96.0" width="440.0" height="300.0" rx="9" fill="#f1efe9" stroke="#b9b6aa" stroke-width="2"/>
+<text x="48.0" y="126.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">내 컴퓨터의 컨테이너</text>
+<rect x="48.0" y="144.0" width="180.0" height="96.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="138.0" y="187.1" font-size="17" fill="#55574f" font-weight="bold" text-anchor="middle">저장소 폴더</text>
+<text x="138.0" y="208.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">코드, 템플릿, 문서</text>
+<rect x="268.0" y="144.0" width="180.0" height="96.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="358.0" y="176.2" font-size="17" fill="#55574f" font-weight="bold" text-anchor="middle">atx ct 에이전트</text>
+<text x="358.0" y="197.9" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">파일을 읽고</text>
+<text x="358.0" y="219.7" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">테스트를 실행</text>
+<path d="M228 192L256 192" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M264 192l-10 -6v12z" fill="#5f615a"/>
+<rect x="48.0" y="284.0" width="400.0" height="92.0" rx="9" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="248.0" y="314.2" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">보고서</text>
+<text x="248.0" y="335.9" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">JSON · Markdown · HTML</text>
+<text x="248.0" y="357.7" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">질문 43개의 결과와 근거 줄</text>
+<path d="M358 240L358 272" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M358 280l-6 -10h12z" fill="#5f615a"/>
+<rect x="564.0" y="96.0" width="368.0" height="300.0" rx="9" fill="#f1efe9" stroke="#b9b6aa" stroke-width="2"/>
+<text x="584.0" y="126.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">AWS Transform (서울)</text>
+<rect x="584.0" y="144.0" width="328.0" height="96.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="748.0" y="187.1" font-size="17" fill="#55574f" font-weight="bold" text-anchor="middle">모델 추론</text>
+<text x="748.0" y="208.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">받은 코드로 다음 할 일과 답을 정함</text>
+<rect x="584.0" y="284.0" width="328.0" height="92.0" rx="9" fill="#eceae3" stroke="#55574f" stroke-width="2"/>
+<text x="748.0" y="314.2" font-size="17" fill="#55574f" font-weight="bold" text-anchor="middle">계정에 남는 기록</text>
+<text x="748.0" y="335.9" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">소스 · 저장소 · 분석 · 지적</text>
+<text x="748.0" y="357.7" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">분석 기록에 agent minute</text>
+<path d="M448 178L572 178" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M580 178l-10 -6v12z" fill="#5f615a"/>
+<path d="M584 208L460 208" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M452 208l10 -6v12z" fill="#5f615a"/>
+<text x="516.0" y="166.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="middle">코드</text>
+<text x="516.0" y="232.0" font-size="15" fill="#5f615a" font-weight="bold" text-anchor="middle">할 일</text>
+<path d="M748 240L748 272" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M748 280l-6 -10h12z" fill="#5f615a"/>
+</svg>

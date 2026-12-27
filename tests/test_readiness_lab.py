@@ -1,10 +1,10 @@
 """AI agent readiness samples: money must not run past the cap, a variant must differ only where intended, and counts must follow the report."""
-import json, os, subprocess, sys, tempfile, unittest
+import importlib.util, json, os, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 LAB = Path(__file__).resolve().parents[1] / "assets/data/ai-agent-readiness-grade"
-sys.path.insert(0, str(LAB / "scripts")); os.environ.setdefault("WORKDIR", tempfile.gettempdir())
-import summarize  # noqa: E402
+# Loaded by path: other samples also have a summarize.py, and one test process keeps only the first module of a name.
+spec = importlib.util.spec_from_file_location("readiness_summarize", LAB / "scripts/summarize.py"); summarize = importlib.util.module_from_spec(spec); spec.loader.exec_module(summarize)
 
 
 class Budget(unittest.TestCase):
@@ -48,8 +48,9 @@ class Targets(unittest.TestCase):
     def test_fix_closes_the_approval_gap_and_only_that(self):
         self.assertEqual(self.changed("fix-1"), {"app/core.py", "openapi.yaml", "tests/test_api.py"})
         a, b = (subprocess.run([sys.executable, str(LAB / "scripts/probe.py"), str(self.root / r / "orders-api")], capture_output=True, text=True, check=True).stdout.splitlines()[1:] for r in ("base-1", "fix-1"))
-        self.assertEqual(a, ["order of 900: PENDING", "reviewer reads it: 404 not_found", "reviewer confirms it: 200", "maker confirms its own order: 200 CONFIRMED", '"draft": "true" of 1: CONFIRMED'])
-        self.assertEqual(b, ["order of 900: PENDING", "reviewer reads it: 200 900", "reviewer confirms it: 200", "maker confirms its own order: 403 self_approval", '"draft": "true" of 1: CONFIRMED'])
+        same = ["maker lists status=PENDING: 200 1", "maker lists status=pending: 200 0", "reviewer lists status=PENDING: 200 0", "Idempotency-Key order.2026.0001: 400 missing_idempotency_key"]
+        self.assertEqual(a, ["order of 900: PENDING", "reviewer reads it: 404 not_found", "reviewer confirms it: 200", "maker confirms its own order: 200 CONFIRMED", '"draft": "true" of 1: CONFIRMED', *same])
+        self.assertEqual(b, ["order of 900: PENDING", "reviewer reads it: 200 900", "reviewer confirms it: 200", "maker confirms its own order: 403 self_approval", '"draft": "true" of 1: CONFIRMED', *same])
 
     def test_removed_guides_are_not_repeated_elsewhere(self):
         text = b"".join(self.files("v7-1").values()); self.assertNotIn(b"app.server\"", text); self.assertNotIn(b"python3 -m app.server", text); self.assertNotIn(b"coding agent", text)
@@ -111,9 +112,9 @@ class Check(unittest.TestCase):
 
 class Masking(unittest.TestCase):
     def test_account_values_are_masked_and_report_text_is_kept(self):
-        r = subprocess.run([sys.executable, "-c", "import sanitize; print(sanitize.clean('111122223333 arn:aws:sts::111122223333:assumed-role/x ASIA' + 'A' * 16 + ' 10.1.1.2 /home/me/w/a.py /work/orders-api/app/core.py a@corp.co dev@example.com 123e4567-e89b-12d3-a456-426614174000 STATE-Q5 12-18'))"],
+        r = subprocess.run([sys.executable, "-c", "import sanitize; print(sanitize.clean('111122223333 arn:aws:sts::111122223333:assumed-role/x ASIA' + 'A' * 16 + ' 10.1.1.2 /home/me/w/a.py /work/orders-api/app/core.py a@corp.co dev@example.com 123e4567-e89b-12d3-a456-426614174000 01ARZ3NDEKTSV4RRFFQ69G5FAV STATE-Q5 12-18'))"],
                            cwd=LAB / "scripts", env={**os.environ, "EXPECTED_ACCOUNT": "111122223333"}, capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(r.stdout.strip(), "<ACCOUNT_ID> arn:aws:sts::<ACCOUNT_ID>:assumed-role/x <KEY_ID> <PRIVATE_IP> <PATH> /work/orders-api/app/core.py <EMAIL> dev@example.com <UUID-1> STATE-Q5 12-18")
+        self.assertEqual(r.stdout.strip(), "<ACCOUNT_ID> arn:aws:sts::<ACCOUNT_ID>:assumed-role/x <KEY_ID> <PRIVATE_IP> <PATH> /work/orders-api/app/core.py <EMAIL> dev@example.com <UUID-1> <ID-2> STATE-Q5 12-18")
 
     def test_links_outside_paths_and_credentials_are_not_copied(self):
         with tempfile.TemporaryDirectory() as t:
