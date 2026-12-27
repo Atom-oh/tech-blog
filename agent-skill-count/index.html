@@ -118,13 +118,13 @@
 </tbody>
 </table>
 <h3>모델에게 실제로 보내는 것</h3>
-<p>도구 호출 기능은 쓰지 않았습니다. 목록을 시스템 프롬프트에 글로 넣고, 답도 글로 받습니다. <a href="../assets/data/agent-skill-count/scripts/bedrock.py">bedrock.py</a>에서 옮겼습니다.</p>
+<p>도구 호출 기능은 쓰지 않았습니다. 목록을 시스템 프롬프트에 글로 넣고, 답도 글로 받습니다. <a href="../assets/data/agent-skill-count/scripts/bedrock.py">bedrock.py</a>에서 옮겼습니다(<code>…</code>는 줄인 곳).</p>
 <pre><code class="language-python">SYSTEM = &quot;&quot;&quot;당신은 회사 업무를 돕는 에이전트입니다. 직원의 부탁을 읽고, 그 부탁을 처리할 스킬을 아래 목록에서 하나 고르세요.
 답은 한 줄입니다. 고른 스킬의 이름만 그대로 쓰고, 목록에 맞는 스킬이 없으면 NONE이라고만 쓰세요. 설명은 쓰지 마세요.
 
 스킬 목록:
 &quot;&quot;&quot;
-
+…
 def menu(skills):
     return SYSTEM + &quot;\n&quot;.join(f&quot;- {s['name']}: {s['description']}&quot; for s in skills)
 
@@ -136,11 +136,13 @@ def ask(c, model, skills, question, cache=False, effort=&quot;low&quot;):
     r = c.converse_stream(modelId=model, system=system, messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;text&quot;: question}]}],
                           inferenceConfig={&quot;maxTokens&quot;: 2000},
                           additionalModelRequestFields={&quot;output_config&quot;: {&quot;effort&quot;: effort}})
+    …
 </code></pre>
 <p><code>effort</code>는 Converse의 공통 항목이 아니라서 <code>additionalModelRequestFields</code>로 넘깁니다. 답의 상한 2,000토큰에 걸려 잘린 호출은 없었습니다. 본 측정 7,200번의 멈춘 이유가 모두 <code>end_turn</code>입니다. 호출이 실패하면 틀린 답으로 세지 않고, 다시 실행할 때 그 호출만 부르게 했습니다.</p>
 <h3>답을 읽는 규칙</h3>
 <p>이름만 쓰라고 해도 모델은 설명을 붙일 때가 있습니다. 너무 엄격하게 읽으면 맞힌 답을 틀렸다고 세고, 너무 너그러우면 지어낸 이름을 놓칩니다. 그래서 순서를 정했습니다.</p>
 <pre><code class="language-python">def pick(text, names):
+    …
     lines = [t.strip().strip(&quot;`*\&quot;'- .&quot;).strip() for t in (text, (text.strip().splitlines() or [&quot;&quot;])[-1])]
     for t in lines:                       # 1. 답 전체, 2. 마지막 줄이 이름과 같은가
         if t in names or t == NONE:
@@ -155,6 +157,7 @@ def ask(c, model, skills, question, cache=False, effort=&quot;low&quot;):
 <p>짧은 목록은 긴 목록의 일부로 만들었습니다. 10개 목록에도 헷갈리는 이웃 5개가 모두 들어 있으니, 달라지는 것은 길이뿐입니다(반복 수는 위 표 참고).</p>
 <p>목록을 만드는 <a href="../assets/data/agent-skill-count/scripts/catalog.py">코드</a>는 이렇습니다.</p>
 <pre><code class="language-python">def small(skills, q, size, near, seed):
+    …
     family = [s for s in skills if s[&quot;family&quot;] == q[&quot;family&quot;]]
     keep = family if near else [s for s in family if s[&quot;name&quot;] == q[&quot;answer&quot;]]
     dept = [s for s in skills if s[&quot;dept&quot;] == q[&quot;dept&quot;] and s[&quot;family&quot;] != q[&quot;family&quot;]]
@@ -420,7 +423,7 @@ rows = {q[&quot;id&quot;]: [skills[i][&quot;name&quot;] for i in b.rank(v, docs)
 <p>Claude를 Bedrock의 대화용 API인 Converse로 부른다면 목록 바로 뒤에 표시 하나를 넣어 켭니다. 여기까지를 저장하라는 뜻입니다.</p>
 <pre><code class="language-python">system = [{&quot;text&quot;: skill_list}, {&quot;cachePoint&quot;: {&quot;type&quot;: &quot;default&quot;}}]
 </code></pre>
-<p>응답의 <code>usage</code>에 <code>cacheReadInputTokens</code>가 0보다 크면 할인을 받은 것입니다. 1,000개 목록을 처음 보낸 호출의 기록은 이렇습니다.</p>
+<p>응답의 <code>usage</code>에 <code>cacheReadInputTokens</code>가 0보다 크면 할인을 받은 것입니다. Haiku에 다섯째 순서의 1,000개 목록을 처음 보낸 호출의 기록은 이렇습니다.</p>
 <pre><code class="language-json">{&quot;inputTokens&quot;: 64, &quot;outputTokens&quot;: 113, &quot;totalTokens&quot;: 73430, &quot;cacheReadInputTokens&quot;: 0, &quot;cacheWriteInputTokens&quot;: 73253}
 </code></pre>
 <p><code>inputTokens</code>는 <strong>캐시에 들지 않은 부분만</strong> 셉니다. 여기서는 목록 뒤에 온 질문 쪽의 64토큰입니다. 이 값만 더해 비용을 계산하면 7만 토큰을 빠뜨립니다. <code>inputTokens</code>, <code>cacheReadInputTokens</code>, <code>cacheWriteInputTokens</code>를 더해야 전체 입력입니다.</p>

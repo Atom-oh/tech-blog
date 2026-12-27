@@ -83,7 +83,7 @@ tags: genai, bedrock
 
 ### 모델에게 실제로 보내는 것
 
-도구 호출 기능은 쓰지 않았습니다. 목록을 시스템 프롬프트에 글로 넣고, 답도 글로 받습니다. [bedrock.py](/assets/data/agent-skill-count/scripts/bedrock.py)에서 옮겼습니다.
+도구 호출 기능은 쓰지 않았습니다. 목록을 시스템 프롬프트에 글로 넣고, 답도 글로 받습니다. [bedrock.py](/assets/data/agent-skill-count/scripts/bedrock.py)에서 옮겼습니다(`…`는 줄인 곳).
 
 ```python
 SYSTEM = """당신은 회사 업무를 돕는 에이전트입니다. 직원의 부탁을 읽고, 그 부탁을 처리할 스킬을 아래 목록에서 하나 고르세요.
@@ -91,7 +91,7 @@ SYSTEM = """당신은 회사 업무를 돕는 에이전트입니다. 직원의 �
 
 스킬 목록:
 """
-
+…
 def menu(skills):
     return SYSTEM + "\n".join(f"- {s['name']}: {s['description']}" for s in skills)
 
@@ -103,6 +103,7 @@ def ask(c, model, skills, question, cache=False, effort="low"):
     r = c.converse_stream(modelId=model, system=system, messages=[{"role": "user", "content": [{"text": question}]}],
                           inferenceConfig={"maxTokens": 2000},
                           additionalModelRequestFields={"output_config": {"effort": effort}})
+    …
 ```
 
 `effort`는 Converse의 공통 항목이 아니라서 `additionalModelRequestFields`로 넘깁니다. 답의 상한 2,000토큰에 걸려 잘린 호출은 없었습니다. 본 측정 7,200번의 멈춘 이유가 모두 `end_turn`입니다. 호출이 실패하면 틀린 답으로 세지 않고, 다시 실행할 때 그 호출만 부르게 했습니다.
@@ -113,6 +114,7 @@ def ask(c, model, skills, question, cache=False, effort="low"):
 
 ```python
 def pick(text, names):
+    …
     lines = [t.strip().strip("`*\"'- .").strip() for t in (text, (text.strip().splitlines() or [""])[-1])]
     for t in lines:                       # 1. 답 전체, 2. 마지막 줄이 이름과 같은가
         if t in names or t == NONE:
@@ -132,6 +134,7 @@ def pick(text, names):
 
 ```python
 def small(skills, q, size, near, seed):
+    …
     family = [s for s in skills if s["family"] == q["family"]]
     keep = family if near else [s for s in family if s["name"] == q["answer"]]
     dept = [s for s in skills if s["dept"] == q["dept"] and s["family"] != q["family"]]
@@ -309,7 +312,7 @@ Claude를 Bedrock의 대화용 API인 Converse로 부른다면 목록 바로 뒤
 system = [{"text": skill_list}, {"cachePoint": {"type": "default"}}]
 ```
 
-응답의 `usage`에 `cacheReadInputTokens`가 0보다 크면 할인을 받은 것입니다. 1,000개 목록을 처음 보낸 호출의 기록은 이렇습니다.
+응답의 `usage`에 `cacheReadInputTokens`가 0보다 크면 할인을 받은 것입니다. Haiku에 다섯째 순서의 1,000개 목록을 처음 보낸 호출의 기록은 이렇습니다.
 
 ```json
 {"inputTokens": 64, "outputTokens": 113, "totalTokens": 73430, "cacheReadInputTokens": 0, "cacheWriteInputTokens": 73253}
