@@ -83,5 +83,6 @@ app.get('/cpu/async', async (req, res) => { await promisify(pbkdf2)('pw', 'salt'
 process.on('SIGTERM', () => process.exit(0));        // 정리할 시간은 1초뿐이다.
 
 // Web Functions로 옮기며 바뀐 곳: 받을 주소를 AWS_LAMBDA_HTTP_ENDPOINT에서 읽는다.
-const [host, port] = (process.env.AWS_LAMBDA_HTTP_ENDPOINT ?? `0.0.0.0:${process.env.PORT ?? 8080}`).split(':');
+// 이 값이 없으면 같은 컴퓨터에서만 받는다. Lambda Web Adapter도 127.0.0.1로 요청을 넘긴다.
+const [host, port] = (process.env.AWS_LAMBDA_HTTP_ENDPOINT ?? `127.0.0.1:${process.env.PORT ?? 8080}`).split(':');
 app.listen(Number(port), host, () => console.log(JSON.stringify({ msg: 'listening', env: ENV_ID, version: VERSION })));

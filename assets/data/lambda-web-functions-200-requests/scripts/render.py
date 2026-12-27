@@ -8,6 +8,7 @@ from xml.sax.saxutils import escape as e
 
 S, OUT = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8')), Path(sys.argv[2])
 FONT = "Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"
+SOFT = '#40423c'     # 색 있는 칸 위의 작은 글자. 다크 모드에서 그림이 어두워져도 읽히게 MUTED보다 진하다
 INK, MUTED, BG, PANEL, WHITE = '#262724', '#5f615a', '#faf9f6', '#f1efe9', '#ffffff'
 GREEN, RED, YEL, GRAY = ('#2f5f51', '#dcebe4'), ('#a03c1c', '#f6e7de'), ('#7a5a00', '#f7edcf'), (MUTED, PANEL)
 
@@ -39,8 +40,8 @@ def save(name, w, h, title, desc, body):
                             f'<rect width="{w}" height="{h:.0f}" rx="16" fill="{BG}"/>\n' + '\n'.join(body) + '\n</svg>\n', encoding='utf-8')
 
 
-def head(title, sub, mobile):
-    return [t(16, 32, title, 19, INK, 'bold'), t(16, 56, sub, 14.5, MUTED)] if mobile else [t(28, 42, title, 22, INK, 'bold'), t(28, 68, sub, 16, MUTED)]
+def head(title, sub, mobile, c=MUTED):
+    return [t(16, 32, title, 19, INK, 'bold'), t(16, 56, sub, 14.5, c)] if mobile else [t(28, 42, title, 22, INK, 'bold'), t(28, 68, sub, 16, c)]
 
 
 def between(d, digits=0, scale=1):
@@ -180,16 +181,16 @@ def canary():
           ('v2를 100%로', GREEN, sec('full', 'last_old_ms'), '뒤 마지막 v1 응답', '그 뒤로는 모두 v2'),
           ('v1로 되돌리기', RED, sec('back', 'last_old_ms'), '뒤 마지막 v2 응답', '그 뒤로는 모두 v1')]
     desc = title + '. ' + ' '.join(f'{a}: 명령 {v} {n}. {x}.' for a, _, v, n, x in ro)
-    b = head(title, sub, False)
+    b = head(title, sub, False, SOFT)
     for i, (a, tone, v, n, x) in enumerate(ro):
         q = 28 + i * 310
-        b += [box(q, 92, 284, 152, tone[1], tone[0]), t(q + 142, 122, f'{i + 1}. {a}', 17, tone[0], 'bold', 'middle'), t(q + 142, 164, v, 26, INK, 'bold', 'middle'), t(q + 142, 192, n, 15.5, INK, 'normal', 'middle'), t(q + 142, 224, x, 15, MUTED, 'normal', 'middle')]
+        b += [box(q, 92, 284, 152, tone[1], tone[0]), t(q + 142, 122, f'{i + 1}. {a}', 17, tone[0], 'bold', 'middle'), t(q + 142, 164, v, 26, INK, 'bold', 'middle'), t(q + 142, 192, n, 15.5, INK, 'normal', 'middle'), t(q + 142, 224, x, 15, SOFT, 'normal', 'middle')]
         if i < 2:
             b += [arrow(q + 286, 168, q + 309, 168)]
     save('webfn-canary.svg', 960, 264, title, desc, b)
-    b, y = head(title, '초당 10개 요청, 스택 5개의 최소~최대', True), 72
+    b, y = head(title, '초당 10개 요청, 스택 5개의 최소~최대', True, SOFT), 72
     for i, (a, tone, v, n, x) in enumerate(ro):
-        b += [box(8, y, 344, 112, tone[1], tone[0]), t(22, y + 29, f'{i + 1}. {a}', 16.5, tone[0], 'bold'), t(22, y + 64, v, 23, INK, 'bold'), t(338, y + 63, n, 15, INK, 'normal', 'end'), t(22, y + 94, x, 14.5, MUTED)]
+        b += [box(8, y, 344, 112, tone[1], tone[0]), t(22, y + 29, f'{i + 1}. {a}', 16.5, tone[0], 'bold'), t(22, y + 64, v, 23, INK, 'bold'), t(338, y + 63, n, 15, INK, 'normal', 'end'), t(22, y + 94, x, 14.5, SOFT)]
         y += 112
         if i < 2:
             b += [arrow(60, y, 60, y + 20)]

@@ -7,7 +7,7 @@
   <title>요청 200개를 받는 Lambda 실행 환경의 수</title>
   <meta name="description" content="같은 Express 앱을 이벤트 함수와 Lambda Web Functions에 올리고 요청 200개를 한꺼번에 보냈습니다. 실행 환경은 190여 개, 71개, 3개로 달랐고, 같은 전역 변수 버그가 떠 있는 환경의 수에 따라 숨었다가 드러났습니다. 요금이 달라지는 방식과 고칠 코드를 정리했습니다.">
   <link rel="canonical" href="https://blog.atomai.click/lambda-web-functions-200-requests/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/lambda-web-functions-200-requests/#article","mainEntityOfPage":"https://blog.atomai.click/lambda-web-functions-200-requests/","url":"https://blog.atomai.click/lambda-web-functions-200-requests/","headline":"요청 200개를 받는 Lambda 실행 환경의 수","description":"같은 Express 앱을 이벤트 함수와 Lambda Web Functions에 올리고 요청 200개를 한꺼번에 보냈습니다. 실행 환경은 190여 개, 71개, 3개로 달랐고, 같은 전역 변수 버그가 떠 있는 환경의 수에 따라 숨었다가 드러났습니다. 요금이 달라지는 방식과 고칠 코드를 정리했습니다.","datePublished":"2026-12-26","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/lambda-web-functions-200-requests.svg"],"keywords":["lambda","serverless","nodejs"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/lambda-web-functions-200-requests/#article","mainEntityOfPage":"https://blog.atomai.click/lambda-web-functions-200-requests/","url":"https://blog.atomai.click/lambda-web-functions-200-requests/","headline":"요청 200개를 받는 Lambda 실행 환경의 수","description":"같은 Express 앱을 이벤트 함수와 Lambda Web Functions에 올리고 요청 200개를 한꺼번에 보냈습니다. 실행 환경은 190여 개, 71개, 3개로 달랐고, 같은 전역 변수 버그가 떠 있는 환경의 수에 따라 숨었다가 드러났습니다. 요금이 달라지는 방식과 고칠 코드를 정리했습니다.","datePublished":"2026-12-26","dateModified":"2026-12-27","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/lambda-web-functions-200-requests.svg"],"keywords":["lambda","serverless","nodejs"]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="요청 200개를 받는 Lambda 실행 환경의 수">
   <meta property="og:description" content="같은 Express 앱을 이벤트 함수와 Lambda Web Functions에 올리고 요청 200개를 한꺼번에 보냈습니다. 실행 환경은 190여 개, 71개, 3개로 달랐고, 같은 전역 변수 버그가 떠 있는 환경의 수에 따라 숨었다가 드러났습니다. 요금이 달라지는 방식과 고칠 코드를 정리했습니다.">
@@ -38,7 +38,7 @@
 <header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>요청 200개를 받는 Lambda 실행 환경의 수</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/index.html#lambda">#lambda</a></li><li><a href="../tags/index.html#serverless">#serverless</a></li><li><a href="../tags/index.html#nodejs">#nodejs</a></li></ul></header>
 <div class="prose"><p class="lead">손님 200명이 한꺼번에 들어온 식당이 있습니다. 한 가게는 손님마다 요리사를 한 명씩 붙입니다. 옆 가게는 요리사 한 명이 냄비 여러 개를 함께 봅니다. 기본 Lambda 함수가 앞의 가게라면, 2026년 10월에 나온 <strong>Lambda Web Functions</strong>는 뒤의 가게입니다. 쓰던 웹 앱을 그대로 옮기면 요리사는 몇 명으로 줄고, 돈은 얼마나 줄고, 코드는 어디가 깨질까요? 같은 앱을 양쪽에 올려 서울 리전에서 재 봤습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 옮기기 전에 전역 변수부터 고치세요</strong>동시 요청 200개를 받은 실행 환경은 이벤트 함수가 191~198개, 갓 만든 Web Function이 59~73개, <strong>한동안 부하를 겪은 Web Function이 3개</strong>였습니다. 전역 변수에 사용자 값을 넣는 코드는 갓 만든 함수에서 <strong>40명 중 20~22명</strong>, 부하를 겪은 뒤에는 <strong>33~36명</strong>에게 남의 값을 보냈습니다. 그런데 환경이 140여 개 떠 있을 때 시험하면 <strong>0명</strong>이라 버그가 숨습니다. 요금은 오래 열린 연결에서는 크게 줄고, 가끔 몰리는 짧은 요청에서는 오히려 늘었습니다.</div>
+<div class="callout warn"><strong>먼저 결론: 옮기기 전에 전역 변수부터 고치세요</strong>동시 요청 200개를 받은 실행 환경은 이벤트 함수가 191~198개, 갓 만든 Web Function이 59~73개, <strong>한동안 부하를 겪은 Web Function이 2~3개</strong>였습니다. 전역 변수에 사용자 값을 넣는 코드는 갓 만든 함수에서 <strong>40명 중 20~22명</strong>, 부하를 겪은 뒤에는 <strong>33~36명</strong>에게 남의 값을 보냈습니다. 그런데 환경이 140여 개 떠 있을 때 시험하면 <strong>0명</strong>이라 버그가 숨습니다. 요금은 오래 열린 연결에서는 크게 줄고, 가끔 몰리는 짧은 요청에서는 오히려 늘었습니다.</div>
 
 <nav class="toc">
 <p><strong>목차</strong></p>
@@ -114,7 +114,7 @@ app.listen(Number(port), host);
 <tr>
 <td>Web Function, 부하를 겪은 뒤</td>
 <td><strong>1개</strong></td>
-<td><strong>3개</strong></td>
+<td><strong>2~3개</strong></td>
 </tr>
 </tbody>
 </table>
@@ -164,6 +164,7 @@ app.listen(Number(port), host);
 </code></pre>
 <pre><code class="language-text">29
 </code></pre>
+<p>이 29는 공개한 원자료에 들어 있지 않습니다. 명령의 출력이 어떤 모양인지만 보세요.</p>
 <p>요청이 들어오는 동안 떠 있는 수는 <code>EndpointActiveEnvironments</code> 지표로 봅니다.</p>
 <h2 id="globals">4. 시험에서 숨는 전역 변수 버그</h2>
 
@@ -257,16 +258,16 @@ scripts/local.sh
 </figure>
 
 <p><strong>긴 연결은 Web Function이 유리합니다.</strong> 이벤트 함수는 아무 일도 안 하는 90초를 200번 셌습니다. Web Function은 환경이 100개였던 처음에도 약 8분의 1이었고, 환경이 줄자 약 73분의 1이 됐습니다. 이벤트 함수의 메모리를 가장 작은 128 MB로 낮춘다고 계산해도 약 3센트로, Web Function보다 비쌉니다.</p>
-<p><strong>가끔 한 번 몰리는 짧은 요청은 반대입니다.</strong> 지속 부하를 겪지 않은 Web Function의 요금은 네 회차 모두 이벤트 함수의 약 33~35배였습니다. 짧은 몰림을 되풀이해도 줄지 않았습니다. 마지막 요청이 끝난 뒤에도 환경 대부분이 몇 분 더 떠 있었고, 요금의 90% 가까이가 이 메모리 값이었습니다. 부하를 겪어 환경이 5개로 줄어든 뒤에도 약 1.4배였습니다. 이벤트 함수를 128 MB로 낮춘다고 계산하면 차이는 더 벌어집니다. 다만 금액은 모두 4센트 이하입니다. 요청이 하루 종일 이어지면 떠 있는 시간을 여러 요청이 나눠 쓰므로 결과가 달라집니다. 이 글에서는 재지 않았습니다.</p>
+<p><strong>가끔 한 번 몰리는 짧은 요청은 반대입니다.</strong> 지속 부하를 겪지 않은 Web Function의 요금은 네 회차 모두 이벤트 함수의 약 33~35배였습니다. 짧은 몰림을 되풀이해도 줄지 않았습니다. 마지막 요청이 끝난 뒤에도 환경 대부분이 몇 분 더 떠 있었고, 요금의 90% 가까이가 이 메모리 값이었습니다. 부하를 겪어 환경이 5개로 줄어든 뒤에도 약 1.4~1.5배였습니다. 배율은 반올림하기 전의 금액으로 계산해, 그림의 센트 값을 나눈 것과 조금 다릅니다. 이벤트 함수를 128 MB로 낮춘다고 계산하면 차이는 더 벌어집니다. 다만 금액은 모두 4센트 이하입니다. 요청이 하루 종일 이어지면 떠 있는 시간을 여러 요청이 나눠 쓰므로 결과가 달라집니다. 이 글에서는 재지 않았습니다.</p>
 <p>그래서 함수의 응답 시간만 보고 비교하면 틀립니다. <strong>요청 사이가 얼마나 비는지, 요청이 얼마나 오래 기다리는지</strong>를 보세요.</p>
 <h2 id="cpu">6. CPU를 오래 쓰는 요청</h2>
 
-<p>요리사가 채소를 써느라 손을 못 떼면 다른 냄비가 넘칩니다. Node.js도 계산 하나가 길어지면 같은 환경의 다른 요청이 기다립니다. 암호 계산 요청 40개를 보내고 0.05초 뒤 가벼운 요청 10개를 보냈습니다. 답한 환경은 5~6개였습니다.</p>
+<p>요리사가 채소를 써느라 손을 못 떼면 다른 냄비가 넘칩니다. Node.js도 계산 하나가 길어지면 같은 환경의 다른 요청이 기다립니다. 암호 계산 요청 40개를 보내고 0.05초 뒤 가벼운 요청 10개를 보냈습니다. 답한 환경은 5~6개였습니다. 표는 가벼운 요청의 응답 시간이고, 스택별 가운데값의 범위입니다.</p>
 <table>
 <thead>
 <tr>
 <th>계산하는 코드</th>
-<th>가벼운 요청의 응답 시간(스택별 가운데값)</th>
+<th>가벼운 요청의 응답</th>
 </tr>
 </thead>
 <tbody>
@@ -364,7 +365,7 @@ aws lambda-web update-web-function-endpoint --function-name $FN --endpoint-name 
 </tbody>
 </table>
 <p><strong>서울 지원</strong>: <a href="https://aws.amazon.com/about-aws/whats-new/2026/10/aws-lambda-web-functions/">10월 12일 출시 공지</a>에 적힌 리전은 버지니아, 오하이오, 오레곤, 도쿄, 아일랜드이고 최신 목록은 리전별 기능 페이지를 보라고 합니다. AWS의 리전별 가용성 조회에서 Web Functions의 CloudFormation 자원은 서울에서 쓸 수 있다고 나오고, 서울 리전의 공개 가격표에도 요금이 있습니다. 이 글의 측정도 서울에서 했습니다. 서울에 추가됐다는 별도 공지는 찾지 못했습니다.</p>
-<p>이 글의 측정에 쓴 함수 요금은 약 2달러(추정)입니다. 사전 확인용 스택과 CloudFront, 로그 요금, 종료 기록이 남지 않은 환경 1개는 뺀 값입니다. 만든 자원은 모두 지우고 없어진 것을 확인했습니다.</p>
+<p>이 글의 측정에 쓴 함수 요금은 약 2달러(추정)입니다. 여기에는 사전 확인용 스택, 실험 구간 밖에서 보낸 요청, CloudFront와 로그 요금이 들어 있지 않습니다. 나중에 더한 스택 하나의 첫 시험(환경 143개, 약 3센트)도 뺐습니다. 그중 환경 1개의 종료 기록이 없어 사용량을 다 더할 수 없었습니다. 만든 자원은 모두 지우고 없어진 것을 확인했습니다.</p>
 <h2 id="refs">10. 참고 자료</h2>
 
 <ul>
