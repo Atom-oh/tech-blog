@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 638" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>정답은 원본을 실행한 출력</title><desc>숨겨 둔 입력 48건을 원본 COBOL과 AI가 옮긴 Java에 똑같이 넣고, 나온 파일을 한 바이트씩 견준다. AI 에이전트의 작업 폴더에는 원본 코드와 연습용 입력 한 건만 있고 숨겨 둔 입력과 정답은 없다.</desc><rect width="360" height="638" rx="16" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 638" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>정답은 원본을 실행한 출력</title><desc>숨겨 둔 입력 48건을 원본 COBOL과 AI가 옮긴 Java에 똑같이 넣고, 나온 파일을 한 바이트씩 견준다. AI 에이전트의 작업 폴더에는 원본 코드(‘문서만 보고’ 방법은 원본 코드 대신 문서), 연습용 입력 한 건과 그 입력의 예시 정답이 있고, 숨겨 둔 입력 48건과 그 정답은 없다.</desc><rect width="360" height="638" rx="16" fill="#faf9f6"/>
 <text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">정답은 원본을 실행한 출력</text>
 <rect x="8.0" y="50.0" width="344.0" height="218.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <rect x="8.0" y="296.0" width="344.0" height="330.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
