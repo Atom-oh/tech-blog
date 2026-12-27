@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 566" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>쓰기가 돌아온 뒤 5분</title><desc>쓰기가 돌아온 때부터 10초씩 묶은 값의 중앙값. CCM 끔: 표 페이지의 적중률은 처음 10초 8%, 60초 뒤 75%, 180초 뒤 98%. p50은 처음 10초 1.0초, 60초 뒤 2.6ms, 180초 뒤 0.5ms. CCM 켬: 표 페이지의 적중률은 처음 10초 99.7%, 60초 뒤 99.9%, 180초 뒤 거의 100%. p50은 처음 10초 0.5ms, 60초 뒤 0.4ms, 180초 뒤 0.4ms.</desc><rect width="360" height="566" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">쓰기가 돌아온 뒤 5분</text>
+<path d="M16 57h30" stroke="#a03c1c" stroke-width="3.6"/>
+<path d="M146 57h30" stroke="#2f5f51" stroke-width="3.6" stroke-dasharray="9 4"/>
+<text x="54.0" y="62.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">CCM 끔</text>
+<text x="184.0" y="62.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="start">CCM 켬</text>
+<text x="16.0" y="94.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">표 페이지의 적중률</text>
+<path d="M62.0 282.0H336.0" stroke="#cfcdc4" stroke-width="1"/>
+<text x="54.0" y="287.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">0%</text>
+<path d="M62.0 197.0H336.0" stroke="#cfcdc4" stroke-width="1"/>
+<text x="54.0" y="202.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">50%</text>
+<path d="M62.0 112.0H336.0" stroke="#cfcdc4" stroke-width="1"/>
+<text x="54.0" y="117.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">100%</text>
+<text x="62.0" y="304.4" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">0초</text>
+<text x="116.8" y="304.4" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">60</text>
+<text x="171.6" y="304.4" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">120</text>
+<text x="226.4" y="304.4" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">180</text>
+<text x="281.2" y="304.4" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">240</text>
+<text x="336.0" y="304.4" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">300초</text>
+<path d="M62.0 268.7L71.1 243.5L80.3 216.3L89.4 194.6L98.5 178.2L107.7 165.0L116.8 154.2L125.9 145.8L135.1 138.9L144.2 133.6L153.3 129.3L162.5 125.7L171.6 122.9L180.7 120.9L189.9 119.0L199.0 117.6L208.1 116.5L217.3 115.6L226.4 114.9L235.5 114.3L244.7 113.9L253.8 113.5L262.9 113.2L272.1 112.9L281.2 112.8L290.3 112.6L299.5 112.5L308.6 112.4L317.7 112.3L326.9 112.3L336.0 112.2" fill="none" stroke="#a03c1c" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M62.0 112.6L71.1 112.4L80.3 112.3L89.4 112.3L98.5 112.2L107.7 112.2L116.8 112.1L125.9 112.1L135.1 112.1L144.2 112.1L153.3 112.1L162.5 112.0L171.6 112.0L180.7 112.0L189.9 112.0L199.0 112.0L208.1 112.0L217.3 112.0L226.4 112.0L235.5 112.0L244.7 112.0L253.8 112.0L262.9 112.0L272.1 112.0L281.2 112.0L290.3 112.0L299.5 112.0L308.6 112.0L317.7 112.0L326.9 112.0L336.0 112.0" fill="none" stroke="#2f5f51" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="9 4"/>
+<text x="16.0" y="338.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">p50 응답 시간 (세로축은 10배씩)</text>
+<path d="M62.0 526.0H336.0" stroke="#cfcdc4" stroke-width="1"/>
+<text x="54.0" y="531.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">0.1ms</text>
+<path d="M62.0 485.5H336.0" stroke="#cfcdc4" stroke-width="1"/>
+<text x="54.0" y="490.5" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">1ms</text>
+<path d="M62.0 445.0H336.0" stroke="#cfcdc4" stroke-width="1"/>
+<text x="54.0" y="450.0" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">10ms</text>
+<path d="M62.0 404.6H336.0" stroke="#cfcdc4" stroke-width="1"/>
+<text x="54.0" y="409.6" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">100ms</text>
+<path d="M62.0 364.1H336.0" stroke="#cfcdc4" stroke-width="1"/>
+<text x="54.0" y="369.1" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">1초</text>
+<text x="62.0" y="548.4" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">0초</text>
+<text x="116.8" y="548.4" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">60</text>
+<text x="171.6" y="548.4" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">120</text>
+<text x="226.4" y="548.4" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">180</text>
+<text x="281.2" y="548.4" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">240</text>
+<text x="336.0" y="548.4" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">300초</text>
+<path d="M62.0 363.8L71.1 365.2L80.3 386.4L89.4 456.2L98.5 460.4L107.7 464.6L116.8 468.6L125.9 473.3L135.1 478.0L144.2 480.1L153.3 481.5L162.5 487.0L171.6 497.1L180.7 498.3L189.9 498.8L199.0 499.0L208.1 499.4L217.3 499.7L226.4 499.5L235.5 500.0L244.7 500.2L253.8 500.6L262.9 500.2L272.1 500.3L281.2 500.3L290.3 500.4L299.5 500.3L308.6 500.4L317.7 500.7L326.9 500.7L336.0 500.4" fill="none" stroke="#a03c1c" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M62.0 499.4L71.1 500.0L80.3 500.0L89.4 500.0L98.5 500.2L107.7 500.1L116.8 500.3L125.9 500.2L135.1 500.2L144.2 500.0L153.3 500.1L162.5 500.3L171.6 500.1L180.7 500.3L189.9 500.3L199.0 500.3L208.1 500.1L217.3 500.1L226.4 500.3L235.5 500.3L244.7 500.2L253.8 500.2L262.9 500.2L272.1 499.8L281.2 500.2L290.3 500.1L299.5 500.0L308.6 500.2L317.7 500.2L326.9 500.2L336.0 500.3" fill="none" stroke="#2f5f51" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="9 4"/>
+</svg>

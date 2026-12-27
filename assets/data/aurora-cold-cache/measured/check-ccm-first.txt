@@ -1,0 +1,59 @@
+===== shared_buffers: different_from_start (2026-12-26T16:27:07Z)
+--- query 1 on the writer
+buffers_sent_last_minute | buffers_found_last_minute | buffers_sent_last_scan | buffers_found_last_scan | warm_percent | shared_buffers 
+--------------------------+---------------------------+------------------------+-------------------------+--------------+----------------
+                       30 |                  30444864 |                      1 |                 1048134 |       100.00 | 1300000
+(1 row)
+--- query 2 on the writer
+relname       |  pages  | percent_of_table | often_used | shared_buffers 
+---------------------+---------+------------------+------------+----------------
+ orders              | 1025468 |            100.0 |      100.0 | 1300000
+ orders_pkey         |   22486 |            100.0 |      100.0 | 1300000
+ heartbeat           |     979 |            101.7 |        6.1 | 1300000
+ pg_toast_2618_index |       2 |            200.0 |        0.0 | 1300000
+(4 rows)
+--- query 2 on the reader
+relname | pages | percent_of_table | often_used | shared_buffers 
+---------+-------+------------------+------------+----------------
+(0 rows)
+
+===== shared_buffers: same (2026-12-26T16:31:36Z)
+--- query 1 on the writer
+buffers_sent_last_minute | buffers_found_last_minute | buffers_sent_last_scan | buffers_found_last_scan | warm_percent | shared_buffers 
+--------------------------+---------------------------+------------------------+-------------------------+--------------+----------------
+                        0 |                  30396031 |                      0 |                 1048139 |       100.00 | 1300000
+(1 row)
+--- query 2 on the writer
+relname       |  pages  | percent_of_table | often_used | shared_buffers 
+---------------------+---------+------------------+------------+----------------
+ orders              | 1025468 |            100.0 |      100.0 | 1300000
+ orders_pkey         |   22486 |            100.0 |      100.0 | 1300000
+ heartbeat           |     979 |            101.7 |        6.1 | 1300000
+ pg_toast_2618_index |       2 |            200.0 |        0.0 | 1300000
+(4 rows)
+--- query 2 on the reader
+relname   |  pages  | percent_of_table | often_used | shared_buffers 
+-------------+---------+------------------+------------+----------------
+ orders      | 1024522 |             99.9 |        0.0 | 1300000
+ orders_pkey |   22486 |            100.0 |        0.0 | 1300000
+ heartbeat   |      58 |              6.0 |        0.0 | 1300000
+(3 rows)
+
+===== shared_buffers: changed_later (2026-12-26T16:36:04Z)
+--- query 1 on the writer
+buffers_sent_last_minute | buffers_found_last_minute | buffers_sent_last_scan | buffers_found_last_scan | warm_percent | shared_buffers 
+--------------------------+---------------------------+------------------------+-------------------------+--------------+----------------
+                        0 |                  30396147 |                      0 |                 1048143 |       100.00 | 1300000
+(1 row)
+--- query 2 on the writer
+relname       |  pages  | percent_of_table | often_used | shared_buffers 
+---------------------+---------+------------------+------------+----------------
+ orders              | 1025468 |            100.0 |      100.0 | 1300000
+ orders_pkey         |   22486 |            100.0 |      100.0 | 1300000
+ heartbeat           |     979 |            101.7 |        6.1 | 1300000
+ pg_toast_2618_index |       2 |            200.0 |        0.0 | 1300000
+(4 rows)
+--- query 2 on the reader
+relname | pages | percent_of_table | often_used | shared_buffers 
+---------+-------+------------------+------------+----------------
+(0 rows)

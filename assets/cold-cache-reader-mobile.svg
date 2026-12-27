@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>리더의 캐시는 무엇으로 차 있었나</title><desc>끔, 노는 리더: 장애 조치 직전 표가 0% 차 있었고 p50이 평소로 돌아오는 데 118초. 끔, 같은 표를 읽던 리더: 장애 조치 직전 표가 97% 차 있었고 p50이 평소로 돌아오는 데 3.6초. 켬, 노는 리더: 장애 조치 직전 표가 99.7% 차 있었고 p50이 평소로 돌아오는 데 3.0초. 켬, 다른 표를 읽던 리더: 장애 조치 직전 표가 73% 차 있었고 p50이 평소로 돌아오는 데 116초.</desc><rect width="360" height="380" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">리더의 캐시는 무엇으로 차 있었나</text>
+<text x="16.0" y="72.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">끔 · 노는 리더</text>
+<text x="344.0" y="72.0" font-size="15.5" fill="#a03c1c" font-weight="bold" text-anchor="end">느림 118초</text>
+<rect x="16.0" y="84.0" width="328.0" height="34.0" rx="5" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="16.0" y="84.0" width="4.0" height="34.0" rx="5" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="28.0" y="106.5" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">표 0%</text>
+<text x="16.0" y="152.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">끔 · 같은 표를 읽던 리더</text>
+<text x="344.0" y="152.0" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="end">느림 3.6초</text>
+<rect x="16.0" y="164.0" width="328.0" height="34.0" rx="5" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="16.0" y="164.0" width="317.9" height="34.0" rx="5" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="26.0" y="186.5" font-size="15" fill="#ffffff" font-weight="bold" text-anchor="start">표 97%</text>
+<text x="16.0" y="232.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">켬 · 노는 리더</text>
+<text x="344.0" y="232.0" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="end">느림 3.0초</text>
+<rect x="16.0" y="244.0" width="328.0" height="34.0" rx="5" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="16.0" y="244.0" width="327.1" height="34.0" rx="5" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="26.0" y="266.5" font-size="15" fill="#ffffff" font-weight="bold" text-anchor="start">표 99.7%</text>
+<text x="16.0" y="312.0" font-size="15.5" fill="#262724" font-weight="bold" text-anchor="start">켬 · 다른 표를 읽던 리더</text>
+<text x="344.0" y="312.0" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="end">느림 116초</text>
+<rect x="16.0" y="324.0" width="328.0" height="34.0" rx="5" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="16.0" y="324.0" width="240.0" height="34.0" rx="5" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="26.0" y="346.5" font-size="15" fill="#ffffff" font-weight="bold" text-anchor="start">표 73%</text>
+</svg>

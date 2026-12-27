@@ -1,0 +1,23 @@
+# cluster	name	condition
+# Shuffled inside each block of two (seed 22). A shuffle is drawn again when one condition always fails over in the same direction:
+# the two instances swap roles in every trial, so odd and even trials go in opposite directions.
+a	t-a01	on
+a	t-a02	off
+a	t-a03	off
+a	t-a04	on
+a	t-a05	on
+a	t-a06	off
+a	t-a07	on+other
+a	t-a08	off+same
+a	t-a09	off+same
+a	t-a10	on+other
+b	t-b01	on
+b	t-b02	off
+b	t-b03	off
+b	t-b04	on
+b	t-b05	on
+b	t-b06	off
+b	t-b07	off+same
+b	t-b08	on+other
+b	t-b09	on+other
+b	t-b10	off+same

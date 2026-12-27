@@ -1,0 +1,135 @@
+{
+ "name": "t-b02",
+ "cluster": "b",
+ "condition": "off",
+ "warm_s": 180,
+ "after_s": 420,
+ "rps": 3000,
+ "writer": 1,
+ "reader": 2,
+ "reader_before_reset": {
+  "orders": 1025166,
+  "orders_pkey": 22486,
+  "history": 0,
+  "orders_usage_over_3": 1022695,
+  "used": 1048937,
+  "buffers": 1300000,
+  "orders_pages": 1025177,
+  "orders_pkey_pages": 22486
+ },
+ "shared_buffers": [
+  1300000,
+  1300000
+ ],
+ "start": {
+  "writer": {
+   "orders": 1025212,
+   "orders_pkey": 22486,
+   "history": 0,
+   "orders_usage_over_3": 1025079,
+   "used": 1048845,
+   "buffers": 1300000,
+   "orders_pages": 1025177,
+   "orders_pkey_pages": 22486
+  },
+  "reader": {
+   "orders": 0,
+   "orders_pkey": 0,
+   "history": 0,
+   "orders_usage_over_3": 0,
+   "used": 460,
+   "buffers": 1300000,
+   "orders_pages": 1025177,
+   "orders_pkey_pages": 22486
+  }
+ },
+ "start_ok": true,
+ "fill": [
+  [
+   32,
+   0,
+   0
+  ],
+  [
+   62,
+   0,
+   0
+  ],
+  [
+   92,
+   0,
+   0
+  ],
+  [
+   122,
+   0,
+   0
+  ],
+  [
+   152,
+   0,
+   0
+  ]
+ ],
+ "before": {
+  "writer": {
+   "orders": 1025212,
+   "orders_pkey": 22486,
+   "history": 0,
+   "orders_usage_over_3": 1025079,
+   "used": 1048867,
+   "buffers": 1300000,
+   "orders_pages": 1025177,
+   "orders_pkey_pages": 22486
+  },
+  "reader": {
+   "orders": 0,
+   "orders_pkey": 0,
+   "history": 0,
+   "orders_usage_over_3": 0,
+   "used": 505,
+   "buffers": 1300000,
+   "orders_pages": 1025177,
+   "orders_pkey_pages": 22486
+  },
+  "ccm_status": "ERROR:  Cluster Cache Manager is disabled"
+ },
+ "failover_at": "2026-12-26T14:09:34.919+00:00",
+ "failover_returned": "2026-12-26T14:09:35.129+00:00",
+ "roles_after": [
+  2,
+  1
+ ],
+ "end": {
+  "writer": {
+   "orders": 1024961,
+   "orders_pkey": 22486,
+   "history": 0,
+   "orders_usage_over_3": 1005015,
+   "used": 1048317,
+   "buffers": 1300000,
+   "orders_pages": 1025177,
+   "orders_pkey_pages": 22486
+  },
+  "demoted": {
+   "orders": 1024217,
+   "orders_pkey": 22486,
+   "history": 0,
+   "orders_usage_over_3": 1024084,
+   "used": 1047924,
+   "buffers": 1300000,
+   "orders_pages": 1025177,
+   "orders_pkey_pages": 22486
+  }
+ },
+ "events": [
+  [
+   "2026-12-26T14:09:41.903000+00:00",
+   "Started same AZ failover to DB instance: re-22-b-2"
+  ],
+  [
+   "2026-12-26T14:09:47.621000+00:00",
+   "Completed customer initiated failover to DB instance: re-22-b-2"
+  ]
+ ]
+}

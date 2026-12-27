@@ -1,0 +1,24 @@
+{
+ "at": "2026-12-26T18:55:36.881+00:00",
+ "shared_buffers": 1301015,
+ "before": {
+  "orders": 1024712,
+  "orders_pkey": 22471,
+  "history": 0,
+  "orders_usage_over_3": 0,
+  "used": 1047801,
+  "buffers": 1301015,
+  "orders_pages": 1025262,
+  "orders_pkey_pages": 22486
+ },
+ "after_plain_restart": {
+  "orders": 1024712,
+  "orders_pkey": 22471,
+  "history": 0,
+  "orders_usage_over_3": 0,
+  "used": 1047808,
+  "buffers": 1301015,
+  "orders_pages": 1025262,
+  "orders_pkey_pages": 22486
+ }
+}

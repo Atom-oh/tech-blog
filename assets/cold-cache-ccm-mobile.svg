@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 576" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>CCM이 켜졌을 때 오가는 것</title><desc>라이터의 캐시는 자주 쓰는 페이지로 차 있고 리더의 캐시는 절반쯤 차 있다. 1. 리더가 이미 가진 페이지의 요약을 라이터에 보낸다. 2. 라이터가 리더에 없는 페이지 가운데 자주 쓴 것의 주소만 보낸다. 3. 리더가 그 페이지를 저장소에서 직접 읽어 캐시에 올린다. 이 일을 되풀이한다.</desc><rect width="360" height="576" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">CCM이 켜졌을 때 오가는 것</text>
+<rect x="8.0" y="50.0" width="344.0" height="128.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="78.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">라이터</text>
+<text x="340.0" y="78.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="end">단골을 외우는 점원</text>
+<rect x="20.0" y="92.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="47.0" y="92.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="74.0" y="92.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="101.0" y="92.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="128.0" y="92.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="155.0" y="92.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="182.0" y="92.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="209.0" y="92.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="236.0" y="92.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="263.0" y="92.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="290.0" y="92.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="317.0" y="92.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="20.0" y="130.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="47.0" y="130.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="74.0" y="130.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="101.0" y="130.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="128.0" y="130.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="155.0" y="130.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="182.0" y="130.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="209.0" y="130.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="236.0" y="130.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="263.0" y="130.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="290.0" y="130.0" width="23.0" height="34.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="317.0" y="130.0" width="23.0" height="34.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<path d="M40.0 304.0L40.0 197.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M40.0 188.0L34.7 197.7L45.3 197.7z" fill="#5f615a"/>
+<text x="54.0" y="218.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">1. 가진 페이지</text>
+<text x="54.0" y="240.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">요약</text>
+<path d="M196.0 188.0L196.0 295.0" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M196.0 304.0L201.3 294.3L190.7 294.3z" fill="#2f5f51"/>
+<text x="210.0" y="252.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="start">2. 자주 쓴</text>
+<text x="210.0" y="274.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="start">페이지의 주소</text>
+<rect x="8.0" y="314.0" width="344.0" height="128.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="342.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">지정 리더</text>
+<text x="340.0" y="342.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="end">교대할 점원</text>
+<rect x="20.0" y="356.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="47.0" y="356.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="74.0" y="356.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="101.0" y="356.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="128.0" y="356.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="155.0" y="356.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="182.0" y="356.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="209.0" y="356.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="236.0" y="356.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="263.0" y="356.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="290.0" y="356.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="317.0" y="356.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="20.0" y="394.0" width="23.0" height="34.0" rx="3" fill="#2f5f51" stroke="#2f5f51" stroke-width="1.5"/>
+<rect x="47.0" y="394.0" width="23.0" height="34.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="74.0" y="394.0" width="23.0" height="34.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="101.0" y="394.0" width="23.0" height="34.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="128.0" y="394.0" width="23.0" height="34.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="155.0" y="394.0" width="23.0" height="34.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="182.0" y="394.0" width="23.0" height="34.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="209.0" y="394.0" width="23.0" height="34.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="236.0" y="394.0" width="23.0" height="34.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="263.0" y="394.0" width="23.0" height="34.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="290.0" y="394.0" width="23.0" height="34.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<rect x="317.0" y="394.0" width="23.0" height="34.0" rx="3" fill="#ffffff" stroke="#cfcdc4" stroke-width="1.5"/>
+<path d="M40.0 506.0L40.0 461.0" stroke="#7a5a00" stroke-width="2.4" fill="none"/><path d="M40.0 452.0L34.7 461.7L45.3 461.7z" fill="#7a5a00"/>
+<text x="54.0" y="486.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="start">3. 리더가 직접 읽어 채움</text>
+<rect x="8.0" y="514.0" width="344.0" height="48.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="180.0" y="544.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">클러스터 저장소</text>
+</svg>
