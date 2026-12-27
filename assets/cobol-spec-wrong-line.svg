@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 322" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>문서의 틀린 한 줄이 가는 길</title><desc>원본에서는 출금 횟수 칸에 부호가 없어 0에서 1을 빼면 1이 된다. 한 문서는 이것을 9가 된다고 적었다. 그 문서를 쓴 AI의 Java도, 그 문서만 받은 다른 AI의 Java도 9로 계산했다. 그래서 취소 세 번뿐인 계좌에 초과 출금 수수료 2.50이 붙어 잔액이 1,151.40이 아니라 1,148.90이 됐다.</desc><rect width="960" height="322" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">문서의 틀린 한 줄이 가는 길</text>
+<rect x="28.0" y="140.0" width="190.0" height="100.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="123.0" y="171.7" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">원본</text>
+<text x="123.0" y="196.3" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">0에서 1을 빼면</text>
+<text x="123.0" y="220.9" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">1</text>
+<path d="M218.0 190.0L253.0 190.0" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M262.0 190.0L252.3 184.7L252.3 195.3z" fill="#5f615a"/>
+<rect x="266.0" y="140.0" width="190.0" height="100.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="361.0" y="171.7" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">문서</text>
+<text x="361.0" y="196.3" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">0에서 1을 빼면</text>
+<text x="361.0" y="220.9" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">9</text>
+<path d="M456.0 178.0L499.6 134.4" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M506.0 128.0L495.4 131.1L502.9 138.6z" fill="#a03c1c"/>
+<path d="M456.0 202.0L499.6 245.6" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M506.0 252.0L502.9 241.4L495.4 248.9z" fill="#a03c1c"/>
+<rect x="510.0" y="82.0" width="190.0" height="90.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="605.0" y="121.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">문서를 쓴 AI</text>
+<text x="605.0" y="145.6" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">(횟수 + 9) % 10</text>
+<rect x="510.0" y="208.0" width="190.0" height="90.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="605.0" y="247.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="middle">문서만 받은 AI</text>
+<text x="605.0" y="271.6" font-size="17" fill="#262724" font-weight="normal" text-anchor="middle">(횟수 + 9) % 10</text>
+<path d="M700.0 128.0L739.4 163.9" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M746.0 170.0L742.4 159.6L735.3 167.4z" fill="#a03c1c"/>
+<path d="M700.0 252.0L739.4 216.1" stroke="#a03c1c" stroke-width="2.4" fill="none"/><path d="M746.0 210.0L735.3 212.6L742.4 220.4z" fill="#a03c1c"/>
+<rect x="750.0" y="140.0" width="184.0" height="100.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="842.0" y="185.1" font-size="19" fill="#a03c1c" font-weight="bold" text-anchor="middle">잔액 1,148.90</text>
+<text x="842.0" y="208.2" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">정답은 1,151.40</text>
+</svg>

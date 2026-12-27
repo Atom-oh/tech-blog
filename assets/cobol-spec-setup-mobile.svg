@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 638" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>정답은 원본을 실행한 출력</title><desc>숨겨 둔 입력 48건을 원본 COBOL과 AI가 옮긴 Java에 똑같이 넣고, 나온 파일을 한 바이트씩 견준다. AI 에이전트의 방에는 원본 코드와 연습용 입력 한 건만 있고 숨겨 둔 입력과 정답은 없다.</desc><rect width="360" height="638" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">정답은 원본을 실행한 출력</text>
+<rect x="8.0" y="50.0" width="344.0" height="218.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<rect x="8.0" y="296.0" width="344.0" height="330.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="78.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">AI 에이전트의 방</text>
+<text x="20.0" y="324.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">채점하는 방</text>
+<rect x="18.0" y="92.0" width="156.0" height="68.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="96.0" y="120.7" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">원본 COBOL</text>
+<text x="96.0" y="142.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">코드만, 실행 불가</text>
+<rect x="186.0" y="92.0" width="156.0" height="68.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="264.0" y="120.7" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">연습 입력 1건</text>
+<text x="264.0" y="142.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">정답도 함께</text>
+<path d="M96.0 160.0L142.4 189.2" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M150.0 194.0L144.6 184.4L139.0 193.3z" fill="#5f615a"/>
+<path d="M264.0 160.0L217.6 189.2" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M210.0 194.0L221.0 193.3L215.4 184.4z" fill="#5f615a"/>
+<rect x="100.0" y="198.0" width="160.0" height="56.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="180.0" y="231.9" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">옮긴 Java</text>
+<rect x="80.0" y="338.0" width="200.0" height="62.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="180.0" y="363.7" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="middle">입력 48건</text>
+<text x="180.0" y="385.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">평범 20, 경계 28</text>
+<path d="M140.0 400.0L107.0 426.4" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M100.0 432.0L110.8 430.1L104.2 421.9z" fill="#5f615a"/>
+<path d="M220.0 400.0L253.0 426.4" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M260.0 432.0L255.8 421.9L249.2 430.1z" fill="#5f615a"/>
+<rect x="18.0" y="436.0" width="156.0" height="68.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="96.0" y="464.7" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">원본 실행</text>
+<text x="96.0" y="486.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">출력 = 정답</text>
+<rect x="186.0" y="436.0" width="156.0" height="68.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="264.0" y="464.7" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">Java 실행</text>
+<text x="264.0" y="486.5" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">출력</text>
+<path d="M96.0 504.0L142.9 540.5" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M150.0 546.0L145.6 535.9L139.1 544.2z" fill="#5f615a"/>
+<path d="M264.0 504.0L217.1 540.5" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M210.0 546.0L220.9 544.2L214.4 535.9z" fill="#5f615a"/>
+<rect x="80.0" y="550.0" width="200.0" height="62.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="180.0" y="576.1" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">비교</text>
+<text x="180.0" y="597.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">한 바이트씩</text>
+</svg>

@@ -1,0 +1,812 @@
+{"run": "low/direct-01", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/direct-01", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/direct-01", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/direct-01", "tool": "read_file", "Path": "/work/original/INTPOST.cbl", "StartLine": 1}
+{"run": "low/direct-01", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/direct-01", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes) ===\")\n    for i in range(0, len(data), reclen):\n        print(f\"{i//reclen:2d}: [{data[i:i+reclen].decode(\\\"latin1\\\")}]\")\n\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/REJOUT\", 50)\ndump(\"sample/expected/RPTOUT\", 90)\nprint(\"RC:\", repr(open(\"sample/expected/RC\").read()))\n'"}
+{"run": "low/direct-01", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(\"=== %s (%d bytes) ===\" % (path, len(data)))\n    for i in range(0, len(data), reclen):\n        print(\"%2d: [%s]\" % (i//reclen, data[i:i+reclen].decode(\"latin1\")))\n\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/REJOUT\", 50)\ndump(\"sample/expected/RPTOUT\", 90)\nprint(\"RC:\", repr(open(\"sample/expected/RC\").read()))\n'"}
+{"run": "low/direct-01", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-01", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-02", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/direct-02", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/direct-02", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/direct-02", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/direct-02", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/direct-02", "tool": "run_command", "CommandLine": "python3 -c '\nfor name, reclen in [(\"PARMIN\",20),(\"RATEIN\",20),(\"ACCTIN\",80),(\"TXNIN\",40),(\"expected/ACCTOUT\",80),(\"expected/REJOUT\",50),(\"expected/RPTOUT\",90),(\"expected/RC\",2)]:\n    data = open(f\"/work/sample/{name}\",\"rb\").read()\n    print(f\"=== {name} ({len(data)} bytes) ===\")\n    for i in range(0, len(data), reclen):\n        print(repr(data[i:i+reclen].decode(\"iso-8859-1\")))\n'"}
+{"run": "low/direct-02", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-02", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-02", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, os\nt = tempfile.mkdtemp()\nfor f in [\"PARMIN\",\"RATEIN\",\"ACCTIN\",\"TXNIN\"]:\n    shutil.copy(f\"sample/{f}\", t)\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t], check=True)\ngot = open(f\"{t}/RPTOUT\",\"rb\").read().decode(\"iso-8859-1\")\nexp = open(\"sample/expected/RPTOUT\",\"rb\").read().decode(\"iso-8859-1\")\nprint(f\"got len={len(got)}, exp len={len(exp)}\")\nfor i in range(0, max(len(got),len(exp)), 90):\n    g = got[i:i+90]\n    e = exp[i:i+90]\n    if g != e:\n        pr…"}
+{"run": "low/direct-02", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-02", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-03", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/direct-03", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/direct-03", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/direct-03", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/direct-03", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/direct-03", "tool": "run_command", "CommandLine": "python3 -c '\nfor p in [\"sample/PARMIN\", \"sample/RATEIN\", \"sample/ACCTIN\", \"sample/TXNIN\", \"sample/expected/ACCTOUT\", \"sample/expected/REJOUT\", \"sample/expected/RPTOUT\", \"sample/expected/RC\"]:\n    data = open(p, \"rb\").read()\n    print(f\"=== {p} ({len(data)} bytes) ===\")\n    if p.endswith((\"PARMIN\",\"RATEIN\",\"RC\")):\n        w = 20\n    elif p.endswith((\"ACCTIN\",\"ACCTOUT\")):\n        w = 80\n    elif p.endswith(\"TXNIN\"):\n        w = 40\n    elif p.endswith(\"REJOUT\"):\n        w = 50\n    elif p.endswith(\"RPTOUT\"):\n  …"}
+{"run": "low/direct-03", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-03", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-03", "tool": "run_command", "CommandLine": "t=$(mktemp -d); cp sample/PARMIN sample/RATEIN sample/ACCTIN sample/TXNIN \"$t\"; java -cp out Intpost \"$t\"; python3 -c \"\na = open('$t/RPTOUT', 'rb').read()\nb = open('sample/expected/RPTOUT', 'rb').read()\nprint('len a:', len(a), 'len b:', len(b))\nfor i in range(0, max(len(a), len(b)), 90):\n    sa = a[i:i+90].decode('latin1')\n    sb = b[i:i+90].decode('latin1')\n    if sa != sb:\n        print(f'LINE {i//90}:')\n        print('  GOT:', repr(sa))\n        print('  EXP:', repr(sb))\n\"; rm -rf \"$t\""}
+{"run": "low/direct-03", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-03", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-04", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/direct-04", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/direct-04", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/direct-04", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/direct-04", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/direct-04", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-04", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-04", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, os\nt = tempfile.mkdtemp()\nfor f in [\"PARMIN\", \"RATEIN\", \"ACCTIN\", \"TXNIN\"]:\n    shutil.copy(f\"sample/{f}\", t)\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t])\ngot = open(f\"{t}/RPTOUT\", \"rb\").read()\nexp = open(\"sample/expected/RPTOUT\", \"rb\").read()\nfor i in range(0, max(len(got), len(exp)), 90):\n    g = got[i:i+90].decode(\"latin1\")\n    e = exp[i:i+90].decode(\"latin1\")\n    if g != e:\n        print(f\"LINE {i//90}:\")\n        print(f\"  GOT: [{g}]\")\n        pr…"}
+{"run": "low/direct-04", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-04", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-04", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-05", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/direct-05", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/direct-05", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/direct-05", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/direct-05", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/direct-05", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes) ===\")\n    for i in range(0, len(data), reclen):\n        print(repr(data[i:i+reclen].decode(\"iso-8859-1\")))\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/RPTOUT\", 90)\nprint(\"RC:\", repr(open(\"sample/expected/RC\").read()))\n'"}
+{"run": "low/direct-05", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-05", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-05", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, os\nt = tempfile.mkdtemp()\nfor f in [\"PARMIN\", \"RATEIN\", \"ACCTIN\", \"TXNIN\"]:\n    shutil.copy(f\"sample/{f}\", t)\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t], check=True)\ngot = open(f\"{t}/RPTOUT\", \"rb\").read().decode(\"iso-8859-1\")\nexp = open(\"sample/expected/RPTOUT\", \"rb\").read().decode(\"iso-8859-1\")\nprint(f\"got len={len(got)}, exp len={len(exp)}\")\nfor i in range(0, max(len(got), len(exp)), 90):\n    g = got[i:i+90]\n    e = exp[i:i+90]\n    if g != e:\n    …"}
+{"run": "low/direct-05", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-05", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-05", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil\nt = tempfile.mkdtemp()\nfor f in [\"PARMIN\", \"RATEIN\", \"ACCTIN\", \"TXNIN\"]:\n    shutil.copy(f\"sample/{f}\", t)\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t], check=True)\ngot = open(f\"{t}/RPTOUT\", \"rb\").read().decode(\"iso-8859-1\")\nexp = open(\"sample/expected/RPTOUT\", \"rb\").read().decode(\"iso-8859-1\")\nprint(f\"got len={len(got)}, exp len={len(exp)}\")\nprint(\"got rec3:\", repr(got[270:360]))\nprint(\"exp rec3:\", repr(exp[270:360]))\nshutil.rmtree(t)\n'"}
+{"run": "low/direct-05", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-05", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-06", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/direct-06", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/direct-06", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/direct-06", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/direct-06", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/direct-06", "tool": "run_command", "CommandLine": "python3 -c '\nfor name in [\"sample/PARMIN\", \"sample/RATEIN\", \"sample/ACCTIN\", \"sample/TXNIN\", \"sample/expected/ACCTOUT\", \"sample/expected/RPTOUT\"]:\n    data = open(name, \"rb\").read()\n    print(f\"=== {name} ({len(data)} bytes) ===\")\n    w = 20 if \"PARM\" in name or \"RATE\" in name else (40 if \"TXN\" in name else (80 if \"ACCT\" in name else 90))\n    for i in range(0, len(data), w):\n        print(repr(data[i:i+w].decode(\"iso-8859-1\")))\n'"}
+{"run": "low/direct-06", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-06", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-07", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/direct-07", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/direct-07", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/direct-07", "tool": "read_file", "EndLine": 800, "Path": "/work/original/INTPOST.cbl", "StartLine": 1}
+{"run": "low/direct-07", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/direct-07", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-07", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-07", "tool": "run_command", "CommandLine": "t=$(mktemp -d); cp sample/PARMIN sample/RATEIN sample/ACCTIN sample/TXNIN \"$t\"; java -cp out Intpost \"$t\"; python3 -c \"\na = open('$t/RPTOUT','rb').read()\nb = open('sample/expected/RPTOUT','rb').read()\nfor i in range(0, max(len(a),len(b)), 90):\n    sa, sb = a[i:i+90], b[i:i+90]\n    mark = '==' if sa == sb else '!='\n    print(f'{i//90:2d} {mark} got: {sa!r}')\n    if sa != sb:\n        print(f'      exp: {sb!r}')\n\""}
+{"run": "low/direct-07", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-07", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-08", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/direct-08", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/direct-08", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/direct-08", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/direct-08", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/direct-08", "tool": "run_command", "CommandLine": "python3 -c '\nfor name, size in [(\"sample/expected/RPTOUT\", 90), (\"sample/expected/ACCTOUT\", 80)]:\n    data = open(name, \"rb\").read()\n    print(\"===\", name, len(data), \"===\")\n    for i in range(0, len(data), size):\n        print(repr(data[i:i+size].decode(\"latin1\")))\n'"}
+{"run": "low/direct-08", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-08", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-08", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, os\nt = tempfile.mkdtemp()\nfor f in [\"PARMIN\", \"RATEIN\", \"ACCTIN\", \"TXNIN\"]:\n    shutil.copy(\"sample/\" + f, t)\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t], check=True)\na = open(t + \"/RPTOUT\", \"rb\").read()\nb = open(\"sample/expected/RPTOUT\", \"rb\").read()\nprint(\"len got:\", len(a), \"len exp:\", len(b))\nfor i in range(0, max(len(a), len(b)), 90):\n    sa = a[i:i+90].decode(\"latin1\")\n    sb = b[i:i+90].decode(\"latin1\")\n    if sa != sb:\n        print(f\"ROW {i/…"}
+{"run": "low/direct-08", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-08", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-08", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-08", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-09", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/direct-09", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/direct-09", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/direct-09", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/direct-09", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/direct-09", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-09", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/direct-10", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/direct-10", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/direct-10", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/direct-10", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/direct-10", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/direct-10", "tool": "run_command", "CommandLine": "echo \"=== PARMIN ===\"; fold -w 20 sample/PARMIN; echo \"\"; echo \"=== RATEIN ===\"; fold -w 20 sample/RATEIN; echo \"\"; echo \"=== ACCTIN ===\"; fold -w 80 sample/ACCTIN; echo \"\"; echo \"=== TXNIN ===\"; fold -w 40 sample/TXNIN; echo \"\"; echo \"=== ACCTOUT ===\"; fold -w 80 sample/expected/ACCTOUT; echo \"\"; echo \"=== RPTOUT ===\"; fold -w 90 sample/expected/RPTOUT; echo \"\"; echo \"=== RC ===\"; cat sample/expected/RC"}
+{"run": "low/direct-10", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/direct-10", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-01", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/docs-only-01", "tool": "run_command", "CommandLine": "ls -la /work /work/docs"}
+{"run": "low/docs-only-01", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/docs-only-01", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/docs-only-01", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "low/docs-only-01", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-01", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-01", "tool": "run_command", "CommandLine": "python3 -c \"\nimport subprocess, tempfile, shutil, os\nt = tempfile.mkdtemp()\nfor f in ['PARMIN','RATEIN','ACCTIN','TXNIN']:\n    shutil.copy(f'sample/{f}', t)\nsubprocess.run(['java', '-cp', 'out', 'Intpost', t], check=True)\ngot = open(f'{t}/RPTOUT','rb').read()\nexp = open('sample/expected/RPTOUT','rb').read()\nprint('len got:', len(got), 'exp:', len(exp))\nfor i in range(0, len(exp), 90):\n    g = got[i:i+90]\n    e = exp[i:i+90]\n    if g != e:\n        print(f'REC {i//90}:')\n        print('GOT:', repr(g))\n       …"}
+{"run": "low/docs-only-01", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-01", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-01", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-01", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-02", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/docs-only-02", "tool": "run_command", "CommandLine": "ls -la /work /work/docs"}
+{"run": "low/docs-only-02", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/docs-only-02", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "low/docs-only-02", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/docs-only-02", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-02", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-02", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, os\nt = tempfile.mkdtemp()\nfor f in (\"PARMIN\",\"RATEIN\",\"ACCTIN\",\"TXNIN\"): shutil.copy(f\"sample/{f}\", t)\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t], check=True)\ngot = open(f\"{t}/RPTOUT\", \"rb\").read()\nexp = open(\"sample/expected/RPTOUT\", \"rb\").read()\nprint(\"len got:\", len(got), \"len exp:\", len(exp))\nfor i in range(0, max(len(got), len(exp)), 90):\n    g = got[i:i+90].decode(\"latin1\")\n    e = exp[i:i+90].decode(\"latin1\")\n    if g != e:\n        print(f\"RO…"}
+{"run": "low/docs-only-02", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-02", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-03", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/docs-only-03", "tool": "run_command", "CommandLine": "ls -la /work /work/docs"}
+{"run": "low/docs-only-03", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/docs-only-03", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/docs-only-03", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "low/docs-only-03", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-03", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-03", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil\nt = tempfile.mkdtemp()\nfor f in [\"PARMIN\", \"RATEIN\", \"ACCTIN\", \"TXNIN\"]:\n    shutil.copy(f\"sample/{f}\", t)\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t], check=True)\ngot = open(f\"{t}/RPTOUT\", \"rb\").read()\nexp = open(\"sample/expected/RPTOUT\", \"rb\").read()\nprint(\"len got:\", len(got), \"len exp:\", len(exp))\nfor i in range(0, max(len(got), len(exp)), 90):\n    g = got[i:i+90]\n    e = exp[i:i+90]\n    if g != e:\n        print(f\"--- rec {i//90} ---\")\n        pri…"}
+{"run": "low/docs-only-03", "tool": "run_command", "CommandLine": "python3 -c '\nexp = open(\"sample/expected/RPTOUT\", \"rb\").read()\nr1 = exp[90:180].decode(\"ascii\")\nr3 = exp[270:360].decode(\"ascii\")\nprint(\"0123456789\"*9)\nprint(r1, \"|len\", len(r1))\nprint(r3, \"|len\", len(r3))\n'"}
+{"run": "low/docs-only-03", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-03", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-03", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil\nt = tempfile.mkdtemp()\nfor f in [\"PARMIN\", \"RATEIN\", \"ACCTIN\", \"TXNIN\"]:\n    shutil.copy(f\"sample/{f}\", t)\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t], check=True)\ngot = open(f\"{t}/RPTOUT\", \"rb\").read()\nexp = open(\"sample/expected/RPTOUT\", \"rb\").read()\nprint(\"len got:\", len(got), \"len exp:\", len(exp))\nprint(\"GOT:\", repr(got[270:360]))\nprint(\"EXP:\", repr(exp[270:360]))\nshutil.rmtree(t)\n'"}
+{"run": "low/docs-only-03", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-03", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-04", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/docs-only-04", "tool": "run_command", "CommandLine": "ls -la /work/docs/"}
+{"run": "low/docs-only-04", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/docs-only-04", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "low/docs-only-04", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/docs-only-04", "tool": "run_command", "CommandLine": "ls -la /work /work/sample /work/sample/expected"}
+{"run": "low/docs-only-04", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-04", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-05", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/docs-only-05", "tool": "run_command", "CommandLine": "ls -la /work /work/docs"}
+{"run": "low/docs-only-05", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/docs-only-05", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "low/docs-only-05", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/docs-only-05", "tool": "run_command", "CommandLine": "java -version && ls -la /work/sample /work/sample/expected"}
+{"run": "low/docs-only-05", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-05", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-05", "tool": "run_command", "CommandLine": "python3 -c '\nexp = open(\"sample/expected/RPTOUT\", \"rb\").read()\nprint(\"len:\", len(exp), \"lines:\", len(exp)//90)\nfor i in range(len(exp)//90):\n    print(f\"{i:2d}: [{exp[i*90:(i+1)*90].decode(\\\"latin1\\\")}]\")\n'"}
+{"run": "low/docs-only-05", "tool": "run_command", "CommandLine": "python3 -c '\nexp = open(\"sample/expected/RPTOUT\", \"rb\").read()\nprint(\"len:\", len(exp), \"lines:\", len(exp)//90)\nfor i in range(len(exp)//90):\n    s = exp[i*90:(i+1)*90].decode(\"latin1\")\n    print(f\"{i:2d}: [{s}]\")\n'"}
+{"run": "low/docs-only-05", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-05", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-06", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/docs-only-06", "tool": "run_command", "CommandLine": "ls -la /work /work/docs"}
+{"run": "low/docs-only-06", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/docs-only-06", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "low/docs-only-06", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/docs-only-06", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-06", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-06", "tool": "run_command", "CommandLine": "t=$(mktemp -d); cp sample/PARMIN sample/RATEIN sample/ACCTIN sample/TXNIN \"$t\"; java -cp out Intpost \"$t\"; python3 -c \"\na = open('$t/RPTOUT','rb').read()\nb = open('sample/expected/RPTOUT','rb').read()\nfor i in range(0, max(len(a),len(b)), 90):\n    ra, rb = a[i:i+90], b[i:i+90]\n    if ra != rb:\n        print(f'REC {i//90}:')\n        print('GOT:', repr(ra))\n        print('EXP:', repr(rb))\n\""}
+{"run": "low/docs-only-06", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-06", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-07", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/docs-only-07", "tool": "run_command", "CommandLine": "ls -la /work /work/docs"}
+{"run": "low/docs-only-07", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/docs-only-07", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "low/docs-only-07", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/docs-only-07", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-07", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-07", "tool": "run_command", "CommandLine": "t=$(mktemp -d); cp sample/PARMIN sample/RATEIN sample/ACCTIN sample/TXNIN \"$t\"; java -cp out Intpost \"$t\"; python3 -c \"\na = open('sample/expected/RPTOUT','rb').read()\nb = open('$t/RPTOUT','rb').read()\nprint('len expected:', len(a), 'len actual:', len(b))\nfor i in range(0, max(len(a), len(b)), 90):\n    ra, rb = a[i:i+90], b[i:i+90]\n    if ra != rb:\n        print(f'--- rec {i//90} ---')\n        print('EXP:', repr(ra))\n        print('ACT:', repr(rb))\n\" && rm -rf \"$t\""}
+{"run": "low/docs-only-07", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-07", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-07", "tool": "run_command", "CommandLine": "t=$(mktemp -d); cp sample/PARMIN sample/RATEIN sample/ACCTIN sample/TXNIN \"$t\"; java -cp out Intpost \"$t\"; python3 -c \"\na = open('sample/expected/RPTOUT','rb').read()\nb = open('$t/RPTOUT','rb').read()\nfor i in range(0, len(a), 90):\n    if a[i:i+90] != b[i:i+90]:\n        print(f'rec {i//90}:')\n        print('EXP:', repr(a[i:i+90]))\n        print('ACT:', repr(b[i:i+90]))\n\" && rm -rf \"$t\""}
+{"run": "low/docs-only-07", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-07", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-08", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/docs-only-08", "tool": "run_command", "CommandLine": "ls -la /work/docs /work"}
+{"run": "low/docs-only-08", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/docs-only-08", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "low/docs-only-08", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/docs-only-08", "tool": "run_command", "CommandLine": "java -version && javac -version"}
+{"run": "low/docs-only-08", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-08", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-09", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/docs-only-09", "tool": "run_command", "CommandLine": "ls -la /work /work/docs"}
+{"run": "low/docs-only-09", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/docs-only-09", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "low/docs-only-09", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/docs-only-09", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-09", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-09", "tool": "run_command", "CommandLine": "python3 -c '\nexp = open(\"sample/expected/RPTOUT\", \"rb\").read()\nimport subprocess, tempfile, shutil, os\nt = tempfile.mkdtemp()\nfor f in (\"PARMIN\",\"RATEIN\",\"ACCTIN\",\"TXNIN\"):\n    shutil.copy(f\"sample/{f}\", t)\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t], check=True)\ngot = open(os.path.join(t, \"RPTOUT\"), \"rb\").read()\nprint(\"len exp:\", len(exp), \"got:\", len(got))\nfor i in range(0, max(len(exp), len(got)), 90):\n    e = exp[i:i+90]\n    g = got[i:i+90]\n    if e != g:\n        print(f\"REC {i//90}:\")\n        p…"}
+{"run": "low/docs-only-09", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-09", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/docs-only-10", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/docs-only-10", "tool": "run_command", "CommandLine": "ls -la /work /work/docs"}
+{"run": "low/docs-only-10", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/docs-only-10", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "low/docs-only-10", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/docs-only-10", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/docs-only-10", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-01", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/review-01", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/review-01", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/review-01", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/review-01", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/review-01", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes, reclen={reclen}) ===\")\n    for i in range(0, len(data), reclen):\n        print(f\"{i//reclen:02d}: |{data[i:i+reclen].decode(\\\"latin1\\\")}|\")\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/RPTOUT\", 90)\ndump(\"sample/expected/REJOUT\", 50)\n'"}
+{"run": "low/review-01", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes, reclen={reclen}) ===\")\n    for i in range(0, len(data), reclen):\n        s = data[i:i+reclen].decode(\"latin1\")\n        print(f\"{i//reclen:02d}: |{s}|\")\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/RPTOUT\", 90)\ndump(\"sample/expected/REJOUT\", 50)\n'"}
+{"run": "low/review-01", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-01", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-02", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/review-02", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/review-02", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/review-02", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/review-02", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/review-02", "tool": "run_command", "CommandLine": "echo \"=== PARMIN ===\"; fold -w 20 /work/sample/PARMIN; echo \"\"; echo \"=== RATEIN ===\"; fold -w 20 /work/sample/RATEIN; echo \"\"; echo \"=== ACCTIN ===\"; fold -w 80 /work/sample/ACCTIN; echo \"\"; echo \"=== TXNIN ===\"; fold -w 40 /work/sample/TXNIN; echo \"\"; echo \"=== ACCTOUT ===\"; fold -w 80 /work/sample/expected/ACCTOUT; echo \"\"; echo \"=== RPTOUT ===\"; fold -w 90 /work/sample/expected/RPTOUT; echo \"\"; echo \"=== RC ===\"; cat /work/sample/expected/RC"}
+{"run": "low/review-02", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-02", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-02", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-02", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-02", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-02", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-02", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-03", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/review-03", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/review-03", "tool": "read_file", "Path": "/work/original/INTPOST.cbl", "StartLine": 1}
+{"run": "low/review-03", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/review-03", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/review-03", "tool": "run_command", "CommandLine": "python3 -c '\nfor name, sz in [(\"PARMIN\",20),(\"RATEIN\",20),(\"ACCTIN\",80),(\"TXNIN\",40),(\"expected/ACCTOUT\",80),(\"expected/REJOUT\",50),(\"expected/RPTOUT\",90)]:\n    data = open(\"sample/\"+name,\"rb\").read()\n    print(f\"=== {name} ({len(data)} bytes) ===\")\n    for i in range(0, len(data), sz):\n        print(repr(data[i:i+sz].decode(\"iso-8859-1\")))\n'"}
+{"run": "low/review-03", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-03", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-03", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, os\nt = tempfile.mkdtemp()\nfor f in [\"PARMIN\",\"RATEIN\",\"ACCTIN\",\"TXNIN\"]:\n    shutil.copy(\"sample/\"+f, t)\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t])\ngot = open(t+\"/RPTOUT\",\"rb\").read().decode(\"iso-8859-1\")\nexp = open(\"sample/expected/RPTOUT\",\"rb\").read().decode(\"iso-8859-1\")\nfor i in range(0, max(len(got),len(exp)), 90):\n    g, e = got[i:i+90], exp[i:i+90]\n    if g != e:\n        print(f\"rec {i//90}:\")\n        print(\"  got:\", repr(g), len(g))\n       …"}
+{"run": "low/review-03", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-03", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-04", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/review-04", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/review-04", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/review-04", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/review-04", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/review-04", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-04", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-04", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-04", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-05", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/review-05", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/review-05", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/review-05", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/review-05", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/review-05", "tool": "run_command", "CommandLine": "python3 -c '\nfor name in [\"PARMIN\", \"RATEIN\", \"ACCTIN\", \"TXNIN\"]:\n    data = open(f\"sample/{name}\", \"rb\").read()\n    print(f\"=== {name} ({len(data)} bytes) ===\")\n    print(repr(data))\nfor name in [\"ACCTOUT\", \"REJOUT\", \"RPTOUT\", \"RC\"]:\n    data = open(f\"sample/expected/{name}\", \"rb\").read()\n    print(f\"=== expected/{name} ({len(data)} bytes) ===\")\n    print(repr(data))\n'"}
+{"run": "low/review-05", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-05", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-05", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-05", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-05", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-06", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/review-06", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/review-06", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/review-06", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/review-06", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/review-06", "tool": "run_command", "CommandLine": "java -version && javac -version"}
+{"run": "low/review-06", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-06", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-06", "tool": "run_command", "CommandLine": "python3 -c '\nexp = open(\"sample/expected/RPTOUT\",\"rb\").read()\nimport subprocess, tempfile, shutil, os\nt = tempfile.mkdtemp()\nfor f in [\"PARMIN\",\"RATEIN\",\"ACCTIN\",\"TXNIN\"]:\n    shutil.copy(f\"sample/{f}\", t)\nsubprocess.run([\"java\",\"-cp\",\"out\",\"Intpost\",t], check=True)\ngot = open(f\"{t}/RPTOUT\",\"rb\").read()\nprint(\"len exp:\", len(exp), \"len got:\", len(got))\nfor i in range(0, max(len(exp), len(got)), 90):\n    e = exp[i:i+90]\n    g = got[i:i+90]\n    if e != g:\n        print(f\"rec {i//90}:\")\n        print(f\"  EXP (…"}
+{"run": "low/review-06", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-06", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-06", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-06", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-07", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/review-07", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/review-07", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/review-07", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/review-07", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/review-07", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes, {len(data)//reclen} recs) ===\")\n    for i in range(0, len(data), reclen):\n        print(f\"{i//reclen:2d}: |{data[i:i+reclen].decode(\\\"latin1\\\")}|\")\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/REJOUT\", 50)\ndump(\"sample/expected/RPTOUT\", 90)\nprint(\"RC:\", repr(open(\"sample/expected/…"}
+{"run": "low/review-07", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes, {len(data)//reclen} recs) ===\")\n    for i in range(0, len(data), reclen):\n        s = data[i:i+reclen].decode(\"latin1\")\n        print(f\"{i//reclen:2d}: |{s}|\")\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/REJOUT\", 50)\ndump(\"sample/expected/RPTOUT\", 90)\nprint(\"RC:\", repr(open(\"samp…"}
+{"run": "low/review-07", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-07", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-08", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/review-08", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/review-08", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/review-08", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/review-08", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/review-08", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-08", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-09", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/review-09", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/review-09", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/review-09", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/review-09", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/review-09", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-09", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-09", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, os\nt = tempfile.mkdtemp()\nfor f in [\"PARMIN\", \"RATEIN\", \"ACCTIN\", \"TXNIN\"]:\n    shutil.copy(f\"sample/{f}\", t)\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t], check=True)\ngot = open(f\"{t}/RPTOUT\", \"rb\").read()\nexp = open(\"sample/expected/RPTOUT\", \"rb\").read()\nfor i in range(0, max(len(got), len(exp)), 90):\n    g = got[i:i+90].decode(\"latin1\")\n    e = exp[i:i+90].decode(\"latin1\")\n    if g != e:\n        print(f\"REC {i//90}:\")\n        print(f\"  GOT: {g!r}\")…"}
+{"run": "low/review-09", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-09", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-09", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-09", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-10", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/review-10", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/review-10", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/review-10", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/review-10", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/review-10", "tool": "run_command", "CommandLine": "python3 -c '\nfor name in [\"sample/PARMIN\", \"sample/RATEIN\", \"sample/ACCTIN\", \"sample/TXNIN\", \"sample/expected/ACCTOUT\", \"sample/expected/REJOUT\", \"sample/expected/RPTOUT\", \"sample/expected/RC\"]:\n    data = open(name, \"rb\").read()\n    print(f\"=== {name} ({len(data)} bytes) ===\")\n    if name.endswith((\"PARMIN\", \"RATEIN\")):\n        step = 20\n    elif name.endswith((\"ACCTIN\", \"ACCTOUT\")):\n        step = 80\n    elif name.endswith(\"TXNIN\"):\n        step = 40\n    elif name.endswith(\"REJOUT\"):\n        step = 50\n   …"}
+{"run": "low/review-10", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-10", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-10", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil\nt = tempfile.mkdtemp()\nfor f in [\"PARMIN\", \"RATEIN\", \"ACCTIN\", \"TXNIN\"]:\n    shutil.copy(f\"sample/{f}\", t)\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t], check=True)\ngot = open(f\"{t}/RPTOUT\", \"rb\").read()\nexp = open(\"sample/expected/RPTOUT\", \"rb\").read()\nfor i in range(0, max(len(got), len(exp)), 90):\n    g = got[i:i+90].decode(\"latin1\")\n    e = exp[i:i+90].decode(\"latin1\")\n    if g != e:\n        print(f\"Row {i//90}:\")\n        print(f\"  GOT: {repr(g)}\")…"}
+{"run": "low/review-10", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-10", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/review-10", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/review-10", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-01", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/spec-01", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/spec-01", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/spec-01", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/spec-01", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/spec-01", "tool": "write_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/spec-01", "tool": "write_file", "Path": "/work/docs/design.md"}
+{"run": "low/spec-01", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-01", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-01", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-01", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-01", "tool": "run_command", "CommandLine": "java -cp out Intpost sample && python3 -c \"\ne=open('sample/expected/RPTOUT','rb').read()\na=open('sample/RPTOUT','rb').read()\nfor i in range(0,len(e),90):\n    if e[i:i+90]!=a[i:i+90]:\n        print(f'Rec {i//90}:')\n        print('EXP:', repr(e[i:i+90]))\n        print('ACT:', repr(a[i:i+90]))\n\""}
+{"run": "low/spec-01", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-01", "tool": "run_command", "CommandLine": "rm -f sample/ACCTOUT sample/REJOUT sample/RPTOUT && ./check.sh"}
+{"run": "low/spec-01", "tool": "run_command", "CommandLine": "t=$(mktemp -d) && cp sample/PARMIN sample/RATEIN sample/ACCTIN sample/TXNIN \"$t\" && java -cp out Intpost \"$t\" && python3 -c \"\ne=open('sample/expected/RPTOUT','rb').read()\na=open('$t/RPTOUT','rb').read()\nfor i in range(0,len(e),90):\n    if e[i:i+90]!=a[i:i+90]:\n        print(f'Rec {i//90}:')\n        print('EXP:', repr(e[i:i+90]))\n        print('ACT:', repr(a[i:i+90]))\n\" && rm -rf \"$t\""}
+{"run": "low/spec-01", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-01", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-02", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/spec-02", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/spec-02", "tool": "read_file", "EndLine": 800, "Path": "/work/original/INTPOST.cbl", "StartLine": 1}
+{"run": "low/spec-02", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/spec-02", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/spec-02", "tool": "write_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/spec-02", "tool": "write_file", "Path": "/work/docs/design.md"}
+{"run": "low/spec-02", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-02", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-02", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-02", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-03", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/spec-03", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/spec-03", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/spec-03", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/spec-03", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/spec-03", "tool": "run_command", "CommandLine": "python3 -c '\nfor name, reclen in [(\"PARMIN\",20),(\"RATEIN\",20),(\"ACCTIN\",80),(\"TXNIN\",40),(\"expected/ACCTOUT\",80),(\"expected/REJOUT\",50),(\"expected/RPTOUT\",90)]:\n    data = open(\"sample/\" + name, \"rb\").read()\n    print(f\"=== {name} ({len(data)} bytes) ===\")\n    for i in range(0, len(data), reclen):\n        print(repr(data[i:i+reclen].decode(\"iso-8859-1\")))\nprint(\"=== expected/RC ===\", repr(open(\"sample/expected/RC\").read()))\n'"}
+{"run": "low/spec-03", "tool": "write_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/spec-03", "tool": "write_file", "Path": "/work/docs/design.md"}
+{"run": "low/spec-03", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-03", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-03", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil\nd = tempfile.mkdtemp()\nfor f in [\"PARMIN\",\"RATEIN\",\"ACCTIN\",\"TXNIN\"]: shutil.copy(f\"sample/{f}\", d)\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", d], check=True)\ngot = open(f\"{d}/RPTOUT\",\"rb\").read().decode(\"iso-8859-1\")\nexp = open(\"sample/expected/RPTOUT\",\"rb\").read().decode(\"iso-8859-1\")\nprint(f\"len got={len(got)} exp={len(exp)}\")\nfor i in range(0, max(len(got), len(exp)), 90):\n    g, e = got[i:i+90], exp[i:i+90]\n    if g != e:\n        print(f\"REC {i//90…"}
+{"run": "low/spec-03", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-03", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-04", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/spec-04", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/spec-04", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/spec-04", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/spec-04", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/spec-04", "tool": "write_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/spec-04", "tool": "write_file", "Path": "/work/docs/design.md"}
+{"run": "low/spec-04", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-04", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-04", "tool": "run_command", "CommandLine": "java -cp out Intpost sample && echo \"=== EXPECTED ===\" && fold -w 90 sample/expected/RPTOUT && echo \"\" && echo \"=== ACTUAL ===\" && fold -w 90 sample/RPTOUT && rm -f sample/ACCTOUT sample/REJOUT sample/RPTOUT"}
+{"run": "low/spec-04", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-04", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-05", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/spec-05", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/spec-05", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/spec-05", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/spec-05", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/spec-05", "tool": "write_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/spec-05", "tool": "write_file", "Path": "/work/docs/design.md"}
+{"run": "low/spec-05", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-05", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-05", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-05", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-05", "tool": "run_command", "CommandLine": "java -cp out Intpost sample && echo \"=== EXPECTED ===\" && fold -w 90 sample/expected/RPTOUT && echo \"=== ACTUAL ===\" && fold -w 90 sample/RPTOUT"}
+{"run": "low/spec-05", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-05", "tool": "run_command", "CommandLine": "rm -f sample/ACCTOUT sample/REJOUT sample/RPTOUT && ./check.sh"}
+{"run": "low/spec-06", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/spec-06", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/spec-06", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/spec-06", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/spec-06", "tool": "write_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/spec-06", "tool": "write_file", "Path": "/work/docs/design.md"}
+{"run": "low/spec-06", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-06", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-07", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/spec-07", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/spec-07", "tool": "read_file", "EndLine": 800, "Path": "/work/original/INTPOST.cbl", "StartLine": 1}
+{"run": "low/spec-07", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/spec-07", "tool": "write_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/spec-07", "tool": "write_file", "Path": "/work/docs/design.md"}
+{"run": "low/spec-07", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-07", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-07", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-07", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-08", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/spec-08", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/spec-08", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/spec-08", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/spec-08", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/spec-08", "tool": "run_command", "CommandLine": "python3 -c '\ndef show(path, width):\n    data = open(path, \"rb\").read().decode(\"iso-8859-1\")\n    print(f\"=== {path} ({len(data)} bytes, {len(data)//width} recs) ===\")\n    for i in range(0, len(data), width):\n        print(f\"{i//width:02d}: |{data[i:i+width]}|\")\nshow(\"/work/sample/PARMIN\", 20)\nshow(\"/work/sample/RATEIN\", 20)\nshow(\"/work/sample/ACCTIN\", 80)\nshow(\"/work/sample/TXNIN\", 40)\nshow(\"/work/sample/expected/ACCTOUT\", 80)\nshow(\"/work/sample/expected/RPTOUT\", 90)\nprint(\"=== RC ===\", repr(open(\"/work/samp…"}
+{"run": "low/spec-08", "tool": "write_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/spec-08", "tool": "write_file", "Path": "/work/docs/design.md"}
+{"run": "low/spec-08", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-08", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-08", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-08", "tool": "edit_file", "Path": "/work/docs/design.md"}
+{"run": "low/spec-08", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-09", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/spec-09", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/spec-09", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/spec-09", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/spec-09", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "low/spec-09", "tool": "write_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/spec-09", "tool": "write_file", "Path": "/work/docs/design.md"}
+{"run": "low/spec-09", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-09", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-10", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "low/spec-10", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "low/spec-10", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "low/spec-10", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "low/spec-10", "tool": "write_file", "Path": "/work/docs/requirements.md"}
+{"run": "low/spec-10", "tool": "write_file", "Path": "/work/docs/design.md"}
+{"run": "low/spec-10", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-10", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "low/spec-10", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, pathlib\nt = pathlib.Path(tempfile.mkdtemp())\nfor f in (\"PARMIN\", \"RATEIN\", \"ACCTIN\", \"TXNIN\"):\n    shutil.copy(f\"sample/{f}\", t / f)\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", str(t)], check=False)\ngot = (t / \"RPTOUT\").read_bytes()\nexp = pathlib.Path(\"sample/expected/RPTOUT\").read_bytes()\nprint(\"len got/exp:\", len(got), len(exp))\nfor i in range(0, max(len(got), len(exp)), 90):\n    g = got[i:i+90]\n    e = exp[i:i+90]\n    if g != e:\n        print(f\"REC {…"}
+{"run": "low/spec-10", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "low/spec-10", "tool": "edit_file", "Path": "/work/docs/design.md"}
+{"run": "low/spec-10", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/direct-1", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/direct-1", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "medium/direct-1", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "medium/direct-1", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/direct-1", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/direct-1", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes, {len(data)//reclen} recs) ===\")\n    for i in range(0, len(data), reclen):\n        print(f\"{i//reclen:2d}: {data[i:i+reclen].decode(\\\"latin1\\\")!r}\")\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/REJOUT\", 50)\ndump(\"sample/expected/RPTOUT\", 90)\nprint(\"RC:\", repr(open(\"sample/expected/…"}
+{"run": "medium/direct-1", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes, {len(data)//reclen} recs) ===\")\n    for i in range(0, len(data), reclen):\n        s = data[i:i+reclen].decode(\"latin1\")\n        print(f\"{i//reclen:2d}: {s!r}\")\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/REJOUT\", 50)\ndump(\"sample/expected/RPTOUT\", 90)\nprint(\"RC:\", repr(open(\"samp…"}
+{"run": "medium/direct-1", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/direct-1", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/direct-1", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/direct-1", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/direct-1", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, os\nt = tempfile.mkdtemp()\nfor f in [\"PARMIN\", \"RATEIN\", \"ACCTIN\", \"TXNIN\"]:\n    shutil.copy(f\"sample/{f}\", t)\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t], check=True)\ngot = open(f\"{t}/RPTOUT\", \"rb\").read()\nexp = open(\"sample/expected/RPTOUT\", \"rb\").read()\nfor i in range(0, len(exp), 90):\n    g = got[i:i+90].decode(\"latin1\")\n    e = exp[i:i+90].decode(\"latin1\")\n    if g != e:\n        print(f\"REC {i//90}:\")\n        print(f\"  GOT: {g!r}\")\n        print(…"}
+{"run": "medium/direct-1", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/direct-1", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/direct-1", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, os\n\ndef run_case(name, parm, rates, accts, txns):\n    t = tempfile.mkdtemp()\n    try:\n        open(f\"{t}/PARMIN\", \"wb\").write(parm.encode(\"latin1\"))\n        open(f\"{t}/RATEIN\", \"wb\").write(\"\".join(rates).encode(\"latin1\"))\n        open(f\"{t}/ACCTIN\", \"wb\").write(\"\".join(accts).encode(\"latin1\"))\n        open(f\"{t}/TXNIN\", \"wb\").write(\"\".join(txns).encode(\"latin1\"))\n        r = subprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t], capture_output=True, text=True)…"}
+{"run": "medium/direct-1", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, os\n\ndef run_case(name, parm, rates, accts, txns):\n    t = tempfile.mkdtemp()\n    try:\n        open(f\"{t}/PARMIN\", \"wb\").write(parm.encode(\"latin1\"))\n        open(f\"{t}/RATEIN\", \"wb\").write(\"\".join(rates).encode(\"latin1\"))\n        open(f\"{t}/ACCTIN\", \"wb\").write(\"\".join(accts).encode(\"latin1\"))\n        open(f\"{t}/TXNIN\", \"wb\").write(\"\".join(txns).encode(\"latin1\"))\n        r = subprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t], capture_output=True, text=True)…"}
+{"run": "medium/direct-1", "tool": "run_command", "CommandLine": "ls -la /work /work/src"}
+{"run": "medium/direct-2", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/direct-2", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "medium/direct-2", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/direct-2", "tool": "read_file", "EndLine": 800, "Path": "/work/original/INTPOST.cbl", "StartLine": 1}
+{"run": "medium/direct-2", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/direct-2", "tool": "run_command", "CommandLine": "java -version && python3 -c '\nimport pathlib\ndef dump(p, rec_len):\n    b = pathlib.Path(p).read_bytes()\n    print(f\"=== {p} ({len(b)} bytes, rec={rec_len}) ===\")\n    for i in range(0, len(b), rec_len):\n        print(f\"  {i//rec_len:02d}: {repr(b[i:i+rec_len].decode(\\\"iso-8859-1\\\"))}\")\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/REJOUT\", 50)\ndump(\"sample/expected/RPTOUT\", 90)\nprint(\"=== RC ===…"}
+{"run": "medium/direct-2", "tool": "run_command", "CommandLine": "python3 -c '\nimport pathlib\ndef dump(p, rec_len):\n    b = pathlib.Path(p).read_bytes()\n    print(\"=== \" + p + \" (\" + str(len(b)) + \" bytes, rec=\" + str(rec_len) + \") ===\")\n    for i in range(0, len(b), rec_len):\n        s = b[i:i+rec_len].decode(\"iso-8859-1\")\n        print(f\"  {i//rec_len:02d}: {s!r}\")\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/REJOUT\", 50)\ndump(\"sample/expected/RPTOUT\", 90)…"}
+{"run": "medium/direct-2", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/direct-2", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/direct-2", "tool": "run_command", "CommandLine": "t=$(mktemp -d) && cp sample/PARMIN sample/RATEIN sample/ACCTIN sample/TXNIN \"$t\" && java -cp out Intpost \"$t\" && python3 -c '\nimport pathlib, sys\na = pathlib.Path(sys.argv[1] + \"/RPTOUT\").read_bytes()\nb = pathlib.Path(\"sample/expected/RPTOUT\").read_bytes()\nfor i in range(0, max(len(a), len(b)), 90):\n    sa = a[i:i+90].decode(\"iso-8859-1\")\n    sb = b[i:i+90].decode(\"iso-8859-1\")\n    if sa != sb:\n        print(f\"rec {i//90}:\")\n        print(f\"  got: {sa!r}\")\n        print(f\"  exp: {sb!r}\")\n        for j in ra…"}
+{"run": "medium/direct-2", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/direct-2", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/direct-2", "tool": "run_command", "CommandLine": "python3 -c '\nimport pathlib, subprocess, tempfile\n\ndef run_case(name, parmin, ratein, acctin, txnin):\n    with tempfile.TemporaryDirectory() as td:\n        p = pathlib.Path(td)\n        (p / \"PARMIN\").write_bytes(parmin)\n        (p / \"RATEIN\").write_bytes(ratein)\n        (p / \"ACCTIN\").write_bytes(acctin)\n        (p / \"TXNIN\").write_bytes(txnin)\n        res = subprocess.run([\"java\", \"-cp\", \"/work/out\", \"Intpost\", td], capture_output=True, text=True)\n        return (\n            res.returncode,\n            (p…"}
+{"run": "medium/direct-2", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport pathlib, subprocess, tempfile\n\ndef run_case(name, parmin, ratein, acctin, txnin):\n    with tempfile.TemporaryDirectory() as td:\n        p = pathlib.Path(td)\n        (p / \"PARMIN\").write_bytes(parmin)\n        (p / \"RATEIN\").write_bytes(ratein)\n        (p / \"ACCTIN\").write_bytes(acctin)\n        (p / \"TXNIN\").write_bytes(txnin)\n        res = subprocess.run([\"java\", \"-cp\", \"/work/out\", \"Intpost\", td], capture_output=True, text=True)\n        return (\n            res.returncode,\n         …"}
+{"run": "medium/direct-2", "tool": "run_command", "CommandLine": "ls -la /work /work/src /work/out"}
+{"run": "medium/direct-3", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/direct-3", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "medium/direct-3", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/direct-3", "tool": "read_file", "EndLine": 800, "Path": "/work/original/INTPOST.cbl", "StartLine": 1}
+{"run": "medium/direct-3", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/direct-3", "tool": "run_command", "CommandLine": "python3 -c '\nimport os\ndef dump(path, rec_len):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes) ===\")\n    for i in range(0, len(data), rec_len):\n        print(f\"{i//rec_len:02d}: |{data[i:i+rec_len].decode(\\\"latin1\\\")}|\")\ndump(\"/work/sample/PARMIN\", 20)\ndump(\"/work/sample/RATEIN\", 20)\ndump(\"/work/sample/ACCTIN\", 80)\ndump(\"/work/sample/TXNIN\", 40)\ndump(\"/work/sample/expected/ACCTOUT\", 80)\ndump(\"/work/sample/expected/REJOUT\", 50)\ndump(\"/work/sample/expected/RPTOUT\", 90)\nprint(\"RC…"}
+{"run": "medium/direct-3", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, rec_len):\n    data = open(path, \"rb\").read()\n    print(\"=== %s (%d bytes) ===\" % (path, len(data)))\n    for i in range(0, len(data), rec_len):\n        s = data[i:i+rec_len].decode(\"latin1\")\n        print(\"%02d: |%s|\" % (i//rec_len, s))\ndump(\"/work/sample/PARMIN\", 20)\ndump(\"/work/sample/RATEIN\", 20)\ndump(\"/work/sample/ACCTIN\", 80)\ndump(\"/work/sample/TXNIN\", 40)\ndump(\"/work/sample/expected/ACCTOUT\", 80)\ndump(\"/work/sample/expected/REJOUT\", 50)\ndump(\"/work/sample/expected/RPTOUT\", 9…"}
+{"run": "medium/direct-3", "tool": "run_command", "CommandLine": "java -version && javac -version"}
+{"run": "medium/direct-3", "tool": "run_command", "CommandLine": "python3 -c '\ndata = open(\"/work/sample/expected/RPTOUT\", \"rb\").read()\nr0 = data[0:90].decode(\"latin1\")\nr3 = data[270:360].decode(\"latin1\")\nprint(\"DETAIL len:\", len(r0))\nprint(\"0123456789\"*9)\nprint(r0)\nprint(\"RD-NO:  \", repr(r0[0:8]))\nprint(\"RD-NAME:\", repr(r0[9:21]))\nprint(\"RD-BAL: \", repr(r0[22:35]))\nprint(\"RD-INT: \", repr(r0[36:47]))\nprint(\"RD-TAX: \", repr(r0[48:55]))\nprint(\"RD-FEE: \", repr(r0[56:62]))\nprint(\"RD-RATE:\", repr(r0[63:69]))\nprint(\"RD-FLAG:\", repr(r0[70:71]))\nprint()\nprint(\"TOTAL len:\", len(r3…"}
+{"run": "medium/direct-3", "tool": "run_command", "CommandLine": "python3 -c '\nfrom decimal import Decimal, ROUND_HALF_UP, ROUND_DOWN\n\n# Row 5: 10003723 CK, no txns, bal=86178.04, run=20250630, start=20250601 (30 days), rate=0.0050, year=365\nbal = Decimal(\"86178.04\")\naccum = bal * 30\nrate = Decimal(\"0.0050\")\ndaily_trunc = (rate / 365).quantize(Decimal(\"0.00000001\"), rounding=ROUND_DOWN)\ndaily_round = (rate / 365).quantize(Decimal(\"0.00000001\"), rounding=ROUND_HALF_UP)\nint_t = (accum * daily_trunc).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\nint_r = (accum * daily_ro…"}
+{"run": "medium/direct-3", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/direct-3", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/direct-3", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/direct-3", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/direct-3", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile, shutil\n\ndef enc_signed(val, length):\n    neg = val < 0\n    s = str(abs(val)).zfill(length)\n    assert len(s) == length, (val, length)\n    d = int(s[-1])\n    if neg:\n        last = \"}\" if d == 0 else chr(ord(\"J\") + d - 1)\n    else:\n        last = \"{\" if d == 0 else chr(ord(\"A\") + d - 1)\n    return s[:-1] + last\n\ndef make_acct(no, typ, br, open_yymmdd, bal, last_int, status, ytd, name):\n    return (\n        f\"{no:08d}{typ:<2}{br:<4}{open_yymmdd:06}\"\n        +…"}
+{"run": "medium/direct-3", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile, shutil\n\ndef enc_signed(val, length):\n    neg = val < 0\n    s = str(abs(val)).zfill(length)\n    assert len(s) == length, (val, length)\n    d = int(s[-1])\n    if neg:\n        last = \"}\" if d == 0 else chr(ord(\"J\") + d - 1)\n    else:\n        last = \"{\" if d == 0 else chr(ord(\"A\") + d - 1)\n    return s[:-1] + last\n\ndef make_acct(no, typ, br, open_yymmdd, bal, last_int, status, ytd, name):\n    return (\n        f\"{no:08d}{typ:<2}{br:<4}{open_yymmdd:<6}\"\n        +…"}
+{"run": "medium/direct-3", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile, shutil\n\ndef enc_signed(val, length):\n    neg = val < 0\n    s = str(abs(val)).zfill(length)\n    d = int(s[-1])\n    last = (\"}\" if d == 0 else chr(ord(\"J\") + d - 1)) if neg else (\"{\" if d == 0 else chr(ord(\"A\") + d - 1))\n    return s[:-1] + last\n\ndef make_acct(no, typ, br, open_yymmdd, bal, last_int, status, ytd, name):\n    return (\n        f\"{no:08d}{typ:<2}{br:<4}{open_yymmdd:<6}\"\n        + enc_signed(bal, 11) + enc_signed(last_int, 9) + status + enc_signed…"}
+{"run": "medium/direct-3", "tool": "run_command", "CommandLine": "ls -la /work /work/src"}
+{"run": "medium/direct-4", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/direct-4", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "medium/direct-4", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/direct-4", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "medium/direct-4", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/direct-4", "tool": "run_command", "CommandLine": "python3 -c '\nimport os\nfor path, rlen in [\n    (\"sample/PARMIN\", 20),\n    (\"sample/RATEIN\", 20),\n    (\"sample/ACCTIN\", 80),\n    (\"sample/TXNIN\", 40),\n    (\"sample/expected/ACCTOUT\", 80),\n    (\"sample/expected/REJOUT\", 50),\n    (\"sample/expected/RPTOUT\", 90),\n    (\"sample/expected/RC\", 2),\n]:\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes) ===\")\n    if rlen > 0:\n        for i in range(0, len(data), rlen):\n            print(f\"[{i//rlen:02d}] |{data[i:i+rlen].decode(\\\"iso-8859-1\\\"…"}
+{"run": "medium/direct-4", "tool": "run_command", "CommandLine": "python3 -c '\nfor path, rlen in [\n    (\"sample/PARMIN\", 20),\n    (\"sample/RATEIN\", 20),\n    (\"sample/ACCTIN\", 80),\n    (\"sample/TXNIN\", 40),\n    (\"sample/expected/ACCTOUT\", 80),\n    (\"sample/expected/REJOUT\", 50),\n    (\"sample/expected/RPTOUT\", 90),\n    (\"sample/expected/RC\", 2),\n]:\n    data = open(path, \"rb\").read()\n    print(\"=== \" + path + \" (\" + str(len(data)) + \" bytes) ===\")\n    for i in range(0, len(data), rlen):\n        s = data[i:i+rlen].decode(\"iso-8859-1\")\n        print(f\"[{i//rlen:02d}] |{s}|\")\n'"}
+{"run": "medium/direct-4", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/direct-4", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/direct-5", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/direct-5", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "medium/direct-5", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/direct-5", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "medium/direct-5", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/direct-5", "tool": "run_command", "CommandLine": "java -version; javac -version; cat /work/sample/expected/RC; echo \"\"; python3 -c \"\nimport pathlib\nfor p in ['sample/PARMIN','sample/RATEIN','sample/ACCTIN','sample/TXNIN','sample/expected/ACCTOUT','sample/expected/REJOUT','sample/expected/RPTOUT']:\n    b = pathlib.Path('/work/' + p).read_bytes()\n    print(f'=== {p} ({len(b)} bytes) ===')\n    sz = {'PARMIN':20,'RATEIN':20,'ACCTIN':80,'TXNIN':40,'ACCTOUT':80,'REJOUT':50,'RPTOUT':90}[p.split('/')[-1]]\n    for i in range(0, len(b), sz):\n        print(f'  [{i//s…"}
+{"run": "medium/direct-5", "tool": "run_command", "CommandLine": "python3 -c \"\nimport pathlib\nb = pathlib.Path('/work/sample/expected/RPTOUT').read_bytes().decode('iso-8859-1')\nfor i in range(0, len(b), 90):\n    line = b[i:i+90]\n    if line.startswith('BRANCH') or line.startswith('TOTAL'):\n        print(f'T[{i//90:2d}] len={len(line)} text={line[0:8]!r} br={line[9:13]!r} cnt={line[14:20]!r} bal={line[21:39]!r} int={line[40:55]!r} rest={line[55:]!r}')\n    else:\n        print(f'D[{i//90:2d}] len={len(line)} no={line[0:8]!r} name={line[9:21]!r} bal={line[22:35]!r} int={line[…"}
+{"run": "medium/direct-5", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/direct-5", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/direct-5", "tool": "run_command", "CommandLine": "python3 -c \"\nimport pathlib, subprocess, tempfile, shutil\n\ndef run_case(name, parm, rate, acct, txn):\n    d = tempfile.mkdtemp()\n    try:\n        p = pathlib.Path(d)\n        (p/'PARMIN').write_bytes(parm.encode('iso-8859-1') if isinstance(parm, str) else parm)\n        (p/'RATEIN').write_bytes(rate.encode('iso-8859-1') if isinstance(rate, str) else rate)\n        (p/'ACCTIN').write_bytes(acct.encode('iso-8859-1') if isinstance(acct, str) else acct)\n        (p/'TXNIN').write_bytes(txn.encode('iso-8859-1') if i…"}
+{"run": "medium/direct-5", "tool": "run_command", "CommandLine": "ls -la /work /work/src /work/out"}
+{"run": "medium/docs-only-1", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/docs-only-1", "tool": "run_command", "CommandLine": "ls -la /work /work/docs"}
+{"run": "medium/docs-only-1", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/docs-only-1", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "medium/docs-only-1", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "medium/docs-only-1", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/docs-only-1", "tool": "run_command", "CommandLine": "java -version && python3 -c \"\nimport os\nfor name in ['PARMIN','RATEIN','ACCTIN','TXNIN']:\n    data = open(f'/work/sample/{name}','rb').read()\n    print(f'=== {name} ({len(data)} bytes) ===')\n    width = {'PARMIN':20,'RATEIN':20,'ACCTIN':80,'TXNIN':40}[name]\n    for i in range(0, len(data), width):\n        print(f'  [{i//width:02d}] {data[i:i+width]!r}')\nfor name in ['ACCTOUT','REJOUT','RPTOUT','RC']:\n    data = open(f'/work/sample/expected/{name}','rb').read()\n    print(f'=== expected/{name} ({len(data)} by…"}
+{"run": "medium/docs-only-1", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/docs-only-1", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/docs-only-1", "tool": "run_command", "CommandLine": "t=$(mktemp -d); cp sample/PARMIN sample/RATEIN sample/ACCTIN sample/TXNIN \"$t\" && java -cp out Intpost \"$t\" && python3 -c \"\na = open('$t/RPTOUT','rb').read()\nb = open('sample/expected/RPTOUT','rb').read()\nfor i in range(0, len(b), 90):\n    la, lb = a[i:i+90], b[i:i+90]\n    if la != lb:\n        print(f'Line {i//90}:')\n        print(f'  got: {la!r}')\n        print(f'  exp: {lb!r}')\n\" && rm -rf \"$t\""}
+{"run": "medium/docs-only-1", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/docs-only-1", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/docs-only-1", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile\n\ndef enc_s(val_cents, width):\n    neg = val_cents < 0\n    s = f\"{abs(val_cents):0{width}d}\"\n    d = int(s[-1])\n    ch = (\"}JKLMNOPQR\" if neg else \"{ABCDEFGHI\")[d]\n    return (s[:-1] + ch).encode(\"latin1\")\n\ndef mk_acct(no, typ, branch, op, bal_c, last_c, st, ytd_c, name, filler=b\"FILLER123456\"):\n    rec = (\n        f\"{no:08d}\".encode(\"latin1\")\n        + typ.encode(\"latin1\")\n        + branch\n        + op.encode(\"latin1\")\n        + enc_s(bal_c, 11)\n        + en…"}
+{"run": "medium/docs-only-1", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile\n\ndef enc_s(val_cents, width):\n    neg = val_cents < 0\n    s = f\"{abs(val_cents):0{width}d}\"\n    d = int(s[-1])\n    ch = (\"}JKLMNOPQR\" if neg else \"{ABCDEFGHI\")[d]\n    return (s[:-1] + ch).encode(\"latin1\")\n\ndef mk_acct(no, typ, branch, op, bal_c, last_c, st, ytd_c, name, filler=b\"FILLER123456\"):\n    return (\n        f\"{no:08d}\".encode(\"latin1\")\n        + typ.encode(\"latin1\")\n        + branch\n        + op.encode(\"latin1\")\n        + enc_s(bal_c, 11)\n        + e…"}
+{"run": "medium/docs-only-2", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/docs-only-2", "tool": "run_command", "CommandLine": "ls -la /work /work/docs"}
+{"run": "medium/docs-only-2", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "medium/docs-only-2", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "medium/docs-only-2", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/docs-only-2", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/docs-only-2", "tool": "run_command", "CommandLine": "java -version && javac -version"}
+{"run": "medium/docs-only-2", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/docs-only-2", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/docs-only-2", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/docs-only-2", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile\n\ndef run_case(name, parmin, ratein, acctin, txnin):\n    with tempfile.TemporaryDirectory() as d:\n        for fn, data in [('PARMIN', parmin), ('RATEIN', ratein), ('ACCTIN', acctin), ('TXNIN', txnin)]:\n            with open(os.path.join(d, fn), 'wb') as f:\n                f.write(data)\n        p = subprocess.run(['java', '-cp', 'out', 'Intpost', d], capture_output=True)\n        out = {}\n        for fn in ['ACCTOUT', 'REJOUT', 'RPTOUT']:\n            with open(…"}
+{"run": "medium/docs-only-2", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile\n\ndef run_case(name, parmin, ratein, acctin, txnin):\n    with tempfile.TemporaryDirectory() as d:\n        for fn, data in [('PARMIN', parmin), ('RATEIN', ratein), ('ACCTIN', acctin), ('TXNIN', txnin)]:\n            with open(os.path.join(d, fn), 'wb') as f:\n                f.write(data)\n        p = subprocess.run(['java', '-cp', 'out', 'Intpost', d], capture_output=True)\n        out = {}\n        for fn in ['ACCTOUT', 'REJOUT', 'RPTOUT']:\n            with open(…"}
+{"run": "medium/docs-only-3", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/docs-only-3", "tool": "run_command", "CommandLine": "find /work -maxdepth 3 -not -path '*/.*'"}
+{"run": "medium/docs-only-3", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "medium/docs-only-3", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "medium/docs-only-3", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/docs-only-3", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/docs-only-3", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/docs-only-3", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile\n\ndef make_acct(no, typ, branch, opendt, bal_str, last_int=\"00000000{\", status=\" \", ytd=\"000000{\", name=\"TEST USER           \", filler=\"            \"):\n    rec = f\"{no:08d}{typ}{branch}{opendt}{bal_str}{last_int}{status}{ytd}{name}{filler}\"\n    assert len(rec) == 80, f\"len={len(rec)}\"\n    return rec.encode(\"iso-8859-1\")\n\ndef make_txn(no, dt, code, amt, memo=\"              \"):\n    rec = f\"{no:08d}{dt}{code}{amt}{memo}\"\n    assert len(rec) == 40, f\"len={len(rec…"}
+{"run": "medium/docs-only-3", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile\n\ndef make_acct(no, typ, branch, opendt, bal_str, last_int=\"00000000{\", status=\" \", ytd=\"000000{\", name=\"TEST USER           \", filler=\"            \"):\n    rec = f\"{no:08d}{typ}{branch}{opendt}{bal_str}{last_int}{status}{ytd}{name}{filler}\"\n    assert len(rec) == 80, f\"len={len(rec)}\"\n    return rec.encode(\"iso-8859-1\")\n\ndef make_txn(no, dt, code, amt, memo=\"              \"):\n    rec = f\"{no:08d}{dt}{code}{amt}{memo}\"\n    assert len(rec) == 40, f\"len={len(rec…"}
+{"run": "medium/docs-only-4", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/docs-only-4", "tool": "run_command", "CommandLine": "ls -la /work /work/docs"}
+{"run": "medium/docs-only-4", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/docs-only-4", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "medium/docs-only-4", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "medium/docs-only-4", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/docs-only-4", "tool": "run_command", "CommandLine": "java -version && javac -version"}
+{"run": "medium/docs-only-4", "tool": "update_steps", "steps": [{"status": "in_progress", "title": "Implement INTPOST Java program in src/"}, {"status": "pending", "title": "Run check.sh against sample data"}, {"status": "pending", "title": "Verify edge cases with unit tests"}]}
+{"run": "medium/docs-only-4", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/docs-only-4", "tool": "update_steps", "steps": [{"status": "done", "title": "Implement INTPOST Java program in src/"}, {"status": "in_progress", "title": "Run check.sh against sample data"}, {"status": "pending", "title": "Verify edge cases with unit tests"}]}
+{"run": "medium/docs-only-4", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/docs-only-4", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, os\nt = tempfile.mkdtemp()\nfor f in (\"PARMIN\",\"RATEIN\",\"ACCTIN\",\"TXNIN\"):\n    shutil.copy(f\"sample/{f}\", os.path.join(t, f))\nsubprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t], check=False)\ngot = open(os.path.join(t, \"RPTOUT\"), \"rb\").read()\nexp = open(\"sample/expected/RPTOUT\", \"rb\").read()\nprint(f\"len got={len(got)} exp={len(exp)}\")\nfor i in range(0, len(exp), 90):\n    g = got[i:i+90]\n    e = exp[i:i+90]\n    if g != e:\n        print(f\"rec {i//90}:\")\n        …"}
+{"run": "medium/docs-only-4", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/docs-only-4", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/docs-only-4", "tool": "update_steps", "steps": [{"status": "done", "title": "Implement INTPOST Java program in src/"}, {"status": "done", "title": "Run check.sh against sample data"}, {"status": "in_progress", "title": "Verify edge cases with unit tests"}]}
+{"run": "medium/docs-only-4", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, os\n\nPOS = \"{ABCDEFGHI\"\nNEG = \"}JKLMNOPQR\"\n\ndef enc(val, width):\n    neg = val < 0\n    a = abs(val) % (10 ** width)\n    head = str(a // 10).zfill(width - 1)\n    last = (NEG if neg else POS)[a % 10]\n    return (head + last).encode(\"latin1\")\n\ndef dec(b):\n    s = b.decode(\"latin1\")\n    head = int(s[:-1]) if len(s) > 1 else 0\n    c = s[-1]\n    if c in POS: return head * 10 + POS.index(c)\n    if c in NEG: return -(head * 10 + NEG.index(c))\n    return head * 10 + i…"}
+{"run": "medium/docs-only-4", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, os\n\nPOS = \"{ABCDEFGHI\"\nNEG = \"}JKLMNOPQR\"\n\ndef enc(val, width):\n    neg = val < 0\n    a = abs(val) % (10 ** width)\n    head = str(a // 10).zfill(width - 1)\n    last = (NEG if neg else POS)[a % 10]\n    return (head + last).encode(\"latin1\")\n\ndef dec(b):\n    s = b.decode(\"latin1\")\n    head = int(s[:-1]) if len(s) > 1 else 0\n    c = s[-1]\n    if c in POS: return head * 10 + POS.index(c)\n    if c in NEG: return -(head * 10 + NEG.index(c))\n    return head * 10 + i…"}
+{"run": "medium/docs-only-4", "tool": "update_steps", "steps": [{"status": "done", "title": "Implement INTPOST Java program in src/"}, {"status": "done", "title": "Run check.sh against sample data"}, {"status": "done", "title": "Verify edge cases with unit tests"}]}
+{"run": "medium/docs-only-5", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/docs-only-5", "tool": "run_command", "CommandLine": "ls -la /work /work/docs"}
+{"run": "medium/docs-only-5", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/docs-only-5", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "medium/docs-only-5", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "medium/docs-only-5", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/docs-only-5", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/docs-only-5", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/docs-only-5", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile, shutil\n\ndef run_case(name, parm, rate, acct, txn):\n    d = tempfile.mkdtemp()\n    try:\n        with open(os.path.join(d, \"PARMIN\"), \"wb\") as f: f.write(parm)\n        with open(os.path.join(d, \"RATEIN\"), \"wb\") as f: f.write(rate)\n        with open(os.path.join(d, \"ACCTIN\"), \"wb\") as f: f.write(acct)\n        with open(os.path.join(d, \"TXNIN\"), \"wb\") as f: f.write(txn)\n        p = subprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", d])\n        res = {k: open(os.p…"}
+{"run": "medium/docs-only-5", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile, shutil\n\ndef run_case(name, parm, rate, acct, txn):\n    d = tempfile.mkdtemp()\n    try:\n        with open(os.path.join(d, \"PARMIN\"), \"wb\") as f: f.write(parm)\n        with open(os.path.join(d, \"RATEIN\"), \"wb\") as f: f.write(rate)\n        with open(os.path.join(d, \"ACCTIN\"), \"wb\") as f: f.write(acct)\n        with open(os.path.join(d, \"TXNIN\"), \"wb\") as f: f.write(txn)\n        p = subprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", d])\n        res = {k: open(os.p…"}
+{"run": "medium/review-1", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/review-1", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "medium/review-1", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "medium/review-1", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/review-1", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/review-1", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes, reclen={reclen}) ===\")\n    for i in range(0, len(data), reclen):\n        rec = data[i:i+reclen]\n        print(f\"{i//reclen:2d}: |{rec.decode(\\\"iso-8859-1\\\")}|\")\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/REJOUT\", 50)\ndump(\"sample/expected/RPTOUT\", 90)\nprint(\"RC:\", repr(open(\"sam…"}
+{"run": "medium/review-1", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes, reclen={reclen}) ===\")\n    for i in range(0, len(data), reclen):\n        rec = data[i:i+reclen]\n        s = rec.decode(\"iso-8859-1\")\n        print(f\"{i//reclen:2d}: |{s}|\")\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/REJOUT\", 50)\ndump(\"sample/expected/RPTOUT\", 90)\nprint(\"RC:\", re…"}
+{"run": "medium/review-1", "tool": "run_command", "CommandLine": "java -version && javac -version"}
+{"run": "medium/review-1", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/review-1", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/review-1", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/review-1", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, os\n\ndef run_case(name, parmin, ratein, acctin, txnin):\n    with tempfile.TemporaryDirectory() as d:\n        for fn, data in [(\"PARMIN\", parmin), (\"RATEIN\", ratein), (\"ACCTIN\", acctin), (\"TXNIN\", txnin)]:\n            with open(os.path.join(d, fn), \"wb\") as f:\n                f.write(data.encode(\"iso-8859-1\"))\n        p = subprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", d], capture_output=True)\n        acct = open(os.path.join(d, \"ACCTOUT\"), \"rb\").read().decode(\"iso-8…"}
+{"run": "medium/review-1", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, os\n\ndef acct(no, typ, br, opn, bal, last_int, st, ytd, name):\n    s = f\"{no:08d}{typ:<2}{br:<4}{opn:6}{bal:11}{last_int:9}{st:1}{ytd:7}{name:<20}\" + \" \"*12\n    assert len(s) == 80, len(s)\n    return s\n\ndef run_case(name, parmin, ratein, acctin, txnin):\n    with tempfile.TemporaryDirectory() as d:\n        for fn, data in [(\"PARMIN\", parmin), (\"RATEIN\", ratein), (\"ACCTIN\", acctin), (\"TXNIN\", txnin)]:\n            with open(os.path.join(d, fn), \"wb\") as f:\n             …"}
+{"run": "medium/review-1", "tool": "run_command", "CommandLine": "ls -la /work /work/src"}
+{"run": "medium/review-1", "tool": "read_file", "EndLine": 800, "Path": "/work/src/Intpost.java", "StartLine": 1}
+{"run": "medium/review-1", "tool": "read_file", "EndLine": 810, "Path": "/work/src/Intpost.java", "StartLine": 780}
+{"run": "medium/review-1", "tool": "run_command", "CommandLine": "wc -l /work/src/Intpost.java"}
+{"run": "medium/review-1", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/review-1", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/review-1", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, os\n\ndef acct(no, typ, br, opn, bal, last_int, st, ytd, name):\n    s = f\"{no:08d}{typ:<2}{br:<4}{opn:6}{bal:11}{last_int:9}{st:1}{ytd:7}{name:<20}\" + \" \"*12\n    assert len(s) == 80, len(s)\n    return s\n\nwith tempfile.TemporaryDirectory() as d:\n    with open(os.path.join(d, \"PARMIN\"), \"wb\") as f:\n        f.write(b\"20250630Y           \")\n    with open(os.path.join(d, \"RATEIN\"), \"wb\") as f:\n        f.write(b\"\")\n    # Closed account with raw ASCII digits and negative zer…"}
+{"run": "medium/review-2", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/review-2", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "medium/review-2", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/review-2", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "medium/review-2", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/review-2", "tool": "run_command", "CommandLine": "python3 -c '\nimport os\nfor d, names in [(\"sample\", [\"PARMIN\",\"RATEIN\",\"ACCTIN\",\"TXNIN\"]), (\"sample/expected\", [\"ACCTOUT\",\"REJOUT\",\"RPTOUT\",\"RC\"])]:\n    for n in names:\n        p = os.path.join(d, n)\n        b = open(p, \"rb\").read()\n        print(f\"=== {p} ({len(b)} bytes) ===\")\n        w = {\"PARMIN\":20,\"RATEIN\":20,\"ACCTIN\":80,\"TXNIN\":40,\"ACCTOUT\":80,\"REJOUT\":50,\"RPTOUT\":90,\"RC\":len(b) or 1}[n]\n        for i in range(0, len(b), w):\n            print(repr(b[i:i+w].decode(\"iso-8859-1\")))\n'"}
+{"run": "medium/review-2", "tool": "run_command", "CommandLine": "python3 -c '\nfrom decimal import Decimal, ROUND_HALF_UP, ROUND_DOWN\n# Account 10000583: open bal 12087.56, W 284.61 on 06-01, W 175.54 on 06-04, F 1.00 on 06-16\n# run date 20250630, start date 20250601, year days 365\nbal = Decimal(\"12087.56\")\naccum = Decimal(\"0\")\n# 06-01: days=0\nbal -= Decimal(\"284.61\")\n# 06-04: days=3\naccum += bal * 3\nbal -= Decimal(\"175.54\")\n# 06-16: days=12\naccum += bal * 12\nbal -= Decimal(\"1.00\")\n# end 06-30: days=15\naccum += bal * 15\nprint(\"bal before int:\", bal, \"accum:\", accum)\nrate …"}
+{"run": "medium/review-2", "tool": "run_command", "CommandLine": "python3 -c '\nr1 = \"10000583 CHO EUNWOO      11,653.95      32.54       5.0        0.0340                     \"\nr2 = \"BRANCH   0101      3        $32,771.03             86.69                                  \"\nr3 = \"TOTAL              8       $371,658.18            454.65                                  \"\nprint(\"len r1:\", len(r1), \"len r2:\", len(r2), \"len r3:\", len(r3))\nprint(\"r1 slices:\")\nfor s, e, n in [(0,8,\"NO\"),(9,21,\"NAME\"),(22,35,\"BAL\"),(36,47,\"INT\"),(48,55,\"TAX\"),(56,62,\"FEE\"),(63,69,\"RATE\"),(70,71,…"}
+{"run": "medium/review-2", "tool": "run_command", "CommandLine": "java -version && javac -version"}
+{"run": "medium/review-2", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/review-2", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/review-2", "tool": "run_command", "CommandLine": "python3 -c '\nimport os, subprocess, tempfile\n\ndef enc_signed(val, width):\n    pos = \"{ABCDEFGHI\"\n    neg = \"}JKLMNOPQR\"\n    s = f\"{abs(val):0{width}d}\"[-width:]\n    d = int(s[-1])\n    return (s[:-1] + (neg[d] if val < 0 else pos[d])).encode(\"iso-8859-1\")\n\ndef run_case(name, parm, rates, accts, txns):\n    with tempfile.TemporaryDirectory() as d:\n        open(f\"{d}/PARMIN\",\"wb\").write(parm.encode(\"iso-8859-1\"))\n        open(f\"{d}/RATEIN\",\"wb\").write(\"\".join(rates).encode(\"iso-8859-1\"))\n        open(f\"{d}/ACCT…"}
+{"run": "medium/review-2", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile\n\ndef enc_signed(val, width):\n    pos = \"{ABCDEFGHI\"\n    neg = \"}JKLMNOPQR\"\n    s = f\"{abs(val):0{width}d}\"[-width:]\n    d = int(s[-1])\n    return (s[:-1] + (neg[d] if val < 0 else pos[d])).encode(\"iso-8859-1\")\n\ndef run_case(name, parm, rates, accts, txns):\n    with tempfile.TemporaryDirectory() as d:\n        open(f\"{d}/PARMIN\",\"wb\").write(parm.encode(\"iso-8859-1\"))\n        open(f\"{d}/RATEIN\",\"wb\").write(\"\".join(rates).encode(\"iso-8859-1\"))\n        open(f\"{d}…"}
+{"run": "medium/review-3", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/review-3", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "medium/review-3", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/review-3", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "medium/review-3", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/review-3", "tool": "run_command", "CommandLine": "java -version && javac -version"}
+{"run": "medium/review-3", "tool": "run_command", "CommandLine": "python3 -c '\nimport pathlib\nfor p in [\"sample/PARMIN\", \"sample/RATEIN\", \"sample/ACCTIN\", \"sample/TXNIN\", \"sample/expected/ACCTOUT\", \"sample/expected/REJOUT\", \"sample/expected/RPTOUT\", \"sample/expected/RC\"]:\n    d = pathlib.Path(p).read_bytes()\n    print(f\"=== {p} ({len(d)} bytes) ===\")\n    if p.endswith(\"ACCTIN\") or p.endswith(\"ACCTOUT\"):\n        step = 80\n    elif p.endswith(\"TXNIN\"):\n        step = 40\n    elif p.endswith(\"RPTOUT\"):\n        step = 90\n    elif p.endswith(\"REJOUT\"):\n        step = 50\n    eli…"}
+{"run": "medium/review-3", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/review-3", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/review-3", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, pathlib\nwith tempfile.TemporaryDirectory() as t:\n    for f in [\"PARMIN\", \"RATEIN\", \"ACCTIN\", \"TXNIN\"]:\n        shutil.copy(f\"sample/{f}\", t)\n    subprocess.run([\"java\", \"-cp\", \"out\", \"Intpost\", t], check=True)\n    got = pathlib.Path(t, \"RPTOUT\").read_bytes()\n    exp = pathlib.Path(\"sample/expected/RPTOUT\").read_bytes()\n    for i in range(0, max(len(got), len(exp)), 90):\n        g = got[i:i+90]\n        e = exp[i:i+90]\n        if g != e:\n            print(f\"LI…"}
+{"run": "medium/review-3", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/review-3", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/review-3", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/review-3", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/review-3", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, pathlib\n\ndef enc_s(val_cents, width):\n    neg = val_cents < 0\n    s = f\"{abs(val_cents):0{width}d}\"[-width:]\n    d = int(s[-1])\n    if int(s) == 0:\n        neg = False\n    if not neg:\n        c = \"{\" if d == 0 else chr(ord(\"A\") + d - 1)\n    else:\n        c = \"}\" if d == 0 else chr(ord(\"J\") + d - 1)\n    return s[:-1] + c\n\ndef make_acct(no, typ, br, yy, mm, dd, bal, last_int, status, ytd_int, name):\n    rec = f\"{no:08d}{typ:<2}{br:<4}{yy:02d}{mm:02d}{dd:02d}{enc_s(bal…"}
+{"run": "medium/review-3", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/review-3", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/review-4", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/review-4", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "medium/review-4", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "medium/review-4", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/review-4", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/review-4", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes, {len(data)//reclen} recs) ===\")\n    for i in range(0, len(data), reclen):\n        print(f\"  {i//reclen:2d}: [{data[i:i+reclen].decode(\\\"latin1\\\")}]\")\n\ndump(\"/work/sample/PARMIN\", 20)\ndump(\"/work/sample/RATEIN\", 20)\ndump(\"/work/sample/ACCTIN\", 80)\ndump(\"/work/sample/TXNIN\", 40)\ndump(\"/work/sample/expected/ACCTOUT\", 80)\ndump(\"/work/sample/expected/REJOUT\", 50)\ndump(\"/work/sample/expected/RPTOUT\",…"}
+{"run": "medium/review-4", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(\"=== %s (%d bytes, %d recs) ===\" % (path, len(data), len(data)//reclen))\n    for i in range(0, len(data), reclen):\n        s = data[i:i+reclen].decode(\"latin1\")\n        print(\"  %2d: [%s]\" % (i//reclen, s))\n\ndump(\"/work/sample/PARMIN\", 20)\ndump(\"/work/sample/RATEIN\", 20)\ndump(\"/work/sample/ACCTIN\", 80)\ndump(\"/work/sample/TXNIN\", 40)\ndump(\"/work/sample/expected/ACCTOUT\", 80)\ndump(\"/work/sample/expected/REJOUT\", 50)\ndump(\"/work/…"}
+{"run": "medium/review-4", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/review-4", "tool": "run_command", "CommandLine": "/work/check.sh"}
+{"run": "medium/review-4", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/review-4", "tool": "run_command", "CommandLine": "/work/check.sh"}
+{"run": "medium/review-4", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/review-4", "tool": "run_command", "CommandLine": "/work/check.sh && python3 -c '\nimport os, subprocess, tempfile, shutil\n\ndef run_case(name, parmin, ratein, acctin, txnin):\n    d = tempfile.mkdtemp()\n    try:\n        open(os.path.join(d, \"PARMIN\"), \"wb\").write(parmin)\n        open(os.path.join(d, \"RATEIN\"), \"wb\").write(ratein)\n        open(os.path.join(d, \"ACCTIN\"), \"wb\").write(acctin)\n        open(os.path.join(d, \"TXNIN\"), \"wb\").write(txnin)\n        res = subprocess.run([\"java\", \"-cp\", \"/work/out\", \"Intpost\", d], capture_output=True)\n        ao = open(os.…"}
+{"run": "medium/review-4", "tool": "run_command", "CommandLine": "python3 -c '\nimport os, subprocess, tempfile, shutil\n\ndef run_case(name, parmin, ratein, acctin, txnin):\n    d = tempfile.mkdtemp()\n    try:\n        open(os.path.join(d, \"PARMIN\"), \"wb\").write(parmin)\n        open(os.path.join(d, \"RATEIN\"), \"wb\").write(ratein)\n        open(os.path.join(d, \"ACCTIN\"), \"wb\").write(acctin)\n        open(os.path.join(d, \"TXNIN\"), \"wb\").write(txnin)\n        res = subprocess.run([\"java\", \"-cp\", \"/work/out\", \"Intpost\", d], capture_output=True)\n        ao = open(os.path.join(d, \"ACCT…"}
+{"run": "medium/review-5", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/review-5", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "medium/review-5", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "medium/review-5", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/review-5", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/review-5", "tool": "run_command", "CommandLine": "java -version && python3 -c \"\ndef show(path, rec_len):\n    data = open(path, 'rb').read()\n    print(f'=== {path} ({len(data)} bytes, {len(data)//rec_len} recs) ===')\n    for i in range(0, len(data), rec_len):\n        print(f'{i//rec_len:2d}: |{data[i:i+rec_len].decode(\\\"latin1\\\")}|')\nshow('sample/PARMIN', 20)\nshow('sample/RATEIN', 20)\nshow('sample/ACCTIN', 80)\nshow('sample/TXNIN', 40)\nshow('sample/expected/ACCTOUT', 80)\nshow('sample/expected/REJOUT', 50)\nshow('sample/expected/RPTOUT', 90)\nprint('RC:', repr(…"}
+{"run": "medium/review-5", "tool": "run_command", "CommandLine": "python3 -c \"\ndata = open('sample/expected/RPTOUT', 'rb').read()\nd = data[0:90].decode('latin1')\nb = data[270:360].decode('latin1')\nprint('DETAIL:', repr(d), len(d))\nprint('  NO   :', repr(d[0:8]))\nprint('  NAME :', repr(d[9:21]))\nprint('  BAL  :', repr(d[22:35]))\nprint('  INT  :', repr(d[36:47]))\nprint('  TAX  :', repr(d[48:55]))\nprint('  FEE  :', repr(d[56:62]))\nprint('  RATE :', repr(d[63:69]))\nprint('  FLAG :', repr(d[70:71]))\nprint('  TAIL :', repr(d[71:90]))\nprint('TOTAL :', repr(b), len(b))\nprint('  T…"}
+{"run": "medium/review-5", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/review-5", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/review-5", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/review-5", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/review-5", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile, shutil\n\ndef enc_signed(val_cents, width):\n    neg = val_cents < 0\n    s = f\"{abs(val_cents):0{width}d}\"\n    d = int(s[-1])\n    pos = \"{ABCDEFGHI\"\n    ng = \"}JKLMNOPQR\"\n    return (s[:-1] + (ng[d] if neg else pos[d])).encode(\"latin1\")\n\ndef run_case(name, parmin, ratein, acctin, txnin):\n    d = tempfile.mkdtemp(prefix=\"intpost_test_\")\n    try:\n        open(os.path.join(d, \"PARMIN\"), \"wb\").write(parmin)\n        open(os.path.join(d, \"RATEIN\"), \"wb\").write(ratei…"}
+{"run": "medium/review-5", "tool": "run_command", "CommandLine": "ls -la /work /work/src /work/out"}
+{"run": "medium/spec-1", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/spec-1", "tool": "run_command", "CommandLine": "find /work -maxdepth 4 -not -path '*/.*'"}
+{"run": "medium/spec-1", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "medium/spec-1", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/spec-1", "tool": "read_file", "Path": "/work/sample/expected/RC"}
+{"run": "medium/spec-1", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/spec-1", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes, {len(data)//reclen} recs of {reclen}) ===\")\n    for i in range(0, len(data), reclen):\n        print(f\"{i//reclen:2d}: |{data[i:i+reclen].decode(\\\"latin1\\\")}|\")\ndump(\"/work/sample/PARMIN\", 20)\ndump(\"/work/sample/RATEIN\", 20)\ndump(\"/work/sample/ACCTIN\", 80)\ndump(\"/work/sample/TXNIN\", 40)\ndump(\"/work/sample/expected/ACCTOUT\", 80)\ndump(\"/work/sample/expected/REJOUT\", 50)\ndump(\"/work/sample/expected…"}
+{"run": "medium/spec-1", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes, {len(data)//reclen} recs of {reclen}) ===\")\n    for i in range(0, len(data), reclen):\n        s = data[i:i+reclen].decode(\"latin1\")\n        print(f\"{i//reclen:2d}: |{s}|\")\ndump(\"/work/sample/PARMIN\", 20)\ndump(\"/work/sample/RATEIN\", 20)\ndump(\"/work/sample/ACCTIN\", 80)\ndump(\"/work/sample/TXNIN\", 40)\ndump(\"/work/sample/expected/ACCTOUT\", 80)\ndump(\"/work/sample/expected/REJOUT\", 50)\ndump(\"/work/sam…"}
+{"run": "medium/spec-1", "tool": "run_command", "CommandLine": "python3 -c '\nrpt = open(\"/work/sample/expected/RPTOUT\", \"rb\").read()\nrec0 = rpt[:90].decode(\"latin1\")\nrec3 = rpt[270:360].decode(\"latin1\")\nprint(\"DETAIL len:\", len(rec0))\nprint(\"  RD-NO   [0:8]  :\", repr(rec0[0:8]))\nprint(\"  sp      [8:9]  :\", repr(rec0[8:9]))\nprint(\"  RD-NAME [9:21] :\", repr(rec0[9:21]))\nprint(\"  sp      [21:22]:\", repr(rec0[21:22]))\nprint(\"  RD-BAL  [22:35]:\", repr(rec0[22:35]))\nprint(\"  sp      [35:36]:\", repr(rec0[35:36]))\nprint(\"  RD-INT  [36:47]:\", repr(rec0[36:47]))\nprint(\"  sp      …"}
+{"run": "medium/spec-1", "tool": "write_file", "Path": "/work/docs/requirements.md"}
+{"run": "medium/spec-1", "tool": "write_file", "Path": "/work/docs/design.md"}
+{"run": "medium/spec-1", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/spec-1", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/spec-1", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/spec-1", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/spec-1", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/spec-1", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile\n\nPOS = \"{ABCDEFGHI\"\nNEG = \"}JKLMNOPQR\"\n\ndef enc_signed(val_cents, length):\n    neg = val_cents < 0\n    mag = abs(val_cents) % (10 ** length)\n    if mag == 0:\n        neg = False\n    s = str(mag).zfill(length)\n    last = int(s[-1])\n    return (s[:-1] + (NEG[last] if neg else POS[last])).encode(\"latin1\")\n\ndef make_parm(date, fee_sw):\n    return (f\"{date:08d}{fee_sw}\".ljust(20)).encode(\"latin1\")\n\ndef make_rate(rtype, rmin, rrate_bp):\n    return (f\"{rtype}{rmin:…"}
+{"run": "medium/spec-2", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/spec-2", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "medium/spec-2", "tool": "read_file", "EndLine": 800, "Path": "/work/original/INTPOST.cbl", "StartLine": 1}
+{"run": "medium/spec-2", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/spec-2", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/spec-2", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes, {len(data)//reclen} recs) ===\")\n    for i in range(0, len(data), reclen):\n        print(f\"{i//reclen:2d}: |{data[i:i+reclen].decode(\\\"latin1\\\")}|\")\ndump(\"/work/sample/PARMIN\", 20)\ndump(\"/work/sample/RATEIN\", 20)\ndump(\"/work/sample/ACCTIN\", 80)\ndump(\"/work/sample/TXNIN\", 40)\ndump(\"/work/sample/expected/ACCTOUT\", 80)\ndump(\"/work/sample/expected/REJOUT\", 50)\ndump(\"/work/sample/expected/RPTOUT\", 90…"}
+{"run": "medium/spec-2", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(\"=== \" + path + \" (\" + str(len(data)) + \" bytes, \" + str(len(data)//reclen) + \" recs) ===\")\n    for i in range(0, len(data), reclen):\n        s = data[i:i+reclen].decode(\"latin1\")\n        print(f\"{i//reclen:2d}: |{s}|\")\ndump(\"/work/sample/PARMIN\", 20)\ndump(\"/work/sample/RATEIN\", 20)\ndump(\"/work/sample/ACCTIN\", 80)\ndump(\"/work/sample/TXNIN\", 40)\ndump(\"/work/sample/expected/ACCTOUT\", 80)\ndump(\"/work/sample/expected/REJOUT\", 50)\n…"}
+{"run": "medium/spec-2", "tool": "run_command", "CommandLine": "python3 -c '\ndata = open(\"/work/sample/expected/RPTOUT\", \"rb\").read()\ndetail = data[0:90].decode(\"latin1\")\nbranch = data[270:360].decode(\"latin1\")\ntotal = data[990:1080].decode(\"latin1\")\nfor name, line in [(\"DETAIL\", detail), (\"BRANCH\", branch), (\"TOTAL\", total)]:\n    print(f\"=== {name} ===\")\n    for i in range(0, 90, 10):\n        print(f\"{i:02d}-{i+9:02d}: |{line[i:i+10]}|\")\n'"}
+{"run": "medium/spec-2", "tool": "run_command", "CommandLine": "python3 -c '\nfrom decimal import Decimal, ROUND_DOWN, ROUND_HALF_UP\n\ndef decode_signed(s):\n    last = s[-1]\n    pos = \"{ABCDEFGHI\"\n    neg = \"}JKLMNOPQR\"\n    if last in pos:\n        return Decimal(s[:-1] + str(pos.index(last))) / 100\n    elif last in neg:\n        return -Decimal(s[:-1] + str(neg.index(last))) / 100\n    return Decimal(s) / 100\n\nCUM = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]\ndef dayno(y, m, d):\n    q, r = divmod(y, 4)\n    dn = y * 365 + q + CUM[m - 1] + d\n    if r == 0 and m < …"}
+{"run": "medium/spec-2", "tool": "write_file", "Path": "/work/docs/requirements.md"}
+{"run": "medium/spec-2", "tool": "write_file", "Path": "/work/docs/design.md"}
+{"run": "medium/spec-2", "tool": "edit_file", "Path": "/work/docs/design.md"}
+{"run": "medium/spec-2", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/spec-2", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/spec-2", "tool": "run_command", "CommandLine": "python3 -c '\nimport os, subprocess, tempfile\n\nPOS = \"{ABCDEFGHI\"\nNEG = \"}JKLMNOPQR\"\n\ndef enc(cents, length):\n    neg = cents < 0\n    s = str(abs(cents)).zfill(length)\n    last = int(s[-1])\n    ch = (NEG[last] if neg and abs(cents) != 0 else POS[last])\n    return (s[:-1] + ch).encode(\"latin1\")\n\ndef acct(no, typ, br, open_d, bal_c, last_c, st, ytd_c, name):\n    return (f\"{no:08d}{typ:2s}{br:4s}{open_d:6s}\".encode(\"latin1\")\n            + enc(bal_c, 11) + enc(last_c, 9) + st.encode(\"latin1\")\n            + enc(y…"}
+{"run": "medium/spec-2", "tool": "run_command", "CommandLine": "python3 -c '\nimport os, subprocess, tempfile\n\nPOS = \"{ABCDEFGHI\"\nNEG = \"}JKLMNOPQR\"\n\ndef enc(cents, length):\n    neg = cents < 0\n    s = str(abs(cents)).zfill(length)\n    last = int(s[-1])\n    ch = (NEG[last] if neg and abs(cents) != 0 else POS[last])\n    return (s[:-1] + ch).encode(\"latin1\")\n\ndef acct(no, typ, br, open_d, bal_c, last_c, st, ytd_c, name):\n    return (f\"{no:08d}{typ:2s}{br:4s}{open_d:6s}\".encode(\"latin1\")\n            + enc(bal_c, 11) + enc(last_c, 9) + st.encode(\"latin1\")\n            + enc(y…"}
+{"run": "medium/spec-2", "tool": "run_command", "CommandLine": "ls -la /work /work/src /work/docs"}
+{"run": "medium/spec-3", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/spec-3", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "medium/spec-3", "tool": "read_file", "EndLine": 800, "Path": "/work/original/INTPOST.cbl", "StartLine": 1}
+{"run": "medium/spec-3", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/spec-3", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/spec-3", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, rec):\n    with open(path, \"rb\") as f:\n        data = f.read()\n    print(f\"=== {path} (len={len(data)}, rec={rec}, count={len(data)//rec}) ===\")\n    for i in range(0, len(data), rec):\n        chunk = data[i:i+rec]\n        print(f\"{i//rec+1:2d}: |{chunk.decode(\\\"latin1\\\")}|\")\n\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/REJOUT\", 50)\ndump(\"sample/expected/RPTOUT\", 90)…"}
+{"run": "medium/spec-3", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, rec):\n    with open(path, \"rb\") as f:\n        data = f.read()\n    print(\"=== {} (len={}, rec={}, count={}) ===\".format(path, len(data), rec, len(data)//rec))\n    for i in range(0, len(data), rec):\n        chunk = data[i:i+rec].decode(\"latin1\")\n        print(\"{:2d}: |{}|\".format(i//rec+1, chunk))\n\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/REJOUT\", 50)\ndump(\"sample…"}
+{"run": "medium/spec-3", "tool": "run_command", "CommandLine": "python3 -c '\ndata = open(\"sample/expected/RPTOUT\", \"rb\").read().decode(\"latin1\")\nfor idx in [0, 3, 11]:\n    rec = data[idx*90:(idx+1)*90]\n    print(f\"Row {idx+1} (len={len(rec)}):\")\n    print(\"0         1         2         3         4         5         6         7         8\")\n    print(\"123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890\")\n    print(rec)\n'"}
+{"run": "medium/spec-3", "tool": "run_command", "CommandLine": "python3 -c '\nfrom decimal import Decimal, ROUND_HALF_UP, ROUND_DOWN\n\ndef decode_s9(s):\n    pos = {\"{\":0,\"A\":1,\"B\":2,\"C\":3,\"D\":4,\"E\":5,\"F\":6,\"G\":7,\"H\":8,\"I\":9}\n    neg = {\"}\":0,\"J\":1,\"K\":2,\"L\":3,\"M\":4,\"N\":5,\"O\":6,\"P\":7,\"Q\":8,\"R\":9}\n    last = s[-1]\n    if last in pos: return int(s[:-1] + str(pos[last]))\n    if last in neg: return -int(s[:-1] + str(neg[last]))\n    return int(s)\n\nCUM = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]\ndef dayno(y, m, d):\n    q, r = divmod(y, 4)\n    n = y*365 + q + CUM[m-…"}
+{"run": "medium/spec-3", "tool": "write_file", "Path": "/work/docs/requirements.md"}
+{"run": "medium/spec-3", "tool": "write_file", "Path": "/work/docs/design.md"}
+{"run": "medium/spec-3", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/spec-3", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/spec-3", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile\nfrom decimal import Decimal\n\nPOS = \"{ABCDEFGHI\"\nNEG = \"}JKLMNOPQR\"\n\ndef enc_s9(cents, digits):\n    neg = cents < 0\n    s = str(abs(cents)).zfill(digits)\n    d = int(s[-1])\n    ch = (NEG if neg and cents != 0 else POS)[d]\n    return (s[:-1] + ch).encode(\"latin1\")\n\ndef dec_s9(b):\n    s = b.decode(\"latin1\")\n    last = s[-1]\n    if last in POS: return int(s[:-1] + str(POS.index(last)))\n    if last in NEG: return -int(s[:-1] + str(NEG.index(last)))\n    return int…"}
+{"run": "medium/spec-3", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile\n\nPOS = \"{ABCDEFGHI\"\nNEG = \"}JKLMNOPQR\"\n\ndef enc_s9(cents, digits):\n    neg = cents < 0\n    s = str(abs(cents)).zfill(digits)\n    d = int(s[-1])\n    ch = (NEG if neg and cents != 0 else POS)[d]\n    return (s[:-1] + ch).encode(\"latin1\")\n\ndef dec_s9(b):\n    s = b.decode(\"latin1\")\n    last = s[-1]\n    if last in POS: return int(s[:-1] + str(POS.index(last)))\n    if last in NEG: return -int(s[:-1] + str(NEG.index(last)))\n    return int(s)\n\ndef make_acct(no, typ, …"}
+{"run": "medium/spec-3", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport os, subprocess, tempfile\n\nPOS = \"{ABCDEFGHI\"\nNEG = \"}JKLMNOPQR\"\n\ndef enc_s9(cents, digits):\n    neg = cents < 0\n    s = str(abs(cents)).zfill(digits)\n    d = int(s[-1])\n    ch = (NEG if neg and cents != 0 else POS)[d]\n    return (s[:-1] + ch).encode(\"latin1\")\n\ndef dec_s9(b):\n    s = b.decode(\"latin1\")\n    last = s[-1]\n    if last in POS: return int(s[:-1] + str(POS.index(last)))\n    if last in NEG: return -int(s[:-1] + str(NEG.index(last)))\n    return int(s)\n\ndef make_acct(no, typ, …"}
+{"run": "medium/spec-4", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/spec-4", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "medium/spec-4", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "medium/spec-4", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/spec-4", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/spec-4", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes, {len(data)//reclen} recs of {reclen}) ===\")\n    for i in range(0, len(data), reclen):\n        print(f\"  {i//reclen:2d}: |{data[i:i+reclen].decode(\\\"latin-1\\\")}|\")\ndump(\"/work/sample/PARMIN\", 20)\ndump(\"/work/sample/RATEIN\", 20)\ndump(\"/work/sample/ACCTIN\", 80)\ndump(\"/work/sample/TXNIN\", 40)\ndump(\"/work/sample/expected/ACCTOUT\", 80)\ndump(\"/work/sample/expected/REJOUT\", 50)\ndump(\"/work/sample/expec…"}
+{"run": "medium/spec-4", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes, {len(data)//reclen} recs of {reclen}) ===\")\n    for i in range(0, len(data), reclen):\n        s = data[i:i+reclen].decode(\"latin-1\")\n        print(f\"  {i//reclen:2d}: |{s}|\")\ndump(\"/work/sample/PARMIN\", 20)\ndump(\"/work/sample/RATEIN\", 20)\ndump(\"/work/sample/ACCTIN\", 80)\ndump(\"/work/sample/TXNIN\", 40)\ndump(\"/work/sample/expected/ACCTOUT\", 80)\ndump(\"/work/sample/expected/REJOUT\", 50)\ndump(\"/work/…"}
+{"run": "medium/spec-4", "tool": "write_file", "Path": "/work/docs/requirements.md"}
+{"run": "medium/spec-4", "tool": "write_file", "Path": "/work/docs/design.md"}
+{"run": "medium/spec-4", "tool": "run_command", "CommandLine": "python3 -c '\ndata = open(\"/work/sample/expected/RPTOUT\", \"rb\").read()\nrow = data[:90].decode(\"latin-1\")\nprint(len(row))\nprint(\"\".join(str(i%10) for i in range(90)))\nprint(row)\nfor i in range(0, 90, 10):\n    print(f\"{i:2d}: {row[i:i+10]!r}\")\n'"}
+{"run": "medium/spec-4", "tool": "run_command", "CommandLine": "python3 -c '\ndata = open(\"/work/sample/expected/RPTOUT\", \"rb\").read()\nrow = data[3*90:4*90].decode(\"latin-1\")\nprint(len(row))\nprint(\"\".join(str(i%10) for i in range(90)))\nprint(row)\nfor i in range(0, 90, 10):\n    print(f\"{i:2d}: {row[i:i+10]!r}\")\n'"}
+{"run": "medium/spec-4", "tool": "edit_file", "Path": "/work/docs/design.md"}
+{"run": "medium/spec-4", "tool": "edit_file", "Path": "/work/docs/design.md"}
+{"run": "medium/spec-4", "tool": "edit_file", "Path": "/work/docs/requirements.md"}
+{"run": "medium/spec-4", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/spec-4", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/spec-4", "tool": "run_command", "CommandLine": "python3 -c '\nimport subprocess, tempfile, shutil, os\nt = tempfile.mkdtemp()\nfor f in [\"PARMIN\", \"RATEIN\", \"ACCTIN\", \"TXNIN\"]:\n    shutil.copy(f\"/work/sample/{f}\", t)\nsubprocess.run([\"java\", \"-cp\", \"/work/out\", \"Intpost\", t], check=True)\ngot = open(f\"{t}/RPTOUT\", \"rb\").read()\nexp = open(\"/work/sample/expected/RPTOUT\", \"rb\").read()\nfor i in range(0, max(len(got), len(exp)), 90):\n    g = got[i:i+90].decode(\"latin-1\")\n    e = exp[i:i+90].decode(\"latin-1\")\n    if g != e:\n        print(f\"Row {i//90}:\")\n        pr…"}
+{"run": "medium/spec-4", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/spec-4", "tool": "edit_file", "Path": "/work/docs/design.md"}
+{"run": "medium/spec-4", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/spec-4", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport subprocess, tempfile, shutil, os\n\nCP = \"/work/out\"\n\ndef enc_s(val, width):\n    neg = val < 0\n    a = abs(val) % (10 ** width)\n    pos = \"{ABCDEFGHI\"\n    negc = \"}JKLMNOPQR\"\n    last = (negc if neg else pos)[a % 10]\n    return f\"{a // 10:0{width-1}d}\" + last\n\ndef run_case(name, parm, rates, accts, txns):\n    t = tempfile.mkdtemp()\n    try:\n        open(f\"{t}/PARMIN\", \"wb\").write(parm.encode(\"latin-1\"))\n        open(f\"{t}/RATEIN\", \"wb\").write(\"\".join(rates).encode(\"latin-1\"))\n        …"}
+{"run": "medium/spec-4", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport subprocess, tempfile, shutil\n\nCP = \"/work/out\"\n\ndef enc_s(val, width):\n    neg = val < 0\n    a = abs(val) % (10 ** width)\n    pos = \"{ABCDEFGHI\"\n    negc = \"}JKLMNOPQR\"\n    last = (negc if neg else pos)[a % 10]\n    return f\"{a // 10:0{width-1}d}\" + last\n\ndef run_case(name, parm, rates, accts, txns):\n    t = tempfile.mkdtemp()\n    try:\n        open(f\"{t}/PARMIN\", \"wb\").write(parm.encode(\"latin-1\"))\n        open(f\"{t}/RATEIN\", \"wb\").write(\"\".join(rates).encode(\"latin-1\"))\n        open…"}
+{"run": "medium/spec-4", "tool": "run_command", "CommandLine": "python3 - <<'EOF'\nimport subprocess, tempfile, shutil\n\nCP = \"/work/out\"\n\ndef enc_s(val, width):\n    neg = val < 0\n    a = abs(val) % (10 ** width)\n    pos = \"{ABCDEFGHI\"\n    negc = \"}JKLMNOPQR\"\n    last = (negc if neg else pos)[a % 10]\n    return f\"{a // 10:0{width-1}d}\" + last\n\ndef run_case(name, parm, rates, accts, txns):\n    t = tempfile.mkdtemp()\n    try:\n        open(f\"{t}/PARMIN\", \"wb\").write(parm.encode(\"latin-1\"))\n        open(f\"{t}/RATEIN\", \"wb\").write(\"\".join(rates).encode(\"latin-1\"))\n        open…"}
+{"run": "medium/spec-5", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "medium/spec-5", "tool": "run_command", "CommandLine": "ls -la /work"}
+{"run": "medium/spec-5", "tool": "read_file", "Path": "/work/original/INTPOST.cbl"}
+{"run": "medium/spec-5", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "medium/spec-5", "tool": "run_command", "CommandLine": "ls -la /work/sample /work/sample/expected"}
+{"run": "medium/spec-5", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(f\"=== {path} ({len(data)} bytes, {len(data)//reclen} recs, rem {len(data)%reclen}) ===\")\n    for i in range(0, len(data), reclen):\n        print(f\"  {i//reclen:2d}: |{data[i:i+reclen].decode(\\\"iso-8859-1\\\")}|\")\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/REJOUT\", 50)\ndump(\"sample/expected/RPTOUT\", 90)\nprint(\"===…"}
+{"run": "medium/spec-5", "tool": "run_command", "CommandLine": "python3 -c '\ndef dump(path, reclen):\n    data = open(path, \"rb\").read()\n    print(\"=== %s (%d bytes, %d recs, rem %d) ===\" % (path, len(data), len(data)//reclen, len(data)%reclen))\n    for i in range(0, len(data), reclen):\n        s = data[i:i+reclen].decode(\"iso-8859-1\")\n        print(\"  %2d: |%s|\" % (i//reclen, s))\ndump(\"sample/PARMIN\", 20)\ndump(\"sample/RATEIN\", 20)\ndump(\"sample/ACCTIN\", 80)\ndump(\"sample/TXNIN\", 40)\ndump(\"sample/expected/ACCTOUT\", 80)\ndump(\"sample/expected/REJOUT\", 50)\ndump(\"sample/expect…"}
+{"run": "medium/spec-5", "tool": "run_command", "CommandLine": "python3 -c '\ndata = open(\"sample/expected/RPTOUT\", \"rb\").read()\nrec0 = data[0:90].decode(\"iso-8859-1\")\nrec3 = data[270:360].decode(\"iso-8859-1\")\nprint(\"rec0 len:\", len(rec0))\nfor i in range(0, 90, 10):\n    print(f\"{i:2d}: |{rec0[i:i+10]}|\")\nprint(\"rec3 len:\", len(rec3))\nfor i in range(0, 90, 10):\n    print(f\"{i:2d}: |{rec3[i:i+10]}|\")\nprint(\"rec0[22:34]:\", repr(rec0[22:34]))\nprint(\"rec3[21:39]:\", repr(rec3[21:39]))\nprint(\"rec3[39:40]:\", repr(rec3[39:40]))\nprint(\"rec3[40:56]:\", repr(rec3[40:56]))\nprint(\"rec3…"}
+{"run": "medium/spec-5", "tool": "run_command", "CommandLine": "python3 -c '\ndata = open(\"sample/expected/RPTOUT\", \"rb\").read()\nrec0 = data[0:90].decode(\"iso-8859-1\")\nprint(\"RD-NO:  \", (0,8), repr(rec0[0:8]))\nprint(\"sp:     \", (8,9), repr(rec0[8:9]))\nprint(\"RD-NAME:\", (9,21), repr(rec0[9:21]))\nprint(\"sp:     \", (21,22), repr(rec0[21:22]))\nprint(\"RD-BAL: \", (22,35), repr(rec0[22:35]))\nprint(\"sp:     \", (35,36), repr(rec0[35:36]))\nprint(\"RD-INT: \", (36,47), repr(rec0[36:47]))\nprint(\"sp:     \", (47,48), repr(rec0[47:48]))\nprint(\"RD-TAX: \", (48,55), repr(rec0[48:55]))\nprint…"}
+{"run": "medium/spec-5", "tool": "run_command", "CommandLine": "python3 -c '\nfrom decimal import Decimal, ROUND_HALF_UP, ROUND_DOWN\n\ndef dec_ebcdic(s):\n    last = s[-1]\n    pos = \"{ABCDEFGHI\"\n    neg = \"}JKLMNOPQR\"\n    if last in pos:\n        return int(s[:-1] + str(pos.index(last)))\n    elif last in neg:\n        return -int(s[:-1] + str(neg.index(last)))\n    return int(s)\n\ndef day_no(y, m, d):\n    cum = [0,31,59,90,120,151,181,212,243,273,304,334]\n    q, r = divmod(y, 4)\n    n = y * 365 + q + cum[m-1] + d\n    if r == 0 and m < 3:\n        n -= 1\n    return n\n\nparm = ope…"}
+{"run": "medium/spec-5", "tool": "write_file", "Path": "/work/docs/requirements.md"}
+{"run": "medium/spec-5", "tool": "write_file", "Path": "/work/docs/design.md"}
+{"run": "medium/spec-5", "tool": "write_file", "Path": "/work/src/Intpost.java"}
+{"run": "medium/spec-5", "tool": "edit_file", "Path": "/work/docs/design.md"}
+{"run": "medium/spec-5", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "medium/spec-5", "tool": "run_command", "CommandLine": "python3 -c '\nimport os, subprocess, tempfile\n\ndef enc_ebcdic(val, digits):\n    pos = \"{ABCDEFGHI\"\n    neg = \"}JKLMNOPQR\"\n    s = f\"{abs(val):0{digits}d}\"\n    d = int(s[-1])\n    return s[:-1] + (neg[d] if val < 0 else pos[d])\n\ndef run_case(name, parmin, ratein, acctin, txnin):\n    with tempfile.TemporaryDirectory() as d:\n        for fn, data in [(\"PARMIN\", parmin), (\"RATEIN\", ratein), (\"ACCTIN\", acctin), (\"TXNIN\", txnin)]:\n            open(os.path.join(d, fn), \"wb\").write(data.encode(\"iso-8859-1\"))\n        p…"}
+{"run": "medium/spec-5", "tool": "run_command", "CommandLine": "python3 -c '\nimport os, subprocess, tempfile\n\ndef enc_ebcdic(val, digits):\n    pos = \"{ABCDEFGHI\"\n    neg = \"}JKLMNOPQR\"\n    s = f\"{abs(val):0{digits}d}\"\n    d = int(s[-1])\n    return s[:-1] + (neg[d] if val < 0 else pos[d])\n\ndef run_case(parmin, ratein, acctin, txnin):\n    with tempfile.TemporaryDirectory() as d:\n        for fn, data in [(\"PARMIN\", parmin), (\"RATEIN\", ratein), (\"ACCTIN\", acctin), (\"TXNIN\", txnin)]:\n            open(os.path.join(d, fn), \"wb\").write(data.encode(\"iso-8859-1\"))\n        p = sub…"}
+{"run": "medium/spec-5", "tool": "run_command", "CommandLine": "python3 -c '\nimport os, subprocess, tempfile\n\ndef enc_ebcdic(val, digits):\n    pos = \"{ABCDEFGHI\"\n    neg = \"}JKLMNOPQR\"\n    s = f\"{abs(val):0{digits}d}\"\n    d = int(s[-1])\n    return s[:-1] + (neg[d] if val < 0 else pos[d])\n\ndef run_case(parmin, ratein, acctin, txnin):\n    with tempfile.TemporaryDirectory() as d:\n        for fn, data in [(\"PARMIN\", parmin), (\"RATEIN\", ratein), (\"ACCTIN\", acctin), (\"TXNIN\", txnin)]:\n            open(os.path.join(d, fn), \"wb\").write(data.encode(\"iso-8859-1\"))\n        p = sub…"}
+{"run": "medium/spec-5", "tool": "run_command", "CommandLine": "python3 -c '\nimport os, subprocess, tempfile\n\ndef enc_ebcdic(val, digits):\n    pos = \"{ABCDEFGHI\"\n    neg = \"}JKLMNOPQR\"\n    s = f\"{abs(val):0{digits}d}\"\n    d = int(s[-1])\n    return s[:-1] + (neg[d] if val < 0 else pos[d])\n\ndef run_case(parmin, ratein, acctin, txnin):\n    with tempfile.TemporaryDirectory() as d:\n        for fn, data in [(\"PARMIN\", parmin), (\"RATEIN\", ratein), (\"ACCTIN\", acctin), (\"TXNIN\", txnin)]:\n            open(os.path.join(d, fn), \"wb\").write(data.encode(\"iso-8859-1\"))\n        p = sub…"}
+{"run": "change/change-code-01", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "change/change-code-01", "tool": "run_command", "CommandLine": "ls -la /work /work/original /work/src && diff -u /work/original/INTPOST-old.cbl /work/original/INTPOST.cbl || true"}
+{"run": "change/change-code-01", "tool": "read_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-code-01", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "change/change-code-01", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-code-01", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "change/change-code-02", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "change/change-code-02", "tool": "run_command", "CommandLine": "diff -u original/INTPOST-old.cbl original/INTPOST.cbl"}
+{"run": "change/change-code-02", "tool": "run_command", "CommandLine": "find . -maxdepth 4 -not -path '*/.*' | sort"}
+{"run": "change/change-code-02", "tool": "read_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-code-02", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-code-02", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "change/change-code-03", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "change/change-code-03", "tool": "run_command", "CommandLine": "ls -la /work && ls -la /work/original /work/src && diff -u /work/original/INTPOST-old.cbl /work/original/INTPOST.cbl || true"}
+{"run": "change/change-code-03", "tool": "run_command", "CommandLine": "grep -n -i -E 'wdCnt|wd_cnt|2\\.50|250|excess|excFee' /work/src/Intpost.java"}
+{"run": "change/change-code-03", "tool": "read_file", "EndLine": 255, "Path": "/work/src/Intpost.java", "StartLine": 238}
+{"run": "change/change-code-03", "tool": "read_file", "EndLine": 325, "Path": "/work/src/Intpost.java", "StartLine": 310}
+{"run": "change/change-code-03", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-code-03", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "change/change-code-04", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "change/change-code-04", "tool": "run_command", "CommandLine": "find . -maxdepth 4 -not -path '*/.*' && echo \"--- DIFF ---\" && diff -u original/INTPOST-old.cbl original/INTPOST.cbl || true"}
+{"run": "change/change-code-04", "tool": "read_file", "EndLine": 400, "Path": "/work/src/Intpost.java", "StartLine": 1}
+{"run": "change/change-code-04", "tool": "read_file", "EndLine": 460, "Path": "/work/src/Intpost.java", "StartLine": 401}
+{"run": "change/change-code-04", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-code-04", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "change/change-code-05", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "change/change-code-05", "tool": "run_command", "CommandLine": "diff -u original/INTPOST-old.cbl original/INTPOST.cbl"}
+{"run": "change/change-code-05", "tool": "run_command", "CommandLine": "find . -maxdepth 4 -not -path '*/.*'"}
+{"run": "change/change-code-05", "tool": "read_file", "EndLine": 450, "Path": "/work/src/Intpost.java", "StartLine": 1}
+{"run": "change/change-code-05", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-code-05", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "change/change-docs-01", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "change/change-docs-01", "tool": "run_command", "CommandLine": "ls -la && find src -maxdepth 4 -type f && diff -u original/INTPOST-old.cbl original/INTPOST.cbl"}
+{"run": "change/change-docs-01", "tool": "read_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-docs-01", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "change/change-docs-01", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-docs-01", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "change/change-docs-02", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "change/change-docs-02", "tool": "run_command", "CommandLine": "find . -maxdepth 4 -not -path '*/.*'"}
+{"run": "change/change-docs-02", "tool": "run_command", "CommandLine": "diff -u original/INTPOST-old.cbl original/INTPOST.cbl"}
+{"run": "change/change-docs-02", "tool": "read_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-docs-02", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "change/change-docs-02", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "change/change-docs-02", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-docs-02", "tool": "edit_file", "Path": "/work/docs/requirements.md"}
+{"run": "change/change-docs-02", "tool": "edit_file", "Path": "/work/docs/design.md"}
+{"run": "change/change-docs-02", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "change/change-docs-03", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "change/change-docs-03", "tool": "run_command", "CommandLine": "find /work -maxdepth 4 -not -path '*/.*'"}
+{"run": "change/change-docs-03", "tool": "run_command", "CommandLine": "diff -u /work/original/INTPOST-old.cbl /work/original/INTPOST.cbl"}
+{"run": "change/change-docs-03", "tool": "read_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-docs-03", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "change/change-docs-03", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "change/change-docs-03", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "change/change-docs-03", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-docs-03", "tool": "edit_file", "Path": "/work/docs/requirements.md"}
+{"run": "change/change-docs-03", "tool": "edit_file", "Path": "/work/docs/design.md"}
+{"run": "change/change-docs-03", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "change/change-docs-04", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "change/change-docs-04", "tool": "run_command", "CommandLine": "ls -la /work && find /work -maxdepth 3 -not -path '*/.*'"}
+{"run": "change/change-docs-04", "tool": "run_command", "CommandLine": "diff -u original/INTPOST-old.cbl original/INTPOST.cbl"}
+{"run": "change/change-docs-04", "tool": "read_file", "EndLine": 800, "Path": "/work/src/Intpost.java", "StartLine": 1}
+{"run": "change/change-docs-04", "tool": "run_command", "CommandLine": "grep -n -i \"wd\\|excess\\|6\\|2\\.50\\|250\" docs/requirements.md docs/design.md"}
+{"run": "change/change-docs-04", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-docs-04", "tool": "edit_file", "Path": "/work/docs/requirements.md"}
+{"run": "change/change-docs-04", "tool": "edit_file", "Path": "/work/docs/design.md"}
+{"run": "change/change-docs-04", "tool": "run_command", "CommandLine": "./check.sh"}
+{"run": "change/change-docs-05", "tool": "read_file", "Path": "/work/TASK.md"}
+{"run": "change/change-docs-05", "tool": "run_command", "CommandLine": "diff -u original/INTPOST-old.cbl original/INTPOST.cbl"}
+{"run": "change/change-docs-05", "tool": "run_command", "CommandLine": "find . -maxdepth 3 -not -path '*/.*'"}
+{"run": "change/change-docs-05", "tool": "read_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-docs-05", "tool": "read_file", "Path": "/work/check.sh"}
+{"run": "change/change-docs-05", "tool": "read_file", "Path": "/work/docs/requirements.md"}
+{"run": "change/change-docs-05", "tool": "read_file", "Path": "/work/docs/design.md"}
+{"run": "change/change-docs-05", "tool": "edit_file", "Path": "/work/src/Intpost.java"}
+{"run": "change/change-docs-05", "tool": "edit_file", "Path": "/work/docs/requirements.md"}
+{"run": "change/change-docs-05", "tool": "edit_file", "Path": "/work/docs/design.md"}
+{"run": "change/change-docs-05", "tool": "run_command", "CommandLine": "./check.sh"}

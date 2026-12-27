@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 610" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>경계 입력 28건 중 원본과 같은 건수</title><desc>점 하나가 실행 한 번이다. 바로: 평균 23.4건, 실행별 21, 21, 22, 22, 22, 23, 23, 26, 27, 27. 문서 먼저: 평균 24.5건, 실행별 22, 24, 24, 24, 24, 25, 25, 25, 25, 27. 재검토: 평균 24.8건, 실행별 23, 24, 24, 24, 25, 25, 25, 26, 26, 26. 문서만 보고: 평균 22.5건, 실행별 16, 21, 21, 22, 22, 24, 24, 24, 25, 26. 네 방법의 점들이 넓게 겹친다.</desc><rect width="360" height="610" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">경계 입력 28건 중 같은 건수</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">점 하나가 실행 한 번, 세모가 평균</text>
+<path d="M30.0 110V574" stroke="#cfcdc4" stroke-width="1.5"/>
+<text x="30.0" y="594.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">16건</text>
+<path d="M130.0 110V574" stroke="#cfcdc4" stroke-width="1.5"/>
+<text x="130.0" y="594.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">20건</text>
+<path d="M230.0 110V574" stroke="#cfcdc4" stroke-width="1.5"/>
+<text x="230.0" y="594.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">24건</text>
+<path d="M330.0 110V574" stroke="#cfcdc4" stroke-width="1.5"/>
+<text x="330.0" y="594.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="middle">28건</text>
+<circle cx="155.0" cy="168.0" r="6.5" fill="#5f615a"/>
+<circle cx="155.0" cy="153.5" r="6.5" fill="#5f615a"/>
+<circle cx="180.0" cy="168.0" r="6.5" fill="#5f615a"/>
+<circle cx="180.0" cy="153.5" r="6.5" fill="#5f615a"/>
+<circle cx="180.0" cy="139.0" r="6.5" fill="#5f615a"/>
+<circle cx="205.0" cy="168.0" r="6.5" fill="#5f615a"/>
+<circle cx="205.0" cy="153.5" r="6.5" fill="#5f615a"/>
+<circle cx="280.0" cy="168.0" r="6.5" fill="#5f615a"/>
+<circle cx="305.0" cy="168.0" r="6.5" fill="#5f615a"/>
+<circle cx="305.0" cy="153.5" r="6.5" fill="#5f615a"/>
+<path d="M215.0 179.5l7 11h-14z" fill="#262724"/>
+<circle cx="180.0" cy="292.0" r="6.5" fill="#2f5f51"/>
+<circle cx="230.0" cy="292.0" r="6.5" fill="#2f5f51"/>
+<circle cx="230.0" cy="277.5" r="6.5" fill="#2f5f51"/>
+<circle cx="230.0" cy="263.0" r="6.5" fill="#2f5f51"/>
+<circle cx="230.0" cy="248.5" r="6.5" fill="#2f5f51"/>
+<circle cx="255.0" cy="292.0" r="6.5" fill="#2f5f51"/>
+<circle cx="255.0" cy="277.5" r="6.5" fill="#2f5f51"/>
+<circle cx="255.0" cy="263.0" r="6.5" fill="#2f5f51"/>
+<circle cx="255.0" cy="248.5" r="6.5" fill="#2f5f51"/>
+<circle cx="305.0" cy="292.0" r="6.5" fill="#2f5f51"/>
+<path d="M242.5 303.5l7 11h-14z" fill="#262724"/>
+<circle cx="205.0" cy="416.0" r="6.5" fill="#7a5a00"/>
+<circle cx="230.0" cy="416.0" r="6.5" fill="#7a5a00"/>
+<circle cx="230.0" cy="401.5" r="6.5" fill="#7a5a00"/>
+<circle cx="230.0" cy="387.0" r="6.5" fill="#7a5a00"/>
+<circle cx="255.0" cy="416.0" r="6.5" fill="#7a5a00"/>
+<circle cx="255.0" cy="401.5" r="6.5" fill="#7a5a00"/>
+<circle cx="255.0" cy="387.0" r="6.5" fill="#7a5a00"/>
+<circle cx="280.0" cy="416.0" r="6.5" fill="#7a5a00"/>
+<circle cx="280.0" cy="401.5" r="6.5" fill="#7a5a00"/>
+<circle cx="280.0" cy="387.0" r="6.5" fill="#7a5a00"/>
+<path d="M250.0 427.5l7 11h-14z" fill="#262724"/>
+<circle cx="30.0" cy="540.0" r="6.5" fill="#a03c1c"/>
+<circle cx="155.0" cy="540.0" r="6.5" fill="#a03c1c"/>
+<circle cx="155.0" cy="525.5" r="6.5" fill="#a03c1c"/>
+<circle cx="180.0" cy="540.0" r="6.5" fill="#a03c1c"/>
+<circle cx="180.0" cy="525.5" r="6.5" fill="#a03c1c"/>
+<circle cx="230.0" cy="540.0" r="6.5" fill="#a03c1c"/>
+<circle cx="230.0" cy="525.5" r="6.5" fill="#a03c1c"/>
+<circle cx="230.0" cy="511.0" r="6.5" fill="#a03c1c"/>
+<circle cx="255.0" cy="540.0" r="6.5" fill="#a03c1c"/>
+<circle cx="280.0" cy="540.0" r="6.5" fill="#a03c1c"/>
+<path d="M192.5 551.5l7 11h-14z" fill="#262724"/>
+<rect x="12.0" y="82.0" width="336.0" height="24.0" rx="0" fill="#faf9f6" stroke="none" stroke-width="2"/>
+<text x="16.0" y="100.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">바로</text>
+<text x="344.0" y="100.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="end">평균 23.4</text>
+<rect x="12.0" y="206.0" width="336.0" height="24.0" rx="0" fill="#faf9f6" stroke="none" stroke-width="2"/>
+<text x="16.0" y="224.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">문서 먼저</text>
+<text x="344.0" y="224.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="end">평균 24.5</text>
+<rect x="12.0" y="330.0" width="336.0" height="24.0" rx="0" fill="#faf9f6" stroke="none" stroke-width="2"/>
+<text x="16.0" y="348.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">재검토</text>
+<text x="344.0" y="348.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="end">평균 24.8</text>
+<rect x="12.0" y="454.0" width="336.0" height="24.0" rx="0" fill="#faf9f6" stroke="none" stroke-width="2"/>
+<text x="16.0" y="472.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">문서만 보고</text>
+<text x="344.0" y="472.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="end">평균 22.5</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>정답은 원본을 실행한 출력</title><desc>숨겨 둔 입력 48건을 원본 COBOL과 AI가 옮긴 Java에 똑같이 넣고, 나온 파일을 한 바이트씩 견준다. AI 에이전트의 방에는 원본 코드와 연습용 입력 한 건만 있고 숨겨 둔 입력과 정답은 없다.</desc><rect width="960" height="410" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">정답은 원본을 실행한 출력</text>
+<rect x="24.0" y="66.0" width="420.0" height="300.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<rect x="468.0" y="66.0" width="468.0" height="300.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="44.0" y="98.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">AI 에이전트의 방</text>
+<text x="488.0" y="98.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">채점하는 방</text>
+<rect x="44.0" y="120.0" width="176.0" height="84.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="132.0" y="157.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">원본 COBOL</text>
+<text x="132.0" y="178.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">코드만, 실행 불가</text>
+<rect x="44.0" y="250.0" width="176.0" height="84.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="132.0" y="287.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">연습 입력 1건</text>
+<text x="132.0" y="308.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">정답도 함께</text>
+<path d="M220.0 162.0L259.9 205.4" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M266.0 212.0L263.3 201.3L255.6 208.5z" fill="#5f615a"/>
+<path d="M220.0 292.0L259.9 248.6" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M266.0 242.0L255.6 245.5L263.3 252.7z" fill="#5f615a"/>
+<rect x="270.0" y="185.0" width="154.0" height="84.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="347.0" y="233.3" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="middle">옮긴 Java</text>
+<rect x="488.0" y="185.0" width="128.0" height="84.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="552.0" y="222.1" font-size="17" fill="#7a5a00" font-weight="bold" text-anchor="middle">입력 48건</text>
+<text x="552.0" y="243.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">평범 20, 경계 28</text>
+<path d="M616.0 212.0L648.6 169.2" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M654.0 162.0L644.0 166.5L652.4 172.9z" fill="#5f615a"/>
+<path d="M616.0 242.0L648.6 284.8" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M654.0 292.0L652.4 281.1L644.0 287.5z" fill="#5f615a"/>
+<rect x="658.0" y="120.0" width="128.0" height="84.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="722.0" y="157.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">원본 실행</text>
+<text x="722.0" y="178.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">출력 = 정답</text>
+<rect x="658.0" y="250.0" width="128.0" height="84.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="722.0" y="287.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">Java 실행</text>
+<text x="722.0" y="308.8" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">출력</text>
+<path d="M786.0 162.0L812.7 198.7" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M818.0 206.0L816.6 195.1L808.1 201.3z" fill="#5f615a"/>
+<path d="M786.0 292.0L812.7 255.3" stroke="#5f615a" stroke-width="2.4" fill="none"/><path d="M818.0 248.0L808.1 252.7L816.6 258.9z" fill="#5f615a"/>
+<rect x="822.0" y="185.0" width="98.0" height="84.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="871.0" y="222.4" font-size="18" fill="#7a5a00" font-weight="bold" text-anchor="middle">비교</text>
+<text x="871.0" y="244.2" font-size="15" fill="#262724" font-weight="normal" text-anchor="middle">바이트마다</text>
+<path d="M347 269V390H722V340" stroke="#2f5f51" stroke-width="2.4" fill="none"/>
+<path d="M722.0 356.0L722.0 345.0" stroke="#2f5f51" stroke-width="2.4" fill="none"/><path d="M722.0 336.0L716.7 345.7L727.3 345.7z" fill="#2f5f51"/>
+</svg>

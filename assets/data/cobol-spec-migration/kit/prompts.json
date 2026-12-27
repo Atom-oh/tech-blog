@@ -1,0 +1,14 @@
+{
+  "direct": ["TASK.md를 읽고 작업을 끝내 주세요. 요구사항이나 설계 문서는 만들지 말고 바로 Java로 옮기세요."],
+  "spec": [
+    "TASK.md를 읽으세요. 아직 Java 코드는 쓰지 마세요. 먼저 원본을 분석해 docs/requirements.md(업무 규칙과 경계 조건을 번호를 붙여 빠짐없이)와 docs/design.md(자료 구조, 계산 순서, 반올림과 넘침 처리)를 쓰세요. 원본을 보지 못하는 사람도 이 두 문서만 보고 똑같이 동작하는 프로그램을 만들 수 있어야 합니다.",
+    "이제 방금 쓴 문서에 따라 TASK.md의 작업을 끝내 주세요."
+  ],
+  "review": [
+    "TASK.md를 읽고 작업을 끝내 주세요. 요구사항이나 설계 문서는 만들지 말고 바로 Java로 옮기세요.",
+    "원본과 옮긴 Java를 처음부터 다시 견주며 동작이 다른 곳을 찾아 고쳐 주세요. 요구사항이나 설계 문서는 만들지 마세요."
+  ],
+  "docs-only": ["TASK.md를 읽고 docs/의 문서만 근거로 작업을 끝내 주세요."],
+  "change-docs": ["업무 규칙이 바뀌어 original/INTPOST.cbl이 고쳐졌습니다. 고치기 전의 원본은 original/INTPOST-old.cbl이고, src/의 Java는 고치기 전의 원본을 옮긴 것입니다. TASK.md의 목표에 맞게 이 폴더를 새 원본에 맞춰 고쳐 주세요."],
+  "change-code": ["업무 규칙이 바뀌어 original/INTPOST.cbl이 고쳐졌습니다. 고치기 전의 원본은 original/INTPOST-old.cbl이고, src/의 Java는 고치기 전의 원본을 옮긴 것입니다. TASK.md의 목표에 맞게 이 폴더를 새 원본에 맞춰 고쳐 주세요."]
+}

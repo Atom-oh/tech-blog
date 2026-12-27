@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 424" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>문서에 적힌 규칙, 빠진 규칙, 틀린 규칙</title><desc>문서 먼저 방법의 열 번을 한 칸씩 보인다. 0에서 1을 빼면 1: 문서에 맞게 적힘 8, 틀리게 적힘 2, 없음 0. 결과가 원본과 같음 8, 다름 2. 거꾸로 된 날짜 차이는 절댓값: 문서에 맞게 적힘 0, 틀리게 적힘 0, 없음 10. 결과가 원본과 같음 1, 다름 9. 손대지 않은 칸은 바이트 그대로: 문서에 맞게 적힘 1, 틀리게 적힘 0, 없음 9. 결과가 원본과 같음 0, 다름 10.</desc><rect width="960" height="424" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">문서에 적힌 규칙, 빠진 규칙, 틀린 규칙</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">한 칸이 실행 한 번. 위: 문서에 맞게, 틀리게, 없음. 아래: 결과가 원본과 같음 O, 다름 X</text>
+<text x="28.0" y="130.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">0에서 1을 빼면 1</text>
+<text x="28.0" y="156.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">출금 횟수 칸</text>
+<text x="392.0" y="122.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="end">문서</text>
+<text x="392.0" y="166.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="end">결과</text>
+<rect x="408.0" y="96.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="430.0" y="121.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">틀</text>
+<rect x="460.0" y="96.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="482.0" y="121.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">맞</text>
+<rect x="512.0" y="96.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="534.0" y="121.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">맞</text>
+<rect x="564.0" y="96.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="586.0" y="121.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">맞</text>
+<rect x="616.0" y="96.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="638.0" y="121.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">맞</text>
+<rect x="668.0" y="96.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="690.0" y="121.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">맞</text>
+<rect x="720.0" y="96.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="742.0" y="121.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">맞</text>
+<rect x="772.0" y="96.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="794.0" y="121.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">맞</text>
+<rect x="824.0" y="96.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="846.0" y="121.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">틀</text>
+<rect x="876.0" y="96.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="898.0" y="121.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">맞</text>
+<rect x="408.0" y="140.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="430.0" y="165.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="460.0" y="140.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="482.0" y="165.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">O</text>
+<rect x="512.0" y="140.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="534.0" y="165.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">O</text>
+<rect x="564.0" y="140.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="586.0" y="165.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">O</text>
+<rect x="616.0" y="140.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="638.0" y="165.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">O</text>
+<rect x="668.0" y="140.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="690.0" y="165.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">O</text>
+<rect x="720.0" y="140.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="742.0" y="165.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">O</text>
+<rect x="772.0" y="140.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="794.0" y="165.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">O</text>
+<rect x="824.0" y="140.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="846.0" y="165.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="876.0" y="140.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="898.0" y="165.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">O</text>
+<text x="28.0" y="242.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">거꾸로 된 날짜 차이는 절댓값</text>
+<text x="28.0" y="268.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">일수 칸</text>
+<text x="392.0" y="234.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="end">문서</text>
+<text x="392.0" y="278.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="end">결과</text>
+<rect x="408.0" y="208.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="430.0" y="233.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="460.0" y="208.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="482.0" y="233.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="512.0" y="208.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="534.0" y="233.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="564.0" y="208.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="586.0" y="233.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="616.0" y="208.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="638.0" y="233.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="668.0" y="208.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="690.0" y="233.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="720.0" y="208.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="742.0" y="233.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="772.0" y="208.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="794.0" y="233.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="824.0" y="208.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="846.0" y="233.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="876.0" y="208.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="898.0" y="233.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="408.0" y="252.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="430.0" y="277.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="460.0" y="252.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="482.0" y="277.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="512.0" y="252.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="534.0" y="277.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="564.0" y="252.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="586.0" y="277.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="616.0" y="252.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="638.0" y="277.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">O</text>
+<rect x="668.0" y="252.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="690.0" y="277.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="720.0" y="252.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="742.0" y="277.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="772.0" y="252.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="794.0" y="277.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="824.0" y="252.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="846.0" y="277.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="876.0" y="252.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="898.0" y="277.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<text x="28.0" y="354.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">손대지 않은 칸은 바이트 그대로</text>
+<text x="28.0" y="380.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">정지, 해지 계좌</text>
+<text x="392.0" y="346.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="end">문서</text>
+<text x="392.0" y="390.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="end">결과</text>
+<rect x="408.0" y="320.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="430.0" y="345.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="460.0" y="320.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="482.0" y="345.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="512.0" y="320.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="534.0" y="345.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="564.0" y="320.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="586.0" y="345.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="616.0" y="320.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="638.0" y="345.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="668.0" y="320.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="690.0" y="345.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="720.0" y="320.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="742.0" y="345.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="772.0" y="320.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="794.0" y="345.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="824.0" y="320.0" width="44.0" height="38.0" rx="5" fill="#eceae3" stroke="#5f615a" stroke-width="1.6"/>
+<text x="846.0" y="345.1" font-size="17" fill="#5f615a" font-weight="bold" text-anchor="middle">없</text>
+<rect x="876.0" y="320.0" width="44.0" height="38.0" rx="5" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<text x="898.0" y="345.1" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="middle">맞</text>
+<rect x="408.0" y="364.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="430.0" y="389.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="460.0" y="364.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="482.0" y="389.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="512.0" y="364.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="534.0" y="389.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="564.0" y="364.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="586.0" y="389.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="616.0" y="364.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="638.0" y="389.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="668.0" y="364.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="690.0" y="389.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="720.0" y="364.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="742.0" y="389.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="772.0" y="364.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="794.0" y="389.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="824.0" y="364.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="846.0" y="389.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+<rect x="876.0" y="364.0" width="44.0" height="38.0" rx="5" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.6"/>
+<text x="898.0" y="389.1" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="middle">X</text>
+</svg>
