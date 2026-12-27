@@ -92,6 +92,31 @@ re:Invent 2026의 [IND3350 발표](https://youtu.be/U-u1nGpLzyY)에서 Visa가 �
 
 마지막 줄은 이 계정이 막아서 재지 못했습니다. 설정을 바꾸려 하자 `httpTokensEnforced is enabled for this account`라며 거절됐습니다. 계정에서 IMDSv1을 아예 금지하는 [안전장치](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-options.html)이고, 켜 두면 좋은 설정이라 그대로 뒀습니다. 문서로 짐작하면 이렇습니다. IMDSv1은 토큰 없이 바로 답하는데, 문서는 hop limit을 **토큰 답장**의 제한으로 설명합니다. 그래서 IMDSv1을 허용한 노드는 hop limit이 1이어도 막힌다고 믿으면 안 됩니다. 뒤에 나오는 점검 스크립트도 이런 노드를 "열림"으로 셉니다.
 
+### 어느 요청이 막혔는지 나눠 보기
+
+시험 파드의 [probe.py](/assets/data/pod-node-credentials/scripts/probe.py)는 두 요청을 따로 보내고 답을 적습니다. 토큰을 달라는 PUT과, 토큰 없이 보내는 GET입니다. 이 글의 코드에서 `…`는 줄인 곳이고, 한국어 주석은 덧붙인 것입니다.
+
+```python
+def token(timeout=2.0):
+    return call("api/token", "PUT", {"X-aws-ec2-metadata-token-ttl-seconds": "60"}, timeout)
+…
+def once(folder):
+    v2, tok = token()                 # IMDSv2: 토큰 요청
+    v1, _ = call(ROLES)               # IMDSv1 방식: 토큰 없이 역할 이름을 묻는다
+```
+
+| 노드와 정책 | 토큰 PUT | 토큰 없는 GET | SDK로 버킷 읽기 |
+|---|---|---|---|
+| hop limit 2, 정책 없음 | 200 | 401 | 성공 |
+| **hop limit 1** | **답 없음** | **401** | `NoCredentialsError` |
+| hop limit 2, 네트워크 정책 | 답 없음 | 답 없음 | `NoCredentialsError` |
+
+일반 파드의 결과이고, 같은 칸에서 답이 갈린 적은 없습니다. 401은 [토큰이 없거나 만료됐다는 답](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html)입니다.
+
+가운데 줄이 hop limit의 성격을 보여 줍니다. hop limit을 1로 줄여도 **토큰 없는 GET의 답은 파드까지 왔습니다.** 막힌 것은 PUT의 답뿐이고, 문서의 설명과 같습니다. 문서대로라면 IMDSv1을 허용한 노드에서는 이렇게 토큰 없는 GET으로 역할 이름과 자격 증명을 차례로 받을 수 있습니다(재지 못했습니다). 그래서 `--http-tokens required`와 hop limit 1은 **둘을 함께** 적어야 합니다. 네트워크 정책은 주소 자체를 막으므로 두 요청 모두 답이 없습니다.
+
+답이 없으면 앱은 기다립니다. [문서](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html)는 일부 SDK가 답 없는 IMDSv2 호출을 되풀이한 뒤 IMDSv1로 바꿔 시도하느라 컨테이너에서 늦어질 수 있다고 설명합니다. 앱이 멈춘 듯 느려졌다면 이 대기를 의심해 볼 만합니다.
+
 <div class="callout"><strong>확인 문제 1</strong>앱마다 Pod Identity나 IRSA(둘 다 파드에 전용 역할을 주는 기능)로 권한을 따로 줬습니다. 이제 이 앱은 노드의 자격 증명을 못 받을까요?
 <details><summary>답 보기</summary>받을 수 있습니다. SDK가 전용 역할을 <b>먼저</b> 쓸 뿐이고, 메타데이터로 가는 길은 그대로 열려 있습니다. hop limit 2인 노드에서는 Pod Identity 앱과 IRSA 앱에서도 메타데이터가 IMDSv2 토큰을 내줬습니다(15번씩 모두). 전용 역할을 주는 일과 길을 막는 일은 따로 해야 합니다.</details></div>
 
@@ -137,6 +162,20 @@ VPC CNI의 네트워크 정책 기능: 켜짐
 ```
 
 **지금 켜진 노드**와 **앞으로 켤 노드**를 나눠 봅니다. 켜진 노드만 고치면, 노드가 교체될 때 템플릿의 값으로 되돌아갑니다. 종료 코드는 확인한 것이 모두 막혔으면 0, 하나라도 열렸으면 10, 확인하지 못했거나 모르는 것이 있으면 30입니다. 네트워크 정책이 막고 있는지는 판정하지 않습니다.
+
+노드 하나의 판정은 `describe-instances`가 돌려주는 `MetadataOptions`로 정합니다.
+
+```python
+def judge(o):
+    if o.get("HttpEndpoint") == "disabled": return "막힘", …
+    tokens, hop = o.get("HttpTokens"), o.get("HttpPutResponseHopLimit")
+    if tokens == "optional": return "열림", …      # hop limit이 1이어도 IMDSv1로 열린다고 본다
+    if hop and hop > 1: return "열림", f"hop limit {hop}"
+    if tokens is None or hop is None: return "모름", …
+    return "막힘", "IMDSv2 필수, hop limit 1"
+```
+
+메타데이터를 아예 꺼 둔 경우가 아니라면, **막혔다고 말하려면 두 값이 모두 적혀 있어야 합니다.** 시작 템플릿에 값이 빠져 있으면 기본값을 짐작하지 않고 "모름"으로 둡니다. 예외는 템플릿 없이 만든 AL2023 노드 그룹입니다. 문서에 적힌 기본값(IMDSv2 필수, hop limit 1)을 믿고 "막힘"으로 셉니다.
 
 **2026년 12월 27일에 스크립트를 고쳤습니다.** 처음 공개한 버전은 시작 템플릿에 메타데이터 값이 없어도, 켜진 노드만 막혀 있으면 0을 돌려줬습니다. 새 노드는 다시 열릴 수 있으므로 이제 "모름"으로 세고 30을 돌려줍니다. Karpenter 노드나 직접 관리하는 노드가 켜져 있을 때도 새 노드의 설정은 읽지 못하므로 "모름"입니다. **켜진 노드가 하나도 없는 Karpenter NodePool과 직접 만든 노드 그룹은 찾지 못합니다.** 이런 곳이 있다면 0이 나와도 따로 확인하세요.
 
@@ -208,9 +247,11 @@ spec:
 
 <div class="callout warn"><strong>이미 다른 정책이 있다면 그대로 붙이지 마세요</strong>NetworkPolicy는 <a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/">허용을 모두 더한 것</a>이 결과가 됩니다. 나가는 통신을 막아 둔 네임스페이스에 이 예시를 붙이면 <b>메타데이터만 빼고 전부 열립니다.</b> 거꾸로 모두 허용하는 정책이 따로 있으면 메타데이터도 막히지 않습니다.</div>
 
-이미 떠 있는 파드에는 명령을 내린 지 0.6~0.7초(10번) 만에 걸렸습니다. 빈틈은 넷입니다.
+이미 떠 있는 파드에는 명령을 내린 지 0.6~0.7초(10번) 만에 걸렸습니다. 이 시간의 대부분은 `kubectl apply`가 끝나기까지이고, 명령이 끝난 뒤로는 0.1초 안팎이었습니다(계산값의 중앙값 0.07초, 0.02~0.10초). 정책을 지워 다시 열리기까지는 중앙값 0.88초였습니다. 파드 안에서 토큰을 되풀이해 요청하며 바뀐 순간을 적었습니다. 열려 있을 때는 간격이 0.1초쯤이지만, 막혀 있을 때는 답을 0.4초 기다리느라 0.5초쯤입니다. 그래서 다시 열린 때는 이보다 최대 0.5초 빨랐을 수 있습니다.
 
-**기능이 꺼져 있으면 아무 일도 하지 않습니다.** VPC CNI(파드에 VPC의 IP를 주는 기본 플러그인)의 네트워크 정책은 [따로 켜야](https://docs.aws.amazon.com/eks/latest/userguide/cni-network-policy-configure.html) 합니다. 점검 스크립트의 `--kubectl`이 켜졌는지 보여 줍니다.
+VPC CNI(파드에 VPC의 IP를 주는 기본 플러그인)는 이 규칙을 노드의 커널에서 도는 작은 프로그램인 [eBPF로 적용합니다](https://docs.aws.amazon.com/eks/latest/userguide/cni-network-policy-configure.html). 노드 설정을 바꾸는 hop limit과 달리 파드마다 걸립니다. 그래서 "언제, 어느 파드에 걸렸나"가 문제가 됩니다. 빈틈은 넷입니다.
+
+**기능이 꺼져 있으면 아무 일도 하지 않습니다.** VPC CNI의 네트워크 정책은 [따로 켜야](https://docs.aws.amazon.com/eks/latest/userguide/cni-network-policy-configure.html) 합니다. 점검 스크립트의 `--kubectl`이 켜졌는지 보여 줍니다.
 
 **네임스페이스 하나에만 걸립니다.** 다른 네임스페이스의 파드는 그대로 노드의 자격 증명을 받았습니다. 전체에 한 번에 거는 것은 EKS의 `ClusterNetworkPolicy`입니다. AWS가 [바로 이 용도의 예시](https://aws.amazon.com/blogs/containers/enhance-amazon-eks-network-security-posture-with-dns-and-admin-network-policies/)를 공개했습니다. VPC CNI 1.21.1 이상이 필요합니다.
 
@@ -232,6 +273,26 @@ spec:
 **넓게 막으면 정상 앱이 고장 납니다.** `169.254.0.0/16`을 통째로 막자 Pod Identity 앱이 자격 증명을 못 받았습니다(9/9). Pod Identity는 노드 안의 다른 주소 `169.254.170.23`에서 자격 증명을 나눠 주기 때문입니다.
 
 **새 파드에는 틈이 있습니다.** VPC CNI의 기본 방식(standard)은 파드를 [모두 허용으로 시작하고](https://docs.aws.amazon.com/eks/latest/userguide/cni-network-policy-configure.html) 정책을 뒤따라 겁니다. 정책을 미리 걸어 두고 새 파드 20개를 띄우자 **17개가 메타데이터에 닿았습니다.** 시작하고 약 0.9초 동안입니다. `ClusterNetworkPolicy`도 20개 중 18개로 비슷했습니다. 같은 앱의 파드가 이미 그 노드에 떠 있으면 9개 중 하나도 닿지 못했습니다. 차단된 채로 시작하는 `strict` 방식도 있습니다. 필요한 통신을 모두 정책으로 열어 줘야 하고, 이 글에서는 재지 않았습니다.
+
+틈은 파드의 첫 명령으로 [probe.py](/assets/data/pod-node-credentials/scripts/probe.py)를 실행해 쟀습니다. 뜨자마자 0.1초 간격으로 20초 동안 토큰을 요청하고, 처음과 마지막으로 성공한 때를 적습니다.
+
+```python
+while time.time() - START < seconds:
+    at = time.time() - START
+    s, _ = token(.4); n += 1
+    if s == 200: ok += 1; first = at if first is None else first; last = at
+    time.sleep(.1)
+```
+
+닿은 17개는 모양이 똑같았습니다. 시작하자마자 성공해 10번 연달아 토큰을 받았고, 마지막 성공은 0.93~0.96초였습니다. 나머지 3개는 처음부터 한 번도 닿지 못했습니다. 시작하자마자 자격 증명을 찾는 앱이라면 이 1초 안에 토큰을 받을 수 있습니다.
+
+`strict`는 `aws-node` 컨테이너의 환경 변수로 켭니다. [문서](https://docs.aws.amazon.com/eks/latest/userguide/cni-network-policy-configure.html)에 따르면 CoreDNS를 포함해 파드가 통신할 **모든 상대**에 정책이 있어야 하고, hostNetwork 파드에는 적용되지 않습니다.
+
+```yaml
+env:
+- name: NETWORK_POLICY_ENFORCING_MODE
+  value: "strict"
+```
 
 이 시험에서는 IMDSv2 토큰까지만 받아 봤지만, 이어서 자격 증명도 받을 수 있다고 봐야 합니다. 그리고 한번 받은 자격 증명은 정책이 걸린 뒤에도 통했습니다. 정책을 건 뒤 약 45초 동안 메타데이터에 새로 가는 요청은 68번 모두 막혔지만, 미리 받아 둔 자격 증명으로 버킷을 읽는 요청은 **135번 모두 성공했습니다.**
 
@@ -280,6 +341,28 @@ IAM 콘솔의 **활성 세션 취소** 버튼도 [같은 방식의 정책](https
 
 S3는 1분 안에 대부분 막혔지만 **거부와 성공이 뒤섞였습니다.** 1분쯤에는 다섯 번에 한 번, 5분쯤에는 스무 번에 한 번꼴로 통했습니다. 10분이 지난 뒤에는 한 번도 통하지 않았습니다.
 
+관찰마다 마지막으로 통한 때를 늘어놓으면 서비스의 차이가 더 잘 보입니다.
+
+| 호출 | 관찰 8개의 마지막 성공(초) |
+|---|---|
+| EC2 조회 | 21, 22, 32, 34, 35, 36, 36, 87 |
+| ECR 로그인 | 22, 32, 34, 35, 36, 36, 240, 277 |
+| S3 읽기 | 379, 392, 578, 580, 581, 582, 583, 586 |
+
+EC2와 ECR은 대개 30초대에 끝나지만 ECR 두 번은 4분 안팎(240초, 277초)까지 통했습니다. S3는 8번 모두 6분을 넘겼습니다. 시간대별로 S3 호출이 통한 비율은 이렇게 줄었습니다.
+
+| 끊은 뒤 | 통한 비율 | 호출 수 |
+|---|---|---|
+| 0~30초 | 81.1% | 1,415 |
+| 30~60초 | 29.7% | 1,393 |
+| 1분~1분 30초 | 18.1% | 1,304 |
+| 3분~3분 30초 | 9.8% | 1,297 |
+| 5분~5분 30초 | 4.5% | 1,301 |
+| 9분 30초~10분 | 0.5% | 1,288 |
+| 10분~12분 | 0% | 5,020 |
+
+**연결을 유지한 호출은 거부됐다가 되살아나기도 했습니다.** 노드 하나에서는 같은 자격 증명으로 같은 연결을 쓰는 호출이 30초부터 2분 30초까지 모두 거부됐는데, 3분부터 30초 동안은 한 번도 거부되지 않았고, 4분부터 다시 모두 거부됐습니다. 60초만 지켜봤다면 끊겼다고 적었을 것입니다. 실제로 처음에는 60초씩, 다음에는 150초씩 봤는데 꼬리가 끝나지 않아 [12분으로 늘렸습니다](/assets/data/pod-node-credentials/plan.md).
+
 IAM의 변경은 여러 서버에 [퍼지는 데 시간이 걸립니다](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot.html#troubleshoot_general_eventual-consistency). 그래서 **한 번 거부된 것을 보고 다 끊겼다고 판단하면 안 됩니다.** 끊은 뒤 20분쯤은 그 역할의 호출을 AWS 호출 기록인 [CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html)에서 계속 보세요. 통하는 시간이 10분 가까이 되고, 기록도 [평균 약 5분 늦게](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/how-cloudtrail-works.html) 나타납니다. S3 객체 읽기는 데이터 이벤트를 켜 둔 경우에만 남습니다.
 
 ### 이 정책이 막지 못하는 길
@@ -306,18 +389,32 @@ IAM의 변경은 여러 서버에 [퍼지는 데 시간이 걸립니다](https:/
 
 **겉으로는 멀쩡해 보입니다.** 노드는 내내 `Ready`였습니다. 노드 역할을 쓰지 않는 IRSA 앱도 계속 버킷을 읽었습니다. 고장은 **새 파드를 띄울 때** 드러났습니다.
 
-- **새 IP**: 노드가 미리 받아 둔 IP가 떨어지자 `failed to assign an IP address to container`가 나왔습니다. 22~24분 뒤 스스로 돌아왔습니다. CloudTrail을 보니 IP를 관리하는 프로그램이 옛 세션으로 계속 거부당하다가, 새 세션으로 바꾼 바로 다음 1초에 네트워크 인터페이스를 만들었습니다
+- **새 IP**: 노드가 미리 받아 둔 IP가 떨어지자 `failed to assign an IP address to container`가 나왔습니다. 22~24분 뒤 스스로 돌아왔습니다. CloudTrail을 보니 IP를 관리하는 프로그램이 옛 세션으로 계속 거부당하다가, 새 세션으로 바꾼 바로 다음 1초에 네트워크 인터페이스를 만들었습니다([아래](#sessions)에서 자세히 봅니다)
 - **Pod Identity**: 노드의 에이전트가 노드 역할로 자격 증명을 대신 받아 오기 때문에 함께 멈췄습니다. 약 60분 뒤 돌아왔습니다
 - **노드 역할을 쓰는 앱**: SDK로 버킷을 읽던 시험 앱은 처음 몇 분만 이따금 통했고, 그 뒤로 관찰을 마친 4시간 22분까지 거부됐습니다. SDK도 받아 둔 자격 증명을 만료가 가까워질 때까지 다시 쓰기 때문입니다
 - **이미지 받기**: 시스템 기능 가운데 가장 오래갔습니다. 그대로 둔 노드에서는 `403`으로 실패하다가 **4시간 18분 뒤**에야 돌아왔습니다. 끊은 직후, 거부가 퍼지기 전에 로그인한 다른 저장소의 이미지는 관찰을 마친 4시간 22분까지 돌아오지 않았습니다
 
 메타데이터가 새 자격 증명을 내줘도 소용이 없었습니다. 프로그램들이 **예전 자격 증명을 메모리에 들고 있기** 때문입니다. 노드에서 파드를 띄우는 프로그램인 kubelet은 ECR 로그인을 [남은 유효 시간의 절반](https://github.com/kubernetes/cloud-provider-aws/blob/cbc2725e94a7b3fcf79fe51ef7636762526e229f/cmd/ecr-credential-provider/main.go) 동안 다시 씁니다. ECR 로그인은 12시간짜리라 길면 6시간입니다. 끊은 때는 노드가 처음 로그인하고 약 1시간 45분 뒤였으니, 4시간 18분은 이 6시간과 맞습니다. 끊기 직전에 로그인한 노드는 6시간 가까이 걸릴 수 있습니다. IP와 Pod Identity의 프로그램은 약 1시간에 한 번 새 자격 증명을 다시 읽는 것으로 보입니다(추정). 그렇다면 22분과 60분은 끊은 때가 그 주기의 어디였는지에 따라 달라지는 값입니다.
 
+<h3 id="sessions">CloudTrail로 본 세션이 바뀐 순간</h3>
+
+CloudTrail 기록에는 호출한 세션이 **언제 발급됐는지**(`sessionContext.attributes.creationDate`)가 남습니다. 이것으로 같은 노드의 호출을 옛 세션과 새 세션으로 나눌 수 있습니다. 그대로 둔 노드 한 대(n2)의 기록이고, 시각은 UTC입니다. 끊은 때는 13:32:52입니다.
+
+| 호출 | 세션 발급 | 결과 | 처음~마지막 | 횟수 |
+|---|---|---|---|---|
+| `DescribeSubnets` | 12:32:10 | 거부 | 13:34:29~13:53:21 | 452 |
+| `DescribeSubnets` | **13:33:38** | 성공 | 13:53:26~13:53:29 | 2 |
+| `CreateNetworkInterface` | **13:33:38** | 성공 | 13:53:27 | 1 |
+| `AssumeRoleForPodIdentity` | 12:32:10 | 거부 | 13:52:34~14:30:12 | 78 |
+| `AssumeRoleForPodIdentity` | **13:33:38** | 성공 | 14:33:07~14:34:37 | 2 |
+
+쓸 수 있는 새 세션은 끊은 지 **46초 뒤**에 이미 발급돼 있었습니다. 하지만 IP를 관리하는 프로그램은 그것을 약 20분 뒤에(새 파드를 띄워 확인한 때보다 조금 이릅니다), Pod Identity 에이전트는 약 한 시간 뒤에야 쓰기 시작했습니다. 이 노드에서 회복이 늦은 까닭은 새 자격 증명이 없어서가 아니라 **프로그램이 바꿔 들지 않아서**입니다. 다른 한 대(n1)는 달랐습니다. 새 세션이 약 54분 뒤에야 발급됐고, Pod Identity는 그로부터 약 6분 뒤에 성공했습니다. 사고 때 노드별로 이 표를 만들어 보면 어떤 프로그램이 아직 옛 세션을 쓰는지 알 수 있습니다. 집계한 [표 전체](/assets/data/pod-node-credentials/measured/cloudtrail-sessions.tsv)와 [스크립트](/assets/data/pod-node-credentials/scripts/cloudtrail.py)도 올려 두었습니다.
+
 ### 통한 방법과 통하지 않은 방법
 
 **인스턴스 프로파일을 다시 연결하는 것은 소용이 없었습니다.** 같은 프로파일을 다시 연결해도 메타데이터는 새 자격 증명을 내주지 않았고, 회복도 그대로 둔 노드와 같았습니다.
 
-**시스템 파드를 다시 시작하는 것은 더 나빴습니다.** 새 자격 증명을 읽게 하려고 45분째에 노드 한 대에서 VPC CNI와 Pod Identity 에이전트의 파드를 지웠습니다. VPC CNI는 노드에 있는 이미지로 바로 다시 떴습니다. 에이전트는 다시 뜨면서 이미지를 저장소에 확인하는데, 그 로그인이 끊긴 상태였습니다.
+**시스템 파드를 다시 시작하는 것은 더 나빴습니다.** 새 자격 증명을 읽게 하려고 45분째에 노드 한 대에서 VPC CNI와 Pod Identity 에이전트의 파드를 지웠습니다. VPC CNI는 노드에 있는 이미지로 바로 다시 떴습니다. 에이전트는 다시 뜨면서 이미지를 저장소에 확인하는데, 그 로그인이 끊긴 상태였습니다. 둘을 가른 것은 `imagePullPolicy`입니다. VPC CNI의 컨테이너는 `IfNotPresent`(노드에 있으면 그대로 씀)이고, 에이전트의 컨테이너는 `Always`(매번 저장소에 확인)였습니다.
 
 ```text
 NAME                           READY   STATUS
@@ -361,8 +458,8 @@ aws iam delete-role-policy --role-name <노드 역할> --policy-name RevokeOlder
 | 구분 | 항목 |
 |---|---|
 | 직접 잰 것 | 노드를 만든 방법 3가지의 기본값(각 1대), hop limit 1과 2(노드 3대), 네트워크 정책 3가지(노드 3대), 정책이 걸리는 시간(10번), 새 파드의 틈(20개씩), 세션 끊기(12분씩 4번, 노드 2대), 정상 노드의 회복(노드 7대, 4시간 22분) |
-| 문서와 소스로만 확인한 것 | 커스텀 AMI·Karpenter·Auto Mode의 기본값, GuardDuty의 탐지, kubelet이 ECR 로그인을 다시 쓰는 시간, `strict` 방식, Load Balancer Controller의 조건, 콘솔 버튼의 30초, 템플릿 없는 그룹의 제한 |
-| 추정한 것 | IMDSv1을 허용한 노드에서 hop limit 1이 통하지 않는다는 것, S3의 꼬리가 IAM의 전파 때문이라는 것, IP와 Pod Identity의 프로그램이 새 자격 증명을 읽는 주기, 비용 |
+| 문서와 소스로만 확인한 것 | 일부 SDK가 IMDSv1로 바꿔 시도한다는 것, VPC CNI가 eBPF로 정책을 거는 것, 커스텀 AMI·Karpenter·Auto Mode의 기본값, GuardDuty의 탐지, kubelet이 ECR 로그인을 다시 쓰는 시간, `strict` 방식, Load Balancer Controller의 조건, 콘솔 버튼의 30초, 템플릿 없는 그룹의 제한 |
+| 추정한 것 | IMDSv1을 허용한 노드에서 hop limit 1이 통하지 않는다는 것(토큰 없는 GET의 답이 파드까지 오는 것은 확인), S3의 꼬리가 IAM의 전파 때문이라는 것, IP와 Pod Identity의 프로그램이 새 자격 증명을 읽는 주기, 비용 |
 | 확인하지 못한 것 | IMDSv1, 끊은 뒤 훔친 자격 증명으로 클러스터 API에 로그인할 수 있는지, 기존 eksctl 노드 그룹의 수정, 다른 리전과 다른 버전, 큰 클러스터, 실제 공격 |
 
 회복은 **조건마다 노드 1~2대, 한 번**씩 본 것이라 시간을 그대로 믿기보다 순서와 경향으로 읽어 주세요. IP를 바닥내려고 파드를 가득 채운 3대에서는 파드 수 한도 때문에 다른 시험 파드가 자주 뜨지 못했습니다. 그 회차는 집계에서 뺐으므로, Pod Identity와 이미지의 결과는 주로 가득 채우지 않은 노드에서 나왔습니다. 새 IP는 채운 노드에서만 쟀고, 15분째에 채운 파드를 2대에서 줄였습니다. 버전은 EKS 1.37, 노드 이미지 1.37.4-20261220(arm64), VPC CNI 1.23.3, Pod Identity 에이전트 애드온 1.4.1입니다. 2026년 12월 26일 서울 리전에서 쟀습니다.
