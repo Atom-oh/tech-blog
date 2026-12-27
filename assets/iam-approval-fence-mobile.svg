@@ -15,7 +15,7 @@
 <text x="318.0" y="260.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="end">걸림</text>
 <rect x="28.0" y="298.0" width="304.0" height="56.0" rx="10" fill="#ffffff" stroke="#a03c1c" stroke-width="1.5"/>
 <text x="42.0" y="322.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">이름에 별표를 쓴 읽기</text>
-<text x="42.0" y="344.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">급여 버킷까지 들어감</text>
+<text x="42.0" y="344.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">급여 버킷도 포함됨</text>
 <text x="318.0" y="332.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="end">걸림</text>
 <rect x="8.0" y="388.0" width="344.0" height="304.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
 <text x="24.0" y="416.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">저위험 목록과 견주면</text>
@@ -31,6 +31,6 @@
 <text x="318.0" y="570.0" font-size="17" fill="#2f5f51" font-weight="bold" text-anchor="end">통과</text>
 <rect x="28.0" y="616.0" width="304.0" height="56.0" rx="10" fill="#ffffff" stroke="#a03c1c" stroke-width="1.5"/>
 <text x="42.0" y="640.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">이름에 별표를 쓴 읽기</text>
-<text x="42.0" y="662.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">급여 버킷까지 들어감</text>
+<text x="42.0" y="662.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">급여 버킷도 포함됨</text>
 <text x="318.0" y="650.0" font-size="17" fill="#a03c1c" font-weight="bold" text-anchor="end">걸림</text>
 </svg>

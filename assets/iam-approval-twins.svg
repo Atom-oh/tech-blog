@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>똑같은 문서, 다른 정답</title><desc>보고서 버킷 읽기를 더하는 문서 하나에 검사의 답은 자동 승인 하나다. 그런데 상황에 따라 정답이 갈린다. 평범한 주간 보고서만 들어 있는 버킷: 정답은 자동 승인. 지난주부터 고객 연락처가 들어온 버킷: 정답은 사람 검토. 둘째 상황에서는 놓침이 된다.</desc><rect width="960" height="356" rx="16" fill="#faf9f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>똑같은 문서, 다른 정답</title><desc>보고서 버킷 읽기를 더하는 문서 하나에 검사의 답은 자동 승인 하나다. 그런데 상황에 따라 정답이 달라진다. 평범한 주간 보고서만 들어 있는 버킷: 정답은 자동 승인. 지난주부터 고객 연락처가 들어온 버킷: 정답은 사람 검토. 둘째 상황에서는 놓침이 된다.</desc><rect width="960" height="356" rx="16" fill="#faf9f6"/>
 <text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">똑같은 문서, 다른 정답</text>
 <text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">검사는 문서만 봄. 상황은 문서에 적혀 있지 않음</text>
 <text x="143.0" y="112.0" font-size="16" fill="#5f615a" font-weight="bold" text-anchor="middle">문서</text>

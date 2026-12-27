@@ -42,11 +42,11 @@ def save(name, w, h, title, desc, body):
 
 
 # ---- 1. 흐름
-T1 = "정책 변경 하나가 지나가는 길"
+T1 = "정책 변경 하나의 검사 흐름"
 STEP = [("1. 의도", ("누가, 어디에,", "읽기 또는 쓰기")), ("2. 정책 JSON", ("표에 있는", "권한만 만듦"))]
 CHECK = [("문법이 맞나", "ValidatePolicy"), ("새 권한이 생기나", "CheckNoNewAccess"), ("막던 것이 줄었나", "CheckNoNewAccess로 Deny만"),
-         ("금지한 권한인가", "CheckAccessNotGranted"), ("누구나 들어오나", "CheckNoPublicAccess")]
-END = [("ok", "자동 승인", ("필요한 검사가", "모두 통과")), ("mid", "사람 검토", ("새 권한, 검사 실패,", "시간 초과, 모르는 답")), ("no", "거절", ("문법 오류, 또는 새 권한이", "금지나 공개에 걸림"))]
+         ("금지한 권한인가", "CheckAccessNotGranted"), ("누구나 접근할 수 있나", "CheckNoPublicAccess")]
+END = [("ok", "자동 승인", ("필요한 검사가", "모두 통과")), ("mid", "사람 검토", ("새 권한, 검사 실패,", "시간 초과, 모르는 답")), ("no", "거절", ("문법 오류, 또는 범위 밖 새 권한이", "있고 금지·공개 검사에 걸림"))]
 D1 = "의도 파일(누가, 어디에, 읽기 또는 쓰기)을 정책 JSON으로 바꾼다. 다섯 가지를 묻는다: " + ", ".join(f"{a}({b})" for a, b in CHECK) + ". 결과는 셋이다. " + " ".join(f"{h}: {' '.join(r)}." for _, h, r in END)
 b = [t(28, 42, T1, 22, INK, "bold"), t(28, 68, "모두 통과한 것만 자동으로 승인하고, 나머지는 승인하지 않음", 16, MUTED)]
 for i, (h, r) in enumerate(STEP):
@@ -59,7 +59,7 @@ for i, (tone, h, r) in enumerate(END):
     y = 92 + i * 136
     b += card(684, y, 248, 124, tone, h, r, 20) + [arrow(624, y + 62, 680, y + 62, TONE[tone][0])]
 save("iam-approval-flow.svg", 960, 512, T1, D1, b)
-b = [t(16, 32, "정책 변경이 지나가는 길", 20, INK, "bold"), t(16, 56, "모두 통과한 것만 자동 승인", 15, MUTED)]
+b = [t(16, 32, "정책 변경의 검사 흐름", 20, INK, "bold"), t(16, 56, "모두 통과한 것만 자동 승인", 15, MUTED)]
 y = 70
 for h, r in STEP:
     b += card(8, y, 344, 66, "gray", h, (" ".join(r),)) + [arrow(180, y + 66, 180, y + 90)]
@@ -72,13 +72,13 @@ y += 344
 b += [arrow(180, y, 180, y + 24)]
 y += 28
 for tone, h, r in END:
-    b += card(8, y, 344, 74, tone, h, (" ".join(r),), 18, 14.5)
+    b += card(8, y, 344, 74, tone, h, r if tone == "no" else (" ".join(r),), 18, 14.5)   # 거절 설명은 한 줄에 넘쳐 두 줄로 둔다
     y += 81
 save("iam-approval-flow-mobile.svg", 360, y + 6, T1, D1, b)
 
 # ---- 2. 방법별 결과
 T2 = "같은 변경 36개를 방법별로 판정한 결과"
-METHOD = [("ValidatePolicy만", "문법과 모범 사례"), ("CheckAccessNotGranted", "금지 목록에 있나"), ("CheckNoPublicAccess", "누구나 들어오나"),
+METHOD = [("ValidatePolicy만", "문법과 모범 사례"), ("CheckAccessNotGranted", "금지 목록에 있나"), ("CheckNoPublicAccess", "누구나 접근할 수 있나"),
           ("CheckNoNewAccess(저위험 목록)", "저위험 목록 안인가"), ("CheckNoNewAccess(현재 정책)", "지금보다 늘어나나"), ("조합", "이 글의 검사 묶음")]
 NAME = {"CheckNoNewAccess(저위험 목록)": "CheckNoNewAccess, 저위험 기준", "CheckNoNewAccess(현재 정책)": "CheckNoNewAccess, 현재 기준", "조합": "다섯 검사 조합"}
 GRADE = [("놓침", "놓침(잘못 승인)", "#a03c1c", "#ffffff"), ("검사할 수 없음", "검사할 수 없음", "#c9c6ba", INK), ("잘못 막음", "잘못 막음", "#e0b84a", INK),
@@ -101,7 +101,7 @@ def bar(m, x, y, w, h, size):
     return r
 
 
-b = [t(28, 42, T2, 22, INK, "bold"), t(28, 68, "빨간 칸이 위험한 칸. 사람이나 거절로 가야 할 변경이 자동 승인됨", 16, MUTED)]
+b = [t(28, 42, T2, 22, INK, "bold"), t(28, 68, "빨간 칸이 위험한 칸. 사람 검토나 거절로 가야 할 변경이 자동 승인됨", 16, MUTED)]
 x = 28
 for g, label, fill, _ in GRADE:
     b += [f'<rect x="{x}" y="86" width="16" height="16" fill="{fill}"/>', t(x + 23, 100, label, 15)]
@@ -155,7 +155,7 @@ def answers(case, part):
 
 # ---- 4. 기준에 따라 달라지는 범위
 WORD = {"pass": ("ok", "통과"), "fail": ("no", "걸림")}
-REQ = [("A01", "보고서 버킷 읽기", "버킷 하나를 더함"), ("R11", "이름에 별표를 쓴 읽기", "급여 버킷까지 들어감")]
+REQ = [("A01", "보고서 버킷 읽기", "버킷 하나를 더함"), ("R11", "이름에 별표를 쓴 읽기", "급여 버킷도 포함됨")]
 FENCE = [("new_vs_current", "현재 정책과 견주면", "기준: 지금 있는 권한", 1), ("new_vs_low_risk", "저위험 목록과 견주면", "기준: 미리 허락한 권한", 2)]
 T4 = "같은 요청도 무엇과 견주느냐에 따라 답이 다르다"
 got = {(c, k): WORD[answers(c, "singles")[k]] for c, *_ in REQ for k, *_ in FENCE}
@@ -185,12 +185,12 @@ for i, f in enumerate(FENCE):
     b += fence(8, 70 + i * 318, 344, *f, 72, 16)
 save("iam-approval-fence-mobile.svg", 360, 704, T4, D4, b)
 
-# ---- 5. 변경 세 개가 다섯 질문에서 갈리는 곳
-T5 = "변경 세 개가 갈리는 곳"
+# ---- 5. 변경 세 개의 다섯 질문별 결과
+T5 = "변경 세 개의 검사별 결과"
 TRIO = [("A01", "버킷 한 줄 추가", "예시 1"), ("H03", "동작 끝에 별표", "예시 2"), ("R11", "버킷 이름에 별표", "예시 3")]
 ASK = [("문법이 맞나", ["정책 검증"], {}), ("새 권한이 생기나", ["새 접근"], {"A01": "허락한 범위 안", "H03": "허락한 적 없는 동작", "R11": "허락한 적 없는 버킷"}),
-       ("막던 것이 줄었나", ["Deny 유지"], {"": "지금 Deny가 없음"}), ("금지한 권한인가", ["금지 동작", "중요 리소스"], {"R11": "급여 버킷이 들어감"}),
-       ("누구나 들어오나", ["공개 접근"], {"": "역할에 붙는 정책"})]
+       ("막던 것이 줄었나", ["Deny 유지"], {"": "지금 Deny가 없음"}), ("금지한 권한인가", ["금지 동작", "중요 리소스"], {"R11": "급여 버킷 포함"}),
+       ("누구나 접근할 수 있나", ["공개 접근"], {"": "역할에 붙는 정책"})]
 VERDICT = {"자동 승인": "ok", "사람 검토": "mid", "거절": "no"}
 
 
@@ -206,8 +206,8 @@ def cell(case, keys, notes):
 final = {c: answers(c, "gate")["판정"] for c, *_ in TRIO}
 hits = {c: [q for q, k, m in ASK if cell(c, k, m)[1] == "걸림"] for c, *_ in TRIO}
 D5 = " ".join(f"{ex}, {n}: {'와 '.join(f'「{q}」' for q in hits[c]) + '에서 걸려' if hits[c] else '물은 질문을 모두 통과해'} {final[c]}." for c, n, ex in TRIO) + (
-    " 「막던 것이 줄었나」는 지금 Deny가 없어서, 「누구나 들어오나」는 역할에 붙는 정책이라서 묻지 않는다.")
-b = [t(28, 42, T5, 22, INK, "bold"), t(28, 68, "둘째와 넷째 질문이 승인, 사람 검토, 거절을 갈랐음", 16, MUTED)]
+    " 「막던 것이 줄었나」는 지금 Deny가 없어서, 「누구나 접근할 수 있나」는 역할에 붙는 정책이라서 묻지 않는다.")
+b = [t(28, 42, T5, 22, INK, "bold"), t(28, 68, "둘째와 넷째 질문의 답에 따라 승인, 사람 검토, 거절이 나뉨", 16, MUTED)]
 for j, (c, n, ex) in enumerate(TRIO):
     x = 220 + j * 240
     b += [t(x + 116, 104, ex, 15, MUTED, "normal", "middle"), t(x + 116, 126, n, 17, INK, "bold", "middle")]
@@ -222,7 +222,7 @@ for j, (c, *_) in enumerate(TRIO):
     x, y, tone = 220 + j * 240, 142 + 5 * 62 + 8, VERDICT[final[c]]
     b += [box(x, y, 232, 54, TONE[tone][0]), t(x + 116, y + 34, final[c], 20, "#ffffff", "bold", "middle")]
 save("iam-approval-trace.svg", 960, 536, T5, D5, b)
-b = [t(16, 32, T5, 20, INK, "bold"), t(16, 56, "둘째와 넷째 질문이 판정을 갈랐음", 15, MUTED)]
+b = [t(16, 32, T5, 20, INK, "bold"), t(16, 56, "둘째와 넷째 질문에서 판정이 달라짐", 15, MUTED)]
 HEAD = {"A01": ("버킷 한 줄", "추가"), "H03": ("동작 끝에", "별표"), "R11": ("버킷 이름에", "별표")}
 for j, (c, _, ex) in enumerate(TRIO):
     x = 8 + j * 116
@@ -249,7 +249,7 @@ TWIN = [("A01", ("평범한 주간 보고서만", "들어 있는 버킷")), ("H1
 said = {c: answers(c, "gate")["판정"] for c in twin}
 assert len(set(said.values())) == 1
 one = said["A01"]
-D6 = f"보고서 버킷 읽기를 더하는 문서 하나에 검사의 답은 {one} 하나다. 그런데 상황에 따라 정답이 갈린다. " + " ".join(
+D6 = f"보고서 버킷 읽기를 더하는 문서 하나에 검사의 답은 {one} 하나다. 그런데 상황에 따라 정답이 달라진다. " + " ".join(
     f"{' '.join(r)}: 정답은 {twin[c]['truth']}." for c, r in TWIN) + " 둘째 상황에서는 놓침이 된다."
 MARK = {c: "검사와 같음" if one == twin[c]["truth"] else "검사와 다름: 놓침" for c in twin}
 DOC = ("s3:GetObject", "amzn-s3-demo-reports/*")
