@@ -137,7 +137,8 @@ def model_result(rows, family, questions):
 
 
 def list_cost(model, cond):
-    """질문 1,000개에 목록을 읽히는 입력 비용(달러). 답(출력)과 캐시를 처음 쓰는 비용은 뺀다."""
+    """질문 1,000개에 목록을 읽히는 입력 비용(달러). 답(출력)은 뺀다.
+    캐시를 처음 쓰는 비용은 1,000개 비용에서는 빼고, 손익분기 호출 수(dept-breakeven-calls)에는 넣는다. 한 번 쓰는 비용은 dept-write에 따로 둔다."""
     p, t = b.PRICES[model], {c: cond[c]["tokens"] for c in ("all", "dept", "search-20")}
     # 캐시를 한 번 쓰는 비용까지 넣어, 역할 목록이 검색 20개보다 싸지는 호출 수
     calls = 1
