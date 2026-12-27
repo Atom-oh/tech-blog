@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 980" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>막는 방법마다 달라지는 것</title><desc>막기 전과 막는 방법 네 가지의 비교. 그대로(hop limit 2): 메타데이터에 닿는 파드는 일반 파드(정책을 건 네임스페이스), 일반 파드(다른 네임스페이스), hostNetwork 파드. hop limit 1(노드 설정): 메타데이터에 닿는 파드는 hostNetwork 파드. NetworkPolicy(주소 하나만): 메타데이터에 닿는 파드는 일반 파드(다른 네임스페이스), hostNetwork 파드. NetworkPolicy(169.254 전체): 메타데이터에 닿는 파드는 일반 파드(다른 네임스페이스), hostNetwork 파드, 고장 난 기능은 Pod Identity 앱. ClusterNetworkPolicy: 메타데이터에 닿는 파드는 hostNetwork 파드.</desc><rect width="360" height="980" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">막는 방법마다 달라지는 것</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">초록이 바라는 결과</text>
+<rect x="8.0" y="70.0" width="344.0" height="172.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="97.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">그대로 · hop limit 2</text>
+<rect x="16.0" y="110.0" width="106.0" height="58.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="69.0" y="133.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">이 네임스페이스</text>
+<text x="69.0" y="156.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="126.0" y="110.0" width="106.0" height="58.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="179.0" y="133.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">다른 곳</text>
+<text x="179.0" y="156.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="236.0" y="110.0" width="106.0" height="58.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="289.0" y="133.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">hostNetwork</text>
+<text x="289.0" y="156.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="16.0" y="174.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="69.0" y="197.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">Pod Identity</text>
+<text x="69.0" y="220.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="126.0" y="174.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="179.0" y="197.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">IRSA</text>
+<text x="179.0" y="220.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="236.0" y="174.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="289.0" y="197.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">이미지 받기</text>
+<text x="289.0" y="220.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="8.0" y="252.0" width="344.0" height="172.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="279.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">hop limit 1 · 노드 설정</text>
+<rect x="16.0" y="292.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="69.0" y="315.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">이 네임스페이스</text>
+<text x="69.0" y="338.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">막힘</text>
+<rect x="126.0" y="292.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="179.0" y="315.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">다른 곳</text>
+<text x="179.0" y="338.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">막힘</text>
+<rect x="236.0" y="292.0" width="106.0" height="58.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="289.0" y="315.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">hostNetwork</text>
+<text x="289.0" y="338.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="16.0" y="356.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="69.0" y="379.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">Pod Identity</text>
+<text x="69.0" y="402.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="126.0" y="356.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="179.0" y="379.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">IRSA</text>
+<text x="179.0" y="402.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="236.0" y="356.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="289.0" y="379.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">이미지 받기</text>
+<text x="289.0" y="402.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="8.0" y="434.0" width="344.0" height="172.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="461.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">NetworkPolicy · 주소 하나만</text>
+<rect x="16.0" y="474.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="69.0" y="497.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">이 네임스페이스</text>
+<text x="69.0" y="520.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">막힘</text>
+<rect x="126.0" y="474.0" width="106.0" height="58.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="179.0" y="497.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">다른 곳</text>
+<text x="179.0" y="520.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="236.0" y="474.0" width="106.0" height="58.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="289.0" y="497.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">hostNetwork</text>
+<text x="289.0" y="520.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="16.0" y="538.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="69.0" y="561.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">Pod Identity</text>
+<text x="69.0" y="584.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="126.0" y="538.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="179.0" y="561.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">IRSA</text>
+<text x="179.0" y="584.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="236.0" y="538.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="289.0" y="561.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">이미지 받기</text>
+<text x="289.0" y="584.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="8.0" y="616.0" width="344.0" height="172.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="643.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">NetworkPolicy · 169.254 전체</text>
+<rect x="16.0" y="656.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="69.0" y="679.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">이 네임스페이스</text>
+<text x="69.0" y="702.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">막힘</text>
+<rect x="126.0" y="656.0" width="106.0" height="58.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="179.0" y="679.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">다른 곳</text>
+<text x="179.0" y="702.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="236.0" y="656.0" width="106.0" height="58.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="289.0" y="679.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">hostNetwork</text>
+<text x="289.0" y="702.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="16.0" y="720.0" width="106.0" height="58.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="69.0" y="743.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">Pod Identity</text>
+<text x="69.0" y="766.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">고장</text>
+<rect x="126.0" y="720.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="179.0" y="743.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">IRSA</text>
+<text x="179.0" y="766.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="236.0" y="720.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="289.0" y="743.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">이미지 받기</text>
+<text x="289.0" y="766.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="8.0" y="798.0" width="344.0" height="172.0" rx="10" fill="#f1efe9" stroke="none" stroke-width="2"/>
+<text x="20.0" y="825.0" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">ClusterNetworkPolicy</text>
+<rect x="16.0" y="838.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="69.0" y="861.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">이 네임스페이스</text>
+<text x="69.0" y="884.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">막힘</text>
+<rect x="126.0" y="838.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="179.0" y="861.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">다른 곳</text>
+<text x="179.0" y="884.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">막힘</text>
+<rect x="236.0" y="838.0" width="106.0" height="58.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="1.5"/>
+<text x="289.0" y="861.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">hostNetwork</text>
+<text x="289.0" y="884.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="middle">닿음</text>
+<rect x="16.0" y="902.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="69.0" y="925.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">Pod Identity</text>
+<text x="69.0" y="948.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="126.0" y="902.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="179.0" y="925.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">IRSA</text>
+<text x="179.0" y="948.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+<rect x="236.0" y="902.0" width="106.0" height="58.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.5"/>
+<text x="289.0" y="925.0" font-size="14" fill="#262724" font-weight="normal" text-anchor="middle">이미지 받기</text>
+<text x="289.0" y="948.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="middle">정상</text>
+</svg>

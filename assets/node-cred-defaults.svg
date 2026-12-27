@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 392" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>노드를 만든 방법에 따라 다른 기본값</title><desc>AL2023 노드의 hop limit 기본값. EKS API, 시작 템플릿 없음: 1(실측). EKS API, 값이 없는 시작 템플릿: 1(실측). eksctl 0.231.0의 기본값: 2(실측). 시작 템플릿에 커스텀 AMI 지정: 2(문서). Karpenter EC2NodeClass 기본값: 1(문서). EKS Auto Mode: 1(문서, 고정). 모두 IMDSv2 필수다.</desc><rect width="960" height="392" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">노드를 만든 방법에 따라 다른 기본값</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">AL2023 노드의 hop limit. 여섯 가지 모두 IMDSv2 필수</text>
+<rect x="24.0" y="90.0" width="450.0" height="84.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="68.0" y="147.0" font-size="42" fill="#2f5f51" font-weight="bold" text-anchor="middle">1</text>
+<text x="112.0" y="126.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">EKS API, 시작 템플릿 없음</text>
+<text x="112.0" y="153.0" font-size="16" fill="#2f5f51" font-weight="normal" text-anchor="start">일반 파드는 닿지 못함 · 실측</text>
+<rect x="486.0" y="90.0" width="450.0" height="84.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="530.0" y="147.0" font-size="42" fill="#2f5f51" font-weight="bold" text-anchor="middle">1</text>
+<text x="574.0" y="126.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">EKS API, 값이 없는 시작 템플릿</text>
+<text x="574.0" y="153.0" font-size="16" fill="#2f5f51" font-weight="normal" text-anchor="start">일반 파드는 닿지 못함 · 실측</text>
+<rect x="24.0" y="186.0" width="450.0" height="84.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="68.0" y="243.0" font-size="42" fill="#a03c1c" font-weight="bold" text-anchor="middle">2</text>
+<text x="112.0" y="222.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">eksctl 0.231.0의 기본값</text>
+<text x="112.0" y="249.0" font-size="16" fill="#a03c1c" font-weight="normal" text-anchor="start">일반 파드가 닿음 · 실측</text>
+<rect x="486.0" y="186.0" width="450.0" height="84.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="530.0" y="243.0" font-size="42" fill="#a03c1c" font-weight="bold" text-anchor="middle">2</text>
+<text x="574.0" y="222.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">시작 템플릿에 커스텀 AMI 지정</text>
+<text x="574.0" y="249.0" font-size="16" fill="#a03c1c" font-weight="normal" text-anchor="start">일반 파드가 닿음 · 문서</text>
+<rect x="24.0" y="282.0" width="450.0" height="84.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="68.0" y="339.0" font-size="42" fill="#2f5f51" font-weight="bold" text-anchor="middle">1</text>
+<text x="112.0" y="318.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">Karpenter EC2NodeClass 기본값</text>
+<text x="112.0" y="345.0" font-size="16" fill="#2f5f51" font-weight="normal" text-anchor="start">일반 파드는 닿지 못함 · 문서</text>
+<rect x="486.0" y="282.0" width="450.0" height="84.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="530.0" y="339.0" font-size="42" fill="#2f5f51" font-weight="bold" text-anchor="middle">1</text>
+<text x="574.0" y="318.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">EKS Auto Mode</text>
+<text x="574.0" y="345.0" font-size="16" fill="#2f5f51" font-weight="normal" text-anchor="start">일반 파드는 닿지 못함 · 문서, 고정</text>
+</svg>

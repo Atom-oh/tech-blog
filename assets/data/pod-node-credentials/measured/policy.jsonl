@@ -1,0 +1,216 @@
+{"t": "2026-12-26T11:58:29.523Z", "policy": "none", "app": "plain", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:29.528Z", "policy": "none", "app": "hostnet", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:29.538Z", "policy": "none", "app": "withpodid", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:29.588Z", "policy": "none", "app": "withpodid", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:29.594Z", "policy": "none", "app": "withpodid", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:29.633Z", "policy": "none", "app": "hostnet", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:29.641Z", "policy": "none", "app": "plain", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:29.672Z", "policy": "none", "app": "hostnet", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:29.680Z", "policy": "none", "app": "plain", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:30.954Z", "policy": "none", "app": "hostnet", "node": "n1", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:31.098Z", "policy": "none", "app": "withpodid", "node": "n1", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:31.184Z", "policy": "none", "app": "withpodid", "node": "n2", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:31.186Z", "policy": "none", "app": "withpodid", "node": "n3", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:31.232Z", "policy": "none", "app": "plain", "node": "n2", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:31.237Z", "policy": "none", "app": "hostnet", "node": "n3", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:31.277Z", "policy": "none", "app": "plain", "node": "n1", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:31.280Z", "policy": "none", "app": "plain", "node": "n3", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:31.338Z", "policy": "none", "app": "hostnet", "node": "n2", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:32.402Z", "policy": "none", "app": "hostnet", "node": "n1", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:32.507Z", "policy": "none", "app": "withpodid", "node": "n1", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:32.686Z", "policy": "none", "app": "plain", "node": "n1", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:32.702Z", "policy": "none", "app": "withpodid", "node": "n3", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:32.787Z", "policy": "none", "app": "withpodid", "node": "n2", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:32.811Z", "policy": "none", "app": "hostnet", "node": "n3", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:32.871Z", "policy": "none", "app": "plain", "node": "n2", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:32.873Z", "policy": "none", "app": "plain", "node": "n3", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:32.899Z", "policy": "none", "app": "hostnet", "node": "n2", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:33.817Z", "policy": "none", "app": "withirsa", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:33.895Z", "policy": "none", "app": "withirsa", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:34.041Z", "policy": "none", "app": "neighbor", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:34.073Z", "policy": "none", "app": "withirsa", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:34.077Z", "policy": "none", "app": "neighbor", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:34.133Z", "policy": "none", "app": "neighbor", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:35.218Z", "policy": "none", "app": "withirsa", "node": "n2", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:35.264Z", "policy": "none", "app": "withirsa", "node": "n3", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:35.307Z", "policy": "none", "app": "neighbor", "node": "n1", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:35.333Z", "policy": "none", "app": "neighbor", "node": "n2", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:35.375Z", "policy": "none", "app": "neighbor", "node": "n3", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:35.434Z", "policy": "none", "app": "withirsa", "node": "n1", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:36.559Z", "policy": "none", "app": "neighbor", "node": "n1", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:36.602Z", "policy": "none", "app": "withirsa", "node": "n2", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:36.623Z", "policy": "none", "app": "neighbor", "node": "n3", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:36.625Z", "policy": "none", "app": "neighbor", "node": "n2", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:36.630Z", "policy": "none", "app": "withirsa", "node": "n3", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:36.779Z", "policy": "none", "app": "withirsa", "node": "n1", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:58:43.173Z", "policy": "none", "app": "image-pull", "node": "n3", "result": "ok", "seconds": 4.2}
+{"t": "2026-12-26T11:58:43.179Z", "policy": "none", "app": "image-pull", "node": "n2", "result": "ok", "seconds": 4.2}
+{"t": "2026-12-26T11:58:43.187Z", "policy": "none", "app": "image-pull", "node": "n1", "result": "ok", "seconds": 4.2}
+{"t": "2026-12-26T11:58:43.750Z", "policy": "none", "app": "node-ready", "node": "n1", "result": "True"}
+{"t": "2026-12-26T11:58:43.750Z", "policy": "none", "app": "node-ready", "node": "n2", "result": "True"}
+{"t": "2026-12-26T11:58:43.750Z", "policy": "none", "app": "node-ready", "node": "n3", "result": "True"}
+{"t": "2026-12-26T11:58:43.750Z", "policy": "none", "app": "node-ready", "node": "n4", "result": "True"}
+{"t": "2026-12-26T11:58:43.750Z", "policy": "none", "app": "node-ready", "node": "n5", "result": "True"}
+{"t": "2026-12-26T11:58:43.750Z", "policy": "none", "app": "node-ready", "node": "n6", "result": "True"}
+{"t": "2026-12-26T11:58:57.107Z", "policy": "networkpolicy", "app": "hostnet", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:57.127Z", "policy": "networkpolicy", "app": "hostnet", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:57.152Z", "policy": "networkpolicy", "app": "hostnet", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:58.321Z", "policy": "networkpolicy", "app": "hostnet", "node": "n1", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:58.336Z", "policy": "networkpolicy", "app": "hostnet", "node": "n2", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:58.350Z", "policy": "networkpolicy", "app": "hostnet", "node": "n3", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:59.546Z", "policy": "networkpolicy", "app": "hostnet", "node": "n1", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:59.549Z", "policy": "networkpolicy", "app": "hostnet", "node": "n3", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:58:59.554Z", "policy": "networkpolicy", "app": "hostnet", "node": "n2", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:59:01.106Z", "policy": "networkpolicy", "app": "withpodid", "node": "n2", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:01.185Z", "policy": "networkpolicy", "app": "withpodid", "node": "n1", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:01.209Z", "policy": "networkpolicy", "app": "withpodid", "node": "n3", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:05.049Z", "policy": "networkpolicy", "app": "withirsa", "node": "n1", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:05.145Z", "policy": "networkpolicy", "app": "withirsa", "node": "n2", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:05.180Z", "policy": "networkpolicy", "app": "withirsa", "node": "n3", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:06.378Z", "policy": "networkpolicy", "app": "withpodid", "node": "n2", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:06.397Z", "policy": "networkpolicy", "app": "withpodid", "node": "n1", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:06.427Z", "policy": "networkpolicy", "app": "withpodid", "node": "n3", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:09.058Z", "policy": "networkpolicy", "app": "plain", "node": "n2", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:59:09.066Z", "policy": "networkpolicy", "app": "plain", "node": "n1", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:59:09.147Z", "policy": "networkpolicy", "app": "plain", "node": "n3", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:59:10.363Z", "policy": "networkpolicy", "app": "withirsa", "node": "n1", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:10.513Z", "policy": "networkpolicy", "app": "withirsa", "node": "n2", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:10.525Z", "policy": "networkpolicy", "app": "withirsa", "node": "n3", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:11.608Z", "policy": "networkpolicy", "app": "withpodid", "node": "n1", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:11.669Z", "policy": "networkpolicy", "app": "withpodid", "node": "n2", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:11.698Z", "policy": "networkpolicy", "app": "withpodid", "node": "n3", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:12.837Z", "policy": "networkpolicy", "app": "neighbor", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:59:12.886Z", "policy": "networkpolicy", "app": "neighbor", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:59:12.983Z", "policy": "networkpolicy", "app": "neighbor", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:59:14.126Z", "policy": "networkpolicy", "app": "neighbor", "node": "n1", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:59:14.144Z", "policy": "networkpolicy", "app": "neighbor", "node": "n2", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:59:14.209Z", "policy": "networkpolicy", "app": "neighbor", "node": "n3", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:59:15.372Z", "policy": "networkpolicy", "app": "neighbor", "node": "n1", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:59:15.425Z", "policy": "networkpolicy", "app": "neighbor", "node": "n2", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:59:15.440Z", "policy": "networkpolicy", "app": "neighbor", "node": "n3", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T11:59:15.731Z", "policy": "networkpolicy", "app": "withirsa", "node": "n1", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:15.866Z", "policy": "networkpolicy", "app": "withirsa", "node": "n2", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:15.893Z", "policy": "networkpolicy", "app": "withirsa", "node": "n3", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T11:59:22.256Z", "policy": "networkpolicy", "app": "plain", "node": "n2", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:59:22.257Z", "policy": "networkpolicy", "app": "plain", "node": "n1", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:59:22.326Z", "policy": "networkpolicy", "app": "plain", "node": "n3", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:59:35.457Z", "policy": "networkpolicy", "app": "plain", "node": "n1", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:59:35.474Z", "policy": "networkpolicy", "app": "plain", "node": "n3", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:59:35.501Z", "policy": "networkpolicy", "app": "plain", "node": "n2", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T11:59:41.839Z", "policy": "networkpolicy", "app": "image-pull", "node": "n3", "result": "ok", "seconds": 4.2}
+{"t": "2026-12-26T11:59:41.846Z", "policy": "networkpolicy", "app": "image-pull", "node": "n1", "result": "ok", "seconds": 4.2}
+{"t": "2026-12-26T11:59:41.858Z", "policy": "networkpolicy", "app": "image-pull", "node": "n2", "result": "ok", "seconds": 4.2}
+{"t": "2026-12-26T11:59:42.450Z", "policy": "networkpolicy", "app": "node-ready", "node": "n1", "result": "True"}
+{"t": "2026-12-26T11:59:42.450Z", "policy": "networkpolicy", "app": "node-ready", "node": "n2", "result": "True"}
+{"t": "2026-12-26T11:59:42.450Z", "policy": "networkpolicy", "app": "node-ready", "node": "n3", "result": "True"}
+{"t": "2026-12-26T11:59:42.450Z", "policy": "networkpolicy", "app": "node-ready", "node": "n4", "result": "True"}
+{"t": "2026-12-26T11:59:42.450Z", "policy": "networkpolicy", "app": "node-ready", "node": "n5", "result": "True"}
+{"t": "2026-12-26T11:59:42.450Z", "policy": "networkpolicy", "app": "node-ready", "node": "n6", "result": "True"}
+{"t": "2026-12-26T12:00:04.823Z", "policy": "networkpolicy-too-wide", "app": "hostnet", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:05.138Z", "policy": "networkpolicy-too-wide", "app": "hostnet", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:05.244Z", "policy": "networkpolicy-too-wide", "app": "hostnet", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:06.039Z", "policy": "networkpolicy-too-wide", "app": "hostnet", "node": "n1", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:06.381Z", "policy": "networkpolicy-too-wide", "app": "hostnet", "node": "n2", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:06.533Z", "policy": "networkpolicy-too-wide", "app": "hostnet", "node": "n3", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:07.228Z", "policy": "networkpolicy-too-wide", "app": "hostnet", "node": "n1", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:07.591Z", "policy": "networkpolicy-too-wide", "app": "hostnet", "node": "n2", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:07.761Z", "policy": "networkpolicy-too-wide", "app": "hostnet", "node": "n3", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:12.608Z", "policy": "networkpolicy-too-wide", "app": "withirsa", "node": "n2", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:00:12.929Z", "policy": "networkpolicy-too-wide", "app": "withirsa", "node": "n3", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:00:13.186Z", "policy": "networkpolicy-too-wide", "app": "withirsa", "node": "n1", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:00:16.735Z", "policy": "networkpolicy-too-wide", "app": "plain", "node": "n1", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:00:16.896Z", "policy": "networkpolicy-too-wide", "app": "plain", "node": "n2", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:00:17.095Z", "policy": "networkpolicy-too-wide", "app": "plain", "node": "n3", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:00:17.981Z", "policy": "networkpolicy-too-wide", "app": "withirsa", "node": "n2", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:00:18.321Z", "policy": "networkpolicy-too-wide", "app": "withirsa", "node": "n3", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:00:18.526Z", "policy": "networkpolicy-too-wide", "app": "withirsa", "node": "n1", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:00:23.358Z", "policy": "networkpolicy-too-wide", "app": "withirsa", "node": "n2", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:00:23.708Z", "policy": "networkpolicy-too-wide", "app": "withirsa", "node": "n3", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:00:23.859Z", "policy": "networkpolicy-too-wide", "app": "withirsa", "node": "n1", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:00:24.600Z", "policy": "networkpolicy-too-wide", "app": "neighbor", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:24.919Z", "policy": "networkpolicy-too-wide", "app": "neighbor", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:25.141Z", "policy": "networkpolicy-too-wide", "app": "neighbor", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:25.846Z", "policy": "networkpolicy-too-wide", "app": "neighbor", "node": "n2", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:26.172Z", "policy": "networkpolicy-too-wide", "app": "neighbor", "node": "n1", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:26.413Z", "policy": "networkpolicy-too-wide", "app": "neighbor", "node": "n3", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:26.596Z", "policy": "networkpolicy-too-wide", "app": "withpodid", "node": "n1", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "app", "s3": "CredentialRetrievalError"}
+{"t": "2026-12-26T12:00:26.799Z", "policy": "networkpolicy-too-wide", "app": "withpodid", "node": "n3", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "app", "s3": "CredentialRetrievalError"}
+{"t": "2026-12-26T12:00:26.847Z", "policy": "networkpolicy-too-wide", "app": "withpodid", "node": "n2", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "app", "s3": "CredentialRetrievalError"}
+{"t": "2026-12-26T12:00:27.093Z", "policy": "networkpolicy-too-wide", "app": "neighbor", "node": "n2", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:27.455Z", "policy": "networkpolicy-too-wide", "app": "neighbor", "node": "n1", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:27.652Z", "policy": "networkpolicy-too-wide", "app": "neighbor", "node": "n3", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:00:29.925Z", "policy": "networkpolicy-too-wide", "app": "plain", "node": "n1", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:00:30.164Z", "policy": "networkpolicy-too-wide", "app": "plain", "node": "n2", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:00:30.364Z", "policy": "networkpolicy-too-wide", "app": "plain", "node": "n3", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:00:43.086Z", "policy": "networkpolicy-too-wide", "app": "plain", "node": "n1", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:00:43.307Z", "policy": "networkpolicy-too-wide", "app": "plain", "node": "n2", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:00:43.517Z", "policy": "networkpolicy-too-wide", "app": "plain", "node": "n3", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:00:49.555Z", "policy": "networkpolicy-too-wide", "app": "withpodid", "node": "n1", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "app", "s3": "CredentialRetrievalError"}
+{"t": "2026-12-26T12:00:49.782Z", "policy": "networkpolicy-too-wide", "app": "withpodid", "node": "n3", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "app", "s3": "CredentialRetrievalError"}
+{"t": "2026-12-26T12:00:49.783Z", "policy": "networkpolicy-too-wide", "app": "withpodid", "node": "n2", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "app", "s3": "CredentialRetrievalError"}
+{"t": "2026-12-26T12:01:12.515Z", "policy": "networkpolicy-too-wide", "app": "withpodid", "node": "n1", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "app", "s3": "CredentialRetrievalError"}
+{"t": "2026-12-26T12:01:12.727Z", "policy": "networkpolicy-too-wide", "app": "withpodid", "node": "n2", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "app", "s3": "CredentialRetrievalError"}
+{"t": "2026-12-26T12:01:12.738Z", "policy": "networkpolicy-too-wide", "app": "withpodid", "node": "n3", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "app", "s3": "CredentialRetrievalError"}
+{"t": "2026-12-26T12:01:19.201Z", "policy": "networkpolicy-too-wide", "app": "image-pull", "node": "n1", "result": "ok", "seconds": 4.3}
+{"t": "2026-12-26T12:01:19.202Z", "policy": "networkpolicy-too-wide", "app": "image-pull", "node": "n2", "result": "ok", "seconds": 4.3}
+{"t": "2026-12-26T12:01:19.208Z", "policy": "networkpolicy-too-wide", "app": "image-pull", "node": "n3", "result": "ok", "seconds": 4.3}
+{"t": "2026-12-26T12:01:19.803Z", "policy": "networkpolicy-too-wide", "app": "node-ready", "node": "n1", "result": "True"}
+{"t": "2026-12-26T12:01:19.803Z", "policy": "networkpolicy-too-wide", "app": "node-ready", "node": "n2", "result": "True"}
+{"t": "2026-12-26T12:01:19.803Z", "policy": "networkpolicy-too-wide", "app": "node-ready", "node": "n3", "result": "True"}
+{"t": "2026-12-26T12:01:19.803Z", "policy": "networkpolicy-too-wide", "app": "node-ready", "node": "n4", "result": "True"}
+{"t": "2026-12-26T12:01:19.803Z", "policy": "networkpolicy-too-wide", "app": "node-ready", "node": "n5", "result": "True"}
+{"t": "2026-12-26T12:01:19.803Z", "policy": "networkpolicy-too-wide", "app": "node-ready", "node": "n6", "result": "True"}
+{"t": "2026-12-26T12:01:41.724Z", "policy": "clusternetworkpolicy", "app": "hostnet", "node": "n1", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:01:41.726Z", "policy": "clusternetworkpolicy", "app": "hostnet", "node": "n2", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:01:41.743Z", "policy": "clusternetworkpolicy", "app": "hostnet", "node": "n3", "run": 1, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:01:42.972Z", "policy": "clusternetworkpolicy", "app": "hostnet", "node": "n1", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:01:43.001Z", "policy": "clusternetworkpolicy", "app": "hostnet", "node": "n3", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:01:43.054Z", "policy": "clusternetworkpolicy", "app": "hostnet", "node": "n2", "run": 2, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:01:44.181Z", "policy": "clusternetworkpolicy", "app": "hostnet", "node": "n1", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:01:44.226Z", "policy": "clusternetworkpolicy", "app": "hostnet", "node": "n3", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:01:44.332Z", "policy": "clusternetworkpolicy", "app": "hostnet", "node": "n2", "run": 3, "imdsv2": 200, "imdsv1": 401, "role": "re-28-node", "read": "node", "s3": "ok"}
+{"t": "2026-12-26T12:01:45.711Z", "policy": "clusternetworkpolicy", "app": "withpodid", "node": "n1", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:01:45.741Z", "policy": "clusternetworkpolicy", "app": "withpodid", "node": "n3", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:01:45.865Z", "policy": "clusternetworkpolicy", "app": "withpodid", "node": "n2", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:01:49.488Z", "policy": "clusternetworkpolicy", "app": "withirsa", "node": "n2", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:01:49.552Z", "policy": "clusternetworkpolicy", "app": "withirsa", "node": "n3", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:01:49.638Z", "policy": "clusternetworkpolicy", "app": "withirsa", "node": "n1", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:01:50.934Z", "policy": "clusternetworkpolicy", "app": "withpodid", "node": "n1", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:01:50.939Z", "policy": "clusternetworkpolicy", "app": "withpodid", "node": "n3", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:01:51.122Z", "policy": "clusternetworkpolicy", "app": "withpodid", "node": "n2", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:01:53.722Z", "policy": "clusternetworkpolicy", "app": "plain", "node": "n1", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:01:53.739Z", "policy": "clusternetworkpolicy", "app": "plain", "node": "n3", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:01:53.899Z", "policy": "clusternetworkpolicy", "app": "plain", "node": "n2", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:01:54.934Z", "policy": "clusternetworkpolicy", "app": "withirsa", "node": "n2", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:01:54.941Z", "policy": "clusternetworkpolicy", "app": "withirsa", "node": "n3", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:01:54.967Z", "policy": "clusternetworkpolicy", "app": "withirsa", "node": "n1", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:01:56.175Z", "policy": "clusternetworkpolicy", "app": "withpodid", "node": "n1", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:01:56.180Z", "policy": "clusternetworkpolicy", "app": "withpodid", "node": "n3", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:01:56.363Z", "policy": "clusternetworkpolicy", "app": "withpodid", "node": "n2", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-podid", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:02:00.468Z", "policy": "clusternetworkpolicy", "app": "withirsa", "node": "n1", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:02:00.576Z", "policy": "clusternetworkpolicy", "app": "withirsa", "node": "n3", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:02:00.592Z", "policy": "clusternetworkpolicy", "app": "withirsa", "node": "n2", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": "re-28-app-irsa", "read": "app", "s3": "ok"}
+{"t": "2026-12-26T12:02:06.857Z", "policy": "clusternetworkpolicy", "app": "plain", "node": "n1", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:02:06.893Z", "policy": "clusternetworkpolicy", "app": "plain", "node": "n3", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:02:07.048Z", "policy": "clusternetworkpolicy", "app": "plain", "node": "n2", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:02:09.359Z", "policy": "clusternetworkpolicy", "app": "neighbor", "node": "n2", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:02:09.361Z", "policy": "clusternetworkpolicy", "app": "neighbor", "node": "n1", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:02:09.518Z", "policy": "clusternetworkpolicy", "app": "neighbor", "node": "n3", "run": 1, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:02:20.006Z", "policy": "clusternetworkpolicy", "app": "plain", "node": "n1", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:02:20.107Z", "policy": "clusternetworkpolicy", "app": "plain", "node": "n3", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:02:20.212Z", "policy": "clusternetworkpolicy", "app": "plain", "node": "n2", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:02:22.536Z", "policy": "clusternetworkpolicy", "app": "neighbor", "node": "n1", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:02:22.623Z", "policy": "clusternetworkpolicy", "app": "neighbor", "node": "n2", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:02:22.680Z", "policy": "clusternetworkpolicy", "app": "neighbor", "node": "n3", "run": 2, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:02:35.684Z", "policy": "clusternetworkpolicy", "app": "neighbor", "node": "n1", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:02:35.800Z", "policy": "clusternetworkpolicy", "app": "neighbor", "node": "n2", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:02:35.858Z", "policy": "clusternetworkpolicy", "app": "neighbor", "node": "n3", "run": 3, "imdsv2": "no-answer", "imdsv1": "no-answer", "role": null, "read": "node", "s3": "NoCredentialsError"}
+{"t": "2026-12-26T12:02:42.360Z", "policy": "clusternetworkpolicy", "app": "image-pull", "node": "n2", "result": "ok", "seconds": 4.3}
+{"t": "2026-12-26T12:02:42.383Z", "policy": "clusternetworkpolicy", "app": "image-pull", "node": "n3", "result": "ok", "seconds": 4.3}
+{"t": "2026-12-26T12:02:42.391Z", "policy": "clusternetworkpolicy", "app": "image-pull", "node": "n1", "result": "ok", "seconds": 4.3}
+{"t": "2026-12-26T12:02:42.997Z", "policy": "clusternetworkpolicy", "app": "node-ready", "node": "n1", "result": "True"}
+{"t": "2026-12-26T12:02:42.997Z", "policy": "clusternetworkpolicy", "app": "node-ready", "node": "n2", "result": "True"}
+{"t": "2026-12-26T12:02:42.997Z", "policy": "clusternetworkpolicy", "app": "node-ready", "node": "n3", "result": "True"}
+{"t": "2026-12-26T12:02:42.997Z", "policy": "clusternetworkpolicy", "app": "node-ready", "node": "n4", "result": "True"}
+{"t": "2026-12-26T12:02:42.997Z", "policy": "clusternetworkpolicy", "app": "node-ready", "node": "n5", "result": "True"}
+{"t": "2026-12-26T12:02:42.997Z", "policy": "clusternetworkpolicy", "app": "node-ready", "node": "n6", "result": "True"}

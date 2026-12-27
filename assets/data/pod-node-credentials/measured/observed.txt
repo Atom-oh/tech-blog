@@ -1,0 +1,17 @@
+측정하는 동안 터미널에 나온 출력에서 옮겨 적은 것. 별도 원자료 파일이 없는 관찰의 근거다. 계정과 자원의 ID는 가렸다.
+
+[IMDSv1 허용 시도] aws ec2 modify-instance-metadata-options --http-tokens optional
+  An error occurred (UnsupportedOperation) when calling the ModifyInstanceMetadataOptions operation: You can't set httpTokens to 'optional' because httpTokensEnforced is enabled for this account. (뒷부분 생략)
+
+[애드온 버전] 클러스터를 만든 직후
+  vpc-cni v1.23.3-eksbuild.2 / kube-proxy v1.37.0-eksbuild.45 / coredns v1.14.7-eksbuild.42 / eks-pod-identity-agent v1.4.1-eksbuild.3 (애드온 버전. 컨테이너 이미지는 v0.2.7)
+
+[끊은 뒤의 경고 이벤트] 2026-12-26 13:47 UTC 무렵, 끊은 지 약 15분. 앞의 숫자는 이벤트 수
+  87 OutOfpods  Node didn't have enough resource: pods, requested: 1, used: 17, capacity: 17
+  73 FailedCreatePodSandBox  plugin type="aws-cni" name="aws-cni" failed (add): add cmd: failed to assign an IP address to container
+   4 MissingIAMPermissions  Unauthorized operation: failed to call ec2:DescribeSubnets due to missing permissions
+
+[GuardDuty] list-findings, resource.eksClusterDetails.name = 시험 클러스터
+  2026-12-26 19:1x UTC(지우기 전): 0건 / 2026-12-26 20:04 UTC(지운 뒤): 0건
+[GuardDuty] list-findings, resource.accessKeyDetails.userName = 시험용 노드 역할 이름
+  2026-12-26 20:09 UTC(지운 뒤): 0건

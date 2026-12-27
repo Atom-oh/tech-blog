@@ -1,0 +1,5578 @@
+{
+ "matrix": {
+  "optional 1 setting": {
+   "refused: httpTokensEnforced": 1
+  },
+  "optional 2 setting": {
+   "refused: httpTokensEnforced": 1
+  },
+  "required 1 hostnet": {
+   "ok": 15
+  },
+  "required 1 image-pull": {
+   "ok": 3
+  },
+  "required 1 neighbor": {
+   "NoCredentialsError": 15
+  },
+  "required 1 node-ready": {
+   "True": 6
+  },
+  "required 1 plain": {
+   "NoCredentialsError": 15
+  },
+  "required 1 withirsa": {
+   "ok": 3
+  },
+  "required 1 withpodid": {
+   "ok": 3
+  },
+  "required 2 hostnet": {
+   "ok": 30
+  },
+  "required 2 image-pull": {
+   "ok": 6
+  },
+  "required 2 node-ready": {
+   "True": 12
+  },
+  "required 2 plain": {
+   "ok": 30
+  },
+  "required 2 withirsa": {
+   "ok": 6
+  },
+  "required 2 withpodid": {
+   "ok": 6
+  }
+ },
+ "policy": {
+  "clusternetworkpolicy hostnet": {
+   "ok": 9
+  },
+  "clusternetworkpolicy image-pull": {
+   "ok": 3
+  },
+  "clusternetworkpolicy neighbor": {
+   "NoCredentialsError": 9
+  },
+  "clusternetworkpolicy node-ready": {
+   "True": 6
+  },
+  "clusternetworkpolicy plain": {
+   "NoCredentialsError": 9
+  },
+  "clusternetworkpolicy withirsa": {
+   "ok": 9
+  },
+  "clusternetworkpolicy withpodid": {
+   "ok": 9
+  },
+  "networkpolicy hostnet": {
+   "ok": 9
+  },
+  "networkpolicy image-pull": {
+   "ok": 3
+  },
+  "networkpolicy neighbor": {
+   "ok": 9
+  },
+  "networkpolicy node-ready": {
+   "True": 6
+  },
+  "networkpolicy plain": {
+   "NoCredentialsError": 9
+  },
+  "networkpolicy withirsa": {
+   "ok": 9
+  },
+  "networkpolicy withpodid": {
+   "ok": 9
+  },
+  "networkpolicy-too-wide hostnet": {
+   "ok": 9
+  },
+  "networkpolicy-too-wide image-pull": {
+   "ok": 3
+  },
+  "networkpolicy-too-wide neighbor": {
+   "ok": 9
+  },
+  "networkpolicy-too-wide node-ready": {
+   "True": 6
+  },
+  "networkpolicy-too-wide plain": {
+   "NoCredentialsError": 9
+  },
+  "networkpolicy-too-wide withirsa": {
+   "ok": 9
+  },
+  "networkpolicy-too-wide withpodid": {
+   "CredentialRetrievalError": 9
+  },
+  "none hostnet": {
+   "ok": 9
+  },
+  "none image-pull": {
+   "ok": 3
+  },
+  "none neighbor": {
+   "ok": 9
+  },
+  "none node-ready": {
+   "True": 6
+  },
+  "none plain": {
+   "ok": 9
+  },
+  "none withirsa": {
+   "ok": 9
+  },
+  "none withpodid": {
+   "ok": 9
+  }
+ },
+ "flips": {
+  "clusternetworkpolicy apply": {
+   "n": 10,
+   "median": 0.65,
+   "min": 0.59,
+   "max": 0.69,
+   "missing": 0
+  },
+  "clusternetworkpolicy delete": {
+   "n": 10,
+   "median": 0.87,
+   "min": 0.82,
+   "max": 0.91,
+   "missing": 0
+  },
+  "networkpolicy apply": {
+   "n": 10,
+   "median": 0.64,
+   "min": 0.58,
+   "max": 0.69,
+   "missing": 0
+  },
+  "networkpolicy delete": {
+   "n": 10,
+   "median": 0.88,
+   "min": 0.82,
+   "max": 0.91,
+   "missing": 0
+  }
+ },
+ "gap": {
+  "networkpolicy new": {
+   "pods": 20,
+   "reached": 17,
+   "last_reach": {
+    "n": 17,
+    "median": 0.93,
+    "min": 0.93,
+    "max": 0.96
+   }
+  },
+  "networkpolicy same": {
+   "pods": 9,
+   "reached": 0,
+   "last_reach": {
+    "n": 0
+   }
+  },
+  "clusternetworkpolicy new": {
+   "pods": 20,
+   "reached": 18,
+   "last_reach": {
+    "n": 18,
+    "median": 0.94,
+    "min": 0.0,
+    "max": 1.04
+   }
+  },
+  "clusternetworkpolicy same": {
+   "pods": 9,
+   "reached": 0,
+   "last_reach": {
+    "n": 0
+   }
+  }
+ },
+ "leaked": {
+  "sdk before": {
+   "ok": 48
+  },
+  "old before": {
+   "ok": 48
+  },
+  "new before": {
+   "ok": 48
+  },
+  "old during": {
+   "ok": 9
+  },
+  "sdk during": {
+   "ok": 9
+  },
+  "new during": {
+   "ok": 3
+  },
+  "new after": {
+   "RuntimeError": 68
+  },
+  "old after": {
+   "ok": 135
+  },
+  "sdk after": {
+   "ok": 135
+  }
+ },
+ "cut": {
+  "attach new s3": {
+   "n": 20,
+   "unsettled": 20,
+   "first": {
+    "n": 20,
+    "median": 1.43,
+    "min": 0.01,
+    "max": 8.79
+   },
+   "last_other": {
+    "n": 20,
+    "median": 148.96,
+    "min": 141.13,
+    "max": 151.11
+   }
+  },
+  "attach old ec2": {
+   "n": 20,
+   "unsettled": 2,
+   "first": {
+    "n": 20,
+    "median": 47.01,
+    "min": 10.37,
+    "max": 143.7
+   },
+   "last_other": {
+    "n": 20,
+    "median": 48.05,
+    "min": 9.87,
+    "max": 143.21
+   }
+  },
+  "attach old ecr": {
+   "n": 20,
+   "unsettled": 1,
+   "first": {
+    "n": 20,
+    "median": 48.55,
+    "min": 0.29,
+    "max": 103.15
+   },
+   "last_other": {
+    "n": 20,
+    "median": 49.26,
+    "min": 0,
+    "max": 150.72
+   }
+  },
+  "attach old s3": {
+   "n": 20,
+   "unsettled": 4,
+   "first": {
+    "n": 20,
+    "median": 44.07,
+    "min": 0.02,
+    "max": 108.99
+   },
+   "last_other": {
+    "n": 20,
+    "median": 95.42,
+    "min": 0,
+    "max": 150.75
+   }
+  },
+  "attach sdk s3": {
+   "n": 20,
+   "unsettled": 4,
+   "first": {
+    "n": 19,
+    "median": 46.0,
+    "min": 0.15,
+    "max": 93.06
+   },
+   "last_other": {
+    "n": 20,
+    "median": 54.85,
+    "min": 0,
+    "max": 151.1
+   }
+  },
+  "detach new s3": {
+   "n": 20,
+   "unsettled": 19,
+   "first": {
+    "n": 20,
+    "median": 1.09,
+    "min": 0.0,
+    "max": 3.19
+   },
+   "last_other": {
+    "n": 20,
+    "median": 149.13,
+    "min": 128.53,
+    "max": 151.09
+   }
+  },
+  "detach old ec2": {
+   "n": 20,
+   "unsettled": 0,
+   "first": {
+    "n": 20,
+    "median": 48.44,
+    "min": 11.8,
+    "max": 101.75
+   },
+   "last_other": {
+    "n": 20,
+    "median": 47.76,
+    "min": 11.16,
+    "max": 101.14
+   }
+  },
+  "detach old ecr": {
+   "n": 20,
+   "unsettled": 5,
+   "first": {
+    "n": 20,
+    "median": 43.98,
+    "min": 0.07,
+    "max": 150.86
+   },
+   "last_other": {
+    "n": 20,
+    "median": 54.66,
+    "min": 0,
+    "max": 151.03
+   }
+  },
+  "detach old s3": {
+   "n": 20,
+   "unsettled": 5,
+   "first": {
+    "n": 20,
+    "median": 42.24,
+    "min": 0.1,
+    "max": 60.07
+   },
+   "last_other": {
+    "n": 20,
+    "median": 53.82,
+    "min": 2.41,
+    "max": 150.84
+   }
+  },
+  "detach sdk s3": {
+   "n": 20,
+   "unsettled": 4,
+   "first": {
+    "n": 20,
+    "median": 43.96,
+    "min": 0.09,
+    "max": 86.98
+   },
+   "last_other": {
+    "n": 20,
+    "median": 56.18,
+    "min": 0.29,
+    "max": 151.04
+   }
+  }
+ },
+ "cut_runs": [
+  {
+   "run": 1,
+   "do": "attach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 7.12,
+   "last_other": 144.91,
+   "settled": false
+  },
+  {
+   "run": 1,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 34.93,
+   "last_other": 34.41,
+   "settled": true
+  },
+  {
+   "run": 1,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 34.91,
+   "last_other": 34.36,
+   "settled": true
+  },
+  {
+   "run": 1,
+   "do": "attach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 34.91,
+   "last_other": 126.2,
+   "settled": true
+  },
+  {
+   "run": 1,
+   "do": "attach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 34.91,
+   "last_other": 34.38,
+   "settled": true
+  },
+  {
+   "run": 1,
+   "do": "attach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 8.79,
+   "last_other": 148.34,
+   "settled": false
+  },
+  {
+   "run": 1,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 36.09,
+   "last_other": 35.59,
+   "settled": true
+  },
+  {
+   "run": 1,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 36.08,
+   "last_other": 35.54,
+   "settled": true
+  },
+  {
+   "run": 1,
+   "do": "attach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 36.1,
+   "last_other": 137.38,
+   "settled": false
+  },
+  {
+   "run": 1,
+   "do": "attach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 36.07,
+   "last_other": 109.66,
+   "settled": true
+  },
+  {
+   "run": 1,
+   "do": "detach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 1.24,
+   "last_other": 148.75,
+   "settled": false
+  },
+  {
+   "run": 1,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 36.24,
+   "last_other": 35.59,
+   "settled": true
+  },
+  {
+   "run": 1,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 36.15,
+   "last_other": 150.92,
+   "settled": false
+  },
+  {
+   "run": 1,
+   "do": "detach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 36.13,
+   "last_other": 35.59,
+   "settled": true
+  },
+  {
+   "run": 1,
+   "do": "detach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 86.98,
+   "last_other": 86.44,
+   "settled": true
+  },
+  {
+   "run": 1,
+   "do": "detach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 0.18,
+   "last_other": 149.58,
+   "settled": false
+  },
+  {
+   "run": 1,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 37.72,
+   "last_other": 37.12,
+   "settled": true
+  },
+  {
+   "run": 1,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 37.66,
+   "last_other": 138.98,
+   "settled": false
+  },
+  {
+   "run": 1,
+   "do": "detach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 37.65,
+   "last_other": 37.11,
+   "settled": true
+  },
+  {
+   "run": 1,
+   "do": "detach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 37.66,
+   "last_other": 150.79,
+   "settled": false
+  },
+  {
+   "run": 2,
+   "do": "attach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 0.02,
+   "last_other": 146.07,
+   "settled": false
+  },
+  {
+   "run": 2,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 37.32,
+   "last_other": 36.82,
+   "settled": true
+  },
+  {
+   "run": 2,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 0.29,
+   "last_other": 0,
+   "settled": true
+  },
+  {
+   "run": 2,
+   "do": "attach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 37.31,
+   "last_other": 36.79,
+   "settled": true
+  },
+  {
+   "run": 2,
+   "do": "attach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 37.31,
+   "last_other": 36.79,
+   "settled": true
+  },
+  {
+   "run": 2,
+   "do": "attach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 1.44,
+   "last_other": 141.67,
+   "settled": false
+  },
+  {
+   "run": 2,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 39.21,
+   "last_other": 140.51,
+   "settled": false
+  },
+  {
+   "run": 2,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 39.21,
+   "last_other": 38.67,
+   "settled": true
+  },
+  {
+   "run": 2,
+   "do": "attach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 90.09,
+   "last_other": 89.57,
+   "settled": true
+  },
+  {
+   "run": 2,
+   "do": "attach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 0.15,
+   "last_other": 0,
+   "settled": true
+  },
+  {
+   "run": 2,
+   "do": "detach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 1.7,
+   "last_other": 148.52,
+   "settled": false
+  },
+  {
+   "run": 2,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 89.37,
+   "last_other": 88.72,
+   "settled": true
+  },
+  {
+   "run": 2,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 38.48,
+   "last_other": 37.92,
+   "settled": true
+  },
+  {
+   "run": 2,
+   "do": "detach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 38.47,
+   "last_other": 89.26,
+   "settled": true
+  },
+  {
+   "run": 2,
+   "do": "detach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 38.48,
+   "last_other": 37.94,
+   "settled": true
+  },
+  {
+   "run": 2,
+   "do": "detach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 1.2,
+   "last_other": 151.09,
+   "settled": false
+  },
+  {
+   "run": 2,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 40.61,
+   "last_other": 39.95,
+   "settled": true
+  },
+  {
+   "run": 2,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 92.27,
+   "last_other": 91.73,
+   "settled": true
+  },
+  {
+   "run": 2,
+   "do": "detach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 40.5,
+   "last_other": 39.95,
+   "settled": true
+  },
+  {
+   "run": 2,
+   "do": "detach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 40.49,
+   "last_other": 39.95,
+   "settled": true
+  },
+  {
+   "run": 3,
+   "do": "attach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 3.96,
+   "last_other": 148.28,
+   "settled": false
+  },
+  {
+   "run": 3,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 39.74,
+   "last_other": 39.25,
+   "settled": true
+  },
+  {
+   "run": 3,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 90.41,
+   "last_other": 89.86,
+   "settled": true
+  },
+  {
+   "run": 3,
+   "do": "attach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 39.73,
+   "last_other": 39.21,
+   "settled": true
+  },
+  {
+   "run": 3,
+   "do": "attach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 39.71,
+   "last_other": 150.96,
+   "settled": false
+  },
+  {
+   "run": 3,
+   "do": "attach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 1.41,
+   "last_other": 149.78,
+   "settled": false
+  },
+  {
+   "run": 3,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 42.89,
+   "last_other": 42.4,
+   "settled": true
+  },
+  {
+   "run": 3,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 42.88,
+   "last_other": 42.34,
+   "settled": true
+  },
+  {
+   "run": 3,
+   "do": "attach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 42.88,
+   "last_other": 144.2,
+   "settled": false
+  },
+  {
+   "run": 3,
+   "do": "attach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 43.35,
+   "last_other": 42.89,
+   "settled": true
+  },
+  {
+   "run": 3,
+   "do": "detach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 0.98,
+   "last_other": 144.29,
+   "settled": false
+  },
+  {
+   "run": 3,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 41.07,
+   "last_other": 40.33,
+   "settled": true
+  },
+  {
+   "run": 3,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 40.91,
+   "last_other": 40.33,
+   "settled": true
+  },
+  {
+   "run": 3,
+   "do": "detach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 40.87,
+   "last_other": 40.33,
+   "settled": true
+  },
+  {
+   "run": 3,
+   "do": "detach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 0.26,
+   "last_other": 91.3,
+   "settled": true
+  },
+  {
+   "run": 3,
+   "do": "detach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 3.08,
+   "last_other": 150.61,
+   "settled": false
+  },
+  {
+   "run": 3,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 44.39,
+   "last_other": 43.78,
+   "settled": true
+  },
+  {
+   "run": 3,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 44.35,
+   "last_other": 43.73,
+   "settled": true
+  },
+  {
+   "run": 3,
+   "do": "detach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 44.39,
+   "last_other": 145.49,
+   "settled": false
+  },
+  {
+   "run": 3,
+   "do": "detach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 44.33,
+   "last_other": 43.76,
+   "settled": true
+  },
+  {
+   "run": 4,
+   "do": "attach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 0.01,
+   "last_other": 150.41,
+   "settled": false
+  },
+  {
+   "run": 4,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 143.7,
+   "last_other": 143.21,
+   "settled": false
+  },
+  {
+   "run": 4,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 93.08,
+   "last_other": 92.52,
+   "settled": true
+  },
+  {
+   "run": 4,
+   "do": "attach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 42.31,
+   "last_other": 143.16,
+   "settled": false
+  },
+  {
+   "run": 4,
+   "do": "attach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 93.06,
+   "last_other": 92.54,
+   "settled": true
+  },
+  {
+   "run": 4,
+   "do": "attach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 6.87,
+   "last_other": 148.91,
+   "settled": false
+  },
+  {
+   "run": 4,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 46.02,
+   "last_other": 45.57,
+   "settled": true
+  },
+  {
+   "run": 4,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 46.01,
+   "last_other": 150.72,
+   "settled": false
+  },
+  {
+   "run": 4,
+   "do": "attach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 96.99,
+   "last_other": 150.75,
+   "settled": false
+  },
+  {
+   "run": 4,
+   "do": "attach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 46.0,
+   "last_other": 150.75,
+   "settled": false
+  },
+  {
+   "run": 4,
+   "do": "detach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 0.77,
+   "last_other": 149.68,
+   "settled": false
+  },
+  {
+   "run": 4,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 44.24,
+   "last_other": 43.05,
+   "settled": true
+  },
+  {
+   "run": 4,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 43.61,
+   "last_other": 43.06,
+   "settled": true
+  },
+  {
+   "run": 4,
+   "do": "detach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 43.6,
+   "last_other": 144.97,
+   "settled": false
+  },
+  {
+   "run": 4,
+   "do": "detach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 43.6,
+   "last_other": 43.06,
+   "settled": true
+  },
+  {
+   "run": 4,
+   "do": "detach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 1.37,
+   "last_other": 149.52,
+   "settled": false
+  },
+  {
+   "run": 4,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 47.56,
+   "last_other": 46.95,
+   "settled": true
+  },
+  {
+   "run": 4,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 0.07,
+   "last_other": 0,
+   "settled": true
+  },
+  {
+   "run": 4,
+   "do": "detach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 0.1,
+   "last_other": 150.84,
+   "settled": false
+  },
+  {
+   "run": 4,
+   "do": "detach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 0.09,
+   "last_other": 97.8,
+   "settled": true
+  },
+  {
+   "run": 5,
+   "do": "attach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 3.61,
+   "last_other": 147.68,
+   "settled": false
+  },
+  {
+   "run": 5,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 45.27,
+   "last_other": 44.78,
+   "settled": true
+  },
+  {
+   "run": 5,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 45.28,
+   "last_other": 44.73,
+   "settled": true
+  },
+  {
+   "run": 5,
+   "do": "attach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 45.27,
+   "last_other": 44.74,
+   "settled": true
+  },
+  {
+   "run": 5,
+   "do": "attach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 45.27,
+   "last_other": 146.93,
+   "settled": false
+  },
+  {
+   "run": 5,
+   "do": "attach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 0.36,
+   "last_other": 150.56,
+   "settled": false
+  },
+  {
+   "run": 5,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 49.11,
+   "last_other": 48.62,
+   "settled": true
+  },
+  {
+   "run": 5,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 49.11,
+   "last_other": 48.56,
+   "settled": true
+  },
+  {
+   "run": 5,
+   "do": "attach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 0.18,
+   "last_other": 0,
+   "settled": true
+  },
+  {
+   "run": 5,
+   "do": "attach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 49.1,
+   "last_other": 48.58,
+   "settled": true
+  },
+  {
+   "run": 5,
+   "do": "detach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 0.49,
+   "last_other": 148.1,
+   "settled": false
+  },
+  {
+   "run": 5,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 46.74,
+   "last_other": 46.08,
+   "settled": true
+  },
+  {
+   "run": 5,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 46.63,
+   "last_other": 46.08,
+   "settled": true
+  },
+  {
+   "run": 5,
+   "do": "detach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 47.1,
+   "last_other": 46.61,
+   "settled": true
+  },
+  {
+   "run": 5,
+   "do": "detach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 46.62,
+   "last_other": 46.08,
+   "settled": true
+  },
+  {
+   "run": 5,
+   "do": "detach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 1.48,
+   "last_other": 149.85,
+   "settled": false
+  },
+  {
+   "run": 5,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 101.75,
+   "last_other": 101.14,
+   "settled": true
+  },
+  {
+   "run": 5,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 50.9,
+   "last_other": 50.35,
+   "settled": true
+  },
+  {
+   "run": 5,
+   "do": "detach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 50.89,
+   "last_other": 50.36,
+   "settled": true
+  },
+  {
+   "run": 5,
+   "do": "detach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 50.9,
+   "last_other": 101.67,
+   "settled": true
+  },
+  {
+   "run": 6,
+   "do": "attach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 2.33,
+   "last_other": 149.27,
+   "settled": false
+  },
+  {
+   "run": 6,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 48.0,
+   "last_other": 47.49,
+   "settled": true
+  },
+  {
+   "run": 6,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 48.0,
+   "last_other": 47.44,
+   "settled": true
+  },
+  {
+   "run": 6,
+   "do": "attach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 47.99,
+   "last_other": 47.46,
+   "settled": true
+  },
+  {
+   "run": 6,
+   "do": "attach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 47.97,
+   "last_other": 47.46,
+   "settled": true
+  },
+  {
+   "run": 6,
+   "do": "attach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 1.08,
+   "last_other": 149.81,
+   "settled": false
+  },
+  {
+   "run": 6,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 52.33,
+   "last_other": 51.84,
+   "settled": true
+  },
+  {
+   "run": 6,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 103.15,
+   "last_other": 102.61,
+   "settled": true
+  },
+  {
+   "run": 6,
+   "do": "attach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 52.34,
+   "last_other": 103.14,
+   "settled": true
+  },
+  {
+   "run": 6,
+   "do": "attach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": null,
+   "last_other": 151.1,
+   "settled": false
+  },
+  {
+   "run": 6,
+   "do": "detach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 3.19,
+   "last_other": 145.01,
+   "settled": false
+  },
+  {
+   "run": 6,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 49.32,
+   "last_other": 48.57,
+   "settled": true
+  },
+  {
+   "run": 6,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 150.86,
+   "last_other": 150.32,
+   "settled": false
+  },
+  {
+   "run": 6,
+   "do": "detach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 49.59,
+   "last_other": 150.84,
+   "settled": false
+  },
+  {
+   "run": 6,
+   "do": "detach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 49.1,
+   "last_other": 150.84,
+   "settled": false
+  },
+  {
+   "run": 6,
+   "do": "detach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 2.64,
+   "last_other": 149.7,
+   "settled": false
+  },
+  {
+   "run": 6,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 53.86,
+   "last_other": 53.25,
+   "settled": true
+  },
+  {
+   "run": 6,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 53.79,
+   "last_other": 53.25,
+   "settled": true
+  },
+  {
+   "run": 6,
+   "do": "detach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 2.95,
+   "last_other": 2.41,
+   "settled": true
+  },
+  {
+   "run": 6,
+   "do": "detach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 0.42,
+   "last_other": 53.25,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "attach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 0.81,
+   "last_other": 151.11,
+   "settled": false
+  },
+  {
+   "run": 7,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 50.5,
+   "last_other": 50.01,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 50.5,
+   "last_other": 49.95,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "attach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 0.13,
+   "last_other": 101.27,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "attach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 50.48,
+   "last_other": 49.97,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "attach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 1.1,
+   "last_other": 149.04,
+   "settled": false
+  },
+  {
+   "run": 7,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 55.11,
+   "last_other": 54.62,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 55.12,
+   "last_other": 54.57,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "attach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 55.11,
+   "last_other": 54.58,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "attach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 55.11,
+   "last_other": 54.58,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "detach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 0.57,
+   "last_other": 147.25,
+   "settled": false
+  },
+  {
+   "run": 7,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 51.8,
+   "last_other": 51.01,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 102.33,
+   "last_other": 101.79,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "detach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 52.03,
+   "last_other": 51.55,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "detach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 0.84,
+   "last_other": 0.29,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "detach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 0.0,
+   "last_other": 150.63,
+   "settled": false
+  },
+  {
+   "run": 7,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 56.7,
+   "last_other": 56.09,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 56.63,
+   "last_other": 56.08,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "detach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 56.63,
+   "last_other": 56.09,
+   "settled": true
+  },
+  {
+   "run": 7,
+   "do": "detach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 56.62,
+   "last_other": 56.09,
+   "settled": true
+  },
+  {
+   "run": 8,
+   "do": "attach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 0.13,
+   "last_other": 148.09,
+   "settled": false
+  },
+  {
+   "run": 8,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 52.69,
+   "last_other": 52.19,
+   "settled": true
+  },
+  {
+   "run": 8,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 52.7,
+   "last_other": 52.14,
+   "settled": true
+  },
+  {
+   "run": 8,
+   "do": "attach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 103.65,
+   "last_other": 103.14,
+   "settled": true
+  },
+  {
+   "run": 8,
+   "do": "attach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 52.67,
+   "last_other": 52.16,
+   "settled": true
+  },
+  {
+   "run": 8,
+   "do": "attach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 2.62,
+   "last_other": 150.62,
+   "settled": false
+  },
+  {
+   "run": 8,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 58.1,
+   "last_other": 57.59,
+   "settled": true
+  },
+  {
+   "run": 8,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 58.1,
+   "last_other": 57.54,
+   "settled": true
+  },
+  {
+   "run": 8,
+   "do": "attach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 108.99,
+   "last_other": 108.46,
+   "settled": true
+  },
+  {
+   "run": 8,
+   "do": "attach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 58.08,
+   "last_other": 57.56,
+   "settled": true
+  },
+  {
+   "run": 8,
+   "do": "detach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 0.35,
+   "last_other": 147.94,
+   "settled": false
+  },
+  {
+   "run": 8,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 54.09,
+   "last_other": 53.44,
+   "settled": true
+  },
+  {
+   "run": 8,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 3.19,
+   "last_other": 2.65,
+   "settled": true
+  },
+  {
+   "run": 8,
+   "do": "detach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 53.99,
+   "last_other": 150.74,
+   "settled": false
+  },
+  {
+   "run": 8,
+   "do": "detach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 54.45,
+   "last_other": 53.97,
+   "settled": true
+  },
+  {
+   "run": 8,
+   "do": "detach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 2.08,
+   "last_other": 150.73,
+   "settled": false
+  },
+  {
+   "run": 8,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 59.66,
+   "last_other": 59.06,
+   "settled": true
+  },
+  {
+   "run": 8,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 8.76,
+   "last_other": 151.03,
+   "settled": false
+  },
+  {
+   "run": 8,
+   "do": "detach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 60.07,
+   "last_other": 59.58,
+   "settled": true
+  },
+  {
+   "run": 8,
+   "do": "detach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 59.61,
+   "last_other": 151.04,
+   "settled": false
+  },
+  {
+   "run": 9,
+   "do": "attach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 0.23,
+   "last_other": 141.13,
+   "settled": false
+  },
+  {
+   "run": 9,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 55.65,
+   "last_other": 55.14,
+   "settled": true
+  },
+  {
+   "run": 9,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 55.65,
+   "last_other": 55.1,
+   "settled": true
+  },
+  {
+   "run": 9,
+   "do": "attach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 0.02,
+   "last_other": 105.91,
+   "settled": true
+  },
+  {
+   "run": 9,
+   "do": "attach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 55.64,
+   "last_other": 55.11,
+   "settled": true
+  },
+  {
+   "run": 9,
+   "do": "attach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 0.12,
+   "last_other": 150.6,
+   "settled": false
+  },
+  {
+   "run": 9,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 10.37,
+   "last_other": 9.87,
+   "settled": true
+  },
+  {
+   "run": 9,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 0.31,
+   "last_other": 0,
+   "settled": true
+  },
+  {
+   "run": 9,
+   "do": "attach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 61.11,
+   "last_other": 60.62,
+   "settled": true
+  },
+  {
+   "run": 9,
+   "do": "attach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 0.32,
+   "last_other": 60.66,
+   "settled": true
+  },
+  {
+   "run": 9,
+   "do": "detach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 0.02,
+   "last_other": 146.88,
+   "settled": false
+  },
+  {
+   "run": 9,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 56.88,
+   "last_other": 56.27,
+   "settled": true
+  },
+  {
+   "run": 9,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 107.67,
+   "last_other": 107.12,
+   "settled": true
+  },
+  {
+   "run": 9,
+   "do": "detach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 57.28,
+   "last_other": 56.79,
+   "settled": true
+  },
+  {
+   "run": 9,
+   "do": "detach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 56.81,
+   "last_other": 56.26,
+   "settled": true
+  },
+  {
+   "run": 9,
+   "do": "detach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 2.48,
+   "last_other": 150.76,
+   "settled": false
+  },
+  {
+   "run": 9,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 11.8,
+   "last_other": 11.16,
+   "settled": true
+  },
+  {
+   "run": 9,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 11.73,
+   "last_other": 151.02,
+   "settled": false
+  },
+  {
+   "run": 9,
+   "do": "detach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 12.17,
+   "last_other": 11.71,
+   "settled": true
+  },
+  {
+   "run": 9,
+   "do": "detach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 11.71,
+   "last_other": 11.16,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "attach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 2.8,
+   "last_other": 145.66,
+   "settled": false
+  },
+  {
+   "run": 10,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 58.15,
+   "last_other": 57.65,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "attach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 58.15,
+   "last_other": 57.6,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "attach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 58.12,
+   "last_other": 57.62,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "attach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 58.13,
+   "last_other": 57.62,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "attach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 1.6,
+   "last_other": 149.01,
+   "settled": false
+  },
+  {
+   "run": 10,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 13.93,
+   "last_other": 13.45,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "attach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 0.36,
+   "last_other": 0,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "attach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 14.64,
+   "last_other": 64.94,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "attach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 13.92,
+   "last_other": 13.4,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "detach",
+   "node": "n1",
+   "what": "new s3",
+   "first": 0.0,
+   "last_other": 128.53,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ec2",
+   "first": 59.42,
+   "last_other": 58.82,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "detach",
+   "node": "n1",
+   "what": "old ecr",
+   "first": 59.38,
+   "last_other": 58.82,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "detach",
+   "node": "n1",
+   "what": "old s3",
+   "first": 8.66,
+   "last_other": 110.13,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "detach",
+   "node": "n1",
+   "what": "sdk s3",
+   "first": 59.37,
+   "last_other": 58.83,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "detach",
+   "node": "n2",
+   "what": "new s3",
+   "first": 0.23,
+   "last_other": 145.74,
+   "settled": false
+  },
+  {
+   "run": 10,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ec2",
+   "first": 15.98,
+   "last_other": 14.89,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "detach",
+   "node": "n2",
+   "what": "old ecr",
+   "first": 15.87,
+   "last_other": 14.88,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "detach",
+   "node": "n2",
+   "what": "old s3",
+   "first": 16.33,
+   "last_other": 15.84,
+   "settled": true
+  },
+  {
+   "run": 10,
+   "do": "detach",
+   "node": "n2",
+   "what": "sdk s3",
+   "first": 15.88,
+   "last_other": 150.82,
+   "settled": false
+  }
+ ],
+ "cut_curve": {
+  "attach new s3": [
+   [
+    0,
+    0.249
+   ],
+   [
+    10,
+    0.723
+   ],
+   [
+    20,
+    0.752
+   ],
+   [
+    30,
+    0.755
+   ],
+   [
+    40,
+    0.742
+   ],
+   [
+    50,
+    0.749
+   ],
+   [
+    60,
+    0.753
+   ],
+   [
+    70,
+    0.762
+   ],
+   [
+    80,
+    0.751
+   ],
+   [
+    90,
+    0.802
+   ],
+   [
+    100,
+    0.787
+   ],
+   [
+    110,
+    0.801
+   ],
+   [
+    120,
+    0.813
+   ],
+   [
+    130,
+    0.781
+   ],
+   [
+    140,
+    0.804
+   ],
+   [
+    150,
+    0.875
+   ]
+  ],
+  "attach old ec2": [
+   [
+    0,
+    0.0
+   ],
+   [
+    10,
+    0.079
+   ],
+   [
+    20,
+    0.102
+   ],
+   [
+    30,
+    0.17
+   ],
+   [
+    40,
+    0.452
+   ],
+   [
+    50,
+    0.796
+   ],
+   [
+    60,
+    0.949
+   ],
+   [
+    70,
+    0.952
+   ],
+   [
+    80,
+    0.949
+   ],
+   [
+    90,
+    0.897
+   ],
+   [
+    100,
+    0.9
+   ],
+   [
+    110,
+    0.9
+   ],
+   [
+    120,
+    0.9
+   ],
+   [
+    130,
+    0.902
+   ],
+   [
+    140,
+    0.977
+   ],
+   [
+    150,
+    1.0
+   ]
+  ],
+  "attach old ecr": [
+   [
+    0,
+    0.149
+   ],
+   [
+    10,
+    0.148
+   ],
+   [
+    20,
+    0.153
+   ],
+   [
+    30,
+    0.203
+   ],
+   [
+    40,
+    0.402
+   ],
+   [
+    50,
+    0.707
+   ],
+   [
+    60,
+    0.85
+   ],
+   [
+    70,
+    0.852
+   ],
+   [
+    80,
+    0.848
+   ],
+   [
+    90,
+    0.936
+   ],
+   [
+    100,
+    0.985
+   ],
+   [
+    110,
+    1.0
+   ],
+   [
+    120,
+    1.0
+   ],
+   [
+    130,
+    1.0
+   ],
+   [
+    140,
+    0.987
+   ],
+   [
+    150,
+    0.957
+   ]
+  ],
+  "attach old s3": [
+   [
+    0,
+    0.124
+   ],
+   [
+    10,
+    0.13
+   ],
+   [
+    20,
+    0.149
+   ],
+   [
+    30,
+    0.215
+   ],
+   [
+    40,
+    0.463
+   ],
+   [
+    50,
+    0.581
+   ],
+   [
+    60,
+    0.692
+   ],
+   [
+    70,
+    0.699
+   ],
+   [
+    80,
+    0.661
+   ],
+   [
+    90,
+    0.599
+   ],
+   [
+    100,
+    0.7
+   ],
+   [
+    110,
+    0.801
+   ],
+   [
+    120,
+    0.815
+   ],
+   [
+    130,
+    0.864
+   ],
+   [
+    140,
+    0.946
+   ],
+   [
+    150,
+    0.957
+   ]
+  ],
+  "attach sdk s3": [
+   [
+    0,
+    0.098
+   ],
+   [
+    10,
+    0.082
+   ],
+   [
+    20,
+    0.102
+   ],
+   [
+    30,
+    0.163
+   ],
+   [
+    40,
+    0.401
+   ],
+   [
+    50,
+    0.707
+   ],
+   [
+    60,
+    0.895
+   ],
+   [
+    70,
+    0.901
+   ],
+   [
+    80,
+    0.881
+   ],
+   [
+    90,
+    0.887
+   ],
+   [
+    100,
+    0.9
+   ],
+   [
+    110,
+    0.951
+   ],
+   [
+    120,
+    0.949
+   ],
+   [
+    130,
+    0.95
+   ],
+   [
+    140,
+    0.89
+   ],
+   [
+    150,
+    0.848
+   ]
+  ],
+  "detach new s3": [
+   [
+    0,
+    0.29
+   ],
+   [
+    10,
+    0.704
+   ],
+   [
+    20,
+    0.716
+   ],
+   [
+    30,
+    0.77
+   ],
+   [
+    40,
+    0.774
+   ],
+   [
+    50,
+    0.739
+   ],
+   [
+    60,
+    0.741
+   ],
+   [
+    70,
+    0.777
+   ],
+   [
+    80,
+    0.727
+   ],
+   [
+    90,
+    0.749
+   ],
+   [
+    100,
+    0.769
+   ],
+   [
+    110,
+    0.772
+   ],
+   [
+    120,
+    0.788
+   ],
+   [
+    130,
+    0.789
+   ],
+   [
+    140,
+    0.819
+   ],
+   [
+    150,
+    0.896
+   ]
+  ],
+  "detach old ec2": [
+   [
+    0,
+    0.0
+   ],
+   [
+    10,
+    0.064
+   ],
+   [
+    20,
+    0.101
+   ],
+   [
+    30,
+    0.127
+   ],
+   [
+    40,
+    0.395
+   ],
+   [
+    50,
+    0.701
+   ],
+   [
+    60,
+    0.903
+   ],
+   [
+    70,
+    0.898
+   ],
+   [
+    80,
+    0.904
+   ],
+   [
+    90,
+    0.951
+   ],
+   [
+    100,
+    0.992
+   ],
+   [
+    110,
+    1.0
+   ],
+   [
+    120,
+    1.0
+   ],
+   [
+    130,
+    1.0
+   ],
+   [
+    140,
+    1.0
+   ],
+   [
+    150,
+    1.0
+   ]
+  ],
+  "detach old ecr": [
+   [
+    0,
+    0.093
+   ],
+   [
+    10,
+    0.219
+   ],
+   [
+    20,
+    0.244
+   ],
+   [
+    30,
+    0.292
+   ],
+   [
+    40,
+    0.532
+   ],
+   [
+    50,
+    0.703
+   ],
+   [
+    60,
+    0.796
+   ],
+   [
+    70,
+    0.805
+   ],
+   [
+    80,
+    0.792
+   ],
+   [
+    90,
+    0.787
+   ],
+   [
+    100,
+    0.856
+   ],
+   [
+    110,
+    0.819
+   ],
+   [
+    120,
+    0.799
+   ],
+   [
+    130,
+    0.793
+   ],
+   [
+    140,
+    0.801
+   ],
+   [
+    150,
+    0.8
+   ]
+  ],
+  "detach old s3": [
+   [
+    0,
+    0.096
+   ],
+   [
+    10,
+    0.209
+   ],
+   [
+    20,
+    0.248
+   ],
+   [
+    30,
+    0.289
+   ],
+   [
+    40,
+    0.579
+   ],
+   [
+    50,
+    0.854
+   ],
+   [
+    60,
+    1.0
+   ],
+   [
+    70,
+    1.0
+   ],
+   [
+    80,
+    0.997
+   ],
+   [
+    90,
+    0.946
+   ],
+   [
+    100,
+    0.821
+   ],
+   [
+    110,
+    0.798
+   ],
+   [
+    120,
+    0.802
+   ],
+   [
+    130,
+    0.797
+   ],
+   [
+    140,
+    0.84
+   ],
+   [
+    150,
+    0.867
+   ]
+  ],
+  "detach sdk s3": [
+   [
+    0,
+    0.159
+   ],
+   [
+    10,
+    0.214
+   ],
+   [
+    20,
+    0.249
+   ],
+   [
+    30,
+    0.273
+   ],
+   [
+    40,
+    0.419
+   ],
+   [
+    50,
+    0.655
+   ],
+   [
+    60,
+    0.849
+   ],
+   [
+    70,
+    0.85
+   ],
+   [
+    80,
+    0.865
+   ],
+   [
+    90,
+    0.954
+   ],
+   [
+    100,
+    0.997
+   ],
+   [
+    110,
+    0.939
+   ],
+   [
+    120,
+    0.898
+   ],
+   [
+    130,
+    0.898
+   ],
+   [
+    140,
+    0.852
+   ],
+   [
+    150,
+    0.822
+   ]
+  ]
+ },
+ "cut_60s": {
+  "attach new s3": {
+   "n": 20,
+   "unsettled": 19,
+   "first": {
+    "n": 20,
+    "median": 1.77,
+    "min": 0.01,
+    "max": 9.26
+   },
+   "last_other": {
+    "n": 20,
+    "median": 58.6,
+    "min": 46.02,
+    "max": 60.98
+   }
+  },
+  "attach old ec2": {
+   "n": 20,
+   "unsettled": 4,
+   "first": {
+    "n": 20,
+    "median": 35.19,
+    "min": 12.54,
+    "max": 56.56
+   },
+   "last_other": {
+    "n": 20,
+    "median": 34.71,
+    "min": 12.09,
+    "max": 56.07
+   }
+  },
+  "attach old ecr": {
+   "n": 20,
+   "unsettled": 5,
+   "first": {
+    "n": 19,
+    "median": 34.9,
+    "min": 0.29,
+    "max": 56.09
+   },
+   "last_other": {
+    "n": 20,
+    "median": 35.22,
+    "min": 11.99,
+    "max": 60.88
+   }
+  },
+  "attach old s3": {
+   "n": 20,
+   "unsettled": 7,
+   "first": {
+    "n": 19,
+    "median": 34.92,
+    "min": 0.1,
+    "max": 56.56
+   },
+   "last_other": {
+    "n": 20,
+    "median": 39.0,
+    "min": 0,
+    "max": 60.84
+   }
+  },
+  "attach sdk s3": {
+   "n": 20,
+   "unsettled": 5,
+   "first": {
+    "n": 18,
+    "median": 25.82,
+    "min": 0.17,
+    "max": 53.99
+   },
+   "last_other": {
+    "n": 20,
+    "median": 33.55,
+    "min": 5.1,
+    "max": 60.84
+   }
+  },
+  "detach new s3": {
+   "n": 20,
+   "unsettled": 18,
+   "first": {
+    "n": 20,
+    "median": 0.84,
+    "min": 0.2,
+    "max": 9.36
+   },
+   "last_other": {
+    "n": 20,
+    "median": 59.28,
+    "min": 0,
+    "max": 61.1
+   }
+  },
+  "detach old ec2": {
+   "n": 20,
+   "unsettled": 4,
+   "first": {
+    "n": 20,
+    "median": 34.9,
+    "min": 12.15,
+    "max": 56.28
+   },
+   "last_other": {
+    "n": 20,
+    "median": 34.26,
+    "min": 11.45,
+    "max": 55.65
+   }
+  },
+  "detach old ecr": {
+   "n": 20,
+   "unsettled": 6,
+   "first": {
+    "n": 18,
+    "median": 34.83,
+    "min": 0.27,
+    "max": 56.2
+   },
+   "last_other": {
+    "n": 20,
+    "median": 35.15,
+    "min": 0,
+    "max": 60.92
+   }
+  },
+  "detach old s3": {
+   "n": 20,
+   "unsettled": 7,
+   "first": {
+    "n": 17,
+    "median": 32.69,
+    "min": 0.2,
+    "max": 56.21
+   },
+   "last_other": {
+    "n": 20,
+    "median": 38.65,
+    "min": 0,
+    "max": 61.11
+   }
+  },
+  "detach sdk s3": {
+   "n": 20,
+   "unsettled": 5,
+   "first": {
+    "n": 19,
+    "median": 32.62,
+    "min": 0.14,
+    "max": 56.2
+   },
+   "last_other": {
+    "n": 20,
+    "median": 32.11,
+    "min": 0,
+    "max": 60.78
+   }
+  }
+ },
+ "impact_actions": [
+  {
+   "do": "attach",
+   "min": 0.0
+  },
+  {
+   "do": "fill",
+   "min": 1.5
+  },
+  {
+   "do": "swap",
+   "min": 10.6
+  },
+  {
+   "do": "reboot",
+   "min": 10.6
+  },
+  {
+   "do": "new-node",
+   "min": 10.6
+  },
+  {
+   "do": "fill-down",
+   "min": 15.0
+  },
+  {
+   "do": "restart-n3",
+   "min": 45.2
+  },
+  {
+   "do": "end",
+   "min": 262.9
+  }
+ ],
+ "tail": {
+  "n1 new s3": {
+   "last_ok": 580.4,
+   "denied": [
+    [
+     0,
+     0.621
+    ],
+    [
+     30,
+     0.881
+    ],
+    [
+     60,
+     0.915
+    ],
+    [
+     90,
+     0.93
+    ],
+    [
+     120,
+     0.9
+    ],
+    [
+     150,
+     0.915
+    ],
+    [
+     180,
+     0.982
+    ],
+    [
+     210,
+     0.949
+    ],
+    [
+     240,
+     0.917
+    ],
+    [
+     270,
+     0.964
+    ],
+    [
+     300,
+     0.966
+    ],
+    [
+     330,
+     0.932
+    ],
+    [
+     360,
+     0.966
+    ],
+    [
+     390,
+     1.0
+    ],
+    [
+     420,
+     0.949
+    ],
+    [
+     450,
+     0.948
+    ],
+    [
+     480,
+     1.0
+    ],
+    [
+     510,
+     0.983
+    ],
+    [
+     540,
+     0.948
+    ],
+    [
+     570,
+     0.983
+    ],
+    [
+     600,
+     1.0
+    ],
+    [
+     630,
+     1.0
+    ],
+    [
+     660,
+     1.0
+    ],
+    [
+     690,
+     1.0
+    ],
+    [
+     720,
+     1.0
+    ],
+    [
+     750,
+     1.0
+    ],
+    [
+     780,
+     1.0
+    ],
+    [
+     810,
+     1.0
+    ],
+    [
+     840,
+     1.0
+    ],
+    [
+     870,
+     1.0
+    ]
+   ]
+  },
+  "n1 old ec2": {
+   "last_ok": 21.2,
+   "denied": [
+    [
+     0,
+     0.288
+    ],
+    [
+     30,
+     1.0
+    ],
+    [
+     60,
+     1.0
+    ],
+    [
+     90,
+     1.0
+    ],
+    [
+     120,
+     1.0
+    ],
+    [
+     150,
+     1.0
+    ],
+    [
+     180,
+     1.0
+    ],
+    [
+     210,
+     1.0
+    ],
+    [
+     240,
+     1.0
+    ],
+    [
+     270,
+     1.0
+    ],
+    [
+     300,
+     1.0
+    ],
+    [
+     330,
+     1.0
+    ],
+    [
+     360,
+     1.0
+    ],
+    [
+     390,
+     1.0
+    ],
+    [
+     420,
+     1.0
+    ],
+    [
+     450,
+     1.0
+    ],
+    [
+     480,
+     1.0
+    ],
+    [
+     510,
+     1.0
+    ],
+    [
+     540,
+     1.0
+    ],
+    [
+     570,
+     1.0
+    ],
+    [
+     600,
+     1.0
+    ],
+    [
+     630,
+     1.0
+    ],
+    [
+     660,
+     1.0
+    ],
+    [
+     690,
+     1.0
+    ],
+    [
+     720,
+     1.0
+    ],
+    [
+     750,
+     1.0
+    ],
+    [
+     780,
+     1.0
+    ],
+    [
+     810,
+     1.0
+    ],
+    [
+     840,
+     1.0
+    ],
+    [
+     870,
+     1.0
+    ]
+   ]
+  },
+  "n1 old ecr": {
+   "last_ok": 276.8,
+   "denied": [
+    [
+     0,
+     0.288
+    ],
+    [
+     30,
+     1.0
+    ],
+    [
+     60,
+     1.0
+    ],
+    [
+     90,
+     1.0
+    ],
+    [
+     120,
+     1.0
+    ],
+    [
+     150,
+     1.0
+    ],
+    [
+     180,
+     1.0
+    ],
+    [
+     210,
+     1.0
+    ],
+    [
+     240,
+     1.0
+    ],
+    [
+     270,
+     0.983
+    ],
+    [
+     300,
+     1.0
+    ],
+    [
+     330,
+     1.0
+    ],
+    [
+     360,
+     1.0
+    ],
+    [
+     390,
+     1.0
+    ],
+    [
+     420,
+     1.0
+    ],
+    [
+     450,
+     1.0
+    ],
+    [
+     480,
+     1.0
+    ],
+    [
+     510,
+     1.0
+    ],
+    [
+     540,
+     1.0
+    ],
+    [
+     570,
+     1.0
+    ],
+    [
+     600,
+     1.0
+    ],
+    [
+     630,
+     1.0
+    ],
+    [
+     660,
+     1.0
+    ],
+    [
+     690,
+     1.0
+    ],
+    [
+     720,
+     1.0
+    ],
+    [
+     750,
+     1.0
+    ],
+    [
+     780,
+     1.0
+    ],
+    [
+     810,
+     1.0
+    ],
+    [
+     840,
+     1.0
+    ],
+    [
+     870,
+     1.0
+    ]
+   ]
+  },
+  "n1 old s3": {
+   "last_ok": 225.6,
+   "denied": [
+    [
+     0,
+     0.288
+    ],
+    [
+     30,
+     1.0
+    ],
+    [
+     60,
+     1.0
+    ],
+    [
+     90,
+     1.0
+    ],
+    [
+     120,
+     1.0
+    ],
+    [
+     150,
+     0.814
+    ],
+    [
+     180,
+     0.0
+    ],
+    [
+     210,
+     0.475
+    ],
+    [
+     240,
+     1.0
+    ],
+    [
+     270,
+     1.0
+    ],
+    [
+     300,
+     1.0
+    ],
+    [
+     330,
+     1.0
+    ],
+    [
+     360,
+     1.0
+    ],
+    [
+     390,
+     1.0
+    ],
+    [
+     420,
+     1.0
+    ],
+    [
+     450,
+     1.0
+    ],
+    [
+     480,
+     1.0
+    ],
+    [
+     510,
+     1.0
+    ],
+    [
+     540,
+     1.0
+    ],
+    [
+     570,
+     1.0
+    ],
+    [
+     600,
+     1.0
+    ],
+    [
+     630,
+     1.0
+    ],
+    [
+     660,
+     1.0
+    ],
+    [
+     690,
+     1.0
+    ],
+    [
+     720,
+     1.0
+    ],
+    [
+     750,
+     1.0
+    ],
+    [
+     780,
+     1.0
+    ],
+    [
+     810,
+     1.0
+    ],
+    [
+     840,
+     1.0
+    ],
+    [
+     870,
+     1.0
+    ]
+   ]
+  },
+  "n1 sdk s3": {
+   "last_ok": 310.2,
+   "denied": [
+    [
+     0,
+     0.288
+    ],
+    [
+     30,
+     1.0
+    ],
+    [
+     60,
+     1.0
+    ],
+    [
+     90,
+     1.0
+    ],
+    [
+     120,
+     1.0
+    ],
+    [
+     150,
+     1.0
+    ],
+    [
+     180,
+     1.0
+    ],
+    [
+     210,
+     1.0
+    ],
+    [
+     240,
+     1.0
+    ],
+    [
+     270,
+     0.203
+    ],
+    [
+     300,
+     0.661
+    ],
+    [
+     330,
+     1.0
+    ],
+    [
+     360,
+     1.0
+    ],
+    [
+     390,
+     1.0
+    ],
+    [
+     420,
+     1.0
+    ],
+    [
+     450,
+     1.0
+    ],
+    [
+     480,
+     1.0
+    ],
+    [
+     510,
+     1.0
+    ],
+    [
+     540,
+     1.0
+    ],
+    [
+     570,
+     1.0
+    ],
+    [
+     600,
+     1.0
+    ],
+    [
+     630,
+     1.0
+    ],
+    [
+     660,
+     1.0
+    ],
+    [
+     690,
+     1.0
+    ],
+    [
+     720,
+     1.0
+    ],
+    [
+     750,
+     1.0
+    ],
+    [
+     780,
+     1.0
+    ],
+    [
+     810,
+     1.0
+    ],
+    [
+     840,
+     1.0
+    ],
+    [
+     870,
+     1.0
+    ]
+   ]
+  },
+  "n2 new s3": {
+   "last_ok": 39.9,
+   "denied": [
+    [
+     0,
+     0.559
+    ],
+    [
+     30,
+     0.812
+    ]
+   ]
+  },
+  "n2 old ec2": {
+   "last_ok": 21.8,
+   "denied": [
+    [
+     0,
+     0.267
+    ],
+    [
+     30,
+     1.0
+    ],
+    [
+     60,
+     1.0
+    ],
+    [
+     90,
+     1.0
+    ],
+    [
+     120,
+     1.0
+    ],
+    [
+     150,
+     1.0
+    ],
+    [
+     180,
+     1.0
+    ],
+    [
+     210,
+     1.0
+    ],
+    [
+     240,
+     1.0
+    ],
+    [
+     270,
+     1.0
+    ],
+    [
+     300,
+     1.0
+    ],
+    [
+     330,
+     1.0
+    ],
+    [
+     360,
+     1.0
+    ],
+    [
+     390,
+     1.0
+    ],
+    [
+     420,
+     1.0
+    ],
+    [
+     450,
+     1.0
+    ],
+    [
+     480,
+     1.0
+    ],
+    [
+     510,
+     1.0
+    ],
+    [
+     540,
+     1.0
+    ],
+    [
+     570,
+     1.0
+    ],
+    [
+     600,
+     1.0
+    ],
+    [
+     630,
+     1.0
+    ],
+    [
+     660,
+     1.0
+    ],
+    [
+     690,
+     1.0
+    ],
+    [
+     720,
+     1.0
+    ],
+    [
+     750,
+     1.0
+    ],
+    [
+     780,
+     1.0
+    ],
+    [
+     810,
+     1.0
+    ],
+    [
+     840,
+     1.0
+    ],
+    [
+     870,
+     1.0
+    ]
+   ]
+  },
+  "n2 old ecr": {
+   "last_ok": 21.8,
+   "denied": [
+    [
+     0,
+     0.271
+    ],
+    [
+     30,
+     1.0
+    ],
+    [
+     60,
+     1.0
+    ],
+    [
+     90,
+     1.0
+    ],
+    [
+     120,
+     1.0
+    ],
+    [
+     150,
+     1.0
+    ],
+    [
+     180,
+     1.0
+    ],
+    [
+     210,
+     1.0
+    ],
+    [
+     240,
+     1.0
+    ],
+    [
+     270,
+     1.0
+    ],
+    [
+     300,
+     1.0
+    ],
+    [
+     330,
+     1.0
+    ],
+    [
+     360,
+     1.0
+    ],
+    [
+     390,
+     1.0
+    ],
+    [
+     420,
+     1.0
+    ],
+    [
+     450,
+     1.0
+    ],
+    [
+     480,
+     1.0
+    ],
+    [
+     510,
+     1.0
+    ],
+    [
+     540,
+     1.0
+    ],
+    [
+     570,
+     1.0
+    ],
+    [
+     600,
+     1.0
+    ],
+    [
+     630,
+     1.0
+    ],
+    [
+     660,
+     1.0
+    ],
+    [
+     690,
+     1.0
+    ],
+    [
+     720,
+     1.0
+    ],
+    [
+     750,
+     1.0
+    ],
+    [
+     780,
+     1.0
+    ],
+    [
+     810,
+     1.0
+    ],
+    [
+     840,
+     1.0
+    ],
+    [
+     870,
+     1.0
+    ]
+   ]
+  },
+  "n2 old s3": {
+   "last_ok": 174.9,
+   "denied": [
+    [
+     0,
+     0.271
+    ],
+    [
+     30,
+     1.0
+    ],
+    [
+     60,
+     0.983
+    ],
+    [
+     90,
+     1.0
+    ],
+    [
+     120,
+     0.136
+    ],
+    [
+     150,
+     0.169
+    ],
+    [
+     180,
+     1.0
+    ],
+    [
+     210,
+     1.0
+    ],
+    [
+     240,
+     1.0
+    ],
+    [
+     270,
+     1.0
+    ],
+    [
+     300,
+     1.0
+    ],
+    [
+     330,
+     1.0
+    ],
+    [
+     360,
+     1.0
+    ],
+    [
+     390,
+     1.0
+    ],
+    [
+     420,
+     1.0
+    ],
+    [
+     450,
+     1.0
+    ],
+    [
+     480,
+     1.0
+    ],
+    [
+     510,
+     1.0
+    ],
+    [
+     540,
+     1.0
+    ],
+    [
+     570,
+     1.0
+    ],
+    [
+     600,
+     1.0
+    ],
+    [
+     630,
+     1.0
+    ],
+    [
+     660,
+     1.0
+    ],
+    [
+     690,
+     1.0
+    ],
+    [
+     720,
+     1.0
+    ],
+    [
+     750,
+     1.0
+    ],
+    [
+     780,
+     1.0
+    ],
+    [
+     810,
+     1.0
+    ],
+    [
+     840,
+     1.0
+    ],
+    [
+     870,
+     1.0
+    ]
+   ]
+  },
+  "n2 sdk s3": {
+   "last_ok": 378.8,
+   "denied": [
+    [
+     0,
+     0.0
+    ],
+    [
+     30,
+     0.0
+    ],
+    [
+     60,
+     0.576
+    ],
+    [
+     90,
+     1.0
+    ],
+    [
+     120,
+     1.0
+    ],
+    [
+     150,
+     1.0
+    ],
+    [
+     180,
+     1.0
+    ],
+    [
+     210,
+     1.0
+    ],
+    [
+     240,
+     1.0
+    ],
+    [
+     270,
+     1.0
+    ],
+    [
+     300,
+     1.0
+    ],
+    [
+     330,
+     1.0
+    ],
+    [
+     360,
+     0.983
+    ],
+    [
+     390,
+     1.0
+    ],
+    [
+     420,
+     1.0
+    ],
+    [
+     450,
+     1.0
+    ],
+    [
+     480,
+     1.0
+    ],
+    [
+     510,
+     1.0
+    ],
+    [
+     540,
+     1.0
+    ],
+    [
+     570,
+     1.0
+    ],
+    [
+     600,
+     1.0
+    ],
+    [
+     630,
+     1.0
+    ],
+    [
+     660,
+     1.0
+    ],
+    [
+     690,
+     1.0
+    ],
+    [
+     720,
+     1.0
+    ],
+    [
+     750,
+     1.0
+    ],
+    [
+     780,
+     1.0
+    ],
+    [
+     810,
+     1.0
+    ],
+    [
+     840,
+     1.0
+    ],
+    [
+     870,
+     1.0
+    ]
+   ]
+  }
+ },
+ "impact": [
+  {
+   "node": "n1",
+   "arm": "wait",
+   "kind": "eks-image",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 104,
+   "not_judged": 0,
+   "bad": 101,
+   "first_bad": 1.7,
+   "last_bad": 254.4,
+   "ok_from": 258.4,
+   "what": {
+    "ok": 3,
+    "ErrImagePull 403": 101
+   }
+  },
+  {
+   "node": "n1",
+   "arm": "wait",
+   "kind": "irsa",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 104,
+   "not_judged": 0,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 0.1,
+   "what": {
+    "ok": 104
+   }
+  },
+  {
+   "node": "n1",
+   "arm": "wait",
+   "kind": "own-image",
+   "before": [],
+   "n_after": 104,
+   "not_judged": 0,
+   "bad": 102,
+   "first_bad": 3.2,
+   "last_bad": 262.4,
+   "ok_from": null,
+   "what": {
+    "ok": 2,
+    "ErrImagePull 403": 102
+   }
+  },
+  {
+   "node": "n1",
+   "arm": "wait",
+   "kind": "podid",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 104,
+   "not_judged": 0,
+   "bad": 39,
+   "first_bad": 1.8,
+   "last_bad": 58.9,
+   "ok_from": 60.3,
+   "what": {
+    "ok": 65,
+    "CredentialRetrievalError": 39
+   }
+  },
+  {
+   "node": "n1",
+   "arm": "wait",
+   "kind": "ready",
+   "before": [
+    "True",
+    "True"
+   ],
+   "n_after": 103,
+   "not_judged": 0,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 0.3,
+   "what": {
+    "True": 103
+   }
+  },
+  {
+   "node": "n2",
+   "arm": "wait",
+   "kind": "eks-image",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 62,
+   "not_judged": 41,
+   "bad": 60,
+   "first_bad": 16.7,
+   "last_bad": 254.4,
+   "ok_from": 258.4,
+   "what": {
+    "ok": 2,
+    "ErrImagePull 403": 60
+   }
+  },
+  {
+   "node": "n2",
+   "arm": "wait",
+   "kind": "fill",
+   "before": [],
+   "n_after": 102,
+   "not_judged": 0,
+   "bad": 13,
+   "first_bad": 2.6,
+   "last_bad": 20.6,
+   "ok_from": 22.1,
+   "what": {
+    "8/11": 9,
+    "8/9": 4,
+    "9/9": 89
+   }
+  },
+  {
+   "node": "n2",
+   "arm": "wait",
+   "kind": "irsa",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 51,
+   "not_judged": 53,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 0.1,
+   "what": {
+    "ok": 51
+   }
+  },
+  {
+   "node": "n2",
+   "arm": "wait",
+   "kind": "own-image",
+   "before": [],
+   "n_after": 69,
+   "not_judged": 35,
+   "bad": 68,
+   "first_bad": 15.2,
+   "last_bad": 262.4,
+   "ok_from": null,
+   "what": {
+    "ok": 1,
+    "ErrImagePull 403": 68
+   }
+  },
+  {
+   "node": "n2",
+   "arm": "wait",
+   "kind": "podid",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 66,
+   "not_judged": 38,
+   "bad": 13,
+   "first_bad": 19.9,
+   "last_bad": 57.4,
+   "ok_from": 60.3,
+   "what": {
+    "ok": 53,
+    "CredentialRetrievalError": 13
+   }
+  },
+  {
+   "node": "n2",
+   "arm": "wait",
+   "kind": "ready",
+   "before": [
+    "True",
+    "True"
+   ],
+   "n_after": 103,
+   "not_judged": 0,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 0.3,
+   "what": {
+    "True": 103
+   }
+  },
+  {
+   "node": "n3",
+   "arm": "swap",
+   "kind": "eks-image",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 104,
+   "not_judged": 0,
+   "bad": 100,
+   "first_bad": 3.2,
+   "last_bad": 254.4,
+   "ok_from": 258.4,
+   "what": {
+    "ok": 4,
+    "ErrImagePull 403": 100
+   }
+  },
+  {
+   "node": "n3",
+   "arm": "swap",
+   "kind": "irsa",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 104,
+   "not_judged": 0,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 0.2,
+   "what": {
+    "ok": 104
+   }
+  },
+  {
+   "node": "n3",
+   "arm": "swap",
+   "kind": "own-image",
+   "before": [],
+   "n_after": 104,
+   "not_judged": 0,
+   "bad": 103,
+   "first_bad": 1.7,
+   "last_bad": 262.4,
+   "ok_from": null,
+   "what": {
+    "ok": 1,
+    "ErrImagePull 403": 103
+   }
+  },
+  {
+   "node": "n3",
+   "arm": "swap",
+   "kind": "podid",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 104,
+   "not_judged": 0,
+   "bad": 102,
+   "first_bad": 1.8,
+   "last_bad": 258.5,
+   "ok_from": 262.4,
+   "what": {
+    "ok": 2,
+    "CredentialRetrievalError": 102
+   }
+  },
+  {
+   "node": "n3",
+   "arm": "swap",
+   "kind": "ready",
+   "before": [
+    "True",
+    "True"
+   ],
+   "n_after": 103,
+   "not_judged": 0,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 0.3,
+   "what": {
+    "True": 103
+   }
+  },
+  {
+   "node": "n4",
+   "arm": "swap",
+   "kind": "eks-image",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 95,
+   "not_judged": 9,
+   "bad": 92,
+   "first_bad": 15.2,
+   "last_bad": 254.3,
+   "ok_from": 258.4,
+   "what": {
+    "ok": 3,
+    "ErrImagePull 403": 92
+   }
+  },
+  {
+   "node": "n4",
+   "arm": "swap",
+   "kind": "fill",
+   "before": [],
+   "n_after": 102,
+   "not_judged": 0,
+   "bad": 14,
+   "first_bad": 2.6,
+   "last_bad": 22.1,
+   "ok_from": 23.6,
+   "what": {
+    "7/11": 9,
+    "7/8": 5,
+    "8/8": 88
+   }
+  },
+  {
+   "node": "n4",
+   "arm": "swap",
+   "kind": "irsa",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 91,
+   "not_judged": 13,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 0.2,
+   "what": {
+    "ok": 91
+   }
+  },
+  {
+   "node": "n4",
+   "arm": "swap",
+   "kind": "own-image",
+   "before": [],
+   "n_after": 95,
+   "not_judged": 9,
+   "bad": 94,
+   "first_bad": 15.2,
+   "last_bad": 262.4,
+   "ok_from": null,
+   "what": {
+    "ok": 1,
+    "ErrImagePull 403": 94
+   }
+  },
+  {
+   "node": "n4",
+   "arm": "swap",
+   "kind": "podid",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 90,
+   "not_judged": 14,
+   "bad": 28,
+   "first_bad": 15.4,
+   "last_bad": 59.0,
+   "ok_from": 60.4,
+   "what": {
+    "ok": 62,
+    "CredentialRetrievalError": 28
+   }
+  },
+  {
+   "node": "n4",
+   "arm": "swap",
+   "kind": "ready",
+   "before": [
+    "True",
+    "True"
+   ],
+   "n_after": 103,
+   "not_judged": 0,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 0.3,
+   "what": {
+    "True": 103
+   }
+  },
+  {
+   "node": "n5",
+   "arm": "reboot",
+   "kind": "eks-image",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 104,
+   "not_judged": 0,
+   "bad": 7,
+   "first_bad": 0.2,
+   "last_bad": 9.2,
+   "ok_from": 11.4,
+   "what": {
+    "ErrImagePull 403": 7,
+    "ok": 97
+   }
+  },
+  {
+   "node": "n5",
+   "arm": "reboot",
+   "kind": "irsa",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 104,
+   "not_judged": 0,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 0.2,
+   "what": {
+    "ok": 104
+   }
+  },
+  {
+   "node": "n5",
+   "arm": "reboot",
+   "kind": "own-image",
+   "before": [],
+   "n_after": 104,
+   "not_judged": 0,
+   "bad": 1,
+   "first_bad": 0.2,
+   "last_bad": 0.2,
+   "ok_from": 1.7,
+   "what": {
+    "ErrImagePull": 1,
+    "ok": 103
+   }
+  },
+  {
+   "node": "n5",
+   "arm": "reboot",
+   "kind": "podid",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 104,
+   "not_judged": 0,
+   "bad": 7,
+   "first_bad": 0.3,
+   "last_bad": 9.4,
+   "ok_from": 11.5,
+   "what": {
+    "CredentialRetrievalError": 7,
+    "ok": 97
+   }
+  },
+  {
+   "node": "n5",
+   "arm": "reboot",
+   "kind": "ready",
+   "before": [
+    "True",
+    "True"
+   ],
+   "n_after": 103,
+   "not_judged": 0,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 0.3,
+   "what": {
+    "True": 103
+   }
+  },
+  {
+   "node": "n6",
+   "arm": "reboot",
+   "kind": "eks-image",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 103,
+   "not_judged": 1,
+   "bad": 5,
+   "first_bad": 3.3,
+   "last_bad": 9.3,
+   "ok_from": 11.2,
+   "what": {
+    "ok": 98,
+    "ErrImagePull 403": 5
+   }
+  },
+  {
+   "node": "n6",
+   "arm": "reboot",
+   "kind": "fill",
+   "before": [],
+   "n_after": 102,
+   "not_judged": 0,
+   "bad": 7,
+   "first_bad": 2.6,
+   "last_bad": 11.6,
+   "ok_from": 13.0,
+   "what": {
+    "9/11": 6,
+    "10/22": 1,
+    "11/22": 95
+   }
+  },
+  {
+   "node": "n6",
+   "arm": "reboot",
+   "kind": "irsa",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 23,
+   "not_judged": 80,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 0.2,
+   "what": {
+    "ok": 23
+   }
+  },
+  {
+   "node": "n6",
+   "arm": "reboot",
+   "kind": "own-image",
+   "before": [],
+   "n_after": 94,
+   "not_judged": 9,
+   "bad": 1,
+   "first_bad": 1.8,
+   "last_bad": 1.8,
+   "ok_from": 11.2,
+   "what": {
+    "ok": 93,
+    "ErrImagePull 403": 1
+   }
+  },
+  {
+   "node": "n6",
+   "arm": "reboot",
+   "kind": "podid",
+   "before": [
+    "ok",
+    "ok"
+   ],
+   "n_after": 10,
+   "not_judged": 94,
+   "bad": 1,
+   "first_bad": 3.5,
+   "last_bad": 3.5,
+   "ok_from": 11.3,
+   "what": {
+    "ok": 9,
+    "CredentialRetrievalError": 1
+   }
+  },
+  {
+   "node": "n6",
+   "arm": "reboot",
+   "kind": "ready",
+   "before": [
+    "True",
+    "True"
+   ],
+   "n_after": 103,
+   "not_judged": 0,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 0.3,
+   "what": {
+    "True": 103
+   }
+  },
+  {
+   "node": "n7",
+   "arm": "new-node",
+   "kind": "eks-image",
+   "before": [],
+   "n_after": 96,
+   "not_judged": 0,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 12.5,
+   "what": {
+    "ok": 96
+   }
+  },
+  {
+   "node": "n7",
+   "arm": "new-node",
+   "kind": "irsa",
+   "before": [],
+   "n_after": 96,
+   "not_judged": 0,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 12.7,
+   "what": {
+    "ok": 96
+   }
+  },
+  {
+   "node": "n7",
+   "arm": "new-node",
+   "kind": "own-image",
+   "before": [],
+   "n_after": 96,
+   "not_judged": 0,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 12.5,
+   "what": {
+    "ok": 96
+   }
+  },
+  {
+   "node": "n7",
+   "arm": "new-node",
+   "kind": "podid",
+   "before": [],
+   "n_after": 96,
+   "not_judged": 0,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 12.7,
+   "what": {
+    "ok": 96
+   }
+  },
+  {
+   "node": "n7",
+   "arm": "new-node",
+   "kind": "ready",
+   "before": [],
+   "n_after": 96,
+   "not_judged": 0,
+   "bad": 0,
+   "first_bad": null,
+   "last_bad": null,
+   "ok_from": 11.5,
+   "what": {
+    "True": 96
+   }
+  }
+ ],
+ "long": [
+  {
+   "node": "n1",
+   "kind": "new",
+   "first_bad": 0.2,
+   "last_bad": 54.2,
+   "ok_from": 54.4,
+   "end": 262.7,
+   "last": "ok",
+   "issued": [
+    {
+     "issued": -6.6,
+     "expires": 376.8
+    },
+    {
+     "issued": 54.5,
+     "expires": 423.9
+    },
+    {
+     "issued": 111.3,
+     "expires": 474.1
+    },
+    {
+     "issued": 167.5,
+     "expires": 528.4
+    },
+    {
+     "issued": 226.1,
+     "expires": 595.3
+    }
+   ]
+  },
+  {
+   "node": "n1",
+   "kind": "old",
+   "first_bad": 0.2,
+   "last_bad": 262.7,
+   "ok_from": null,
+   "end": 262.7,
+   "last": "AccessDenied",
+   "issued": []
+  },
+  {
+   "node": "n1",
+   "kind": "sdk",
+   "first_bad": 0.2,
+   "last_bad": 262.7,
+   "ok_from": null,
+   "end": 262.7,
+   "last": "AccessDenied",
+   "issued": []
+  },
+  {
+   "node": "n2",
+   "kind": "new",
+   "first_bad": 0.2,
+   "last_bad": 0.7,
+   "ok_from": 0.9,
+   "end": 262.7,
+   "last": "ok",
+   "issued": [
+    {
+     "issued": -60.1,
+     "expires": 305.9
+    },
+    {
+     "issued": 1.4,
+     "expires": 381.7
+    },
+    {
+     "issued": 60.5,
+     "expires": 430.7
+    },
+    {
+     "issued": 120.5,
+     "expires": 486.1
+    },
+    {
+     "issued": 177.3,
+     "expires": 560.3
+    },
+    {
+     "issued": 237.3,
+     "expires": 622.4
+    }
+   ]
+  },
+  {
+   "node": "n2",
+   "kind": "old",
+   "first_bad": 0.4,
+   "last_bad": 262.7,
+   "ok_from": null,
+   "end": 262.7,
+   "last": "AccessDenied",
+   "issued": []
+  },
+  {
+   "node": "n2",
+   "kind": "sdk",
+   "first_bad": 0.2,
+   "last_bad": 262.7,
+   "ok_from": null,
+   "end": 262.7,
+   "last": "AccessDenied",
+   "issued": []
+  },
+  {
+   "node": "n3",
+   "kind": "new",
+   "first_bad": 0.3,
+   "last_bad": 1.6,
+   "ok_from": 1.8,
+   "end": 262.8,
+   "last": "ok",
+   "issued": [
+    {
+     "issued": -63.2,
+     "expires": 325.1
+    },
+    {
+     "issued": 0.9,
+     "expires": 361.7
+    },
+    {
+     "issued": 64.9,
+     "expires": 446.5
+    },
+    {
+     "issued": 128.3,
+     "expires": 488.0
+    },
+    {
+     "issued": 182.7,
+     "expires": 559.5
+    },
+    {
+     "issued": 243.7,
+     "expires": 623.2
+    }
+   ]
+  },
+  {
+   "node": "n3",
+   "kind": "old",
+   "first_bad": 0.3,
+   "last_bad": 262.8,
+   "ok_from": null,
+   "end": 262.8,
+   "last": "AccessDenied",
+   "issued": []
+  },
+  {
+   "node": "n3",
+   "kind": "sdk",
+   "first_bad": 0.3,
+   "last_bad": 262.8,
+   "ok_from": null,
+   "end": 262.8,
+   "last": "AccessDenied",
+   "issued": []
+  },
+  {
+   "node": "n4",
+   "kind": "new",
+   "first_bad": 0.3,
+   "last_bad": 2.8,
+   "ok_from": 2.9,
+   "end": 262.8,
+   "last": "ok",
+   "issued": [
+    {
+     "issued": -55.7,
+     "expires": 306.9
+    },
+    {
+     "issued": 2.7,
+     "expires": 390.3
+    },
+    {
+     "issued": 62.1,
+     "expires": 437.8
+    },
+    {
+     "issued": 121.8,
+     "expires": 496.5
+    },
+    {
+     "issued": 178.5,
+     "expires": 556.5
+    },
+    {
+     "issued": 235.5,
+     "expires": 594.8
+    }
+   ]
+  },
+  {
+   "node": "n4",
+   "kind": "old",
+   "first_bad": 0.3,
+   "last_bad": 262.8,
+   "ok_from": null,
+   "end": 262.8,
+   "last": "AccessDenied",
+   "issued": []
+  },
+  {
+   "node": "n4",
+   "kind": "sdk",
+   "first_bad": 0.3,
+   "last_bad": 262.8,
+   "ok_from": null,
+   "end": 262.8,
+   "last": "AccessDenied",
+   "issued": []
+  },
+  {
+   "node": "n5",
+   "kind": "new",
+   "first_bad": 0.3,
+   "last_bad": 0.5,
+   "ok_from": 0.6,
+   "end": 10.6,
+   "last": "ok",
+   "issued": [
+    {
+     "issued": -62.1,
+     "expires": 312.0
+    },
+    {
+     "issued": 0.9,
+     "expires": 385.6
+    }
+   ]
+  },
+  {
+   "node": "n5",
+   "kind": "old",
+   "first_bad": 0.3,
+   "last_bad": 10.6,
+   "ok_from": null,
+   "end": 10.6,
+   "last": "AccessDenied",
+   "issued": []
+  },
+  {
+   "node": "n5",
+   "kind": "sdk",
+   "first_bad": 0.3,
+   "last_bad": 10.6,
+   "ok_from": null,
+   "end": 10.6,
+   "last": "AccessDenied",
+   "issued": []
+  },
+  {
+   "node": "n6",
+   "kind": "new",
+   "first_bad": 0.1,
+   "last_bad": 4.8,
+   "ok_from": 5.0,
+   "end": 10.6,
+   "last": "ok",
+   "issued": [
+    {
+     "issued": -53.8,
+     "expires": 307.8
+    },
+    {
+     "issued": 4.0,
+     "expires": 388.2
+    }
+   ]
+  },
+  {
+   "node": "n6",
+   "kind": "old",
+   "first_bad": 0.3,
+   "last_bad": 10.6,
+   "ok_from": null,
+   "end": 10.6,
+   "last": "AccessDenied",
+   "issued": []
+  },
+  {
+   "node": "n6",
+   "kind": "sdk",
+   "first_bad": 0.1,
+   "last_bad": 10.6,
+   "ok_from": null,
+   "end": 10.6,
+   "last": "AccessDenied",
+   "issued": []
+  }
+ ],
+ "held": {
+  "runs": 4,
+  "span": 720,
+  "last_ok": {
+   "s3": {
+    "n": 8,
+    "median": 580.65,
+    "min": 378.8,
+    "max": 586.1,
+    "each": [
+     378.8,
+     392.4,
+     577.5,
+     580.4,
+     580.9,
+     581.5,
+     583.0,
+     586.1
+    ]
+   },
+   "ecr": {
+    "n": 8,
+    "median": 35.15,
+    "min": 21.8,
+    "max": 276.8,
+    "each": [
+     21.8,
+     31.9,
+     33.7,
+     34.7,
+     35.6,
+     35.6,
+     239.7,
+     276.8
+    ]
+   },
+   "ec2": {
+    "n": 8,
+    "median": 34.25,
+    "min": 21.2,
+    "max": 86.5,
+    "each": [
+     21.2,
+     21.8,
+     32.0,
+     33.7,
+     34.8,
+     35.6,
+     36.0,
+     86.5
+    ]
+   }
+  },
+  "denied": {
+   "ec2": [
+    [
+     0,
+     0.0699,
+     472
+    ],
+    [
+     30,
+     0.7764,
+     474
+    ],
+    [
+     60,
+     0.8875,
+     471
+    ],
+    [
+     90,
+     1.0,
+     473
+    ],
+    [
+     120,
+     1.0,
+     470
+    ],
+    [
+     150,
+     1.0,
+     473
+    ],
+    [
+     180,
+     1.0,
+     472
+    ],
+    [
+     210,
+     1.0,
+     469
+    ],
+    [
+     240,
+     1.0,
+     472
+    ],
+    [
+     270,
+     1.0,
+     473
+    ],
+    [
+     300,
+     1.0,
+     473
+    ],
+    [
+     330,
+     1.0,
+     471
+    ],
+    [
+     360,
+     1.0,
+     471
+    ],
+    [
+     390,
+     1.0,
+     471
+    ],
+    [
+     420,
+     1.0,
+     474
+    ],
+    [
+     450,
+     1.0,
+     470
+    ],
+    [
+     480,
+     1.0,
+     473
+    ],
+    [
+     510,
+     1.0,
+     471
+    ],
+    [
+     540,
+     1.0,
+     473
+    ],
+    [
+     570,
+     1.0,
+     469
+    ],
+    [
+     600,
+     1.0,
+     470
+    ],
+    [
+     630,
+     1.0,
+     472
+    ],
+    [
+     660,
+     1.0,
+     474
+    ],
+    [
+     690,
+     1.0,
+     470
+    ]
+   ],
+   "ecr": [
+    [
+     0,
+     0.0699,
+     472
+    ],
+    [
+     30,
+     0.8774,
+     473
+    ],
+    [
+     60,
+     0.9873,
+     471
+    ],
+    [
+     90,
+     0.8753,
+     473
+    ],
+    [
+     120,
+     0.9255,
+     470
+    ],
+    [
+     150,
+     1.0,
+     473
+    ],
+    [
+     180,
+     0.9131,
+     472
+    ],
+    [
+     210,
+     0.8742,
+     469
+    ],
+    [
+     240,
+     1.0,
+     472
+    ],
+    [
+     270,
+     0.9979,
+     472
+    ],
+    [
+     300,
+     1.0,
+     473
+    ],
+    [
+     330,
+     1.0,
+     471
+    ],
+    [
+     360,
+     1.0,
+     471
+    ],
+    [
+     390,
+     1.0,
+     473
+    ],
+    [
+     420,
+     1.0,
+     472
+    ],
+    [
+     450,
+     1.0,
+     470
+    ],
+    [
+     480,
+     1.0,
+     473
+    ],
+    [
+     510,
+     1.0,
+     471
+    ],
+    [
+     540,
+     1.0,
+     473
+    ],
+    [
+     570,
+     1.0,
+     469
+    ],
+    [
+     600,
+     1.0,
+     470
+    ],
+    [
+     630,
+     1.0,
+     472
+    ],
+    [
+     660,
+     1.0,
+     473
+    ],
+    [
+     690,
+     1.0,
+     471
+    ]
+   ],
+   "s3": [
+    [
+     0,
+     0.1894,
+     1415
+    ],
+    [
+     30,
+     0.7028,
+     1393
+    ],
+    [
+     60,
+     0.819,
+     1304
+    ],
+    [
+     90,
+     0.8851,
+     1297
+    ],
+    [
+     120,
+     0.8757,
+     1295
+    ],
+    [
+     150,
+     0.8907,
+     1299
+    ],
+    [
+     180,
+     0.9021,
+     1297
+    ],
+    [
+     210,
+     0.9226,
+     1292
+    ],
+    [
+     240,
+     0.9476,
+     1298
+    ],
+    [
+     270,
+     0.9306,
+     1296
+    ],
+    [
+     300,
+     0.9547,
+     1301
+    ],
+    [
+     330,
+     0.9722,
+     1296
+    ],
+    [
+     360,
+     0.9776,
+     1294
+    ],
+    [
+     390,
+     0.98,
+     1298
+    ],
+    [
+     420,
+     0.9754,
+     1302
+    ],
+    [
+     450,
+     0.9876,
+     1294
+    ],
+    [
+     480,
+     0.9885,
+     1299
+    ],
+    [
+     510,
+     0.9946,
+     1297
+    ],
+    [
+     540,
+     0.9946,
+     1297
+    ],
+    [
+     570,
+     0.9946,
+     1288
+    ],
+    [
+     600,
+     1.0,
+     1294
+    ],
+    [
+     630,
+     1.0,
+     1248
+    ],
+    [
+     660,
+     1.0,
+     1241
+    ],
+    [
+     690,
+     1.0,
+     1237
+    ]
+   ]
+  }
+ }
+}

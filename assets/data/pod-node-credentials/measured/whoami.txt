@@ -1,0 +1,4 @@
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+arn:aws:sts::111122223333:assumed-role/re-28-node/i-EXAMPLE
+pod "imds-check" deleted from default namespace

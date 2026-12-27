@@ -1,0 +1,14 @@
+2026-12-26T14:45:17Z
+NAME                           READY   STATUS                  RESTARTS   AGE
+aws-node-j9pdj                 2/2     Running                 0          27m
+eks-pod-identity-agent-k8gl4   0/1     Init:ImagePullBackOff   0          27m
+kube-proxy-l6fsh               1/1     Running                 0          176m
+eks-pod-identity-agent-init imagePullPolicy=Always
+eks-pod-identity-agent imagePullPolicy=Always
+aws-vpc-cni-init imagePullPolicy=IfNotPresent
+aws-node imagePullPolicy=IfNotPresent
+aws-eks-nodeagent imagePullPolicy=IfNotPresent
+Error: ErrImagePull
+Error: ImagePullBackOff
+Failed to pull image "111122223333.dkr.ecr.ap-northeast-2.amazonaws.com/eks/eks-pod-identity-agent:v0.2.7": failed to pull and unpack image "111122223333.dkr.ecr.ap-northeast-2.amazonaws.com/eks/eks-pod-identity-agent:v0.2.7": failed to resolve reference "111122223333.dkr.ecr.ap-northeast-2.amazonaws.com/eks/eks-pod-identity-agent:v0.2.7": unexpected status from HEAD request to https://111122223333.dkr.ecr.ap-northeast-2.amazonaws.com/v2/eks/eks-pod-identity-agent/manifests/v0.2.7: 403 Forbidden
+denied: User: arn:aws:sts::111122223333:assumed-role/re-28-node/i-EXAMPLE is not authorized to perform: ecr:BatchGetImage on resource: arn:aws:ecr:ap-northeast-2:111122223333:repository/eks/eks-pod-identity-agent with an explicit deny in an identity-based policy
