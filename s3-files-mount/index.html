@@ -229,7 +229,7 @@ ip saddr { S3의 주소 목록 } tcp sport 443 counter
   <figcaption>맨 위는 이미 있던 파일을 덮어쓴 경우입니다. 아래 두 막대는 1분입니다. <a href="../assets/s3files-visible.svg">데스크톱 그림 확대</a> · <a href="../assets/s3files-visible-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-<p>그림의 시간은 일정한 간격으로 확인하다가 바뀐 내용이 처음 보인 때까지입니다. 확인하고 다음 확인까지 쉰 시간은 폴더에서 S3로 0.5초, S3에서 폴더로 0.2초, 다른 서버의 폴더로 10밀리초입니다. 실제로 보인 때는 잰 값보다 이 간격만큼 이를 수 있습니다.</p>
+<p>그림의 시간은 일정한 간격으로 확인하다가 바뀐 내용이 처음 보인 때까지입니다. 확인하고 다음 확인까지 쉰 시간은 폴더에서 S3로 0.5초, S3에서 폴더로 0.2초, 다른 서버의 폴더로 10밀리초입니다. 실제로 보인 때는 잰 값보다 최대 이 간격에 확인 한 번의 시간을 더한 만큼 이를 수 있습니다.</p>
 <p>발표자는 바뀐 내용이 "<a href="https://youtu.be/xH2zxbHAUxw">파일 시스템에 저장돼 60초 동안 모인다</a>"고 말했습니다. 실제로 파일을 닫은 때부터 S3에서 보일 때까지 16KiB 파일은 61.2~66.0초(20번), 100MiB 파일은 61.4~65.4초(5번)였습니다. 크기는 거의 상관없었습니다.</p>
 <pre><code class="language-text">$ date +%T; echo &quot;우유 2개&quot; &gt; memo.txt
 14:44:02
@@ -368,7 +368,7 @@ $ LOST=$(echo /mnt/s3files/.s3files-lost+found-*); grep -l 진열대에서 $LOST
         f.write(str(n + 1))
 </code></pre>
 <p>순서가 중요합니다. NFS는 파일을 <strong>닫을 때</strong> 고친 내용을 저장소로 보내고, <strong>열 때</strong> 바뀌었는지 묻습니다(close-to-open). 위 코드에서는 안쪽 <code>with</code>가 <code>count.txt</code>를 먼저 닫아 내용을 보낸 다음, 바깥 <code>with</code>가 잠금을 놓습니다. 그다음 서버는 잠금을 얻은 뒤에 파일을 여니 새 값을 읽습니다. 잠금을 얻기 전에 파일을 미리 열어 두거나, 닫기 전에 잠금을 놓으면 잠갔는데도 옛 값을 읽을 수 있습니다. 잠금 파일을 따로 둔 것도 같은 까닭입니다. <code>count.txt</code>를 쓰기로 여는 순간 내용이 비워지므로, 그 파일 자체를 잠그려고 열면 잠그기도 전에 지워 버립니다.</p>
-<p>이 잠금은 권고(advisory) 방식이라 <code>flock</code>을 부르지 않는 프로그램은 막지 못합니다. 서버 두 대에서 잠금 없이 돌린 다섯 번의 시험에서는 상대가 저장하는 도중의 빈 내용이나 깨진 내용을 읽은 일이 모두 16번 있었고, 잠갔을 때는 없었습니다.</p>
+<p>이 잠금은 권고(advisory) 방식이라 <code>flock</code>을 부르지 않는 프로그램은 막지 못합니다. 서버 두 대에서 잠금 없이 돌린 다섯 번의 시험에서는 빈 내용이나 깨진 내용을 읽은 일이 모두 16번 있었고, 잠갔을 때는 없었습니다. 상대가 저장하는 도중에 읽은 것으로 보입니다(추정).</p>
 <p>또 이 잠금은 <strong>폴더를 쓰는 프로그램끼리만</strong> 통합니다. S3로 직접 올리는 쪽은 막지 못합니다. 그래서 문서도 <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-best-practices.html">한 경로에 쓰는 쪽을 하나로 정하라</a>고 권합니다. 폴더에서 쓰는 곳과 S3로 올리는 곳을 <code>from-app/</code>과 <code>from-s3/</code>처럼 나누면 충돌이 생기지 않습니다.</p>
 <div class="callout"><strong>확인 문제 3</strong>버전 관리를 켠 버킷입니다. 오후 2시 정각에 서버 1이, 2시 5분에 서버 2가 같은 파일을 덮어썼습니다. 서버 1의 내용을 되찾을 수 있을까요?
 <details><summary>답 보기</summary>그 사이에 아무도 고치지 않았다면 되찾을 수 있습니다. 1분쯤 뒤에 S3로 나가 버전으로 남았기 때문입니다. 2초나 30초 뒤에 덮어썼다면 되찾을 수 없습니다.</details></div>
