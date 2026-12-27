@@ -166,8 +166,8 @@ def decide():
     def wide():
         b = []
         for i, (q, (a, r)) in enumerate(Q):
-            y = 64 + i * 84; b += [box(28, y, 390, 60, PANEL, INK, 1.8), t(223, y + 37, f"{i + 1}. {' '.join(q)}", 18, INK, "bold", "middle"), arrow(420, y + 30, 520, y + 30), t(470, y + 21, a, 16, MUTED, "bold", "middle")]
-            b += [box(526, y, 406, 60, GRAY[1], LINE, 1.5), t(546, y + 37, r, 16.5, INK), arrow(223, y + 62, 223, y + 82), t(236, y + 78, "예" if a == "아니요" else "아니요", 15, MUTED, "bold")]
+            y = 64 + i * 84; b += [box(28, y, 390, 60, PANEL, INK, 1.8), t(223, y + 37, f"{i + 1}. {' '.join(q)}", 18, INK, "bold", "middle"), arrow(420, y + 30, 494, y + 30), t(456, y + 21, a, 16, MUTED, "bold", "middle")]
+            b += [box(500, y, 432, 60, GRAY[1], LINE, 1.5), t(520, y + 37, r, 16.5, INK), arrow(223, y + 62, 223, y + 82), t(236, y + 78, "예" if a == "아니요" else "아니요", 15, MUTED, "bold")]
         y = 64 + 84 * 4; return b + [box(28, y, 904, 60, OK[1], OK[0]), t(223, y + 38, last[0], 21, OK[0], "bold", "middle"), t(432, y + 37, " ".join(last[1]), 16.5, INK)], y + 80
     def narrow():
         b = []

@@ -38,7 +38,7 @@
 <header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>Aurora 장애 조치 뒤에 남는 느린 2분</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/index.html#aws">#aws</a></li><li><a href="../tags/index.html#aurora">#aurora</a></li><li><a href="../tags/index.html#postgresql">#postgresql</a></li><li><a href="../tags/index.html#failover">#failover</a></li><li><a href="../tags/index.html#reinvent">#reinvent</a></li></ul></header>
 <div class="prose"><p class="lead">단골의 주문을 다 외우던 점원이 퇴근하고 새 점원이 왔습니다. 가게 문은 바로 열렸지만, 새 점원은 손님마다 장부를 뒤집니다. <strong>문은 열렸는데 줄은 왜 줄지 않을까요?</strong> 데이터베이스의 장애 조치도 똑같습니다. 다시 접속되는 순간과 다시 빨라지는 순간은 다릅니다. 두 시간을 나눠서, 2026년 12월 26일 서울 리전의 Aurora PostgreSQL에서 쟀습니다.</p>
 
-<div style="font-size:15px" class="callout warn"><strong>먼저 결론</strong>쓰기는 <b>0.5초</b> 만에 돌아왔지만 응답 시간의 중앙값(p50)은 <b>118초</b> 동안 평소보다 느렸습니다. 가장 심한 첫 30초에는 응답 하나에 1초 가까이 걸리기도 했습니다. 그 뒤 5ms에서 1ms 아래로 천천히 내려와 평소의 0.4ms에 가까워졌습니다. 교대할 서버의 캐시를 미리 채우는 클러스터 캐시 관리(CCM)를 켜자 느린 시간이 <b>약 3초</b>로 줄었습니다(조건마다 6회의 중앙값). 표가 메모리에 다 들어가는 등 CCM에 유리하게 맞춘 조건입니다(<a href="#setup">2장</a>). 게다가 CCM은 켜져 있어도 채우지 않을 때가 있고, 그 서버에 다른 표의 조회를 맡기면 처음의 충격은 줄어도 평소로 돌아오는 시간은 거의 줄지 않았습니다(4회). 켤지 고민 중이라면 <a href="#decide">8장</a>, 이미 켰다면 <a href="#silent">6장</a>의 점검부터 보세요.</div>
+<div style="font-size:15px" class="callout warn"><strong>먼저 결론</strong>쓰기는 <b>0.5초</b> 만에 돌아왔지만 응답 시간의 중앙값(p50)은 <b>118초</b> 동안 평소보다 느렸습니다. 가장 심한 첫 30초에는 응답 하나에 1초 안팎이 걸리기도 했습니다. 그 뒤 5ms에서 1ms 아래로 천천히 내려와 평소의 0.4ms에 가까워졌습니다. 교대할 서버의 캐시를 미리 채우는 클러스터 캐시 관리(CCM)를 켜자 느린 시간이 <b>약 3초</b>로 줄었습니다(조건마다 6회의 중앙값). 표가 메모리에 다 들어가는 등 CCM에 유리하게 맞춘 조건입니다(<a href="#setup">2장</a>). 게다가 CCM은 켜져 있어도 채우지 않을 때가 있고, 그 서버에 다른 표의 조회를 맡기면 처음의 충격은 줄어도 평소로 돌아오는 시간은 거의 줄지 않았습니다(4회). 켤지 고민 중이라면 <a href="#decide">8장</a>, 이미 켰다면 <a href="#silent">6장</a>의 점검부터 보세요.</div>
 
 <nav class="toc">
 <p><strong>목차</strong></p>
@@ -162,7 +162,7 @@
 </figure>
 
 <p>리더가 먼저 "나는 이런 페이지를 갖고 있다"는 요약을 보냅니다. 전체 목록 대신 아주 작게 줄인 표시(블룸 필터)입니다. 라이터는 이것을 보고 리더에게 없는 페이지를 알아냅니다. 라이터가 주소를 보낸다는 설명은 <a href="https://aws.amazon.com/blogs/database/introduction-to-aurora-postgresql-cluster-cache-management/">AWS의 CCM 소개 글</a>에 있고, 발표자도 내용은 보내지 않는다고 말했습니다. 리더가 채우느라 저장소를 읽는 모습은 CloudWatch에서도 보였습니다. 1분 평균으로 초당 약 1만 7천 번이고, 실제로는 1분보다 짧은 동안 몰아서 읽었으니 그 순간에는 더 빨랐습니다.</p>
-<p>라이터는 자주 쓴 페이지만 고릅니다. PostgreSQL은 페이지마다 최근에 쓰인 횟수를 5까지 세는데, <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/ccm-and-qpm-aurora-postgresql/cluster-cache-management.html">기본값</a>에서는 3보다 큰 것만 보냅니다(AWS 발표자는 3도 포함된다고 말했습니다). 빈 리더의 약 8GB는 <strong>32초 뒤 첫 확인에서 이미 차 있었습니다.</strong></p>
+<p>라이터는 자주 쓴 페이지만 고릅니다. PostgreSQL은 페이지마다 최근에 쓰인 횟수를 5까지 세는데, <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/ccm-and-qpm-aurora-postgresql/cluster-cache-management.html">기본값</a>에서는 3보다 큰 것만 보냅니다(AWS 발표자는 3도 포함된다고 말했습니다). 빈 리더의 약 8GB는 <strong>부하를 건 지 32초 뒤 첫 확인에서 이미 차 있었습니다.</strong></p>
 <p>켜는 방법은 두 가지 설정입니다. 클러스터 파라미터 <code>apg_ccm_enabled</code>를 1로, 라이터와 리더 한 대의 승격 우선순위(promotion tier)를 0으로 둡니다. 재시작은 필요 없었습니다. 기본 파라미터 그룹은 고칠 수 없으니 따로 만든 그룹이 연결돼 있어야 합니다.</p>
 <pre><code class="language-bash">CLUSTER=my-cluster PARAMS=my-cluster-params WRITER=my-db-1 READER=my-db-2
 
@@ -253,7 +253,7 @@ shared_buffers |   pages | filled_pages
 </details>
 <p><strong>같은 표를 읽던 리더는 CCM 없이도 이미 차 있었습니다.</strong> 점원 둘이 같은 단골을 받아 왔다면 인수인계가 따로 필요 없습니다.</p>
 <p><strong>다른 표를 읽던 리더에서는 CCM이 켜져 있어도 느린 시간이 거의 줄지 않았습니다.</strong> 처음의 충격은 작았습니다. CCM을 끄고 놀던 리더와 견주면 처음 10초의 p50은 1,017ms에서 16ms로, 실패한 요청은 11,018건에서 4,276건으로 줄었습니다. 그러나 평소로 돌아오는 데는 비슷하게 걸렸습니다.</p>
-<p>까닭은 자리 싸움으로 보입니다. 표 두 개는 합쳐 16GB인데 캐시는 10GB입니다. 리더에 있는 주문 표의 비율이 처음에는 94~100%였다가 그 뒤 68~86% 사이를 오르내린 것을 보면, CCM이 채운 것을 리더의 조회가 밀어내고 다시 채우기를 되풀이한 것으로 보입니다. </p>
+<p>까닭은 자리 싸움으로 보입니다. 표 두 개는 합쳐 16GB인데 캐시는 10GB입니다. 리더에 있는 주문 표의 비율이 처음에는 94~100%였다가 그 뒤 68~86% 사이를 오르내린 것을 보면, CCM이 채운 것을 리더의 조회가 밀어내고 다시 채우기를 되풀이한 것으로 보입니다. 다만 이것은 리더가 73%만 차 있던 까닭입니다. 그 상태에서 평소로 돌아오는 데 116초나 걸린 까닭은 이 시험으로 밝히지 못했습니다.</p>
 <p>리더도 힘들었습니다. 장애 조치 직전 이 리더는 저장소를 초당 약 3만 번 읽었고 CPU는 91%였습니다. Standard였다면 읽기 요금만 시간당 약 26달러입니다(리더의 조회가 읽은 몫을 포함한 계산). 부하를 주지 말라는 권고에는 이유가 있습니다.</p>
 <h2 id="decide">8. 내 부하에서 켤지 정하기</h2>
 
