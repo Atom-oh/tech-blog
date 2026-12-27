@@ -7,7 +7,7 @@
   <title>S3 버킷을 폴더로 쓰는 EC2와 Lambda, 저장 뒤의 1분</title>
   <meta name="description" content="S3 버킷을 폴더처럼 쓰는 S3 Files로 저장한 파일은 언제 S3에 나타날까요? 큰 파일도 폴더에서 읽으면 빠를까요? 서울 리전의 EC2와 Lambda에서 읽기, 보이기까지의 시간, 함께 고친 파일의 결말, 요금을 쟀습니다.">
   <link rel="canonical" href="https://blog.atomai.click/s3-files-mount/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/s3-files-mount/#article","mainEntityOfPage":"https://blog.atomai.click/s3-files-mount/","url":"https://blog.atomai.click/s3-files-mount/","headline":"S3 버킷을 폴더로 쓰는 EC2와 Lambda, 저장 뒤의 1분","description":"S3 버킷을 폴더처럼 쓰는 S3 Files로 저장한 파일은 언제 S3에 나타날까요? 큰 파일도 폴더에서 읽으면 빠를까요? 서울 리전의 EC2와 Lambda에서 읽기, 보이기까지의 시간, 함께 고친 파일의 결말, 요금을 쟀습니다.","datePublished":"2026-12-26","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/s3-files-mount.svg"],"keywords":["aws","s3","lambda","ec2","storage","reinvent"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/s3-files-mount/#article","mainEntityOfPage":"https://blog.atomai.click/s3-files-mount/","url":"https://blog.atomai.click/s3-files-mount/","headline":"S3 버킷을 폴더로 쓰는 EC2와 Lambda, 저장 뒤의 1분","description":"S3 버킷을 폴더처럼 쓰는 S3 Files로 저장한 파일은 언제 S3에 나타날까요? 큰 파일도 폴더에서 읽으면 빠를까요? 서울 리전의 EC2와 Lambda에서 읽기, 보이기까지의 시간, 함께 고친 파일의 결말, 요금을 쟀습니다.","datePublished":"2026-12-26","dateModified":"2026-12-27","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/s3-files-mount.svg"],"keywords":["aws","s3","lambda","ec2","storage","reinvent"]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="S3 버킷을 폴더로 쓰는 EC2와 Lambda, 저장 뒤의 1분">
   <meta property="og:description" content="S3 버킷을 폴더처럼 쓰는 S3 Files로 저장한 파일은 언제 S3에 나타날까요? 큰 파일도 폴더에서 읽으면 빠를까요? 서울 리전의 EC2와 Lambda에서 읽기, 보이기까지의 시간, 함께 고친 파일의 결말, 요금을 쟀습니다.">
@@ -161,7 +161,7 @@ $ [ -e result.txt ] &amp;&amp; echo 있음 || echo 없음
 있음
 </code></pre>
 <p>S3에 올린 지 5초가 지났는데 "없음"이라더니, <code>ls</code>를 한 번 하자 "있음"이 됐습니다.</p>
-<p>서버는 "그런 파일 없음"이라는 답도 한동안 기억합니다. 결과 파일이 생겼는지 1초마다 확인하는 코드가 흔히 여기에 걸립니다. 10번씩 재니 이름을 직접 찾으며 기다리면 60.1초, 찾기 전에 폴더 목록을 먼저 읽으면 0.8~1.6초였습니다. 이름을 찾아보고 20초쯤 지난 뒤에 올린 파일은 3.6~10.0초였습니다(10번). 언제 찾아봤느냐에 따라 60초보다 짧아집니다. 이름을 기억하지 않게 마운트하면(<code>noac,lookupcache=none</code>) 0.9~1.5초였습니다.</p>
+<p>서버는 "그런 파일 없음"이라는 답도 한동안 기억합니다. 결과 파일이 생겼는지 1초마다 확인하는 코드가 흔히 여기에 걸립니다. 10번씩 재니 이름을 직접 찾으며 기다리면 60.1초, 찾기 전에 폴더 목록을 먼저 읽으면 0.8~1.6초였습니다. 이름을 찾아보고 20초쯤 지난 뒤에 올린 파일은 3.6~10.0초였습니다(10번). 60초에서 20초를 뺀 40초보다도 훨씬 짧습니다. <a href="https://man7.org/linux/man-pages/man5/nfs.5.html">리눅스 NFS 설명서</a>에 따르면 폴더의 정보를 기억하는 시간은 기본값이 최소 30초, 최대 60초입니다. 앞의 60.1초는 60초를 다 기억한 경우이고, 이 시험은 30초만 기억해 10초쯤 남았던 경우로 짐작합니다. 다만 3.6초까지 짧아진 까닭은 모릅니다. 이름을 기억하지 않게 마운트하면(<code>noac,lookupcache=none</code>) 0.9~1.5초였습니다.</p>
 <p>그러니 이렇게 기다리세요.</p>
 <pre><code class="language-python"># os.path.exists()로 기다리면 최대 60초
 while &quot;result.txt&quot; not in os.listdir(folder):
@@ -397,7 +397,7 @@ s3.get_object(Bucket=b, Key=&quot;big.bin&quot;,
 <p>고르는 순서는 두 질문이면 됩니다.</p>
 <ol>
 <li><strong>저장한 것을 누가 언제 봐야 하나요?</strong> 같은 폴더를 쓰는 프로그램이고 있는 파일을 고치는 일이면 S3 Files로 충분합니다. 여러 서버가 <strong>같은 파일</strong>을 고친다면 <a href="#conflict">4장</a>처럼 꼭 잠그세요. 새 파일을 기다리는 일이면 <a href="#visible">3장</a>처럼 폴더 목록으로 확인하세요. S3에서 1분 안에 봐야 하면 S3 API로 올리세요.</li>
-<li><strong>파일이 얼마나 큰가요?</strong> 128KiB 이하를 되풀이해 읽으면 폴더가 빠릅니다. 대신 요금이 더 듭니다. 1MiB 안팎을 하나씩 읽으면 폴더가 더 느릴 수 있습니다. 그보다 크면 속도보다 "코드를 고치지 않아도 되나"를 보고 고르세요.</li>
+<li><strong>파일이 얼마나 큰가요?</strong> 128KiB 이하를 되풀이해 읽으면 폴더가 빠릅니다. 대신 요금이 더 듭니다. 128KiB보다 크고 1MiB보다 작으면 기본 설정에서는 두 번째도 S3에서 오므로 폴더가 더 빠르다고 기대하지 마세요. 그 사이에서는 1,000,000바이트(약 977KiB)만 쟀으니 내 파일로 재 보세요. 1MiB 안팎을 하나씩 읽으면 폴더가 더 느릴 수 있습니다. 그보다 크면 속도보다 "코드를 고치지 않아도 되나"를 보고 고르세요.</li>
 </ol>
 <h2 id="try">8. 직접 해 보기</h2>
 

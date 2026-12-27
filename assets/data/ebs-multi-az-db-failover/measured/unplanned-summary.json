@@ -1,0 +1,973 @@
+{
+ "note": "G2 = host failure (StopInstances Force+SkipOsShutdown), G1 = S restored from snapshot in the other AZ. variant 'watchdog'/'managed' = injected after the redo gate (M/S) or the lag gate (R); 'ungated'/'redo-short' = kept as observations.",
+ "cells": {
+  "G1/mysql/S/init300/None/run": {
+   "gap": {
+    "n": 2,
+    "median": 240.42,
+    "min": 228.29,
+    "max": 252.55
+   },
+   "phases": {},
+   "lost": 480774,
+   "split": 0,
+   "unknown": [
+    1,
+    1
+   ],
+   "redo_mb": [
+    710,
+    596
+   ],
+   "lag": [],
+   "g5": [
+    null,
+    null
+   ],
+   "paths": [
+    "G1-mysql-S-init300-0-1796368763",
+    "G1-mysql-S-init300-1-1796392217"
+   ]
+  },
+  "G1/pg/S/init300/None/run": {
+   "gap": {
+    "n": 2,
+    "median": 234.6,
+    "min": 194.11,
+    "max": 275.08
+   },
+   "phases": {},
+   "lost": 604979,
+   "split": 0,
+   "unknown": [
+    1,
+    1
+   ],
+   "redo_mb": [
+    6664,
+    6285
+   ],
+   "lag": [],
+   "g5": [
+    null,
+    null
+   ],
+   "paths": [
+    "G1-pg-S-init300-0-1796372100",
+    "G1-pg-S-init300-1-1796408683"
+   ]
+  },
+  "G2/mysql/M/managed/crash/run": {
+   "gap": {
+    "n": 1,
+    "median": 117.08,
+    "min": 117.08,
+    "max": 117.08
+   },
+   "phases": {
+    "device_ready": {
+     "n": 1,
+     "median": 3.68,
+     "min": 3.68,
+     "max": 3.68
+    },
+    "mounted": {
+     "n": 1,
+     "median": 7.85,
+     "min": 7.85,
+     "max": 7.85
+    },
+    "db_started": {
+     "n": 1,
+     "median": 110.61,
+     "min": 110.61,
+     "max": 110.61
+    },
+    "dns_updated": {
+     "n": 1,
+     "median": 111.39,
+     "min": 111.39,
+     "max": 111.39
+    }
+   },
+   "lost": 0,
+   "split": 0,
+   "unknown": [
+    1
+   ],
+   "redo_mb": [
+    429
+   ],
+   "lag": [
+    {}
+   ],
+   "g5": [
+    4.2
+   ],
+   "paths": [
+    "G2-mysql-M-managed-0-1796388812"
+   ]
+  },
+  "G2/mysql/M/redo-short/crash/run": {
+   "gap": {
+    "n": 1,
+    "median": 19.56,
+    "min": 19.56,
+    "max": 19.56
+   },
+   "phases": {
+    "detect": {
+     "n": 1,
+     "median": 3.46,
+     "min": 3.46,
+     "max": 3.46
+    },
+    "failover_result": {
+     "n": 1,
+     "median": 4.08,
+     "min": 4.08,
+     "max": 4.08
+    },
+    "failover_done": {
+     "n": 1,
+     "median": 4.08,
+     "min": 4.08,
+     "max": 4.08
+    },
+    "device_ready": {
+     "n": 1,
+     "median": 5.85,
+     "min": 5.85,
+     "max": 5.85
+    },
+    "mounted": {
+     "n": 1,
+     "median": 7.32,
+     "min": 7.32,
+     "max": 7.32
+    },
+    "db_started": {
+     "n": 1,
+     "median": 12.21,
+     "min": 12.21,
+     "max": 12.21
+    },
+    "dns_updated": {
+     "n": 1,
+     "median": 13.0,
+     "min": 13.0,
+     "max": 13.0
+    }
+   },
+   "lost": 0,
+   "split": 0,
+   "unknown": [
+    1
+   ],
+   "redo_mb": [
+    48
+   ],
+   "lag": [
+    {}
+   ],
+   "g5": [
+    4.9
+   ],
+   "paths": [
+    "G2-mysql-M-watchdog-1-1796384456"
+   ]
+  },
+  "G2/mysql/M/ungated/crash/run": {
+   "gap": {
+    "n": 1,
+    "median": 19.55,
+    "min": 19.55,
+    "max": 19.55
+   },
+   "phases": {
+    "detect": {
+     "n": 1,
+     "median": 2.86,
+     "min": 2.86,
+     "max": 2.86
+    },
+    "failover_result": {
+     "n": 1,
+     "median": 3.48,
+     "min": 3.48,
+     "max": 3.48
+    },
+    "failover_done": {
+     "n": 1,
+     "median": 3.48,
+     "min": 3.48,
+     "max": 3.48
+    },
+    "device_ready": {
+     "n": 1,
+     "median": 5.24,
+     "min": 5.24,
+     "max": 5.24
+    },
+    "mounted": {
+     "n": 1,
+     "median": 7.74,
+     "min": 7.74,
+     "max": 7.74
+    },
+    "db_started": {
+     "n": 1,
+     "median": 12.74,
+     "min": 12.74,
+     "max": 12.74
+    },
+    "dns_updated": {
+     "n": 1,
+     "median": 13.53,
+     "min": 13.53,
+     "max": 13.53
+    }
+   },
+   "lost": 0,
+   "split": 0,
+   "unknown": [
+    1
+   ],
+   "redo_mb": [
+    10
+   ],
+   "lag": [],
+   "g5": [
+    4.1
+   ],
+   "paths": [
+    "G2-mysql-M-watchdog-0-1796370631"
+   ]
+  },
+  "G2/mysql/M/watchdog/crash/run": {
+   "gap": {
+    "n": 3,
+    "median": 124.34,
+    "min": 117.94,
+    "max": 154.64
+   },
+   "phases": {
+    "detect": {
+     "n": 3,
+     "median": 2.6,
+     "min": 2.57,
+     "max": 2.77
+    },
+    "failover_result": {
+     "n": 3,
+     "median": 3.27,
+     "min": 3.22,
+     "max": 3.45
+    },
+    "failover_done": {
+     "n": 3,
+     "median": 3.28,
+     "min": 3.22,
+     "max": 3.45
+    },
+    "device_ready": {
+     "n": 3,
+     "median": 5.04,
+     "min": 5.01,
+     "max": 5.25
+    },
+    "mounted": {
+     "n": 3,
+     "median": 20.04,
+     "min": 11.9,
+     "max": 43.7
+    },
+    "db_started": {
+     "n": 3,
+     "median": 116.61,
+     "min": 111.54,
+     "max": 148.9
+    },
+    "dns_updated": {
+     "n": 3,
+     "median": 117.42,
+     "min": 112.34,
+     "max": 149.56
+    }
+   },
+   "lost": 0,
+   "split": 0,
+   "unknown": [
+    1,
+    1,
+    1
+   ],
+   "redo_mb": [
+    540,
+    480,
+    442
+   ],
+   "lag": [
+    {},
+    {},
+    {}
+   ],
+   "g5": [
+    5.2,
+    5.0,
+    4.3
+   ],
+   "paths": [
+    "G2-mysql-M-watchdog-1-1796385869",
+    "G2-mysql-M-watchdog-2-1796386634",
+    "G2-mysql-M-watchdog-3-1796388143"
+   ]
+  },
+  "G2/mysql/R/ungated/crash/run": {
+   "gap": {
+    "n": 1,
+    "median": 453.22,
+    "min": 453.22,
+    "max": 453.22
+   },
+   "phases": {
+    "detect": {
+     "n": 1,
+     "median": 3.06,
+     "min": 3.06,
+     "max": 3.06
+    },
+    "promoted": {
+     "n": 1,
+     "median": 447.17,
+     "min": 447.17,
+     "max": 447.17
+    },
+    "dns_updated": {
+     "n": 1,
+     "median": 448.04,
+     "min": 448.04,
+     "max": 448.04
+    }
+   },
+   "lost": 0,
+   "split": 0,
+   "unknown": [
+    1
+   ],
+   "redo_mb": [
+    471
+   ],
+   "lag": [],
+   "g5": [
+    null
+   ],
+   "paths": [
+    "G2-mysql-R-watchdog-0-1796367003"
+   ]
+  },
+  "G2/mysql/R/watchdog/crash/run": {
+   "gap": {
+    "n": 3,
+    "median": 9.26,
+    "min": 9.26,
+    "max": 9.29
+   },
+   "phases": {
+    "detect": {
+     "n": 3,
+     "median": 3.06,
+     "min": 2.83,
+     "max": 3.06
+    },
+    "promoted": {
+     "n": 3,
+     "median": 3.27,
+     "min": 2.91,
+     "max": 3.27
+    },
+    "dns_updated": {
+     "n": 3,
+     "median": 4.09,
+     "min": 3.55,
+     "max": 4.09
+    }
+   },
+   "lost": 0,
+   "split": 0,
+   "unknown": [
+    1,
+    1,
+    1
+   ],
+   "redo_mb": [
+    398,
+    391,
+    398
+   ],
+   "lag": [
+    {
+     "catchup": {
+      "lag_s": 0.0,
+      "waited_s": 1.6
+     },
+     "gate": {
+      "lag_s": 0.0,
+      "waited_s": 1.6
+     },
+     "at_inject": {
+      "lag_s": 1.0
+     }
+    },
+    {
+     "catchup": {
+      "lag_s": 0.0,
+      "waited_s": 1.6
+     },
+     "gate": {
+      "lag_s": 0.0,
+      "waited_s": 1.6
+     },
+     "at_inject": {
+      "lag_s": 0.0
+     }
+    },
+    {
+     "catchup": {
+      "lag_s": 0.0,
+      "waited_s": 1.6
+     },
+     "gate": {
+      "lag_s": 0.0,
+      "waited_s": 1.6
+     },
+     "at_inject": {
+      "lag_s": 0.0
+     }
+    }
+   ],
+   "g5": [
+    null,
+    null,
+    null
+   ],
+   "paths": [
+    "G2-mysql-R-watchdog-1-1796381992",
+    "G2-mysql-R-watchdog-2-1796382741",
+    "G2-mysql-R-watchdog-3-1796383662"
+   ]
+  },
+  "G2/mysql/S/ungated/crash/run": {
+   "gap": {
+    "n": 1,
+    "median": 150.27,
+    "min": 150.27,
+    "max": 150.27
+   },
+   "phases": {
+    "s_booted": {
+     "n": 1,
+     "median": 17.6,
+     "min": 17.6,
+     "max": 17.6
+    },
+    "s_db_active": {
+     "n": 1,
+     "median": 150.6,
+     "min": 150.6,
+     "max": 150.6
+    }
+   },
+   "lost": 0,
+   "split": 0,
+   "unknown": [
+    1
+   ],
+   "redo_mb": [
+    458
+   ],
+   "lag": [],
+   "g5": [
+    null
+   ],
+   "paths": [
+    "G2-mysql-S-watchdog-0-1796368256"
+   ]
+  },
+  "G2/mysql/S/watchdog/crash/run": {
+   "gap": {
+    "n": 3,
+    "median": 142.16,
+    "min": 129.04,
+    "max": 188.84
+   },
+   "phases": {
+    "s_booted": {
+     "n": 3,
+     "median": 13.5,
+     "min": 11.0,
+     "max": 16.3
+    },
+    "s_db_active": {
+     "n": 3,
+     "median": 142.3,
+     "min": 129.0,
+     "max": 188.5
+    }
+   },
+   "lost": 0,
+   "split": 0,
+   "unknown": [
+    1,
+    1,
+    1
+   ],
+   "redo_mb": [
+    458,
+    432,
+    459
+   ],
+   "lag": [
+    {},
+    {},
+    {}
+   ],
+   "g5": [
+    null,
+    null,
+    null
+   ],
+   "paths": [
+    "G2-mysql-S-watchdog-1-1796390214",
+    "G2-mysql-S-watchdog-2-1796390883",
+    "G2-mysql-S-watchdog-3-1796391506"
+   ]
+  },
+  "G2/pg/M/managed/crash/run": {
+   "gap": {
+    "n": 1,
+    "median": 74.37,
+    "min": 74.37,
+    "max": 74.37
+   },
+   "phases": {
+    "device_ready": {
+     "n": 1,
+     "median": 3.6,
+     "min": 3.6,
+     "max": 3.6
+    },
+    "mounted": {
+     "n": 1,
+     "median": 3.73,
+     "min": 3.73,
+     "max": 3.73
+    },
+    "db_started": {
+     "n": 1,
+     "median": 69.16,
+     "min": 69.16,
+     "max": 69.16
+    },
+    "dns_updated": {
+     "n": 1,
+     "median": 69.94,
+     "min": 69.94,
+     "max": 69.94
+    }
+   },
+   "lost": 0,
+   "split": 0,
+   "unknown": [
+    1
+   ],
+   "redo_mb": [
+    2029
+   ],
+   "lag": [
+    {}
+   ],
+   "g5": [
+    3.2
+   ],
+   "paths": [
+    "G2-pg-M-managed-0-1796406373"
+   ]
+  },
+  "G2/pg/M/ungated/crash/run": {
+   "gap": {
+    "n": 1,
+    "median": 61.26,
+    "min": 61.26,
+    "max": 61.26
+   },
+   "phases": {
+    "detect": {
+     "n": 1,
+     "median": 3.0,
+     "min": 3.0,
+     "max": 3.0
+    },
+    "failover_result": {
+     "n": 1,
+     "median": 3.65,
+     "min": 3.65,
+     "max": 3.65
+    },
+    "failover_done": {
+     "n": 1,
+     "median": 3.65,
+     "min": 3.65,
+     "max": 3.65
+    },
+    "device_ready": {
+     "n": 1,
+     "median": 5.39,
+     "min": 5.39,
+     "max": 5.39
+    },
+    "mounted": {
+     "n": 1,
+     "median": 5.55,
+     "min": 5.55,
+     "max": 5.55
+    },
+    "db_started": {
+     "n": 1,
+     "median": 53.76,
+     "min": 53.76,
+     "max": 53.76
+    },
+    "dns_updated": {
+     "n": 1,
+     "median": 54.58,
+     "min": 54.58,
+     "max": 54.58
+    }
+   },
+   "lost": 0,
+   "split": 0,
+   "unknown": [
+    1
+   ],
+   "redo_mb": [
+    1563
+   ],
+   "lag": [],
+   "g5": [
+    4.2
+   ],
+   "paths": [
+    "G2-pg-M-watchdog-0-1796374415"
+   ]
+  },
+  "G2/pg/M/watchdog/crash/run": {
+   "gap": {
+    "n": 3,
+    "median": 78.14,
+    "min": 77.32,
+    "max": 78.88
+   },
+   "phases": {
+    "detect": {
+     "n": 3,
+     "median": 3.18,
+     "min": 2.67,
+     "max": 3.43
+    },
+    "failover_result": {
+     "n": 3,
+     "median": 3.86,
+     "min": 3.27,
+     "max": 4.13
+    },
+    "failover_done": {
+     "n": 3,
+     "median": 3.86,
+     "min": 3.27,
+     "max": 4.13
+    },
+    "device_ready": {
+     "n": 3,
+     "median": 5.59,
+     "min": 5.0,
+     "max": 5.91
+    },
+    "mounted": {
+     "n": 3,
+     "median": 5.77,
+     "min": 5.17,
+     "max": 6.06
+    },
+    "db_started": {
+     "n": 3,
+     "median": 72.03,
+     "min": 71.22,
+     "max": 73.53
+    },
+    "dns_updated": {
+     "n": 3,
+     "median": 72.82,
+     "min": 71.85,
+     "max": 74.19
+    }
+   },
+   "lost": 0,
+   "split": 0,
+   "unknown": [
+    1,
+    1,
+    1
+   ],
+   "redo_mb": [
+    2160,
+    2089,
+    2067
+   ],
+   "lag": [
+    {},
+    {},
+    {}
+   ],
+   "g5": [
+    4.4,
+    4.2,
+    5.3
+   ],
+   "paths": [
+    "G2-pg-M-watchdog-1-1796404872",
+    "G2-pg-M-watchdog-2-1796405364",
+    "G2-pg-M-watchdog-3-1796405860"
+   ]
+  },
+  "G2/pg/R/ungated/crash/run": {
+   "gap": {
+    "n": 1,
+    "median": 9.31,
+    "min": 9.31,
+    "max": 9.31
+   },
+   "phases": {
+    "detect": {
+     "n": 1,
+     "median": 2.97,
+     "min": 2.97,
+     "max": 2.97
+    },
+    "promoted": {
+     "n": 1,
+     "median": 3.57,
+     "min": 3.57,
+     "max": 3.57
+    },
+    "dns_updated": {
+     "n": 1,
+     "median": 4.4,
+     "min": 4.4,
+     "max": 4.4
+    }
+   },
+   "lost": 0,
+   "split": 0,
+   "unknown": [
+    1
+   ],
+   "redo_mb": [
+    4
+   ],
+   "lag": [],
+   "g5": [
+    null
+   ],
+   "paths": [
+    "G2-pg-R-watchdog-0-1796371013"
+   ]
+  },
+  "G2/pg/R/watchdog/crash/run": {
+   "gap": {
+    "n": 3,
+    "median": 10.37,
+    "min": 9.29,
+    "max": 10.38
+   },
+   "phases": {
+    "detect": {
+     "n": 3,
+     "median": 2.73,
+     "min": 2.64,
+     "max": 2.83
+    },
+    "promoted": {
+     "n": 3,
+     "median": 3.13,
+     "min": 3.07,
+     "max": 3.14
+    },
+    "dns_updated": {
+     "n": 3,
+     "median": 3.9,
+     "min": 3.79,
+     "max": 3.95
+    }
+   },
+   "lost": 0,
+   "split": 0,
+   "unknown": [
+    1,
+    1,
+    1
+   ],
+   "redo_mb": [
+    2444,
+    2275,
+    2296
+   ],
+   "lag": [
+    {
+     "catchup": {
+      "replay_backlog_bytes": 224,
+      "lag_s": 0.0,
+      "waited_s": 1.6
+     },
+     "gate": {
+      "replay_backlog_bytes": 49544,
+      "lag_s": 0.0,
+      "waited_s": 1.6
+     },
+     "at_inject": {
+      "replay_backlog_bytes": 16672,
+      "lag_s": 0.0
+     }
+    },
+    {
+     "catchup": {
+      "replay_backlog_bytes": 224,
+      "lag_s": 0.0,
+      "waited_s": 1.6
+     },
+     "gate": {
+      "replay_backlog_bytes": 488,
+      "lag_s": 0.0,
+      "waited_s": 1.6
+     },
+     "at_inject": {
+      "replay_backlog_bytes": 0,
+      "lag_s": 0.0
+     }
+    },
+    {
+     "catchup": {
+      "replay_backlog_bytes": 0,
+      "lag_s": 0.0,
+      "waited_s": 1.6
+     },
+     "gate": {
+      "replay_backlog_bytes": 49768,
+      "lag_s": 0.0,
+      "waited_s": 1.6
+     },
+     "at_inject": {
+      "replay_backlog_bytes": 16720,
+      "lag_s": 0.0
+     }
+    }
+   ],
+   "g5": [
+    null,
+    null,
+    null
+   ],
+   "paths": [
+    "G2-pg-R-watchdog-1-1796402231",
+    "G2-pg-R-watchdog-2-1796403102",
+    "G2-pg-R-watchdog-3-1796404001"
+   ]
+  },
+  "G2/pg/S/ungated/crash/run": {
+   "gap": {
+    "n": 1,
+    "median": 80.58,
+    "min": 80.58,
+    "max": 80.58
+   },
+   "phases": {
+    "s_booted": {
+     "n": 1,
+     "median": 9.1,
+     "min": 9.1,
+     "max": 9.1
+    },
+    "s_db_active": {
+     "n": 1,
+     "median": 80.1,
+     "min": 80.1,
+     "max": 80.1
+    }
+   },
+   "lost": 0,
+   "split": 0,
+   "unknown": [
+    1
+   ],
+   "redo_mb": [
+    2219
+   ],
+   "lag": [],
+   "g5": [
+    null
+   ],
+   "paths": [
+    "G2-pg-S-watchdog-0-1796371629"
+   ]
+  },
+  "G2/pg/S/watchdog/crash/run": {
+   "gap": {
+    "n": 3,
+    "median": 89.73,
+    "min": 87.04,
+    "max": 95.03
+   },
+   "phases": {
+    "s_booted": {
+     "n": 3,
+     "median": 14.7,
+     "min": 13.7,
+     "max": 19.2
+    },
+    "s_db_active": {
+     "n": 3,
+     "median": 89.7,
+     "min": 86.7,
+     "max": 95.2
+    }
+   },
+   "lost": 0,
+   "split": 0,
+   "unknown": [
+    1,
+    1,
+    1
+   ],
+   "redo_mb": [
+    2034,
+    2119,
+    2113
+   ],
+   "lag": [
+    {},
+    {},
+    {}
+   ],
+   "g5": [
+    null,
+    null,
+    null
+   ],
+   "paths": [
+    "G2-pg-S-watchdog-1-1796406888",
+    "G2-pg-S-watchdog-2-1796407389",
+    "G2-pg-S-watchdog-3-1796408173"
+   ]
+  }
+ }
+}

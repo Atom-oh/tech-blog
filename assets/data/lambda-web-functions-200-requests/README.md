@@ -57,7 +57,7 @@ python scripts/render.py measured/summary.json <출력 폴더>
 | 파일 | 내용 |
 |---|---|
 | `plan.md` | 측정 전에 고정한 조건과 판정 기준, 도중에 추가한 실험과 이유 |
-| `app/`, `template.yaml` | 앱과 CloudFormation 템플릿 |
+| `app/`, `template.yaml` | 앱과 CloudFormation 템플릿. 측정한 뒤 `index.js`의 기본 주소만 `0.0.0.0`에서 `127.0.0.1`로 바꿨고, AWS에서 다시 돌리지는 않았다 |
 | `measured/requests.csv.gz` | 보낸 요청마다 한 줄: 응답 시간, 상태, 답한 환경, 물어본 사용자와 답에 적힌 사용자 |
 | `measured/environments.csv` | Web Function 환경마다 한 줄: 시작, CPU 시간, 유지 시간, 받은 요청, 최대 메모리 |
 | `measured/event-reports.csv` | 이벤트 함수 호출마다 한 줄: 청구 시간, 초기화 시간 |

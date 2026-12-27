@@ -1,0 +1,4 @@
+{"t_fail": 1796389822.751, "invocations": [
+ {"received": 1796389823.9187326, "event_time": "2026-12-04T13:10:22Z", "state": "stopping", "failover": "done", "failover_returned": 1796389824.6684794},
+ {"received": 1796389827.496674, "event_time": "2026-12-04T13:10:27Z", "state": "stopped", "failover": "already", "failover_returned": 1796389827.9764986}],
+ "note": "from CloudWatch Logs (이름 가림); t_fail = device_ready event ts - phases_s.device_ready"}

@@ -1,0 +1,11 @@
+2026-12-04 22:04:08.825 UTC [99747] LOG:  starting PostgreSQL 17.11 on aarch64-amazon-linux-gnu, compiled by gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5), 64-bit
+2026-12-04 22:04:08.935 UTC [99751] LOG:  redo starts at 2F/47ECBB80
+2026-12-04 22:04:42.612 UTC [99751] LOG:  redo done at 2F/CB2DB210 system usage: CPU: user: 1.70 s, system: 1.39 s, elapsed: 33.67 s
+2026-12-04 22:04:42.618 UTC [99749] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-04 22:05:24.743 UTC [99749] LOG:  checkpoint complete: wrote 267761 buffers (25.5%); 0 WAL file(s) added, 0 removed, 132 recycled; write=41.903 s, sync=0.004 s, total=42.129 s; sync files=79, longest=0.004 s, average=0.001 s; distance=2150461 kB, estim
+2026-12-04 22:05:24.788 UTC [99747] LOG:  database system is ready to accept connections
+2026-12-04 22:06:47.179 UTC [99749] LOG:  checkpoint complete: wrote 371 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.029 s, sync=0.005 s, total=0.044 s; sync files=6, longest=0.004 s, average=0.001 s; distance=3698 kB, estimate=1935785 
+2026-12-04 22:06:48.506 UTC [99749] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.021 s, sync=0.001 s, total=0.034 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=1742206 kB; l
+2026-12-04 22:06:54.262 UTC [3232] LOG:  starting PostgreSQL 17.11 on aarch64-amazon-linux-gnu, compiled by gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5), 64-bit
+2026-12-04 22:06:54.310 UTC [3232] LOG:  database system is ready to accept connections
+

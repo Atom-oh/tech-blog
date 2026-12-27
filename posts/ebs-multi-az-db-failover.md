@@ -1,6 +1,7 @@
 ---
 title: "EC2에서 직접 운영하는 MySQL·PostgreSQL, EBS Multi-AZ 볼륨으로 무엇을 얻나: 장애·업그레이드 실측"
 date: 2026-12-04
+updated: 2026-12-27
 description: "EBS Multi-AZ 볼륨을 EC2 자체 운영 MySQL 8.4·PostgreSQL 17에 붙여 단일 인스턴스, 동기 복제와 같은 조건으로 비교했습니다. 호스트 장애, 인스턴스 타입 변경, 마이너 업그레이드와 롤백, 재이중화, 쓰기 지연과 요금을 측정하고 자동 전환(watchdog, EventBridge, Lambda) 구성을 정리했습니다."
 tags: ebs, multi-az, mysql, postgresql, ec2, failover
 ---
@@ -104,7 +105,7 @@ R은 이 글에서 참조선입니다. hot standby가 이미 있다면 무엇을
 | 16 KiB 쓰기, 큐 깊이 16: IOPS | 6,100 | 6,091 |
 | 　평균 / p99 지연 | 2.62 / 2.87 ms | 2.62 / 3.00 ms |
 
-같은 시각 인스턴스 사이 ping 왕복은 같은 AZ 0.07 ms, AZ 간 1.17 ms였습니다. [원시 결과](/assets/data/ebs-multi-az-db-failover/results/steady-raw.json)
+같은 시각 인스턴스 사이 ping 왕복은 같은 AZ 0.07 ms, AZ 간 1.17 ms였습니다. [원시 결과](/assets/data/ebs-multi-az-db-failover/measured/steady-raw.json)
 
 문서는 Multi-AZ 볼륨의 쓰기 지연을 "같은 단일 AZ 볼륨의 지연 + AZ 간 왕복 + 약간의 복제 오버헤드"로 설명합니다. 읽기는 active 복제본에서 처리하므로 단일 AZ와 비슷합니다. 측정에서도 차이는 큐 깊이 1의 동기 쓰기(데이터베이스의 커밋이 이 모양입니다)에서만 드러났습니다. 쓰기와 fsync가 각각 약 0.65 ms씩 늘어 커밋 한 번에 해당하는 주기가 1.8 ms에서 3.1 ms가 되었습니다. 반대로 큐를 깊게 채운 쓰기는 두 볼륨 모두 IOPS 상한(6,000)에 먼저 걸려 차이가 없었습니다. 체크포인트나 크래시 복구처럼 몰아서 쓰는 작업이 M에서 느려지지 않은 이유입니다. <a href="#ref-maz">[1]</a>
 
@@ -121,7 +122,7 @@ DB를 띄운 상태에서 클라이언트 노드(2a)가 같은 AZ의 primary로 
 
 MySQL은 120초 예열 뒤 120초, PostgreSQL은 300초 예열 뒤 120초를 쟀고 PostgreSQL은 S→M→R, R→M→S 순서로 두 번 돌렸습니다. PostgreSQL M의 두 값은 2,426과 2,784로 차이가 컸습니다.
 
-PostgreSQL 1스레드 결과는 표에서 뺐습니다. 두 번 모두 M(350, 369)이 S(243, 249)보다 빨랐는데, 위의 fio 측정과 MySQL 결과와는 반대 방향입니다. 순서를 바꾸고 예열을 늘려도 같았고 클라이언트와 두 DB 노드가 모두 2a에 있어 네트워크 차이도 아닙니다. S·R과 M은 사양이 같은 서로 다른 인스턴스와 볼륨에서 돌았으므로 개체 차이일 수 있지만, 원인은 확인하지 못했습니다. [원시 결과](/assets/data/ebs-multi-az-db-failover/results/sweep.json)
+PostgreSQL 1스레드 결과는 표에서 뺐습니다. 두 번 모두 M(350, 369)이 S(243, 249)보다 빨랐는데, 위의 fio 측정과 MySQL 결과와는 반대 방향입니다. 순서를 바꾸고 예열을 늘려도 같았고 클라이언트와 두 DB 노드가 모두 2a에 있어 네트워크 차이도 아닙니다. S·R과 M은 사양이 같은 서로 다른 인스턴스와 볼륨에서 돌았으므로 개체 차이일 수 있지만, 원인은 확인하지 못했습니다. [원시 결과](/assets/data/ebs-multi-az-db-failover/measured/sweep.json)
 
 R도 커밋마다 AZ 간 왕복을 기다립니다. 다만 R은 복제본에 로그만 보내고, M은 데이터 파일·redo·binlog·WAL의 **모든 블록 쓰기**가 AZ를 건넙니다. 그래서 MySQL에서는 M이 R보다도 낮았고, 16스레드에서 S보다 25% 적게 처리했습니다. 스레드를 64개로 늘리자 차이는 11%로 줄었습니다. 동시에 커밋하는 트랜잭션이 많으면 그룹 커밋이 여러 커밋을 한 번의 fsync로 묶으므로, AZ 간 왕복 비용이 트랜잭션마다 나뉘어 들어가는 것으로 봅니다. PostgreSQL 16스레드에서는 M이 S의 93% 수준이었고, 커밋마다 복제본의 WAL 기록을 기다리는 R(`synchronous_commit = on`)이 가장 낮았습니다. 다만 PostgreSQL의 M과 S 비교는 1스레드에서 원인을 모르는 역전이 있었던 같은 두 노드에서 나온 값이라 MySQL 결과보다 덜 확실합니다. 로그만 보내는 R이 M보다 가볍다는 설명은 MySQL에서만 맞았습니다. M의 처리량 손실은 MySQL에서 동시성에 따라 11~25%였습니다. 숫자를 그대로 옮기기보다 자기 워크로드로 직접 재 보기를 권합니다.
 
@@ -146,7 +147,7 @@ R도 커밋마다 AZ 간 왕복을 기다립니다. 다만 R은 복제본에 로
 
 <h2 id="unplanned">노드가 갑자기 죽을 때</h2>
 
-primary 인스턴스를 **OS 종료 없이** 멈췄습니다(`StopInstances`의 `Force`와 `SkipOsShutdown`). 전원이 나간 것처럼 메모리의 더티 페이지와 진행 중이던 I/O가 사라집니다. 클라이언트는 초당 200건씩 원장 테이블에 쓰고, 커밋 응답을 받은 ID를 따로 기록해 유실 여부를 판정합니다. 부하는 sysbench `oltp_write_only`(MySQL)와 pgbench TPC-B(PostgreSQL) 8스레드입니다.
+primary 인스턴스를 **OS 종료 없이** 멈췄습니다(`StopInstances`의 `Force`와 `SkipOsShutdown`). 전원이 나간 것처럼 메모리의 더티 페이지와 진행 중이던 I/O가 사라집니다. 클라이언트는 초당 최대 200건씩 원장 테이블에 쓰고, 커밋 응답을 받은 ID를 따로 기록해 유실 여부를 판정합니다. 앞 쓰기의 응답을 받은 뒤에 다음 쓰기를 보내므로, 커밋 한 번이 5 ms보다 오래 걸리면 200건보다 적게 씁니다. 부하는 sysbench `oltp_write_only`(MySQL)와 pgbench TPC-B(PostgreSQL) 8스레드입니다.
 
 <figure class="diagram"><a href="/assets/ebs-maz-db-rto.svg"><img src="/assets/ebs-maz-db-rto.svg" alt="비계획 호스트 장애에서 쓰기가 멈춘 시간을 구성별로 나눈 막대 그림. R은 MySQL 9초, PostgreSQL 10초로 대부분이 DNS·재연결이다. M은 PostgreSQL 78초, MySQL 124초, S는 PostgreSQL 90초, MySQL 142초이며 대부분이 DB 크래시 복구다. PostgreSQL은 복구 종료 체크포인트가 약 40초를 차지하고, MySQL은 파일 시스템 저널 복구가 15초 안팎을 차지한다. S는 인스턴스 재시작과 부팅으로 마운트까지 14~21초가 걸린다." loading="lazy"></a><figcaption>쓰기 공백이 중앙값인 실행을 구간으로 나눴습니다. M과 S의 차이는 주로 인스턴스 재시작(주황)이고, 나머지 대부분은 두 구성 모두 거치는 DB 크래시 복구입니다.</figcaption></figure>
 
@@ -172,7 +173,7 @@ primary 인스턴스를 **OS 종료 없이** 멈췄습니다(`StopInstances`의 
 | DNS·재연결 | 6.9 | 7.7 | 0.1 | 0.0 | 7.2 | 6.0 |
 | **합계** | **78.1** | **124.3** | **89.7** | **142.2** | **10.4** | **9.3** |
 
-[구성별 요약](/assets/data/ebs-multi-az-db-failover/results/unplanned-summary.json) · [실행별 DB 로그 구간](/assets/data/ebs-multi-az-db-failover/results/dblog-phases.json)
+[구성별 요약](/assets/data/ebs-multi-az-db-failover/measured/unplanned-summary.json) · [실행별 DB 로그 구간](/assets/data/ebs-multi-az-db-failover/measured/dblog-phases.json)
 
 세 구성 모두 **응답을 받은 쓰기는 하나도 잃지 않았습니다.** 실행마다 장애 순간에 진행 중이던 요청 1건은 결과를 알 수 없는 상태로 끝났는데, 이 건은 재시도 전에 원장에서 확인해야 합니다.
 
@@ -188,7 +189,7 @@ DB를 띄우는 시간은 세 층으로 나뉩니다.
 - **DB 크래시 복구**: 마지막 체크포인트 이후의 redo·WAL을 재생합니다. PostgreSQL은 WAL 약 2.1 GB를 M에서 25~26초(초당 약 82 MB), S에서 29~32초(초당 약 68 MB)에 재생했습니다. MySQL InnoDB는 redo 430~540 MB에 M 93~96초, S 101~104초가 걸렸습니다. 볼륨이 Multi-AZ라서 느려지지는 않았습니다.
 - **복구 종료 체크포인트**(PostgreSQL): 재생을 마치고 연결을 받기 전에 더티 버퍼를 모두 씁니다. 버퍼 25만~27만 개에 M과 S 모두 40~42초, 초당 약 6,400~6,550 버퍼로 같았습니다. 볼륨의 6,000 IOPS 근처이므로 이 구간은 Multi-AZ 여부가 아니라 **볼륨 IOPS**에 묶여 있는 것으로 보입니다.
 
-그래서 M과 S를 공정하게 비교하려면 장애 순간 남아 있는 redo 양을 맞춰야 합니다. 같은 부하를 90초만 준 뒤 장애를 냈을 때는 직전 작업 이력에 따라 redo가 M-MySQL은 10 MB, S-MySQL은 458 MB였고, RTO도 19.5초와 150초로 벌어졌습니다. 구성 차이가 아니라 이력 차이입니다. 표의 수치는 R에서 복제 지연을 확인한 것처럼, 남은 redo가 목표값(MySQL 450 MB, PostgreSQL 2 GB) 근처에 이른 뒤 장애를 낸 결과입니다. 이 목표값은 같은 부하에서 10분 동안 redo 양을 약 16초마다 기록해 정했습니다. [기록](/assets/data/ebs-multi-az-db-failover/results/calibrate-redo.json)
+그래서 M과 S를 공정하게 비교하려면 장애 순간 남아 있는 redo 양을 맞춰야 합니다. 같은 부하를 90초만 준 뒤 장애를 냈을 때는 직전 작업 이력에 따라 redo가 M-MySQL은 10 MB, S-MySQL은 458 MB였고, RTO도 19.5초와 150초로 벌어졌습니다. 구성 차이가 아니라 이력 차이입니다. 표의 수치는 R에서 복제 지연을 확인한 것처럼, 남은 redo가 목표값(MySQL 450 MB, PostgreSQL 2 GB) 근처에 이른 뒤 장애를 낸 결과입니다. 이 목표값은 같은 부하에서 10분 동안 redo 양을 약 16초마다 기록해 정했습니다. [기록](/assets/data/ebs-multi-az-db-failover/measured/calibrate-redo.json)
 
 이 값은 실제 장애에서 고정되어 있지 않습니다. MySQL은 적응형 플러시가 체크포인트 나이를 이 부하에서 530~690 MB로 붙잡아 두었으므로, 표의 MySQL 수치는 이 부하의 정상 상태보다 redo가 조금 적은 쪽입니다. PostgreSQL은 WAL이 `max_wal_size`(8 GB) 가까이 쌓였다가 체크포인트가 끝나면 떨어지는 톱니 모양이었으므로, 언제 죽느냐에 따라 재생할 WAL이 목표값의 4배까지 늘 수 있습니다. 쓰기 성능을 위해 `checkpoint_timeout`·`max_wal_size`(PostgreSQL)나 `innodb_redo_log_capacity`(MySQL)를 크게 잡을수록 M과 S의 RTO 최악값도 길어집니다. M을 고른다면 이 값과 볼륨 IOPS를 RTO 목표에 맞춰 다시 정해야 합니다.
 
@@ -217,7 +218,7 @@ S에는 다른 AZ에 준비된 것이 없으므로 AZ를 잃으면 마지막 스
 | PostgreSQL | 1 | 1,342초 | 268,392건 | 4.7초 → 8.6초 | 269초 | 275.1초 |
 | PostgreSQL | 2 | 1,684초 | 336,587건 | 6.2초 → 10.1초 | 188초 | 194.1초 |
 
-시간은 장애 시점부터 잰 값입니다. [원시 기록](/assets/data/ebs-multi-az-db-failover/results/g1-snapshot-restore.json)
+시간은 장애 시점부터 잰 값입니다. 잃은 쓰기를 생성 시간으로 나누면 PostgreSQL은 초당 약 200건, MySQL은 약 164~169건입니다. MySQL은 쓰기 한 건에 평균 6 ms쯤 걸린 셈이라, 5 ms마다 한 건인 최대치를 채우지 못했습니다. [원시 기록](/assets/data/ebs-multi-az-db-failover/measured/g1-snapshot-restore.json)
 
 두 가지가 눈에 띕니다. 첫째, **복원본의 데이터는 `CreateSnapshot`을 호출한 순간의 것**이었습니다. 네 번 모두 잃은 쓰기는 호출 0.3~0.4초 뒤부터 장애까지 응답받은 쓰기 전부였고, 그 양은 생성에 걸린 시간(16~32분)만큼이었습니다. 쓰기가 많은 DB일수록 증분 블록이 많아 생성이 오래 걸리므로, S의 RPO는 "스냅샷 주기"가 아니라 **마지막으로 완료된 스냅샷이 시작된 뒤의 시간**입니다. 생성 도중에 AZ를 잃으면 그 이전 스냅샷까지 돌아갑니다.
 
@@ -240,7 +241,7 @@ Multi-AZ 볼륨이 붙은 인스턴스는 `ModifyInstanceAttribute`로 타입을
 | 롤백(원래 버전으로) | MySQL | 20.5초 | 16.7초 |
 | 　 | PostgreSQL | 16.5초 | 7.9초 |
 
-값은 쓰기 공백입니다. 타입 변경은 2회, 업그레이드와 롤백은 1회 측정했고, 모든 실행에서 응답받은 쓰기는 잃지 않았습니다. S의 타입 키우기와 업그레이드는 구성을 S로 바꾸며 DB를 막 재시작한 직후에 실행해 더티 페이지가 적었고, 사전 체크포인트도 1.6초 만에 끝났습니다. 정지 직전 상태는 사전 체크포인트로 맞췄지만, 이 조건이 S에 조금 유리했을 수 있습니다. S의 타입 키우기는 네 번 모두 되돌리기보다 짧았습니다. [원시 기록](/assets/data/ebs-multi-az-db-failover/results/planned-summary.json)
+값은 쓰기 공백입니다. 타입 변경은 2회, 업그레이드와 롤백은 1회 측정했고, 모든 실행에서 응답받은 쓰기는 잃지 않았습니다. S의 타입 키우기와 업그레이드는 구성을 S로 바꾸며 DB를 막 재시작한 직후에 실행해 더티 페이지가 적었고, 사전 체크포인트도 1.6초 만에 끝났습니다. 정지 직전 상태는 사전 체크포인트로 맞췄지만, 이 조건이 S에 조금 유리했을 수 있습니다. S의 타입 키우기는 네 번 모두 되돌리기보다 짧았습니다. [원시 기록](/assets/data/ebs-multi-az-db-failover/measured/planned-summary.json)
 
 **타입 변경은 M이 짧았습니다.** M은 DB 정지(3~11초), 볼륨 전환, 마운트, DB 시작, DNS 변경으로 끝나 13~26초였습니다. S는 인스턴스 정지·타입 변경·시작·부팅이 들어가 28~47초였고, 앞에서 본 것처럼 시작이 용량 부족으로 거부될 수도 있습니다.
 
@@ -271,7 +272,7 @@ MySQL 8.4 LTS는 같은 LTS 계열 안의 제자리 다운그레이드를 지원
 | **R** MySQL, errant GTID(2회) | 동기 연결 462초·468초, 따라잡기 465초·471초 | 옛 primary 재시작 → clone으로 전체 복사 | 〃 |
 | **R** PostgreSQL(4회) | 동기 연결 141~319초 | 옛 primary 재시작 → `pg_rewind` → replica로 재합류 | 10.3~11.9초 |
 
-R은 옛 primary 인스턴스를 다시 시작한 시점부터 잰 값이고, 그 전에 인스턴스를 되살리는 시간(호스트 장애라면 교체 시간)이 더해집니다. 계획 전환은 쓰기를 받는 상태에서 체크포인트를 먼저 받은 뒤의 쓰기 공백입니다. [원시 기록](/assets/data/ebs-multi-az-db-failover/results/reprotect-summary.json)
+R은 옛 primary 인스턴스를 다시 시작한 시점부터 잰 값이고, 그 전에 인스턴스를 되살리는 시간(호스트 장애라면 교체 시간)이 더해집니다. 계획 전환은 쓰기를 받는 상태에서 체크포인트를 먼저 받은 뒤의 쓰기 공백입니다. [원시 기록](/assets/data/ebs-multi-az-db-failover/measured/reprotect-summary.json)
 
 M에서 호스트만 죽은 경우에는 옛 AZ의 **스토리지 복제본이 그대로 남아 있으므로** 전환 직후 `ReplicationDataState`가 `in-sync`, `FailoverReadiness`가 `ready`였습니다. 옛 인스턴스를 재시작하거나 재합류시키는 작업과 무관합니다. 다만 이것은 볼륨 API가 보고한 상태이고, 되돌아갈 **인스턴스**가 준비된 시간은 따로 봐야 합니다.
 
@@ -285,11 +286,11 @@ R은 옛 primary를 되살린 뒤 다시 replica로 붙이고 따라잡아야 �
 
 **witness를 켠 상태에서는 전환이 일어나지 않았습니다.** watchdog은 60초 동안 primary를 보지 못했지만, 다른 호스트의 witness가 primary가 살아 있다고 답했으므로 `FailoverVolumes`를 호출하지 않았습니다. 기록된 전환 이벤트는 0건이었습니다.
 
-**witness를 끄자 standby가 전환했고, 그다음은 스토리지가 막았습니다.** `FailoverVolumes`가 끝난 순간 옛 primary의 볼륨은 standby 쪽이 되어 읽기·쓰기가 모두 NVMe 오류(`sc 0x82`)로 실패했습니다. MySQL은 전환 뒤 몇 초 안에 InnoDB가 `Input/output error`로 멈췄고, XFS는 로그를 쓰지 못해 스스로 내려갔습니다. systemd가 mysqld를 다시 띄우려 했지만 데이터 디렉터리를 읽지 못해 매번 실패했습니다. 두 노드에 동시에 쓰인 쓰기는 0건이었고, 프로브는 13.2초 만에 새 primary에서 쓰기를 재개했습니다. [옛 primary 로그](/assets/data/ebs-multi-az-db-failover/results/g6-mysql-m-1796399723-old-primary.log)
+**witness를 끄자 standby가 전환했고, 그다음은 스토리지가 막았습니다.** `FailoverVolumes`가 끝난 순간 옛 primary의 볼륨은 standby 쪽이 되어 읽기·쓰기가 모두 NVMe 오류(`sc 0x82`)로 실패했습니다. MySQL은 전환 뒤 몇 초 안에 InnoDB가 `Input/output error`로 멈췄고, XFS는 로그를 쓰지 못해 스스로 내려갔습니다. systemd가 mysqld를 다시 띄우려 했지만 데이터 디렉터리를 읽지 못해 매번 실패했습니다. 두 노드에 동시에 쓰인 쓰기는 0건이었고, 프로브는 13.2초 만에 새 primary에서 쓰기를 재개했습니다. [옛 primary 로그](/assets/data/ebs-multi-az-db-failover/measured/g6-mysql-m-1796399723-old-primary.log)
 
 다만 펜싱이 **연결을 끊어 주지는 않습니다.** PostgreSQL에서 같은 실험을 했을 때 새 primary는 3초 만에 연결을 받았는데, 프로브는 옛 primary에 붙어 있던 연결에서 300초 동안 응답을 기다렸습니다. 장치는 전환 직후부터 오류를 냈고 XFS도 약 12초 뒤 내려갔지만, WAL을 `fdatasync`하던 백엔드는 300초 뒤에야 `Remote I/O error`를 받았고 PostgreSQL은 그때 비정상 종료했습니다. 서버 쪽 `statement_timeout`(1초)은 I/O에 묶인 백엔드에서 동작하지 않았습니다. MySQL 프로브에는 클라이언트 쪽 읽기 시간 초과(1초)가 있어 곧바로 다시 연결했던 것입니다.
 
-PostgreSQL 프로브에도 클라이언트 쪽 시간 초과(1초)를 넣고 다시 실험하자, 프로브는 옛 primary에서 응답 없는 쓰기 24건을 버리고 새 primary로 넘어갔습니다. 쓰기 공백은 85.2초였습니다. 앞의 실험(새 primary가 3초 만에 연결 수락)과 달리 이번에는 배경 부하가 함께 돌고 있었으므로, 새 primary는 WAL 약 2.2 GB를 재생하고(33.7초) 복구 종료 체크포인트를 마친(42.1초) 뒤인 78초에 연결을 받기 시작했습니다([새 primary 로그](/assets/data/ebs-multi-az-db-failover/results/g6-pg-m-1796421727-new-primary.log)). 공백의 대부분은 <a href="#unplanned">호스트 장애</a>의 M과 같은 크래시 복구였던 셈입니다. 두 노드에 동시에 쓰인 쓰기와 잃어버린 확인 쓰기는 이번에도 0건이었고, 옛 primary에서는 XFS가 로그 I/O 오류로 내려갔습니다. [옛 primary 로그](/assets/data/ebs-multi-az-db-failover/results/g6-pg-m-1796421727-old-primary.log)
+PostgreSQL 프로브에도 클라이언트 쪽 시간 초과(1초)를 넣고 다시 실험하자, 프로브는 옛 primary에서 응답 없는 쓰기 24건을 버리고 새 primary로 넘어갔습니다. 쓰기 공백은 85.2초였습니다. 앞의 실험(새 primary가 3초 만에 연결 수락)과 달리 이번에는 배경 부하가 함께 돌고 있었으므로, 새 primary는 WAL 약 2.2 GB를 재생하고(33.7초) 복구 종료 체크포인트를 마친(42.1초) 뒤인 78초에 연결을 받기 시작했습니다([새 primary 로그](/assets/data/ebs-multi-az-db-failover/measured/g6-pg-m-1796421727-new-primary.log)). 공백의 대부분은 <a href="#unplanned">호스트 장애</a>의 M과 같은 크래시 복구였던 셈입니다. 두 노드에 동시에 쓰인 쓰기와 잃어버린 확인 쓰기는 이번에도 0건이었고, 옛 primary에서는 XFS가 로그 I/O 오류로 내려갔습니다. [옛 primary 로그](/assets/data/ebs-multi-az-db-failover/measured/g6-pg-m-1796421727-old-primary.log)
 
 정리하면 Multi-AZ 볼륨은 오판이 일어나도 **데이터가 갈라지는 것**은 막아 줍니다. 그러나 옛 primary에 붙은 클라이언트를 정리하는 일은 남습니다. 드라이버에 클라이언트 쪽 쿼리 시간 초과를 두고, 전환 뒤 사후 처리에서 옛 노드의 DB를 정지하는 단계를 넣습니다.
 
@@ -385,7 +386,7 @@ EC2에서 MySQL·PostgreSQL을 직접 운영하면서 복제를 둘지, Multi-AZ
 - `iam-standby.json`, `iam-lambda.json`: 최소 권한 정책
 - `node/`: MySQL·PostgreSQL 설정, 복제 연결 스크립트, systemd 유닛
 - `client/`: 쓰기 프로브와 원장 대조
-- `results/`: 표에 쓴 측정 결과 요약
+- `measured/`: 표에 쓴 측정 결과 요약
 
 ### AWS 공식 참고 자료
 

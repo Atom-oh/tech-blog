@@ -1,0 +1,114 @@
+{
+ "G1-mysql-S-init300-0-1796368763": {
+  "lost_acked": 157604,
+  "unknown": 1,
+  "split_writes": 0,
+  "write_gap_s": 252.551,
+  "first_ack_after_s": 252.551,
+  "tps_recover_s": 253.0,
+  "phases_s": {},
+  "t_fail": 1796369789.193103,
+  "t_inject": 1796369788.6027114,
+  "cfg": "S",
+  "engine": "mysql",
+  "G": "G1",
+  "variant": "init300",
+  "snapshot_age_at_failure_s": 959.9,
+  "redo_at_inject": {
+   "redo_bytes": 709545198,
+   "since_checkpoint_s": 0.0
+  },
+  "snapshot_create_s": 958.3,
+  "restore_phases_s": {
+   "volume_available": 4.8,
+   "mounted": 52.76,
+   "db_started": 244.37,
+   "dns_updated": 246.56
+  },
+  "dry": false
+ },
+ "G1-mysql-S-init300-1-1796392217": {
+  "lost_acked": 323170,
+  "unknown": 1,
+  "split_writes": 0,
+  "write_gap_s": 228.295,
+  "first_ack_after_s": 228.295,
+  "tps_recover_s": 229.0,
+  "phases_s": {},
+  "t_fail": 1796394195.996117,
+  "t_inject": 1796394195.4838538,
+  "cfg": "S",
+  "engine": "mysql",
+  "G": "G1",
+  "variant": "init300",
+  "snapshot_age_at_failure_s": 1912.8,
+  "redo_at_inject": {
+   "redo_bytes": 596184725,
+   "since_checkpoint_s": 0.0
+  },
+  "snapshot_create_s": 1911.2,
+  "restore_phases_s": {
+   "volume_available": 4.69,
+   "mounted": 42.01,
+   "db_started": 218.5,
+   "dns_updated": 220.84
+  },
+  "dry": false
+ },
+ "G1-pg-S-init300-0-1796372100": {
+  "lost_acked": 268392,
+  "unknown": 1,
+  "split_writes": 0,
+  "write_gap_s": 275.079,
+  "first_ack_after_s": 275.079,
+  "tps_recover_s": 276.0,
+  "phases_s": {},
+  "t_fail": 1796373509.64692,
+  "t_inject": 1796373509.1084094,
+  "cfg": "S",
+  "engine": "pg",
+  "G": "G1",
+  "variant": "init300",
+  "snapshot_age_at_failure_s": 1343.6,
+  "redo_at_inject": {
+   "redo_bytes": 6664122680,
+   "since_checkpoint_s": 330.2
+  },
+  "snapshot_create_s": 1341.9,
+  "restore_phases_s": {
+   "volume_available": 4.7,
+   "mounted": 8.55,
+   "db_started": 268.83,
+   "dns_updated": 269.64
+  },
+  "dry": false
+ },
+ "G1-pg-S-init300-1-1796408683": {
+  "lost_acked": 336587,
+  "unknown": 1,
+  "split_writes": 0,
+  "write_gap_s": 194.113,
+  "first_ack_after_s": 194.113,
+  "tps_recover_s": 195.0,
+  "phases_s": {},
+  "t_fail": 1796410433.781165,
+  "t_inject": 1796410433.217862,
+  "cfg": "S",
+  "engine": "pg",
+  "G": "G1",
+  "variant": "init300",
+  "snapshot_age_at_failure_s": 1685.3,
+  "redo_at_inject": {
+   "redo_bytes": 6285406056,
+   "since_checkpoint_s": 386.3
+  },
+  "snapshot_create_s": 1683.7,
+  "restore_phases_s": {
+   "volume_available": 6.24,
+   "mounted": 10.08,
+   "db_started": 188.11,
+   "dns_updated": 188.96
+  },
+  "dry": false
+ }
+}

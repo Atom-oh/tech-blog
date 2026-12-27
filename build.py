@@ -296,6 +296,10 @@ def json_ld(data: dict) -> str:
     return f'\n  <script type="application/ld+json">{text}</script>'
 
 
+def last_modified(p: dict) -> datetime:
+    return p["updated"] or p["date"]
+
+
 def article_data(p: dict, meta: dict) -> dict:
     videos = post_videos(p, meta)
     images = []
@@ -514,7 +518,7 @@ def main() -> None:
                       f'<lastBuildDate>{format_datetime(posts[0]["date"])}</lastBuildDate>{rss_items}</channel></rss>\n')
 
     urls = [(f"{SITE_URL}/", posts[0]["date"]), (f"{SITE_URL}/tags/", posts[0]["date"])]
-    urls += [(p["url"], p["date"]) for p in posts]
+    urls += [(p["url"], last_modified(p)) for p in posts]
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<!-- {MARKER}; do not edit -->\n'
                          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                          + "".join(f"<url><loc>{u}</loc><lastmod>{d:%Y-%m-%d}</lastmod></url>" for u, d in urls)

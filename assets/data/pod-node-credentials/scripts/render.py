@@ -180,7 +180,9 @@ def outcome(kind, nodes, act):
 if S.get("impact"):
     T = "끊은 뒤 정상 노드의 기능이 돌아온 때"
     G = [[outcome(k, n, a) for _, n, a in CARE] for k, *_ in FUNCS]
-    D = "노드 역할의 세션을 끊은 뒤 기능별 회복. 재부팅은 재부팅한 때부터, 나머지는 끊은 때부터 센 시간. " + " ".join(f"{c}: " + ", ".join(f"{f} {s} {G[i][j][0]}" for i, (_, f, s) in enumerate(FUNCS)) + "." for j, (c, *_ ) in enumerate(CARE))
+    g = lambda f, c: G[[k for k, *_ in FUNCS].index(f)][[n for n, *_ in CARE].index(c)][0]
+    D = (f"끊은 뒤 기능이 돌아온 때를 조치 다섯 가지로 견준 표. 그대로 둔 노드는 새 파드 IP {g('fill', '그대로 둠')}, Pod Identity {g('podid', '그대로 둠')}, 이미지 받기 {g('eks-image', '그대로 둠')}. "
+         f"프로파일 재연결도 비슷하고, 시스템 파드 재시작은 Pod Identity가 {g('podid', '시스템 파드 재시작')}로 더 늦다(새 파드 IP는 재지 않음). 재부팅은 재부팅한 때부터 세어 모두 {g('fill', '재부팅')} 돌아왔고 새 노드는 처음부터 정상이다. 노드 Ready와 IRSA 앱은 모두 정상이었다.")
     b = [t(28, 42, T, 22, INK, "bold"), t(28, 68, "시간은 끊은 때부터. 재부팅만 재부팅한 때부터", 16, MUTED)]
     for j, (c, *_ ) in enumerate(CARE):
         b.append(t(232 + j * 142 + 68, 106, c, 15, INK, "bold", "middle"))

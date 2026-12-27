@@ -13,6 +13,8 @@ case "$1 $2" in
   "cloudformation describe-stack-resources")
     [ -n "$LAB_NO_STACK" ] && { echo "Stack does not exist"; exit 1; }
     case "$*" in *DataBucket*) echo lab-data;; *LogBucket*) echo lab-logs;; *FileSystem*) echo arn:aws:s3files:x:1:file-system/fs-1;; *IAM*) echo lab-role-1;; *Lambda*) echo lab-copy;; *) echo sg-1;; esac;;
+  "ssm send-command") for a; do case $a in file://*) cp "${a#file://}" "$LAB_LOG.sent";; esac; done; echo cmd-1;;
+  "ssm get-command-invocation") echo Success;;
   "logs describe-log-groups"|"events list-rules"|"ec2 describe-volumes") [ -z "$LAB_BLIND" ] || { echo "AccessDeniedException RequestExpired"; exit 1; };;
   "cloudformation delete-stack") touch "$LAB_LOG.deleted";;
   "cloudformation wait") [ -z "$LAB_LATE" ] || [ -e "$LAB_LOG.late" ] || { touch "$LAB_LOG.late"; rm -f "$LAB_LOG.lab-logs"; exit 255; };;
@@ -64,6 +66,21 @@ class S3FilesLabTests(unittest.TestCase):
 
     def test_code_updates_only_functions_of_the_stack(self):
         r, changed = self.down("code"); self.assertEqual(r.returncode, 0, r.stderr); self.assertEqual([c.split()[3] for c in changed], ["lab-copy"])
+
+    def test_run_stops_when_the_folder_never_mounts(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d); log = root / "log"; log.touch(); env = {**os.environ, "PATH": f"{root}{os.pathsep}{os.defpath}", "LAB_LOG": str(log)}
+            for n, body in {"aws": AWS, "sleep": "#!/bin/sh\n", "mountpoint": '#!/bin/sh\n[ -e "$LAB_LOG.mounted" ]\n'}.items(): (root / n).write_text(body); (root / n).chmod(0o755)
+            r = subprocess.run(["bash", str(S / "lab.sh"), "run", "writer", "echo hi"], env=env, capture_output=True, text=True, timeout=60); self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            setup, command = json.loads((root / "log.sent").read_text())["commands"]; self.assertEqual(command, "echo hi")
+            setup = setup.replace("/opt/lab", str(root / "lab")).replace("/etc/lab.env", str(root / "lab.env")); (root / "lab.env").write_text("X=1\n")   # what the server would run, kept inside the temporary folder
+            for mounted in (False, True):
+                if mounted: (root / "log.mounted").touch()
+                r = subprocess.run(["sh", "-c", setup + "\necho ran"], env=env, capture_output=True, text=True, timeout=60)
+                self.assertEqual((r.returncode == 0, "ran" in r.stdout, "멈춥니다" in r.stderr), (mounted, mounted, not mounted), r.stderr)
+
+    def test_usage_shows_only_the_usage(self):
+        r, changed = self.down(""); self.assertEqual((r.returncode, changed), (2, [])); self.assertIn("lab.sh down", r.stdout); self.assertNotIn("set -", r.stdout)
 
     def test_leftover_is_reported_as_failure(self):
         r, _ = self.down(LAB_LEFT="fsmt-1"); self.assertNotEqual(r.returncode, 0); self.assertIn("아직 있음: 마운트 대상", r.stdout)

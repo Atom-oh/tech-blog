@@ -1,0 +1,55 @@
+2026-12-04T15:57:11.351243Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.11) starting as process 14759
+2026-12-04T15:57:11.354963Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-04T15:57:11.368763Z 1 [Warning] [MY-012638] [InnoDB] Retry attempts for reading partial data failed.
+2026-12-04T15:57:11.368799Z 1 [ERROR] [MY-012642] [InnoDB] Tried to read 1024 bytes at offset 0, but was only able to read 0
+2026-12-04T15:57:11.368804Z 1 [ERROR] [MY-012592] [InnoDB] Operating system error number 5 in a file operation.
+2026-12-04T15:57:11.368811Z 1 [ERROR] [MY-012596] [InnoDB] Error number 5 means 'Input/output error'
+2026-12-04T15:57:11.368816Z 1 [ERROR] [MY-012646] [InnoDB] File mysql.ibd: 'read' returned OS error 105. Cannot continue operation
+2026-12-04T15:57:11.368825Z 1 [ERROR] [MY-012981] [InnoDB] Cannot continue operation.
+2026-12-04T15:57:12.216926Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-12-04T15:57:12.388676Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.11) starting as process 14789
+2026-12-04T15:57:12.392331Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-04T15:57:12.406369Z 1 [Warning] [MY-012638] [InnoDB] Retry attempts for reading partial data failed.
+2026-12-04T15:57:12.406398Z 1 [ERROR] [MY-012642] [InnoDB] Tried to read 1024 bytes at offset 0, but was only able to read 0
+2026-12-04T15:57:12.406403Z 1 [ERROR] [MY-012592] [InnoDB] Operating system error number 5 in a file operation.
+2026-12-04T15:57:12.406410Z 1 [ERROR] [MY-012596] [InnoDB] Error number 5 means 'Input/output error'
+2026-12-04T15:57:12.406415Z 1 [ERROR] [MY-012646] [InnoDB] File mysql.ibd: 'read' returned OS error 105. Cannot continue operation
+2026-12-04T15:57:12.406424Z 1 [ERROR] [MY-012981] [InnoDB] Cannot continue operation.
+2026-12-04T15:57:13.416495Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-12-04T15:57:13.589247Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.11) starting as process 14819
+2026-12-04T15:57:13.592918Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-04T15:57:13.607364Z 1 [Warning] [MY-012638] [InnoDB] Retry attempts for reading partial data failed.
+2026-12-04T15:57:13.607399Z 1 [ERROR] [MY-012642] [InnoDB] Tried to read 1024 bytes at offset 0, but was only able to read 0
+2026-12-04T15:57:13.607404Z 1 [ERROR] [MY-012592] [InnoDB] Operating system error number 5 in a file operation.
+2026-12-04T15:57:13.607411Z 1 [ERROR] [MY-012596] [InnoDB] Error number 5 means 'Input/output error'
+2026-12-04T15:57:13.607416Z 1 [ERROR] [MY-012646] [InnoDB] File mysql.ibd: 'read' returned OS error 105. Cannot continue operation
+2026-12-04T15:57:13.607425Z 1 [ERROR] [MY-012981] [InnoDB] Cannot continue operation.
+2026-12-04T15:57:14.407569Z 0 [System] [MY-015017] [Server] MySQL Server Initialization - start.
+2026-12-04T15:57:14.408560Z 0 [System] [MY-013169] [Server] /usr/sbin/mysqld (mysqld 8.4.11) initializing of server in progress as process 14855
+2026-12-04T15:57:14.409500Z 0 [ERROR] [MY-013236] [Server] The designated data directory /data/mysql/ is unusable. You can remove all files that the server added to it.
+2026-12-04T15:57:14.409538Z 0 [ERROR] [MY-010119] [Server] Aborting
+2026-12-04T15:57:14.409783Z 0 [System] [MY-015018] [Server] MySQL Server Initialization - end.
+2026-12-04T15:57:14.446610Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-12-04T15:57:14.617631Z 0 [Warning] [MY-010091] [Server] Can't create test file /data/mysql/mysqld_tmp_file_case_insensitive_test.lower-test
+2026-12-04T15:57:14.617678Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.11) starting as process 14857
+2026-12-04T15:57:14.619188Z 0 [Warning] [MY-010091] [Server] Can't create test file /data/mysql/mysqld_tmp_file_case_insensitive_test.lower-test
+2026-12-04T15:57:14.619192Z 0 [Warning] [MY-010159] [Server] Setting lower_case_table_names=2 because file system for /data/mysql/ is case insensitive
+mysqld: File './binlog.index' not found (OS errno 5 - Input/output error)
+2026-12-04T15:57:14.619884Z 0 [ERROR] [MY-010119] [Server] Aborting
+2026-12-04T15:57:14.620489Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 8.4.11)  MySQL Community Server - GPL.
+2026-12-04T15:57:14.620497Z 0 [System] [MY-015016] [Server] MySQL Server - end.
+[ 9677.630160] nvme0n1: I/O Cmd(0x2) @ LBA 147936, 32 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 9677.635546] nvme0n1: I/O Cmd(0x2) @ LBA 147936, 8 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 9678.667600] nvme0n1: I/O Cmd(0x2) @ LBA 147936, 32 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 9678.673182] nvme0n1: I/O Cmd(0x2) @ LBA 147936, 8 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 9679.868458] nvme0n1: I/O Cmd(0x2) @ LBA 147936, 32 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 9679.874208] nvme0n1: I/O Cmd(0x2) @ LBA 147936, 8 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 9680.498151] nvme0n1: I/O Cmd(0x1) @ LBA 314880128, 32 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 9680.500671] nvme0n1: I/O Cmd(0x1) @ LBA 128, 32 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 9680.503152] XFS (nvme0n1): metadata I/O error in "xfs_buf_ioend_handle_error+0xdc/0x3c8" at daddr 0x12c4b080 len 32 error 121
+[ 9680.505978] nvme0n1: I/O Cmd(0x1) @ LBA 314714200, 16 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 9680.506241] nvme0n1: I/O Cmd(0x1) @ LBA 314880128, 32 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 9680.509712] XFS (nvme0n1): log I/O error -121
+[ 9680.511096] nvme0n1: I/O Cmd(0x1) @ LBA 128, 32 blocks, I/O Error (sct 0x0 / sc 0x82) MORE 
+[ 9680.511687] XFS (nvme0n1): Filesystem has been shut down due to log error (0x2).
+[ 9680.515154] XFS (nvme0n1): Please unmount the filesystem and rectify the problem(s).

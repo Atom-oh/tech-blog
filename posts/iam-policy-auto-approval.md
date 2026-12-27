@@ -1,6 +1,7 @@
 ---
 title: "자동 승인해도 되는 IAM 정책 변경의 기준"
 date: 2026-12-26
+updated: 2026-12-27
 order: 8
 description: "버킷 하나를 읽는 권한을 받는 데 며칠이 걸립니다. 정답을 아는 IAM 정책 변경 36개를 Access Analyzer의 검사로 나눠 보고, 무엇을 자동으로 통과시켜도 되고 무엇을 사람이 봐야 하는지 정리했습니다."
 tags: security, iam
@@ -282,7 +283,7 @@ Deny를 **더 넓힌** 변경(A09)은 그대로 통과했습니다. 유료 호�
 - **업무에 맞는 권한인지.** 허용 범위는 계산할 수 있지만 필요한지는 계산할 수 없습니다.
 - **버킷에 지금 무엇이 들어 있는지.** 저위험 목록은 적은 날의 판단입니다.
 - **함께 붙은 다른 정책.** API는 보낸 문서만 봅니다.
-- **조직과 계정 조건.** [문서](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-checks-validating-policies.html)에 따르면 어떤 계정이 우리 조직 소속인지 모르고, `aws:PrincipalOrgId`와 `aws:PrincipalAccount` 조건의 값도 견주지 못합니다. 그래서 샘플은 이런 조건이 걸린 문장을 더하거나 빼거나 고치면 사람에게 넘깁니다. 반면 [4장](#results)의 접힌 표에 있는 A13은 자동 승인됐는데, 더한 조건 `aws:SourceAccount`가 이 규칙의 대상이 아니고 역할을 맡을 수 있는 경우를 줄이기만 하기 때문입니다.
+- **조직과 계정 조건.** [문서](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-checks-validating-policies.html)에 따르면 어떤 계정이 우리 조직 소속인지 모르고, `aws:PrincipalOrgID`와 `aws:PrincipalAccount` 조건의 값도 견주지 못합니다. 그래서 샘플은 이런 조건이 걸린 문장을 더하거나 빼거나 고치면 사람에게 넘깁니다. 반면 [4장](#results)의 접힌 표에 있는 A13은 자동 승인됐는데, 더한 조건 `aws:SourceAccount`가 이 규칙의 대상이 아니고 역할을 맡을 수 있는 경우를 줄이기만 하기 때문입니다.
 - **넘겨주는 역할이 얼마나 센지.** `PassRole`의 대상 이름은 보이지만 그 역할의 권한은 보이지 않습니다.
 
 그래서 저위험 목록에는 **내용이 바뀌어도 괜찮은 것만** 넣고, 데이터 분류가 바뀌면 목록도 함께 고쳐야 합니다. 요청 이유도 의도 파일에 남기면 나중에 사람이 볼 수 있습니다.
@@ -351,7 +352,7 @@ python3 scripts/check_policy.py --type identity --current current.json --propose
 
 "새 접근"은 저위험 범위 안인지, "금지 동작"과 "중요 리소스"는 금지 목록에 걸리는지를 본 결과입니다. `make_policy.py`는 표에 있는 요청만 정책으로 바꿉니다. 버킷 이름에 `*`를 쓰거나 버킷 전체에 쓰기를 달라고 하면 짐작하지 않고 멈춥니다.
 
-**Deny를 지운 변경**을 넣으면 이렇게 나옵니다.
+**Deny를 지운 변경**을 넣으면 이렇게 나옵니다. [5장](#deny)의 그림에 나온 테이블 삭제(H07)가 아니라, 5장 끝에서 말한 비공개 폴더의 Deny를 지우는 경우(H06)입니다. 지금 정책의 다른 문장이 그 폴더를 허용하고 있어서 "새 접근"에서도 걸립니다.
 
 ```bash
 jq .current cases/H06.json > current.json; jq .proposed cases/H06.json > proposed.json

@@ -20,9 +20,9 @@
 | `node/my.cnf`, `node/bench.conf` | MySQL 8.4·PostgreSQL 17 설정(내구성 설정 포함). |
 | `node/repl.sh` | R 구성의 복제 연결. MySQL은 replica로 붙기 전에 `rpl_semi_sync_source_enabled`를 끕니다. |
 | `node/*.service` | watchdog·witness systemd 유닛. |
-| `client/probe.py`, `client/ledger.py` | 초당 200건 쓰기 프로브와 원장 대조. 커밋 응답을 받은 ID가 전환 뒤 DB에 모두 있는지, 두 노드에 동시에 쓰인 ID가 있는지 판정합니다. PostgreSQL 쓰기에는 클라이언트 쪽 1초 시간 초과를 둡니다(libpq에는 읽기 시간 초과가 없습니다). |
+| `client/probe.py`, `client/ledger.py` | 초당 최대 200건 쓰기 프로브(앞 쓰기의 응답을 받은 뒤 다음을 보냄)와 원장 대조. 커밋 응답을 받은 ID가 전환 뒤 DB에 모두 있는지, 두 노드에 동시에 쓰인 ID가 있는지 판정합니다. PostgreSQL 쓰기에는 클라이언트 쪽 1초 시간 초과를 둡니다(libpq에는 읽기 시간 초과가 없습니다). |
 
-## 측정 결과(`results/`)
+## 측정 결과(`measured/`)
 
 | 파일 | 내용 |
 |---|---|
@@ -37,7 +37,7 @@
 | `fencing-summary.json`, `g6-*-old-primary.log`, `g6-*-new-primary.log` | 오판 전환(G6)과 옛·새 primary 로그 |
 | `managed-lambda-mysql.json` | EventBridge·Lambda 경로만 켠 전환의 이벤트 도착 시각 |
 
-`lost_acked`는 잃은 쓰기의 개수입니다. 원본은 프로브 ID 목록입니다. `dry: true`인 항목은 측정 절차를 맞추던 예비 실행으로, 본문 표에는 쓰지 않았습니다.
+`lost_acked`는 잃은 쓰기의 개수입니다. 원본은 프로브 ID 목록입니다. 로그의 호스트 이름과 UUID는 `ip-HOST`, `SERVER-UUID`로 가렸습니다. `dry: true`인 항목은 측정 절차를 맞추던 예비 실행으로, 본문 표에는 쓰지 않았습니다.
 
 ## 주의할 점
 

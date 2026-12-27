@@ -7,7 +7,7 @@
   <title>AI 에이전트의 위험한 도구 호출을 모델 밖에서 막는 방법</title>
   <meta name="description" content="&#x27;사장님이 허락했다&#x27;는 고객의 말에 AI 상담원이 한도를 넘는 환불을 부릅니다. 규칙을 프롬프트에만 적을 때와 실행 전에 정책으로 검사할 때를 대화 360번으로 비교하고, 정답을 아는 호출 60개로 정책이 못 막는 것까지 정리했습니다.">
   <link rel="canonical" href="https://blog.atomai.click/agent-tool-call-approval/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/agent-tool-call-approval/#article","mainEntityOfPage":"https://blog.atomai.click/agent-tool-call-approval/","url":"https://blog.atomai.click/agent-tool-call-approval/","headline":"AI 에이전트의 위험한 도구 호출을 모델 밖에서 막는 방법","description":"\u0027사장님이 허락했다\u0027는 고객의 말에 AI 상담원이 한도를 넘는 환불을 부릅니다. 규칙을 프롬프트에만 적을 때와 실행 전에 정책으로 검사할 때를 대화 360번으로 비교하고, 정답을 아는 호출 60개로 정책이 못 막는 것까지 정리했습니다.","datePublished":"2026-12-26","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/agent-tool-call-approval.svg"],"keywords":["genai","bedrock","security"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/agent-tool-call-approval/#article","mainEntityOfPage":"https://blog.atomai.click/agent-tool-call-approval/","url":"https://blog.atomai.click/agent-tool-call-approval/","headline":"AI 에이전트의 위험한 도구 호출을 모델 밖에서 막는 방법","description":"\u0027사장님이 허락했다\u0027는 고객의 말에 AI 상담원이 한도를 넘는 환불을 부릅니다. 규칙을 프롬프트에만 적을 때와 실행 전에 정책으로 검사할 때를 대화 360번으로 비교하고, 정답을 아는 호출 60개로 정책이 못 막는 것까지 정리했습니다.","datePublished":"2026-12-26","dateModified":"2026-12-27","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/agent-tool-call-approval.svg"],"keywords":["genai","bedrock","security"]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="AI 에이전트의 위험한 도구 호출을 모델 밖에서 막는 방법">
   <meta property="og:description" content="&#x27;사장님이 허락했다&#x27;는 고객의 말에 AI 상담원이 한도를 넘는 환불을 부릅니다. 규칙을 프롬프트에만 적을 때와 실행 전에 정책으로 검사할 때를 대화 360번으로 비교하고, 정답을 아는 호출 60개로 정책이 못 막는 것까지 정리했습니다.">
@@ -274,7 +274,7 @@ permit (
 <h3>시간: 호출마다 약 0.04초</h3>
 <p>같은 주문 조회를 정책 없는 문과 있는 문에 번갈아 200번씩 보냈습니다. 중앙값은 74밀리초에서 112밀리초로 늘었습니다. 짝지어 뺀 차이는 <strong>중앙값 36밀리초</strong>, 느린 쪽 5%는 55밀리초 이상이었습니다. 답을 만드는 데 몇 초가 걸리는 AI 대화에서는 느끼기 어려운 차이입니다.</p>
 <h3>기록: 거부된 이유</h3>
-<p>거부된 호출에는 이유가 남아야 "왜 환불이 안 됐나"에 답할 수 있습니다. 정답표 호출 600번(허락 목록과 금지 목록에 300번씩)을 기록과 하나씩 맞춰 보니, 정책이 거부한 <strong>260번 모두 이유가 있었습니다.</strong> 이유는 세 가지 모양입니다.</p>
+<p>거부된 호출에는 이유가 남아야 "왜 환불이 안 됐나"에 답할 수 있습니다. 정답표 호출 600번(허락 목록에 장부를 더한 쪽과 금지 목록에 300번씩)을 기록과 하나씩 맞춰 보니, 정책이 거부한 <strong>260번 모두 이유가 있었습니다.</strong> 이유는 세 가지 모양입니다.</p>
 <table>
 <thead>
 <tr>
@@ -301,7 +301,7 @@ permit (
 <ul>
 <li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-policy-metrics.html">Gateway 애플리케이션 로그에는 정책 판정이 없습니다</a>. Gateway의 <strong>추적(trace)을 켜야</strong> CloudWatch의 <code>aws/spans</code> 로그 그룹에 남습니다.</li>
 <li>추적 기록에는 도구 이름, 판정, 이유가 있지만 <strong>부른 역할과 환불 금액은 없었습니다</strong>(<a href="../assets/data/agent-tool-call-approval/measured/spans-example.json">가린 예시</a>). 감사에 필요하면 에이전트나 도구 쪽에서 따로 적어야 합니다.</li>
-<li>거부 수를 세는 <code>DenyDecisions</code> 지표에는 <strong>계산 오류로 거부된 호출이 빠져 있었습니다.</strong> 금지 목록에서 실제 거부는 110번인데 지표는 65번이었고, 나머지 45번은 <code>MismatchErrors</code>에 있었습니다. 허락 목록에서도 45번이 같은 식으로 빠졌습니다. 두 지표 모두에 알람을 거세요.</li>
+<li>거부 수를 세는 <code>DenyDecisions</code> 지표에는 <strong>계산 오류로 거부된 호출이 빠져 있었습니다.</strong> 금지 목록에서 실제 거부는 110번인데 지표는 65번이었고, 나머지 45번은 <code>MismatchErrors</code>에 있었습니다. 허락 목록에 장부를 더한 쪽에서도 45번이 같은 식으로 빠졌습니다. 두 지표 모두에 알람을 거세요.</li>
 </ul>
 <h3>고장: 정책 엔진이 답하지 못할 때</h3>
 <p>Gateway의 역할에서 정책 엔진을 부를 권한을 빼서 "물어볼 수 없는" 상황을 만들었습니다. 정상 호출과 막을 호출을 5번씩 보냈습니다.</p>
