@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 454" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>거래 1만 건을 네 칸으로 나누면</title><desc>채점 자료의 거래 1만 건당 건수. 사기 12.4건 중 막은 사기 9.8건, 놓친 사기 2.6건. 정상 9,987.6건 중 잘못 막은 정상 7.9건, 통과한 정상 9,979.7건. 모두 통과시켜도 정확도는 99.88%지만 막은 사기는 0건이다. 이 기준값의 정확도는 99.89%다.</desc><rect width="960" height="454" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">거래 1만 건을 네 칸으로 나누면</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">정상을 10건까지만 막기로 하고 고른 기준값의 결과</text>
+<text x="330.0" y="108.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">막음</text>
+<text x="700.0" y="108.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="middle">통과</text>
+<text x="28.0" y="172.0" font-size="18" fill="#a03c1c" font-weight="bold" text-anchor="start">사기</text>
+<text x="28.0" y="196.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">12.4건</text>
+<text x="28.0" y="288.0" font-size="18" fill="#2f5f51" font-weight="bold" text-anchor="start">정상</text>
+<text x="28.0" y="312.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">9,987.6건</text>
+<rect x="150.0" y="122.0" width="356.0" height="104.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="328.0" y="159.9" font-size="28" fill="#2f5f51" font-weight="bold" text-anchor="middle">9.8건</text>
+<text x="328.0" y="183.8" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="middle">막은 사기</text>
+<text x="328.0" y="207.7" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="middle">잘한 일</text>
+<rect x="520.0" y="122.0" width="356.0" height="104.0" rx="10" fill="#f6e7de" stroke="#a03c1c" stroke-width="2"/>
+<text x="698.0" y="159.9" font-size="28" fill="#a03c1c" font-weight="bold" text-anchor="middle">2.6건</text>
+<text x="698.0" y="183.8" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="middle">놓친 사기</text>
+<text x="698.0" y="207.7" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="middle">사기 피해</text>
+<rect x="150.0" y="238.0" width="356.0" height="104.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="328.0" y="275.9" font-size="28" fill="#7a5a00" font-weight="bold" text-anchor="middle">7.9건</text>
+<text x="328.0" y="299.8" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="middle">잘못 막은 정상</text>
+<text x="328.0" y="323.7" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="middle">고객 피해</text>
+<rect x="520.0" y="238.0" width="356.0" height="104.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="698.0" y="275.9" font-size="28" fill="#5f615a" font-weight="bold" text-anchor="middle">9,979.7건</text>
+<text x="698.0" y="299.8" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="middle">통과한 정상</text>
+<text x="698.0" y="323.7" font-size="16.5" fill="#262724" font-weight="normal" text-anchor="middle">잘한 일</text>
+<rect x="28.0" y="366.0" width="442.0" height="66.0" rx="10" fill="#eceae3" stroke="#5f615a" stroke-width="2"/>
+<text x="249.0" y="393.7" font-size="18" fill="#5f615a" font-weight="bold" text-anchor="middle">모두 통과: 정확도 99.88%</text>
+<text x="249.0" y="416.9" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">막은 사기 0건</text>
+<rect x="490.0" y="366.0" width="442.0" height="66.0" rx="10" fill="#dfeaf0" stroke="#2b5c78" stroke-width="2"/>
+<text x="711.0" y="393.7" font-size="18" fill="#2b5c78" font-weight="bold" text-anchor="middle">이 기준값: 정확도 99.89%</text>
+<text x="711.0" y="416.9" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">사기 114건 중 90건을 막음</text>
+</svg>

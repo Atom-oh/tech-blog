@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>사기는 조금 더, 정상은 훨씬 더 막힌다</title><desc>채점 자료의 사기 114건과 정상 92,084건. 한도 5건(기준값 0.6188): 막은 사기 86건, 1만 건당 잘못 막은 정상 2.6건. 한도 10건(기준값 0.1051): 막은 사기 90건, 1만 건당 잘못 막은 정상 7.9건. 한도 20건(기준값 0.0189): 막은 사기 91건, 1만 건당 잘못 막은 정상 17.6건. 한도 50건(기준값 0.0043): 막은 사기 92건, 1만 건당 잘못 막은 정상 44.4건. 한도 100건(기준값 0.0016): 막은 사기 95건, 1만 건당 잘못 막은 정상 99.0건.</desc><rect width="960" height="430" rx="16" fill="#faf9f6"/>
+<text x="28.0" y="42.0" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">사기는 조금 더, 정상은 훨씬 더 막힌다</text>
+<text x="28.0" y="68.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">아래로 갈수록 기준값을 낮춰 더 많이 의심한다</text>
+<text x="28.0" y="104.0" font-size="16" fill="#5f615a" font-weight="normal" text-anchor="start">정상 한도</text>
+<text x="150.0" y="104.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="start">막은 사기 (전체 114건)</text>
+<text x="540.0" y="104.0" font-size="16" fill="#a03c1c" font-weight="bold" text-anchor="start">잘못 막은 정상 (1만 건당)</text>
+<text x="28.0" y="145.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">5건</text>
+<rect x="150.0" y="120.0" width="290.0" height="36.0" rx="5" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<rect x="150.0" y="120.0" width="218.8" height="36.0" rx="5" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="452.0" y="145.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">86건</text>
+<rect x="540.0" y="120.0" width="8.1" height="36.0" rx="5" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="558.1" y="145.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">2.6건</text>
+<text x="28.0" y="197.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">10건</text>
+<rect x="150.0" y="172.0" width="290.0" height="36.0" rx="5" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<rect x="150.0" y="172.0" width="228.9" height="36.0" rx="5" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="452.0" y="197.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">90건</text>
+<rect x="540.0" y="172.0" width="24.8" height="36.0" rx="5" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="574.8" y="197.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">7.9건</text>
+<text x="28.0" y="249.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">20건</text>
+<rect x="150.0" y="224.0" width="290.0" height="36.0" rx="5" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<rect x="150.0" y="224.0" width="231.5" height="36.0" rx="5" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="452.0" y="249.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">91건</text>
+<rect x="540.0" y="224.0" width="55.0" height="36.0" rx="5" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="605.0" y="249.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">17.6건</text>
+<text x="28.0" y="301.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">50건</text>
+<rect x="150.0" y="276.0" width="290.0" height="36.0" rx="5" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<rect x="150.0" y="276.0" width="234.0" height="36.0" rx="5" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="452.0" y="301.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">92건</text>
+<rect x="540.0" y="276.0" width="138.9" height="36.0" rx="5" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="688.9" y="301.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">44.4건</text>
+<text x="28.0" y="353.0" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">100건</text>
+<rect x="150.0" y="328.0" width="290.0" height="36.0" rx="5" fill="#dcebe4" stroke="none" stroke-width="2"/>
+<rect x="150.0" y="328.0" width="241.7" height="36.0" rx="5" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="452.0" y="353.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">95건</text>
+<rect x="540.0" y="328.0" width="310.0" height="36.0" rx="5" fill="#a03c1c" stroke="none" stroke-width="2"/>
+<text x="860.0" y="353.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">99.0건</text>
+<text x="28.0" y="408.0" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">한도 5건 → 100건: 사기 9건을 더 막는 동안, 정상 889건을 더 막았다 (채점 자료 92,198건에서)</text>
+</svg>

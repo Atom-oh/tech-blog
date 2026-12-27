@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 498" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>섞어 나누면 성적이 높게 나온다</title><desc>시간 순서로 나누면 0~24시간 학습(사기 272건), 24~36시간 기준값 고르기(87건), 36~48시간 채점(114건)이다. 막은 사기의 비율은 시간 순서 78.9%, 무작위 20번 평균 84.9%(81.0~89.9%). 무작위로 나눈 뒤 36시간 이후의 거래만 채점하면 평균 77.7%다. 정상 한도 10건.</desc><rect width="360" height="498" rx="16" fill="#faf9f6"/>
+<text x="16.0" y="32.0" font-size="20" fill="#262724" font-weight="bold" text-anchor="start">섞어 나누면 성적이 높게 나온다</text>
+<text x="16.0" y="56.0" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">막은 사기의 비율(정상 한도 10건)</text>
+<text x="16.0" y="86.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="start">시간 순서</text>
+<rect x="12.0" y="96.0" width="166.0" height="62.0" rx="10" fill="#dfeaf0" stroke="#2b5c78" stroke-width="2"/>
+<text x="95.0" y="125.0" font-size="15.5" fill="#2b5c78" font-weight="bold" text-anchor="middle">학습</text>
+<text x="95.0" y="145.5" font-size="14.0" fill="#262724" font-weight="normal" text-anchor="middle">사기 272건</text>
+<rect x="182.0" y="96.0" width="81.0" height="62.0" rx="10" fill="#f7edcf" stroke="#7a5a00" stroke-width="2"/>
+<text x="222.5" y="125.0" font-size="15.5" fill="#7a5a00" font-weight="bold" text-anchor="middle">고르기</text>
+<text x="222.5" y="145.5" font-size="14.0" fill="#262724" font-weight="normal" text-anchor="middle">사기 87건</text>
+<rect x="267.0" y="96.0" width="81.0" height="62.0" rx="10" fill="#dcebe4" stroke="#2f5f51" stroke-width="2"/>
+<text x="307.5" y="125.0" font-size="15.5" fill="#2f5f51" font-weight="bold" text-anchor="middle">채점</text>
+<text x="307.5" y="145.5" font-size="14.0" fill="#262724" font-weight="normal" text-anchor="middle">사기 114건</text>
+<text x="16.0" y="186.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="start">무작위</text>
+<rect x="12.0" y="196.0" width="12.1" height="30.0" rx="3" fill="#dfeaf0" stroke="#2b5c78" stroke-width="1.6"/>
+<rect x="26.1" y="196.0" width="12.1" height="30.0" rx="3" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<rect x="40.2" y="196.0" width="12.1" height="30.0" rx="3" fill="#dfeaf0" stroke="#2b5c78" stroke-width="1.6"/>
+<rect x="54.2" y="196.0" width="12.1" height="30.0" rx="3" fill="#f7edcf" stroke="#7a5a00" stroke-width="1.6"/>
+<rect x="68.3" y="196.0" width="12.1" height="30.0" rx="3" fill="#dfeaf0" stroke="#2b5c78" stroke-width="1.6"/>
+<rect x="82.4" y="196.0" width="12.1" height="30.0" rx="3" fill="#dfeaf0" stroke="#2b5c78" stroke-width="1.6"/>
+<rect x="96.5" y="196.0" width="12.1" height="30.0" rx="3" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<rect x="110.6" y="196.0" width="12.1" height="30.0" rx="3" fill="#f7edcf" stroke="#7a5a00" stroke-width="1.6"/>
+<rect x="124.7" y="196.0" width="12.1" height="30.0" rx="3" fill="#dfeaf0" stroke="#2b5c78" stroke-width="1.6"/>
+<rect x="138.8" y="196.0" width="12.1" height="30.0" rx="3" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<rect x="152.8" y="196.0" width="12.1" height="30.0" rx="3" fill="#dfeaf0" stroke="#2b5c78" stroke-width="1.6"/>
+<rect x="166.9" y="196.0" width="12.1" height="30.0" rx="3" fill="#dfeaf0" stroke="#2b5c78" stroke-width="1.6"/>
+<rect x="181.0" y="196.0" width="12.1" height="30.0" rx="3" fill="#f7edcf" stroke="#7a5a00" stroke-width="1.6"/>
+<rect x="195.1" y="196.0" width="12.1" height="30.0" rx="3" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<rect x="209.2" y="196.0" width="12.1" height="30.0" rx="3" fill="#dfeaf0" stroke="#2b5c78" stroke-width="1.6"/>
+<rect x="223.2" y="196.0" width="12.1" height="30.0" rx="3" fill="#dfeaf0" stroke="#2b5c78" stroke-width="1.6"/>
+<rect x="237.3" y="196.0" width="12.1" height="30.0" rx="3" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<rect x="251.4" y="196.0" width="12.1" height="30.0" rx="3" fill="#dfeaf0" stroke="#2b5c78" stroke-width="1.6"/>
+<rect x="265.5" y="196.0" width="12.1" height="30.0" rx="3" fill="#f7edcf" stroke="#7a5a00" stroke-width="1.6"/>
+<rect x="279.6" y="196.0" width="12.1" height="30.0" rx="3" fill="#dfeaf0" stroke="#2b5c78" stroke-width="1.6"/>
+<rect x="293.7" y="196.0" width="12.1" height="30.0" rx="3" fill="#dcebe4" stroke="#2f5f51" stroke-width="1.6"/>
+<rect x="307.8" y="196.0" width="12.1" height="30.0" rx="3" fill="#dfeaf0" stroke="#2b5c78" stroke-width="1.6"/>
+<rect x="321.8" y="196.0" width="12.1" height="30.0" rx="3" fill="#f7edcf" stroke="#7a5a00" stroke-width="1.6"/>
+<rect x="335.9" y="196.0" width="12.1" height="30.0" rx="3" fill="#dfeaf0" stroke="#2b5c78" stroke-width="1.6"/>
+<text x="16.0" y="262.0" font-size="16" fill="#2f5f51" font-weight="bold" text-anchor="start">시간 순서로 나눔</text>
+<text x="344.0" y="262.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="end">78.9%</text>
+<rect x="16.0" y="271.0" width="328.0" height="20.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="271.0" width="258.9" height="20.0" rx="4" fill="#2f5f51" stroke="none" stroke-width="2"/>
+<text x="16.0" y="310.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">뒤 12시간으로 채점</text>
+<text x="16.0" y="344.0" font-size="16" fill="#7a5a00" font-weight="bold" text-anchor="start">무작위로 섞어 나눔</text>
+<text x="344.0" y="344.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="end">84.9%</text>
+<rect x="16.0" y="353.0" width="328.0" height="20.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="353.0" width="278.4" height="20.0" rx="4" fill="#7a5a00" stroke="none" stroke-width="2"/>
+<text x="16.0" y="392.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">20번 평균</text>
+<text x="16.0" y="426.0" font-size="16" fill="#2b5c78" font-weight="bold" text-anchor="start">무작위, 같은 시간대만</text>
+<text x="344.0" y="426.0" font-size="18" fill="#262724" font-weight="bold" text-anchor="end">77.7%</text>
+<rect x="16.0" y="435.0" width="328.0" height="20.0" rx="4" fill="#eceae3" stroke="none" stroke-width="2"/>
+<rect x="16.0" y="435.0" width="254.8" height="20.0" rx="4" fill="#2b5c78" stroke="none" stroke-width="2"/>
+<text x="16.0" y="474.0" font-size="14.5" fill="#5f615a" font-weight="normal" text-anchor="start">36시간 뒤 거래만 채점</text>
+</svg>
