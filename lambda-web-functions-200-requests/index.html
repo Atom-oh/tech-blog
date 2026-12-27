@@ -68,6 +68,35 @@
 
 <p><strong>Web Function</strong>은 실행 환경 하나가 여러 요청을 함께 받습니다. Express 같은 일반 웹 서버를 그대로 올리고, 한 환경이 동시에 받을 수의 <strong>상한</strong>을 1~128 사이에서 정합니다. 기본값은 64입니다(<a href="https://docs.aws.amazon.com/lambda/latest/dg/web-functions-scaling.html">확장 문서</a>). 환경은 2 vCPU(<a href="https://docs.aws.amazon.com/lambda/latest/dg/web-functions-configuration.html">설정 문서</a>), 메모리 2 GB(<a href="https://docs.aws.amazon.com/lambda/latest/dg/web-functions-best-practices.html">모범 사례</a>)입니다.</p>
 <p>상한이 64라면 요청 200개에 환경 4개면 될 것 같습니다. re:Invent 2026 발표에서도 200개 요청을 환경 2개로 받거나(<a href="https://youtu.be/bNfVk6LqLsg">SVS350</a>), 긴 연결 200개를 약 6개로 받는(<a href="https://youtu.be/mLa3OUcSWWA">SVS348</a>) 모습을 보여 줬습니다(두 발표 모두 전사본으로 확인). 갓 만든 내 함수도 그럴까요?</p>
+<h3>환경이 켜지고 사라지는 순서</h3>
+<p>환경 하나는 세 단계를 거칩니다(<a href="https://docs.aws.amazon.com/lambda/latest/dg/web-functions-env-lifecycle.html">수명 주기 문서</a>).</p>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>Lambda가 하는 일</th>
+<th>앱이 지킬 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>켜기</td>
+<td>코드를 내려받고 런타임을 준비한 뒤 웹 서버 프로세스를 띄움</td>
+<td>10초 안에 <code>AWS_LAMBDA_HTTP_ENDPOINT</code>의 주소에서 받기 시작</td>
+</tr>
+<tr>
+<td>요청 받기</td>
+<td>동적 한도까지 요청을 함께 넘김</td>
+<td>요청마다의 값을 나눠 두기(<a href="#globals">4장</a>)</td>
+</tr>
+<tr>
+<td>끄기</td>
+<td>새 요청을 막고, 하던 요청이 끝나기를 되도록 기다린 뒤 <code>SIGTERM</code>을 보냄</td>
+<td><code>SIGTERM</code> 뒤 1초 안에 정리</td>
+</tr>
+</tbody>
+</table>
+<p>하던 요청이 끝까지 가는 것은 보장되지 않습니다. <code>SIGTERM</code>을 아예 받지 못하고 사라지는 경우도 있다고 하니, 꼭 남겨야 하는 데이터를 종료할 때 저장하면 안 됩니다. DB 연결 풀은 환경마다 하나를 두고 여러 요청이 나눠 쓰면 됩니다. 문서는 실제 연결을 켤 때가 아니라 첫 요청 때 맺으라고 권합니다. 다만 환경 수 × 풀 크기가 DB의 최대 연결 수를 넘지 않는지 봐야 합니다.</p>
 <h2 id="setup">2. 실험: 같은 앱을 두 곳에</h2>
 
 <p><a href="../assets/data/lambda-web-functions-200-requests/app/index.js">Express 앱 하나</a>를 양쪽에 올렸습니다. 이벤트 함수에는 웹 서버를 Lambda에 이어 주는 <a href="https://github.com/aws/aws-lambda-web-adapter">Lambda Web Adapter</a>를 붙였습니다. Web Function에는 어댑터가 필요 없고, 앱이 <strong>요청을 받을 주소를 환경 변수에서 읽도록</strong> 한 곳만 바꿨습니다.</p>
@@ -81,6 +110,37 @@ app.listen(Number(port), host);
 <p>보낸 요청은 두 가지입니다. <strong>짧은 요청</strong>은 DB를 기다리듯 0.2초 쉬었다가 답합니다. <strong>긴 연결</strong>은 90초 동안 열어 두고 2초마다 한 줄씩 받습니다(SSE, AI 채팅이 글자를 흘려보낼 때 쓰는 방식). 두 함수와 CloudFront를 한 벌로 묶은 <strong>스택</strong>을 5개 만들어 스택마다 같은 실험을 했고, 조건과 판정 기준은 <a href="../assets/data/lambda-web-functions-200-requests/plan.md">재기 전에 파일로 고정</a>했습니다.</p>
 <div class="callout warn"><strong>공개 엔드포인트를 만들지 마세요</strong><code>aws lambda-web deploy</code> 명령은 편하지만, 인증 방식을 따로 적지 않으면 누구나 부를 수 있는 <code>ApplicationManaged</code> 엔드포인트를 만듭니다. 이 글의 샘플은 <code>IamAuth</code> 엔드포인트 앞에 CloudFront를 두고, 그 배포의 요청만 받게 했습니다. 앱도 토큰을 한 번 더 확인합니다. CloudFront를 건너뛰고 직접 부르면 403, 토큰이 없으면 401이 나왔습니다. <a href="../assets/data/lambda-web-functions-200-requests/template.yaml">템플릿</a>은 실험용입니다. 내 앱에 쓰려면 <code>AllowedMethods</code>에 POST 등을 더하고, 브라우저가 보내는 <code>Authorization</code> 헤더를 쓴다면 그 헤더를 넣은 캐시 정책을 새로 만들어 바꾸고(<a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-lambda-web.html">문서</a>, 이 글에서는 시험하지 않음), 로그 수준을 <code>INFO</code>로 바꾸세요.</div>
 
+<h3>실험에 쓴 설정</h3>
+<p>환경 하나의 설정(제한 시간, 동시 요청 상한)은 <strong>리비전</strong>(코드와 설정의 묶음)에, 입구와 전체 규모의 설정(인증, <code>maxEnvironments</code>)은 <strong>엔드포인트</strong>에 붙습니다. <a href="../assets/data/lambda-web-functions-200-requests/template.yaml">템플릿</a>에서 결과에 영향을 주는 부분만 옮기면 이렇습니다.</p>
+<pre><code class="language-yaml">  # Revision
+      ServiceConfig:
+        TimeoutSeconds: 120                 # default 30 would cut the 90-second streams
+        MaxConcurrencyPerEnvironment: 64    # the default, written out
+  # Endpoint
+      AuthType: IamAuth                     # never ApplicationManaged: that endpoint would be public
+  # WebPolicy: 이 배포에서 온 요청만
+            Principal: { Service: cloudfront.amazonaws.com }
+            Action: lambda:InvokeWebFunctionEndpoint
+            Resource: !GetAtt Endpoint.EndpointArn
+            Condition:                      # 이 조건이 없으면 남의 CloudFront 배포도 부를 수 있음
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+                aws:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+  # WebOac: CloudFront가 요청에 서명
+    … SigningBehavior: always-amz-auth, SigningProtocol: sigv4 …
+</code></pre>
+<p>제한 시간의 기본값은 30초이고 3~900초에서 고릅니다. 넘겼을 때의 모습은 응답 방식에 따라 다릅니다(<a href="https://docs.aws.amazon.com/lambda/latest/dg/web-functions-configuration.html">설정 문서</a>). 보통의 응답은 504와 <code>Runtime.RequestTimeout</code>을 받습니다. <strong>스트리밍 응답은 이미 보낸 200이 그대로이고 내용만 중간에 끊깁니다.</strong> 오류 헤더도 없으니 상태 코드만 세는 감시로는 알 수 없습니다. 스트림의 마지막에 "끝" 표시를 보내고 받는 쪽에서 확인하세요. 이 실험은 90초 동안 와야 할 45줄이 다 왔는지를 셌고, 모두 왔습니다.</p>
+<h3>동시에 보내고 환경을 세는 방법</h3>
+<p>200개를 차례로 연결하면서 보내면 앞의 요청이 먼저 끝나 동시에 도착하지 않습니다. 그래서 <a href="../assets/data/lambda-web-functions-200-requests/scripts/load.mjs">부하 스크립트</a>는 TLS 연결 200개를 <strong>먼저 모두 맺고</strong> 한꺼번에 보냅니다. 첫 요청과 마지막 요청을 보낸 시각의 차이는 200개를 보낼 때 12~14밀리초였습니다(긴 연결 두 번, 스택 5개씩).</p>
+<pre><code class="language-js">const sockets = await Promise.all(plan.map(connect)), t0 = Date.now();
+await Promise.all(plan.map(async ({ path, at }, i) =&gt; {
+</code></pre>
+<p>환경은 세 가지로 셉니다. 셋은 서로 다른 것을 재므로 섞어 비교하면 안 됩니다.</p>
+<ul>
+<li><strong>답한 환경</strong>: 앱이 켜질 때 한 번 만든 이름표를 <code>x-env</code> 헤더로 돌려주고, 받은 쪽이 서로 다른 값의 수를 셉니다.</li>
+<li><strong>켜진 환경</strong>: 시스템 로그의 <code>platform.initStart</code>를 셉니다. 요청을 받지 못한 여유분도 들어갑니다.</li>
+<li><strong>한 환경이 동시에 받은 수</strong>: 환경이 끝날 때 남기는 <code>platform.invokeReport</code> 로그의 <code>concurrentRequests</code>를 읽습니다. <code>EnvironmentConcurrentRequests</code> 지표의 최댓값도 <a href="https://docs.aws.amazon.com/lambda/latest/dg/web-functions-monitoring-metrics.html">같은 뜻</a>입니다.</li>
+</ul>
 <h2 id="envs">3. 환경의 수: 190여 개, 71개, 3개</h2>
 
 <p>요청을 1개, 40개, 200개 순서로 보내고, 답한 환경이 몇 개인지 셌습니다. 답마다 환경의 ID를 함께 돌려주게 해 두었습니다.</p>
@@ -166,6 +226,74 @@ app.listen(Number(port), host);
 </code></pre>
 <p>이 29는 공개한 원자료에 들어 있지 않습니다. 명령의 출력이 어떤 모양인지만 보세요.</p>
 <p>요청이 들어오는 동안 떠 있는 수는 <code>EndpointActiveEnvironments</code> 지표로 봅니다.</p>
+<h3>켜지는 수는 200 ÷ 한도보다 많다</h3>
+<p>요청 200개에 한도가 2라면 환경 100개면 됩니다. 그런데 143개가 켜졌습니다. 한도가 다른 세 경우를 나란히 놓으면 규칙이 보입니다.</p>
+<table>
+<thead>
+<tr>
+<th>한 환경이 동시에 받은 최대</th>
+<th>켜진 환경</th>
+<th>받을 수 있는 자리(둘의 곱)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1(상한을 1로 둔 스택 3개)</td>
+<td>286~287개</td>
+<td>286~287</td>
+</tr>
+<tr>
+<td>2(1~4회차, 스택 5개)</td>
+<td>142~145개</td>
+<td>284~290</td>
+</tr>
+<tr>
+<td>64(5~7회차, 스택 5개)</td>
+<td>5개</td>
+<td>320</td>
+</tr>
+</tbody>
+</table>
+<p>자리는 요청 200개의 약 1.4배였습니다(한도가 64일 때는 1.6배). 200 ÷ 0.7이 286이니 <strong>자리의 70%쯤이 찼을 때 새 환경을 켠 것과 맞는 숫자</strong>입니다. 한도가 64일 때도 286 ÷ 64를 올림하면 5입니다. 0.7은 제가 결과에서 거꾸로 구한 값이고 문서에 나오는 값이 아닙니다. 문서에는 환경이 모두 한도에 닿기 전에 미리 더 켠다고만 적혀 있습니다. 동시 요청 수가 200이 아닐 때도 같은지는 재지 않았습니다.</p>
+<p>이 계산을 받아들이면 환경 수를 정하는 것은 상한 64가 아니라 그 순간의 동적 한도입니다. 갓 만든 함수의 한도가 2였으니 요청이 200개 몰리면 vCPU 286개를 쓰는 셈입니다. 계정의 기본 할당량은 리전에 vCPU 2,000개이고 환경 하나가 2개를 쓰므로 <strong>환경 1,000개</strong>가 끝입니다. 한도가 2인 함수라면 동시 요청 1,400개 안팎에서 할당량에 닿는다는 계산이 나옵니다. 출시 직후에 큰 몰림이 예상되면 미리 몇 분 동안 부하를 줘 한도를 올려 두거나 할당량을 확인하세요.</p>
+<h3>더 켤 수 없을 때: 기다림, 429, 503</h3>
+<p>자리가 없을 때 무슨 일이 생기는지는 <strong>환경을 더 켤 수 있는지</strong>에 달렸습니다. 아래는 <a href="https://docs.aws.amazon.com/lambda/latest/dg/web-functions-scaling.html">문서</a>로만 확인했고 직접 일으켜 보지 않았습니다.</p>
+<table>
+<thead>
+<tr>
+<th>상황</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>자리는 없지만 새 환경이 켜지는 중</td>
+<td>기다렸다가 처리됨(콜드 스타트)</td>
+</tr>
+<tr>
+<td><code>maxEnvironments</code>나 계정의 vCPU 할당량에 닿았고 모두 참</td>
+<td>바로 429. 대기열에 넣지 않음</td>
+</tr>
+<tr>
+<td>초당 요청이 <code>rateLimit</code>을 넘음</td>
+<td>자리가 남아 있어도 429</td>
+</tr>
+<tr>
+<td>한꺼번에 켜지는 환경이 너무 많음</td>
+<td>429와 <code>Platform.EndpointConcurrentInitThrottle</code>. 제한 지표에 잡히지 않음</td>
+</tr>
+<tr>
+<td><code>rateLimit</code>이 0</td>
+<td>503과 <code>Platform.EndpointDisabled</code>. 다시 보내도 소용없음</td>
+</tr>
+<tr>
+<td>Lambda가 스스로 부하를 덜어 냄</td>
+<td><code>lambda-web-error-type</code> 헤더가 없는 503</td>
+</tr>
+</tbody>
+</table>
+<p>그래서 다시 보낼지는 상태 코드만 보고 정하면 안 됩니다. 429와 <strong>헤더가 없는 503</strong>은 간격을 늘리고 무작위로 흩어 다시 보내고, 두 번 실행돼도 괜찮은 요청만 그렇게 합니다.</p>
+<p>두 설정은 막는 것이 다릅니다. <code>maxEnvironments</code>(2~10,000)는 <strong>동시에</strong> 처리하는 수를, <code>rateLimit</code>(최대 초당 10,000개)은 <strong>초당</strong> 받는 수를 막습니다. 문서의 예로 환경 10개에 한도 64면 동시에 최대 640개입니다. 요청 하나가 200밀리초면 초당 3,200개가 끝이고, 10밀리초면 초당 8,000개도 동시에 80개뿐입니다. 뒤에 있는 DB를 지키려고 <code>maxEnvironments</code>를 낮게 잡는다면, 갓 만든 함수의 한도가 2라는 것도 함께 계산하세요. 환경 10개는 처음에 640개가 아니라 20개만 받을 수 있습니다.</p>
 <h2 id="globals">4. 시험에서 숨는 전역 변수 버그</h2>
 
 <p>이벤트 함수에서는 환경 하나를 한 요청이 독차지합니다. 그래서 사용자 정보를 전역 변수에 넣어 둔 코드도 대개 탈이 없었습니다. 환경을 함께 쓰면 달라집니다. SVS350의 예처럼 제인과 카를로스가 같은 환경에 들어왔다고 해 봅시다.</p>
@@ -215,6 +343,51 @@ app.listen(Number(port), host);
 <p><strong>가운데 줄이 가장 위험합니다.</strong> 코드는 똑같이 틀렸는데 한 명도 섞이지 않았습니다. 바로 앞의 200개 때문에 환경이 140여 개 떠 있어서 40명이 환경 40개로 흩어졌기 때문입니다. 한꺼번에 몰아 보내는 시험을 짧게 하고 바로 확인하면 이 줄을 보게 됩니다. 반대로 지속 부하를 겪은 뒤에는 200개를 보내도 켜진 환경이 5개뿐이라 40명이 4~5개에 몰립니다. 스택 a의 5회차에서는 환경 5개가 8명씩 받았고, 환경마다 8명 모두에게 <strong>마지막에 온 사람의 이름</strong>을 보냈습니다.</p>
 <p>저도 여기서 한 번 틀렸습니다. 처음에는 가운데 줄만 보고 "새 함수에서는 버그가 숨는다"고 썼습니다. 새 스택 5개로 다시 재고서야 첫째 줄을 알았습니다.</p>
 <p>동시에 온 사람이 적으면 더 안 보입니다. 답한 환경이 5~6개일 때도 <strong>두 명씩</strong> 스무 번 보낸 시험에서는 다섯 스택 모두 한 번도 섞이지 않았습니다. 두 요청이 서로 다른 환경으로 갔기 때문입니다.</p>
+<h3>왜 마지막 사람의 이름일까</h3>
+<p>Node.js는 요청마다 스레드를 만들지 않습니다. 이벤트 루프 하나가 요청 1의 코드를 <code>await</code>까지 실행하고, 기다리는 동안 요청 2의 코드를 실행합니다. <code>currentUser = req.user</code>는 <code>await</code> <strong>앞</strong>에, 읽는 코드는 <strong>뒤</strong>에 있습니다. 그래서 8명이 모두 자기 이름을 쓴 다음에야 첫 번째 사람이 읽습니다. 그때 남아 있는 값은 마지막에 쓴 이름입니다. 스택 a의 5회차에서 한 환경이 받은 8개를 그대로 옮깁니다.</p>
+<table>
+<thead>
+<tr>
+<th>환경이 받은 순서</th>
+<th>물어본 사람</th>
+<th>받은 답</th>
+<th>답할 때 열려 있던 요청</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>170</td>
+<td>user-017</td>
+<td>user-037</td>
+<td>8</td>
+</tr>
+<tr>
+<td>171</td>
+<td>user-014</td>
+<td>user-037</td>
+<td>7</td>
+</tr>
+<tr>
+<td>172</td>
+<td>user-005</td>
+<td>user-037</td>
+<td>6</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>user-037</td>
+<td>…</td>
+</tr>
+<tr>
+<td>177</td>
+<td>user-037</td>
+<td>user-037</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>177번째로 들어온 user-037만 맞는 답을 받았습니다. 스레드가 하나라서 안전한 것이 아니라, <strong><code>await</code>마다 다른 요청이 끼어들 수 있습니다.</strong> 읽고 쓰는 사이에 <code>await</code>가 없으면 섞이지 않지만, 나중에 누가 그 사이에 DB 조회를 하나 넣는 순간 같은 버그가 생깁니다. 그러니 순서에 기대지 말고 요청 안의 변수에 두세요.</p>
 <h3>고친 코드</h3>
 <pre><code class="language-js">// 고치기 전: 모든 요청이 함께 쓰는 자리
 let currentUser;
@@ -260,6 +433,47 @@ scripts/local.sh
 <p><strong>긴 연결은 Web Function이 유리합니다.</strong> 이벤트 함수는 아무 일도 안 하는 90초를 200번 셌습니다. Web Function은 환경이 100개였던 처음에도 약 8분의 1이었고, 환경이 줄자 약 73분의 1이 됐습니다. 이벤트 함수의 메모리를 가장 작은 128 MB로 낮춘다고 계산해도 약 3센트로, Web Function보다 비쌉니다.</p>
 <p><strong>가끔 한 번 몰리는 짧은 요청은 반대입니다.</strong> 지속 부하를 겪지 않은 Web Function의 요금은 네 회차 모두 이벤트 함수의 약 33~35배였습니다. 짧은 몰림을 되풀이해도 줄지 않았습니다. 마지막 요청이 끝난 뒤에도 환경 대부분이 몇 분 더 떠 있었고, 요금의 90% 가까이가 이 메모리 값이었습니다. 부하를 겪어 환경이 5개로 줄어든 뒤에도 약 1.4~1.5배였습니다. 배율은 반올림하기 전의 금액으로 계산해, 그림의 센트 값을 나눈 것과 조금 다릅니다. 이벤트 함수를 128 MB로 낮춘다고 계산하면 차이는 더 벌어집니다. 다만 금액은 모두 4센트 이하입니다. 요청이 하루 종일 이어지면 떠 있는 시간을 여러 요청이 나눠 쓰므로 결과가 달라집니다. 이 글에서는 재지 않았습니다.</p>
 <p>그래서 함수의 응답 시간만 보고 비교하면 틀립니다. <strong>요청 사이가 얼마나 비는지, 요청이 얼마나 오래 기다리는지</strong>를 보세요.</p>
+<h3>요금 계산식과 실제 값</h3>
+<p><a href="../assets/data/lambda-web-functions-200-requests/scripts/summarize.py">집계 스크립트</a>가 쓴 식입니다.</p>
+<pre><code class="language-python">WEB = {'request': 0.30 / 1e6, 'vcpu_s': 0.0000345542, 'gb_s': 0.0000045749}
+EVENT = {'request': 0.20 / 1e6, 'gb_s': 0.0000133334}
+…
+parts = {'requests': requests * WEB['request'], 'cpu': cpu * WEB['vcpu_s'], 'memory': gb_s * WEB['gb_s']}
+</code></pre>
+<p>1회차의 요청 401개를 넣으면 이렇습니다(스택 5개의 중앙값).</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>Web Function(환경 143개)</th>
+<th>이벤트 함수(512 MB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>요청</td>
+<td>401개, 0.012센트</td>
+<td>401개, 0.008센트</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>116.6 vCPU·초, 0.40센트</td>
+<td>메모리 단가에 포함</td>
+</tr>
+<tr>
+<td>메모리</td>
+<td>6,732 GB·초, <strong>3.08센트</strong></td>
+<td>73 GB·초, 0.10센트</td>
+</tr>
+<tr>
+<td>합계</td>
+<td>3.49센트</td>
+<td>0.11센트</td>
+</tr>
+</tbody>
+</table>
+<p>메모리가 92배입니다. Web Function 쪽은 환경 143개가 떠 있던 시간을 모두 더해 42,873초이고, 하나에 <strong>약 300초</strong>입니다. 환경이 5개로 줄어든 5회차에도 하나에 약 325초였습니다. 한도가 오르면 싸지는 까닭은 환경이 빨리 사라져서가 아니라 <strong>개수가 줄어서</strong>입니다. 이벤트 함수는 요청이 실행된 시간만 세어 401개를 더해도 146초입니다.</p>
+<p>메모리 단가만 보면 Web Function이 GB·초당 약 3분의 1입니다. 그래서 떠 있는 시간을 얼마나 나눠 쓰느냐가 승부를 가릅니다. 긴 연결 200개에서는 이벤트 함수가 17,673초를 따로 셌고, 환경이 5개로 줄어든 Web Function은 1,698초만 셌습니다. 환경의 메모리는 그 환경의 최댓값이 내내 이어졌다고 보고 곱했으니, Web Function의 요금은 실제보다 높게 잡힌 값입니다.</p>
 <h2 id="cpu">6. CPU를 오래 쓰는 요청</h2>
 
 <p>Node.js는 자바스크립트 코드를 이벤트 루프 스레드 하나에서 실행합니다. 동기 계산 하나가 이 스레드를 오래 잡으면 같은 환경에 들어온 다른 요청은 계산이 끝날 때까지 기다립니다. 암호 계산 요청 40개를 보내고 0.05초 뒤 가벼운 요청 10개를 보냈습니다. 답한 환경은 5~6개였습니다. 표는 가벼운 요청의 응답 시간이고, 스택별 가운데값의 범위입니다.</p>
@@ -281,6 +495,11 @@ scripts/local.sh
 </tr>
 </tbody>
 </table>
+<p>두 코드의 차이는 한 줄입니다.</p>
+<pre><code class="language-js">app.get('/cpu/sync', (req, res) =&gt; { pbkdf2Sync('pw', 'salt', ROUNDS, 64, 'sha512'); res.json(info(req)); });
+app.get('/cpu/async', async (req, res) =&gt; { await promisify(pbkdf2)('pw', 'salt', ROUNDS, 64, 'sha512'); res.json(info(req)); });
+</code></pre>
+<p><code>ROUNDS</code>는 10만입니다. <code>pbkdf2Sync</code>는 이벤트 루프 스레드에서 끝까지 계산합니다. 같은 환경에 계산 요청이 8개 들어와 있으면 여덟 번의 계산이 한 줄로 이어지고, 가벼운 요청은 그 줄 뒤에 섭니다. 환경에 vCPU가 2개 있어도 자바스크립트를 실행하는 스레드는 하나라서 나머지 하나는 거의 쓰지 못합니다. <code>pbkdf2</code>는 계산을 스레드 풀로 넘기고 이벤트 루프를 바로 놓아줍니다. 가벼운 요청이 그 사이에 처리되고, 계산도 vCPU 2개를 함께 씁니다. 직접 짠 자바스크립트 반복문이나 큰 <code>JSON.parse</code>에는 이런 비동기 짝이 없습니다. 그런 계산이 길다면 <code>worker_threads</code>로 옮기거나 <code>maxConcurrencyPerEnvironment</code>를 낮춰 한 환경에 몰리는 수를 줄여야 합니다(이 두 방법은 재지 않았습니다).</p>
 <p>비동기 함수에서는 가벼운 요청이 훨씬 빨랐습니다. 다만 늘 동기 코드를 먼저, 스택마다 한 번씩만 쟀습니다. 이벤트 함수도 쟀지만 동기 시험에 새 환경이 켜지는 시간이 섞여 비교에서 뺐습니다. SVS350의 발표자도 CPU를 많이 쓰거나 심하게 몰리는 작업이라면 먼저 확인해 보라고 말합니다. 이미지 변환처럼 계산이 대부분인 일은 이벤트 함수에 남기는 편이 단순합니다(제 판단입니다).</p>
 <h2 id="canary">7. 10%만 먼저 보내는 배포와 되돌리기</h2>
 
@@ -352,7 +571,7 @@ aws lambda-web update-web-function-endpoint --function-name $FN --endpoint-name 
 </tr>
 <tr>
 <td>문서로만 확인</td>
-<td>동적 한도를 배우고 기억하는 방식, <code>deploy</code> 명령의 기본값, 리비전이 S3 원본을 읽는 방식</td>
+<td>동적 한도를 배우고 기억하는 방식, 환경의 수명 주기, 429와 503과 504가 나오는 조건, 할당량, <code>deploy</code> 명령의 기본값, 리비전이 S3 원본을 읽는 방식</td>
 </tr>
 <tr>
 <td>추정</td>

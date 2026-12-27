@@ -63,6 +63,56 @@ re:Invent 2026의 [IND3336](https://youtu.be/tY0Y38h3kOA) 세션에서 현대자
 
 M29는 "고장 알림은 안전을 위해 끌 수 없습니다"입니다. 여기서 "맞다"의 기준은 **설명서 하나**입니다. 설명서가 틀렸으면 틀린 답도 통과합니다.
 
+### 모델에게 보내는 것
+
+요청은 규칙, 설명서, 답, 출력의 스키마 네 부분입니다. 답을 문장으로 자르는 일도 모델이 아니라 [코드](/assets/data/ai-reply-grounding-check/scripts/grounding.py)가 합니다. 그래야 문장의 번호를 나중에 코드가 맞춰 볼 수 있습니다.
+
+```python
+r = client.converse(
+    modelId=model, system=[{"text": RULES + listing}, {"cachePoint": {"type": "default"}}],
+    messages=[{"role": "user", "content": [{"text": "답변:\n" + "\n".join(f"A{i} {s}" for i, s in enumerate(sentences(reply), 1))}]}],
+    inferenceConfig={"maxTokens": max_tokens}, additionalModelRequestFields={"output_config": {"effort": "low"}},
+    outputConfig={"textFormat": {"type": "json_schema", "structure": {"jsonSchema": {"name": "rows", "schema": json.dumps(schema(manual))}}}})
+```
+
+늘 같은 규칙과 설명서는 `system`에, 매번 바뀌는 답은 `messages`에 둡니다. `cachePoint`가 그 사이에 있어 앞부분만 캐시됩니다. 규칙은 종류와 판정의 뜻을 하나씩 정해 줍니다. 그중 판정의 엄격함을 정하는 두 줄입니다.
+
+```text
+- fact: 앱, 기기, 정책, 고객이 할 일에 관한 주장. 한 문장에 인사와 주장이 섞여 있으면 fact입니다.
+…
+- missing: 설명서에 없는 부분이 하나라도 있습니다.
+```
+
+출력의 모양은 부탁하지 않고 **스키마로 강제**합니다. [구조화된 출력](https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html)은 스키마를 문법으로 바꿔, 거기에 맞지 않는 글자를 모델이 쓰지 못하게 합니다.
+
+```python
+row = {"type": "object", "additionalProperties": False, "required": ["n", "kind", "verdict", "evidence"], "properties": {
+    "n": {"type": "integer"}, "kind": {"type": "string", "enum": ["fact", "unknown", "courtesy"]},
+    "verdict": {"type": "string", "enum": ["supported", "contradicted", "missing", "none"]},
+    "evidence": {"type": "array", "items": {"type": "string", "enum": list(ids)}}}}
+```
+
+`evidence`의 `enum`에 설명서의 번호를 모두 넣어서 없는 번호 `M99`를 근거로 지어낼 수 없습니다. 하지만 스키마가 막지 못하는 것이 있습니다. "문장마다 정확히 한 줄"은 스키마로 적지 않았습니다. 실제로 Haiku가 AI의 답 600개를 검사할 때 7개는 같은 문장의 줄이 겹쳤고 1개는 없는 문장의 줄이 더 붙었습니다. 모두 확인 불가로 처리됐습니다.
+
+문서에 따르면 처음 보는 스키마는 문법으로 바꾸는 데 **최대 90초쯤** 걸리고 그 결과를 24시간 보관합니다. 설명서의 번호가 스키마에 들어 있으니 문장을 더하거나 빼면 새 스키마가 됩니다. 설명서를 고친 직후의 첫 검사가 시간 초과로 끝나지 않게, 읽기 제한 시간을 120초 이상으로 두고 배포할 때 한 번 미리 부르세요. 이 시간은 재지 않았습니다.
+
+### 표를 판정하는 순서
+
+`decide()`는 위에서부터 차례로 봅니다. 순서가 곧 안전장치입니다.
+
+1. 문장이 하나도 없거나, 표의 번호가 1부터 문장 수까지 **정확히 한 번씩** 있지 않으면 확인 불가
+2. 설명서에 없는 근거 번호가 있으면 확인 불가
+3. 주장이 아니라는 문장은 정말 그런지 다시 봄([6장](#hole))
+4. 주장인데 `supported`가 아니거나 근거가 비었으면 막음
+5. 근거가 있다고 해도 문장의 메뉴 이름이 설명서에 없으면 막음
+
+```python
+if not parts or sorted(r["n"] for r in rows) != list(range(1, len(parts) + 1)):
+    return result("error", ["표에 빠지거나 겹친 문장이 있음"])
+```
+
+막음과 확인 불가를 나눈 까닭은 할 일이 달라서입니다. 막음은 답을 고쳐야 하고, 확인 불가는 답이 맞을 수도 있으니 다시 검사하거나 사람이 봐야 합니다. 5번은 모델이 `supported`라고 해도 코드가 한 번 더 확인하는 자리입니다. 코드가 확인할 수 없는 것도 있습니다. **M48이 정말 그 문장의 근거인지**는 모델의 판단을 믿습니다.
+
 <h2 id="try">3. 직접 해 보기</h2>
 
 빈 폴더에 [grounding.py](/assets/data/ai-reply-grounding-check/scripts/grounding.py)와 가상 보일러 앱의 [설명서](/assets/data/ai-reply-grounding-check/manual.txt)를 내려받으세요. AWS 자격 증명이 설정돼 있어야 하고, IAM 권한은 `bedrock:InvokeModel`입니다. 기본 모델은 서울 리전 안에서 처리하는 Claude Opus 5.5입니다. 더 작고 싼 Claude Haiku 5.5를 쓰려면 명령 끝에 `--model jp.anthropic.claude-haiku-5-5`를 붙이세요. 도쿄에서 불러 일본 안에서 처리합니다.
@@ -122,6 +172,19 @@ exit=0
 
 <div class="callout"><strong>확인 문제 1</strong>검사 A는 틀린 답 50개를 모두 막았습니다. A를 쓰면 될까요?
 <details><summary>답 보기</summary>아직 모릅니다. 모든 답을 막는 검사도 틀린 답 50개를 모두 막습니다. <strong>맞는 답을 몇 개 막았는지</strong>를 함께 봐야 합니다.</details></div>
+
+### 반복과 신뢰 구간
+
+모델은 같은 입력에도 다르게 답할 수 있어 여러 번 불렀습니다. 과반이 같은 판정이면 그것을 쓰고, 과반이 없으면 확인 불가로 칩니다. 앞에 적은 95% 신뢰 구간은 윌슨 구간입니다.
+
+```python
+def wilson(k, n, z=1.96):
+    p, d = k / n, 1 + z * z / n
+    m, h = p + z * z / (2 * n), z * sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return [round(max(0, (m - h) / d) * 100), round(min(1, (m + h) / d) * 100)]
+```
+
+50개를 모두 막은 Opus의 아래쪽 끝이 100%가 아니라 93%입니다. 흔히 쓰는 `p ± 1.96 × √(p(1−p)/n)`은 p가 1이면 폭이 0이 되어 "틀릴 일이 없다"고 말해 버립니다. 윌슨 구간은 그렇지 않아 표본이 작고 비율이 끝에 가까울 때 알맞습니다. 반복 횟수는 이 구간을 좁히지 않습니다. n은 부른 횟수(Opus 150번, Haiku 250번)가 아니라 **서로 다른 답 50개**입니다. 구간을 좁히려면 같은 답을 더 부르지 말고 다른 답을 더 모아야 합니다.
 
 <h2 id="natural">5. AI가 쓴 맞는 답이 막힌 까닭</h2>
 
@@ -217,6 +280,40 @@ else:                       # 'block'과 'error'는 둘 다 멈춤
     to_rewrite(reply)    # 상담원이 고치거나 새로 씀
 ```
 
+### 고장을 일으킨 방법과 세 가지 코드
+
+| 고장 | 만든 방법 | 코드가 받은 것 |
+|---|---|---|
+| 시간 초과 | 읽기 제한 시간을 0.05초로 | `ReadTimeoutError` |
+| 잘린 응답 | `maxTokens`를 20으로 | 끝나지 않았거나 빈 JSON이라 `JSONDecodeError` |
+| 권한 없음 | 권한이 없는 역할로 부름 | `AccessDeniedException` |
+| 검사 안 함 | Guardrails에 `source="INPUT"` | **오류 없음**, 점수 0개 |
+| 문장이 빠짐 | 마지막 줄을 뺀 표를 만듦 | **오류 없음**, 줄이 하나 모자람 |
+
+고장 하나를 한 번만 일으키고 그 결과를 세 코드에 똑같이 넣었습니다. 코드마다 따로 부르면 우연히 다른 응답을 받아 비교가 흐려집니다. 셋 중 오류까지 삼키고 보내는 `loose`를 빼면 두 코드의 차이는 이만큼입니다.
+
+```python
+def catch_only(call):
+    """오류는 막지만, 막으라는 말이 없으면 보낸다."""
+    try:
+        return "hold" if call()["blocked"] else "send"
+    except Exception:
+        return "hold"
+
+
+def need_proof(call):
+    """검사했다는 증거(proof)가 있고 막으라는 말이 없을 때만 보낸다."""
+    try:
+        r = call()
+        return "send" if r["proof"] and not r["blocked"] else "hold"
+    except Exception:
+        return "hold"
+```
+
+`proof`는 문장별 대조에서는 모든 문장이 표에 있고 판정이 통과라는 것이고, Guardrails에서는 근거와 관련성 점수가 **둘 다** 돌아왔다는 것입니다. 잘린 응답은 실제 도구에서 한 번 더 막습니다. `stopReason`이 `end_turn`이 아니면 JSON을 읽기도 전에 확인 불가로 보냅니다. 우연히 읽히는 자리에서 잘려도 걸립니다.
+
+다시 부르기는 원인에 따라 다릅니다. 이 도구의 클라이언트는 `total_max_attempts`를 1로 둬서 스스로 다시 부르지 않습니다. 측정할 때는 요청이 너무 많다는 `Throttling` 오류만 간격을 두 배씩 늘리며 다시 불렀습니다. 권한 오류는 다시 불러도 그대로입니다. 시간 초과는 한 번 더 부를 수 있지만, 그만큼 답이 늦어지는 것과 요금을 함께 따지세요.
+
 내려받은 도구로 시간 초과를 일으키면 이렇게 나옵니다.
 
 ```text
@@ -247,6 +344,34 @@ Amazon Bedrock Guardrails에는 [문맥 근거 검사](https://docs.aws.amazon.c
 
 **Standard를 쓰려면 먼저 답할 질문이 있습니다. 고객 답변이 다른 나라에서 처리돼도 되나요?** 이 등급은 [교차 리전 프로필이 필수](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-tiers.html)입니다. 여러 리전 중 한 곳에서 처리하게 하는 설정입니다. 도쿄에서 불러도 검사 요청이 [서울, 오사카, 뭄바이, 싱가포르, 시드니](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-cross-region-support.html)로 갈 수 있습니다. 이 글에서는 지어낸 설명서와 답변만 보냈습니다.
 
+### 만들고 부르는 방법
+
+실험에 쓴 가드레일은 이렇게 만들었습니다. Standard에만 `crossRegionConfig`가 필요합니다.
+
+```python
+extra = {"crossRegionConfig": {"guardrailProfileIdentifier": "apac.guardrail.v1:0"}} if tier == "standard" else {}
+…
+contextualGroundingPolicyConfig={"filtersConfig": [{"type": t, "threshold": 0.7, "action": "BLOCK", "enabled": True} for t in ("GROUNDING", "RELEVANCE")],
+                                 "tierConfig": {"tierName": tier.upper()}}, **extra)["guardrailId"]
+```
+
+부를 때는 글마다 역할을 붙입니다. 설명서는 `grounding_source`, 질문은 `query`이고, 검사할 답에는 아무것도 붙이지 않습니다.
+
+```python
+r = client.apply_guardrail(guardrailIdentifier=guardrail, guardrailVersion=version, source=source, outputScope="FULL", content=[
+    {"text": {"text": "\n".join(manual.values()), "qualifiers": ["grounding_source"]}},
+    {"text": {"text": question, "qualifiers": ["query"]}}, {"text": {"text": reply}}])
+…
+if set(scores) != {"GROUNDING", "RELEVANCE"}:
+    raise ValueError("점수가 없음. 검사하지 않은 응답")
+```
+
+`outputScope="FULL"`은 막지 않은 답의 점수도 돌려받으려는 것입니다. 점수가 있어야 검사했다는 증거가 되고, 기준을 바꿨을 때의 결과도 다시 부르지 않고 계산할 수 있습니다. 아래의 "0.7에서 0.6으로"가 그렇게 나온 값입니다. [문서](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html)의 한도는 근거 10만 자, 질문 1,000자, 답 5,000자이고 기준은 0~0.99에서 정합니다. 같은 답도 등급마다 점수가 다르니 등급을 바꾸면 기준도 다시 맞춰야 합니다.
+
+점수는 답 **전체**에 하나입니다. 문장이 다섯이고 하나만 지어낸 답이라도 어느 문장인지 알려 주지 않습니다. 문장별 대조와 가장 다른 점입니다.
+
+### 결과 읽기
+
 Standard는 없는 메뉴 10개를 모두 막았고, "된다"와 "안 된다"를 뒤집은 답도 9개 중 8개를 막았습니다. 반면 **글머리의 답(인사를 붙인 것)은 근거 점수 1.0으로 통과했습니다.** 있는 메뉴를 엉뚱하게 안내한 답은 10개 중 6개, 지어낸 말이 든 답은 12개 중 6개를 막았습니다. 맞는 문장 뒤에 "무료로 바꿔 드리겠습니다"를 붙인 답도 1.0점이었습니다.
 
 잘못 막은 13개 중 11개는 "설명서에 없습니다"라고 정직하게 말한 답입니다. 이런 답의 절반쯤은 근거 점수가 0.6이라, 기준을 0.7에서 0.6으로 낮추면 달라집니다. 다섯 번 중 첫 번째 검사만 놓고 보면 잘못 막은 답이 14개에서 8개로 줄고, 막은 틀린 답은 37개에서 36개로 하나만 줄어듭니다. **기준은 내 답변으로 맞추세요.** 한편 Classic은 기준을 0.5로 낮춰도 틀린 답 26개, 맞는 답 13개로 비슷했습니다. 문서에 따르면 Classic은 대화형 용도를 지원하지 않으므로, 이 숫자를 기능의 실력으로 읽으면 안 됩니다.
@@ -272,6 +397,21 @@ AI가 쓴 답에서 Standard는 문장별 대조보다 맞는 답을 덜 막았�
 
 설명서는 2,047자로 짧습니다. 문장별 대조는 설명서를 프롬프트 캐시(되풀이되는 앞부분을 저장해 싸게 다시 읽는 기능)에 두었습니다. 설명서가 길면 관련 부분만 골라 보내야 하며, 그 고르기가 틀리면 맞는 답도 막힙니다. 이 부분은 재지 않았습니다.
 
+### 비용의 내역
+
+AI가 설명서를 보고 쓴 답 400개를 검사한 사용량의 평균에 단가를 곱하면 표의 값이 나옵니다.
+
+| 1,000번당 | 토큰(한 번 평균) | Haiku | Opus |
+|---|---|---|---|
+| 새 입력(답의 문장) | 131 | $0.014 | $0.58 |
+| 출력(표) | Haiku 131, Opus 108 | **$0.072** | **$2.38** |
+| 캐시에서 읽은 입력(규칙과 설명서) | 3,350 | $0.037 | $0.74 |
+| 합계 | | $0.12 | $3.69 |
+
+가장 큰 몫은 출력입니다. 문장마다 한 줄을 쓰므로 답이 길수록 늘어납니다. 95%의 시간이 짧은 답보다 긴 답에서 훨씬 늘어난 것도 같은 쪽을 가리킵니다. 판정마다 까닭을 길게 적게 하면 이 몫이 먼저 커집니다.
+
+검사로 기록된 호출은 모두 캐시에서 읽었습니다. 검사마다 첫 호출은 준비 시간이 섞여 버렸고, 그 호출이 캐시를 채운 것으로 보입니다. 캐시가 없었다면 3,350토큰을 매번 온전한 입력 단가로 내야 해서 Haiku는 약 $0.46, Opus는 약 $17.7이 된다는 계산이 나옵니다. [문서](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html)에 따르면 두 모델은 앞부분이 512토큰 이상이어야 캐시되고, 기본 5분 동안 아무도 쓰지 않으면 사라집니다. 검사가 5분에 한 번도 없는 작은 서비스라면 오히려 더 비쌉니다. 이 도구는 늘 `cachePoint`를 넣으므로 매번 캐시 쓰기 단가(입력의 1.25배)를 내서 Haiku는 약 $0.55, Opus는 약 $21.4가 된다는 계산입니다. 5분에서 1시간 사이에 한 번씩 검사한다면 `cachePoint`에 `"ttl": "1h"`를 넣어 1시간 동안 남기는 방법이 있습니다. 문서가 이 간격에 권하는 방법이고, 쓰기 단가는 따로 확인하세요(재지 않았습니다). 한 시간에 한 번도 검사하지 않는다면 `cachePoint`를 빼세요. 응답의 `cacheReadInputTokens`가 0인지 보면 캐시가 듣는지 알 수 있습니다.
+
 이 표에 없는 가장 큰 비용은 **막힌 답을 사람이 읽는 시간**입니다.
 
 <h2 id="adopt">10. 내 서비스에 들이는 순서</h2>
@@ -290,7 +430,8 @@ AI가 쓴 답에서 Standard는 문장별 대조보다 맞는 답을 덜 막았�
 - **사람이 채점하지 않았습니다.** AI가 쓴 답 600개는 정답표로 만든 규칙이 채점했습니다. 그중 무작위로 고른 120개를 Claude가 규칙과 검사 결과를 보기 전에 읽었고 112개가 규칙과 같았습니다. 다른 8개 중 7개는 규칙이 틀린 답을 맞다고 센 것입니다. 다만 120개를 검사 결과보다 먼저 읽었다는 순서는 공개된 기록으로 증명되지 않습니다. 이 120개 중 설명서를 준 답만 보면, Claude가 맞다고 읽은 77개 중 Haiku는 10개, Opus와 Guardrails Standard는 11개씩 막았습니다. 문장별 대조가 막은 비율은 5장보다 낮습니다. 표본이 작아 우연일 수 있고, 까닭은 확인하지 못했습니다.
 - **같은 계열의 모델입니다.** Guardrails를 빼면 답을 만들고, 쓰고, 검사하고, 읽은 것이 모두 Claude입니다. 함께 놓치는 것이 있을 수 있습니다.
 - **결과를 본 뒤 더한 것**: 6장의 규칙 두 개와 새 문의 20개, AI가 쓴 답의 Opus 검사, 막힌 까닭 나누기, 설명서에 더한 두 문장입니다. [계획 파일](/assets/data/ai-reply-grounding-check/plan.md)에 나눠 적었습니다. 새 문의에서도 맞는 답 35개 중 8개가 막히고 1개는 확인 불가였으며, 근거 없는 말을 덧붙인 답 5개 중 2개는 통과했습니다. 4장의 숫자는 처음 규칙의 결과이고, 지금 규칙으로는 Haiku가 틀린 답 49개를 막습니다.
-- **재지 않은 것**: 다시 쓰기, 긴 설명서, 틀린 설명서, 답변 속에 검사 모델을 속이는 지시가 있을 때, 실제 고객 문의. 5장의 설명서 고치기와 6장의 새 문의는 Guardrails로 재지 않았습니다.
+- **문서로만 확인한 것**: 스키마를 문법으로 바꾸는 시간과 보관 기간, 프롬프트 캐시의 최소 길이와 유지 시간, Guardrails의 글자 수 한도입니다.
+- **재지 않은 것**: 설명서를 바꾼 직후 첫 검사의 시간, 캐시가 없을 때의 실제 비용, 다시 쓰기, 긴 설명서, 틀린 설명서, 답변 속에 검사 모델을 속이는 지시가 있을 때, 실제 고객 문의. 5장의 설명서 고치기와 6장의 새 문의는 Guardrails로 재지 않았습니다.
 - **환경**: 2026년 12월 26일 23시 20분~35분(한국 시각), Guardrails Standard만 23시 56분부터, boto3 1.45.8, 모델의 effort(얼마나 깊이 생각할지 정하는 설정)는 low. 기록된 호출의 비용은 약 5.4달러(단가로 계산)입니다. 만든 가드레일과 IAM 역할은 지웠고 없어진 것을 확인했습니다.
 
 스크립트와 원자료는 [데이터 폴더의 README](https://github.com/Atom-oh/tech-blog/tree/main/assets/data/ai-reply-grounding-check)에 있습니다.
