@@ -286,7 +286,7 @@ IAM의 변경은 여러 서버에 [퍼지는 데 시간이 걸립니다](https:/
 
 `sts:GetCallerIdentity`는 [거부 정책을 붙여도 호출이 성공합니다](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html). 시험에서도 끊은 지 한 시간 가까이 지난 뒤 옛 세션의 이 호출이 성공했습니다. 문제는 EKS가 [이 호출로 노드의 신분을 확인한다](https://docs.aws.amazon.com/eks/latest/best-practices/identity-and-access-management.html#_controlling_access_to_eks_clusters)는 것입니다. 그래서 훔친 열쇠로 AWS는 못 써도, **만료될 때까지 노드의 신분으로 클러스터 API에 로그인하는 길은 남을 수 있습니다.** 이 길은 재지 않았고 문서로 짐작한 것입니다. 끊기만으로 끝내지 말고 클러스터의 감사 로그도 함께 보세요. 감사 로그는 [기본으로 꺼져 있어](https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html) 미리 켜 둔 경우에만 남습니다.
 
-노드 역할에 **다른 역할을 맡을 권한**이 있었다면 그쪽도 봐야 합니다. 이 정책은 붙인 역할의 세션에만 걸리므로, 훔친 열쇠로 이미 맡은 다른 역할의 세션은 그 역할에서 따로 끊어야 합니다. 시험용 노드 역할에 `sts:AssumeRole` 권한은 주지 않았습니다. 다만 EKS의 [표준 노드 정책](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonEKSWorkerNodePolicy.html)에는 파드의 토큰을 함께 내면 Pod Identity 역할의 자격 증명을 받는 권한이 들어 있습니다. **문제의 파드가 Pod Identity를 썼다면 그 역할의 세션도 끊으세요.**
+노드 역할에 **다른 역할을 맡을 권한**이 있었다면 그쪽도 봐야 합니다. 이 정책은 붙인 역할의 세션에만 걸리므로, 훔친 열쇠로 이미 맡은 다른 역할의 세션은 그 역할에서 따로 끊어야 합니다. 시험용 노드 역할에 `sts:AssumeRole` 권한은 주지 않았습니다. 다만 EKS의 [표준 노드 정책](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonEKSWorkerNodePolicy.html)에는 파드의 토큰을 함께 내면 Pod Identity 역할의 자격 증명을 받는 권한이 들어 있습니다. IRSA는 노드 역할을 거치지 않지만, 파드의 토큰으로 역할의 자격 증명을 받는 것은 같습니다. **문제의 파드가 Pod Identity나 IRSA를 썼다면 그 역할의 세션도 끊으세요.**
 
 ### 문을 안 잠그고 끊으면 다시 받아 갑니다
 
@@ -299,7 +299,7 @@ IAM의 변경은 여러 서버에 [퍼지는 데 시간이 걸립니다](https:/
 <figure class="diagram" id="fig-recover">
   <a href="/assets/node-cred-recover.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/node-cred-recover-mobile.svg" width="360" height="930">
-    <img class="node-cred-figure" src="/assets/node-cred-recover.svg" width="960" height="446" loading="lazy" alt="노드 역할의 세션을 끊은 뒤 기능별 회복. 재부팅은 재부팅한 때부터, 나머지는 끊은 때부터 센 시간. 그대로 둠: 노드 상태 Ready 계속 정상, IRSA 앱 버킷 읽기 계속 정상, 새 파드 IP 받기 22분 뒤, Pod Identity 앱 버킷 읽기 60분 뒤, 이미지 받기 로그인해 둔 저장소 4.3시간 뒤. 프로파일 재연결: 노드 상태 Ready 계속 정상, IRSA 앱 버킷 읽기 계속 정상, 새 파드 IP 받기 24분 뒤, Pod Identity 앱 버킷 읽기 60분 뒤, 이미지 받기 로그인해 둔 저장소 4.3시간 뒤. 시스템 파드 재시작: 노드 상태 Ready 계속 정상, IRSA 앱 버킷 읽기 계속 정상, 새 파드 IP 받기 재지 않음, Pod Identity 앱 버킷 읽기 4.4시간 뒤, 이미지 받기 로그인해 둔 저장소 4.3시간 뒤. 재부팅: 노드 상태 Ready 계속 정상, IRSA 앱 버킷 읽기 계속 정상, 새 파드 IP 받기 3분 안에, Pod Identity 앱 버킷 읽기 1분 안에, 이미지 받기 로그인해 둔 저장소 1분 안에. 새 노드: 노드 상태 Ready 정상, IRSA 앱 버킷 읽기 정상, 새 파드 IP 받기 정상, Pod Identity 앱 버킷 읽기 정상, 이미지 받기 로그인해 둔 저장소 정상.">
+    <img class="node-cred-figure" src="/assets/node-cred-recover.svg" width="960" height="446" loading="lazy" alt="끊은 뒤 기능이 돌아온 때를 조치 다섯 가지로 견준 표. 그대로 둔 노드는 새 파드 IP 22분 뒤, Pod Identity 60분 뒤, 이미지 받기 4.3시간 뒤. 프로파일 재연결도 비슷하고, 시스템 파드 재시작은 Pod Identity가 4.4시간 뒤로 더 늦다. 재부팅은 모두 3분 안에 돌아왔고 새 노드는 처음부터 정상이다. 노드 Ready와 IRSA 앱은 모두 정상이었다.">
   </picture></a>
   <figcaption>그대로 둔 노드 2대, 재부팅 2대, 새 노드 1대입니다. 인스턴스 프로파일(서버에 역할을 붙이는 껍데기) 재연결과 시스템 파드 재시작은 1대씩이고, 재시작한 노드는 그 전에 프로파일도 다시 연결했습니다. 1.5~4분 간격으로 새 파드를 띄워 확인했습니다. <a href="/assets/node-cred-recover.svg">데스크톱 그림 확대</a> · <a href="/assets/node-cred-recover-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>

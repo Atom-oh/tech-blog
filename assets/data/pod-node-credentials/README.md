@@ -60,5 +60,8 @@ python3 summarize.py $WORKDIR/raw > summary.json && python3 render.py summary.js
 | `measured/cloudtrail-sessions.tsv` | 끊은 뒤 약 1시간 동안 n1~n4의 호출. 세션이 발급된 시각별 허용과 거부 |
 | `measured/observed.txt` | 터미널 출력에서 옮겨 적은 오류 문구, 애드온 버전, GuardDuty 결과 수 |
 | `measured/article-commands.txt` | 본문 명령의 출력 |
+| `measured/check-hop2.txt` | hop limit이 2인 시험 클러스터에서 점검 스크립트를 `--kubectl`로 돌린 출력 |
+| `measured/whoami.txt` | 시험 파드에서 부른 `GetCallerIdentity`의 출력. 파드가 노드 역할로 보인다 |
+| `measured/survey-templates.txt` | 노드 그룹을 만든 방법별 AMI 종류와 버전, 시작 템플릿의 메타데이터 설정 |
 | `measured/teardown.txt` | 자원을 지우고 확인한 출력 |
 | `measured/summary.json` | 본문과 그림이 쓰는 집계 |
