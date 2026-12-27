@@ -373,7 +373,7 @@ Honeycomb  1 ÷ 7.5  = 13%
 </tr>
 </tbody>
 </table>
-<p>(두세 번 잰 값의 평균) <strong>계산 자체는 느려지지 않았고 줄을 섰습니다.</strong> Node.js는 worker thread 하나에서 한 번에 하나만 계산하고, 이 실행 환경에는 worker thread가 1개였습니다. 앞 요청이 46 ms 동안 계산하면 뒤 요청은 handler의 첫 줄도 실행하지 못합니다. 5%에서 30%로 갈 때 handler 밖의 시간이 약 270 ms 늘어난 것이 이 줄입니다.</p>
+<p>(두세 번 잰 값의 평균) <strong>계산 자체는 느려지지 않았고 줄을 섰습니다.</strong> Node.js는 worker thread 하나에서 한 번에 하나만 계산하고, 이 실행 환경에는 worker thread가 1개였습니다. 앞 요청이 46 ms 동안 계산하면 뒤 요청은 handler의 첫 줄도 실행하지 못합니다. 5%에서 30%로 갈 때 handler 밖의 시간이 약 270 ms 늘어난 것은 대부분 이 줄 때문으로 보입니다(줄 선 시간만 따로 재지는 않았습니다).</p>
 <p>handler 안의 시간도 약 100 ms 늘었습니다. 이 함수는 계산을 마치고 140 ms를 기다리는데, 기다림이 끝나도 그때 다른 요청이 계산 중이면 바로 이어서 실행되지 못하기 때문으로 보입니다. 늘어난 지연의 70%가량은 handler 밖에 있으니, handler 안에서 잰 시간만 기록하면 <strong>대부분을 놓칩니다.</strong> 부르는 쪽의 시간도 함께 재세요.</p>
 <p>부르기 전에 계산할 수 있는 일입니다.</p>
 <pre><code class="language-text">필요한 vCPU
@@ -573,7 +573,7 @@ exports.handler = async (event) =&gt; {
 </table>
 <p>오류도 로그도 남지 않습니다. <strong>비용을 따지기 전에 이것부터 확인하세요.</strong></p>
 <p>섞이는 순간은 <code>await</code>입니다. Node.js는 <code>await</code>에서 기다리는 동안 다른 요청의 handler를 실행합니다. 그 요청이 전역 변수를 자기 값으로 바꾸고, 기다림이 끝난 첫 요청은 <strong>바뀐 값을 읽습니다.</strong> 기록에 남은 예를 보면 <code>user-0-0</code>이 물었는데 <code>user-0-6</code>이 돌아왔습니다. <code>await</code>이 없는 짧은 handler라면 이 문제가 숨어 있다가, 나중에 DB 호출을 한 줄 넣는 순간 나타날 수 있습니다.</p>
-<p><strong>시간이 초과돼도 코드는 멈추지 않습니다.</strong> 문서에 따르면 Managed Instances는 제한 시간을 넘긴 호출에 오류를 돌려주지만, 그 코드를 <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-execution-environment.html">강제로 끝내지는 않습니다</a>. 같은 실행 환경에서 다른 요청이 돌고 있기 때문으로 보입니다. 멈추는 일은 <code>context</code>의 남은 시간을 보고 직접 해야 합니다. 그러지 않으면 이미 실패로 끝난 요청이 CPU와 연결을 계속 붙잡습니다. 이 동작은 시험하지 않았습니다.</p>
+<p><strong>시간이 초과돼도 코드는 멈추지 않습니다.</strong> 문서에 따르면 Managed Instances는 제한 시간을 넘긴 호출에 오류를 돌려주지만, 그 코드를 <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-managed-instances-execution-environment.html">강제로 끝내지는 않습니다</a>. 같은 실행 환경에서 다른 요청이 돌고 있기 때문으로 보입니다. 멈추는 일은 <code>context</code>의 남은 시간을 보고 직접 해야 합니다. 그러지 않으면 이미 실패로 끝난 요청이 자리를 계속 붙잡습니다. 이 동작은 시험하지 않았습니다.</p>
 <p><strong>예시 2. 연결은 handler 밖에서 한 번만</strong></p>
 <div class="policy-pair"><div><strong>전</strong><pre><code>exports.handler = async (event) =&gt; {
   <mark>const db = await connect();</mark>

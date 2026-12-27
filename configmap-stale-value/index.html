@@ -196,7 +196,7 @@ elif mode == &quot;startup&quot;:                             # 메모리에 두
 2.5ms  MOVED_TO    ..data                              ┘ 이벤트 두 개로 보임
 3.2ms  DELETE      ..2026_12_22_10_39_57.2020355523   옛 디렉터리
 </code></pre>
-<p>교체 31번이 모두 이 여섯 단계였고, 처음부터 끝까지 0.4~3.6밀리초(중앙값 1.6밀리초)였습니다. 시각은 감시 프로그램이 이벤트를 기록한 때입니다. 같은 교체를 지켜본 두 감시의 기록도 최대 2.8밀리초 달랐으니, 소수점까지 믿지 말고 "몇 밀리초 안"으로만 읽으세요. <strong>수십 초의 지연은 파일을 바꾸는 시간이 아니라 모두 차례를 기다리는 시간입니다.</strong> <code>log_level</code>이라는 이름의 이벤트는 하나도 없습니다. 그 이름의 링크는 처음에 한 번 만들고 다시 건드리지 않기 때문입니다. 7장에서 이 차이가 함정이 됩니다.</p>
+<p>이 기록은 감시 전용 볼륨의 것이라 아래 표와 디렉터리 이름이 다릅니다. 교체 31번이 모두 이 여섯 단계였고, 처음부터 끝까지 0.4~3.6밀리초(중앙값 1.6밀리초)였습니다. 시각은 감시 프로그램이 이벤트를 기록한 때입니다. 같은 교체를 지켜본 두 감시의 기록도 최대 2.8밀리초 달랐으니, 소수점까지 믿지 말고 "몇 밀리초 안"으로만 읽으세요. <strong>수십 초의 지연은 파일을 바꾸는 시간이 아니라 모두 차례를 기다리는 시간입니다.</strong> <code>log_level</code>이라는 이름의 이벤트는 하나도 없습니다. 그 이름의 링크는 처음에 한 번 만들고 다시 건드리지 않기 때문입니다. 7장에서 이 차이가 함정이 됩니다.</p>
 <p>기존 파일에는 쓰기가 한 번도 일어나지 않습니다. 경로는 그대로인데 <code>..data</code> 링크를 따라가면 닿는 파일이 바뀝니다. EKS에서 변경 전후를 비교하면 파일의 번호인 <strong>inode</strong>까지 달라졌습니다.</p>
 <table>
 <thead>
@@ -404,12 +404,14 @@ volumeMounts:
 <li><strong>정리 후 종료</strong>: <code>preStop</code>에서 10초 대기한 뒤, 처리 중인 요청을 마치고 종료</li>
 <li><strong>리로드</strong>: 재시작 없이 <code>..data</code> 변경을 0.1초마다 확인해 다시 읽기</li>
 </ul>
-<p>"정리 후 종료"의 설정은 두 군데입니다. Pod 명세의 <code>preStop</code>과 앱의 <code>SIGTERM</code> 처리입니다.</p>
+<p>"정리 후 종료"의 설정은 두 군데입니다. Pod 명세의 <code>preStop</code>과 앱의 <code>SIGTERM</code> 처리입니다. <code>…</code>는 줄인 곳이고, <code>lifecycle</code> 값은 실행 스크립트가 템플릿에 채워 넣은 것입니다.</p>
 <pre><code class="language-yaml">terminationGracePeriodSeconds: 30
 containers:
 - name: web
+  …
   readinessProbe: {httpGet: {path: /ready, port: 8080}, periodSeconds: 1, failureThreshold: 1}
   lifecycle: {preStop: {sleep: {seconds: 10}}}
+  …
 </code></pre>
 <pre><code class="language-python">if os.environ[&quot;ON_TERM&quot;] == &quot;exit&quot;:     # 바로 종료
     signal.signal(signal.SIGTERM, lambda *_: os._exit(0))
@@ -497,7 +499,7 @@ else:                                   # 새 연결을 그만 받고, 처리 �
 </tr>
 </tbody>
 </table>
-<p><strong>Pod 두 개를 하나씩 바꿨으니 틈도 두 번 생긴 것입니다.</strong> 다섯 회차가 모두 두 덩어리였습니다. 레플리카가 많아지면 이런 틈이 바꾸는 횟수만큼 되풀이될 것입니다(재지 않았습니다). 오류의 종류는 환경마다 달랐습니다. EKS의 730건은 타임아웃 583건과 연결 거부 120건이 대부분이었고, kind의 818건은 연결 거부 412건과 타임아웃 377건으로 비슷하게 나뉘었습니다. 연결 거부만 세는 감시라면 EKS에서는 대부분을 놓칩니다.</p>
+<p><strong>Pod 두 개를 하나씩 바꿨으니 틈도 두 번 생긴 것입니다.</strong> EKS의 다섯 회차가 모두 두 덩어리였습니다. 레플리카가 많아지면 이런 틈이 바꾸는 횟수만큼 되풀이될 것입니다(재지 않았습니다). 오류의 종류는 환경마다 달랐습니다. EKS의 730건은 타임아웃 583건과 연결 거부 120건이 대부분이었고, kind의 818건은 연결 거부 412건과 타임아웃 377건이었습니다. kind는 회차마다 갈려서, 세 회차는 타임아웃이 70~82%였고 두 회차는 타임아웃 없이 거의 모두 연결 거부였습니다. 연결 거부만 세는 감시라면 EKS에서는 대부분을 놓칩니다.</p>
 <p>리로드도 실패가 0건이었지만 대가가 있습니다. 새 값으로 넘어가는 시점이 kubelet 동기화에 달려 있어서 <code>rollout restart</code>보다 늦었고, <strong>두 Pod의 시점이 서로 달랐습니다.</strong> EKS에서 이전 값과 새 값이 섞여 나온 시간은 재시작이 회차마다 4~5초, 리로드가 2~34초였습니다. 어느 쪽이든 이전 값과 새 값이 함께 나오는 시간이 있었습니다. 두 값이 잠시라도 섞이면 안 되는 설정이라면 리로드도 <code>rollout restart</code>도 그 자체로는 답이 아닙니다.</p>
 <p><code>preStop</code> 10초는 이 실험에서 충분했던 값입니다. 권장값이 아니니 자기 서비스에서 부하를 주며 확인하세요.</p>
 <h2 id="decision">10. 재시작 판단표</h2>

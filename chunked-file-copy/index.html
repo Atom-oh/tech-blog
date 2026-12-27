@@ -228,7 +228,7 @@ for s in (1, 2, 4, 8, 16):
 <li>DynamoDB에 "올리는 중"이라고 적습니다. <a href="#price">7장</a>의 청소를 막는 표시입니다.</li>
 <li>이름이 가리키는 옛 목록을 받아, 이미 있는 조각의 해시를 모읍니다.</li>
 <li>새 파일을 자르고, 모은 해시에 없는 조각만 S3에 올립니다. 목록은 조각을 다 올린 뒤에 올립니다.</li>
-<li>DynamoDB의 이름을 새 목록으로 바꾸고, 같은 트랜잭션에서 1의 표시를 지웁니다.</li>
+<li>DynamoDB의 이름을 새 목록으로 바꾸고, 같은 트랜잭션(모두 되거나 모두 안 되는 묶음)에서 1의 표시를 지웁니다.</li>
 </ol>
 <p>표에서 내용 기준의 PUT이 3번인 까닭이 여기에 있습니다. 목록도 길면 파일처럼 토막 내어 올리므로(아래 "조각보다 무거운 목록") <strong>새 조각 1개, 그 조각이 적힌 목록 토막 1개, 토막들의 이름을 적은 맨 위 목록 1개</strong>입니다. 옛 목록을 받느라 GET도 7~8번 보냅니다. <a href="#try">9장</a>의 100MiB 파일은 PUT이 2번입니다. 목록이 약 50KB로 기대 크기 64KiB보다 작아서 토막 내지 않고 하나로 끝나기 때문입니다.</p>
 <p>옛 목록과 견주는 방식이라 <strong>S3에 "이 조각이 있나요?"라고 묻지 않습니다.</strong> 조각 14,296개를 하나씩 물으면 그 요청만으로 시간이 걸립니다. 대신 약점이 있습니다. 옛 목록에 없는 조각은 다른 파일이 이미 올려 뒀어도 다시 보냅니다. 닮은 파일이 있다면 <code>--like</code>로 그 이름을 알려 주면 됩니다.</p>
@@ -350,7 +350,7 @@ self.write((&quot;ConditionCheck&quot;, {&quot;Key&quot;: {&quot;name&quot;: {&q
                     &quot;ExpressionAttributeNames&quot;: {&quot;#n&quot;: &quot;name&quot;}}))
 </code></pre>
 <p><code>write</code>는 DynamoDB의 <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html">트랜잭션</a>이라 두 줄이 모두 되거나 모두 안 됩니다. 첫 줄은 원본이 방금 읽은 목록을 아직 가리키는지 봅니다. 이 확인이 없으면, 읽은 뒤 누가 원본을 지우고 청소까지 마쳤을 때 <strong>조각이 없는 목록을 가리키는 복사본</strong>이 생길 수 있습니다. 둘째 줄은 이미 있는 이름을 덮어쓰지 않게 합니다.</p>
-<p>적는 항목은 맨 위 목록의 해시(<code>root</code>), 목록의 단계 수(<code>depth</code>), 크기, 파일 전체의 해시, 자르는 방법과 기대 크기뿐입니다. 파일이 커져도 항목의 크기는 거의 같아서 요청도 729~738바이트를 벗어나지 않았습니다.</p>
+<p>적는 항목은 새 이름, 맨 위 목록의 해시(<code>root</code>), 목록의 단계 수(<code>depth</code>), 크기, 파일 전체의 해시, 자르는 방법과 기대 크기뿐입니다. 파일이 커져도 항목의 크기는 거의 같아서 요청도 729~738바이트를 벗어나지 않았습니다.</p>
 <p>시간보다 큰 차이는 저장량입니다. 객체를 복사하면 1TiB가 더 생겨 매달 약 26달러가 붙고, 이름만 적으면 조각이 갈라질 때까지 늘지 않습니다.</p>
 <p>큰 파일은 1GiB를 이어 붙여 만들었습니다. S3 객체 쪽은 정말 1TiB짜리 객체이고, 조각 쪽은 같은 조각이 되풀이되는 1TiB의 목록입니다. 실제로 저장한 조각은 1GiB분입니다. 이름만 적은 복사본은 1GiB 이상의 크기마다 아무 곳 다섯 군데를 읽어 원본과 같은 것을 확인했습니다. S3 복사본은 크기만 확인하고 지웠습니다.</p>
 <div class="callout"><strong>확인 문제 2</strong>우리 팀이 원본을 지우면 옆 팀의 복사본은 어떻게 될까요?
@@ -378,7 +378,7 @@ self.write((&quot;ConditionCheck&quot;, {&quot;Key&quot;: {&quot;name&quot;: {&q
 <tbody>
 <tr>
 <td><code>ConditionalCheckFailed</code>(항목 하나만 쓸 때는 <code>ConditionalCheckFailedException</code>)</td>
-<td>남이 먼저 바꿈</td>
+<td>조건이 맞지 않음. 남이 먼저 바꿨거나, 청소 중이거나, 이미 있는 이름</td>
 <td>다시 시도하지 않고 사용자에게 알림</td>
 </tr>
 <tr>
@@ -466,7 +466,7 @@ self.write((&quot;ConditionCheck&quot;, {&quot;Key&quot;: {&quot;name&quot;: {&q
 </figure>
 
 <p>올리는 쪽은 조각을 먼저 저장하고 이름을 마지막에 적습니다. 순서를 바꾸면 조각이 없는데 이름만 있는 순간이 생기므로 이 순서는 맞습니다. 그런데 그 사이의 조각은 청소가 보기에 "아무 이름에서도 닿지 않는 조각"입니다. 올린 쪽은 성공했다는 답을 받고, 파일은 깨져 있었습니다.</p>
-<p>샘플은 단순하게 막았습니다. 항목 하나(<code>#gate</code>)에 올리는 작업의 목록 <code>pushers</code>와 청소 표시 <code>gc</code>를 함께 두고, 서로의 표시가 없을 때만 자기 표시를 적습니다.</p>
+<p>샘플은 단순하게 막았습니다. 항목 하나(<code>#gate</code>)에 올리는 작업의 목록 <code>pushers</code>와 청소 표시 <code>gc</code>를 함께 두고, 서로의 표시가 없을 때만 자기 표시를 적습니다(주석은 글에서 달았습니다).</p>
 <pre><code class="language-python">self.gate(&quot;ADD pushers :me&quot;, &quot;attribute_not_exists(gc)&quot;, **{&quot;:me&quot;: me})     # 올리기
 self.gate(&quot;SET gc = :t&quot;, &quot;attribute_not_exists(gc) AND attribute_not_exists(pushers)&quot;, …)     # 청소
 </code></pre>
