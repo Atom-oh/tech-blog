@@ -9,4 +9,4 @@
 - **Undo an order:** cancel it. One request changes one order in one transaction, so there is no half-finished state.
 - **Audit:** each write leaves an `attempt` and a `done` entry with the client and request id in a bucket with Object Lock (90 days).
 - **Staging:** deploy the same template with `Stage=staging` and load `docs/seed-orders.json`.
-- **Change review:** `main` accepts only reviewed pull requests. CI prints the change set, and a scheduled job checks drift every night.
+- **Change review:** `main` accepts only reviewed pull requests. After the merge, CI prints the change set without applying it, and a scheduled job checks drift every night.

@@ -114,5 +114,14 @@ class Masking(unittest.TestCase):
             self.assertEqual([go(f) for f in ("link", "../out.txt", "raw", "ok")], [1, 1, 1, 0]); self.assertEqual([p.name for p in (t / "dst").iterdir()], ["ok"])
             self.assertEqual((t / "dst/ok").read_text(), "AWS_SECRET_ACCESS_KEY=<SECRET>\nsessionToken: <SECRET>")
 
+    def test_credentials_in_other_shapes(self):
+        k = "aB3/" * 10; tok = "IQoJb3JpZ2lu" + "aB3%2F_-" * 20
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t).resolve(); (t / "s").mkdir()
+            def go(text): (t / "s/f").write_text(text); r = subprocess.run([sys.executable, str(LAB / "scripts/sanitize.py"), str(t / "s"), str(t / "d"), "f"], env={**os.environ, "EXPECTED_ACCOUNT": "111122223333"}, capture_output=True); return (t / "d/f").read_text() if r.returncode == 0 else None
+            for a, b in ((f"aws_secret_key={k}", ""), (f"https://s3/x?X-Amz-Security-Token={tok}&X-Amz-Signature={'ab12' * 16}&a=1", "&a=1"), (f"x-amz-security-token: {tok}", ""), ('{\\"SecretAccessKey\\": \\"' + k + '\\"}', '\\"}')):
+                with self.subTest(a[:30]): out = go(a); self.assertIn("<SECRET>", out); self.assertNotIn("aB3", out); self.assertNotIn("ab12", out); self.assertTrue(out.endswith(b))
+            self.assertEqual([go(x) for x in (f"value={k}", f"seen {tok}")], [None, None]); self.assertEqual(go("commit 544d103 " + "0a1b" * 10), "commit 544d103 " + "0a1b" * 10)
+
 
 if __name__ == "__main__": unittest.main()

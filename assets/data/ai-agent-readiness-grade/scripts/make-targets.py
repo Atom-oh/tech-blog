@@ -24,7 +24,7 @@ def between(root, name, start, end):
 def no_spec(r):
     (r / "openapi.yaml").unlink(); ci = ".github/workflows/ci.yml"
     cut(r, ci, (' "openapi-spec-validator==0.7.*"', ""), ("      - run: openapi-spec-validator openapi.yaml\n", ""), ("        with: { fetch-depth: 0 }\n", ""),
-        (between(r, ci, "      - name: Stop on breaking API changes", "  build:"), ""))
+        (between(r, ci, "      - name: Stop on breaking API changes", "  change-set:"), ""))
 
 
 def no_rate_limit(r):

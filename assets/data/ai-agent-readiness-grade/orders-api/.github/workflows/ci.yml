@@ -23,28 +23,19 @@ jobs:
         run: |
           git show origin/${{ github.base_ref }}:openapi.yaml > /tmp/base.yaml
           docker run --rm -v /tmp:/base -v "$PWD:/new" tufin/oasdiff breaking /base/base.yaml /new/openapi.yaml --fail-on ERR
-  build:                       # runs code from the pull request, so it gets no AWS access
-    if: github.event_name == 'pull_request'
+  change-set:                  # reviewed code on main only; pull requests never reach AWS
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     needs: test
+    environment: staging-plan  # main only; the role can create change sets for orders-staging and nothing else
+    permissions: { contents: read, id-token: write }
     steps:
       - uses: actions/checkout@v4
       - run: sam build
-      - uses: actions/upload-artifact@v4
-        with: { name: build, path: .aws-sam/build, include-hidden-files: true }
-  change-set:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    needs: build
-    environment: staging-plan  # required reviewers; the role trusts only this environment
-    permissions: { id-token: write }
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { name: build, path: build }
       - uses: aws-actions/configure-aws-credentials@v4
         with: { role-to-assume: "${{ vars.PLAN_ROLE }}", aws-region: ap-northeast-2 }
       - name: Print the change set
-        run: sam deploy --template-file build/template.yaml --stack-name orders-staging --no-execute-changeset --no-fail-on-empty-changeset --resolve-s3 --capabilities CAPABILITY_IAM
+        run: sam deploy --stack-name orders-staging --no-execute-changeset --no-fail-on-empty-changeset --resolve-s3 --capabilities CAPABILITY_IAM
   drift:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
