@@ -7,7 +7,6 @@ on:
     - cron: "0 18 * * *"
 permissions:
   contents: read
-  id-token: write
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -24,20 +23,37 @@ jobs:
         run: |
           git show origin/${{ github.base_ref }}:openapi.yaml > /tmp/base.yaml
           docker run --rm -v /tmp:/base -v "$PWD:/new" tufin/oasdiff breaking /base/base.yaml /new/openapi.yaml --fail-on ERR
-  infrastructure:
+  build:                       # runs code from the pull request, so it gets no AWS access
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     needs: test
     steps:
       - uses: actions/checkout@v4
+      - run: sam build
+      - uses: actions/upload-artifact@v4
+        with: { name: build, path: .aws-sam/build, include-hidden-files: true }
+  change-set:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    needs: build
+    environment: staging-plan  # required reviewers; the role trusts only this environment
+    permissions: { id-token: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: build, path: build }
       - uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ vars.PLAN_ROLE }}
-          aws-region: ap-northeast-2
+        with: { role-to-assume: "${{ vars.PLAN_ROLE }}", aws-region: ap-northeast-2 }
       - name: Print the change set
-        if: github.event_name == 'pull_request'
-        run: sam build && sam deploy --stack-name orders-staging --no-execute-changeset --no-fail-on-empty-changeset --resolve-s3 --capabilities CAPABILITY_IAM
+        run: sam deploy --template-file build/template.yaml --stack-name orders-staging --no-execute-changeset --no-fail-on-empty-changeset --resolve-s3 --capabilities CAPABILITY_IAM
+  drift:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    environment: production-drift  # main only; a separate role that can only detect drift
+    permissions: { id-token: write }
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with: { role-to-assume: "${{ vars.DRIFT_ROLE }}", aws-region: ap-northeast-2 }
       - name: Check drift
-        if: github.event_name == 'schedule'
         run: |
           id=$(aws cloudformation detect-stack-drift --stack-name orders-production --query StackDriftDetectionId --output text)
           until s=$(aws cloudformation describe-stack-drift-detection-status --stack-drift-detection-id "$id"); [ "$(jq -r .DetectionStatus <<<"$s")" != DETECTION_IN_PROGRESS ]; do sleep 10; done

@@ -107,5 +107,12 @@ class Masking(unittest.TestCase):
                            cwd=LAB / "scripts", env={**os.environ, "EXPECTED_ACCOUNT": "111122223333"}, capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(r.stdout.strip(), "<ACCOUNT_ID> arn:aws:sts::<ACCOUNT_ID>:assumed-role/x <KEY_ID> <PRIVATE_IP> <PATH> /work/orders-api/app/core.py <EMAIL> dev@example.com <UUID-1> STATE-Q5 12-18")
 
+    def test_links_outside_paths_and_credentials_are_not_copied(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t).resolve(); (t / "src").mkdir(); (t / "out.txt").write_text("private"); (t / "src/link").symlink_to(t / "out.txt"); (t / "src/raw").write_text("aB3/" * 10); (t / "src/ok").write_text("AWS_SECRET_ACCESS_KEY=" + "aB3/" * 10 + "\nsessionToken: " + "x" * 200)
+            go = lambda f: subprocess.run([sys.executable, str(LAB / "scripts/sanitize.py"), str(t / "src"), str(t / "dst"), f], env={**os.environ, "EXPECTED_ACCOUNT": "111122223333"}, capture_output=True).returncode
+            self.assertEqual([go(f) for f in ("link", "../out.txt", "raw", "ok")], [1, 1, 1, 0]); self.assertEqual([p.name for p in (t / "dst").iterdir()], ["ok"])
+            self.assertEqual((t / "dst/ok").read_text(), "AWS_SECRET_ACCESS_KEY=<SECRET>\nsessionToken: <SECRET>")
+
 
 if __name__ == "__main__": unittest.main()
