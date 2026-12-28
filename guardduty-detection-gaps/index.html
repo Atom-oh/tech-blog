@@ -102,7 +102,7 @@
 <p>원래 켜져 있던 detector를 <strong>설정을 바꾸지 않고</strong> 썼습니다. S3 보호와 Lambda 보호가 켜져 있고, 갱신 알림 주기는 기본값인 6시간입니다. 정답표와 판정 기준은 <a href="../assets/data/guardduty-findings-timing/plan.md">첫 행동 전에 고정</a>했습니다.</p>
 <ul>
 <li><strong>행동</strong>: 새로 만든 버킷과 Lambda에서만 일으켰습니다. 계정 단위의 퍼블릭 액세스 차단을 켜 둔 채라 버킷이 공개된 적은 없습니다.</li>
-<li><strong>반복</strong>: 12분 간격으로 5회. 버킷은 회차마다 새것을 썼습니다. Lambda는 하나를 5번 실행했습니다.</li>
+<li><strong>반복</strong>: 행동마다 5회. B1·B3을 뺀 행동은 12분 간격으로 했습니다. B1·B3의 5회는 검사 플랜을 만들기 전 준비 단계에서 약 4초 간격으로 기록했습니다. 버킷은 회차마다 새것을 썼습니다. Lambda는 하나를 5번 실행했습니다.</li>
 <li><strong>자격 증명</strong>: 필요한 권한만 가진 역할의 임시 자격 증명을 썼습니다.</li>
 <li><strong>시험용 악성 파일</strong>: 백신 시험용 표준 문자열인 <a href="https://www.eicar.org/download-anti-malware-testfile/">EICAR</a>입니다. 68바이트짜리 글자이고 악성 코드가 아닙니다.</li>
 </ul>
@@ -176,7 +176,7 @@
 </table>
 <p>중앙값이고 괄호는 최소와 최대입니다.</p>
 <figure class="diagram" id="fig-time">
-  <a href="../assets/gdgap-time.svg"><picture><source media="(max-width: 820px)" srcset="../assets/gdgap-time-mobile.svg" width="360" height="489"><img class="gdgap-figure" src="../assets/gdgap-time.svg" width="960" height="408" loading="lazy" alt="회차별 값. EICAR 업로드: 탐지 생성 중앙값 1.1초(0.8초~1.5초), 알림 도착 중앙값 26초, 알림이 온 회차 5번. 퍼블릭 액세스 차단 끄기: 탐지 생성 중앙값 8분 58초(7분 32초~9분 28초), 알림 도착 중앙값 9분 6초, 알림이 온 회차 5번. 로깅 끄기: 탐지 생성 중앙값 8분 55초(7분 18초~9분 28초), 알림 도착 9분 7초, 알림이 온 회차 1번."></picture></a>
+  <a href="../assets/gdgap-time.svg"><picture><source media="(max-width: 820px)" srcset="../assets/gdgap-time-mobile.svg" width="360" height="489"><img class="gdgap-figure" src="../assets/gdgap-time.svg" width="960" height="408" loading="lazy" alt="회차별 값. EICAR 업로드: 탐지 생성 중앙값 1.1초(0.8초~1.5초), 알림 도착 중앙값 26초, 새 알림이 온 회차 5번. 퍼블릭 액세스 차단 끄기: 탐지 생성 중앙값 8분 58초(7분 32초~9분 28초), 알림 도착 중앙값 9분 6초, 새 알림이 온 회차 5번. 로깅 끄기: 탐지 생성 중앙값 8분 55초(7분 18초~9분 28초), 알림 도착 9분 7초, 새 알림이 온 회차 1번, 갱신 알림 1번."></picture></a>
   <figcaption>회차마다 한 줄입니다. 네모가 없는 회차는 새 알림이 오지 않았습니다. <a href="../assets/gdgap-time.svg">데스크톱 그림 확대</a> · <a href="../assets/gdgap-time-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
