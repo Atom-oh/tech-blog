@@ -1,24 +1,24 @@
 (() => {
   const lesson = document.querySelector('#practice');
   const summary = document.querySelector('.short-lesson');
-  const video = lesson.querySelector('video');
+  let frame = lesson.querySelector('iframe');
 
+  // Chapter links point at YouTube; with JavaScript they seek the embedded player instead.
   lesson.querySelectorAll('[data-second]').forEach(link => {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const seek = () => { video.currentTime = Number(link.dataset.second); };
-      if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
-        seek();
-      } else {
-        // Wait for the browser to pick the supported MP4 or WebM source.
-        video.onloadedmetadata = () => {
-          video.onloadedmetadata = null;
-          seek();
-        };
-      }
-      video.play().catch(() => video.focus());
-      video.scrollIntoView({block: 'center'});
+      const url = new URL(frame.src);
+      url.searchParams.set('start', link.dataset.second);
+      url.searchParams.set('autoplay', '1');
+      // A replaced element, unlike a new src, adds no history entry.
+      const next = frame.cloneNode();
+      next.loading = 'eager';
+      next.src = url;
+      frame.replaceWith(next);
+      frame = next;
+      if (summary) summary.open = false;
+      frame.scrollIntoView({block: 'center'});
     });
   });
 
@@ -31,13 +31,9 @@
   window.addEventListener('hashchange', revealSummary);
   if (!summary) return;
   summary.addEventListener('toggle', () => {
-    if (summary.open) {
-      video.pause();
-    } else {
-      summary.querySelector('video')?.pause();
-      const frame = summary.querySelector('iframe');
-      if (frame) frame.src = frame.src;
-    }
+    if (summary.open) return;
+    const short = summary.querySelector('iframe');
+    // Replacing the element stops playback; reassigning src of a hidden lazy iframe does not.
+    if (short) short.replaceWith(short.cloneNode());
   });
-  video.addEventListener('play', () => { summary.open = false; });
 })();
