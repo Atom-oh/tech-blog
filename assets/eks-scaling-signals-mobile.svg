@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
-<title>CPU 신호와 처리 중 요청 신호의 scale-out</title>
-<desc>CPU 70%: 필요한 Pod 수 변화 -23초 3개, 34초 5개, 65초 7개, 139초 6개. 나쁜 요청 6,056건. 처리 중 요청: 필요한 Pod 수 변화 -23초 3개, 5초 6개, 20초 10개, 80초 7개, 94초 5개, 110초 6개, 170초 5개, 185초 8개. 나쁜 요청 709건.</desc>
+<title>CPU 신호와 in-flight 요청 신호의 scale-out</title>
+<desc>CPU 70%: 필요한 Pod 수 변화 -23초 3개, 34초 5개, 65초 7개, 139초 6개. 나쁜 요청 6,056건. in-flight 요청: 필요한 Pod 수 변화 -23초 3개, 5초 6개, 20초 10개, 80초 7개, 94초 5개, 110초 6개, 170초 5개, 185초 8개. 나쁜 요청 709건.</desc>
 <defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6690"/></marker></defs>
 <rect width="360" height="520" rx="16" fill="#faf9f6"/>
 <text x="20" y="34" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">부하를 세 배로 올린 뒤 3분</text>
@@ -36,7 +36,7 @@
 <text x="244.4" y="270" font-size="12" fill="#55574f" text-anchor="middle">120초</text>
 <text x="326" y="270" font-size="12" fill="#55574f" text-anchor="end">180초</text>
 <rect x="20" y="294" width="320" height="206" rx="8" fill="#fff" stroke="#a9aba3" />
-<text x="34" y="318" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">처리 중 요청</text>
+<text x="34" y="318" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">in-flight 요청</text>
 <text x="326" y="318" font-size="14" fill="#2f6690" font-weight="bold" text-anchor="end">나쁜 요청 709건</text>
 <rect x="81.7" y="406.237" width="5.8" height="65.7631" rx="1" fill="#cf7a58" stroke="none" />
 <rect x="88.5" y="399.542" width="5.8" height="72.4579" rx="1" fill="#cf7a58" stroke="none" />

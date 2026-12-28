@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 664" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
-<title>AZ a에 부하가 몰렸을 때 Pod마다 처리 중인 요청</title>
+<title>AZ a에 부하가 몰렸을 때 Pod마다 in-flight 요청</title>
 <desc>Istio sidecar, 3개 고정: Pod별 29, 28, 28건, 마지막 2분 AZ a 요청 실패율 25%. Istio sidecar, AZ별 scale-out: Pod별 6, 6, 6, 6, 5, 5, 5건, 마지막 2분 AZ a 요청 실패율 0%. kube-proxy, 3개 고정: Pod별 28, 0, 0건, 마지막 2분 AZ a 요청 실패율 75%. kube-proxy, AZ별 scale-out: Pod별 30, 0, 0, 0, 0건, 마지막 2분 AZ a 요청 실패율 75%.</desc>
 <defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6690"/></marker></defs>
 <rect width="360" height="664" rx="16" fill="#faf9f6"/>
-<text x="20" y="34" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">AZ a의 Pod마다 처리 중인 요청</text>
+<text x="20" y="34" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">AZ a의 Pod마다 in-flight 요청</text>
 <text x="20" y="56" font-size="13" fill="#55574f" text-anchor="start">AZ a에 초당 400건, 켬, 마지막 2분 평균</text>
 <rect x="20" y="74" width="320" height="128" rx="8" fill="#fff" stroke="#a9aba3" />
 <text x="34" y="98" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">Istio sidecar</text>
