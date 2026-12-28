@@ -1,7 +1,7 @@
 ---
 title: "앱 전체를 Spot으로 운영하는 EKS의 안정성"
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-28
 description: "예매 앱은 요청이 10배로 몰리는 특가 중에, OpenSearch는 일정한 조회 부하에서 Spot 노드를 회수하며 실패율과 유실을 쟀습니다. 예매와 색인 유실은 0건이었지만, 전부 회수에서는 두 앱 모두 실패가 늘었습니다."
 tags: eks, karpenter, spot, opensearch, dynamodb, istio
 ---
@@ -54,8 +54,8 @@ tags: eks, karpenter, spot, opensearch, dynamodb, istio
 
 <figure class="diagram" id="design-figure">
   <a href="../assets/eks-all-spot-design.svg"><picture>
-    <source media="(max-width: 600px)" srcset="../assets/eks-all-spot-design-mobile.svg" width="360" height="1010">
-    <img src="../assets/eks-all-spot-design.svg" width="960" height="600" loading="lazy" alt="왼쪽 Spot 영역에는 조회와 예매 Pod, OpenSearch search replica가 있습니다. Spot이 없으면 Karpenter가 온디맨드 노드를 대신 삽니다. 오른쪽 온디맨드 영역에는 Karpenter, 제어기, Istio 같은 시스템 구성 요소와 OpenSearch의 cluster manager, primary, write replica가 있습니다. 아래쪽 노드 밖에는 예매 원장 DynamoDB와 색인 원본을 보관하는 S3가 있습니다. 회수 통지는 EventBridge에서 두 큐로 갑니다. 제어기는 바로 읽고, Karpenter의 큐는 메시지를 60초 동안 보이지 않게 둡니다.">
+    <source media="(max-width: 600px)" srcset="../assets/eks-all-spot-design-mobile.svg" width="360" height="1192">
+    <img src="../assets/eks-all-spot-design.svg" width="880" height="664" loading="lazy" alt="Spot 중단 통지는 EventBridge에서 SQS Queue 두 개로 갑니다. Spot 회수를 처리하는 Controller의 Queue는 바로, Karpenter의 Queue는 60초 뒤에 메시지를 내줍니다. EKS의 On-Demand 시스템 Node에는 Karpenter, KEDA, istiod, CoreDNS, Controller가 있습니다. Spot Node(없으면 On-Demand)에는 조회·예매 Pod와 임시 Pod, OpenSearch search replica가 있습니다. OpenSearch cluster manager, primary, write replica는 On-Demand Node에 있습니다. Node 밖에는 예매 원장 DynamoDB와 색인 원본을 보관하는 S3가 있습니다.">
   </picture></a>
   <figcaption>사라져도 되는 것은 Spot에, 사라지면 안 되는 것은 온디맨드 노드나 관리형 저장소에 둡니다. <a href="../assets/eks-all-spot-design.svg">데스크톱 그림 확대</a> · <a href="../assets/eks-all-spot-design-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
