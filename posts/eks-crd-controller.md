@@ -1,5 +1,5 @@
 ---
-title: "재시작해도 하던 일을 잇는 CRD와 controller"
+title: "재시작해도 하던 일을 잇는 CRD와 Controller"
 date: 2026-12-26
 updated: 2026-12-28
 order: 4
@@ -24,14 +24,14 @@ tags: kubernetes, eks, crd, controller, karpenter, spot
 5. [시험: 도중에 죽이기](#test)
 6. [결과](#result)
 7. [만들면서 걸린 것](#traps)
-8. [CRD와 controller가 필요한 때](#when)
+8. [CRD와 Controller가 필요한 때](#when)
 9. [불리한 결과와 재지 않은 것](#limits)
 10. [직접 해 보기](#lab)
 11. [참고 자료](#refs)
 
 </nav>
 
-[1편](../eks-all-spot-stability/)에서는 예매 앱을 전부 Spot에 올리고, 회수 통지를 받으면 임시 Pod를 먼저 띄우는 Controller를 만들었습니다. 결과부터 다시 적으면 **이 Controller와 Karpenter 기본 처리는 미리 정한 기준(실패율 0.1%p)으로 차이가 없었습니다.** 이 글도 Controller를 쓰면 더 안정적이라고 말하지 않습니다. 하는 일이 눈에 보이고, 도중에 죽으면 곤란해서 CRD와 controller의 원리를 배우기에 좋은 예라서 씁니다.
+[1편](../eks-all-spot-stability/)에서는 예매 앱을 전부 Spot에 올리고, 회수 통지를 받으면 임시 Pod를 먼저 띄우는 Controller를 만들었습니다. 결과부터 다시 적으면 **이 Controller와 Karpenter 기본 처리는 미리 정한 기준(실패율 0.1%p)으로 차이가 없었습니다.** 이 글도 Controller를 쓰면 더 안정적이라고 말하지 않습니다. 하는 일이 눈에 보이고, 도중에 죽으면 곤란해서 CRD와 Controller의 원리를 배우기에 좋은 예라서 씁니다.
 
 <h2 id="case">1. 예시: 절반만 옮긴 채 죽은 Controller</h2>
 
@@ -50,7 +50,7 @@ CRD(CustomResourceDefinition)는 API 서버에 새 리소스 종류를 등록하
 
 [1편](../eks-all-spot-stability/)의 Controller에는 CRD가 없었습니다. 대상 앱은 코드의 라벨에, 종료 대기 시간은 환경 변수에, 임시 Pod의 capacity type은 임시 Deployment의 manifest에 흩어져 있었습니다. 이번에는 정책 하나로 모았습니다.
 
-리소스는 보통 둘로 나뉩니다. `spec`에는 사람이 원하는 것을 적고, `status`에는 controller가 지금 상황을 적습니다. 사람이 쓰는 정책은 `spec`뿐입니다.
+리소스는 보통 둘로 나뉩니다. `spec`에는 사람이 원하는 것을 적고, `status`에는 Controller가 지금 상황을 적습니다. 사람이 쓰는 정책은 `spec`뿐입니다.
 
 ```yaml
 apiVersion: demo.lab/v1alpha1
@@ -86,9 +86,9 @@ must stay below the 120 seconds that a Spot notice gives
 
 없는 capacity type, 빈 대상 목록, 숫자 자리에 넣은 글자도 같은 방식으로 거절됐습니다. 이 규칙은 Go 타입의 주석에 적고, `controller-gen`으로 CRD YAML을 만듭니다. [Kubernetes: CRD 검증 규칙](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)
 
-<h2 id="controller">3. Controller: 바뀐 것이 아니라 지금 모습을 보기</h2>
+<h2 id="Controller">3. Controller: 바뀐 것이 아니라 지금 모습을 보기</h2>
 
-CRD만 등록하면 정책은 저장될 뿐 아무 일도 일어나지 않습니다. 일은 controller가 합니다. controller는 원하는 모습과 지금 모습을 비교해 차이를 줄이는 반복문입니다. [Kubernetes: Controllers](https://kubernetes.io/docs/concepts/architecture/controller/)
+CRD만 등록하면 정책은 저장될 뿐 아무 일도 일어나지 않습니다. 일은 Controller가 합니다. Controller는 원하는 모습과 지금 모습을 비교해 차이를 줄이는 반복문입니다. [Kubernetes: Controllers](https://kubernetes.io/docs/concepts/architecture/controller/)
 
 <figure class="diagram" id="loop-figure">
   <a href="../assets/eks-crd-controller-loop.svg"><picture>
@@ -167,7 +167,7 @@ fare   True     reclaim-policy-worker   6           3       True
 - **환경은 로컬 kind(컴퓨터의 Docker 안에 Kubernetes 클러스터를 만드는 도구, Kubernetes 1.37)입니다.** 이름이 같지만 YAML의 `kind:`와는 관계가 없습니다. 이 글의 질문은 Controller와 API 서버 사이의 일이라 AWS가 필요 없습니다. AWS 비용은 $0입니다. 대신 Node가 실제로 회수되지는 않습니다.
 - 통지는 EC2가 보내는 이벤트와 같은 모양의 메시지를 SQS 호환 서버(moto)에 넣어 만듭니다.
 - Pod는 9개, 회수될 Node에 6개입니다. 부하는 초당 700건이고 Pod 하나가 최대 100건을 받습니다. 6개만 남으면 모자랍니다.
-- 처음에는 임시 Pod 3개의 자리만 있습니다. 두 번째 Node는 통지 30초 뒤에 엽니다. **그 전에 4개 이상 떠나면 정책보다 더 내보낸 것입니다.**
+- 처음에는 임시 Pod 3개의 자리만 있습니다. 두 번째 Node는 통지 30초 뒤에 엽니다. **그 전에 4개 이상 떠나면 준비된 자리보다 더 내보낸 것입니다.**
 - 두 Controller 모두 2개를 띄우고, 그중 leader 하나만 일합니다.
 - 첫 3개가 떠나고 2초 뒤에 Controller 프로세스를 `SIGKILL`로 죽입니다.
 - 판정은 Controller의 로그가 아니라, 따로 도는 관찰자가 API 서버에서 받은 Pod 이벤트로 합니다.
@@ -235,13 +235,13 @@ G는 통지 후 40~54초에 Pod가 6개였습니다. 6개는 초당 600건까지
 
 **Pod가 준비됐다고 요청이 가지는 않습니다.** 추가 시험에서 Pod마다 처리 중인 요청 수를 1초마다 적었습니다. G의 3회 모두 새 자리가 열린 뒤 Ready Pod는 9개가 됐는데 **3개만 요청을 받고 새 Pod 6개는 하나도 받지 못했습니다.** load generator는 HTTP 연결을 계속 재사용하고, 기본 Service는 연결을 **맺을 때만** 대상을 고릅니다. 그래서 Pod 수를 회복한 뒤에도 측정이 끝날 때까지 실패가 이어졌습니다. 같은 조건의 P는 3회 모두 새 Pod도 요청을 받았고 실패가 없었습니다. [2편](../eks-locality-network-cost/#skew)의 kube-proxy 경로에서도 늘어난 Pod가 요청을 받지 못했습니다. [3편](../eks-scaling-signals/#reader)에서 새로 늘린 Aurora reader도 이미 맺은 연결을 계속 쓰는 클라이언트에게서는 조회를 한 건도 받지 못했습니다. 추가 시험에서 왜 G만 쏠림이 굳었는지는 재지 않았습니다. 재시작 없는 P의 1회차에서 정리 뒤에 실패가 이어진 것도 같은 모양이지만, 그 회차에는 Pod별 기록이 없어 같은 원인이라고 확정하지 못합니다. [1편](../eks-all-spot-stability/)의 예매 앱은 Istio가 요청마다 대상을 고르는 구성이라 조건이 다릅니다. mesh 없이 연결을 오래 유지하는 클라이언트를 쓴다면 연결 수명을 제한해야 합니다.
 
-<h2 id="when">8. CRD와 controller가 필요한 때</h2>
+<h2 id="when">8. CRD와 Controller가 필요한 때</h2>
 
-controller는 만들고 끝이 아니라 계속 운영할 프로그램입니다. 권한, 업그레이드, 고장까지 맡게 됩니다. 이 순서로 생각해 보기를 권합니다.
+Controller는 만들고 끝이 아니라 계속 운영할 프로그램입니다. 권한, 업그레이드, 고장까지 맡게 됩니다. 이 순서로 생각해 보기를 권합니다.
 
 1. **있는 것으로 되는가?** [1편](../eks-all-spot-stability/)에서 Node 3대를 회수한 정도라면 Karpenter 기본 처리에 PDB와 종료 대기(`preStop`, `terminationGracePeriodSeconds`)를 갖추면 충분했습니다. 그렇다면 만들지 않는 것이 답입니다.
-2. **여러 리소스를 묶어 만들기만 하면 되는가?** 순서와 조건만 있다면 Helm이나 kro로 됩니다. 직접 짠 controller는 필요 없습니다.
-3. **시간이 지나며 상태에 따라 다르게 움직여야 하는가?** 이 글의 회수처럼 준비된 만큼만 다음 단계로 가야 한다면 controller가 맞습니다.
+2. **여러 리소스를 묶어 만들기만 하면 되는가?** 순서와 조건만 있다면 Helm이나 kro로 됩니다. 직접 짠 Controller는 필요 없습니다.
+3. **시간이 지나며 상태에 따라 다르게 움직여야 하는가?** 이 글의 회수처럼 준비된 만큼만 다음 단계로 가야 한다면 Controller가 맞습니다.
 
 만들기로 했다면 이 글에서 확인한 것을 점검표로 쓸 수 있습니다.
 

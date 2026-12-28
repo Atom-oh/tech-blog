@@ -65,5 +65,5 @@
 <text x="180" y="619" font-size="12" fill="#262724" text-anchor="middle">0</text>
 <rect x="205.857" y="600.5" width="31.7143" height="1.5" rx="2" fill="#2f6690" stroke="none" />
 <text x="221.714" y="619" font-size="12" fill="#262724" text-anchor="middle">0</text>
-<text x="20" y="652" font-size="12" fill="#55574f" text-anchor="start">점선: 동시에 처리하는 한도 10건. 넘으면 줄</text>
+<text x="20" y="652" font-size="12" fill="#55574f" text-anchor="start">점선: 동시에 처리하는 한도 10건. 넘으면 줄을 섬</text>
 </svg>

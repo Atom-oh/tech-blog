@@ -57,7 +57,7 @@
 <li><a href="#refs">참고 자료</a></li>
 </ol>
 </nav>
-<p>이 글은 <a href="../eks-all-spot-stability/">1편</a>의 예매 앱을 이어받습니다. 조회와 예매 두 서비스를 AZ마다 따로 두고 전부 Spot에 올린 구성입니다. <a href="../eks-locality-network-cost/">2편</a>에서 비용과 대가를 잰 같은 AZ 라우팅과 AZ별 scale-out, <a href="../eks-crd-controller/">4편</a>에서 만든 회수 정책도 묶음에 들어갑니다. kro의 설치와 권한, managed kro의 수명주기는 <a href="../eks-capabilities-kro/">관리형 kro를 다룬 글</a>에서 다뤘으므로 여기서는 반복하지 않습니다. 이 글의 시험은 모두 클러스터에 <strong>직접 설치한 kro 0.10.0</strong>으로 했습니다.</p>
+<p>이 글은 <a href="../eks-all-spot-stability/">1편</a>의 예매 앱을 이어받습니다. 조회와 예매 두 서비스를 AZ마다 따로 두고 전부 Spot에 올린 구성입니다. <a href="../eks-locality-network-cost/">2편</a>에서 비용과 대가를 잰 같은 AZ 라우팅과 AZ별 scale-out, <a href="../eks-crd-controller/">4편</a>에서 만든 회수 정책도 묶음에 들어갑니다. kro의 설치와 권한, managed kro의 수명주기는 <a href="../eks-capabilities-kro/">managed kro를 다룬 글</a>에서 다뤘으므로 여기서는 반복하지 않습니다. 이 글의 시험은 모두 클러스터에 <strong>직접 설치한 kro 0.10.0</strong>으로 했습니다.</p>
 <h2 id="case">1. 예시: 버전 하나를 바꾸려고 고치는 여섯 곳</h2>
 
 <p><a href="../eks-all-spot-stability/">1편</a>은 AZ 하나가 끊겨도 나머지가 버티도록 Deployment를 AZ마다 나눴습니다. 나눈 덕분에 새 버전도 AZ 하나씩 올릴 수 있습니다. 나쁜 버전이 나가도 AZ 하나에서 멈출 수 있으니 좋은 구조입니다.</p>
@@ -494,7 +494,7 @@ python3 run.py N late-bad 1      # AZ에 올라간 뒤 드러나는 나쁜 버�
 <li><a href="../eks-all-spot-stability/">1편: 앱 전체를 Spot으로 운영하는 EKS의 안정성</a></li>
 <li><a href="../eks-capabilities-kro/">EKS의 관리형 kro 실측</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-crd-controller/index.html"><span>← 이전 글</span>재시작해도 하던 일을 잇는 CRD와 controller</a><a href="../backdoored-package-locator/index.html"><span>다음 글 →</span>백도어 패키지가 설치된 서버와 컨테이너의 위치</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-crd-controller/index.html"><span>← 이전 글</span>재시작해도 하던 일을 잇는 CRD와 Controller</a><a href="../backdoored-package-locator/index.html"><span>다음 글 →</span>백도어 패키지가 설치된 서버와 컨테이너의 위치</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">

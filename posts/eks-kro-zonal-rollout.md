@@ -32,7 +32,7 @@ tags: kubernetes, eks, kro, canary, argo-rollouts, karpenter, spot
 
 </nav>
 
-이 글은 [1편](../eks-all-spot-stability/)의 예매 앱을 이어받습니다. 조회와 예매 두 서비스를 AZ마다 따로 두고 전부 Spot에 올린 구성입니다. [2편](../eks-locality-network-cost/)에서 비용과 대가를 잰 같은 AZ 라우팅과 AZ별 scale-out, [4편](../eks-crd-controller/)에서 만든 회수 정책도 묶음에 들어갑니다. kro의 설치와 권한, managed kro의 수명주기는 [관리형 kro를 다룬 글](../eks-capabilities-kro/)에서 다뤘으므로 여기서는 반복하지 않습니다. 이 글의 시험은 모두 클러스터에 **직접 설치한 kro 0.10.0**으로 했습니다.
+이 글은 [1편](../eks-all-spot-stability/)의 예매 앱을 이어받습니다. 조회와 예매 두 서비스를 AZ마다 따로 두고 전부 Spot에 올린 구성입니다. [2편](../eks-locality-network-cost/)에서 비용과 대가를 잰 같은 AZ 라우팅과 AZ별 scale-out, [4편](../eks-crd-controller/)에서 만든 회수 정책도 묶음에 들어갑니다. kro의 설치와 권한, managed kro의 수명주기는 [managed kro를 다룬 글](../eks-capabilities-kro/)에서 다뤘으므로 여기서는 반복하지 않습니다. 이 글의 시험은 모두 클러스터에 **직접 설치한 kro 0.10.0**으로 했습니다.
 
 <h2 id="case">1. 예시: 버전 하나를 바꾸려고 고치는 여섯 곳</h2>
 
