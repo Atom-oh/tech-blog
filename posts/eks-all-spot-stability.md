@@ -87,9 +87,9 @@ requirements:
 
 인스턴스 종류를 넓게 열어 두는 것이 중요합니다. Spot은 종류와 AZ마다 재고가 따로이므로 후보가 많을수록 하나가 없을 때 다른 것을 살 수 있습니다.
 
-OpenSearch는 NodePool을 두 개 씁니다. cluster manager·primary·write replica가 도는 `search-data`는 On-Demand만 사고, search replica가 도는 `search`는 예매 앱처럼 Spot을 먼저 사고 없으면 On-Demand를 삽니다([7장](#search)).
-
 줄일 때는 On-Demand부터 줄입니다. ReplicaSet은 `pod-deletion-cost`가 낮은 Pod를 먼저 지우므로, Spot 회수를 처리하는 Controller가 On-Demand Node의 Pod에 낮은 값을 적습니다. 지난 글과는 반대 방향입니다. 지난 글은 On-Demand를 기본 용량으로 남겨야 했고, 이번에는 On-Demand가 잠깐 빌린 자리이기 때문입니다.
+
+OpenSearch는 NodePool을 두 개 씁니다. cluster manager·primary·write replica가 도는 `search-data`는 On-Demand만 사고, search replica가 도는 `search`는 예매 앱처럼 Spot을 먼저 사고 없으면 On-Demand를 삽니다([7장](#search)).
 
 ### Node 이미지는 Bottlerocket
 
@@ -101,7 +101,7 @@ OpenSearch는 NodePool을 두 개 씁니다. cluster manager·primary·write rep
 | Node Ready | 29.5초 | 22.5초 |
 | 첫 앱 Pod Ready(최소~최대) | 43.0초(38~56) | **34.0초(32~45)** |
 
-12짝 중 11짝에서 Bottlerocket이 빨랐습니다. 이미지를 받는 시간은 비슷했고, 차이는 부팅하고 클러스터에 등록하는 데서 났습니다. 비교한 뒤의 측정에서는 예매 앱과 OpenSearch가 도는 Karpenter Node에 Bottlerocket을 썼습니다. Karpenter, Controller, load generator가 도는 On-Demand 시스템 Node(managed node group)는 바꾸지 않아 AL2023입니다. 4장에 적은 실제 Spot 부족은 이미지를 바꾸기 전의 예비 실행에서 본 것이라 AL2023 Node에서 일어났습니다.
+12짝 중 11짝에서 Bottlerocket이 빨랐습니다. 이미지를 받는 시간은 비슷했고, 차이는 부팅하고 클러스터에 등록하는 데서 났습니다. 비교한 뒤의 측정에서는 예매 앱과 OpenSearch가 도는 Karpenter Node에 Bottlerocket을 썼습니다. Karpenter, Controller, load generator가 도는 On-Demand 시스템 Node(managed node group)는 바꾸지 않아 AL2023입니다. 4장에 적은 실제 Spot 부족은 이미지를 바꾸기 전, AL2023을 쓰던 때의 예비 실행에서 본 것입니다.
 
 버전은 `bottlerocket@v1.72.0`처럼 고정합니다. `@latest`로 두면 새 AMI가 나왔을 때 Karpenter가 Node를 스스로 교체합니다. [Karpenter의 AMI 관리](https://karpenter.sh/docs/tasks/managing-amis/)
 
@@ -336,7 +336,7 @@ Node가 사라질 때 가장 곤란한 순간은 **예매를 기록했는데 응
 
 비교용 구성을 포함해 유효하게 끝낸 51회(헛소문 1회를 포함한 특가 32회, 평소 부하 19회)에서 예매 **15,029,520건**을 ledger와 대조했습니다. 유실, 중복, 초과 판매는 모두 0건입니다.
 
-여기에 넣지 못한 회차가 하나 있습니다. 비교용으로 이 gate를 둔 특가에서 gate Pod와 load generator가 메모리 부족으로 종료돼, AZ 하나의 예매는 고객이 받은 응답과 대조할 수 없었습니다. 이 회차는 무효로 하고 다시 쟀습니다. 남은 두 AZ의 예매 304,618건은 유실이 없었고, 항공편마다 확정과 남은 좌석의 합도 맞았습니다.
+여기에 넣지 못한 회차가 하나 있습니다. 비교용으로 조회 Pod가 받을 수 있는 만큼만 고객을 들여보내는 gate를 둔 특가에서 gate Pod와 load generator가 메모리 부족으로 종료돼, AZ 하나의 예매는 고객이 받은 응답과 대조할 수 없었습니다. 이 회차는 무효로 하고 다시 쟀습니다. 남은 두 AZ의 예매 304,618건은 유실이 없었고, 항공편마다 확정과 남은 좌석의 합도 맞았습니다.
 
 0건은 시험한 범위의 결과이고 앞으로도 0건이라는 보장은 아닙니다.
 
