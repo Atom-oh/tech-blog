@@ -13,7 +13,7 @@ tags: eks, eks-capabilities, argocd, gitops
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<iframe src="https://www.youtube-nocookie.com/embed/bBoocgOwkBs?playsinline=1&amp;enablejsapi=1" title="EKS 관리형 Argo CD 사용기와 OSS 비교 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/bBoocgOwkBs?playsinline=1&amp;enablejsapi=1" title="EKS 관리형 Argo CD 사용기와 OSS 비교 | 실습" data-poster="../assets/videos/eks-capabilities-argocd/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/bBoocgOwkBs">YouTube에서 보기</a> · <a href="../assets/videos/eks-capabilities-argocd/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/eks-capabilities-argocd/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>

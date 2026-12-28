@@ -10,7 +10,7 @@ tags: envoy, istio, elb, eks, gateway-api
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<iframe src="https://www.youtube-nocookie.com/embed/t_vKseeatjk?playsinline=1&amp;enablejsapi=1" title="ELB for Envoy의 Istio Ingress Gateway 대체 가능성 검토 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/t_vKseeatjk?playsinline=1&amp;enablejsapi=1" title="ELB for Envoy의 Istio Ingress Gateway 대체 가능성 검토 | 실습" data-poster="../assets/videos/elb-envoy-istio-gateway/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/t_vKseeatjk">YouTube에서 보기</a> · <a href="../assets/videos/elb-envoy-istio-gateway/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/elb-envoy-istio-gateway/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
@@ -30,7 +30,7 @@ tags: envoy, istio, elb, eks, gateway-api
 <details class="short-lesson">
 <summary>요약편 보기 · 1분 31초</summary>
 <figure class="video" id="explainer">
-<iframe src="https://www.youtube-nocookie.com/embed/0vMWAzCP2pU?playsinline=1" title="ELB for Envoy의 Istio Ingress Gateway 대체 가능성 검토 | 개념 설명" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/0vMWAzCP2pU?playsinline=1" title="ELB for Envoy의 Istio Ingress Gateway 대체 가능성 검토 | 개념 설명" data-poster="../assets/videos/elb-envoy-istio-gateway/explainer.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><a href="https://youtu.be/0vMWAzCP2pU">YouTube에서 보기</a> · 새 주문 시스템에 5%만 보낼 수 있을까? ELB for Envoy · <a href="../assets/videos/elb-envoy-istio-gateway/explainer.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/elb-envoy-istio-gateway/explainer.mp4">MP4 파일</a></figcaption>
 </figure>
 </details>

@@ -12,7 +12,7 @@ tags: ebs, multi-az, mysql, postgresql, ec2, failover
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<iframe src="https://www.youtube-nocookie.com/embed/yjVtdmg8ols?playsinline=1&amp;enablejsapi=1" title="EC2 MySQL·PostgreSQL의 EBS Multi-AZ 볼륨 장애·업그레이드 실측 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/yjVtdmg8ols?playsinline=1&amp;enablejsapi=1" title="EC2 MySQL·PostgreSQL의 EBS Multi-AZ 볼륨 장애·업그레이드 실측 | 실습" data-poster="../assets/videos/ebs-multi-az-db-failover/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/yjVtdmg8ols">YouTube에서 보기</a> · <a href="../assets/videos/ebs-multi-az-db-failover/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
@@ -32,7 +32,7 @@ tags: ebs, multi-az, mysql, postgresql, ec2, failover
 <details class="short-lesson">
 <summary>요약편 보기 · 1분 37초</summary>
 <figure class="video" id="explainer">
-<iframe src="https://www.youtube-nocookie.com/embed/_Bmx3jNVv-c?playsinline=1" title="EC2 MySQL·PostgreSQL의 EBS Multi-AZ 볼륨 장애·업그레이드 실측 | 개념 설명" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/_Bmx3jNVv-c?playsinline=1" title="EC2 MySQL·PostgreSQL의 EBS Multi-AZ 볼륨 장애·업그레이드 실측 | 개념 설명" data-poster="../assets/videos/ebs-multi-az-db-failover/explainer.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><a href="https://youtu.be/_Bmx3jNVv-c">YouTube에서 보기</a> · 데이터를 두 곳에 저장해도 왜 124초나 멈출까? EBS Multi-AZ · <a href="../assets/videos/ebs-multi-az-db-failover/explainer.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/ebs-multi-az-db-failover/explainer.mp4">MP4 파일</a></figcaption>
 </figure>
 </details>

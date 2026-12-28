@@ -13,7 +13,7 @@ tags: eks, eks-capabilities, kro, platform-engineering
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<iframe src="https://www.youtube-nocookie.com/embed/GyeJQlVIjCg?playsinline=1&amp;enablejsapi=1" title="EKS 관리형 kro 사용기: 권한 설정과 이름 충돌 주의점 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/GyeJQlVIjCg?playsinline=1&amp;enablejsapi=1" title="EKS 관리형 kro 사용기: 권한 설정과 이름 충돌 주의점 | 실습" data-poster="../assets/videos/eks-capabilities-kro/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><strong>실습편 · 9분 1초</strong><span><a href="https://youtu.be/GyeJQlVIjCg">YouTube에서 보기</a> · <a href="../assets/videos/eks-capabilities-kro/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/eks-capabilities-kro/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
@@ -33,7 +33,7 @@ tags: eks, eks-capabilities, kro, platform-engineering
 <details class="short-lesson">
 <summary>요약편 보기 · 1분 23초</summary>
 <figure class="video" id="explainer">
-<iframe src="https://www.youtube-nocookie.com/embed/Ks0TFQxo-z8?playsinline=1" title="EKS 관리형 kro 사용기: 권한 설정과 이름 충돌 주의점 | 개념 설명" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/Ks0TFQxo-z8?playsinline=1" title="EKS 관리형 kro 사용기: 권한 설정과 이름 충돌 주의점 | 개념 설명" data-poster="../assets/videos/eks-capabilities-kro/explainer.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><a href="https://youtu.be/Ks0TFQxo-z8">YouTube에서 보기</a> · 자동 배포를 켰는데 왜 앱이 안 뜰까? EKS Capabilities 관리형 kro · <a href="../assets/videos/eks-capabilities-kro/explainer.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/eks-capabilities-kro/explainer.mp4">MP4 파일</a></figcaption>
 </figure>
 </details>

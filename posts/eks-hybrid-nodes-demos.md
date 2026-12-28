@@ -11,7 +11,7 @@ tags: eks, hybrid-nodes, cilium, networking
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<iframe src="https://www.youtube-nocookie.com/embed/Av2RiZR4kDw?playsinline=1&amp;enablejsapi=1" title="EKS Hybrid Nodes의 링크 단절과 CoreDNS 배치, PrivateLink 연결 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/Av2RiZR4kDw?playsinline=1&amp;enablejsapi=1" title="EKS Hybrid Nodes의 링크 단절과 CoreDNS 배치, PrivateLink 연결 | 실습" data-poster="../assets/videos/eks-hybrid-nodes-demos/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><strong>실습편 · 9분 18초</strong><span><a href="https://youtu.be/Av2RiZR4kDw">YouTube에서 보기</a> · <a href="../assets/videos/eks-hybrid-nodes-demos/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>

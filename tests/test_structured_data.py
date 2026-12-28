@@ -136,6 +136,33 @@ class VideoSelectionTest(unittest.TestCase):
                 '</video></figure>')
         self.assertEqual(self.videos(body, self.meta), [])
 
+    youtube = ('<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/abcdefghijk?playsinline=1&amp;enablejsapi=1" '
+               'title="Player title" data-poster="../assets/videos/linux-file-read/poster.png"></iframe>'
+               '<figcaption>Caption · <a href="https://youtu.be/abcdefghijk">watch</a> · '
+               '<a href="../assets/videos/linux-file-read/read.mp4">MP4</a></figcaption></figure>')
+    youtube_meta = {"https://youtu.be/abcdefghijk": {"uploadDate": "2026-12-19T09:09:25+09:00", "duration": "PT21S"}}
+
+    def test_youtube_embed_with_poster_becomes_video_object(self):
+        [video] = self.videos(self.youtube, self.youtube_meta)
+        self.assertEqual(video["embedUrl"], "https://www.youtube-nocookie.com/embed/abcdefghijk")
+        self.assertEqual(video["contentUrl"], f"{build.SITE_URL}/assets/videos/linux-file-read/read.mp4")
+        self.assertEqual(video["thumbnailUrl"], [f"{build.SITE_URL}/assets/videos/linux-file-read/poster.png"])
+        self.assertEqual((video["name"], video["description"], video["duration"], video["uploadDate"]),
+                         ("Player title", "Caption", "PT21S", "2026-12-19T09:09:25+09:00"))
+
+    def test_youtube_content_url_is_never_the_watch_page(self):
+        body = self.youtube.replace('<a href="../assets/videos/linux-file-read/read.mp4">MP4</a>', "")
+        [video] = self.videos(body, self.youtube_meta)
+        self.assertNotIn("contentUrl", video)
+
+    def test_youtube_embed_without_poster_or_metadata_is_skipped(self):
+        self.assertEqual(self.videos(self.youtube.replace("data-poster", "data-x"), self.youtube_meta), [])
+        self.assertEqual(self.videos(self.youtube, {}), [])
+
+    def test_missing_youtube_poster_file_stops_the_build(self):
+        with self.assertRaises(SystemExit):
+            self.videos(self.youtube.replace("poster.png", "none.png"), self.youtube_meta)
+
     def test_duration_format(self):
         import video_metadata
         self.assertEqual(video_metadata.iso_duration(20.0), "PT20S")
@@ -235,9 +262,11 @@ class GeneratedPagesTest(unittest.TestCase):
                 for image in data.get("image", []):
                     self.assertTrue(self.local(image).is_file(), image)
                 for video in data.get("video", []):
-                    for key in ("name", "description", "thumbnailUrl", "uploadDate", "duration", "contentUrl"):
+                    for key in ("name", "description", "thumbnailUrl", "uploadDate", "duration"):
                         self.assertTrue(video.get(key), key)
-                    self.assertTrue(self.local(video["contentUrl"]).is_file())
+                    self.assertTrue(video.get("contentUrl") or video.get("embedUrl"))
+                    if "contentUrl" in video:
+                        self.assertTrue(self.local(video["contentUrl"]).is_file())
                     for thumb in video["thumbnailUrl"]:
                         self.assertTrue(self.local(thumb).is_file(), thumb)
                     self.assertRegex(video["uploadDate"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(Z|[+-]\d\d:\d\d)$")
@@ -256,11 +285,24 @@ class GeneratedPagesTest(unittest.TestCase):
         self.assertEqual(video["duration"], "PT20S")
         self.assertEqual(video["contentUrl"], f"{build.SITE_URL}/assets/videos/linux-file-read/read.mp4")
 
-    def test_standalone_guide_embeds_youtube_without_video_objects(self):
-        html = (ROOT / "elb-envoy-xds-auth-guide/index.html").read_text(encoding="utf-8")
-        self.assertEqual(html.count('<iframe src="https://www.youtube-nocookie.com/embed/'), 2)
-        [data] = blocks(html)
-        self.assertNotIn("video", data)
+    def test_standalone_guide_links_its_two_videos(self):
+        [data] = blocks((ROOT / "elb-envoy-xds-auth-guide/index.html").read_text(encoding="utf-8"))
+        self.assertEqual([v["embedUrl"].rsplit("/", 1)[1] for v in data["video"]], ["xS9ccR3xGKU", "Z8FvQlYctjw"])
+        self.assertEqual([v["duration"] for v in data["video"]], ["PT9M21S", "PT1M31S"])
+        self.assertEqual(data["datePublished"], "2026-11-27")
+
+    def test_every_replaced_player_has_a_video_object(self):
+        found = []
+        for md in build.POSTS.glob("*.md"):
+            p = build.parse(md)
+            players = re.findall(r'<iframe [^>]*data-poster=', p["body"])
+            if not players:
+                continue
+            [data] = blocks((ROOT / p["slug"] / "index.html").read_text(encoding="utf-8"))
+            videos = [v for v in data.get("video", []) if "embedUrl" in v]
+            self.assertEqual(len(videos), len(players), p["slug"])
+            found += [v["embedUrl"] for v in videos]
+        self.assertEqual((len(found), len(set(found))), (19, 19))
         self.assertEqual(data["datePublished"], "2026-11-27")
 
     def test_post_without_video_has_no_video_property(self):

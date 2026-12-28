@@ -13,7 +13,7 @@ tags: eks, eks-capabilities, ack, platform-engineering
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<iframe src="https://www.youtube-nocookie.com/embed/tw950Q_kIiw?playsinline=1&amp;enablejsapi=1" title="EKS 관리형 ACK 사용기와 OSS 비교 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/tw950Q_kIiw?playsinline=1&amp;enablejsapi=1" title="EKS 관리형 ACK 사용기와 OSS 비교 | 실습" data-poster="../assets/videos/eks-capabilities-ack/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/tw950Q_kIiw">YouTube에서 보기</a> · <a href="../assets/videos/eks-capabilities-ack/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/eks-capabilities-ack/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
@@ -34,7 +34,7 @@ tags: eks, eks-capabilities, ack, platform-engineering
 <details class="short-lesson">
 <summary>요약편 보기 · 1분 26초</summary>
 <figure class="video" id="explainer">
-<iframe src="https://www.youtube-nocookie.com/embed/QUdw9nsptYA?playsinline=1" title="EKS 관리형 ACK 사용기와 OSS 비교 | 개념 설명" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/QUdw9nsptYA?playsinline=1" title="EKS 관리형 ACK 사용기와 OSS 비교 | 개념 설명" data-poster="../assets/videos/eks-capabilities-ack/explainer.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><a href="https://youtu.be/QUdw9nsptYA">YouTube에서 보기</a> · 같은 곳에서 신청했는데 왜 우리 팀만 거절될까? EKS 관리형 ACK · <a href="../assets/videos/eks-capabilities-ack/explainer.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/eks-capabilities-ack/explainer.mp4">MP4 파일</a></figcaption>
 </figure>
 </details>

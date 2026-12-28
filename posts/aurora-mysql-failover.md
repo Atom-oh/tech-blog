@@ -11,7 +11,7 @@ tags: aurora, mysql, rds, failover, multi-az
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<iframe src="https://www.youtube-nocookie.com/embed/rU2j-K4IkZw?playsinline=1&amp;enablejsapi=1" title="Aurora MySQL Failover의 수동 전환과 자동 복구, Multi-AZ의 보호 범위 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/rU2j-K4IkZw?playsinline=1&amp;enablejsapi=1" title="Aurora MySQL Failover의 수동 전환과 자동 복구, Multi-AZ의 보호 범위 | 실습" data-poster="../assets/videos/aurora-mysql-failover/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/rU2j-K4IkZw">YouTube에서 보기</a> · <a href="../assets/videos/aurora-mysql-failover/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/aurora-mysql-failover/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
