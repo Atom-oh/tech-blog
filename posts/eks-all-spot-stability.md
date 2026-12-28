@@ -10,7 +10,7 @@ tags: eks, karpenter, spot, opensearch, dynamodb, istio
 
 <p class="lead">Spot은 On-Demand보다 싸지만 AWS가 도로 가져갈 수 있습니다. EC2가 중단 약 2분 전에 통지하려고 시도하지만 전달은 보장되지 않습니다. 그래서 보통은 "없어져도 되는 일"에만 씁니다. 그렇다면 항공권 예매처럼 없어지면 안 되는 앱을 <strong>전부 Spot에 올려도 될까요?</strong> 상태가 없는 예매 앱과 상태가 있는 검색 엔진(OpenSearch)을 서울 리전의 EKS에 올리고 Node를 회수하며 쟀습니다. 예매 앱은 특가로 요청이 평소의 10배인 동안, OpenSearch는 특가 없이 초당 480건의 일정한 조회를 받는 동안 회수했습니다.</p>
 
-<div class="callout"><strong>먼저 결론</strong>상태가 없는 예매 앱을 전부 Spot에 올리고 특가 중에 Node 3대를 회수했습니다. <strong>이 구성에서는 3회 모두 회수 이후 추가 실패가 없었고</strong>, Spot을 살 수 없을 때는 On-Demand가 이어받았습니다. 대조한 예매 1,502만여 건에서 유실과 초과 판매는 0건입니다. 다만 <strong>Spot을 한꺼번에 모두 회수하면 3회 중 2회에서 실패가 다시 생겼습니다</strong>. 특가가 열린 첫 1분의 실패는 소문을 읽고 조회 Pod를 78개 미리 띄우자 0건이 됐지만, 회수 시험은 45개를 띄운 구성에서만 했습니다. 한 달 99.95%는 나쁜 배포를 재지 않아 <strong>판정하지 못했습니다</strong>. 상태가 있는 OpenSearch는 <strong>조회용 replica만 Spot에 두면</strong> 회수해도 색인을 잃지 않았고 가정한 한 달의 조회 실패도 예산 안이었습니다. 하지만 전부 회수한 뒤 조회가 느려져 미리 정한 합격 조건 하나를 <strong>넘지 못했습니다</strong>.</div>
+<div class="callout"><strong>먼저 결론</strong>상태가 없는 예매 앱을 전부 Spot에 올리고 특가 중에 Node 3대를 회수했습니다. <strong>이 구성에서는 3회 모두 회수 이후 추가 실패가 없었고</strong>, Spot이 없을 때는 On-Demand가 이어받았습니다. 대조한 예매 1,502만여 건에서 유실과 초과 판매는 0건입니다. 다만 <strong>Spot을 한꺼번에 모두 회수하면 3회 중 2회에서 실패가 다시 생겼습니다</strong>. 특가가 열린 첫 1분의 실패는 소문을 읽고 조회 Pod를 78개 미리 띄우자 0건이 됐지만, 회수 시험은 45개를 띄운 구성에서만 했습니다. 한 달 99.95%는 나쁜 배포를 재지 않아 <strong>판정하지 못했습니다</strong>. 상태가 있는 OpenSearch는 <strong>조회용 replica만 Spot에 두면</strong> 회수해도 색인을 잃지 않았고 가정한 한 달의 조회 실패도 예산 안이었습니다. 하지만 전부 회수한 뒤 조회가 느려져 미리 정한 합격 조건 하나를 <strong>넘지 못했습니다</strong>.</div>
 
 <nav class="toc" markdown="1">
 
@@ -19,7 +19,7 @@ tags: eks, karpenter, spot, opensearch, dynamodb, istio
 1. [예시: 소문으로만 아는 특가](#case)
 2. [구성: 사라져도 되는 것만 Spot에](#design)
 3. [회수 통지를 받은 2분](#reclaim)
-4. [Spot을 살 수 없을 때](#fallback)
+4. [Spot이 없을 때](#fallback)
 5. [소문을 읽고 먼저 띄우기](#sale)
 6. [예매는 하나도 사라지지 않았나](#ledger)
 7. [상태가 있는 앱: OpenSearch의 search Node](#search)
@@ -69,7 +69,7 @@ tags: eks, karpenter, spot, opensearch, dynamodb, istio
 
 ### NodePool은 하나
 
-Spot용과 On-Demand용 NodePool을 따로 만들지 않습니다. 하나에 둘 다 허용하면 Karpenter는 Spot을 먼저 사고, 살 수 없을 때 On-Demand를 삽니다. [Karpenter의 capacity type](https://karpenter.sh/docs/concepts/nodepools/#capacity-type)
+Spot용과 On-Demand용 NodePool을 따로 만들지 않습니다. 하나에 둘 다 허용하면 Karpenter는 Spot을 먼저 사고, Spot이 없을 때 On-Demand를 삽니다. [Karpenter의 capacity type](https://karpenter.sh/docs/concepts/nodepools/#capacity-type)
 
 ```yaml
 requirements:
@@ -151,7 +151,7 @@ Controller가 멈췄고 지연이 60초면 마지막 종료 신호가 2분을 �
 
 특가 중에도 한 번 확인했습니다. 3대를 회수하고 15초 뒤에 Controller를 껐더니 마지막 종료 신호는 75.0초로 추정됐고, 회수 뒤의 실패는 0건이었습니다. 다만 이때는 새 Pod 15개 중 10개가 이미 준비된 다음이었습니다. Controller가 회수 통지를 받기 전부터 멈춰 있는 경우는 위의 평소 부하 시험으로만 봤습니다.
 
-<h2 id="fallback">4. Spot을 살 수 없을 때</h2>
+<h2 id="fallback">4. Spot이 없을 때</h2>
 
 조회 Pod를 45개까지 미리 늘리는 구성([5장](#sale))에서 봤습니다. 특가가 열리기 8분 전부터 열린 뒤 5분까지 NodePool에서 Spot을 빼고, scale-out이 모두 On-Demand로 넘어가는지 3회 봤습니다. 이미 떠 있던 Spot Node는 그대로 둡니다.
 
@@ -161,7 +161,7 @@ Controller가 멈췄고 지연이 60초면 마지막 종료 신호가 2분을 �
 | 2 | 0.214% | 0건 | 45대 | 열린 뒤 25분 | $1.37 |
 | 3 | 0.234% | 0건 | 53대 | 열린 뒤 25분 | $1.32 |
 
-**Spot을 살 수 없어도 특가를 받아 냈고, 대신 비용이 두 배 남짓 들었습니다.** 같은 특가를 Spot으로 받으면 추가 비용은 $0.51~0.61입니다. 특가가 끝나 Pod가 줄면 On-Demand Pod부터 지우므로, 15분 특가가 끝나고 약 9~10분이 지나자 On-Demand Node가 모두 사라졌습니다.
+**Spot이 없어도 특가를 받아 냈고, 대신 비용이 두 배 남짓 들었습니다.** 같은 특가를 Spot으로 받으면 추가 비용은 $0.51~0.61입니다. 특가가 끝나 Pod가 줄면 On-Demand Pod부터 지우므로, 15분 특가가 끝나고 약 9~10분이 지나자 On-Demand Node가 모두 사라졌습니다.
 
 이 글의 추가 비용은 **앱 Node의 EC2 요금만 추정한 값**입니다. FIS, DynamoDB 등은 넣지 않았습니다. 측정 도구의 오류로 7회는 Node 시간이 최대 2.1% 적게 집계됐습니다. 이 글의 표에서는 위 1회차, [5장](#sale)의 미리 늘리지 않은 1·2회차, 81개를 띄운 3회차, 전부 회수 1·2회차이고, 나머지 하나는 표에 없는 구성으로, 조회 Pod가 받을 수 있는 만큼만 고객을 들여보내는 gate를 둔 것입니다.
 
@@ -360,7 +360,7 @@ On-Demand 3대만으로는 초당 800건까지 실패 없이 받았고(p99 500ms
 |---|---:|---:|---:|---:|
 | search Node 1대 회수 | 3 | 2 / 4 / 41건 | 0.002% | 통지 후 137~142초 |
 | 3대 모두 회수 | 3 | 1,384 / 1,351 / 1,053건 | 0.586% | 275(※) / 158 / 159초 |
-| 모두 회수, Spot을 살 수 없음 | 3 | 1,557 / 1,893 / 1,509건 | 0.676% | 168~169초 |
+| 모두 회수, Spot 없음 | 3 | 1,557 / 1,893 / 1,509건 | 0.676% | 168~169초 |
 | `strict` 기본값(`true`), 모두 회수 | 1 | **80,512건** | 34.9% | 166초 |
 | On-Demand만으로 받을 수 있는 양을 넘는 초당 960건, 모두 회수 | 1 | **170,364건**(460,800건 중) | 37.0% | 204초 |
 
