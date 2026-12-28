@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
-<title>새 search 노드가 붙을 때의 조회 실패</title>
+<title>새 search Node가 붙을 때의 조회 실패</title>
 <desc>기본: 늘어나는 동안 실패 2,138건. ARS 끔: 늘어나는 동안 실패 16,521건. 예열: 늘어나는 동안 실패 0건.</desc>
 <defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6690"/></marker></defs>
 <rect width="360" height="640" rx="16" fill="#faf9f6"/>
-<text x="20" y="34" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">새 search 노드가 조회를 받기 시작할 때</text>
+<text x="20" y="34" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">새 search Node가 조회를 받기 시작할 때</text>
 <text x="20" y="56" font-size="13" fill="#55574f" text-anchor="start">막대: 1초마다 실패한 비율(%), 1회차</text>
 <rect x="20" y="74" width="320" height="174" rx="8" fill="#fff" stroke="#a9aba3" />
 <text x="34" y="98" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">기본</text>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 664" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
 <title>AZ a에 부하가 몰렸을 때 Pod마다 처리 중인 요청</title>
-<desc>Istio sidecar, 3개 고정: Pod별 29, 28, 28건, 마지막 2분 AZ a 요청 실패율 25%. Istio sidecar, AZ별 증설: Pod별 6, 6, 6, 6, 5, 5, 5건, 마지막 2분 AZ a 요청 실패율 0%. kube-proxy, 3개 고정: Pod별 28, 0, 0건, 마지막 2분 AZ a 요청 실패율 75%. kube-proxy, AZ별 증설: Pod별 30, 0, 0, 0, 0건, 마지막 2분 AZ a 요청 실패율 75%.</desc>
+<desc>Istio sidecar, 3개 고정: Pod별 29, 28, 28건, 마지막 2분 AZ a 요청 실패율 25%. Istio sidecar, AZ별 scale-out: Pod별 6, 6, 6, 6, 5, 5, 5건, 마지막 2분 AZ a 요청 실패율 0%. kube-proxy, 3개 고정: Pod별 28, 0, 0건, 마지막 2분 AZ a 요청 실패율 75%. kube-proxy, AZ별 scale-out: Pod별 30, 0, 0, 0, 0건, 마지막 2분 AZ a 요청 실패율 75%.</desc>
 <defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6690"/></marker></defs>
 <rect width="360" height="664" rx="16" fill="#faf9f6"/>
 <text x="20" y="34" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">AZ a의 Pod마다 처리 중인 요청</text>
@@ -19,7 +19,7 @@
 <text x="138.286" y="193" font-size="12" fill="#262724" text-anchor="middle">28</text>
 <rect x="20" y="216" width="320" height="128" rx="8" fill="#fff" stroke="#a9aba3" />
 <text x="34" y="240" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">Istio sidecar</text>
-<text x="126" y="240" font-size="13" fill="#55574f" text-anchor="start">AZ별 증설</text>
+<text x="126" y="240" font-size="13" fill="#55574f" text-anchor="start">AZ별 scale-out</text>
 <text x="326" y="240" font-size="15" fill="#2f6690" font-weight="bold" text-anchor="end">실패 0%</text>
 <line x1="34" y1="318" x2="326" y2="318" stroke="#a9aba3" stroke-width="1"/>
 <line x1="34" y1="298" x2="326" y2="298" stroke="#a9aba3" stroke-width="1" stroke-dasharray="4 4"/>
@@ -51,7 +51,7 @@
 <text x="138.286" y="477" font-size="12" fill="#262724" text-anchor="middle">0</text>
 <rect x="20" y="500" width="320" height="128" rx="8" fill="#fff" stroke="#a9aba3" />
 <text x="34" y="524" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">kube-proxy</text>
-<text x="126" y="524" font-size="13" fill="#55574f" text-anchor="start">AZ별 증설</text>
+<text x="126" y="524" font-size="13" fill="#55574f" text-anchor="start">AZ별 scale-out</text>
 <text x="326" y="524" font-size="15" fill="#b44824" font-weight="bold" text-anchor="end">실패 75%</text>
 <line x1="34" y1="602" x2="326" y2="602" stroke="#a9aba3" stroke-width="1"/>
 <line x1="34" y1="582" x2="326" y2="582" stroke="#a9aba3" stroke-width="1" stroke-dasharray="4 4"/>
@@ -65,5 +65,5 @@
 <text x="180" y="619" font-size="12" fill="#262724" text-anchor="middle">0</text>
 <rect x="205.857" y="600.5" width="31.7143" height="1.5" rx="2" fill="#2f6690" stroke="none" />
 <text x="221.714" y="619" font-size="12" fill="#262724" text-anchor="middle">0</text>
-<text x="20" y="652" font-size="12" fill="#55574f" text-anchor="start">점선: 동시에 처리하는 한도 10건. 넘으면 대기열</text>
+<text x="20" y="652" font-size="12" fill="#55574f" text-anchor="start">점선: 동시에 처리하는 한도 10건. 넘으면 Queue</text>
 </svg>
