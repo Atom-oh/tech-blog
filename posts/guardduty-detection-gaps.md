@@ -257,7 +257,7 @@ P(악성 | 경보) = P(경보 | 악성) × P(악성) ÷ P(경보)
 
 ### 빈틈 찾기
 
-[check-gaps.py](/assets/data/guardduty-findings-timing/scripts/check-gaps.py)는 읽기만 합니다. 꺼진 보호 기능과 알림이 나가지 않는 심각도를 찾고, `--bucket`으로 지정한 버킷이 악성 코드 검사 대상인지 확인합니다. 지정하지 않은 버킷은 확인하지 않으며, 계정에서 검사를 켠 버킷은 개수만 출력합니다. Python과 boto3가 필요합니다.
+[check-gaps.py](/assets/data/guardduty-findings-timing/scripts/check-gaps.py)는 읽기만 합니다. 꺼진 보호 기능과 알림이 나가지 않는 심각도를 찾고, `--bucket`으로 지정한 버킷이 악성 코드 검사 대상인지 확인합니다. 지정하지 않은 버킷은 확인하지 않으며, 그 리전에서 검사 플랜이 있는 버킷은 개수만 출력합니다. Python과 boto3가 필요합니다.
 
 ```bash
 python3 check-gaps.py --region us-east-2 --bucket <버킷> <다른 버킷>
