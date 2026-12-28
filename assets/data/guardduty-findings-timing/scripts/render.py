@@ -59,7 +59,7 @@ both("matrix", T, D, (b, y + 10), (m, yy + 6))
 # ---- 3. how long each detection took
 T = "행동부터 탐지, 알림까지 걸린 시간"; L = [("A3", "EICAR 업로드"), ("A1", "퍼블릭 액세스 차단 끄기"), ("A2", "로깅 끄기")]
 pts = {k: [(f["created_s"], f["alert_s"] if f["new_finding"] else None) for r in A[k]["rounds"] for f in r["findings"] if f["within_limit"]] for k, _ in L}
-D = "회차별 값. " + " ".join(f"{n}: 탐지 생성 중앙값 {dur(A[k]['created_s']['median'])}({dur(A[k]['created_s']['min'])}~{dur(A[k]['created_s']['max'])}), 알림 도착 {'중앙값 ' if A[k]['alert_s']['n'] > 1 else ''}{dur(A[k]['alert_s']['median'])}, 알림이 온 회차 {A[k]['alert_s']['n']}번." for k, n in L)
+D = "회차별 값. " + " ".join(f"{n}: 탐지 생성 중앙값 {dur(A[k]['created_s']['median'])}({dur(A[k]['created_s']['min'])}~{dur(A[k]['created_s']['max'])}), 알림 도착 {'중앙값 ' if A[k]['alert_s']['n'] > 1 else ''}{dur(A[k]['alert_s']['median'])}, 새 알림이 온 회차 {A[k]['alert_s']['n']}번{', 갱신 알림 %d번' % A[k]['update_alerts'] if A[k]['update_alerts'] else ''}." for k, n in L)
 def chart(x0, x1, y, gap, size, wide):
     r = []; X = lambda s: x0 + s / 660 * (x1 - x0)
     for k, n in L:
