@@ -38,17 +38,17 @@
 <header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>GuardDuty 탐지부터 알림까지의 시간과 빈틈</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-27">2026.12.27</time></span></div><ul class="tags"><li><a href="../tags/index.html#security">#security</a></li><li><a href="../tags/index.html#guardduty">#guardduty</a></li><li><a href="../tags/index.html#s3">#s3</a></li><li><a href="../tags/index.html#eventbridge">#eventbridge</a></li><li><a href="../tags/index.html#reinvent">#reinvent</a></li></ul></header>
 <div class="prose"><p class="lead">GuardDuty를 켜 둔 계정에서 무해한 행동 11가지를 5번씩 일으키고, <strong>탐지가 만들어진 시각</strong>과 <strong>알림이 큐에 도착한 시각</strong>을 쟀습니다. 시험용 악성 파일은 약 1초 만에 탐지됐습니다. 버킷의 보호 설정을 끈 행동은 9분쯤 걸렸습니다. 같은 역할로 버킷 5개의 로깅을 껐을 때는 알림이 2번 왔고, <strong>가운데 버킷 3개는 어느 알림에도 적혀 있지 않았습니다.</strong> 2026년 12월 27일 오하이오 리전(us-east-2)에서 쟀습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 켜져 있는지와 알림이 오는지는 따로 확인하세요</strong>GuardDuty는 <b>행동</b>을 봅니다. 로깅을 끄면 잡지만, 처음부터 로깅이 꺼져 있던 버킷은 말해 주지 않았습니다. 탐지가 생겨도 알림이 빠지는 곳이 둘 있었습니다. 로깅 끄기는 버킷 5개가 <b>탐지 하나로 합쳐져</b> 일부 버킷이 알림에서 빠졌고, AWS 문서의 예시처럼 심각도 4 이상만 받는 규칙은 <b>Low 탐지를 버렸습니다.</b> 바로 확인하려면 <a href="#check">내 계정 점검</a>으로 가세요.</div>
+<div class="callout warn"><strong>먼저 결론: 켜져 있는지와 알림이 오는지는 따로 확인하세요</strong>GuardDuty는 <b>행동</b>을 봅니다. 로깅을 끄면 탐지하지만, 처음부터 로깅이 꺼져 있던 버킷에는 탐지가 없었습니다. 탐지가 생겨도 알림이 빠지는 경우가 둘 있었습니다. 로깅 끄기는 버킷 5개가 <b>탐지 하나로 합쳐져</b> 일부 버킷이 알림에서 빠졌고, AWS 문서의 예시처럼 심각도 4 이상만 받는 규칙은 <b>Low 탐지를 제외했습니다.</b> 바로 확인하려면 <a href="#check">내 계정 점검</a>으로 가세요.</div>
 
 <nav class="toc">
 <p><strong>목차</strong></p>
 <ol>
-<li><a href="#path">탐지와 알림이 만들어지는 길</a></li>
+<li><a href="#path">탐지와 알림이 만들어지는 과정</a></li>
 <li><a href="#setup">측정 조건</a></li>
 <li><a href="#results">행동별 결과와 걸린 시간</a></li>
 <li><a href="#pairs">같은 끝 상태, 다른 결과</a></li>
 <li><a href="#merge">탐지 하나로 합쳐진 버킷 5개</a></li>
-<li><a href="#severity">심각도 필터가 버린 알림</a></li>
+<li><a href="#severity">심각도 필터에서 제외된 알림</a></li>
 <li><a href="#unknown">탐지가 오지 않은 네 가지 행동</a></li>
 <li><a href="#sample">샘플 탐지로 확인할 수 있는 것</a></li>
 <li><a href="#check">내 계정 점검과 알림 연결</a></li>
@@ -56,7 +56,7 @@
 <li><a href="#refs">참고 자료</a></li>
 </ol>
 </nav>
-<h2 id="path">1. 탐지와 알림이 만들어지는 길</h2>
+<h2 id="path">1. 탐지와 알림이 만들어지는 과정</h2>
 
 <p>GuardDuty는 리전마다 하나 있는 <strong>detector</strong>가 로그를 읽어 <strong>탐지(finding)</strong>를 만드는 서비스입니다. 만든 탐지는 콘솔과 API에서 볼 수 있고 EventBridge로도 나갑니다. <strong>EventBridge에 규칙을 만들어 두지 않으면 거기서 오는 알림은 없습니다.</strong> Security Hub CSPM이나 S3 내보내기를 켰다면 탐지가 그쪽으로도 갑니다.</p>
 <figure class="diagram" id="fig-path">
@@ -180,11 +180,11 @@
   <figcaption>회차마다 한 줄입니다. 네모가 없는 회차는 새 알림이 오지 않았습니다. <a href="../assets/gdgap-time.svg">데스크톱 그림 확대</a> · <a href="../assets/gdgap-time-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-<p>입력에 따라 시간이 갈렸습니다. 파일 검사는 업로드 직후 바로 돌고, CloudTrail에서 온 탐지는 7분 18초~9분 28초가 걸렸습니다. AWS 블로그는 <a href="https://aws.amazon.com/blogs/security/get-to-know-amazon-guardduty-runtime-monitoring-for-amazon-ec2/">로그 기반 탐지에 약 15분</a>이 걸리고 시간에 대한 SLA는 없다고 설명합니다. 이 결과도 하루의 표본 5개라 보장된 값이 아닙니다.</p>
+<p>입력에 따라 시간이 달랐습니다. 파일 검사는 업로드 직후 바로 실행되고, CloudTrail에서 온 탐지는 7분 18초~9분 28초가 걸렸습니다. AWS 블로그는 <a href="https://aws.amazon.com/blogs/security/get-to-know-amazon-guardduty-runtime-monitoring-for-amazon-ec2/">로그 기반 탐지에 약 15분</a>이 걸리고 시간에 대한 SLA는 없다고 설명합니다. 이 결과도 하루의 표본 5개라 보장된 값이 아닙니다.</p>
 <p>버킷 설정을 끈 행동에서 새 탐지가 생긴 6번은 <strong>기다리는 시간의 대부분이 탐지가 만들어지기 전</strong>이었습니다. 그 뒤 4.6~8.1초 만에 큐에 왔습니다. 기존 탐지에 합쳐진 4번은 다릅니다(<a href="#merge">5장</a>). EICAR는 반대로 탐지 뒤 알림까지의 7.5~26.2초가 대부분이었습니다.</p>
 <h2 id="pairs">4. 같은 끝 상태, 다른 결과</h2>
 
-<p>B1~B3은 A와 짝을 이룹니다. 끝난 모습은 같고, 거기까지 온 과정만 다릅니다. B4는 정상 파일을 올린 대조군입니다. 검사 결과가 다섯 번 모두 <code>NO_THREATS_FOUND</code>로 왔고 탐지는 없었습니다.</p>
+<p>B1~B3은 A와 짝을 이룹니다. 끝 상태는 같고, 거기에 이른 과정만 다릅니다. B4는 정상 파일을 올린 대조군입니다. 검사 결과가 다섯 번 모두 <code>NO_THREATS_FOUND</code>로 왔고 탐지는 없었습니다.</p>
 <table>
 <thead>
 <tr>
@@ -229,7 +229,7 @@
   &quot;requestParameters&quot;: { &quot;bucketName&quot;: &quot;re-15-gd-logoff-1&quot;, &quot;BucketLoggingStatus&quot;: {} }
 }
 </code></pre>
-<p>켠 적이 없는 버킷에는 이런 호출이 없으니 볼 것도 없습니다. 이런 탐지는 설정을 바꾸는 호출을 보고 만들어집니다. <strong>GuardDuty를 켜기 전에 끝난 변경에는 나오지 않는다고 봐야 합니다.</strong> 지금 상태를 훑는 일은 <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html">Security Hub CSPM의 S3 점검</a>이나 AWS Config가 맡습니다.</p>
+<p>켠 적이 없는 버킷에는 이런 호출이 없으니 GuardDuty가 판단할 이벤트도 없습니다. 이런 탐지는 설정을 바꾸는 호출을 보고 만들어집니다. <strong>GuardDuty를 켜기 전에 끝난 변경에는 나오지 않는다고 봐야 합니다.</strong> 지금 상태를 점검하는 일은 <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/s3-controls.html">Security Hub CSPM의 S3 점검</a>이나 AWS Config가 맡습니다.</p>
 <p>B2와 B3은 검사의 범위 문제입니다. 같은 파일이라도 플랜이 없는 버킷에서는 아무 일도 일어나지 않았고, 플랜을 켜기 전에 있던 객체는 그대로 남았습니다. 이미 있는 객체는 플랜을 켠 다음 다시 올리거나 <a href="https://docs.aws.amazon.com/guardduty/latest/ug/malware-protection-s3-on-demand.html">요청해서 검사</a>해야 합니다.</p>
 <div class="callout"><strong>확인 문제 1</strong>오늘 GuardDuty를 켰습니다. 작년부터 퍼블릭 액세스 차단이 꺼져 있던 버킷이 하나 있습니다. 탐지가 나올까요?
 <details><summary>답 보기</summary>꺼 놓은 일로는 나오지 않는다고 봐야 합니다. 이 탐지는 끄는 API 호출을 보고 만들어지는데, 그 호출은 작년에 끝났습니다. 상태를 점검하는 도구로 찾으세요.</details></div>
@@ -255,7 +255,7 @@
 <p>조심할 점이 둘 있습니다.</p>
 <ul>
 <li><strong>알림에 적힌 버킷이 전부가 아닐 수 있습니다.</strong> 새 알림에는 1번 버킷만, 갱신 알림에는 5번 버킷만 있었습니다. 2~4번이 있다는 사실은 <code>Count</code>가 5라는 것으로만 짐작할 수 있습니다.</li>
-<li><strong>"조용하다"가 "멈췄다"는 아닙니다.</strong> 기존 탐지에 합쳐진 반복은 다음 주기까지 알림이 없습니다.</li>
+<li><strong>알림이 없다고 행동이 멈춘 것은 아닙니다.</strong> 기존 탐지에 합쳐진 반복은 다음 주기까지 알림이 없습니다.</li>
 </ul>
 <p>그래서 이 탐지를 받으면 CloudTrail에서 같은 호출을 모두 찾습니다. 실행한 명령과 출력입니다. 버킷 이름은 줄였습니다.</p>
 <pre><code class="language-bash">aws cloudtrail lookup-events --region us-east-2 --start-time 2026-12-27T03:10:00Z \
@@ -278,7 +278,7 @@ aws guardduty update-detector --detector-id &lt;detector ID&gt; --finding-publis
 <div class="callout"><strong>확인 문제 2</strong>로깅 끄기 탐지의 알림을 받고 그 버킷의 로깅을 다시 켰습니다. 한 시간 동안 새 알림이 없었습니다. 끝났을까요?
 <details><summary>답 보기</summary>아직 모릅니다. 같은 역할이 다른 버킷에서 반복했다면 기존 탐지에 합쳐져 알림이 없을 수 있습니다. 탐지의 <code>Count</code>와 <code>UpdatedAt</code>을 다시 조회하고, CloudTrail에서 같은 역할의 호출을 찾아야 합니다.</details></div>
 
-<h2 id="severity">6. 심각도 필터가 버린 알림</h2>
+<h2 id="severity">6. 심각도 필터에서 제외된 알림</h2>
 
 <p><a href="https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html">EventBridge 연결 문서</a>의 사용자 지정 패턴 예시는 Medium 이상, 곧 심각도 4 이상만 받습니다. 같은 조건의 규칙을 나란히 만들었습니다.</p>
 <pre><code class="language-json">{ &quot;source&quot;: [&quot;aws.guardduty&quot;], &quot;detail-type&quot;: [&quot;GuardDuty Finding&quot;],
@@ -289,12 +289,12 @@ aws guardduty update-detector --detector-id &lt;detector ID&gt; --finding-publis
   <figcaption>두 규칙은 각각 다른 SQS 큐로 이어져 있습니다. <a href="../assets/gdgap-severity.svg">데스크톱 그림 확대</a> · <a href="../assets/gdgap-severity-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-<p>이 실험에서 버킷 설정을 끈 행동은 모두 Low였습니다. 심각도 4 이상만 받는 규칙에는 한 번도 오지 않았습니다. Low를 빼는 것이 틀린 설정은 아닙니다. 다만 <strong>"알림이 없으니 아무 일도 없었다"고 읽으면 안 됩니다.</strong> 호출을 줄이고 싶다면 심각도로 자르는 대신 받는 곳을 나누세요. High 이상은 당직 호출로, Low와 Medium은 하루 한 번 보는 채널로 보내는 식입니다.</p>
+<p>이 실험에서 버킷 설정을 끈 행동은 모두 Low였습니다. 심각도 4 이상만 받는 규칙에는 한 번도 오지 않았습니다. Low를 빼는 것이 틀린 설정은 아닙니다. 다만 <strong>"알림이 없으니 아무 일도 없었다"고 읽으면 안 됩니다.</strong> 호출을 줄이고 싶다면 심각도로 제외하는 대신 받는 곳을 나누세요. High 이상은 당직 호출로, Low와 Medium은 하루 한 번 보는 채널로 보내는 식입니다.</p>
 <h2 id="unknown">7. 탐지가 오지 않은 네 가지 행동</h2>
 
 <p>네 행동은 5번 모두 탐지가 없었습니다. 마지막 행동 뒤 180분 넘게 기다린 결과이고, <strong>GuardDuty가 못 잡는다는 뜻은 아닙니다.</strong> 확인된 원인과 짐작을 나눠 적습니다.</p>
 <p><strong>C1, C2: 처음 쓰는 역할로 객체 200개를 읽고 모두 지우기.</strong> 목록 조회를 포함한 읽기는 약 7초, 지우기는 약 5초에 끝났습니다. 관련된 탐지 유형은 <code>Exfiltration:S3/AnomalousBehavior</code>와 <code>Impact:S3/AnomalousBehavior.Delete</code>입니다. <a href="https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-s3.html">문서</a>에 따르면 이 계열은 "200개를 넘으면" 같은 고정 규칙이 아닙니다. 누가, 어디서, 어떤 API로, 어느 버킷에 몇 번 요청했는지를 학습한 평소 모습과 비교합니다. 이 실험의 역할은 허용된 자기 버킷만 읽었고, 요청이 나온 곳도 이 계정의 다른 작업이 나오는 곳과 같습니다. 어떤 요소 때문에 탐지가 없었는지는 알 수 없습니다.</p>
-<p>왜 이렇게 만드는지는 re:Invent 2026의 <a href="https://youtu.be/OJh5UYolGPM">SEC501 발표</a>가 설명합니다. 발표의 예에서 악성 이벤트는 10억 건 중 1건이고, 탐지기는 1억 건 중 1건에 경보를 내며 악성이면 99.99% 잡습니다. 그래도 경보가 진짜일 확률은 10분의 1입니다.</p>
+<p>왜 이렇게 만드는지는 re:Invent 2026의 <a href="https://youtu.be/OJh5UYolGPM">SEC501 발표</a>가 설명합니다. 발표의 예에서 악성 이벤트는 10억 건 중 1건이고, 탐지기는 1억 건 중 1건에 경보를 내며 악성이면 99.99% 탐지합니다. 그래도 경보가 진짜일 확률은 10분의 1입니다.</p>
 <pre><code class="language-text">P(악성 | 경보) = P(경보 | 악성) × P(악성) ÷ P(경보)
               = 0.9999 × (1 ÷ 10억) ÷ (1 ÷ 1억) ≈ 0.1
 </code></pre>
@@ -354,11 +354,11 @@ aws guardduty update-detector --detector-id &lt;detector ID&gt; --finding-publis
 </tr>
 </tbody>
 </table>
-<p>샘플도 진짜와 같은 길로 나갑니다. 문서에 따르면 <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-internal-providers.html">Security Hub CSPM으로 나간 샘플</a>에도 <code>[SAMPLE]</code> 표시가 붙지 않습니다. 탐지를 다른 팀이 함께 본다면 먼저 알리고, <code>--finding-types</code>로 필요한 유형만 만드세요. 유형을 지정하지 않으면 모든 유형이 하나씩 생깁니다.</p>
+<p>샘플도 진짜와 같은 경로로 나갑니다. 문서에 따르면 <a href="https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-internal-providers.html">Security Hub CSPM으로 나간 샘플</a>에도 <code>[SAMPLE]</code> 표시가 붙지 않습니다. 탐지를 다른 팀이 함께 본다면 먼저 알리고, <code>--finding-types</code>로 필요한 유형만 만드세요. 유형을 지정하지 않으면 모든 유형이 하나씩 생깁니다.</p>
 <h2 id="check">9. 내 계정 점검과 알림 연결</h2>
 
 <h3>빈틈 찾기</h3>
-<p><a href="../assets/data/guardduty-findings-timing/scripts/check-gaps.py">check-gaps.py</a>는 읽기만 합니다. 꺼진 보호 기능, 검사하지 않는 버킷, 알림이 나가지 않는 심각도를 찾습니다. Python과 boto3가 필요합니다.</p>
+<p><a href="../assets/data/guardduty-findings-timing/scripts/check-gaps.py">check-gaps.py</a>는 읽기만 합니다. 꺼진 보호 기능과 알림이 나가지 않는 심각도를 찾고, <code>--bucket</code>으로 지정한 버킷이 악성 코드 검사 대상인지 확인합니다. 지정하지 않은 버킷은 확인하지 않으며, 계정에서 검사를 켠 버킷은 개수만 출력합니다. Python과 boto3가 필요합니다.</p>
 <pre><code class="language-bash">python3 check-gaps.py --region us-east-2 --bucket &lt;버킷&gt; &lt;다른 버킷&gt;
 </code></pre>
 <p>실험 중에 실행한 출력입니다.</p>
@@ -379,11 +379,11 @@ aws guardduty update-detector --detector-id &lt;detector ID&gt; --finding-publis
 켜짐     알림 규칙 re-15-gd-all  Low, Medium, High, Critical
 켜짐     알림 규칙 re-15-gd-sev4  Medium, High, Critical
 </code></pre>
-<p>알림은 EventBridge의 <code>TestEventPattern</code>에 등급마다 심각도 세 값(양 끝과 중간)을 넣어 판정합니다. 이 API는 맞는지만 답하고 이벤트를 보내지 않습니다. 대상이 없거나 꺼진 규칙은 세지 않습니다. 탐지 유형처럼 심각도 말고 다른 조건이 있는 규칙도 일부만 받는 것으로 보고 "참고"로 표시합니다. 엄격하게 세므로 문제없는 규칙이 빈틈으로 나올 수도 있습니다. 종료 코드는 빈틈이나 꺼진 기능이 없으면 0, 있으면 10, 읽지 못한 것이 있으면 30입니다.</p>
+<p>알림은 EventBridge의 <code>TestEventPattern</code>에 등급마다 심각도 세 값(양 끝과 중간)을 넣어 판정합니다. 이 API는 일치 여부만 반환하고 이벤트를 보내지 않습니다. 대상이 없거나 꺼진 규칙은 세지 않습니다. 탐지 유형처럼 심각도 말고 다른 조건이 있는 규칙도 일부만 받는 것으로 보고 "참고"로 표시합니다. 엄격하게 세므로 문제없는 규칙이 빈틈으로 나올 수도 있습니다. 종료 코드는 빈틈이나 꺼진 기능이 없으면 0, 있으면 10, 읽지 못한 것이 있으면 30입니다.</p>
 <ul>
 <li><strong>리전마다 실행하세요.</strong> detector는 리전마다 따로 있습니다.</li>
 <li><strong>"꺼짐"이 모두 문제는 아닙니다.</strong> 쓰지 않는 서비스의 보호 기능이라면 그대로 둬도 됩니다. 켜면 비용이 듭니다.</li>
-<li><strong>받는 곳까지는 보지 않습니다.</strong> 기본 이벤트 버스의 규칙만 읽습니다. 다른 계정이나 Security Hub CSPM으로 알림을 모은다면 그쪽에서 확인하세요. SNS 구독이 살아 있는지도 따로 봐야 합니다.</li>
+<li><strong>받는 곳까지는 보지 않습니다.</strong> 기본 이벤트 버스의 규칙만 읽습니다. 다른 계정이나 Security Hub CSPM으로 알림을 모은다면 그쪽에서 확인하세요. SNS 구독이 유효한지도 따로 봐야 합니다.</li>
 </ul>
 <h3>이메일 알림 연결하기</h3>
 <p>탐지를 이메일로 받는 가장 작은 구성입니다. 규칙 하나와 SNS 주제 하나입니다.</p>
@@ -403,7 +403,7 @@ aws events put-targets --rule $N --targets '[{&quot;Id&quot;:&quot;sns&quot;,&qu
 
 aws sns subscribe --topic-arn &quot;$TOPIC&quot; --protocol email --notification-endpoint &lt;이메일 주소&gt;   # 메일에서 확인을 눌러야 시작
 </code></pre>
-<p><code>count</code>를 문구에 넣은 이유는 5장에 있습니다. 갱신 알림이 왔을 때 숫자가 늘었다면 <strong>그사이 반복된 행동을 CloudTrail에서 찾아야</strong> 합니다. 이제 샘플 하나로 길을 확인합니다.</p>
+<p><code>count</code>를 문구에 넣은 이유는 5장에 있습니다. 갱신 알림이 왔을 때 숫자가 늘었다면 <strong>그사이 반복된 행동을 CloudTrail에서 찾아야</strong> 합니다. 이제 샘플 하나로 전달 경로를 확인합니다.</p>
 <pre><code class="language-bash">aws guardduty create-sample-findings --detector-id &lt;detector ID&gt; \
   --finding-types Policy:S3/BucketBlockPublicAccessDisabled
 </code></pre>
@@ -421,7 +421,7 @@ aws sns subscribe --topic-arn &quot;$TOPIC&quot; --protocol email --notification
 </ol>
 <p>탐지를 받은 다음도 필요합니다. Visa는 <a href="https://youtu.be/U-u1nGpLzyY">IND3350 발표</a>에서 GuardDuty의 탐지를 자체 탐지기의 결과와 함께 모으고, 관련된 것을 묶어 조치할지 판정한다고 소개했습니다. 비운영 환경의 시험에서 어떤 공격 경로는 경보 400건 이상이 조치할 위협 3건으로 줄었다고 합니다. 이 글의 결과와 이어 보면 순서는 분명합니다. <strong>묶고 판정하는 단계는 알림이 빠짐없이 도착한 다음의 일입니다.</strong></p>
 <div class="callout"><strong>확인 문제 3</strong>샘플 탐지를 만들었더니 이메일이 왔습니다. 고객이 파일을 올리는 버킷에 악성 파일이 올라오면 알림이 올까요?
-<details><summary>답 보기</summary>아직 모릅니다. 확인된 것은 탐지가 생긴 뒤의 길뿐입니다. 그 버킷에 Malware Protection 플랜이 <code>ACTIVE</code>인지, 검사할 접두사에 업로드 경로가 들어 있는지 따로 확인해야 합니다. <code>check-gaps.py --bucket</code>이 이 둘을 보여 줍니다.</details></div>
+<details><summary>답 보기</summary>아직 모릅니다. 확인된 것은 탐지가 생긴 뒤의 전달 경로뿐입니다. 그 버킷에 Malware Protection 플랜이 <code>ACTIVE</code>인지, 검사할 접두사에 업로드 경로가 들어 있는지 따로 확인해야 합니다. <code>check-gaps.py --bucket</code>이 이 둘을 보여 줍니다.</details></div>
 
 <h2 id="scope">10. 측정 범위와 비용</h2>
 
@@ -455,7 +455,7 @@ aws sns subscribe --topic-arn &quot;$TOPIC&quot; --protocol email --notification
 </tr>
 </tbody>
 </table>
-<p>기다린 시간 안에 오지 않은 것을 "못 잡는다"로 읽지 마세요. 탐지가 없던 행동은 모두 최소 182분을 기다렸습니다. 요일, 리전, 계정의 평소 활동에 따라 달라질 수 있습니다.</p>
+<p>기다린 시간 안에 오지 않은 것을 "못 잡는다"로 읽지 마세요. 탐지가 없던 행동은 모두 마지막 행동 뒤 180분 넘게 기다렸습니다. 가장 짧은 C3·C4가 약 181.7분입니다. 요일, 리전, 계정의 평소 활동에 따라 달라질 수 있습니다.</p>
 <p>GuardDuty의 기능은 모두 정식 출시된 것만 썼습니다. AI로 탐지를 분석하는 GuardDuty Investigation은 2026년 12월 27일 현재 <a href="https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html">프리뷰</a>라 시험하지 않았습니다. 시각은 NTP로 맞춘 서울의 작업 서버에서 적었습니다. CloudTrail의 <code>eventTime</code>과 비교했을 때 버킷 설정을 바꾼 행동의 차이는 1초 미만이었습니다. <code>eventTime</code>이 초 단위라 더 잘게는 비교할 수 없습니다. A1의 <code>eventTime</code>은 원자료에 싣지 않았습니다.</p>
 <p>VPC와 서버는 만들지 않았습니다. 끝난 뒤 버킷 31개와 역할, 규칙, 큐, Lambda, 위협 목록, Malware Protection 플랜을 지우고 조회로 확인했습니다(<a href="../assets/data/guardduty-findings-timing/measured/teardown.txt">teardown.txt</a>). detector의 설정이 시작 전과 같은지도 비교했습니다. 비용은 <strong>1달러 미만</strong>으로 추정합니다. 요청 수와 공개 요금으로 어림한 값이고 청구서로 확인하지 않았습니다.</p>
 <h2 id="refs">11. 참고 자료</h2>
