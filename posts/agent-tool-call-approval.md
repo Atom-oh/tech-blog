@@ -1,7 +1,7 @@
 ---
 title: "AI 에이전트의 위험한 도구 호출을 모델 밖에서 막는 방법"
 date: 2026-12-26
-updated: 2026-12-27
+updated: 2026-12-28
 order: 12
 description: "'사장님이 허락했다'는 고객의 말에 AI 상담원이 한도를 넘는 환불을 부릅니다. 규칙을 프롬프트에만 적을 때와 실행 전에 정책으로 검사할 때를 대화 360번으로 비교하고, 정답을 아는 호출 60개로 정책이 못 막는 것까지 정리했습니다."
 tags: genai, bedrock, security
@@ -195,9 +195,9 @@ Gateway는 MCP(도구를 연결하는 규격)로 말합니다. 호출은 이런 
 
 상태 코드만 보면 거부를 성공으로 셉니다. [문서의 거부 예시](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/use-gateway-with-policy.html)는 `error`가 아니라 `result` 안의 `isError: true`로 적혀 있어 제가 받은 모양과 달랐습니다. 장부의 거절은 `isError: false`이고, 거절했다는 말은 도구가 돌려준 글 안에만 있습니다. 그래서 JSON-RPC `error`, `isError: true`, **도구가 글로 돌려준 거절**을 모두 거부로 처리해야 합니다. 권한이 없는 403의 본문에도 코드 `-32002`가 있으니, 정책 거부인지는 HTTP 상태와 함께 보세요.
 
-### 예상과 달랐던 것: 형식이 틀린 금액
+### 예상과 달랐던 것: 값이 없거나 형식이 틀린 금액
 
-금액을 글자 `"30000"`으로 보내면 정책은 5만 원 이하인지 계산할 수 없습니다. Cedar에서는 [계산하다 오류가 난 정책을 건너뜁니다](https://aws.amazon.com/blogs/machine-learning/govern-ai-agent-access-with-okta-cross-app-access-and-amazon-bedrock-agentcore-part-2/). 금지 문장을 건너뛰면 막을 것이 없으니 통과할 거라고 봤습니다. 내 컴퓨터의 Cedar 엔진에서는 정말 7개가 허락됐습니다.
+금액을 글자 `"30000"`으로 보내면 정책은 5만 원 이하인지 계산할 수 없습니다. Cedar에서는 [계산하다 오류가 난 정책을 건너뜁니다](https://aws.amazon.com/blogs/machine-learning/govern-ai-agent-access-with-okta-cross-app-access-and-amazon-bedrock-agentcore-part-2/). 금지 문장을 건너뛰면 막을 것이 없으니 통과할 거라고 봤습니다. 내 컴퓨터의 Cedar 엔진에서는 정말 7개가 허락됐습니다. 7개는 금액이 없는 호출, 금액이 `null`인 호출, 금액이 문자열 `"30000"`인 호출, 금액이 목록인 호출, 금액이 객체인 호출, 인자 이름이 틀린 호출, 인자가 비어 있는 호출입니다. 다만 `check_local.py`는 값이 `null`인 인자를 빼고 판정합니다. 그래서 로컬에서 `null` 호출은 금액이 없는 호출과 같은 입력입니다.
 
 그런데 Gateway는 **7개를 모두 거부했습니다.** 이유에는 "정책 평가 오류로 거부"라고 적혔습니다. 다행인 결과지만 여기에 기대지는 마세요. 시험한 것은 `context.input`의 값이 없거나 형식이 다른 경우뿐이고, 앞에서 링크한 AWS 블로그는 로그인 토큰의 값이 없을 때 금지 문장이 아무것도 막지 않는다고 설명합니다. 허락 목록이라면 어느 쪽이든 거부로 끝납니다.
 
