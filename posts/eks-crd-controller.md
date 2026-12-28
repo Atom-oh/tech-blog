@@ -86,7 +86,7 @@ must stay below the 120 seconds that a Spot notice gives
 
 없는 capacity type, 빈 대상 목록, 숫자 자리에 넣은 글자도 같은 방식으로 거절됐습니다. 이 규칙은 Go 타입의 주석에 적고, `controller-gen`으로 CRD YAML을 만듭니다. [Kubernetes: CRD 검증 규칙](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)
 
-<h2 id="Controller">3. Controller: 바뀐 것이 아니라 지금 모습을 보기</h2>
+<h2 id="controller">3. Controller: 바뀐 것이 아니라 지금 모습을 보기</h2>
 
 CRD만 등록하면 정책은 저장될 뿐 아무 일도 일어나지 않습니다. 일은 Controller가 합니다. Controller는 원하는 모습과 지금 모습을 비교해 차이를 줄이는 반복문입니다. [Kubernetes: Controllers](https://kubernetes.io/docs/concepts/architecture/controller/)
 
