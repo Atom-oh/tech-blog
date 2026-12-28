@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>EC2 양자내성 SSH 로그인 키: 키 페어 등록부터 접속까지 막히는 지점</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-23">2026.12.23</time></span></div><ul class="tags"><li><a href="../tags/index.html#security">#security</a></li><li><a href="../tags/index.html#ec2">#ec2</a></li><li><a href="../tags/index.html#ssh">#ssh</a></li><li><a href="../tags/index.html#post-quantum">#post-quantum</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>EC2 양자내성 SSH 로그인 키: 키 페어 등록부터 접속까지 막히는 지점</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-23">2026.12.23</time></span></div><ul class="tags"><li><a href="../tags/#security">#security</a></li><li><a href="../tags/#ec2">#ec2</a></li><li><a href="../tags/#ssh">#ssh</a></li><li><a href="../tags/#post-quantum">#post-quantum</a></li></ul></header>
 <div class="prose"><p class="lead">GitLab.com이 양자내성 SSH 키를 받기 시작했습니다(2026년 12월 18일 발표). 키를 하나 만들어 GitLab에 등록했다면 자연스럽게 다음 생각이 듭니다. <strong>같은 키를 EC2에 등록하면 어떻게 될까요?</strong> 키를 등록하는 길 네 개와 서버 네 종류를 서울 리전에서 하나씩 시험해, 어디서 막히고 어떤 순서로 바꾸면 잠기지 않는지 확인했습니다. 측정은 2026년 12월 23일에 했습니다.</p>
 
 <div class="callout warn"><strong>먼저 결론: 키 페어로는 등록할 수 없고, 서버가 OpenSSH 10.6이어도 막힐 수 있습니다</strong>키 페어 가져오기와 EC2 Instance Connect는 API가 거부했습니다. user data의 <code>ssh_authorized_keys</code>는 <strong>경고 없이 키를 버렸습니다</strong>. 되는 길은 <code>authorized_keys</code>에 직접 한 줄을 넣는 것뿐이었고, 그다음은 서버가 정합니다. Amazon Linux 2023의 기본 sshd(9.9p1)는 이 키를 모르고, Fedora 45는 10.6p1인데도 배포판 정책이 막았습니다. 급한 쪽은 로그인 키가 아니라 <strong>키 교환</strong>입니다. AL2023에서는 명령 몇 줄로 켤 수 있습니다. 로그인 키는 <a href="#switch">새 키 추가, 새 키만으로 로그인 확인, 옛 키 제거</a> 순서로 바꾸면 됩니다.</div>
@@ -66,7 +66,7 @@
 <p><strong>예시.</strong> 누군가 오늘 여러분의 SSH 접속을 통째로 녹화해 두고, 10년 뒤 충분히 큰 양자컴퓨터를 손에 넣었다고 해 보겠습니다. 키 교환이 고전 방식이었다면 그때 녹화본을 풀어 화면에 친 내용을 읽을 수 있습니다. 하지만 사용자 키를 깨도 <strong>10년 전에 끝난 로그인을 가로챌 수는 없습니다</strong>. 서명 위조는 접속하는 그 순간에 해야 하니, 그 시점에 동작하는 양자컴퓨터가 있어야 합니다.</p>
 <p>그래서 순서가 정해집니다. 키 교환은 이미 녹화되고 있을지 모르니 먼저 바꿉니다. 서명 키는 그런 컴퓨터가 나오기 <strong>전까지</strong> 바꾸면 됩니다. OpenSSH 프로젝트도 서명에는 저장 후 해독에 해당하는 위험이 없고, 급한 일은 양자컴퓨터가 현실이 되기 전에 고전 서명 키를 모두 은퇴시키는 것뿐이라고 <a href="https://www.openssh.org/pq.html">설명합니다</a>. 같은 글은 그런 컴퓨터가 나올 시점의 추정이 5~20년으로 갈린다고 적습니다.</p>
 <p>반대쪽 의견도 있습니다. GitLab은 사용자의 공개 키가 누구나 내려받을 수 있게 공개돼 있으므로 미리 바꾸자고 말합니다. <a href="https://news.ycombinator.com/item?id=50961089">Hacker News 토론</a>에는 키 교환만 양자내성이면 서명은 다음 세대 알고리즘을 기다려도 된다는 반론이 있습니다. 둘은 모순이 아닙니다. <strong>오늘 당장 위험하지는 않지만, 옮기는 데 시간이 걸리니 막히는 곳은 미리 알아 두자</strong>는 것이 이 글의 입장입니다.</p>
-<p>키 교환에 쓰는 ML-KEM과 하이브리드 방식의 원리는 <a href="../aws-post-quantum-tls-alb/index.html#handshake">AWS 양자내성 TLS 점검</a>에서 다뤘습니다. 이번 글의 주인공은 새 서명 키 <code>ssh-mldsa44-ed25519</code>입니다. 양자내성 서명인 ML-DSA-44와 지금까지 쓰던 Ed25519를 한 키에 묶어서, 위조하려면 둘 다 깨야 합니다. <a href="https://www.openssh.com/releasenotes.html">OpenSSH 10.6</a>(2026년 10월 6일)부터 기본으로 켜졌습니다.</p>
+<p>키 교환에 쓰는 ML-KEM과 하이브리드 방식의 원리는 <a href="../aws-post-quantum-tls-alb/#handshake">AWS 양자내성 TLS 점검</a>에서 다뤘습니다. 이번 글의 주인공은 새 서명 키 <code>ssh-mldsa44-ed25519</code>입니다. 양자내성 서명인 ML-DSA-44와 지금까지 쓰던 Ed25519를 한 키에 묶어서, 위조하려면 둘 다 깨야 합니다. <a href="https://www.openssh.com/releasenotes.html">OpenSSH 10.6</a>(2026년 10월 6일)부터 기본으로 켜졌습니다.</p>
 <p>아래 그림은 AWS에 공개된 이미지를 그대로 켰을 때 세 부분이 각각 어떤 상태였는지 잰 결과입니다.</p>
 <figure class="diagram" id="fig-parts">
   <a href="../assets/pq-ssh-parts.svg"><picture>
@@ -543,14 +543,14 @@ nano ~/.ssh/authorized_keys
 <li>AWS: <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-key-pairs.html">EC2 키 페어 만들기와 가져오기</a> · <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-methods.html">EC2 Instance Connect 접속 방법</a> · <a href="https://docs.aws.amazon.com/ec2-instance-connect/latest/APIReference/API_SendSSHPublicKey.html">SendSSHPublicKey API</a> · <a href="https://docs.aws.amazon.com/linux/al2023/ug/crypto-policies-pq.html">AL2023의 PQ 정책</a></li>
 <li>cloud-init: <a href="https://github.com/canonical/cloud-init/issues/7303">사용자 키 이슈 #7303</a> · <a href="https://github.com/canonical/cloud-init/pull/7434">수정안 #7434</a> · <a href="https://github.com/canonical/cloud-init/issues/7435">호스트 키 이슈 #7435</a></li>
 <li>도입 사례와 토론: <a href="https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/">GitLab.com의 양자내성 SSH 키</a> · <a href="https://news.ycombinator.com/item?id=50961089">Hacker News 토론</a> · <a href="https://words.filippo.io/yubikey-agent-pqc/">yubikey-agent의 양자내성 키</a></li>
-<li>함께 읽기: <a href="../aws-post-quantum-tls-alb/index.html">AWS 양자내성 TLS 점검</a></li>
+<li>함께 읽기: <a href="../aws-post-quantum-tls-alb/">AWS 양자내성 TLS 점검</a></li>
 <li>이 글의 <a href="../assets/data/ec2-post-quantum-ssh-login-key/README.md">재현 스크립트와 원자료</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../llm-gateway-bedrock/index.html"><span>← 이전 글</span>LLM 게이트웨이가 필요한 이유: Amazon Bedrock Gateway로 본 한도, 기록, 개인정보</a><a href="../eks-all-spot-stability/index.html"><span>다음 글 →</span>앱 전체를 Spot으로 운영하는 EKS의 안정성</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../llm-gateway-bedrock/"><span>← 이전 글</span>LLM 게이트웨이가 필요한 이유: Amazon Bedrock Gateway로 본 한도, 기록, 개인정보</a><a href="../eks-all-spot-stability/"><span>다음 글 →</span>앱 전체를 Spot으로 운영하는 EKS의 안정성</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>

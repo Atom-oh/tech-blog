@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>Aurora 장애 조치 뒤에 남는 느린 2분</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/index.html#aws">#aws</a></li><li><a href="../tags/index.html#aurora">#aurora</a></li><li><a href="../tags/index.html#postgresql">#postgresql</a></li><li><a href="../tags/index.html#failover">#failover</a></li><li><a href="../tags/index.html#reinvent">#reinvent</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>Aurora 장애 조치 뒤에 남는 느린 2분</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/#aws">#aws</a></li><li><a href="../tags/#aurora">#aurora</a></li><li><a href="../tags/#postgresql">#postgresql</a></li><li><a href="../tags/#failover">#failover</a></li><li><a href="../tags/#reinvent">#reinvent</a></li></ul></header>
 <div class="prose"><p class="lead">Aurora의 라이터와 리더는 저장소를 함께 쓰지만 버퍼 캐시는 따로 가집니다. 장애 조치로 리더가 라이터가 되면 접속은 바로 되지만, 캐시에 없는 페이지는 저장소에서 읽어 와야 합니다. <strong>그래서 다시 접속되는 순간과 다시 빨라지는 순간이 다릅니다.</strong> 끊긴 시간과 느린 시간을 나눠서, 2026년 12월 26일 서울 리전의 Aurora PostgreSQL에서 쟀습니다.</p>
 
 <div style="font-size:15px" class="callout warn"><strong>먼저 결론</strong>쓰기는 <b>0.5초</b> 만에 돌아왔지만 응답 시간의 중앙값(p50)은 <b>118초</b> 동안 평소보다 느렸습니다. 가장 심한 첫 30초에는 응답 하나에 1초 안팎이 걸리기도 했습니다. 그 뒤 5ms에서 1ms 아래로 천천히 내려와 평소의 0.4ms에 가까워졌습니다. 교대할 서버의 캐시를 미리 채우는 클러스터 캐시 관리(CCM)를 켜자 느린 시간이 <b>약 3초</b>로 줄었습니다(조건마다 6회의 중앙값). 표가 메모리에 다 들어가는 등 CCM에 유리하게 맞춘 조건입니다(<a href="#setup">2장</a>). 게다가 CCM은 켜져 있어도 채우지 않을 때가 있고, 그 서버에 다른 표의 조회를 맡기면 처음의 충격은 줄어도 평소로 돌아오는 시간은 거의 줄지 않았습니다(4회). 켤지 고민 중이라면 <a href="#decide">8장</a>, 이미 켰다면 <a href="#silent">6장</a>의 점검부터 보세요.</div>
@@ -438,7 +438,7 @@ FROM pg_statio_user_tables WHERE relname = 'orders' \watch i=10 c=2
 
 <p>Aurora PostgreSQL 17.9, db.r8g.large 두 대씩의 클러스터 두 개, 부하 서버 c7g.large 두 대입니다. 네트워크 거리가 섞이지 않게 <strong>모두 한 가용 영역에</strong> 뒀습니다. 운영에서는 라이터와 리더를 다른 영역에 두세요. 부하 생성기는 <code>SELECT 1</code>을 초당 9,000건 보내도 밀리지 않았고(p99 1.7ms 이하), 본 측정에서 부하 서버의 CPU는 최대 54%였습니다.</p>
 <p>알아 둘 점이 세 가지 있습니다. 전체 20회 가운데 한 번은 새 라이터가 쓰기를 받은 지 약 9초 만에 Aurora가 라이터를 원래 서버로 되돌려 집계에서 뺐습니다. 리더에도 부하를 준 두 조건은 평소 p99가 14~18ms로 높았고 원인을 찾지 못해 p50으로만 비교했습니다. 계정의 자동화 도구가 부하 서버의 역할에 네트워크 감시 정책을 붙였는데, 부하 서버의 CPU에 여유가 있어 영향은 작다고 봤습니다.</p>
-<p>이 글은 문서로 정리한 <a href="../aurora-mysql-failover/index.html">Aurora MySQL의 장애 조치</a>의 실측 후속편입니다. <strong>엔진이 다릅니다.</strong> CCM은 Aurora PostgreSQL의 기능이므로 이 글의 숫자와 설정을 MySQL에 옮기지 마세요. 끊긴 연결을 다시 맺는 방법은 앞 글에서 다뤘습니다.</p>
+<p>이 글은 문서로 정리한 <a href="../aurora-mysql-failover/">Aurora MySQL의 장애 조치</a>의 실측 후속편입니다. <strong>엔진이 다릅니다.</strong> CCM은 Aurora PostgreSQL의 기능이므로 이 글의 숫자와 설정을 MySQL에 옮기지 마세요. 끊긴 연결을 다시 맺는 방법은 앞 글에서 다뤘습니다.</p>
 <p>모든 서버는 사설 서브넷에 두고 Session Manager로만 접속했습니다. DB에는 IAM 인증으로 접속했습니다. 접속 계정을 처음 만들 때만 RDS가 관리하는 암호를 썼고, 값은 꺼내 보지 않았습니다.</p>
 <p>끝난 뒤 자원을 지우고 조회로 확인했습니다(<a href="../assets/data/aurora-cold-cache/measured/teardown.txt">본 측정</a>, <a href="../assets/data/aurora-cold-cache/measured/teardown-rerun.txt">재실행</a>). 예약 삭제로 지운 클러스터의 자동 스냅샷은 약 20분 뒤에야 사라졌습니다(<a href="../assets/data/aurora-cold-cache/measured/auto-delete.txt">사라진 기록</a>).</p>
 <p>공개한 스크립트는 새 클러스터 하나에서 단계별로 다시 실행해 봤습니다. 장애 조치 회차는 10회 전부가 아니라 CCM을 켠 짧은 1회만 돌렸습니다. 한 번 멈춰서, 고친 뒤 그 단계부터 이어서 끝냈습니다(<a href="../assets/data/aurora-cold-cache/plan.md">고친 내용</a>). 비용은 <strong>약 9달러</strong>로 추정합니다. 사용 시간과 공개 단가로 계산했고 청구서로 확인한 값은 아닙니다.</p>
@@ -448,14 +448,14 @@ FROM pg_statio_user_tables WHERE relname = 'orders' \watch i=10 c=2
 <li>AWS 문서: <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.cluster-cache-mgmt.html">클러스터 캐시 관리</a> · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/ccm-and-qpm-aurora-postgresql/cluster-cache-management.html">CCM 권장 가이드</a> · <a href="https://aws.amazon.com/blogs/database/introduction-to-aurora-postgresql-cluster-cache-management/">CCM 소개 글</a> · <a href="https://aws.amazon.com/rds/aurora/pricing/">Aurora 요금</a></li>
 <li>발표: <a href="https://youtu.be/DnZq5LOL780">re:Invent 2026 DAT451, Netflix의 Aurora PostgreSQL 운영</a></li>
 <li>PostgreSQL: <a href="https://www.postgresql.org/docs/17/pgbuffercache.html">pg_buffercache</a> · <a href="https://www.postgresql.org/docs/17/monitoring-stats.html">통계 뷰</a></li>
-<li>앞 글: <a href="../aurora-mysql-failover/index.html">Aurora MySQL Failover</a></li>
+<li>앞 글: <a href="../aurora-mysql-failover/">Aurora MySQL Failover</a></li>
 <li>이 글의 <a href="../assets/data/aurora-cold-cache/README.md">스크립트와 원자료</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../dynamodb-vector-search-recall/index.html"><span>← 이전 글</span>DynamoDB 벡터 검색과 S3 Vectors의 선택 기준</a><a href="../lambda-web-functions-200-requests/index.html"><span>다음 글 →</span>요청 200개를 받는 Lambda 실행 환경의 수</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../dynamodb-vector-search-recall/"><span>← 이전 글</span>DynamoDB 벡터 검색과 S3 Vectors의 선택 기준</a><a href="../lambda-web-functions-200-requests/"><span>다음 글 →</span>요청 200개를 받는 Lambda 실행 환경의 수</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>

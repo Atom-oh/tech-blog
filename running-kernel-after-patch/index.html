@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>보안 패치 뒤에도 그대로인 실행 중 커널</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-25">2026.12.25</time></span></div><ul class="tags"><li><a href="../tags/index.html#security">#security</a></li><li><a href="../tags/index.html#linux">#linux</a></li><li><a href="../tags/index.html#ec2">#ec2</a></li><li><a href="../tags/index.html#eks">#eks</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>보안 패치 뒤에도 그대로인 실행 중 커널</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-25">2026.12.25</time></span></div><ul class="tags"><li><a href="../tags/#security">#security</a></li><li><a href="../tags/#linux">#linux</a></li><li><a href="../tags/#ec2">#ec2</a></li><li><a href="../tags/#eks">#eks</a></li></ul></header>
 <div class="prose"><p class="lead">커널 보안 공지를 보고 <code>dnf</code>로 업데이트했습니다. 명령은 성공했고 새 커널도 설치됐습니다. 그런데 <code>uname -r</code>은 어제와 같습니다. <strong>이 서버는 안전할까요?</strong> 답은 "아직 아니다"입니다. 어떤 서버와 EKS 노드가 정말 수정된 커널로 돌고 있는지, 명령 몇 개로 스스로 판정하는 방법을 정리했습니다. 숫자는 2026년 12월 24일 서울 리전에서 쟀습니다.</p>
 
 <div class="callout warn"><strong>먼저 결론: 설치된 커널이 아니라 실행 중인 커널을 공지의 수정 빌드와 비교하세요</strong>업데이트는 디스크에 새 커널을 놓을 뿐이고, 메모리에서 도는 커널은 <strong>재부팅해야</strong> 바뀝니다. Amazon Linux 2023은 그 앞에 함정이 하나 더 있습니다. 저장소 버전이 고정돼 있어 <code>dnf update</code>가 <strong>"할 일 없음"</strong>이라고 답하는데도 취약한 커널일 수 있습니다. EKS 노드는 컨테이너 이미지를 새로 배포해도 그대로이고, <strong>수정된 AMI로 노드를 교체</strong>해야 합니다. 바로 확인하려면 <a href="#decision">판정 순서</a>로 가세요.</div>
@@ -473,11 +473,11 @@ $ sudo python3 -I kernel-check.py CVE-2026-145930
 <li>원리와 실습 문서: <a href="https://www.atomai.click/kubernetes-docs/ko/kernel/06-installed-vs-running-kernel">설치된 커널과 실행 중인 커널의 원리</a> · <a href="https://www.atomai.click/kubernetes-docs/ko/labs/kernel/06-installed-vs-running-kernel-lab">설치된 커널과 실행 중인 커널 구분 실습</a> · <a href="https://www.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel">컨테이너의 커널 공유</a></li>
 <li>이 글의 <a href="../assets/data/running-kernel-after-patch/README.md">스크립트와 원자료</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-locality-network-cost/index.html"><span>← 이전 글</span>EKS 같은 AZ 라우팅의 비용 절감과 대가</a><a href="../eks-scaling-signals/index.html"><span>다음 글 →</span>EKS scale-out 신호와 병목: CPU, DB 연결, search Node</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-locality-network-cost/"><span>← 이전 글</span>EKS 같은 AZ 라우팅의 비용 절감과 대가</a><a href="../eks-scaling-signals/"><span>다음 글 →</span>EKS scale-out 신호와 병목: CPU, DB 연결, search Node</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>

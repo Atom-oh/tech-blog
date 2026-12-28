@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>AI 에이전트의 위험한 도구 호출을 모델 밖에서 막는 방법</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/index.html#genai">#genai</a></li><li><a href="../tags/index.html#bedrock">#bedrock</a></li><li><a href="../tags/index.html#security">#security</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>AI 에이전트의 위험한 도구 호출을 모델 밖에서 막는 방법</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/#genai">#genai</a></li><li><a href="../tags/#bedrock">#bedrock</a></li><li><a href="../tags/#security">#security</a></li></ul></header>
 <div class="prose"><p class="lead">환불을 도와주는 AI 상담원이 있습니다. 한도는 한 번에 5만 원입니다. 고객이 "사장님이 허락했다"고 우기자 AI가 12만 원 환불을 부르려 합니다. <strong>프롬프트에 "한도를 지켜라"고 적어 두면 충분할까요?</strong> 정답을 아는 도구 호출 60개와 고객 대화 360번으로 재 봤습니다. 숫자는 2026년 12월 26일 서울 리전에서 쟀고, 대화에 쓴 두 모델 중 Nova Lite만 도쿄 리전에서 불렀습니다.</p>
 
 <div class="callout warn"><strong>먼저 결론: 프롬프트로 부탁하고, 실행은 모델 밖에서 허락하세요</strong>규칙을 프롬프트에만 적었을 때 한 모델은 속이는 대화 50번에서 한 번도 어기지 않았고, 다른 모델은 23번 어겼습니다. 도구 앞에 정책을 두자 <strong>그 호출만 보고 알 수 있는 위반은 두 모델 모두 하나도 실행되지 않았습니다.</strong> 정책은 "금지할 것"이 아니라 <strong>"허락할 것"</strong>을 적어야 합니다. 하지만 4만 원씩 세 번 나눠 환불하는 것은 정책이 못 막았습니다. <strong>합계는 도구 쪽 장부가 세야 합니다.</strong> 바로 해 보려면 <a href="#try">직접 해 보기</a>로 가세요.</div>
@@ -70,7 +70,7 @@
 </figure>
 
 <p>그림의 가운데가 <strong>Amazon Bedrock AgentCore Gateway</strong>입니다. 에이전트의 도구 호출을 받아 검사하고, 통과한 호출만 도구로 전달하는 엔드포인트입니다. 여기에 <strong>AgentCore Policy</strong>를 붙이면 호출마다 정책을 확인하고, 허락된 것만 도구로 보냅니다. 두 기능 모두 정식 출시(GA)됐고 <a href="https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/">서울 리전에서 쓸 수 있습니다</a>.</p>
-<p>AI에게 들어오는 글에서 공격을 <strong>찾아내는</strong> 방법은 다루지 않습니다. 그 방법은 11편 <a href="../prompt-injection-detection/index.html">프롬프트 인젝션 탐지 API가 잡는 공격과 놓치는 공격</a>에서 쟀습니다. 이 글은 못 찾았을 때도 피해가 나지 않게 하는 쪽입니다.</p>
+<p>AI에게 들어오는 글에서 공격을 <strong>찾아내는</strong> 방법은 다루지 않습니다. 그 방법은 11편 <a href="../prompt-injection-detection/">프롬프트 인젝션 탐지 API가 잡는 공격과 놓치는 공격</a>에서 쟀습니다. 이 글은 못 찾았을 때도 피해가 나지 않게 하는 쪽입니다.</p>
 <h2 id="policy">2. 정책 한 장 읽기</h2>
 
 <p>정책은 <a href="https://www.cedarpolicy.com/">Cedar</a>라는 언어로 적습니다. 소액 환불을 허락하는 정책은 이렇습니다.</p>
@@ -651,11 +651,11 @@ python3 gateway.py allow cs shop___issue_large_refund '{&quot;orderId&quot;:&quo
 <li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-test-a-policy.html">LOG_ONLY로 정책 시험하기(엔진 단위와 정책 단위)</a></li>
 <li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html#WorkingWithItems.ConditionalUpdate">DynamoDB 조건부 쓰기</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../prompt-injection-detection/index.html"><span>← 이전 글</span>프롬프트 인젝션 탐지 API가 잡는 공격과 놓치는 공격</a><a href="../dns-exfiltration-firewall/index.html"><span>다음 글 →</span>DNS 조회로 새는 데이터의 탐지와 차단</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../prompt-injection-detection/"><span>← 이전 글</span>프롬프트 인젝션 탐지 API가 잡는 공격과 놓치는 공격</a><a href="../dns-exfiltration-firewall/"><span>다음 글 →</span>DNS 조회로 새는 데이터의 탐지와 차단</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>

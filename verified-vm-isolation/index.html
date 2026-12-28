@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>수학으로 증명한 VM 격리의 보장과 빈틈</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-27">2026.12.27</time></span></div><ul class="tags"><li><a href="../tags/index.html#aws">#aws</a></li><li><a href="../tags/index.html#ec2">#ec2</a></li><li><a href="../tags/index.html#security">#security</a></li><li><a href="../tags/index.html#isolation">#isolation</a></li><li><a href="../tags/index.html#rust">#rust</a></li><li><a href="../tags/index.html#reinvent">#reinvent</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>수학으로 증명한 VM 격리의 보장과 빈틈</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-27">2026.12.27</time></span></div><ul class="tags"><li><a href="../tags/#aws">#aws</a></li><li><a href="../tags/#ec2">#ec2</a></li><li><a href="../tags/#security">#security</a></li><li><a href="../tags/#isolation">#isolation</a></li><li><a href="../tags/#rust">#rust</a></li><li><a href="../tags/#reinvent">#reinvent</a></li></ul></header>
 <div class="prose"><p class="lead">무작위 시험은 실제로 실행한 입력만 확인합니다. <strong>형식 검증</strong>은 프로그램을 수학 모형으로 옮겨, 어떤 입력에서도 명세가 지켜지는지 증명합니다. AWS는 VM 사이의 격리를 이 방법으로 확인했다고 말합니다. 그럼 이제 안심해도 될까요? 모형이 실제 코드나 하드웨어와 다르거나, 처리 시간처럼 모형에 없는 통로로 정보가 샌다면요? 작은 모형을 직접 증명해 보고, 증명이 막는 것과 못 막는 것을 나눠 봤습니다.</p>
 
 <div class="callout"><strong>먼저 결론: 증명은 "적어 둔 명세"를 "정해 둔 모형" 안에서만 보장합니다</strong>일부러 심은 결함 10개를 증명 도구는 모두 거부했습니다. 무작위 시험 두 가지는 동작을 10억 번씩 시켜도 각각 3개와 1개를 놓쳤습니다. 그런데 <b>비밀이 새는 코드 3개도 같은 증명 도구를 통과했습니다.</b> 하나는 엄격한 옵션을 켜야 걸렸고, 둘은 그래도 통과했습니다. 약속을 빠뜨렸거나, 믿은 것이 틀렸거나, 새는 통로가 모형에 없었습니다. 그러니 "증명됐다"는 말을 들으면 <strong>무엇을, 무엇을 믿고, 어디까지</strong>인지 물어야 합니다. 물을 것은 <a href="#ask">8장</a>에 모았습니다.</div>
@@ -75,7 +75,7 @@
 <p>경우의 수가 왜 문제인지는 AWS 백서의 예가 잘 보여 줍니다. 64비트 숫자 3개를 받는 명령 하나의 입력은 2<sup>192</sup>가지입니다. 1초에 10억 번씩 시험하는 코어 10억 개로도 우주의 나이보다 오래 걸립니다. 증명은 값을 하나씩 넣지 않고 "어떤 값이든"을 한 번에 다룹니다.</p>
 <h2 id="engine">2. Nitro Isolation Engine이 하는 일</h2>
 
-<p>Nitro는 EC2 서버의 바탕이 되는 AWS의 가상화 시스템입니다. VM은 서버 한 대를 나눠 만든 가상 컴퓨터이고, 하이퍼바이저는 VM에 CPU와 메모리를 나눠 주고 서로의 메모리에 접근하지 못하게 격리하는 프로그램입니다. <a href="https://docs.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel">컨테이너</a>와 VM의 차이는 <a href="../ai-code-isolation-microvm-nitro/index.html">앞 글</a>에서 다뤘습니다.</p>
+<p>Nitro는 EC2 서버의 바탕이 되는 AWS의 가상화 시스템입니다. VM은 서버 한 대를 나눠 만든 가상 컴퓨터이고, 하이퍼바이저는 VM에 CPU와 메모리를 나눠 주고 서로의 메모리에 접근하지 못하게 격리하는 프로그램입니다. <a href="https://docs.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel">컨테이너</a>와 VM의 차이는 <a href="../ai-code-isolation-microvm-nitro/">앞 글</a>에서 다뤘습니다.</p>
 <p><strong>Nitro Isolation Engine</strong>은 하이퍼바이저에서 VM을 격리하는 부분만 떼어 낸 작은 Rust 프로그램입니다. Rust는 잘못된 메모리 접근을 컴파일할 때 대부분 걸러 내는 시스템 프로그래밍 언어입니다. 나머지 하이퍼바이저는 VM의 메모리에 직접 접근하지 못하고, 정해진 하이퍼콜(엔진을 부르는 API)로 엔진에 요청해야 합니다. 2025년 re:Invent(AWS의 연례 행사)에서 처음 공개됐고, 2026년 6월 11일부터 <a href="https://aws.amazon.com/blogs/compute/aws-nitro-isolation-engine-formally-verifying-the-hypervisor-in-the-aws-nitro-system/">모든 Graviton5 인스턴스에 정식 제공</a>됩니다. Graviton5는 AWS가 만든 Arm CPU입니다. Amazon Science 글에 따르면 <a href="https://www.amazon.science/blog/ec2s-formally-verified-isolation-engine-provides-mathematical-assurance-of-virtual-machine-isolation">늘 켜져 있는 기능</a>입니다. 작게 떼어 낸 까닭도 증명입니다. 백서는 원래 하이퍼바이저가 전부 증명하기에는 너무 크다고 설명합니다.</p>
 <p>증명의 크기는 자료마다 다릅니다. 시점이 다르기 때문입니다.</p>
 <table>
@@ -527,14 +527,14 @@ $ patch -R -p1 &lt; variants/C-skip-clean.patch
 <li>학계: <a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2026.1">ITP 2026 초청 발표 초록</a> · <a href="https://lists.seas.upenn.edu/pipermail/types-announce/2025/012222.html">TYPES 공지</a>(2025년 12월 9일)</li>
 <li>발표: <a href="https://youtu.be/MybIXIXfhQU">CMP303</a>. 엔진은 짧게 소개하고 별도 세션을 안내합니다</li>
 <li>도구: <a href="https://verus-lang.github.io/verus/guide/">Verus 안내서</a> · <a href="https://model-checking.github.io/kani/">Kani</a></li>
-<li>앞 글: <a href="../ai-code-isolation-microvm-nitro/index.html">AI가 만든 코드를 돌릴 격리 경계</a> · <a href="../graviton5-cpu-threshold/index.html">엔진이 처음 실린 Graviton5의 성능</a></li>
+<li>앞 글: <a href="../ai-code-isolation-microvm-nitro/">AI가 만든 코드를 돌릴 격리 경계</a> · <a href="../graviton5-cpu-threshold/">엔진이 처음 실린 Graviton5의 성능</a></li>
 <li>이 글의 <a href="../assets/data/verified-vm-isolation/README.md">스크립트와 원자료</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../ai-reply-grounding-check/index.html"><span>← 이전 글</span>AI 답변을 내보내기 전의 근거 검사</a><a href="../sni-spoofing-egress/index.html"><span>다음 글 →</span>SNI를 속인 나가는 연결의 차단과 오탐</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../ai-reply-grounding-check/"><span>← 이전 글</span>AI 답변을 내보내기 전의 근거 검사</a><a href="../sni-spoofing-egress/"><span>다음 글 →</span>SNI를 속인 나가는 연결의 차단과 오탐</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>

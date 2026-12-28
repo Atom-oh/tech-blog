@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>EKS 같은 AZ 라우팅의 비용 절감과 대가</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-25">2026.12.25</time></span></div><ul class="tags"><li><a href="../tags/index.html#eks">#eks</a></li><li><a href="../tags/index.html#istio">#istio</a></li><li><a href="../tags/index.html#networking">#networking</a></li><li><a href="../tags/index.html#cost">#cost</a></li><li><a href="../tags/index.html#keda">#keda</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>EKS 같은 AZ 라우팅의 비용 절감과 대가</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-25">2026.12.25</time></span></div><ul class="tags"><li><a href="../tags/#eks">#eks</a></li><li><a href="../tags/#istio">#istio</a></li><li><a href="../tags/#networking">#networking</a></li><li><a href="../tags/#cost">#cost</a></li><li><a href="../tags/#keda">#keda</a></li></ul></header>
 <div class="prose"><p class="lead">Availability Zone(AZ) 3개에 고르게 띄운 앱은 아무 설정도 하지 않으면 요청 3건 중 2건을 다른 AZ로 보냅니다. AWS는 이 통신에 보낼 때와 받을 때 각각 요금을 매깁니다. Kubernetes와 Istio에는 요청을 같은 AZ에 두는 설정이 있습니다. <strong>켜면 얼마나 줄고, 무엇을 잃을까요?</strong> 서울 리전의 EKS에서 설정을 켜고 끄며 네트워크 바이트를 쟀습니다.</p>
 
 <div class="callout"><strong>먼저 결론</strong>같은 AZ 라우팅을 켜자 앱의 AZ 간 통신은 4분에 약 2.1GB에서 <strong>0</strong>이 됐습니다. 초당 600건이 한 달 내내 이어진다면 약 $434입니다(계산). 대신 <strong>한 AZ에 부하가 몰리면 다른 AZ의 여유를 쓰지 못합니다</strong>. 그 AZ의 용량을 넘은 만큼, 곧 그 AZ에서 보낸 요청의 25%가 실패했습니다(Istio sidecar). AZ마다 따로 scale-out하자 20초 안에 회복했습니다. sidecar 없이 kube-proxy만 쓴 경로는 75%가 실패했고 <strong>Pod를 늘려도 그대로였습니다</strong>. 연결을 오래 재사용하는 시험 클라이언트의 요청이, 빨리 거절하는 Pod 하나로 몰렸기 때문으로 보입니다. NAT에서는 무료인 S3 gateway endpoint부터 붙이세요. Node가 이미지를 받을 때 NAT를 지나는 바이트가 이미지 크기의 101~102%에서 0.1% 이하로 줄었습니다.</div>
@@ -443,11 +443,11 @@ cd .. &amp;&amp; scripts/99-down.sh
 <li><a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html">Amazon ECR: VPC endpoint</a></li>
 <li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html">Amazon VPC: Flow log 기록</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-all-spot-stability/index.html"><span>← 이전 글</span>앱 전체를 Spot으로 운영하는 EKS의 안정성</a><a href="../running-kernel-after-patch/index.html"><span>다음 글 →</span>보안 패치 뒤에도 그대로인 실행 중 커널</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-all-spot-stability/"><span>← 이전 글</span>앱 전체를 Spot으로 운영하는 EKS의 안정성</a><a href="../running-kernel-after-patch/"><span>다음 글 →</span>보안 패치 뒤에도 그대로인 실행 중 커널</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>

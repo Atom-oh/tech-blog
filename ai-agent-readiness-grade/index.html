@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>AI 에이전트 준비도 등급이 재는 것과 재지 않는 것</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-27">2026.12.27</time></span></div><ul class="tags"><li><a href="../tags/index.html#reinvent">#reinvent</a></li><li><a href="../tags/index.html#aws-transform">#aws-transform</a></li><li><a href="../tags/index.html#ai-agent">#ai-agent</a></li><li><a href="../tags/index.html#api">#api</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>AI 에이전트 준비도 등급이 재는 것과 재지 않는 것</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-27">2026.12.27</time></span></div><ul class="tags"><li><a href="../tags/#reinvent">#reinvent</a></li><li><a href="../tags/#aws-transform">#aws-transform</a></li><li><a href="../tags/#ai-agent">#ai-agent</a></li><li><a href="../tags/#api">#api</a></li></ul></header>
 <div class="prose"><p class="lead">AWS Transform은 AI 에이전트로 코드를 분석하고 고치는 AWS 서비스입니다. 그 가운데 <strong>에이전트 준비도 검사</strong>(agentic readiness)는 저장소를 읽고 "AI 에이전트가 이 시스템을 호출해도 안전한가"를 등급으로 답합니다. 이 등급을 어디까지 믿을지 알아보려고, 정답을 아는 작은 주문 API를 만들어 다섯 번 검사했습니다. 결함을 넣은 버전, 안내 문서를 뺀 버전, 지적을 고친 버전이 들어 있습니다. 검사 숫자는 2026년 12월 27일 서울 리전에서 쟀고, 4장의 요청 400개는 12월 26일에 내 컴퓨터에서 보냈습니다.</p>
 
 <div class="callout warn"><strong>먼저 결론: 등급은 High 지적의 개수이고, 고칠 순서는 직접 정해야 함</strong>일부러 넣은 결함 3개는 예상한 심각도로 모두 찾았고, 등급도 <code>Pilot-Ready</code>에서 <code>Pilot-Ready (Safety Concerns)</code>로 내려갔습니다. 넣지 않은 실제 결함까지 찾아 주었습니다. 그런데 High를 고쳐 <strong>최고 등급인 Agent-Ready를 받은 코드에도 버그가 남아 있었습니다.</strong> 승인을 받겠다고 <code>draft</code>를 문자열 <code>"true"</code>로 보내면, 수량 100개 이하 주문은 승인 없이 바로 확정됩니다. 이 지적은 Medium이었고, Medium과 Low는 몇 개든 등급에 들어가지 않습니다. 같은 코드도 검사할 때마다 지적이 달랐습니다. 원본을 두 번 검사했더니 여섯 문항 가운데 세 개만 겹쳤습니다. <strong>등급보다 지적 목록을 보고, 재현되는 것 가운데 데이터를 바꾸거나 승인이 빠지는 것부터 고치세요</strong>(<a href="#order">고치는 순서</a>).</div>
@@ -408,11 +408,11 @@ Idempotency-Key order.2026.0001: 400 missing_idempotency_key
 <li><a href="https://docs.aws.amazon.com/transform/latest/userguide/cross-region-processing.html">AWS Transform의 리전 간 처리</a></li>
 <li><a href="https://youtu.be/-yg_OewcxA4">re:Invent 2026 MAM319</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../guardduty-detection-gaps/index.html"><span>← 이전 글</span>GuardDuty 탐지부터 알림까지의 시간과 빈틈</a><span></span></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../guardduty-detection-gaps/"><span>← 이전 글</span>GuardDuty 탐지부터 알림까지의 시간과 빈틈</a><span></span></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>

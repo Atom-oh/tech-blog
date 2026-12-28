@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>Pod 단위 워크로드 ID</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-21">2026.12.21</time></span></div><ul class="tags"><li><a href="../tags/index.html#eks">#eks</a></li><li><a href="../tags/index.html#iam">#iam</a></li><li><a href="../tags/index.html#pod-identity">#pod-identity</a></li><li><a href="../tags/index.html#security">#security</a></li><li><a href="../tags/index.html#spiffe">#spiffe</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>Pod 단위 워크로드 ID</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-21">2026.12.21</time></span></div><ul class="tags"><li><a href="../tags/#eks">#eks</a></li><li><a href="../tags/#iam">#iam</a></li><li><a href="../tags/#pod-identity">#pod-identity</a></li><li><a href="../tags/#security">#security</a></li><li><a href="../tags/#spiffe">#spiffe</a></li></ul></header>
 <div class="prose"><div class="callout"><strong>안내</strong>프리뷰 기능의 시험 결과는 제외하고 공개 문서를 바탕으로 다시 정리했습니다(2026-12-23).</div>
 
 <p class="lead">EKS에서 여러 Pod가 IAM 역할 하나를 함께 쓰면 권한은 나눠 가질 수 있지만, 역할만 보고는 누가 불렀는지 가리기 어렵습니다. 2026년 12월 현재 프리뷰인 <strong>IAM agent and workload identity</strong>(EKS 문서에서는 IAM for agents)는 역할 세션에 워크로드의 이름도 넣습니다. 이 글은 그 이름이 어떻게 만들어지고, S3 버킷 정책과 CloudTrail에서 어떻게 쓰이며, 더는 주지 않으려면 무엇을 해야 하는지를 AWS 공개 문서를 따라 설명합니다.</p>
@@ -193,7 +193,7 @@
 </tr>
 </tbody>
 </table>
-<p>JWT-SVID로 외부 API를 부르는 방법은 <a href="../eks-secretless-external-api/index.html">시크릿 없는 외부 API 호출</a>에서 따로 다룹니다.</p>
+<p>JWT-SVID로 외부 API를 부르는 방법은 <a href="../eks-secretless-external-api/">시크릿 없는 외부 API 호출</a>에서 따로 다룹니다.</p>
 <p>X.509 인증서를 쓰려면 CA 준비가 필요합니다. <a href="https://docs.aws.amazon.com/privateca/latest/userguide/PcaWorkloadIdentity.html">AWS Private CA 문서</a>는 IAM for agents 전용(service-affiliated) CA를 us-east-1에 만들고, 워크로드가 도는 리전마다 복제하라고 안내합니다. provider에 새 CA를 붙인 뒤 서명을 시작할 때까지는 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-signing-trust-bundle.html#wi-sign-status">기본 1시간</a>을 기다립니다. 인증서를 요청할 때 보내는 CSR(인증서 서명 요청)에 다른 이름을 적어도 STS는 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-authenticate-external.html#wi-ae-get-x509">이를 무시하고 세션의 SPIFFE ID를 넣습니다</a>.</p>
 <h2 id="revoke">7. ID 발급 중단과 접근 거부</h2>
 
@@ -281,13 +281,13 @@
 <li>IAM: <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html">Agent and workload identity (Preview)</a> · <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-eks.html">Amazon EKS</a> · <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-templates.html">template</a> · <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html">attestation 정책</a> · <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-control-access.html">접근 제어</a> · <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-logging-monitoring.html">로깅과 모니터링</a></li>
 <li>EKS: <a href="https://docs.aws.amazon.com/eks/latest/userguide/pod-identity-workload-identity.html">IAM for agents로 EKS 워크로드에 검증 가능한 ID 주기</a> · <a href="https://docs.aws.amazon.com/eks/latest/userguide/pod-id-wi-enabling.html">클러스터에서 켜기</a> · <a href="https://docs.aws.amazon.com/eks/latest/userguide/pod-id-abac.html">세션 태그</a></li>
 <li>AWS Private CA: <a href="https://docs.aws.amazon.com/privateca/latest/userguide/PcaWorkloadIdentity.html">IAM for agents와 함께 쓰기</a></li>
-<li>이 블로그의 관련 글: <a href="../eks-secretless-external-api/index.html">시크릿 없는 외부 API 호출</a> · <a href="../eks-workload-identity-migration/index.html">EKS 노드 역할에 붙인 앱 권한을 IRSA와 Pod Identity로 옮겨 봤습니다</a></li>
+<li>이 블로그의 관련 글: <a href="../eks-secretless-external-api/">시크릿 없는 외부 API 호출</a> · <a href="../eks-workload-identity-migration/">EKS 노드 역할에 붙인 앱 권한을 IRSA와 Pod Identity로 옮겨 봤습니다</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../ai-code-isolation-microvm-nitro/index.html"><span>← 이전 글</span>AI가 만든 코드는 어디서 돌려야 할까: 컨테이너, Lambda MicroVMs, Nitro Sandboxes 실측</a><a href="../aws-post-quantum-tls-alb/index.html"><span>다음 글 →</span>AWS 양자내성 TLS 점검: 콘솔과 CDK의 ALB 기본 정책 차이</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../ai-code-isolation-microvm-nitro/"><span>← 이전 글</span>AI가 만든 코드는 어디서 돌려야 할까: 컨테이너, Lambda MicroVMs, Nitro Sandboxes 실측</a><a href="../aws-post-quantum-tls-alb/"><span>다음 글 →</span>AWS 양자내성 TLS 점검: 콘솔과 CDK의 ALB 기본 정책 차이</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>

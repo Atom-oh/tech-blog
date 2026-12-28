@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>재시작해도 하던 일을 잇는 CRD와 Controller</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/index.html#kubernetes">#kubernetes</a></li><li><a href="../tags/index.html#eks">#eks</a></li><li><a href="../tags/index.html#crd">#crd</a></li><li><a href="../tags/index.html#controller">#controller</a></li><li><a href="../tags/index.html#karpenter">#karpenter</a></li><li><a href="../tags/index.html#spot">#spot</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>재시작해도 하던 일을 잇는 CRD와 Controller</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/#kubernetes">#kubernetes</a></li><li><a href="../tags/#eks">#eks</a></li><li><a href="../tags/#crd">#crd</a></li><li><a href="../tags/#controller">#controller</a></li><li><a href="../tags/#karpenter">#karpenter</a></li><li><a href="../tags/#spot">#spot</a></li></ul></header>
 <div class="prose"><p class="lead">Kubernetes에는 Deployment와 Service가 처음부터 들어 있습니다. 없는 개념은 CRD로 새로 만들 수 있습니다. "이 앱의 Pod는 Spot 회수 때 이렇게 옮긴다" 같은 정책도 리소스가 됩니다. 그런데 정책을 <strong>적어 두는 것</strong>과 정책대로 <strong>끝까지 일하는 것</strong>은 다릅니다. 일을 절반 했을 때 Controller가 죽으면 새로 뜬 Controller는 어디서부터 이어야 할까요? <a href="../eks-all-spot-stability/">1편</a>에서 Spot 회수를 처리한 Controller를 예로 만들고, 도중에 강제로 죽여 봤습니다.</p>
 
 <div class="callout"><strong>먼저 결론</strong>회수를 절반 처리했을 때 Controller를 강제로 죽였습니다. 옮긴 Pod 수를 <strong>메모리에 둔 <a href="../eks-all-spot-stability/">1편</a>의 Controller는 8회 모두 Pod 3개를 더 내보냈고</strong>, 9개여야 할 Pod가 6개로 줄었습니다. 잃을 Pod의 목록을 <strong>행동하기 전에 status에 적은 새 Controller는 재시작 11회를 포함한 20회 모두 0개</strong>였습니다. 다만 새 자리가 정책의 마감(55초)보다 늦게 생기는 추가 시험에서는 새 Controller도 3개를 더 내보내 합격하지 못했습니다. 모두 컴퓨터 안의 시험용 클러스터(kind)에서 쟀고, 1편에서 "Controller와 Karpenter 기본 처리는 차이가 없다"고 한 결과는 그대로입니다.</div>
@@ -361,11 +361,11 @@ python3 run.py more         # 추가 시험 6회
 <li><a href="../eks-locality-network-cost/">2편: EKS 같은 AZ 라우팅의 비용 절감과 대가</a></li>
 <li><a href="../eks-scaling-signals/">3편: EKS scale-out 신호와 병목: CPU, DB 연결, search Node</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-scaling-signals/index.html"><span>← 이전 글</span>EKS scale-out 신호와 병목: CPU, DB 연결, search Node</a><a href="../eks-kro-zonal-rollout/index.html"><span>다음 글 →</span>버전 한 줄로 끝내는 AZ 순차 배포와 되돌리기: kro로 묶은 앱</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-scaling-signals/"><span>← 이전 글</span>EKS scale-out 신호와 병목: CPU, DB 연결, search Node</a><a href="../eks-kro-zonal-rollout/"><span>다음 글 →</span>버전 한 줄로 끝내는 AZ 순차 배포와 되돌리기: kro로 묶은 앱</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>

@@ -51,12 +51,14 @@ class GeneratedLinksTest(unittest.TestCase):
         self.assertEqual(urljoin("https://example.com/preview/index.html", reference),
                          "https://example.com/preview/assets/cover.svg")
 
-    def test_directory_links_open_index_files_and_keep_fragment(self):
-        page = self.output("aurora/index.html", '<a href="/">Home</a><a href="/tags/#aurora">Tag</a>')
-        refs = References(page.read_text()).values
-        self.assertEqual(urljoin(page.as_uri(), refs[0]), (self.root / "index.html").as_uri())
-        self.assertEqual(urljoin(page.as_uri(), refs[1]),
-                         (self.root / "tags/index.html").as_uri() + "#aurora")
+    def test_page_links_use_canonical_trailing_slash_form_and_keep_fragment(self):
+        links = '<a href="/">Home</a><a href="/tags/#aurora">Tag</a><a href="/aurora/">Post</a>'
+        for rel in ["index.html", "tags/index.html", "aurora/index.html"]:
+            refs = References(self.output(rel, links).read_text()).values
+            for base in ["https://example.com/", "https://example.com/preview/"]:
+                hosted = base + rel.removesuffix("index.html")
+                self.assertEqual([urljoin(hosted, r) for r in refs],
+                                 [base, base + "tags/#aurora", base + "aurora/"], rel)
 
     def test_external_urls_and_local_anchors_are_preserved(self):
         refs = ["https://docs.aws.amazon.com/?a=1&amp;b=2", "//cdn.example.com/x.js", "#manual"]

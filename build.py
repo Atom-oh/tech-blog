@@ -411,7 +411,10 @@ def item(p: dict, heading="h2") -> str:
 
 
 def relative_links(content: str, rel: str) -> str:
-    """Resolve site links from each HTML file, including direct file previews."""
+    """Make site links relative to each HTML file so they work under any prefix.
+
+    Page links keep the trailing-slash form of the canonical URLs and the sitemap, never index.html.
+    """
     parent = posixpath.dirname(rel) or "."
 
     def replace(match):
@@ -425,8 +428,8 @@ def relative_links(content: str, rel: str) -> str:
                 else:
                     directory = True
             else:
-                target += "index.html"
-        path = posixpath.relpath(target, parent)
+                directory = True
+        path = posixpath.relpath(target or ".", parent)
         if directory:
             path += "/"
         value = urlunsplit(("", "", path, url.query, url.fragment))
