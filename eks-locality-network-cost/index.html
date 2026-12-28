@@ -239,14 +239,14 @@ trafficPolicy:
 </table>
 <p>세 조건을 3회씩 쟀고 회차 사이의 차이는 0.2%p를 넘지 않았습니다. 끔에서는 요청이 처음부터 Pod 9개로 흩어져 AZ a의 Pod가 넘치지 않았습니다. 켬에서는 같은 AZ에 받을 Pod가 <strong>있기만 하면</strong> 바빠도 그쪽으로 갑니다. Kubernetes 문서도 이 방식은 "endpoint 과부하를 피하는 것이 사용자의 책임"이라고 적습니다. <a href="https://kubernetes.io/docs/reference/networking/virtual-ips/#comparison-with-service-kubernetes-io-topology-mode-auto">Kubernetes 문서</a> 용량으로만 보면 AZ a의 실패는 25%입니다. 400건 중 300건을 처리하고 100건이 넘치기 때문입니다. kube-proxy 경로의 75%는 이보다 훨씬 나쁘고, 그 이유는 뒤에서 봅니다.</p>
 <h3>AZ마다 따로 scale-out하기</h3>
-<p>AZ마다 Deployment를 나누고 KEDA로 각각 늘렸습니다. 신호는 그 AZ의 처리 중인 요청 수이고, 목표는 Pod당 7건입니다. Deployment 하나에 HPA(Pod 수를 자동으로 조절하는 Kubernetes 기능) 하나를 두면 이 문제가 풀리지 않습니다. 평균 사용률이 낮게 보이고, 늘어난 Pod가 다른 AZ에 뜰 수도 있기 때문입니다. EKS 모범 사례도 AZ마다 Deployment와 HPA를 두는 방법을 소개합니다. <a href="https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-networking.html">EKS 네트워크 비용 모범 사례</a></p>
+<p>AZ마다 Deployment를 나누고 KEDA로 각각 늘렸습니다. 신호는 그 AZ의 in-flight 요청 수(Pod가 지금 처리하고 있는 요청 수)이고, 목표는 Pod당 7건입니다. Deployment 하나에 HPA(Pod 수를 자동으로 조절하는 Kubernetes 기능) 하나를 두면 이 문제가 풀리지 않습니다. 평균 사용률이 낮게 보이고, 늘어난 Pod가 다른 AZ에 뜰 수도 있기 때문입니다. EKS 모범 사례도 AZ마다 Deployment와 HPA를 두는 방법을 소개합니다. <a href="https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-networking.html">EKS 네트워크 비용 모범 사례</a></p>
 <p>sidecar 경로는 부하가 몰린 뒤 10~20초만 실패했고, 그 뒤로는 3회 모두 0%였습니다. 마지막 2분의 같은 AZ 비율은 100%였습니다. 회차 전체로는 응답의 0.3~0.5%(약 430~710건)가 다른 AZ에서 왔고, 모두 처음 2분에 나왔습니다. 이유는 확인하지 않았습니다. 앱 Node에 빈자리가 있어 Pod만 늘리면 됐던 경우입니다. 새 Node가 필요하면 더 걸립니다. <a href="../eks-all-spot-stability/">1편</a>에서는 Karpenter가 Node를 만들기 시작한 뒤 첫 Pod가 준비되기까지 34초(중앙값)였습니다.</p>
 <h3>kube-proxy에서는 늘려도 소용없던 이유</h3>
 <p>kube-proxy 경로도 Pod가 3개에서 5개로 늘었습니다. 그런데 실패율은 그대로였습니다.</p>
 <figure class="diagram" id="pods-figure">
   <a href="../assets/eks-locality-pods.svg"><picture>
     <source media="(max-width: 600px)" srcset="../assets/eks-locality-pods-mobile.svg" width="360" height="664">
-    <img src="../assets/eks-locality-pods.svg" width="960" height="440" loading="lazy" alt="AZ a의 Pod마다 처리 중인 요청 수. sidecar는 3개 고정에서 29, 28, 28건이고 실패 25%, AZ별 scale-out에서 7개가 5~6건씩 나눠 받고 실패 0%. kube-proxy는 3개 고정에서 28, 0, 0건, scale-out 뒤에도 30, 0, 0, 0, 0건으로 Pod 하나에 몰리고 두 경우 모두 실패 75%.">
+    <img src="../assets/eks-locality-pods.svg" width="960" height="440" loading="lazy" alt="AZ a의 Pod마다 in-flight 요청 수. sidecar는 3개 고정에서 29, 28, 28건이고 실패 25%, AZ별 scale-out에서 7개가 5~6건씩 나눠 받고 실패 0%. kube-proxy는 3개 고정에서 28, 0, 0건, scale-out 뒤에도 30, 0, 0, 0, 0건으로 Pod 하나에 몰리고 두 경우 모두 실패 75%.">
   </picture></a>
   <figcaption>2회차의 기록입니다. 나머지 회차도 모양이 같습니다. <a href="../assets/eks-locality-pods.svg">데스크톱 그림 확대</a> · <a href="../assets/eks-locality-pods-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -418,7 +418,7 @@ cd 02-locality
 mv results results.published     # 결과가 있는 회차는 건너뛰므로 옮겨 둠
 python3 measure.py batch even   # 3장
 python3 measure.py batch skew   # 4장
-python3 inflight.py             # 4장: Pod별 처리 중 요청
+python3 inflight.py             # 4장: Pod별 in-flight 요청
 python3 measure.py istiod       # 5장
 python3 nat.py images           # 6장
 python3 nat.py run

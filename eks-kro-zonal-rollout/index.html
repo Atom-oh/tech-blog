@@ -464,7 +464,7 @@ failureCondition: len(result) == 0 || result[0] &gt; 0.02   # 요청을 받지 �
 <li><strong>kro, Argo Rollouts, KEDA가 죽는 경우는 재지 않았습니다.</strong> 강제로 죽인 것은 직접 만든 Controller 두 개입니다.</li>
 <li><strong>걸린 시간은 이 구성의 값입니다.</strong> canary와 AZ별 관찰 시간, Node를 새로 띄우는지에 따라 달라집니다. 정상 버전 3회도 228초에서 288초까지 벌어졌습니다.</li>
 <li><strong>Spot Node를 전부 회수하지는 않았습니다.</strong> 한 번에 3대(AZ마다 1대)입니다. AZ 장애와 배포가 겹치는 경우도 재지 않았습니다.</li>
-<li><strong><a href="../eks-scaling-signals/">3편</a>의 내용은 들어 있지 않습니다.</strong> 부하가 늘 때 무엇을 늘릴지는 3편에서 다룬 주제이고, 이 묶음은 <a href="../eks-all-spot-stability/">1편</a>의 신호(Pod당 처리 중인 요청)를 그대로 씁니다. 배포 중에 부하가 급증하는 경우는 재지 않았습니다.</li>
+<li><strong><a href="../eks-scaling-signals/">3편</a>의 내용은 들어 있지 않습니다.</strong> 부하가 늘 때 무엇을 늘릴지는 3편에서 다룬 주제이고, 이 묶음은 <a href="../eks-all-spot-stability/">1편</a>의 신호(Pod당 in-flight 요청, 즉 Pod가 지금 처리하고 있는 요청 수)를 그대로 씁니다. 배포 중에 부하가 급증하는 경우는 재지 않았습니다.</li>
 </ul>
 <h2 id="lab">11. 직접 해 보기</h2>
 

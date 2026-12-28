@@ -3,7 +3,7 @@ title: "EKS scale-out 신호와 병목: CPU, DB 연결, search Node"
 date: 2026-12-26
 updated: 2026-12-28
 order: 3
-description: "평균 CPU 70%에서도 throttling은 26~28% 생겼습니다. scale-out 신호를 처리 중 요청으로 바꾸자 첫 scale-out이 35초에서 5~7초로 빨라졌지만, DB 연결 한도를 넘겨 늘린 앱은 마지막 1분에 요청의 43~50%가 실패했습니다. Aurora reader와 OpenSearch search Node가 10분 안에 준비되는지도 쟀습니다."
+description: "평균 CPU 70%에서도 throttling은 26~28% 생겼습니다. scale-out 신호를 in-flight 요청으로 바꾸자 첫 scale-out이 35초에서 5~7초로 빨라졌지만, DB 연결 한도를 넘겨 늘린 앱은 마지막 1분에 요청의 43~50%가 실패했습니다. Aurora reader와 OpenSearch search Node가 10분 안에 준비되는지도 쟀습니다."
 tags: eks, autoscaling, keda, aurora, opensearch
 ---
 
@@ -11,7 +11,7 @@ tags: eks, autoscaling, keda, aurora, opensearch
 
 <p class="lead">트래픽이 늘면 Pod를 늘립니다. 그런데 Pod가 모자란 것이 맞을까요? CPU가 70%인데도 멈춰 있는 Pod, 늘릴수록 더 실패하는 앱, 새로 뜨자마자 실패를 만드는 search Node가 있습니다. <strong>무엇을 보고 늘려야 하고, 늘린 것은 언제부터 일을 할까요?</strong> 서울 리전의 EKS에서 CPU, DB 연결, Aurora reader, OpenSearch를 하나씩 한계까지 밀어 봤습니다.</p>
 
-<div class="callout"><strong>먼저 결론</strong>CPU 평균이 70%여도 100ms 주기의 <strong>26~28%에서 throttling</strong>이 생겼습니다. scale-out 신호를 CPU에서 <strong>처리 중인 요청 수</strong>로 바꾸자 첫 scale-out이 약 35초에서 5~7초로 빨라졌고, 실패하거나 늦은 요청이 6분의 1 이하로 줄었습니다. 그러나 뒤에 있는 <strong>DB의 연결이 먼저 모자라면 늘릴수록 실패</strong>합니다. Pod를 4개에서 12개로 늘린 앱은 마지막 1분에 요청의 43~50%가 실패했습니다. 데이터를 가진 Node는 늘어나는 데 시간이 걸립니다. OpenSearch search Node는 예열까지 3~4분(Node당 0.5GB 이하), Aurora reader는 <strong>약 10분</strong>이 걸렸습니다. search Node도 데이터가 19GB면 10분에 가깝습니다(계산). 새 search Node는 <strong>30초 예열한 뒤에</strong> 조회를 받게 해야 실패가 없었고, 새 reader는 앱이 <strong>연결을 새로 맺어야</strong> 일을 시작했습니다.</div>
+<div class="callout"><strong>먼저 결론</strong>CPU 평균이 70%여도 100ms 주기의 <strong>26~28%에서 throttling</strong>이 생겼습니다. scale-out 신호를 CPU에서 <strong>in-flight 요청 수</strong>(Pod가 지금 처리하고 있는 요청 수)로 바꾸자 첫 scale-out이 약 35초에서 5~7초로 빨라졌고, 실패하거나 늦은 요청이 6분의 1 이하로 줄었습니다. 그러나 뒤에 있는 <strong>DB의 연결이 먼저 모자라면 늘릴수록 실패</strong>합니다. Pod를 4개에서 12개로 늘린 앱은 마지막 1분에 요청의 43~50%가 실패했습니다. 데이터를 가진 Node는 늘어나는 데 시간이 걸립니다. OpenSearch search Node는 예열까지 3~4분(Node당 0.5GB 이하), Aurora reader는 <strong>약 10분</strong>이 걸렸습니다. search Node도 데이터가 19GB면 10분에 가깝습니다(계산). 새 search Node는 <strong>30초 예열한 뒤에</strong> 조회를 받게 해야 실패가 없었고, 새 reader는 앱이 <strong>연결을 새로 맺어야</strong> 일을 시작했습니다.</div>
 
 <nav class="toc" markdown="1">
 
@@ -33,7 +33,7 @@ tags: eks, autoscaling, keda, aurora, opensearch
 
 <h2 id="case">1. 예시: 늘렸는데 더 실패한 앱</h2>
 
-주문 앱이 초당 100건을 받다가 1,000건을 받게 됐다고 해 봅시다. Pod 4개가 처리하고 있었고, 요청마다 DB 연결 하나를 50ms 동안 붙잡습니다. 자동 scale-out은 처리 중인 요청이 늘어난 것을 보고 Pod를 12개까지 늘렸습니다.
+주문 앱이 초당 100건을 받다가 1,000건을 받게 됐다고 해 봅시다. Pod 4개가 처리하고 있었고, 요청마다 DB 연결 하나를 50ms 동안 붙잡습니다. 자동 scale-out은 in-flight 요청이 늘어난 것을 보고 Pod를 12개까지 늘렸습니다.
 
 결과는 반대였습니다. **Pod 4개일 때는 실패가 없었는데, 8개로 늘어난 순간부터 실패하기 시작해 12개에서는 요청의 절반 가까이가 실패했습니다.** 앱이 아니라 DB의 연결 수가 먼저 한계에 닿았기 때문입니다([5장](#db)에서 잰 결과입니다).
 
@@ -55,7 +55,7 @@ scale-out 신호는 "바쁘다"만 알려 주고 "무엇이 모자란지"는 알
 - **request와 limit.** request는 스케줄러가 Node를 고를 때 잡아 두는 양이고, limit은 넘을 수 없는 상한입니다. CPU limit에 닿은 컨테이너는 죽지 않고 [커널이 CPU 사용을 막습니다](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#how-pods-with-resource-limits-are-run).
 - **throttling.** 그렇게 막힌 상태입니다. limit이 1코어면 100ms마다 100ms어치의 CPU 시간을 받습니다. 스레드 4개가 동시에 돌면 25ms 만에 다 쓰고 나머지 75ms를 멈춥니다. 이 글의 throttling 비율은 100ms 주기 가운데 한 번이라도 멈춘 주기의 비율입니다.
 - **HPA(Horizontal Pod Autoscaler).** 신호를 보고 Pod 수를 바꾸는 Kubernetes 기능입니다. KEDA는 Prometheus 같은 외부 metric을 HPA에 넘겨줍니다.
-- **처리 중인 요청.** Pod가 받았지만 아직 답하지 못한 요청의 수입니다. 처리가 밀리면 이 수가 쌓입니다.
+- **in-flight 요청.** Pod가 받았지만 아직 답하지 못한 요청의 수입니다. 처리가 밀리면 이 수가 쌓입니다.
 - **p99.** 요청 100건 중 99건이 이 시간 안에 끝났다는 뜻입니다. 이 글의 지연은 구간별로 센 값의 위쪽 경계라 실제보다 조금 크게 나올 수 있습니다.
 - **나쁜 요청.** 실패했거나 500ms보다 늦은 요청입니다. 클라이언트는 재시도하지 않습니다.
 
@@ -87,25 +87,25 @@ Go 1.25부터는 `GOMAXPROCS`를 CPU limit에 맞춰 잡지만, [limit이 1이�
 
 <h2 id="signal">4. CPU보다 먼저 움직이는 신호</h2>
 
-같은 앱을 두 벌 띄우고 같은 부하를 동시에 줬습니다. 하나는 CPU 70%를 보고, 다른 하나는 **Pod당 처리 중인 요청 수**를 보고 늘어납니다. 처리 중 요청의 목표는 0.98건입니다. 3장에서 CPU가 70%일 때의 값이므로 두 신호가 같은 상태를 목표로 합니다. Pod 3개가 40%를 쓰던 부하를 세 배(120%)로 올렸습니다. Node는 미리 띄워 Node가 뜨는 시간을 뺐습니다.
+같은 앱을 두 벌 띄우고 같은 부하를 동시에 줬습니다. 하나는 CPU 70%를 보고, 다른 하나는 **Pod당 in-flight 요청 수**를 보고 늘어납니다. in-flight 요청의 목표는 0.98건입니다. 3장에서 CPU가 70%일 때의 값이므로 두 신호가 같은 상태를 목표로 합니다. Pod 3개가 40%를 쓰던 부하를 세 배(120%)로 올렸습니다. Node는 미리 띄워 Node가 뜨는 시간을 뺐습니다.
 
 <figure class="diagram" id="signal-figure">
   <a href="../assets/eks-scaling-signals.svg"><picture>
     <source media="(max-width: 600px)" srcset="../assets/eks-scaling-signals-mobile.svg" width="360" height="520">
-    <img src="../assets/eks-scaling-signals.svg" width="960" height="330" loading="lazy" alt="부하를 올린 뒤 CPU 신호는 34초에 5개, 65초에 7개로 늘었고 그동안 요청 대부분이 실패하거나 늦었습니다. 처리 중 요청 신호는 5초에 6개, 20초에 10개로 늘어 나쁜 요청이 10초 만에 멈췄지만, 그 뒤 5개까지 줄었다가 다시 늘기를 반복했습니다.">
+    <img src="../assets/eks-scaling-signals.svg" width="960" height="330" loading="lazy" alt="부하를 올린 뒤 CPU 신호는 34초에 5개, 65초에 7개로 늘었고 그동안 요청 대부분이 실패하거나 늦었습니다. in-flight 요청 신호는 5초에 6개, 20초에 10개로 늘어 나쁜 요청이 10초 만에 멈췄지만, 그 뒤 5개까지 줄었다가 다시 늘기를 반복했습니다.">
   </picture></a>
-  <figcaption>CPU 신호는 첫 scale-out까지 34초, 처리 중 요청은 5초가 걸렸습니다. <a href="../assets/eks-scaling-signals.svg">데스크톱 그림 확대</a> · <a href="../assets/eks-scaling-signals-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>CPU 신호는 첫 scale-out까지 34초, in-flight 요청은 5초가 걸렸습니다. <a href="../assets/eks-scaling-signals.svg">데스크톱 그림 확대</a> · <a href="../assets/eks-scaling-signals-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-| 3분 동안 약 24,600건 | CPU 70% | 처리 중 요청 |
+| 3분 동안 약 24,600건 | CPU 70% | in-flight 요청 |
 |---|---:|---:|
 | 첫 scale-out(회차별) | 34 / 37 / 35초 | 5 / 7 / 6초 |
 | 나쁜 요청(회차별) | 6,056 / 12,040 / 5,725건 | **709 / 908 / 882건** |
 | 나쁜 요청의 비율 | 23~49% | 3~4% |
 
-**3회 모두 처리 중 요청이 나았습니다.** 늦게 움직인 것 말고도 CPU에는 구조적인 약점이 있습니다. **CPU는 limit을 넘어 쓸 수 없습니다.** 이 시험처럼 request와 limit이 같으면 부하가 두 배든 열 배든 사용률은 100%까지만 보입니다. 그래서 HPA가 한 번에 늘리는 양은 100 ÷ 70 = 1.43배쯤이 한계입니다. HPA는 결과를 올림하므로 3개라면 4.3을 올려 5개까지입니다. 실제로 1회차와 3회차는 3→5→7개, 2회차는 3→4→6개로, 이 한계 안에서 여러 번에 나눠 늘었습니다. limit이 없거나 request보다 크면 이 한계는 느슨해집니다. 처리 중 요청은 밀린 만큼 계속 커지므로 한 번에 두 배로 늘었습니다(두 배는 HPA에 정해 둔 상한입니다).
+**3회 모두 in-flight 요청이 나았습니다.** 늦게 움직인 것 말고도 CPU에는 구조적인 약점이 있습니다. **CPU는 limit을 넘어 쓸 수 없습니다.** 이 시험처럼 request와 limit이 같으면 부하가 두 배든 열 배든 사용률은 100%까지만 보입니다. 그래서 HPA가 한 번에 늘리는 양은 100 ÷ 70 = 1.43배쯤이 한계입니다. HPA는 결과를 올림하므로 3개라면 4.3을 올려 5개까지입니다. 실제로 1회차와 3회차는 3→5→7개, 2회차는 3→4→6개로, 이 한계 안에서 여러 번에 나눠 늘었습니다. limit이 없거나 request보다 크면 이 한계는 느슨해집니다. in-flight 요청은 밀린 만큼 계속 커지므로 한 번에 두 배로 늘었습니다(두 배는 HPA에 정해 둔 상한입니다).
 
-처리 중 요청이 공짜로 이긴 것은 아닙니다. 필요한 Pod는 6개인데 상한으로 정한 10개까지 늘었다가 4~5개로 줄고 다시 늘었습니다. 3회차에서는 줄어든 뒤 나쁜 요청이 조금 다시 나왔습니다. 줄이기 전에 기다리는 시간(`stabilizationWindowSeconds`)을 60초로 짧게 둔 탓도 있을 것입니다. 기본값은 5분입니다. Prometheus를 한 번 더 거치므로 Prometheus가 멈추면 scale-out도 멈춥니다.
+in-flight 요청이 공짜로 이긴 것은 아닙니다. 필요한 Pod는 6개인데 상한으로 정한 10개까지 늘었다가 4~5개로 줄고 다시 늘었습니다. 3회차에서는 줄어든 뒤 나쁜 요청이 조금 다시 나왔습니다. 줄이기 전에 기다리는 시간(`stabilizationWindowSeconds`)을 60초로 짧게 둔 탓도 있을 것입니다. 기본값은 5분입니다. Prometheus를 한 번 더 거치므로 Prometheus가 멈추면 scale-out도 멈춥니다.
 
 ### 막 뜬 Pod가 CPU 신호를 멈추게 한 회차
 
@@ -115,7 +115,7 @@ Go 1.25부터는 `GOMAXPROCS`를 CPU limit에 맞춰 잡지만, [limit이 1이�
 
 이제 1장의 앱입니다. Aurora PostgreSQL(`db.r7g.large`)의 연결 한도(`max_connections`)를 100으로 낮춰 작은 규모에서도 한도에 닿게 했습니다. Pod는 뜰 때 연결을 최대로 채웁니다. Java에서 많이 쓰는 HikariCP의 기본 동작과 같습니다. 부하는 초당 100건에서 1,000건으로 올립니다.
 
-연결이 몇 개 필요한지는 계산할 수 있습니다. **초당 1,000건 × 50ms = 동시에 50개**입니다. Pod 4개가 15개씩 가진 60개면 충분합니다. 그런데 scale-out 신호는 Pod당 처리 중 요청 5건을 넘었다고 보고 12개까지 늘립니다. 12 × 15 = 180개이므로 한도를 넘습니다.
+연결이 몇 개 필요한지는 계산할 수 있습니다. **초당 1,000건 × 50ms = 동시에 50개**입니다. Pod 4개가 15개씩 가진 60개면 충분합니다. 그런데 scale-out 신호는 Pod당 in-flight 요청 5건을 넘었다고 보고 12개까지 늘립니다. 12 × 15 = 180개이므로 한도를 넘습니다.
 
 <figure class="diagram" id="db-figure">
   <a href="../assets/eks-scaling-connections.svg"><picture>
@@ -131,7 +131,7 @@ Go 1.25부터는 `GOMAXPROCS`를 CPU limit에 맞춰 잡지만, [limit이 1이�
 | 연결 한도를 따지지 않음 + 연결이 다 차야 Ready | 15 | 연결 15개가 다 참 | **0%** | **0%** | 4~5개 |
 | 연결 한도를 최대 Pod 수로 나눔 | 7 | 프로세스가 뜸 | 15~24% | **0%** | 12개 |
 
-**연결 한도를 따지지 않고 Pod를 늘리면 늘린 것이 장애가 됩니다.** 새 Pod가 남은 연결을 나눠 갖고 나면 늦게 뜬 Pod는 하나도 얻지 못합니다. 그래도 Ready이므로 Service는 요청을 고르게 보내고, 연결이 없는 Pod로 간 요청은 모두 실패합니다. 실패하는 Pod의 처리 중 요청도 늘어나므로 scale-out 신호는 계속 "더 늘려라"라고 말합니다. 이때 **DB의 CPU는 99%였고, 앱 Pod의 CPU는 평균 0.1코어였습니다**(앱 CPU는 나중에 더 돌린 관찰 1회의 값). 마지막 1분에 처리한 요청은 '연결이 다 차야 Ready'인 구성의 절반쯤인데 DB의 CPU는 네 배를 썼습니다(그 구성은 약 24%). 거절당한 Pod들이 연결을 쉬지 않고 다시 열었기 때문으로 보입니다. 연결 한도를 넘기면 연결을 얻은 Pod의 몫인 DB CPU까지 잃습니다.
+**연결 한도를 따지지 않고 Pod를 늘리면 늘린 것이 장애가 됩니다.** 새 Pod가 남은 연결을 나눠 갖고 나면 늦게 뜬 Pod는 하나도 얻지 못합니다. 그래도 Ready이므로 Service는 요청을 고르게 보내고, 연결이 없는 Pod로 간 요청은 모두 실패합니다. 실패하는 Pod의 in-flight 요청도 늘어나므로 scale-out 신호는 계속 "더 늘려라"라고 말합니다. 이때 **DB의 CPU는 99%였고, 앱 Pod의 CPU는 평균 0.1코어였습니다**(앱 CPU는 나중에 더 돌린 관찰 1회의 값). 마지막 1분에 처리한 요청은 '연결이 다 차야 Ready'인 구성의 절반쯤인데 DB의 CPU는 네 배를 썼습니다(그 구성은 약 24%). 거절당한 Pod들이 연결을 쉬지 않고 다시 열었기 때문으로 보입니다. 연결 한도를 넘기면 연결을 얻은 Pod의 몫인 DB CPU까지 잃습니다.
 
 **연결이 다 차야 Ready가 되게 하면 실패는 막을 수 있지만 용량이 늘지는 않습니다.** 연결을 다 채운 Pod만 요청을 받게 하자 실패가 0건이 됐습니다. 하지만 새 Pod 8개 중 7~8개는 끝내 Ready가 되지 못했고 요청은 처음 4~5개가 계속 받았습니다. 이번에는 그 4개로 충분해서 괜찮았습니다. 반대로 DB가 잠깐 끊기면 모든 Pod가 한꺼번에 Ready에서 빠질 수 있습니다. 그 경우는 재지 않았습니다.
 
@@ -284,8 +284,8 @@ search Node 3대가 버티는 최대치는 초당 1,000건이었습니다. 그 4
 | 보이는 것 | 먼저 막힌 곳 | 할 일 | 늘릴 때 함께 볼 것 |
 |---|---|---|---|
 | CPU 평균은 낮은데 p99와 throttling 비율이 높음 | CPU limit | limit을 올리거나 빼고, 평균 목표를 낮춤 | 같은 Node의 다른 Pod |
-| 처리 중 요청이 늘고 CPU도 높음 | Pod 수 | 처리 중 요청으로 Pod를 늘림 | 뒤에 있는 DB의 연결 한도 |
-| 처리 중 요청이 늘고 **CPU는 낮음** | DB 연결이나 뒤쪽 서비스 | Pod를 늘리지 않음. Pod당 연결 수와 잡고 있는 시간을 줄임 | 최대 Pod 수 × Pod당 연결 |
+| in-flight 요청이 늘고 CPU도 높음 | Pod 수 | in-flight 요청으로 Pod를 늘림 | 뒤에 있는 DB의 연결 한도 |
+| in-flight 요청이 늘고 **CPU는 낮음** | DB 연결이나 뒤쪽 서비스 | Pod를 늘리지 않음. Pod당 연결 수와 잡고 있는 시간을 줄임 | 최대 Pod 수 × Pod당 연결 |
 | reader CPU가 높음 | DB 읽기 | reader를 늘림 | 연결의 최대 수명, 10분의 준비 시간 |
 | 검색 지연이 늘고 search Node CPU가 높음 | search Node | search Node와 replica를 늘림 | 새 Node의 예열 |
 | 검색 지연이 늘고 **data Node CPU가 높음** | data Node | data Node를 키움(재지 않음) | search Node는 도움이 적음 |
@@ -303,7 +303,7 @@ search Node 3대가 버티는 최대치는 초당 1,000건이었습니다. 그 4
 
 | 늘리는 것 | 준비 시간 | 근거 |
 |---|---:|---|
-| Pod, 빈자리가 있는 Node | 5~7초 | [4장](#signal), 처리 중 요청 신호 |
+| Pod, 빈자리가 있는 Node | 5~7초 | [4장](#signal), in-flight 요청 신호 |
 | Pod, 새 Node까지 필요 | 신호 시간 + 약 34초 | [1편](../eks-all-spot-stability/#design), Karpenter가 Node를 만들기로 한 때부터 첫 Pod가 Ready가 될 때까지의 중앙값 |
 | OpenSearch search Node | 약 194초 | [7장](#search), 예열 포함(180~224초), Node당 0.5GB 이하. 19GB면 약 10분(계산) |
 | Aurora reader | 약 10분 | [6장](#reader) |
