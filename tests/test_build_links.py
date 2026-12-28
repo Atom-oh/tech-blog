@@ -1,4 +1,4 @@
-"""Regression coverage for opening generated pages directly and under a URL prefix."""
+"""Regression coverage for page links, directly opened assets and hosting under a URL prefix."""
 from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory

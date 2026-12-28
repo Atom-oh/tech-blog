@@ -413,7 +413,7 @@ def item(p: dict, heading="h2") -> str:
 def relative_links(content: str, rel: str) -> str:
     """Make site links relative to each HTML file so they work under any prefix.
 
-    Page links keep the trailing-slash form of the canonical URLs and the sitemap, never index.html.
+    A page link written with a trailing slash keeps that form, like the canonical URLs and the sitemap.
     """
     parent = posixpath.dirname(rel) or "."
 
