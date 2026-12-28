@@ -251,7 +251,7 @@ def load_video_meta() -> dict:
     data = json.loads(VIDEO_META.read_text(encoding="utf-8"))
     for key, value in data.items():
         if not key.startswith(("/assets/", "https://youtu.be/")) or not value.get("uploadDate") or not value.get("duration"):
-            sys.exit(f"{VIDEO_META.name}: entry {key!r} needs a site path, uploadDate and duration")
+            sys.exit(f"{VIDEO_META.name}: entry {key!r} needs a site path or youtu.be URL, uploadDate and duration")
     return data
 
 

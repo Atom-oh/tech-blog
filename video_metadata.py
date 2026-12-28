@@ -7,8 +7,8 @@ Usage: python3 video_metadata.py [--ref origin/main]
   --ref) that added the MP4. For a PR merged on GitHub this is the merge time; for a commit pushed
   straight to main it is the local commit time, which can be slightly earlier than the push.
 YouTube entries (keys "https://youtu.be/<id>") are kept as long as a post embeds that video. They are not
-measured here: take duration from the IFrame Player API's getDuration() on the embedded video, and set
-uploadDate to the date the same video was first published.
+measured here: record the ffprobe duration of the uploaded MP4 (the IFrame Player API's getDuration() on the
+embedded video should agree within a second) and the date that same content was first published.
 Existing uploadDate values are kept. A video not yet on the published branch is left out; rerun this
 after it is merged, then rebuild with build.py.
 """
