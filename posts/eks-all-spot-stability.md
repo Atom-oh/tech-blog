@@ -54,8 +54,8 @@ tags: eks, karpenter, spot, opensearch, dynamodb, istio
 
 <figure class="diagram" id="design-figure">
   <a href="../assets/eks-all-spot-design.svg"><picture>
-    <source media="(max-width: 600px)" srcset="../assets/eks-all-spot-design-mobile.svg" width="360" height="1192">
-    <img src="../assets/eks-all-spot-design.svg" width="880" height="664" loading="lazy" alt="Spot 중단 통지는 EventBridge에서 SQS Queue 두 개로 갑니다. Spot 회수를 처리하는 Controller의 Queue는 바로, Karpenter의 Queue는 60초 뒤에 메시지를 내줍니다. EKS의 On-Demand 시스템 Node에는 Karpenter, KEDA, istiod, CoreDNS, Controller가 있습니다. Spot Node(없으면 On-Demand)에는 조회·예매 Pod와 임시 Pod, OpenSearch search replica가 있습니다. OpenSearch cluster manager, primary, write replica는 On-Demand Node에 있습니다. Node 밖에는 예매 원장 DynamoDB와 색인 원본을 보관하는 S3가 있습니다.">
+    <source media="(max-width: 820px)" srcset="../assets/eks-all-spot-design-mobile.svg" width="360" height="1342">
+    <img class="spot-design-figure" src="../assets/eks-all-spot-design.svg" width="880" height="686" loading="lazy" alt="Spot 중단 통지는 EventBridge에서 SQS Queue 두 개로 갑니다. Spot 회수를 처리하는 Controller의 Queue는 바로, Karpenter의 Queue는 60초 뒤에 메시지를 내줍니다. EKS의 On-Demand 시스템 Node에는 Karpenter, KEDA, istiod, CoreDNS, Controller가 있습니다. Spot Node(없으면 On-Demand)에는 조회·예매 Pod와 임시 Pod, OpenSearch search replica가 있습니다. OpenSearch cluster manager, primary, write replica는 On-Demand Node에 있습니다. Node 밖에는 예매 원장 DynamoDB와 색인 원본을 보관하는 S3가 있습니다.">
   </picture></a>
   <figcaption>사라져도 되는 것은 Spot에, 사라지면 안 되는 것은 온디맨드 노드나 관리형 저장소에 둡니다. <a href="../assets/eks-all-spot-design.svg">데스크톱 그림 확대</a> · <a href="../assets/eks-all-spot-design-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
