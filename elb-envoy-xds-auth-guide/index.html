@@ -9,7 +9,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-GWVLEW5JLL');</script>
 <meta name="description" content="ELB for Envoy에서 자체 xDS 서버로 연결할 때 프록시별 클라이언트 인증서와 mTLS로 인증하고, SAN과 node.cluster로 인가하며, 보안 그룹의 한계를 라우트 검증으로 보완하는 방법.">
 <link rel="canonical" href="https://blog.atomai.click/elb-envoy-xds-auth-guide/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/elb-envoy-xds-auth-guide/#article","mainEntityOfPage":"https://blog.atomai.click/elb-envoy-xds-auth-guide/","url":"https://blog.atomai.click/elb-envoy-xds-auth-guide/","headline":"ELB for Envoy → xDS 서버 연결, 인증·인가와 보안 그룹 가이드","description":"ELB for Envoy에서 자체 xDS 서버로 연결할 때 프록시별 클라이언트 인증서와 mTLS로 인증하고, SAN과 node.cluster로 인가하며, 보안 그룹의 한계를 라우트 검증으로 보완하는 방법.","datePublished":"2026-11-27","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/elb-envoy-xds-auth-guide.svg","https://blog.atomai.click/assets/videos/elb-envoy-xds-auth-guide/practice.jpg","https://blog.atomai.click/assets/videos/elb-envoy-xds-auth-guide/explainer.jpg"],"keywords":["envoy","elb","xds","mtls"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/elb-envoy-xds-auth-guide/#video-1","name":"주문 인증서로 결제 설정까지 받을까? ELB for Envoy xDS 실습","description":"실습편 · 9분 21초. 장면: 주문팀의 출입증 · 실습 자료 준비 · 첫 연결의 신원 · 설정과 권한 대조 · 정상과 거부 판독 · 기록으로 원인 찾기 · 운영 전 점검 · 인증서 교체 일정 짜기 · 마무리 실습","thumbnailUrl":["https://blog.atomai.click/assets/videos/elb-envoy-xds-auth-guide/practice.jpg"],"uploadDate":"2026-12-16T13:16:03Z","duration":"PT9M20.8S","contentUrl":"https://blog.atomai.click/assets/videos/elb-envoy-xds-auth-guide/practice.mp4","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/elb-envoy-xds-auth-guide/#video-2","name":"주문 담당이 결제 설정까지 볼 수 있을까? ELB for Envoy와 xDS","description":"「ELB for Envoy → xDS 서버 연결, 인증·인가와 보안 그룹 가이드」 글에 실린 영상입니다.","thumbnailUrl":["https://blog.atomai.click/assets/videos/elb-envoy-xds-auth-guide/explainer.jpg"],"uploadDate":"2026-12-16T10:52:11Z","duration":"PT1M30.1S","contentUrl":"https://blog.atomai.click/assets/videos/elb-envoy-xds-auth-guide/explainer.mp4","inLanguage":"ko"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/elb-envoy-xds-auth-guide/#article","mainEntityOfPage":"https://blog.atomai.click/elb-envoy-xds-auth-guide/","url":"https://blog.atomai.click/elb-envoy-xds-auth-guide/","headline":"ELB for Envoy → xDS 서버 연결, 인증·인가와 보안 그룹 가이드","description":"ELB for Envoy에서 자체 xDS 서버로 연결할 때 프록시별 클라이언트 인증서와 mTLS로 인증하고, SAN과 node.cluster로 인가하며, 보안 그룹의 한계를 라우트 검증으로 보완하는 방법.","datePublished":"2026-11-27","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/elb-envoy-xds-auth-guide.svg","https://blog.atomai.click/assets/videos/elb-envoy-xds-auth-guide/practice.jpg","https://blog.atomai.click/assets/videos/elb-envoy-xds-auth-guide/explainer.jpg"],"keywords":["envoy","elb","xds","mtls"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/elb-envoy-xds-auth-guide/#video-1","name":"ELB for Envoy의 xDS 연결 인증 가이드 | 실습","description":"실습편 · 9분 21초. 장면: 주문팀의 출입증 · 실습 자료 준비 · 첫 연결의 신원 · 설정과 권한 대조 · 정상과 거부 판독 · 기록으로 원인 찾기 · 운영 전 점검 · 인증서 교체 일정 짜기 · 마무리 실습","thumbnailUrl":["https://blog.atomai.click/assets/videos/elb-envoy-xds-auth-guide/practice.jpg"],"uploadDate":"2026-12-16T13:16:03Z","duration":"PT9M20.8S","contentUrl":"https://blog.atomai.click/assets/videos/elb-envoy-xds-auth-guide/practice.mp4","embedUrl":"https://www.youtube-nocookie.com/embed/xS9ccR3xGKU","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/elb-envoy-xds-auth-guide/#video-2","name":"ELB for Envoy의 xDS 연결 인증 가이드 | 개념 설명","description":"주문 담당이 결제 설정까지 볼 수 있을까? ELB for Envoy와 xDS","thumbnailUrl":["https://blog.atomai.click/assets/videos/elb-envoy-xds-auth-guide/explainer.jpg"],"uploadDate":"2026-12-16T10:52:11Z","duration":"PT1M30.1S","contentUrl":"https://blog.atomai.click/assets/videos/elb-envoy-xds-auth-guide/explainer.mp4","embedUrl":"https://www.youtube-nocookie.com/embed/Z8FvQlYctjw","inLanguage":"ko"}]}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <style>
 :root{
@@ -105,36 +105,28 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<video controls playsinline preload="none" poster="../assets/videos/elb-envoy-xds-auth-guide/practice.jpg" aria-label="주문 인증서로 결제 설정까지 받을까? ELB for Envoy xDS 실습">
-<source src="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4" type="video/mp4">
-<source src="../assets/videos/elb-envoy-xds-auth-guide/practice.webm" type="video/webm">
-<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4">실습 영상 열기</a>
-</video>
-<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4">영상 열기</a> · <a href="../assets/videos/elb-envoy-xds-auth-guide/practice.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/xS9ccR3xGKU?playsinline=1&amp;enablejsapi=1" title="ELB for Envoy의 xDS 연결 인증 가이드 | 실습" data-poster="../assets/videos/elb-envoy-xds-auth-guide/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/xS9ccR3xGKU">YouTube에서 보기</a> · <a href="../assets/videos/elb-envoy-xds-auth-guide/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=0" data-second="0"><time>00:00</time>주문팀의 출입증</a>
-<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=44" data-second="44"><time>00:44</time>실습 자료 준비</a>
-<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=104" data-second="104"><time>01:44</time>첫 연결의 신원</a>
-<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=166" data-second="166"><time>02:46</time>설정과 권한 대조</a>
-<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=226" data-second="226"><time>03:46</time>정상과 거부 판독</a>
-<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=288" data-second="288"><time>04:48</time>기록으로 원인 찾기</a>
-<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=349" data-second="349"><time>05:49</time>운영 전 점검</a>
-<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=426" data-second="426"><time>07:06</time>인증서 교체 일정 짜기</a>
-<a href="../assets/videos/elb-envoy-xds-auth-guide/practice.mp4#t=513" data-second="513"><time>08:33</time>마무리 실습</a>
+<a href="https://youtu.be/xS9ccR3xGKU?t=0" data-second="0"><time>00:00</time>주문팀의 출입증</a>
+<a href="https://youtu.be/xS9ccR3xGKU?t=44" data-second="44"><time>00:44</time>실습 자료 준비</a>
+<a href="https://youtu.be/xS9ccR3xGKU?t=104" data-second="104"><time>01:44</time>첫 연결의 신원</a>
+<a href="https://youtu.be/xS9ccR3xGKU?t=166" data-second="166"><time>02:46</time>설정과 권한 대조</a>
+<a href="https://youtu.be/xS9ccR3xGKU?t=226" data-second="226"><time>03:46</time>정상과 거부 판독</a>
+<a href="https://youtu.be/xS9ccR3xGKU?t=288" data-second="288"><time>04:48</time>기록으로 원인 찾기</a>
+<a href="https://youtu.be/xS9ccR3xGKU?t=349" data-second="349"><time>05:49</time>운영 전 점검</a>
+<a href="https://youtu.be/xS9ccR3xGKU?t=426" data-second="426"><time>07:06</time>인증서 교체 일정 짜기</a>
+<a href="https://youtu.be/xS9ccR3xGKU?t=513" data-second="513"><time>08:33</time>마무리 실습</a>
 </nav>
 </details>
 </figure>
 <details class="short-lesson">
 <summary>요약편 보기 · 1분 30초</summary>
 <figure class="video" id="explainer">
-<video controls playsinline preload="none" poster="../assets/videos/elb-envoy-xds-auth-guide/explainer.jpg" aria-label="주문 담당이 결제 설정까지 볼 수 있을까? ELB for Envoy와 xDS" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px">
-<source src="../assets/videos/elb-envoy-xds-auth-guide/explainer.mp4" type="video/mp4">
-<source src="../assets/videos/elb-envoy-xds-auth-guide/explainer.webm" type="video/webm">
-<a href="../assets/videos/elb-envoy-xds-auth-guide/explainer.mp4">영상 열기</a>
-</video>
-<figcaption><a href="../assets/videos/elb-envoy-xds-auth-guide/explainer.mp4">해설 영상 보기</a> · 주문 담당이 결제 설정까지 볼 수 있을까? ELB for Envoy와 xDS · <a href="../assets/videos/elb-envoy-xds-auth-guide/explainer.ko.srt">한국어 자막</a></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/Z8FvQlYctjw?playsinline=1" title="ELB for Envoy의 xDS 연결 인증 가이드 | 개념 설명" data-poster="../assets/videos/elb-envoy-xds-auth-guide/explainer.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><a href="https://youtu.be/Z8FvQlYctjw">YouTube에서 보기</a> · 주문 담당이 결제 설정까지 볼 수 있을까? ELB for Envoy와 xDS · <a href="../assets/videos/elb-envoy-xds-auth-guide/explainer.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/elb-envoy-xds-auth-guide/explainer.mp4">MP4 파일</a></figcaption>
 </figure>
 </details>
 <script defer src="../assets/lesson-player.js"></script>

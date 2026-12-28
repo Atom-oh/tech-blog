@@ -7,7 +7,7 @@
   <title>EKS 노드 로그가 폭증할 때, EBS gp3에서 gp3a로 바꾸면 얼마나 버틸까?</title>
   <meta name="description" content="EKS 노드 디스크를 100 GiB에서 600 GiB로 키울 때 확보하는 대응 시간과 gp3·gp3a의 비용 손익분기점을 계산하고, 기존 볼륨 전환부터 로그 삭제 후 fstrim과 CloudWatch 검증까지 살펴봅니다.">
   <link rel="canonical" href="https://blog.atomai.click/ebs-gp3a-eks-logs/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/ebs-gp3a-eks-logs/#article","mainEntityOfPage":"https://blog.atomai.click/ebs-gp3a-eks-logs/","url":"https://blog.atomai.click/ebs-gp3a-eks-logs/","headline":"EKS 노드 로그가 폭증할 때, EBS gp3에서 gp3a로 바꾸면 얼마나 버틸까?","description":"EKS 노드 디스크를 100 GiB에서 600 GiB로 키울 때 확보하는 대응 시간과 gp3·gp3a의 비용 손익분기점을 계산하고, 기존 볼륨 전환부터 로그 삭제 후 fstrim과 CloudWatch 검증까지 살펴봅니다.","datePublished":"2026-12-14","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/ebs-gp3a-eks-logs.svg","https://blog.atomai.click/assets/videos/ebs-gp3a-eks-logs/practice.jpg"],"keywords":["ebs","eks","ec2","kubernetes"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/ebs-gp3a-eks-logs/#video-1","name":"EKS 로그 폭증에 4시간을 벌려면? EBS gp3a 비용 계산 실습","description":"실습편 · 9분 21초. 장면: 배포 직후의 위기 · 로그가 쌓이는 곳 · 대응 시간 계산 · 한 달 요금 계산 · 요금이 역전되는 선 · 교체 전 점검 · 삭제 뒤 사용량 검증 · 복구 시간으로 용량 정하기 · 현장에서 답 찾기","thumbnailUrl":["https://blog.atomai.click/assets/videos/ebs-gp3a-eks-logs/practice.jpg"],"uploadDate":"2026-12-16T13:16:03Z","duration":"PT9M20.8S","contentUrl":"https://blog.atomai.click/assets/videos/ebs-gp3a-eks-logs/practice.mp4","inLanguage":"ko"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/ebs-gp3a-eks-logs/#article","mainEntityOfPage":"https://blog.atomai.click/ebs-gp3a-eks-logs/","url":"https://blog.atomai.click/ebs-gp3a-eks-logs/","headline":"EKS 노드 로그가 폭증할 때, EBS gp3에서 gp3a로 바꾸면 얼마나 버틸까?","description":"EKS 노드 디스크를 100 GiB에서 600 GiB로 키울 때 확보하는 대응 시간과 gp3·gp3a의 비용 손익분기점을 계산하고, 기존 볼륨 전환부터 로그 삭제 후 fstrim과 CloudWatch 검증까지 살펴봅니다.","datePublished":"2026-12-14","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/ebs-gp3a-eks-logs.svg","https://blog.atomai.click/assets/videos/ebs-gp3a-eks-logs/practice.jpg"],"keywords":["ebs","eks","ec2","kubernetes"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/ebs-gp3a-eks-logs/#video-1","name":"EKS 노드 로그 폭증 대응, EBS gp3에서 gp3a로의 전환 | 실습","description":"실습편 · 9분 21초. 장면: 배포 직후의 위기 · 로그가 쌓이는 곳 · 대응 시간 계산 · 한 달 요금 계산 · 요금이 역전되는 선 · 교체 전 점검 · 삭제 뒤 사용량 검증 · 복구 시간으로 용량 정하기 · 현장에서 답 찾기","thumbnailUrl":["https://blog.atomai.click/assets/videos/ebs-gp3a-eks-logs/practice.jpg"],"uploadDate":"2026-12-16T13:16:03Z","duration":"PT9M20.8S","contentUrl":"https://blog.atomai.click/assets/videos/ebs-gp3a-eks-logs/practice.mp4","embedUrl":"https://www.youtube-nocookie.com/embed/mVnoEWY1NVI","inLanguage":"ko"}]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="EKS 노드 로그가 폭증할 때, EBS gp3에서 gp3a로 바꾸면 얼마나 버틸까?">
   <meta property="og:description" content="EKS 노드 디스크를 100 GiB에서 600 GiB로 키울 때 확보하는 대응 시간과 gp3·gp3a의 비용 손익분기점을 계산하고, 기존 볼륨 전환부터 로그 삭제 후 fstrim과 CloudWatch 검증까지 살펴봅니다.">
@@ -40,24 +40,20 @@
 
 <p><link rel="stylesheet" href="../assets/lesson-player.css"></p>
 <figure class="video" id="practice">
-<video controls playsinline preload="none" poster="../assets/videos/ebs-gp3a-eks-logs/practice.jpg" aria-label="EKS 로그 폭증에 4시간을 벌려면? EBS gp3a 비용 계산 실습">
-<source src="../assets/videos/ebs-gp3a-eks-logs/practice.mp4" type="video/mp4">
-<source src="../assets/videos/ebs-gp3a-eks-logs/practice.webm" type="video/webm">
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4">실습 영상 열기</a>
-</video>
-<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4">영상 열기</a> · <a href="../assets/videos/ebs-gp3a-eks-logs/practice.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/mVnoEWY1NVI?playsinline=1&amp;enablejsapi=1" title="EKS 노드 로그 폭증 대응, EBS gp3에서 gp3a로의 전환 | 실습" data-poster="../assets/videos/ebs-gp3a-eks-logs/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/mVnoEWY1NVI">YouTube에서 보기</a> · <a href="../assets/videos/ebs-gp3a-eks-logs/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=0" data-second="0"><time>00:00</time>배포 직후의 위기</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=43" data-second="43"><time>00:43</time>로그가 쌓이는 곳</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=102" data-second="102"><time>01:42</time>대응 시간 계산</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=163" data-second="163"><time>02:43</time>한 달 요금 계산</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=244" data-second="244"><time>04:04</time>요금이 역전되는 선</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=292" data-second="292"><time>04:52</time>교체 전 점검</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=350" data-second="350"><time>05:50</time>삭제 뒤 사용량 검증</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=427" data-second="427"><time>07:07</time>복구 시간으로 용량 정하기</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=510" data-second="510"><time>08:30</time>현장에서 답 찾기</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=0" data-second="0"><time>00:00</time>배포 직후의 위기</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=43" data-second="43"><time>00:43</time>로그가 쌓이는 곳</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=102" data-second="102"><time>01:42</time>대응 시간 계산</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=163" data-second="163"><time>02:43</time>한 달 요금 계산</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=244" data-second="244"><time>04:04</time>요금이 역전되는 선</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=292" data-second="292"><time>04:52</time>교체 전 점검</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=350" data-second="350"><time>05:50</time>삭제 뒤 사용량 검증</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=427" data-second="427"><time>07:07</time>복구 시간으로 용량 정하기</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=510" data-second="510"><time>08:30</time>현장에서 답 찾기</a>
 </nav>
 </details>
 </figure>
@@ -350,12 +346,6 @@ systemctl list-timers --all fstrim.timer
   addEventListener('storage', function (e) { if (e.key === 'color-scheme') apply(e.newValue); });
 })();
 </script>
-<script>
-document.querySelectorAll('video').forEach(function (v) {
-  v.addEventListener('play', function () {
-    document.querySelectorAll('video').forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
-  });
-});
-</script>
+
 </body>
 </html>

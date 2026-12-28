@@ -3,10 +3,12 @@
   scroll-margin-top: 1rem;
   color: var(--text, var(--fg));
 }
-#practice video {
+#practice iframe, .short-lesson iframe {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16/9;
+  border: 0;
   border-radius: .6rem;
   background: #091f32;
 }
