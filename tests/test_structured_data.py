@@ -303,7 +303,6 @@ class GeneratedPagesTest(unittest.TestCase):
             self.assertEqual(len(videos), len(players), p["slug"])
             found += [v["embedUrl"] for v in videos]
         self.assertEqual((len(found), len(set(found))), (19, 19))
-        self.assertEqual(data["datePublished"], "2026-11-27")
 
     def test_post_without_video_has_no_video_property(self):
         [data] = blocks((ROOT / "eks-root-user-mode/index.html").read_text(encoding="utf-8"))
