@@ -11,25 +11,21 @@ tags: eks, ebs, opensearch, clickhouse, mysql, postgresql
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<video controls playsinline preload="none" poster="../assets/videos/eks-statefulset-gp3a/practice.jpg" aria-label="하루만 더 쓰는 디스크, 얼마나 아낄까? EKS gp3a 요금 계산 실습">
-<source src="../assets/videos/eks-statefulset-gp3a/practice.mp4" type="video/mp4">
-<source src="../assets/videos/eks-statefulset-gp3a/practice.webm" type="video/webm">
-<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4">실습 영상 열기</a>
-</video>
-<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/eks-statefulset-gp3a/practice.mp4">영상 열기</a> · <a href="../assets/videos/eks-statefulset-gp3a/practice.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/szscPzr_nLk?playsinline=1&amp;enablejsapi=1" title="EKS StatefulSet의 EBS 비용과 gp3a 절감액 계산 | 실습" data-poster="../assets/videos/eks-statefulset-gp3a/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/szscPzr_nLk">YouTube에서 보기</a> · <a href="../assets/videos/eks-statefulset-gp3a/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/eks-statefulset-gp3a/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=0" data-second="0"><time>00:00</time>하루만 필요한 공간</a>
-<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=42" data-second="42"><time>00:42</time>계산기 준비하기</a>
-<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=104" data-second="104"><time>01:44</time>저장료와 성능료</a>
-<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=165" data-second="165"><time>02:45</time>하루치 요금 계산</a>
-<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=224" data-second="224"><time>03:44</time>할당량 바꿔 보기</a>
-<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=287" data-second="287"><time>04:47</time>내 볼륨 찾아보기</a>
-<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=345" data-second="345"><time>05:45</time>삭제와 요금의 시차</a>
-<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=403" data-second="403"><time>06:43</time>새 볼륨 설정 읽기</a>
-<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=463" data-second="463"><time>07:43</time>성능을 높인 달의 견적</a>
-<a href="../assets/videos/eks-statefulset-gp3a/practice.mp4#t=515" data-second="515"><time>08:35</time>정리와 마지막 문제</a>
+<a href="https://youtu.be/szscPzr_nLk?t=0" data-second="0"><time>00:00</time>하루만 필요한 공간</a>
+<a href="https://youtu.be/szscPzr_nLk?t=42" data-second="42"><time>00:42</time>계산기 준비하기</a>
+<a href="https://youtu.be/szscPzr_nLk?t=104" data-second="104"><time>01:44</time>저장료와 성능료</a>
+<a href="https://youtu.be/szscPzr_nLk?t=165" data-second="165"><time>02:45</time>하루치 요금 계산</a>
+<a href="https://youtu.be/szscPzr_nLk?t=224" data-second="224"><time>03:44</time>할당량 바꿔 보기</a>
+<a href="https://youtu.be/szscPzr_nLk?t=287" data-second="287"><time>04:47</time>내 볼륨 찾아보기</a>
+<a href="https://youtu.be/szscPzr_nLk?t=345" data-second="345"><time>05:45</time>삭제와 요금의 시차</a>
+<a href="https://youtu.be/szscPzr_nLk?t=403" data-second="403"><time>06:43</time>새 볼륨 설정 읽기</a>
+<a href="https://youtu.be/szscPzr_nLk?t=463" data-second="463"><time>07:43</time>성능을 높인 달의 견적</a>
+<a href="https://youtu.be/szscPzr_nLk?t=515" data-second="515"><time>08:35</time>정리와 마지막 문제</a>
 </nav>
 </details>
 </figure>

@@ -6,6 +6,9 @@ Usage: python3 video_metadata.py [--ref origin/main]
 - uploadDate: committer date of the first commit on the published branch (first-parent history of
   --ref) that added the MP4. For a PR merged on GitHub this is the merge time; for a commit pushed
   straight to main it is the local commit time, which can be slightly earlier than the push.
+YouTube entries (keys "https://youtu.be/<id>") are kept as long as a post embeds that video. They are not
+measured here: record the ffprobe duration of the uploaded MP4 (the IFrame Player API's getDuration() on the
+embedded video should agree within a second) and the date that same content was first published.
 Existing uploadDate values are kept. A video not yet on the published branch is left out; rerun this
 after it is merged, then rebuild with build.py.
 """
@@ -52,6 +55,13 @@ def main() -> None:
         # Measure every local MP4 that build.post_videos would consider.
         for block in build.re.findall(r"<figure\b[^>]*>.*?</figure>", p["body"], build.re.S):
             fig = build._VideoFigure(block)
+            embed = fig.iframe and build.YOUTUBE_EMBED.match(fig.iframe.get("src") or "")
+            if embed and "data-poster" in fig.iframe:
+                key = f"https://youtu.be/{embed.group(1)}"
+                if key in old:
+                    entries[key] = old[key]
+                else:
+                    print(f"skip {key}: add its measured duration and uploadDate by hand", file=sys.stderr)
             if fig.video is None:
                 continue
             for src, kind in fig.sources:
