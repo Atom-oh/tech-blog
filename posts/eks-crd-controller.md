@@ -7,7 +7,7 @@ description: "Spot 회수 정책을 CRD로 선언하고, 회수 처리를 절반
 tags: kubernetes, eks, crd, controller, karpenter, spot
 ---
 
-# 재시작해도 하던 일을 잇는 CRD와 controller
+# 재시작해도 하던 일을 잇는 CRD와 Controller
 
 <p class="lead">Kubernetes에는 Deployment와 Service가 처음부터 들어 있습니다. 없는 개념은 CRD로 새로 만들 수 있습니다. "이 앱의 Pod는 Spot 회수 때 이렇게 옮긴다" 같은 정책도 리소스가 됩니다. 그런데 정책을 <strong>적어 두는 것</strong>과 정책대로 <strong>끝까지 일하는 것</strong>은 다릅니다. 일을 절반 했을 때 Controller가 죽으면 새로 뜬 Controller는 어디서부터 이어야 할까요? <a href="../eks-all-spot-stability/">1편</a>에서 Spot 회수를 처리한 Controller를 예로 만들고, 도중에 강제로 죽여 봤습니다.</p>
 
@@ -19,7 +19,7 @@ tags: kubernetes, eks, crd, controller, karpenter, spot
 
 1. [예시: 절반만 옮긴 채 죽은 Controller](#case)
 2. [CRD: 정책을 리소스로 만들기](#crd)
-3. [controller: 바뀐 것이 아니라 지금 모습을 보기](#controller)
+3. [Controller: 바뀐 것이 아니라 지금 모습을 보기](#controller)
 4. [status: 행동하기 전에 적기](#status)
 5. [시험: 도중에 죽이기](#test)
 6. [결과](#result)
@@ -48,7 +48,7 @@ tags: kubernetes, eks, crd, controller, karpenter, spot
 
 CRD(CustomResourceDefinition)는 API 서버에 새 리소스 종류를 등록하는 리소스입니다. 등록하면 `kubectl get`, RBAC, watch가 Deployment와 똑같이 동작합니다. [Kubernetes: Custom Resources](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)
 
-[1편](../eks-all-spot-stability/)의 Controller에는 CRD가 없었습니다. 대상 앱은 코드의 라벨에, 종료 대기 시간은 환경 변수에, 임시 Pod의 용량 종류는 임시 Deployment의 매니페스트에 흩어져 있었습니다. 이번에는 정책 하나로 모았습니다.
+[1편](../eks-all-spot-stability/)의 Controller에는 CRD가 없었습니다. 대상 앱은 코드의 라벨에, 종료 대기 시간은 환경 변수에, 임시 Pod의 capacity type은 임시 Deployment의 manifest에 흩어져 있었습니다. 이번에는 정책 하나로 모았습니다.
 
 리소스는 보통 둘로 나뉩니다. `spec`에는 사람이 원하는 것을 적고, `status`에는 controller가 지금 상황을 적습니다. 사람이 쓰는 정책은 `spec`뿐입니다.
 
@@ -84,9 +84,9 @@ The ReclaimPolicy "try" is invalid: spec: Invalid value: preStopSeconds + longes
 must stay below the 120 seconds that a Spot notice gives
 ```
 
-없는 용량 종류, 빈 대상 목록, 숫자 자리에 넣은 글자도 같은 방식으로 거절됐습니다. 이 규칙은 Go 타입의 주석에 적고, `controller-gen`으로 CRD YAML을 만듭니다. [Kubernetes: CRD 검증 규칙](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)
+없는 capacity type, 빈 대상 목록, 숫자 자리에 넣은 글자도 같은 방식으로 거절됐습니다. 이 규칙은 Go 타입의 주석에 적고, `controller-gen`으로 CRD YAML을 만듭니다. [Kubernetes: CRD 검증 규칙](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation-rules)
 
-<h2 id="controller">3. controller: 바뀐 것이 아니라 지금 모습을 보기</h2>
+<h2 id="controller">3. Controller: 바뀐 것이 아니라 지금 모습을 보기</h2>
 
 CRD만 등록하면 정책은 저장될 뿐 아무 일도 일어나지 않습니다. 일은 controller가 합니다. controller는 원하는 모습과 지금 모습을 비교해 차이를 줄이는 반복문입니다. [Kubernetes: Controllers](https://kubernetes.io/docs/concepts/architecture/controller/)
 
@@ -167,12 +167,12 @@ fare   True     reclaim-policy-worker   6           3       True
 - **환경은 로컬 kind(컴퓨터의 Docker 안에 Kubernetes 클러스터를 만드는 도구, Kubernetes 1.37)입니다.** 이름이 같지만 YAML의 `kind:`와는 관계가 없습니다. 이 글의 질문은 Controller와 API 서버 사이의 일이라 AWS가 필요 없습니다. AWS 비용은 $0입니다. 대신 Node가 실제로 회수되지는 않습니다.
 - 통지는 EC2가 보내는 이벤트와 같은 모양의 메시지를 SQS 호환 서버(moto)에 넣어 만듭니다.
 - Pod는 9개, 회수될 Node에 6개입니다. 부하는 초당 700건이고 Pod 하나가 최대 100건을 받습니다. 6개만 남으면 모자랍니다.
-- 처음에는 임시 Pod 3개의 자리만 있습니다. 두 번째 Node는 통지 30초 뒤에 엽니다. **그 전에 4개 이상 떠나면 초과 eviction입니다.**
+- 처음에는 임시 Pod 3개의 자리만 있습니다. 두 번째 Node는 통지 30초 뒤에 엽니다. **그 전에 4개 이상 떠나면 정책보다 더 내보낸 것입니다.**
 - 두 Controller 모두 2개를 띄우고, 그중 leader 하나만 일합니다.
 - 첫 3개가 떠나고 2초 뒤에 Controller 프로세스를 `SIGKILL`로 죽입니다.
 - 판정은 Controller의 로그가 아니라, 따로 도는 관찰자가 API 서버에서 받은 Pod 이벤트로 합니다.
 
-P의 합격 조건은 모든 회차에서 초과 eviction 0개, 120초 안에 6개 모두 종료 시작, 180초 안에 PDB, 임시 Pod, NodePool이 원래대로 돌아오는 것입니다. G에는 합격 기준을 두지 않고 결과만 적습니다. 본 시험의 첫 G 회차 뒤에 P가 PDB를 직접 소유하게 고치고 처음부터 다시 쟀습니다. 측정 결과 때문에 바꾼 것은 아니고, 이유는 기준 문서의 변경 기록에 있습니다. 본 시험 전에 돌린 연습 회차는 결과에 넣지 않았습니다.
+P의 합격 조건은 모든 회차에서 더 내보낸 Pod 0개, 120초 안에 6개 모두 종료 시작, 180초 안에 PDB, 임시 Pod, NodePool이 원래대로 돌아오는 것입니다. G에는 합격 기준을 두지 않고 결과만 적습니다. 본 시험의 첫 G 회차 뒤에 P가 PDB를 직접 소유하게 고치고 처음부터 다시 쟀습니다. 측정 결과 때문에 바꾼 것은 아니고, 이유는 기준 문서의 변경 기록에 있습니다. 본 시험 전에 돌린 연습 회차는 결과에 넣지 않았습니다.
 
 <h2 id="result">6. 결과</h2>
 
@@ -186,7 +186,7 @@ P의 합격 조건은 모든 회차에서 초과 eviction 0개, 120초 안에 6�
   <figcaption>leader를 죽인 시험의 첫 회차입니다. 옮긴 수를 잊은 Controller는 Pod를 6개까지 줄였습니다. G는 세 번째 Pod가 10초 늦게 떠나 죽인 시각도 늦습니다. <a href="../assets/eks-crd-controller-restart.svg">데스크톱 그림 확대</a> · <a href="../assets/eks-crd-controller-restart-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-모든 회차의 값이 같아서 한 번씩만 적습니다. 앞이 초과 eviction, 뒤가 가장 적었던 Ready Pod 수입니다.
+모든 회차의 값이 같아서 한 번씩만 적습니다. 앞이 더 내보낸 Pod 수, 뒤가 가장 적었던 Ready Pod 수입니다.
 
 | 시험 | G | P |
 |---|---:|---:|
@@ -205,7 +205,7 @@ P의 합격 조건은 모든 회차에서 초과 eviction 0개, 120초 안에 6�
 - **꺼져 있을 때 통지:** 통지는 Queue에 남아 있고, 켜진 뒤에 지금 모습을 읽으므로 놓친 이벤트가 문제가 되지 않습니다. SQS 메시지는 Node에 표시한 뒤에 지웁니다.
 - **정책 삭제:** finalizer 때문에 정책은 회수가 끝날 때까지 남고, NodePool을 되돌린 뒤에 사라집니다. 임시 Deployment는 회수가 끝나면 Controller가 지우고, PDB는 정책이 사라질 때 `ownerReferences`를 따라 지워집니다.
 
-### 초과 eviction은 요청 실패로 이어지나
+### Pod를 더 내보내면 요청이 실패하나
 
 본 시험만으로는 답할 수 없었습니다. G를 죽인 8회의 실패는 새 자리가 열리기 전이 0~1,468건, 뒤가 441~9,873건으로 대부분 **뒤**에 났습니다. Ready Pod가 9개로 돌아온 다음이라 Pod 수로는 설명되지 않습니다(추가 시험에서 본 원인은 7장). 떠나는 Pod도 `preStop` 10초 동안은 이미 맺은 연결의 요청을 처리하고, 새 자리가 30초에 열려서 용량이 모자란 시간도 짧았습니다.
 
@@ -213,7 +213,7 @@ P의 합격 조건은 모든 회차에서 초과 eviction 0개, 120초 안에 6�
 
 | 60초에 엶(회차별) | G | P |
 |---|---:|---:|
-| 초과 eviction(개) | 3<br>3<br>3 | 3<br>3<br>3 |
+| 더 내보낸 Pod(개) | 3<br>3<br>3 | 3<br>3<br>3 |
 | 가장 적은 Ready Pod(개) | 6<br>6<br>6 | 6<br>6<br>6 |
 | 새 자리가 열리기 전의 실패(건) | 3,122<br>4,005<br>2,507 | 0<br>0<br>0 |
 | 통지 후 40~54초의 실패율 | 17.0%<br>18.8%<br>15.1% | 0.0%<br>0.0%<br>0.0% |
@@ -229,11 +229,11 @@ G는 통지 후 40~54초에 Pod가 6개였습니다. 6개는 초당 600건까지
 
 **한 필드를 둘이 고치지 않게 했습니다.** 처음에는 PDB를 미리 만들어 두고 Controller가 값만 바꿨습니다. 이러면 원래 값을 어딘가에 저장해야 하고, PDB를 배포한 도구가 값을 되돌릴 수도 있습니다. 정책에 `maxUnavailable`을 적고 PDB는 Controller만 만들고 고치게 바꾸자, 원래 값은 정책에서 언제든 다시 계산할 수 있게 됐습니다. 저장할 상태도 하나 줄었습니다.
 
-**복제한 라벨 때문에 임시 Pod가 지워졌습니다.** 이 글의 시험을 마친 뒤, 같은 Controller를 [kro로 만든 Deployment와 함께 EKS에서](../eks-kro-zonal-rollout/#traps) 쓰다가 찾은 결함입니다. Controller는 임시 Deployment를 만들 때 원래 Deployment의 라벨을 **모두** 복사했습니다. 그 안에는 kro가 "내가 만든 묶음의 일부"라고 붙인 라벨도 있었습니다. kro는 replica를 자기 목록에 없는 리소스로 보고 만들자마자 지웠고, Controller는 다시 만들기를 되풀이했습니다. EKS에서 회수를 12번 더 해 보니 요청 실패로도 이어졌습니다. 대신할 Pod가 없는 채로 마감인 55초가 되면 Controller가 남은 Pod를 한꺼번에 내보내고, 남은 Pod가 넘쳐 503을 냈습니다. 고치기 전에는 정한 조건에 맞은 3회 모두 실패가 났고(248~1,032건) 고친 뒤 3회는 0건이었습니다([5편 7장](../eks-kro-zonal-rollout/#cause)). 어느 앱의 Pod인지 고르는 데 쓰는 라벨만 복사하게 고쳤습니다. 이 글의 kind 시험에는 kro가 없었고 원래 Deployment에도 그런 라벨이 없어 측정값은 그대로입니다. 그래도 새 Controller의 시험 6종을 고친 코드로 한 번씩 다시 돌렸고, 모두 초과 eviction 0개에 Ready Pod 9개 이상으로 합격했습니다. 추가 시험은 다시 돌리지 않았습니다. 다른 도구가 만든 리소스를 본떠 새 리소스를 만든다면, 라벨은 통째로 복사하지 말고 필요한 것만 고르세요.
+**복제한 라벨 때문에 임시 Pod가 지워졌습니다.** 이 글의 시험을 마친 뒤, 같은 Controller를 [kro로 만든 Deployment와 함께 EKS에서](../eks-kro-zonal-rollout/#traps) 쓰다가 찾은 결함입니다. Controller는 임시 Deployment를 만들 때 원래 Deployment의 라벨을 **모두** 복사했습니다. 그 안에는 kro가 "내가 만든 묶음의 일부"라고 붙인 라벨도 있었습니다. kro는 이 임시 Deployment를 자기 목록에 없는 리소스로 보고 만들자마자 지웠고, Controller는 다시 만들기를 되풀이했습니다. EKS에서 회수를 12번 더 해 보니 요청 실패로도 이어졌습니다. 대신할 Pod가 없는 채로 마감인 55초가 되면 Controller가 남은 Pod를 한꺼번에 내보내고, 남은 Pod가 넘쳐 503을 냈습니다. 고치기 전에는 정한 조건에 맞은 3회 모두 실패가 났고(248~1,032건) 고친 뒤 3회는 0건이었습니다([5편 7장](../eks-kro-zonal-rollout/#cause)). 어느 앱의 Pod인지 고르는 데 쓰는 라벨만 복사하게 고쳤습니다. 이 글의 kind 시험에는 kro가 없었고 원래 Deployment에도 그런 라벨이 없어 측정값은 그대로입니다. 그래도 새 Controller의 시험 6종을 고친 코드로 한 번씩 다시 돌렸고, 모두 더 내보낸 Pod 0개에 Ready Pod 9개 이상으로 합격했습니다. 추가 시험은 다시 돌리지 않았습니다. 다른 도구가 만든 리소스를 본떠 새 리소스를 만든다면, 라벨은 통째로 복사하지 말고 필요한 것만 고르세요.
 
 **leader가 갑자기 죽으면 바로 이어받지 못합니다.** 두 Controller 모두 2개를 띄우고 Lease를 가진 하나만 일합니다. [Kubernetes: Leases](https://kubernetes.io/docs/concepts/architecture/leases/) Lease 기간은 둘 다 8초로 같지만 이어받는 데 G는 0.29~1.14초, P는 7.5~10.25초가 걸렸습니다(추가 시험 포함). G는 Lease에 Pod 이름을 적으므로, 같은 Pod에서 되살아난 프로세스가 자기 Lease를 바로 다시 씁니다. controller-runtime으로 만든 P는 프로세스마다 새 이름을 쓰므로 Lease가 만료되기를 기다립니다. G가 빨리 이어받은 것은 장점이 아니었습니다. 잘못된 판단을 더 빨리 했을 뿐입니다. P의 몇 초는 이 정책의 마감인 55초 안에서 감당할 수 있었습니다.
 
-**Pod가 준비됐다고 요청이 가지는 않습니다.** 추가 시험에서 Pod마다 처리 중인 요청 수를 1초마다 적었습니다. G의 3회 모두 새 자리가 열린 뒤 Ready Pod는 9개가 됐는데 **3개만 요청을 받고 새 Pod 6개는 하나도 받지 못했습니다.** load generator는 HTTP 연결을 계속 재사용하고, 기본 Service는 연결을 **맺을 때만** 대상을 고릅니다. 그래서 Pod 수를 회복한 뒤에도 측정이 끝날 때까지 실패가 이어졌습니다. 같은 조건의 P는 3회 모두 새 Pod도 요청을 받았고 실패가 없었습니다. [2편](../eks-locality-network-cost/#skew)의 kube-proxy 경로에서도 늘어난 Pod가 요청을 받지 못했습니다. [3편](../eks-scaling-signals/#reader)에서 새로 늘린 Aurora reader도 이미 맺은 연결을 계속 쓰는 클라이언트에게서는 조회를 한 건도 받지 못했습니다. 추가 시험에서 왜 G만 쏠림이 굳었는지는 재지 않았습니다. 재시작 없는 P의 1회차에서 정리 뒤에 실패가 이어진 것도 같은 모양이지만, 그 회차에는 Pod별 기록이 없어 같은 원인이라고 확정하지 못합니다. [1편](../eks-all-spot-stability/)의 예매 앱은 Istio가 요청마다 대상을 고르는 구성이라 조건이 다릅니다. 메시 없이 연결을 오래 유지하는 클라이언트를 쓴다면 연결 수명을 제한해야 합니다.
+**Pod가 준비됐다고 요청이 가지는 않습니다.** 추가 시험에서 Pod마다 처리 중인 요청 수를 1초마다 적었습니다. G의 3회 모두 새 자리가 열린 뒤 Ready Pod는 9개가 됐는데 **3개만 요청을 받고 새 Pod 6개는 하나도 받지 못했습니다.** load generator는 HTTP 연결을 계속 재사용하고, 기본 Service는 연결을 **맺을 때만** 대상을 고릅니다. 그래서 Pod 수를 회복한 뒤에도 측정이 끝날 때까지 실패가 이어졌습니다. 같은 조건의 P는 3회 모두 새 Pod도 요청을 받았고 실패가 없었습니다. [2편](../eks-locality-network-cost/#skew)의 kube-proxy 경로에서도 늘어난 Pod가 요청을 받지 못했습니다. [3편](../eks-scaling-signals/#reader)에서 새로 늘린 Aurora reader도 이미 맺은 연결을 계속 쓰는 클라이언트에게서는 조회를 한 건도 받지 못했습니다. 추가 시험에서 왜 G만 쏠림이 굳었는지는 재지 않았습니다. 재시작 없는 P의 1회차에서 정리 뒤에 실패가 이어진 것도 같은 모양이지만, 그 회차에는 Pod별 기록이 없어 같은 원인이라고 확정하지 못합니다. [1편](../eks-all-spot-stability/)의 예매 앱은 Istio가 요청마다 대상을 고르는 구성이라 조건이 다릅니다. mesh 없이 연결을 오래 유지하는 클라이언트를 쓴다면 연결 수명을 제한해야 합니다.
 
 <h2 id="when">8. CRD와 controller가 필요한 때</h2>
 
@@ -290,4 +290,4 @@ python3 run.py more         # 추가 시험 6회
 - [Amazon EC2: Spot 인스턴스 중단 통지](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html)
 - [1편: 앱 전체를 Spot으로 운영하는 EKS의 안정성](../eks-all-spot-stability/)
 - [2편: EKS 같은 AZ 라우팅의 비용 절감과 대가](../eks-locality-network-cost/)
-- [3편: EKS scale-out 신호와 병목: CPU, DB 연결, 검색 Node](../eks-scaling-signals/)
+- [3편: EKS scale-out 신호와 병목: CPU, DB 연결, search Node](../eks-scaling-signals/)

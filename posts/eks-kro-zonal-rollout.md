@@ -11,7 +11,7 @@ tags: kubernetes, eks, kro, canary, argo-rollouts, karpenter, spot
 
 <p class="lead">서비스 2개를 Availability Zone(AZ) 3개에 나눠 띄우면 Deployment가 6개입니다. 새 버전을 낼 때마다 여섯 곳을 고치고, 한 AZ를 올린 뒤 괜찮은지 보고, 다음 AZ로 넘어가야 할까요? 이 글에서는 앱 전체를 리소스 <strong>하나</strong>로 묶고, 버전 <strong>한 줄</strong>만 바꾸면 안에서 canary(새 버전을 조금만 띄워 먼저 시험하는 Pod)를 거쳐 AZ를 하나씩 올리게 만들었습니다. 나쁜 버전을 넣어 되돌아오는지도 확인했습니다.</p>
 
-<div class="callout"><strong>먼저 결론</strong>앱 전체가 리소스 하나로 배포됐습니다. 서울의 EKS에서 버전 한 줄을 바꾸자 <strong>3회 모두 canary → AZ a → b → c 순서로 올라갔고 실패한 요청은 0건</strong>이었습니다. 요청의 20%가 실패하는 버전은 6회 모두 되돌려졌습니다. canary에서 걸리면 약 30초, AZ a까지 올라간 뒤 걸리면 약 2분이고, 그사이 회차마다 73~228건이 실패했습니다. 배포 중에 Spot Node 3대를 회수하고 직접 만든 Controller 두 개를 죽여도 4회 모두 이어서 끝났습니다. 실패는 결함이 있던 첫 회차의 139건(0.083%)뿐이고, 결함을 고친 뒤 3회는 0건입니다. 회수를 12번 더 해서 찾은 원인은 <strong>Controller가 임시 Deployment에 kro의 라벨까지 복사한 것</strong>이었습니다(<a href="#cause">주의할 점</a>). <a href="../eks-all-spot-stability/">1편</a> 저장소의 원안은 로컬 시험(kind)에서 <strong>매니페스트를 통째로 바꿔 넣으면 세 AZ가 한꺼번에 바뀌었고, 배포를 맡은 Job이 죽으면 절반에서 멈췄습니다.</strong></div>
+<div class="callout"><strong>먼저 결론</strong>앱 전체가 리소스 하나로 배포됐습니다. 서울의 EKS에서 버전 한 줄을 바꾸자 <strong>3회 모두 canary → AZ a → b → c 순서로 올라갔고 실패한 요청은 0건</strong>이었습니다. 요청의 20%가 실패하는 버전은 6회 모두 되돌려졌습니다. canary에서 걸리면 약 30초, AZ a까지 올라간 뒤 걸리면 약 2분이고, 그사이 회차마다 73~228건이 실패했습니다. 배포 중에 Spot Node 3대를 회수하고 직접 만든 Controller 두 개를 죽여도 4회 모두 이어서 끝났습니다. 실패는 결함이 있던 첫 회차의 139건(0.083%)뿐이고, 결함을 고친 뒤 3회는 0건입니다. 회수를 12번 더 해서 찾은 원인은 <strong>Controller가 임시 Deployment에 kro의 라벨까지 복사한 것</strong>이었습니다(<a href="#cause">주의할 점</a>). <a href="../eks-all-spot-stability/">1편</a> 저장소의 원안은 로컬 시험(kind)에서 <strong>manifest를 통째로 바꿔 넣으면 세 AZ가 한꺼번에 바뀌었고, 배포를 맡은 Job이 죽으면 절반에서 멈췄습니다.</strong></div>
 
 <nav class="toc" markdown="1">
 
@@ -23,7 +23,7 @@ tags: kubernetes, eks, kro, canary, argo-rollouts, karpenter, spot
 4. [상태: AZ별 버전을 적는 자리](#state)
 5. [시험 방법](#test)
 6. [결과 1: 도중에 죽이고, 다시 넣고, 지우기](#kind)
-7. [결과 2: 실제 Spot과 메시 위의 배포](#eks)
+7. [결과 2: 실제 Spot과 mesh 위의 배포](#eks)
 8. [만들면서 걸린 것](#traps)
 9. [이렇게 묶어야 하는 때](#when)
 10. [불리한 결과와 재지 않은 것](#limits)
@@ -32,13 +32,13 @@ tags: kubernetes, eks, kro, canary, argo-rollouts, karpenter, spot
 
 </nav>
 
-이 글은 [1편](../eks-all-spot-stability/)의 예매 앱을 이어받습니다. 조회와 예매 두 서비스를 AZ마다 따로 두고 전부 Spot에 올린 구성입니다. [2편](../eks-locality-network-cost/)에서 비용과 대가를 잰 같은 AZ 라우팅과 AZ별 scale-out, [4편](../eks-crd-controller/)에서 만든 회수 정책도 묶음에 들어갑니다. kro의 설치와 권한, managed kro의 수명주기는 [managed kro를 다룬 글](../eks-capabilities-kro/)에서 다뤘으므로 여기서는 반복하지 않습니다. 이 글의 시험은 모두 클러스터에 **직접 설치한 kro 0.10.0**으로 했습니다.
+이 글은 [1편](../eks-all-spot-stability/)의 예매 앱을 이어받습니다. 조회와 예매 두 서비스를 AZ마다 따로 두고 전부 Spot에 올린 구성입니다. [2편](../eks-locality-network-cost/)에서 비용과 대가를 잰 같은 AZ 라우팅과 AZ별 scale-out, [4편](../eks-crd-controller/)에서 만든 회수 정책도 묶음에 들어갑니다. kro의 설치와 권한, managed kro의 수명주기는 [관리형 kro를 다룬 글](../eks-capabilities-kro/)에서 다뤘으므로 여기서는 반복하지 않습니다. 이 글의 시험은 모두 클러스터에 **직접 설치한 kro 0.10.0**으로 했습니다.
 
 <h2 id="case">1. 예시: 버전 하나를 바꾸려고 고치는 여섯 곳</h2>
 
 [1편](../eks-all-spot-stability/)은 AZ 하나가 끊겨도 나머지가 버티도록 Deployment를 AZ마다 나눴습니다. 나눈 덕분에 새 버전도 AZ 하나씩 올릴 수 있습니다. 나쁜 버전이 나가도 AZ 하나에서 멈출 수 있으니 좋은 구조입니다.
 
-대신 손이 갑니다. [1편](../eks-all-spot-stability/)의 매니페스트에는 같은 버전이 서비스 2개 × AZ 3개, 여섯 번 적혀 있습니다. 배포하는 사람은 이렇게 움직여야 합니다.
+대신 손이 갑니다. [1편](../eks-all-spot-stability/)의 manifest에는 같은 버전이 서비스 2개 × AZ 3개, 여섯 번 적혀 있습니다. 배포하는 사람은 이렇게 움직여야 합니다.
 
 1. canary Pod를 새 버전으로 띄우고 오류를 봅니다.
 2. AZ a의 조회와 예매를 고치고, Pod가 다 바뀔 때까지 기다린 뒤 또 오류를 봅니다.
@@ -54,7 +54,7 @@ kubectl patch spotapp fare -n fare --type=merge -p '{"spec":{"version":"v2"}}'
 
 <h2 id="bundle">2. 묶음: 리소스 하나에 넣은 것과 뺀 것</h2>
 
-[kro](https://kro.run/docs/concepts/rgd/overview)는 여러 리소스를 묶어 새 API 하나로 만드는 도구입니다. 묶는 방법을 `ResourceGraphDefinition`(RGD)에 적으면, kro가 CRD를 만들고 그 CRD로 만든 리소스를 하위 리소스들로 펼칩니다. 이 글에서 만든 API의 이름은 `SpotApp`입니다. 앱을 배포하는 사람이 쓰는 매니페스트는 이것이 전부입니다.
+[kro](https://kro.run/docs/concepts/rgd/overview)는 여러 리소스를 묶어 새 API 하나로 만드는 도구입니다. 묶는 방법을 `ResourceGraphDefinition`(RGD)에 적으면, kro가 CRD를 만들고 그 CRD로 만든 리소스를 하위 리소스들로 펼칩니다. 이 글에서 만든 API의 이름은 `SpotApp`입니다. 앱을 배포하는 사람이 쓰는 manifest는 이것이 전부입니다.
 
 ```yaml
 apiVersion: demo.lab/v1alpha1
@@ -127,7 +127,7 @@ Spot 회수가 진행 중이면(`ReclaimPolicy`의 상태로 압니다) 다음 A
 [1편](../eks-all-spot-stability/)의 저장소에는 재지 않은 원안이 하나 있었습니다. canary의 마지막 단계로 도는 Job이 앱 리소스의 `spec.rollout.versions`를 AZ마다 고치는 방식입니다. 코드를 읽어 보니 두 가지가 걸렸습니다.
 
 - **Job이 도중에 죽으면** 남은 AZ를 올리거나 되돌릴 주체가 없습니다. 되돌리는 코드도 그 Job 안에 있습니다.
-- **AZ별 버전이 `spec`에 있습니다.** `spec`은 사람이 적는 곳이라, 매니페스트를 통째로 바꿔 넣으면 도구가 적어 둔 값이 지워집니다.
+- **AZ별 버전이 `spec`에 있습니다.** `spec`은 사람이 적는 곳이라, manifest를 통째로 바꿔 넣으면 도구가 적어 둔 값이 지워집니다.
 
 수정안은 이 값을 `ZoneRollout`의 `status`로 옮긴 것입니다. [4편](../eks-crd-controller/#status)에서 확인한 "행동하기 전에 status에 적기"와 같은 원리입니다.
 
@@ -137,7 +137,7 @@ Spot 회수가 진행 중이면(`ReclaimPolicy`의 상태로 압니다) 다음 A
 | 한 단계씩 옮기는 주체 | canary 뒤에 한 번 도는 Job | 계속 떠 있는 Controller 2개(하나가 leader) |
 | 도중에 죽으면 | 이어받을 주체 없음 | 다음 leader가 `status`를 읽고 이어감 |
 
-짐작만으로 고치지 않고 두 설계에 같은 장애를 넣어 봤습니다. 조건이 똑같지는 않습니다. 원안의 canary 판정은 Istio(Pod 사이의 요청을 나르고 재는 서비스 메시)의 metric을 쓰는데 kind에는 Istio가 없어 항상 통과하는 것으로 바꿨고, AZ마다 지켜보는 시간도 원안은 기본값 45초, 수정안은 15초입니다. 그래서 걸린 시간은 비교하지 않고 **어떤 순서로 바뀌고 어떤 상태로 끝나는지**만 비교합니다.
+짐작만으로 고치지 않고 두 설계에 같은 장애를 넣어 봤습니다. 조건이 똑같지는 않습니다. 원안의 canary 판정은 Istio(Pod 사이의 요청을 나르고 재는 service mesh)의 metric을 쓰는데 kind에는 Istio가 없어 항상 통과하는 것으로 바꿨고, AZ마다 지켜보는 시간도 원안은 기본값 45초, 수정안은 15초입니다. 그래서 걸린 시간은 비교하지 않고 **어떤 순서로 바뀌고 어떤 상태로 끝나는지**만 비교합니다.
 
 <h2 id="test">5. 시험 방법</h2>
 
@@ -155,7 +155,7 @@ Spot 회수가 진행 중이면(`ReclaimPolicy`의 상태로 압니다) 다음 A
 - **"AZ 하나씩"의 뜻:** 앞 AZ의 옛 Pod가 모두 종료를 시작하기 전에는 다음 AZ에 새 버전 Pod가 없어야 합니다.
 - **"되돌려졌다"의 뜻:** 돌고 있는 Pod가 canary까지 모두 옛 버전입니다.
 - 정상 버전과 회수 시험은 실패한 요청이 0.1% 이하여야 합격입니다.
-- **EKS의 예매는 클라이언트가 다시 보냅니다.** 같은 멱등 키로 최대 3번 시도하고 2초 안에 확정되면 성공으로 셉니다. 그래서 EKS의 실패 건수는 서버가 낸 오류보다 적습니다. 조회는 연결이 되지 않거나, 응답 없이 끊기거나, 1초 안에 응답이 없을 때만 메시가 한 번 다시 보내고, 앱이 낸 오류는 그대로 실패로 셉니다.
+- **EKS의 예매는 클라이언트가 다시 보냅니다.** 같은 idempotency key로 최대 3번 시도하고 2초 안에 확정되면 성공으로 셉니다. 그래서 EKS의 실패 건수는 서버가 낸 오류보다 적습니다. 조회는 연결이 되지 않거나, 응답 없이 끊기거나, 1초 안에 응답이 없을 때만 mesh가 한 번 다시 보내고, 앱이 낸 오류는 그대로 실패로 셉니다.
 
 <h2 id="kind">6. 결과 1: 도중에 죽이고, 다시 넣고, 지우기</h2>
 
@@ -168,7 +168,7 @@ Spot 회수가 진행 중이면(`ReclaimPolicy`의 상태로 압니다) 다음 A
 | canary에서 드러나는 나쁜 버전 | AZ의 Pod는 하나도 안 바뀜, 되돌림 | 26~27초 | 회차마다 267~278건 |
 | AZ에서 드러나는 나쁜 버전 | AZ a만 바뀌었다가 되돌림 | 82~85초 | 회차마다 338~439건 |
 | 둘째 AZ를 바꾸는 중에 Controller 2개를 SIGKILL | 순서대로 모두 v2 | 98~100초 | 0 |
-| 매니페스트를 `kubectl replace` | 순서대로 모두 v2 | 92~93초 | 0 |
+| manifest를 `kubectl replace` | 순서대로 모두 v2 | 92~93초 | 0 |
 | 둘째 AZ를 바꾸는 중에 `ZoneRollout` 삭제 | 순서대로 모두 v2 | 103~104초 | 0 |
 
 나쁜 버전이 낸 실패는 되돌리기로 없앨 수 있는 것이 아닙니다. canary에서 드러난 경우 전체 요청의 1.7~1.8%, AZ에서 드러난 경우 0.7~0.9%였습니다. 뒤쪽은 시험이 길어 비율만 낮고 건수는 더 많습니다.
@@ -176,21 +176,21 @@ Spot 회수가 진행 중이면(`ReclaimPolicy`의 상태로 압니다) 다음 A
 **원안은 두 의심이 모두 맞았습니다.**
 
 - **Job을 강제로 죽이자(SIGKILL) 3회 모두 절반에서 멈췄습니다.** AZ a와 b는 v2, c와 canary는 v1인 채로, 죽인 뒤 지켜본 약 90초 동안 아무도 이어받지 않았습니다. 실패한 요청이 없어 요청 metric만 봐서는 알 수 없습니다. 정상 종료 신호(SIGTERM)를 받으면 되돌리는 코드가 원안에 있지만, 강제로 죽으면 실행되지 않습니다.
-- **`kubectl replace`를 하자 3회 모두 세 AZ가 1초 안에 함께 바뀌기 시작했습니다.** 버전만 v2로 바꾼 매니페스트에는 도구가 적어 둔 `spec.rollout.versions`가 없으니 값이 지워졌고, 빈 값의 기본값인 새 버전이 모든 AZ에 들어갔습니다. canary는 그 뒤에야 끝났습니다.
+- **`kubectl replace`를 하자 3회 모두 세 AZ가 1초 안에 함께 바뀌기 시작했습니다.** 버전만 v2로 바꾼 manifest에는 도구가 적어 둔 `spec.rollout.versions`가 없으니 값이 지워졌고, 빈 값의 기본값인 새 버전이 모든 AZ에 들어갔습니다. canary는 그 뒤에야 끝났습니다.
 
 <figure class="diagram" id="timeline-figure">
   <a href="../assets/eks-kro-zonal-rollout-timeline.svg"><picture>
     <source media="(max-width: 600px)" srcset="../assets/eks-kro-zonal-rollout-timeline-mobile.svg" width="360" height="540">
-    <img src="../assets/eks-kro-zonal-rollout-timeline.svg" width="960" height="300" loading="lazy" alt="매니페스트를 통째로 바꿔 넣은 뒤 100초 동안의 AZ별 버전입니다. 원안은 AZ a, b, c가 모두 0~1초에 바뀌기 시작해 약 6초에 새 버전이 되고 canary만 끝까지 바뀌는 중입니다. 수정안은 canary가 37초에 끝난 뒤 a 38초, b 55초, c 74초에 차례로 바뀝니다.">
+    <img src="../assets/eks-kro-zonal-rollout-timeline.svg" width="960" height="300" loading="lazy" alt="manifest를 통째로 바꿔 넣은 뒤 100초 동안의 AZ별 버전입니다. 원안은 AZ a, b, c가 모두 0~1초에 바뀌기 시작해 약 6초에 새 버전이 되고 canary만 끝까지 바뀌는 중입니다. 수정안은 canary가 37초에 끝난 뒤 a 38초, b 55초, c 74초에 차례로 바뀝니다.">
   </picture></a>
-  <figcaption>같은 매니페스트를 <code>kubectl replace</code>로 넣은 1회차입니다. canary 막대의 길이는 비교 대상이 아닙니다. 원안의 canary는 마지막 단계의 Job이 세 AZ를 모두 확인해야 끝납니다. <a href="../assets/eks-kro-zonal-rollout-timeline.svg">데스크톱 그림 확대</a> · <a href="../assets/eks-kro-zonal-rollout-timeline-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>같은 manifest를 <code>kubectl replace</code>로 넣은 1회차입니다. canary 막대의 길이는 비교 대상이 아닙니다. 원안의 canary는 마지막 단계의 Job이 세 AZ를 모두 확인해야 끝납니다. <a href="../assets/eks-kro-zonal-rollout-timeline.svg">데스크톱 그림 확대</a> · <a href="../assets/eks-kro-zonal-rollout-timeline-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 원안에 유리한 점도 적어 둡니다. `kubectl apply`는 전에 apply로 적었다가 뺀 필드만 지웁니다([Kubernetes 문서](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/)). 도구가 따로 적은 값은 남습니다. 문제는 통째로 바꿔 넣는 방식일 때 생깁니다. 그 시험에 쓴 v2는 정상 버전이라 실패한 요청도 없었습니다. 나쁜 버전이었다면 세 AZ가 함께 받았을 것입니다.
 
 **수정안은 상태를 잃어도 클러스터를 보고 다시 시작합니다.** `ZoneRollout`을 지우면 kro가 바로 다시 만들고, 비어 있는 `status`는 Controller가 Deployment에서 지금 버전을 읽어 채웁니다. 원하는 버전으로 채우면 세 AZ가 한꺼번에 바뀌기 때문입니다. 이미 v2인 AZ는 관찰만 다시 하고 지나가서, 정상 배포보다 12초쯤 더 걸렸습니다.
 
-<h2 id="eks">7. 결과 2: 실제 Spot과 메시 위의 배포</h2>
+<h2 id="eks">7. 결과 2: 실제 Spot과 mesh 위의 배포</h2>
 
 **모두 합격했습니다.** 예매 ledger(DynamoDB에 남긴 기록)에서 사라진 예매, 뒤바뀐 결과, 초과 판매는 없었습니다.
 
@@ -237,7 +237,7 @@ AZ에서 드러난 경우의 2분은 이렇게 나뉩니다. canary에 약 40초
 
 다른 후보는 이 기록으로 지웠습니다. 무효 회차를 뺀 실패 2,757건은 모두 앱이 스스로 낸 503이고, 앱이 센 거절 수와도 회차마다 같았습니다. 무효 회차에서는 7,159건 중 179건(2.5%)이 종료 중인 canary Pod로 간 요청이나 연결 실패처럼 다른 모양이었습니다.
 
-- **종료 중인 Pod로 간 요청, 끊긴 연결, Istio의 늦은 반영:** 실패한 요청의 대상은 모두 Ready였습니다. 종료 중이거나 엔드포인트 목록에서 빠진 Pod는 없었고 연결 실패도 0건입니다.
+- **종료 중인 Pod로 간 요청, 끊긴 연결, Istio의 늦은 반영:** 실패한 요청의 대상은 모두 Ready였습니다. 종료 중이거나 endpoint 목록에서 빠진 Pod는 없었고 연결 실패도 0건입니다.
 - **1초 제한이나 CPU 부족:** 거절은 모두 30ms 안에 돌아왔고, 거절한 Pod의 CPU는 많아도 0.36코어였습니다.
 - **Karpenter:** 회수될 Node를 비우기 시작한 것은 통지 61초 뒤부터로, 실패가 시작된 다음입니다.
 - **Controller 강제 삭제:** 죽이지 않아도 2회 중 1회 실패했습니다. 죽이면 실패가 더 늘어나는지는 회차가 적어 모릅니다.
@@ -246,7 +246,7 @@ AZ에서 드러난 경우의 2분은 이렇게 나뉩니다. canary에 약 40초
 
 <h2 id="traps">8. 만들면서 걸린 것</h2>
 
-**요청을 받지 못한 canary가 통과했습니다.** 본 측정 전 시험 운전에서, 20%가 실패하는 버전이 canary를 통과해 AZ a까지 올라갔습니다. 오류 비율을 5번 물었는데 5번 모두 답이 비어 있었고, 빈 답은 실패로 세지 않았기 때문입니다. 원인은 연결이었습니다. load generator가 HTTP 연결을 재사용했고, 메시가 없는 Service는 연결을 맺을 때만 Pod를 고르므로 새로 뜬 canary에는 요청이 가지 않았습니다. 두 가지를 고쳤습니다. **빈 답은 실패로 세고**, 메시가 없는 kind에서는 요청마다 연결을 새로 맺게 했습니다. EKS에서는 Istio가 요청마다 Pod를 고릅니다. canary를 쓰고 있다면 트래픽이 0일 때 어떻게 판정하는지 꼭 확인해 보세요.
+**요청을 받지 못한 canary가 통과했습니다.** 본 측정 전 시험 운전에서, 20%가 실패하는 버전이 canary를 통과해 AZ a까지 올라갔습니다. 오류 비율을 5번 물었는데 5번 모두 답이 비어 있었고, 빈 답은 실패로 세지 않았기 때문입니다. 원인은 연결이었습니다. load generator가 HTTP 연결을 재사용했고, mesh가 없는 Service는 연결을 맺을 때만 Pod를 고르므로 새로 뜬 canary에는 요청이 가지 않았습니다. 두 가지를 고쳤습니다. **빈 답은 실패로 세고**, mesh가 없는 kind에서는 요청마다 연결을 새로 맺게 했습니다. EKS에서는 Istio가 요청마다 Pod를 고릅니다. canary를 쓰고 있다면 트래픽이 0일 때 어떻게 판정하는지 꼭 확인해 보세요.
 
 ```yaml
 successCondition: len(result) > 0 && result[0] <= 0.02
@@ -287,11 +287,11 @@ kubectl get deploy -n <네임스페이스> -L applyset.kubernetes.io/part-of -w
 v4-late refused: zone a: 25.0% errors
 ```
 
-**재시도가 0회면 Istio는 나머지 재시도 설정을 거절합니다.** 예매는 메시가 다시 보내면 안 되므로 `attempts: 0`입니다. 조회와 같은 틀에서 `perTryTimeout`까지 채우자 Istio가 규칙 저장을 거절했습니다. 틀 하나로 여러 서비스를 만들 때는 값만 바꾸지 말고 **필드의 있고 없음**까지 조건으로 나눠야 합니다.
+**재시도가 0회면 Istio는 나머지 재시도 설정을 거절합니다.** 예매는 mesh가 다시 보내면 안 되므로 `attempts: 0`입니다. 조회와 같은 틀에서 `perTryTimeout`까지 채우자 Istio가 규칙 저장을 거절했습니다. 틀 하나로 여러 서비스를 만들 때는 값만 바꾸지 말고 **필드의 있고 없음**까지 조건으로 나눠야 합니다.
 
 <h2 id="when">9. 이렇게 묶어야 하는 때</h2>
 
-- **Deployment 하나에 AZ를 섞어도 된다면** 묶을 필요가 없습니다. Deployment의 롤링 업데이트나 Argo Rollouts의 canary만으로 충분합니다.
+- **Deployment 하나에 AZ를 섞어도 된다면** 묶을 필요가 없습니다. Deployment의 rolling update나 Argo Rollouts의 canary만으로 충분합니다.
 - **AZ마다 나눴지만 앱이 하나뿐이라면** Helm 차트와 배포 파이프라인으로도 됩니다. 순서와 되돌리기를 파이프라인이 맡으면 되지만, 파이프라인이 도중에 멈췄을 때 누가 이어받는지 정해 두어야 합니다.
 - **AZ마다 나눈 앱이 여럿이고, 배포하는 팀이 구조를 몰라도 되게 하고 싶다면** 묶는 값어치가 있습니다. 순서, 판정 기준, 회수 처리가 정의 한 곳에 모입니다.
 
@@ -336,8 +336,8 @@ python3 run.py N late-bad 1      # AZ에 올라간 뒤 드러나는 나쁜 버�
 - [Kubernetes API 규약: spec과 status](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#spec-and-status)
 - [AWS: Availability Zone 단위로 나눈 서비스](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/zonal-services.html)
 - [AWS FIS: Spot 중단 액션](https://docs.aws.amazon.com/fis/latest/userguide/fis-actions-reference.html)
-- [4편: 재시작해도 하던 일을 잇는 CRD와 controller](../eks-crd-controller/)
-- [3편: EKS scale-out 신호와 병목: CPU, DB 연결, 검색 Node](../eks-scaling-signals/)
+- [4편: 재시작해도 하던 일을 잇는 CRD와 Controller](../eks-crd-controller/)
+- [3편: EKS scale-out 신호와 병목: CPU, DB 연결, search Node](../eks-scaling-signals/)
 - [2편: EKS 같은 AZ 라우팅의 비용 절감과 대가](../eks-locality-network-cost/)
 - [1편: 앱 전체를 Spot으로 운영하는 EKS의 안정성](../eks-all-spot-stability/)
-- [EKS의 managed kro 실측](../eks-capabilities-kro/)
+- [EKS의 관리형 kro 실측](../eks-capabilities-kro/)

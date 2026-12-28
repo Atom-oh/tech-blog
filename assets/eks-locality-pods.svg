@@ -65,5 +65,5 @@
 <text x="714" y="383" font-size="14" fill="#262724" text-anchor="middle">0</text>
 <rect x="748.714" y="364.5" width="49.4286" height="1.5" rx="2" fill="#2f6690" stroke="none" />
 <text x="773.429" y="383" font-size="14" fill="#262724" text-anchor="middle">0</text>
-<text x="24" y="416" font-size="14" fill="#55574f" text-anchor="start">점선: Pod가 동시에 처리하는 한도 10건. 넘으면 Queue(최대 20건)에서 기다리고, 그 위는 503으로 거절</text>
+<text x="24" y="416" font-size="14" fill="#55574f" text-anchor="start">점선: Pod가 동시에 처리하는 한도 10건. 넘으면 20건까지 줄을 세우고, 그 위는 503으로 거절</text>
 </svg>

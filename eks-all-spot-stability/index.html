@@ -57,7 +57,7 @@
 <li><a href="#refs">참고 자료</a></li>
 </ol>
 </nav>
-<p>지난 글 <a href="../eks-karpenter-spot-surge/">EKS On-Demand 12대, scale-out은 100% Spot으로</a>는 On-Demand를 깔아 두고 <strong>늘어나는 몫만</strong> Spot으로 채웠고, Node 3대가 회수되는 동안 긴 요청이 끝나는 시각을 쟀습니다. 이번에는 평소의 On-Demand 앱 Node를 0대로 두고 질문을 바꿉니다. 회수가 급증, 용량 부족, Controller 고장과 겹쳐도 요청과 데이터를 잃지 않는지입니다.</p>
+<p>지난 글 <a href="../eks-karpenter-spot-surge/">EKS 온디맨드 12대, 증설은 100% Spot으로</a>는 On-Demand를 깔아 두고 <strong>늘어나는 몫만</strong> Spot으로 채웠고, Node 3대가 회수되는 동안 긴 요청이 끝나는 시각을 쟀습니다. 이번에는 평소의 On-Demand 앱 Node를 0대로 두고 질문을 바꿉니다. 회수가 급증, 용량 부족, Controller 고장과 겹쳐도 요청과 데이터를 잃지 않는지입니다.</p>
 <h2 id="case">1. 예시: 소문으로만 아는 특가</h2>
 
 <p>여행사 사이트를 운영한다고 해 봅시다. 내일 오전 10시에 항공권 특가가 열린다는 말이 SNS에 돕니다. 공식 공지는 없습니다. 언제 열리는지, 얼마나 몰리는지, 사실인지도 모릅니다. 예약된 이벤트라면 시각에 맞춰 미리 늘리면 되지만 이번에는 그럴 수 없습니다.</p>
@@ -140,7 +140,7 @@
   - {key: karpenter.k8s.aws/instance-size, operator: In, values: [large, xlarge]}
 </code></pre>
 <p>인스턴스 종류를 넓게 열어 두는 것이 중요합니다. Spot은 종류와 AZ마다 재고가 따로이므로 후보가 많을수록 하나가 없을 때 다른 것을 살 수 있습니다.</p>
-<p>줄일 때는 On-Demand부터 줄입니다. ReplicaSet은 <code>pod-deletion-cost</code>가 낮은 Pod를 먼저 지우므로, Controller가 On-Demand Node의 Pod에 낮은 값을 적습니다. 지난 글과는 반대 방향입니다. 지난 글은 On-Demand를 기본 용량으로 남겨야 했고, 이번에는 On-Demand가 잠깐 빌린 자리이기 때문입니다.</p>
+<p>줄일 때는 On-Demand부터 줄입니다. ReplicaSet은 <code>pod-deletion-cost</code>가 낮은 Pod를 먼저 지우므로, Spot 회수를 처리하는 Controller가 On-Demand Node의 Pod에 낮은 값을 적습니다. 지난 글과는 반대 방향입니다. 지난 글은 On-Demand를 기본 용량으로 남겨야 했고, 이번에는 On-Demand가 잠깐 빌린 자리이기 때문입니다.</p>
 <h3>Node 이미지는 Bottlerocket</h3>
 <p>회수 통지를 받은 뒤의 2분에는 새 Node가 뜨는 시간도 들어갑니다. 그래서 AL2023과 Bottlerocket을 먼저 비교했습니다. AZ와 인스턴스 종류를 맞춰 12대씩 번갈아 띄우고, Karpenter가 NodeClaim을 만든 때부터 쟀습니다.</p>
 <table>
@@ -324,7 +324,7 @@
 </tbody>
 </table>
 <p><strong>Spot을 살 수 없어도 특가를 받아 냈고, 대신 비용이 두 배 남짓 들었습니다.</strong> 같은 특가를 Spot으로 받으면 추가 비용은 $0.51~0.61입니다. 특가가 끝나 Pod가 줄면 On-Demand Pod부터 지우므로, 15분 특가가 끝나고 약 9~10분이 지나자 On-Demand Node가 모두 사라졌습니다.</p>
-<p>이 글의 추가 비용은 <strong>앱 Node의 EC2 요금만 추정한 값</strong>입니다. FIS, DynamoDB 등은 넣지 않았습니다. 측정 도구의 오류로 7회는 Node 시간이 최대 2.1% 적게 집계됐습니다. 이 글의 표에서는 위 1회차, <a href="#sale">5장</a>의 미리 늘리지 않은 1·2회차, 81개를 띄운 3회차, 전부 회수 1·2회차이고, 나머지 하나는 표에 없는 Queue 구성입니다.</p>
+<p>이 글의 추가 비용은 <strong>앱 Node의 EC2 요금만 추정한 값</strong>입니다. FIS, DynamoDB 등은 넣지 않았습니다. 측정 도구의 오류로 7회는 Node 시간이 최대 2.1% 적게 집계됐습니다. 이 글의 표에서는 위 1회차, <a href="#sale">5장</a>의 미리 늘리지 않은 1·2회차, 81개를 띄운 3회차, 전부 회수 1·2회차이고, 나머지 하나는 표에 없는 입장 Queue(gate) 구성입니다.</p>
 <p>실패율이 회수가 없을 때(0.780%)보다 낮지만 On-Demand가 더 낫다는 뜻은 아닙니다. 이 3회는 시작 직후 Pod가 더 빨리 늘었습니다. 열린 지 20초에 준비된 조회 Pod가 54·53·54개로, 회수가 없을 때의 47·45·46개보다 많았습니다. 기존 Node의 빈자리 때문인지는 분리해 측정하지 않았습니다.</p>
 <p>시험 중에 실제 부족도 만났습니다. 예비 실행에서 EC2가 <code>UnfulfillableCapacity</code>를 돌려주자 Karpenter는 약 20초 만에 On-Demand로 넘어갔습니다. 이 글의 모의 시험은 NodePool에서 Spot을 빼는 방식이라 "다음 순서로 넘어가는지"만 보여 줍니다. On-Demand까지 없는 상황은 <a href="#limits">10장</a>에 적었습니다.</p>
 <h2 id="sale">5. 소문을 읽고 먼저 띄우기</h2>
@@ -541,14 +541,14 @@ spec:
 </figure>
 
 <p><strong>3대를 회수한 3회는 모두 실패가 늘지 않았습니다.</strong> 60초부터의 실패가 회수가 없을 때와 똑같이 0건입니다. 반면 <strong>전부 회수하면 3회 중 2회에서 실패가 다시 생겼습니다.</strong> 회수 통지 약 60초 뒤부터 30초 남짓 동안, 대부분 한 AZ에서 났습니다. 나머지 1회는 회수의 영향이 없었습니다.</p>
-<p>통지 없이 Node가 사라지면 Pod를 옮길 시간이 없습니다. 이때 예매 621건이 2초 안에 답을 받지 못했지만, ledger에서 사라지거나 초과로 팔린 예매는 없습니다.</p>
+<p>통지 없이 Node가 사라지면 Pod를 옮길 시간이 없습니다. 이때 예매 621건이 2초 안에 답을 받지 못했지만, ledger(DynamoDB에 남긴 예매 기록)에서 사라지거나 초과로 팔린 예매는 없습니다.</p>
 <p>새 Node를 살 수 없게 한 시험은 정작 <strong>부족한 상황까지 가지 못했습니다.</strong> 회수된 Node의 Pod 11개가 모두 다른 Node의 빈자리로 옮겨 가서 새 Node를 요청하는 일 자체가 없었습니다. Node가 꽉 찬 상태에서 회수와 부족이 겹치는 경우는 확인하지 못했습니다.</p>
 <p>시험하는 동안 <strong>AWS의 실제 Spot 회수도 여러 번 있었습니다.</strong> 기록이 남은 구간에서 센 것만 40건이고, 그중 16건은 특가 15분 안에 일어났습니다. 우리가 주입한 회수와 별개입니다. 16건 모두 그 뒤 130초 동안 조회와 예매의 실패가 없었습니다.</p>
 <h3>전부 회수하면 Node만 부족해지지 않는다</h3>
 <p>특가 중에 Spot을 모두 회수하면 헌 Node와 새 Node가 잠시 함께 있어 Node 수가 두 배 가까이 됩니다. 이 순간에 인스턴스 말고도 두 가지가 바닥날 수 있습니다.</p>
 <ul>
 <li><strong>EC2 API 호출 한도.</strong> 호출 한도는 작업(API)별로 있고, 같은 계정과 리전의 모든 클러스터가 나눠 씁니다. 새 Node 수십 대의 VPC CNI가 IP를 한꺼번에 요청하고 실패할 때마다 다시 요청하면서, 우리 Node의 호출이 1분 남짓 동안 수백 건 제한됐습니다. <strong>같은 계정에 있는 다른 클러스터의 호출도 2건 제한됐다가 2~4초 뒤 재시도에서 성공했습니다.</strong> 대량 회수의 영향이 우리 클러스터 안에서 끝나지 않는다는 뜻입니다.</li>
-<li><strong>서브넷의 /28 묶음.</strong> prefix 위임(prefix delegation)을 쓰면 CNI는 IP를 연속된 16개 묶음으로 받습니다. 남은 IP가 많아도 흩어져 있으면 묶음을 만들 수 없습니다. 시험한 서브넷은 AZ마다 /22이고, 같은 시각에 <code>InsufficientCidrBlocks</code> 오류가 수백 건 남았습니다.</li>
+<li><strong>서브넷의 /28 묶음.</strong> prefix delegation을 쓰면 CNI는 IP를 연속된 16개 묶음으로 받습니다. 남은 IP가 많아도 흩어져 있으면 묶음을 만들 수 없습니다. 시험한 서브넷은 AZ마다 /22이고, 같은 시각에 <code>InsufficientCidrBlocks</code> 오류가 수백 건 남았습니다.</li>
 </ul>
 <p>3회 중 2회는 한 AZ에서 새 Node가 준비된 뒤에도 Pod가 30초 넘게 늦게 떠서 실패가 다시 늘었습니다. /28 고갈과 호출 제한이 원인으로 보이지만, 서브넷을 키워 다시 재지는 않았으므로 <strong>확인하지 않은 추정</strong>입니다. NodePool의 CPU 상한에 닿아 일부 Node를 만들지 못한 것도 함께 작용했을 수 있습니다.</p>
 <p>운영 전에 다음을 확인해 두는 편이 좋습니다.</p>
@@ -562,9 +562,9 @@ spec:
 
 <p>Node가 사라질 때 가장 곤란한 순간은 <strong>예매를 기록했는데 응답을 보내기 전에 멈추는 경우</strong>입니다. 고객은 실패로 알고 다시 누르고, 좌석은 두 번 줄어듭니다. 막는 장치는 세 가지입니다.</p>
 <ul>
-<li><strong>멱등 키.</strong> 클라이언트가 예매마다 키를 만들고, 재시도할 때 같은 키를 보냅니다.</li>
+<li><strong>idempotency key.</strong> 클라이언트가 예매마다 키를 만들고, 재시도할 때 같은 키를 보냅니다.</li>
 <li><strong>한 트랜잭션.</strong> "이 키의 기록이 없을 때만 쓰기"와 "남은 좌석이 1 이상일 때만 하나 줄이기"를 DynamoDB 트랜잭션 하나로 묶습니다. 둘 다 되거나 둘 다 안 됩니다.</li>
-<li><strong>Reconciliation.</strong> 재시도와 상태 조회로도 결과를 모르는 예매는 나중에 ledger를 보고 닫습니다. 기록이 없으면 "취소"를 조건부로 써서, 뒤늦게 도착한 요청이 좌석을 가져가지 못하게 합니다.</li>
+<li><strong>Reconciliation(ledger와 맞춰 보기).</strong> 재시도와 상태 조회로도 결과를 모르는 예매는 나중에 ledger를 보고 닫습니다. 기록이 없으면 "취소"를 조건부로 써서, 뒤늦게 도착한 요청이 좌석을 가져가지 못하게 합니다.</li>
 </ul>
 <p>이 순간을 일부러 만들었습니다. 평소 부하에서 AZ마다 예매 Pod 하나씩, 모두 3개를 <strong>기록을 마친 직후, 응답을 보내기 전에</strong> 종료했습니다.</p>
 <table>
@@ -607,11 +607,11 @@ spec:
 </table>
 <p>18명은 2초 안에 답을 받지 못했으므로 가용성에서는 실패로 셉니다. 그래도 ledger와 어긋난 예매는 없습니다. 그중 2건은 실제로 예매가 되어 있었고, reconciliation이 이를 찾아 확정으로 알렸습니다.</p>
 <p>비교용 구성을 포함해 유효하게 끝낸 51회(헛소문 1회를 포함한 특가 32회, 평소 부하 19회)에서 예매 <strong>15,029,520건</strong>을 ledger와 대조했습니다. 유실, 중복, 초과 판매는 모두 0건입니다.</p>
-<p>여기에 넣지 못한 회차가 하나 있습니다. 비교용으로 Queue를 둔 특가에서 Queue Pod와 load generator가 메모리 부족으로 종료돼, AZ 하나의 예매는 고객이 받은 응답과 대조할 수 없었습니다. 이 회차는 무효로 하고 다시 쟀습니다. 남은 두 AZ의 예매 304,618건은 유실이 없었고, 항공편마다 확정과 남은 좌석의 합도 맞았습니다.</p>
+<p>여기에 넣지 못한 회차가 하나 있습니다. 비교용으로 입장 Queue(gate)를 둔 특가에서 gate Pod와 load generator가 메모리 부족으로 종료돼, AZ 하나의 예매는 고객이 받은 응답과 대조할 수 없었습니다. 이 회차는 무효로 하고 다시 쟀습니다. 남은 두 AZ의 예매 304,618건은 유실이 없었고, 항공편마다 확정과 남은 좌석의 합도 맞았습니다.</p>
 <p>0건은 시험한 범위의 결과이고 앞으로도 0건이라는 보장은 아닙니다.</p>
 <h2 id="search">7. 상태가 있는 앱: OpenSearch의 search Node</h2>
 
-<p>검색 엔진은 데이터를 들고 있으니 Spot과 맞지 않아 보입니다. 그런데 역할을 나누면 사라져도 되는 부분이 생깁니다. OpenSearch 3.x의 <strong>search replica</strong>는 조회만 하는 replica입니다. 색인된 segment를 primary가 아니라 S3의 remote store에서 받으므로, 디스크째 사라져도 다시 받으면 됩니다. <a href="https://docs.opensearch.org/latest/tuning-your-cluster/performance-tuning/separate-index-and-search-workloads/">search replica 문서</a></p>
+<p>검색 엔진은 데이터를 들고 있으니 Spot과 맞지 않아 보입니다. 그런데 역할을 나누면 사라져도 되는 부분이 생깁니다. OpenSearch 3.x의 <strong>search replica</strong>는 조회만 하는 shard copy입니다. 색인된 segment를 primary가 아니라 S3의 remote store에서 받으므로, 디스크째 사라져도 다시 받으면 됩니다. <a href="https://docs.opensearch.org/latest/tuning-your-cluster/performance-tuning/separate-index-and-search-workloads/">search replica 문서</a></p>
 <table>
 <thead>
 <tr>
@@ -640,14 +640,14 @@ spec:
 </table>
 <p>설정에서 기본값과 다르게 둔 것이 세 가지 있습니다.</p>
 <ul>
-<li><strong><code>cluster.routing.search_replica.strict: false</code>.</strong> 기본값은 <code>true</code>라서 search replica가 하나도 없으면 조회가 실패합니다. <code>false</code>면 primary와 write replica도 조회 대상이 됩니다. <strong>search replica가 사라졌을 때만이 아니라 평소에도</strong> 세 종류의 replica가 조회를 나눠 받습니다. OpenSearch가 응답이 빠른 replica를 골라 보내기 때문입니다. 초당 960건 시험의 회수 전 구간을 세어 보니 search replica가 42.6%, On-Demand의 두 replica가 57.4%를 받았습니다. On-Demand를 조회에서 완전히 떼어 놓는 구성은 아닙니다.</li>
+<li><strong><code>cluster.routing.search_replica.strict: false</code>.</strong> 기본값은 <code>true</code>라서 search replica가 하나도 없으면 조회가 실패합니다. <code>false</code>면 primary와 write replica도 조회 대상이 됩니다. <strong>search replica가 사라졌을 때만이 아니라 평소에도</strong> 세 종류의 shard copy(primary, write replica, search replica)가 조회를 나눠 받습니다. OpenSearch가 응답이 빠른 shard copy를 골라 보내기 때문입니다. 초당 960건 시험의 회수 전 구간을 세어 보니 search replica가 42.6%, On-Demand의 primary와 write replica가 57.4%를 받았습니다. On-Demand를 조회에서 완전히 떼어 놓는 구성은 아닙니다.</li>
 <li><strong>클라이언트는 On-Demand Node로 접속.</strong> search Node의 Service로 보내면 Node가 모두 회수됐을 때 받을 곳이 없습니다. 위 설정을 바꿔도 소용이 없습니다.</li>
 <li><strong>search Node에는 PDB를 두지 않음.</strong> 하나씩 옮기며 기다리면 세 대가 함께 회수될 때 2분을 넘깁니다. 받아 줄 On-Demand가 있으니 기다릴 이유가 없습니다.</li>
 </ul>
 <p>대신 지켜야 할 용량 조건이 하나 생깁니다. <strong>search Node를 모두 잃어도 On-Demand가 받을 수 있는 만큼만 받아야 합니다.</strong> 먼저 On-Demand 3대만으로 버티는 최대 조회량을 재고, 본 시험은 그 60%로 했습니다.</p>
 <p>On-Demand 3대만으로는 초당 800건까지 실패 없이 받았고(p99 500ms), 1,000건에서는 66%가 실패했습니다. 그래서 본 시험은 <strong>초당 480건</strong>으로 했습니다. 색인은 초당 200건을 계속 넣었습니다.</p>
 <h3>결과: 유실은 없지만 돌아올 때 실패</h3>
-<p>성공은 2초 안에 모든 샤드가 답한 조회입니다. 일부 샤드만 답하면 실패로 셉니다. 클라이언트는 재시도하지 않습니다. 한 회차의 조회는 230,400건입니다.</p>
+<p>성공은 2초 안에 모든 shard가 답한 조회입니다. 일부 shard만 답하면 실패로 셉니다. 클라이언트는 재시도하지 않습니다. 한 회차의 조회는 230,400건입니다.</p>
 <table>
 <thead>
 <tr>
@@ -688,7 +688,7 @@ spec:
 <td style="text-align: right;">166초</td>
 </tr>
 <tr>
-<td>On-Demand만으로 받을 양을 넘는 초당 960건, 모두 회수</td>
+<td>On-Demand만으로 받을 수 있는 양을 넘는 초당 960건, 모두 회수</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;"><strong>170,364건</strong>(460,800건 중)</td>
 <td style="text-align: right;">37.0%</td>
@@ -707,17 +707,17 @@ spec:
 </figure>
 
 <p><strong>확인 응답을 받은 색인은 하나도 사라지지 않았습니다.</strong> 위의 11회에서 성공 응답을 받은 문서 1,283,090건을 ID로 다시 읽고 각 ID의 <code>n</code>과 <code>run</code> 값을 대조했습니다. 유실은 0건입니다. 시험한 만큼의 결과이고, 앞으로도 없다는 보장은 아닙니다.</p>
-<p><strong>실패는 Node가 사라질 때가 아니라 돌아올 때 났습니다.</strong> 세 대가 모두 없는 69~95초 동안 On-Demand는 조회를 거의 실패 없이 받았습니다. 그런데 새 Node에 search replica가 붙는 무렵 10~30초 동안 조회의 최대 22%가 실패했고, 대부분은 2초 안에 답이 없는 시간 초과였습니다.</p>
+<p><strong>실패는 Node가 사라질 때가 아니라 돌아올 때 났습니다.</strong> 세 대가 모두 없는 69~95초 동안 On-Demand는 조회를 거의 실패 없이 받았습니다. 그런데 새 Node에 search replica가 붙는 무렵 10~30초 동안 조회의 최대 22%가 실패했고, 대부분은 2초 안에 답이 없는 timeout이었습니다.</p>
 <p>원인은 확정하지 못했지만 범위는 좁혔습니다. 이미 돌던 search Node에 replica가 다시 생길 때는 실패가 거의 없었고, 새로 뜬 Node가 조회를 받기 시작할 때 몰렸습니다. 같은 때 색인은 실패 없이 평소 속도였으니 On-Demand Node나 클라이언트의 문제로 보기도 어렵습니다. 막 뜬 Node가 아직 느린데 OpenSearch가 <a href="https://github.com/opensearch-project/OpenSearch/blob/3.10.1/server/src/main/java/org/opensearch/cluster/routing/IndexShardRoutingTable.java#L578">응답 기록이 없는 Node를 먼저 고르기</a> 때문일 수 있습니다. 하지만 Node별 조회 수를 기록하지 않아 실제로 조회가 몰렸는지는 확인하지 못했습니다.</p>
 <p><strong>1대 회수와 3대 회수의 차이를 대수의 차이로만 읽으면 안 됩니다.</strong> 새로 붙은 서버의 종류도 달랐기 때문입니다. 1대 회수에서는 r7g나 r8g 계열만 새로 붙었고, 3대를 회수한 위 두 시험의 6회에는 모두 그보다 오래된 세대인 r6g가 섞여 있었습니다. 그중 한 회차에서는 r8gd 2대가 붙을 무렵 39건, 이어서 r6g 1대가 붙을 무렵 1,008건이 실패했습니다. 다만 다른 회차에서는 r7g만 준비된 때에도 359건이 실패한 것으로 보여, 종류만으로 갈리지도 않습니다. 회차가 적어 어느 쪽이 원인이라고 말할 수 없습니다.</p>
 <p><strong><code>strict</code>를 기본값으로 둔 회차는 34.9%가 실패했지만, 이 숫자를 전부 회수의 영향으로 읽으면 안 됩니다.</strong> 기록에서 가를 수 있는 것은 여기까지입니다.</p>
 <ul>
 <li>503 오류는 모두 37,786건입니다. search replica가 하나도 없던 80초(통지 후 65~145초)에 보내려던 조회 38,400건과 비슷해 관련성이 의심됩니다. 하지만 오류 종류를 시각별로 저장하지 않아 503이 그때 났는지는 모릅니다.</li>
-<li>나머지 약 4만 3천 건은 거의 시간 초과입니다. 이것이 언제 났는지도 따로 알 수 없습니다. 종류를 가리지 않은 실패는 replica가 다 돌아온 뒤에도 1분가량 더 이어졌습니다.</li>
+<li>나머지 약 4만 3천 건은 거의 timeout입니다. 이것이 언제 났는지도 따로 알 수 없습니다. 종류를 가리지 않은 실패는 replica가 다 돌아온 뒤에도 1분가량 더 이어졌습니다.</li>
 <li>회수와 상관없는 실패도 있었습니다. 통지 60~40초 전, search Node 3대가 모두 있는데도 조회의 98.75%와 69.875%가 실패했습니다. 부하를 켜면서 <code>strict</code>를 함께 바꾼 직후입니다. 이 실패는 위의 80,512건에 들어 있지 않습니다.</li>
 </ul>
 <p>시작 직후의 실패가 설정을 바꾼 탓인지, 막 조회를 떠안은 search Node 3대가 버거웠던 탓인지는 확정하지 못했습니다. 다만 이 3대는 약 15분 전에 새로 떠서 그동안 부하를 받은 적이 없었습니다. 새 Node가 조회를 받기 시작할 때 실패가 몰렸다는 위의 관찰과 맞습니다. 그 뒤 통지 1분 후까지 약 100초 동안은 3대가 초당 480건을 거의 실패 없이 받았으므로(실패율 0~0.021%), 처리량이 계속 모자랐던 것은 아닙니다. 조건을 바꿔 다시 재지는 않았습니다.</p>
-<p><strong>On-Demand가 받을 수 있는 양을 넘기면 회수 전에는 멀쩡해 보입니다.</strong> 초당 960건은 search Node가 있는 1분 동안 실패 없이 받았습니다. 그런데 세 대를 잃자 조회의 약 3분의 2가 실패했고, search replica가 다 돌아온 뒤에도 약 2분 30초가 지나서야 멈췄습니다. On-Demand Node의 CPU는 회수 전에 이미 2코어 중 1.7~1.8코어였습니다.</p>
+<p><strong>On-Demand가 받을 수 있는 양을 넘겨도 회수 전에는 멀쩡해 보입니다.</strong> 초당 960건은 search Node가 있는 1분 동안 실패 없이 받았습니다. 그런데 세 대를 잃자 조회의 약 3분의 2가 실패했고, search replica가 다 돌아온 뒤에도 약 2분 30초가 지나서야 멈췄습니다. On-Demand Node의 CPU는 회수 전에 이미 2코어 중 1.7~1.8코어였습니다.</p>
 <p><strong>미리 정한 합격 조건 셋 중 하나를 넘지 못했습니다.</strong></p>
 <table>
 <thead>
@@ -741,10 +741,10 @@ spec:
 </tr>
 </tbody>
 </table>
-<p>미달한 두 회차 가운데 1.5초는 앞에서 말한 실제 회수의 대체 Node가 돌아올 무렵에 나왔고, 2.0초는 시험에서 일으킨 회수만으로 나왔습니다. 1대 회수는 이 조건에 들어가지 않지만, 3회 모두 새 Node가 돌아올 무렵 10초 동안 p99가 2.0초였습니다. 여기 적은 p99는 성공한 조회의 p99가 들어간 히스토그램 구간의 상한이고, 정확한 지연 시간은 아닙니다. 시간 초과까지 넣으면 더 나쁩니다. 새 Node는 통지 후 88~96초에 준비됐지만 search replica까지 2분 안에 모두 돌아온 회차는 없습니다. 그래서 <strong>search Node가 회수되는 동안의 조회는 On-Demand의 여유가 책임진다</strong>고 보고 크기를 정해야 합니다.</p>
+<p>미달한 두 회차 가운데 1.5초는 앞에서 말한 실제 회수의 대체 Node가 돌아올 무렵에 나왔고, 2.0초는 시험에서 일으킨 회수만으로 나왔습니다. 1대 회수는 이 조건에 들어가지 않지만, 3회 모두 새 Node가 돌아올 무렵 10초 동안 p99가 2.0초였습니다. 여기 적은 p99는 성공한 조회의 p99가 들어간 히스토그램 구간의 상한이고, 정확한 지연 시간은 아닙니다. timeout까지 넣으면 더 나쁩니다. 새 Node는 통지 후 88~96초에 준비됐지만 search replica까지 2분 안에 모두 돌아온 회차는 없습니다. 그래서 <strong>search Node가 회수되는 동안의 조회는 On-Demand의 여유가 책임진다</strong>고 보고 크기를 정해야 합니다.</p>
 <h3>확인한 것과 확인하지 않은 것</h3>
 <ul>
-<li><strong>확인함:</strong> 회차마다 시작 전에 primary, write replica, search replica 9개가 모두 정상이고 search replica가 서로 다른 Node 3대에 있었습니다. 끝난 뒤 replica 9개의 문서 수도 샤드마다 같았습니다(마지막 4회는 회차마다, 앞의 7회는 모두 마친 뒤 한 번 확인).</li>
+<li><strong>확인함:</strong> 회차마다 시작 전에 primary, write replica, search replica 9개가 모두 정상이고 search replica가 서로 다른 Node 3대에 있었습니다. 끝난 뒤 shard copy 9개의 문서 수도 shard마다 같았습니다(마지막 4회는 회차마다, 앞의 7회는 모두 마친 뒤 한 번 확인).</li>
 <li><strong>기록하지 않음:</strong> 처음 7회는 회수 중 primary와 write replica의 개수 변화를 저장하지 않았습니다. 다만 7회 뒤에 본 기록에 승격이나 재할당의 흔적은 없었습니다. 나머지 회차에서는 6개가 끝까지 정상이었습니다.</li>
 <li><strong>시험하지 않음:</strong> OpenSearch의 scale-out입니다. search Node는 AZ마다 1대로 고정이고 ScaledObject가 없습니다. Node가 사라지면 다시 채우지만 부하에 따라 늘지는 않습니다. 10배 특가는 예매 앱에만 걸었고 OpenSearch에는 초당 480건을 일정하게 걸었습니다. scale-out은 이 시리즈의 <a href="../eks-scaling-signals/">3편</a>에서 다룹니다.</li>
 <li><strong>시험하지 않음:</strong> primary가 있는 On-Demand Node의 장애와 write replica의 승격입니다. 이 글의 결과로 <strong>OpenSearch 전체를 Spot에 올려도 된다고 말할 수 없습니다.</strong></li>
@@ -893,9 +893,9 @@ spec:
 </ul>
 <h2 id="lab">11. 직접 해 보기와 정리</h2>
 
-<p>전체 구성은 <a href="https://github.com/Atom-oh/eks-all-spot-demo">eks-all-spot-demo 저장소</a>에 있습니다. 새 VPC를 만들지 않고, 지정한 VPC 안에 사설 서브넷과 EKS 클러스터를 만듭니다. API 엔드포인트는 사설 전용이고 공인 IP를 가진 Node는 없습니다. Go 1.26, ARM64 이미지를 실행할 수 있는 Docker, <code>envsubst</code> 같은 준비물은 저장소의 README에 있습니다.</p>
+<p>전체 구성은 <a href="https://github.com/Atom-oh/eks-all-spot-demo">eks-all-spot-demo 저장소</a>에 있습니다. 새 VPC를 만들지 않고, 지정한 VPC 안에 사설 서브넷과 EKS 클러스터를 만듭니다. API endpoint는 사설 전용이고 공인 IP를 가진 Node는 없습니다. Go 1.26, ARM64 이미지를 실행할 수 있는 Docker, <code>envsubst</code> 같은 준비물은 저장소의 README에 있습니다.</p>
 <pre><code class="language-bash">scripts/01-infra.sh          # Terraform. 계획에 공개 경로나 기존 리소스 변경이 있으면 멈춤
-scripts/00-image.sh          # 앱 이미지 빌드와 push. 매니페스트가 쓰는 태그를 모두 만듦
+scripts/00-image.sh          # 앱 이미지 빌드와 push. manifest가 쓰는 태그를 모두 만듦
 scripts/02-tunnel.sh start   # Session Manager로 사설 API에 연결
 scripts/03-platform.sh       # Karpenter, KEDA, Istio, kro, Prometheus
 scripts/04-fare.sh           # 예매 앱과 guard(Spot 회수를 처리하는 Controller). 측정할 때는 FAULTS=1 RECORDER=1 scripts/04-fare.sh

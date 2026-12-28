@@ -6,7 +6,7 @@
 <text x="24" y="34" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">회수 통지 뒤 5분의 OpenSearch 조회 실패율</text>
 <text x="24" y="56" font-size="13" fill="#55574f" text-anchor="start">선 하나가 한 회차, 10초 단위. 파란 구간은 On-Demand만 조회를 받는 동안</text>
 <text x="24" y="94" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">search Node 1대 회수</text>
-<text x="24" y="114" font-size="13" fill="#55574f" text-anchor="start">남은 replica가 나눠 받음</text>
+<text x="24" y="114" font-size="13" fill="#55574f" text-anchor="start">남은 shard copy가 나눠 받음</text>
 <line x1="62" x2="312" y1="310.0" y2="310.0" stroke="#a9aba3"/>
 <text x="55" y="314.0" font-size="12" fill="#55574f" text-anchor="end">0%</text>
 <line x1="62" x2="312" y1="250.0" y2="250.0" stroke="#e3e3dc"/>

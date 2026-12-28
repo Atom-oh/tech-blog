@@ -4,7 +4,7 @@
 <defs><marker id="m-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f6b5f"/></marker><marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f5d8a"/></marker><marker id="m-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker><marker id="m-ochre" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a6d2f"/></marker><marker id="m-white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686a63"/></marker></defs>
 <rect width="360" height="650" rx="16" fill="#faf9f6"/>
 <text x="16" y="40" font-size="15.5" fill="#b44824" font-weight="bold" text-anchor="start">G · 옮긴 수를 메모리에 둔 1편 Controller</text>
-<text x="16" y="59" font-size="12.5" fill="#55574f" text-anchor="start">초과 eviction 3개 · 가장 적을 때 6개</text>
+<text x="16" y="59" font-size="12.5" fill="#55574f" text-anchor="start">더 내보낸 Pod 3개 · 가장 적을 때 6개</text>
 <path d="M38 260.0H344" stroke="#dcdad2" stroke-width="1"/>
 <text x="30" y="264.0" font-size="12" fill="#686a63" text-anchor="end">0</text>
 <path d="M38 224.4H344" stroke="#dcdad2" stroke-width="1"/>
@@ -32,7 +32,7 @@
 <path d="M170.0 70V260" stroke="#262724" stroke-width="1.2" stroke-dasharray="3 4"/>
 <text x="174.9734285714286" y="250" font-size="12.5" fill="#262724" font-weight="bold" text-anchor="start">새 자리 열림</text>
 <text x="16" y="336" font-size="15.5" fill="#3f6b5f" font-weight="bold" text-anchor="start">P · 잃을 Pod를 먼저 적는 새 Controller</text>
-<text x="16" y="355" font-size="12.5" fill="#55574f" text-anchor="start">초과 eviction 0개 · 가장 적을 때 9개</text>
+<text x="16" y="355" font-size="12.5" fill="#55574f" text-anchor="start">더 내보낸 Pod 0개 · 가장 적을 때 9개</text>
 <path d="M38 556.0H344" stroke="#dcdad2" stroke-width="1"/>
 <text x="30" y="560.0" font-size="12" fill="#686a63" text-anchor="end">0</text>
 <path d="M38 520.4H344" stroke="#dcdad2" stroke-width="1"/>

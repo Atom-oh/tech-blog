@@ -7,7 +7,7 @@
 <text x="16" y="51" font-size="13" fill="#55574f" text-anchor="start">선 하나가 한 회차, 10초 단위</text>
 <text x="16" y="69" font-size="13" fill="#55574f" text-anchor="start">파란 구간은 On-Demand만 조회를 받는 동안</text>
 <text x="16" y="104" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">search Node 1대 회수</text>
-<text x="16" y="124" font-size="13" fill="#55574f" text-anchor="start">남은 replica가 나눠 받음</text>
+<text x="16" y="124" font-size="13" fill="#55574f" text-anchor="start">남은 shard copy가 나눠 받음</text>
 <line x1="54" x2="340" y1="284.0" y2="284.0" stroke="#a9aba3"/>
 <text x="47" y="288.0" font-size="12" fill="#55574f" text-anchor="end">0%</text>
 <line x1="54" x2="340" y1="236.0" y2="236.0" stroke="#e3e3dc"/>
