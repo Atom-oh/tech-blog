@@ -15,7 +15,7 @@ python3 check_local.py deny     # 금지 목록
 
 정답과 다른 호출을 보여 주고, 하나라도 있으면 종료 코드 1입니다. 내 규칙으로 바꾸려면 `policies/`, `scripts/rules.py`, `scripts/cases.py`를 함께 고치세요. `cases.py`에 손으로 적은 정답이 `rules.py`와 다르면 멈춥니다.
 
-로컬 엔진과 Gateway가 언제나 같지는 않습니다. 금지 목록에서 값이 없거나 형식이 틀린 호출 7개를 로컬 엔진은 허락했고 Gateway는 거부했습니다.
+로컬 엔진과 Gateway가 언제나 같지는 않습니다. 금지 목록에서 값이 없거나 형식이 틀린 호출 7개를 로컬 엔진은 허락했고 Gateway는 거부했습니다. `check_local.py`는 값이 `null`인 인자를 빼고 판정하므로, 로컬에서 `null` 호출은 금액이 없는 호출과 같은 입력입니다.
 
 ## AWS에서 다시 측정하기
 
