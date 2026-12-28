@@ -103,7 +103,7 @@
 <li><strong>Pod 생성 시 주입.</strong> ServiceAccount에 <code>eks.amazonaws.com/role-arn</code> 주석이 있으면 EKS의 mutating 웹훅이 새 Pod에 <code>AWS_ROLE_ARN</code>, <code>AWS_WEB_IDENTITY_TOKEN_FILE</code>, projected 토큰 볼륨을 추가합니다. 실행 중인 Pod는 바뀌지 않으니 rollout이 필요합니다.</li>
 <li><strong>토큰 교환.</strong> SDK가 토큰을 리전 STS(Security Token Service) <code>AssumeRoleWithWebIdentity</code>로 보냅니다. STS는 issuer의 공개 키로 서명을 검증하고, <code>aud</code>·<code>sub</code> 조건을 확인한 뒤 임시 자격 증명을 돌려줍니다.</li>
 </ol>
-<p>데모에서 꺼내 본 IRSA 토큰의 클레임은 <code>aud ["sts.amazonaws.com"]</code>, <code>sub system:serviceaccount:wid-d1124:orders-irsa</code>, 수명 86,400초(24시간)였습니다. 주입된 변수는 <code>AWS_ROLE_ARN</code>, <code>AWS_WEB_IDENTITY_TOKEN_FILE</code>, <code>AWS_STS_REGIONAL_ENDPOINTS</code> 세 개였습니다.</p>
+<p>데모에서 꺼내 본 IRSA 토큰의 클레임은 <code>aud ["sts.amazonaws.com"]</code>, <code>sub system:serviceaccount:wid-&lt;RUN_ID&gt;:orders-irsa</code>, 수명 86,400초(24시간)였습니다. 주입된 변수는 <code>AWS_ROLE_ARN</code>, <code>AWS_WEB_IDENTITY_TOKEN_FILE</code>, <code>AWS_STS_REGIONAL_ENDPOINTS</code> 세 개였습니다.</p>
 <h2 id="podid">4. Pod Identity는 어떻게 동작하나</h2>
 
 <figure class="diagram"><a href="../assets/eks-wid-anim-2.svg"><img src="../assets/eks-wid-anim-2.svg" alt="Pod Identity 흐름. EKS API의 association이 ServiceAccount를 역할에 연결하고, EKS가 컨테이너 자격 증명 변수와 projected 토큰을 Pod에 넣는다. SDK는 같은 노드의 Pod Identity Agent를 호출하고, Agent가 노드 역할의 eks-auth 권한으로 EKS Auth를 호출하면 EKS가 세션 태그를 붙인 역할 자격 증명을 돌려준다." loading="lazy"></a><figcaption>Pod Identity. Pod는 같은 노드의 Agent에게 묻고, Agent가 EKS Auth에서 역할을 받아 옵니다.</figcaption></figure>

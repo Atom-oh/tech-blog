@@ -78,7 +78,7 @@ AWS SDK와 CLI는 [기본 자격 증명 공급자 체인](https://docs.aws.amazo
 2. **Pod 생성 시 주입.** ServiceAccount에 `eks.amazonaws.com/role-arn` 주석이 있으면 EKS의 mutating 웹훅이 새 Pod에 `AWS_ROLE_ARN`, `AWS_WEB_IDENTITY_TOKEN_FILE`, projected 토큰 볼륨을 추가합니다. 실행 중인 Pod는 바뀌지 않으니 rollout이 필요합니다.
 3. **토큰 교환.** SDK가 토큰을 리전 STS(Security Token Service) `AssumeRoleWithWebIdentity`로 보냅니다. STS는 issuer의 공개 키로 서명을 검증하고, `aud`·`sub` 조건을 확인한 뒤 임시 자격 증명을 돌려줍니다.
 
-데모에서 꺼내 본 IRSA 토큰의 클레임은 `aud ["sts.amazonaws.com"]`, `sub system:serviceaccount:wid-d1124:orders-irsa`, 수명 86,400초(24시간)였습니다. 주입된 변수는 `AWS_ROLE_ARN`, `AWS_WEB_IDENTITY_TOKEN_FILE`, `AWS_STS_REGIONAL_ENDPOINTS` 세 개였습니다.
+데모에서 꺼내 본 IRSA 토큰의 클레임은 `aud ["sts.amazonaws.com"]`, `sub system:serviceaccount:wid-<RUN_ID>:orders-irsa`, 수명 86,400초(24시간)였습니다. 주입된 변수는 `AWS_ROLE_ARN`, `AWS_WEB_IDENTITY_TOKEN_FILE`, `AWS_STS_REGIONAL_ENDPOINTS` 세 개였습니다.
 
 <h2 id="podid">4. Pod Identity는 어떻게 동작하나</h2>
 
