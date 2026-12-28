@@ -300,11 +300,12 @@ def post_videos(p: dict, meta: dict) -> list:
         video = {"@type": "VideoObject", "@id": f'{p["url"]}#video-{len(videos) + 1}',
                  "name": name, "description": description,
                  "thumbnailUrl": [f"{SITE_URL}{poster}"], "uploadDate": measured["uploadDate"],
-                 "duration": measured["duration"], "inLanguage": "ko"}
+                 "duration": measured["duration"]}
         if mp4:
             video["contentUrl"] = f"{SITE_URL}{mp4}"
         if embed:
             video["embedUrl"] = embed.group(0)
+        video["inLanguage"] = "ko"
         videos.append(video)
     return videos
 
