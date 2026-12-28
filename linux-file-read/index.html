@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>cat으로 파일 한 줄을 읽을 때 리눅스 커널은 무슨 일을 할까요?</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-18">2026.12.18</time></span></div><ul class="tags"><li><a href="../tags/index.html#linux">#linux</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>cat으로 파일 한 줄을 읽을 때 리눅스 커널은 무슨 일을 할까요?</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-18">2026.12.18</time></span></div><ul class="tags"><li><a href="../tags/#linux">#linux</a></li></ul></header>
 <div class="prose"><p class="lead">화면에 <code>cat color.txt</code>라고 입력하고 엔터를 눌렀습니다. 바로 아래에 <code>blue</code>가 나왔습니다. 제가 입력한 건 파일 이름까지인데, 누가 그 안에 든 네 글자를 꺼내서 화면에 써 줬을까요?</p>
 
 <pre><code class="language-text">$ cat color.txt
@@ -159,7 +159,7 @@ rmdir &quot;$work&quot;
 <h2>그럼 경로까지 똑같이 적으면 어떨까요?</h2>
 <p>지금까지는 <code>color.txt</code>를 찾을 때 어느 폴더에서 시작하느냐가 중요했습니다. 그렇다면 맨 앞에 <code>/</code>를 붙여 <code>/config/color.txt</code>라고 써 보면 어떨까요? 이렇게 쓰면 현재 폴더와 상관없이 맨 위 폴더인 루트에서 출발합니다.</p>
 <p>같은 컴퓨터에서 두 프로그램이 똑같이 <code>/config/color.txt</code>를 열었습니다. 둘 다 3번을 받았는데 한쪽은 <code>BLUE</code>, 다른 쪽은 <code>GOLD</code>를 출력했습니다. <strong>두 프로그램이 루트에서 <code>config</code>로 들어갔을 때 만난 폴더도 같았을까요?</strong> 다음 글에서는 리눅스에서 이 장면을 직접 만들어 봤습니다.</p>
-<p><a href="../eks-root-user-mode/index.html">이어서 읽기 · EKS에서 같은 노드의 Pod가 같은 경로를 열었는데 왜 다른 ConfigMap 파일이 보일까요?</a></p>
+<p><a href="../eks-root-user-mode/">이어서 읽기 · EKS에서 같은 노드의 Pod가 같은 경로를 열었는데 왜 다른 ConfigMap 파일이 보일까요?</a></p>
 <h2>참고 자료</h2>
 <ul>
 <li>GNU Coreutils 설명서에서 파일 내용을 표준 출력으로 보내는 명령을 확인할 수 있습니다. <a href="https://www.gnu.org/software/coreutils/manual/html_node/cat-invocation.html">cat</a></li>
@@ -167,11 +167,11 @@ rmdir &quot;$work&quot;
 <li>파일을 열 때 받는 번호, 읽고 쓴 바이트 수, 권한 변경의 기준은 각 함수의 매뉴얼을 참고했습니다. <a href="https://man7.org/linux/man-pages/man2/open.2.html">open·openat</a> · <a href="https://man7.org/linux/man-pages/man2/read.2.html">read</a> · <a href="https://man7.org/linux/man-pages/man2/write.2.html">write</a> · <a href="https://man7.org/linux/man-pages/man2/chmod.2.html">chmod</a></li>
 <li>리눅스 커널 문서에서 파일을 열고 메모리에 보관한 데이터를 사용하는 과정을 더 살펴볼 수 있습니다. <a href="https://docs.kernel.org/filesystems/vfs.html">Linux 커널 파일 시스템 문서</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-root-user-mode/index.html"><span>← 이전 글</span>EKS에서 같은 노드의 Pod가 같은 경로를 열었는데 왜 다른 ConfigMap 파일이 보일까요?</a><a href="../ai-code-isolation-microvm-nitro/index.html"><span>다음 글 →</span>AI가 만든 코드는 어디서 돌려야 할까: 컨테이너, Lambda MicroVMs, Nitro Sandboxes 실측</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../eks-root-user-mode/"><span>← 이전 글</span>EKS에서 같은 노드의 Pod가 같은 경로를 열었는데 왜 다른 ConfigMap 파일이 보일까요?</a><a href="../ai-code-isolation-microvm-nitro/"><span>다음 글 →</span>AI가 만든 코드는 어디서 돌려야 할까: 컨테이너, Lambda MicroVMs, Nitro Sandboxes 실측</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>

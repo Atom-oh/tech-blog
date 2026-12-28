@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>EKS scale-out 신호와 병목: CPU, DB 연결, search Node</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/index.html#eks">#eks</a></li><li><a href="../tags/index.html#autoscaling">#autoscaling</a></li><li><a href="../tags/index.html#keda">#keda</a></li><li><a href="../tags/index.html#aurora">#aurora</a></li><li><a href="../tags/index.html#opensearch">#opensearch</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>EKS scale-out 신호와 병목: CPU, DB 연결, search Node</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/#eks">#eks</a></li><li><a href="../tags/#autoscaling">#autoscaling</a></li><li><a href="../tags/#keda">#keda</a></li><li><a href="../tags/#aurora">#aurora</a></li><li><a href="../tags/#opensearch">#opensearch</a></li></ul></header>
 <div class="prose"><p class="lead">트래픽이 늘면 Pod를 늘립니다. 그런데 Pod가 모자란 것이 맞을까요? CPU가 70%인데도 멈춰 있는 Pod, 늘릴수록 더 실패하는 앱, 새로 뜨자마자 실패를 만드는 search Node가 있습니다. <strong>무엇을 보고 늘려야 하고, 늘린 것은 언제부터 일을 할까요?</strong> 서울 리전의 EKS에서 CPU, DB 연결, Aurora reader, OpenSearch를 하나씩 한계까지 밀어 봤습니다.</p>
 
 <div class="callout"><strong>먼저 결론</strong>CPU 평균이 70%여도 100ms 주기의 <strong>26~28%에서 throttling</strong>이 생겼습니다. scale-out 신호를 CPU에서 <strong>처리 중인 요청 수</strong>로 바꾸자 첫 scale-out이 약 35초에서 5~7초로 빨라졌고, 실패하거나 늦은 요청이 6분의 1 이하로 줄었습니다. 그러나 뒤에 있는 <strong>DB의 연결이 먼저 모자라면 늘릴수록 실패</strong>합니다. Pod를 4개에서 12개로 늘린 앱은 마지막 1분에 요청의 43~50%가 실패했습니다. 데이터를 가진 Node는 늘어나는 데 시간이 걸립니다. OpenSearch search Node는 예열까지 3~4분(Node당 0.5GB 이하), Aurora reader는 <strong>약 10분</strong>이 걸렸습니다. search Node도 데이터가 19GB면 10분에 가깝습니다(계산). 새 search Node는 <strong>30초 예열한 뒤에</strong> 조회를 받게 해야 실패가 없었고, 새 reader는 앱이 <strong>연결을 새로 맺어야</strong> 일을 시작했습니다.</div>
@@ -538,11 +538,11 @@ cd .. &amp;&amp; scripts/99-down.sh
 <li><a href="https://docs.opensearch.org/latest/tuning-your-cluster/performance-tuning/separate-index-and-search-workloads/">OpenSearch: 색인과 조회 분리</a></li>
 <li><a href="https://github.com/opensearch-project/OpenSearch/blob/3.10.1/server/src/main/java/org/opensearch/cluster/routing/IndexShardRoutingTable.java#L578">OpenSearch: 응답 기록이 없는 Node의 순위(소스)</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../running-kernel-after-patch/index.html"><span>← 이전 글</span>보안 패치 뒤에도 그대로인 실행 중 커널</a><a href="../eks-crd-controller/index.html"><span>다음 글 →</span>재시작해도 하던 일을 잇는 CRD와 Controller</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../running-kernel-after-patch/"><span>← 이전 글</span>보안 패치 뒤에도 그대로인 실행 중 커널</a><a href="../eks-crd-controller/"><span>다음 글 →</span>재시작해도 하던 일을 잇는 CRD와 Controller</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>

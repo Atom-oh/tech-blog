@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>시크릿 없는 외부 API 호출</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-22">2026.12.22</time></span></div><ul class="tags"><li><a href="../tags/index.html#eks">#eks</a></li><li><a href="../tags/index.html#iam">#iam</a></li><li><a href="../tags/index.html#pod-identity">#pod-identity</a></li><li><a href="../tags/index.html#security">#security</a></li><li><a href="../tags/index.html#jwt">#jwt</a></li><li><a href="../tags/index.html#spiffe">#spiffe</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>시크릿 없는 외부 API 호출</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-22">2026.12.22</time></span></div><ul class="tags"><li><a href="../tags/#eks">#eks</a></li><li><a href="../tags/#iam">#iam</a></li><li><a href="../tags/#pod-identity">#pod-identity</a></li><li><a href="../tags/#security">#security</a></li><li><a href="../tags/#jwt">#jwt</a></li><li><a href="../tags/#spiffe">#spiffe</a></li></ul></header>
 <div class="prose"><div class="callout"><strong>안내</strong>프리뷰 기능의 시험 결과는 내리고 공개 문서를 바탕으로 다시 정리했습니다(2026-12-23).</div>
 
 <p class="lead">Pod가 AWS 밖의 API를 부를 때는 보통 오래 쓰는 API 키를 나눠 줍니다. EKS 문서는 이런 키가 시크릿 저장소, 환경 변수, CI 시스템 여러 곳에 저장되고, 유출되기 쉬우며 교체하기도 어렵다고 설명합니다. 2026년 12월 현재 프리뷰인 <strong>IAM agent and workload identity</strong>(EKS 문서에서는 IAM for agents)를 쓰면 Pod가 키 대신 자기 이름이 적힌, 수명이 짧은 JWT로 인증할 수 있습니다. 이 글은 그 토큰을 받고, 외부 서비스가 검증하고, 더는 주지 않는 방법을 공개 문서를 따라 설명합니다.</p>
@@ -59,7 +59,7 @@
 <h2 id="why">1. API 키와 JWT의 차이</h2>
 
 <p>여기서 쓰는 JWT는 <a href="https://spiffe.io/docs/latest/spiffe-specs/jwt-svid/">JWT-SVID</a>입니다. 워크로드의 이름을 정하는 공개 표준 SPIFFE에서 그 이름을 JWT에 담는 형식입니다. SVID는 SPIFFE Verifiable Identity Document의 줄임말로, 이름을 증명하는 문서라는 뜻입니다.</p>
-<p>이 글에는 다음 용어가 나옵니다. 이름(SPIFFE ID)이 만들어지는 과정은 <a href="../eks-pod-workload-identity/index.html#flow">Pod 단위 워크로드 ID의 2장</a>에서 설명했습니다.</p>
+<p>이 글에는 다음 용어가 나옵니다. 이름(SPIFFE ID)이 만들어지는 과정은 <a href="../eks-pod-workload-identity/#flow">Pod 단위 워크로드 ID의 2장</a>에서 설명했습니다.</p>
 <ul>
 <li><strong>provider</strong>: 이름을 발급하고 토큰에 서명하는 IAM 리소스입니다. 토큰의 발급자(issuer)가 됩니다.</li>
 <li><strong>template</strong>: Pod의 사실로 이름을 만드는 규칙입니다. 어떤 Pod에 이름을 줄지는 여기에 붙는 <strong>attestation 정책</strong>이 정합니다.</li>
@@ -224,7 +224,7 @@
 <h2 id="revoke">5. 수명과 발급 중단</h2>
 
 <p>토큰을 막을 때는 <strong>새 토큰을 받지 못하게 하는 일</strong>과 <strong>이미 발급한 토큰이 만료되는 때</strong>를 나눠 생각해야 합니다.</p>
-<p>새 JWT만 막으려면 역할에 <code>sts:GetWebIdentityToken</code>을 거부하는 문장을 넣고, 조건에 워크로드의 이름과 발급자를 적습니다. AWS 호출은 계속됩니다. attestation 정책에서 워크로드를 빼는 방법은 새 Pod에 적용되며, JWT만 막는 방법이 아닙니다. 제외한 뒤에 시작하는 Pod는 JWT-SVID와 X.509-SVID뿐 아니라 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke">AWS 자격 증명도 받지 못하므로</a> 그 Pod의 AWS 호출은 실패할 수 있습니다. 실행 중인 Pod는 EKS가 역할 세션을 갱신할 때까지 지금의 자격 증명을 유지하며 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke-running">최대 6시간 동안 JWT를 계속 받을 수 있습니다</a>. association에 target role(Pod Identity가 이어서 맡는 두 번째 역할)을 지정했다면 59분입니다. 갱신할 때는 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html">attestation 정책을 다시 평가하므로</a>, 다시 시작하지 않은 Pod도 갱신 뒤에 AWS 호출이 계속된다고 가정하면 안 됩니다. Pod를 다시 시작하면 이 시간을 기다리지 않고 바로 적용되지만, 다시 시작한 Pod도 AWS 자격 증명을 받지 못합니다. AWS 호출을 유지해야 한다면 attestation 정책을 바꾸지 말고 위의 <code>sts:GetWebIdentityToken</code> 거부 문장을 씁니다. template 삭제를 포함한 전체 비교는 <a href="../eks-pod-workload-identity/index.html#revoke">Pod 단위 워크로드 ID의 7장</a>에 있습니다.</p>
+<p>새 JWT만 막으려면 역할에 <code>sts:GetWebIdentityToken</code>을 거부하는 문장을 넣고, 조건에 워크로드의 이름과 발급자를 적습니다. AWS 호출은 계속됩니다. attestation 정책에서 워크로드를 빼는 방법은 새 Pod에 적용되며, JWT만 막는 방법이 아닙니다. 제외한 뒤에 시작하는 Pod는 JWT-SVID와 X.509-SVID뿐 아니라 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke">AWS 자격 증명도 받지 못하므로</a> 그 Pod의 AWS 호출은 실패할 수 있습니다. 실행 중인 Pod는 EKS가 역할 세션을 갱신할 때까지 지금의 자격 증명을 유지하며 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke-running">최대 6시간 동안 JWT를 계속 받을 수 있습니다</a>. association에 target role(Pod Identity가 이어서 맡는 두 번째 역할)을 지정했다면 59분입니다. 갱신할 때는 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html">attestation 정책을 다시 평가하므로</a>, 다시 시작하지 않은 Pod도 갱신 뒤에 AWS 호출이 계속된다고 가정하면 안 됩니다. Pod를 다시 시작하면 이 시간을 기다리지 않고 바로 적용되지만, 다시 시작한 Pod도 AWS 자격 증명을 받지 못합니다. AWS 호출을 유지해야 한다면 attestation 정책을 바꾸지 말고 위의 <code>sts:GetWebIdentityToken</code> 거부 문장을 씁니다. template 삭제를 포함한 전체 비교는 <a href="../eks-pod-workload-identity/#revoke">Pod 단위 워크로드 ID의 7장</a>에 있습니다.</p>
 <p>어느 방법도 <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke-running">이미 발급한 JWT를 취소하지 않습니다</a>. 외부 서비스는 토큰이 만료될 때까지, 최대 1시간 동안 계속 받아들일 수 있습니다. 그래서 수명을 정하는 일이 곧 노출 시간을 정하는 일입니다.</p>
 <ul>
 <li>AWS SDK 경로에서는 <code>DurationSeconds</code>로 수명을 짧게 요청합니다.</li>
@@ -262,13 +262,13 @@
 <li>API: <a href="https://docs.aws.amazon.com/STS/latest/APIReference/API_GetWebIdentityToken.html">STS GetWebIdentityToken</a></li>
 <li>표준: <a href="https://spiffe.io/docs/latest/spiffe-specs/jwt-svid/">SPIFFE JWT-SVID</a></li>
 <li>Kubernetes: <a href="https://kubernetes.io/docs/concepts/configuration/secret/">Secret</a></li>
-<li>이 블로그의 관련 글: <a href="../eks-pod-workload-identity/index.html">Pod 단위 워크로드 ID</a> · <a href="../eks-workload-identity-migration/index.html">EKS 노드 역할에 붙인 앱 권한을 IRSA와 Pod Identity로 옮겨 봤습니다</a></li>
+<li>이 블로그의 관련 글: <a href="../eks-pod-workload-identity/">Pod 단위 워크로드 ID</a> · <a href="../eks-workload-identity-migration/">EKS 노드 역할에 붙인 앱 권한을 IRSA와 Pod Identity로 옮겨 봤습니다</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../configmap-stale-value/index.html"><span>← 이전 글</span>ConfigMap 변경 후에도 남아 있는 이전 설정값의 정체</a><a href="../llm-gateway-bedrock/index.html"><span>다음 글 →</span>LLM 게이트웨이가 필요한 이유: Amazon Bedrock Gateway로 본 한도, 기록, 개인정보</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../configmap-stale-value/"><span>← 이전 글</span>ConfigMap 변경 후에도 남아 있는 이전 설정값의 정체</a><a href="../llm-gateway-bedrock/"><span>다음 글 →</span>LLM 게이트웨이가 필요한 이유: Amazon Bedrock Gateway로 본 한도, 기록, 개인정보</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>

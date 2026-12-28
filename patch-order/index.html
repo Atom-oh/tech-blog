@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>심각도 점수만 본 패치 순서의 빈틈</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/index.html#security">#security</a></li><li><a href="../tags/index.html#inspector">#inspector</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>심각도 점수만 본 패치 순서의 빈틈</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/#security">#security</a></li><li><a href="../tags/#inspector">#inspector</a></li></ul></header>
 <div class="prose"><p class="lead">취약점 목록에 '보통' 등급이 200건 쌓여 있습니다. 급한 '심각'부터 고치고 나머지는 다음 달로 미뤘습니다. 그런데 공격자는 심각도 등급 순서대로 공격하지 않습니다. 등급이 낮은 취약점 두세 개를 이어 써서 침입하기도 합니다. <strong>그렇다면 무엇부터 고쳐야 할까요?</strong> 매달 1일에 순서를 정했다고 치고, 그 뒤 실제로 악용이 확인된 취약점으로 18개월을 채점해 봤습니다. 자료는 2026년 12월 26일에 받았습니다.</p>
 
 <div class="callout warn"><strong>먼저 결론: 점수를 바꾸는 것보다 "확인된 악용"과 "매일"이 먼저입니다</strong>순서를 정한 날 이미 공개돼 있었고 그 뒤 악용이 확인된 것은 243개입니다. '심각'만 고쳤다면 그중 <strong>131개를 놓쳤습니다.</strong> 악용 예측 점수인 EPSS로 바꿔도, '심각'과 같은 수를 고칠 때는 나아졌다고 말할 수 없었습니다. 더 큰 빈틈은 따로 있었습니다. 새로 악용이 확인된 494개 중 <strong>251개는 순서를 정한 날에 공개되지도 않은 취약점</strong>이었습니다. 이 결과와 공식 지침을 합쳐 제가 권하는 순서는 이렇습니다. ① 악용이 확인된 것(KEV), 그 안에서는 인터넷에 열린 서버부터 ② 나머지는 CVSS와 EPSS를 번갈아. 그리고 <strong>매일 다시</strong> 매깁니다. 바로 해 보려면 <a href="#tool">내 목록으로 다시 매기기</a>로 가세요.</div>
@@ -443,7 +443,7 @@ unknown = [r for r in rows if r[&quot;kev&quot;] == UNKNOWN or (r[&quot;kev&quot
 <li><strong>끝</strong>: 패치를 배포한 시각이 아니라, 다시 스캔해서 <strong>사라진 것을 확인한</strong> 시각</li>
 <li><strong>보고</strong>: 평균보다 가장 오래 남은 것. 발표자는 이어 쓰는 공격 때문에 마지막 하나까지 없애야 한다고 말했습니다</li>
 </ul>
-<p>패치를 했는데 옛것이 계속 실행되는 경우는 <a href="../running-kernel-after-patch/index.html">보안 패치 뒤에도 그대로인 실행 중 커널</a>에서, 번호도 없는 패키지를 찾는 법은 <a href="../backdoored-package-locator/index.html">백도어 패키지가 설치된 서버와 컨테이너의 위치</a>에서 다뤘습니다.</p>
+<p>패치를 했는데 옛것이 계속 실행되는 경우는 <a href="../running-kernel-after-patch/">보안 패치 뒤에도 그대로인 실행 중 커널</a>에서, 번호도 없는 패키지를 찾는 법은 <a href="../backdoored-package-locator/">백도어 패키지가 설치된 서버와 컨테이너의 위치</a>에서 다뤘습니다.</p>
 <h2 id="scope">8. 측정 범위와 한계</h2>
 
 <table>
@@ -498,11 +498,11 @@ unknown = [r for r in rows if r[&quot;kev&quot;] == UNKNOWN or (r[&quot;kev&quot
 <li>AWS: <a href="https://docs.aws.amazon.com/inspector/latest/user/findings-managing-exporting-reports.html">Inspector 결과 보고서</a></li>
 <li>이 글의 <a href="../assets/data/patch-order/README.md">스크립트와 원자료</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../ai-agent-inventory/index.html"><span>← 이전 글</span>회사에서 돌고 있는 AI 에이전트의 목록</a><a href="../prompt-injection-detection/index.html"><span>다음 글 →</span>프롬프트 인젝션 탐지 API가 잡는 공격과 놓치는 공격</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../ai-agent-inventory/"><span>← 이전 글</span>회사에서 돌고 있는 AI 에이전트의 목록</a><a href="../prompt-injection-detection/"><span>다음 글 →</span>프롬프트 인젝션 탐지 API가 잡는 공격과 놓치는 공격</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>

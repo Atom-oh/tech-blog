@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>EKS 온디맨드 12대, 증설은 100% Spot으로 — 노드 3대가 동시에 회수되면?</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-15">2026.12.15</time></span></div><ul class="tags"><li><a href="../tags/index.html#eks">#eks</a></li><li><a href="../tags/index.html#karpenter">#karpenter</a></li><li><a href="../tags/index.html#spot">#spot</a></li><li><a href="../tags/index.html#kubernetes">#kubernetes</a></li><li><a href="../tags/index.html#ec2">#ec2</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>EKS 온디맨드 12대, 증설은 100% Spot으로 — 노드 3대가 동시에 회수되면?</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-15">2026.12.15</time></span></div><ul class="tags"><li><a href="../tags/#eks">#eks</a></li><li><a href="../tags/#karpenter">#karpenter</a></li><li><a href="../tags/#spot">#spot</a></li><li><a href="../tags/#kubernetes">#kubernetes</a></li><li><a href="../tags/#ec2">#ec2</a></li></ul></header>
 <div class="prose"><p class="lead">쇼핑몰 서버 세 대가 2분 뒤에 꺼진다고 가정해 봅시다. 이 서버들에는 처리 중인 요청이 10개 있습니다. 새 서버를 준비해도 이미 시작한 요청은 기존 서버에서 마쳐야 합니다. <b>요청을 마치는 데 50초가 더 필요하다면 언제까지 새 서버가 준비돼야 할까요?</b></p>
 
 <div class="callout"><strong>2026년 12월 16일 실측</strong>첫 경고부터 회수 대상 원본 10개가 모두 종료 신호를 받기까지, 기본 Karpenter는 27.0초, 빈자리에 미리 앱을 띄운 경우는 10.8초, 새 노드가 필요했던 경우는 42.8초가 걸렸습니다. 세 조건에서 종료 신호를 걸쳐 처리한 긴 요청 167건이 모두 성공했습니다. <a href="#measurements">실측 표와 조건 보기</a></div>
@@ -890,11 +890,11 @@ istioctl proxy-config endpoints deploy/istio-ingressgateway -n istio-system \
 <p>위 표는 영상처럼 훅이 없을 때입니다. 실습용 YAML의 <code>preStop</code> 10초를 더하고 SIGTERM 시점에 50초가 필요한 새 요청이 있다고 가정하면, 준비 한도는 <code>120 − 3 − 10 − 50 = 57초</code>입니다. 이미 처리 중인 요청은 훅이 실행되는 동안에도 진행됩니다. 같은 요청에 대기 시간 10초가 매번 더해지는 것은 아닙니다.</p>
 <p>추가로 10초의 안전 여유를 두려면 훅 없이 57초, 10초 훅을 쓰면 <strong>47초 안에 대체 용량이 준비</strong>돼야 합니다. 예제 컨트롤러는 준비가 늦어도 Ready와 PDB 조건을 기다립니다. 이 값은 운영 목표이며 그 시각에 자동으로 퇴출을 강행하는 동작은 없습니다.</p>
 <p>그래서 장애 훈련에서는 경고 발생 시각, 마지막 대상 노드의 cordon, 정상 노드에서 20번째 Pod가 Ready가 된 시각, 마지막 SIGTERM, 마지막 요청 완료 시각을 기록합니다. 이 중 가장 오래 걸린 구간이 노드 확보라면 새벽 온디맨드 12대에 남길 여유를 다시 계산하고, 애플리케이션 기동이라면 이미지와 초기화 경로를 먼저 줄이는 편이 효과적입니다.</p></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../ebs-gp3a-eks-logs/index.html"><span>← 이전 글</span>EKS 노드 로그가 폭증할 때, EBS gp3에서 gp3a로 바꾸면 얼마나 버틸까?</a><a href="../eks-statefulset-gp3a/index.html"><span>다음 글 →</span>EKS StatefulSet의 EBS 비용, 2 TiB를 할당하고 1 TiB만 쓰면 gp3a로 얼마나 아낄까?</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../ebs-gp3a-eks-logs/"><span>← 이전 글</span>EKS 노드 로그가 폭증할 때, EBS gp3에서 gp3a로 바꾸면 얼마나 버틸까?</a><a href="../eks-statefulset-gp3a/"><span>다음 글 →</span>EKS StatefulSet의 EBS 비용, 2 TiB를 할당하고 1 TiB만 쓰면 gp3a로 얼마나 아낄까?</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>

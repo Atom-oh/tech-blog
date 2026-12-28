@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>큰 파일을 통째로 다시 올리지 않고 고치고 복사하는 방법</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/index.html#aws">#aws</a></li><li><a href="../tags/index.html#s3">#s3</a></li><li><a href="../tags/index.html#dynamodb">#dynamodb</a></li><li><a href="../tags/index.html#storage">#storage</a></li><li><a href="../tags/index.html#reinvent">#reinvent</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>큰 파일을 통째로 다시 올리지 않고 고치고 복사하는 방법</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/#aws">#aws</a></li><li><a href="../tags/#s3">#s3</a></li><li><a href="../tags/#dynamodb">#dynamodb</a></li><li><a href="../tags/#storage">#storage</a></li><li><a href="../tags/#reinvent">#reinvent</a></li></ul></header>
 <div class="prose"><p class="lead">100GB짜리 게임 파일에서 글자 하나를 고쳤습니다. 100GB를 다시 올려야 할까요? 옆 팀에 복사본을 주려면 100GB를 또 저장해야 할까요? 파일을 <strong>작은 조각들과 조각의 목록</strong>으로 나눠 두면 둘 다 아닙니다. 그렇게 동작하는 작은 저장소를 S3와 DynamoDB로 만들어 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
 
 <div class="callout"><strong>먼저 결론</strong>1GiB 파일 가운데에 1KiB를 끼우고 다시 올릴 때 보낸 양은 통째로 올리면 1GiB, 조각으로 나누면 <b>약 193KiB</b>였습니다. 1TiB 파일의 복사는 S3 객체 복사가 1분 2초, 목록을 가리키는 이름만 새로 적는 복사가 <b>0.02초</b>였습니다. 대신 처음 올릴 때와 읽을 때의 요청 요금과 시간이 늘고, 안 쓰는 조각을 지우는 일이 위험해집니다. 압축하거나 암호화한 파일은 고친 뒤 다시 올리는 양이 거의 줄지 않습니다. 내 파일에 맞는지는 <a href="#fit">8장</a>에서, 직접 해 보려면 <a href="#try">9장</a>에서 시작하세요.</div>
@@ -626,11 +626,11 @@ out.pak: 100.0 MiB, S3 GET 1,408번, sha256 85d6543b2d83bbe9… 원본과 같음
 <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/ErrorCodeBilling.html">S3 오류 응답의 요금</a></li>
 <li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html">DynamoDB 트랜잭션</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../agent-skill-count/index.html"><span>← 이전 글</span>에이전트에게 보여 줄 스킬의 수</a><a href="../ai-reply-grounding-check/index.html"><span>다음 글 →</span>AI 답변을 내보내기 전의 근거 검사</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../agent-skill-count/"><span>← 이전 글</span>에이전트에게 보여 줄 스킬의 수</a><a href="../ai-reply-grounding-check/"><span>다음 글 →</span>AI 답변을 내보내기 전의 근거 검사</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>

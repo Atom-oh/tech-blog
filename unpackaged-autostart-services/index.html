@@ -27,15 +27,15 @@
 <body class="article-page">
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="inner">
-  <a class="brand" href="../index.html" aria-label="Atom 기술 블로그 홈">
+  <a class="brand" href="../" aria-label="Atom 기술 블로그 홈">
     <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="3" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(-45 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" stroke="currentColor" stroke-width="1.8" transform="rotate(45 20 20)"/></svg>
     <span>atom<span class="brand-dot">.</span></span><span class="brand-caption">기술 블로그</span>
   </a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="../index.html">글 목록</a><a href="../tags/index.html">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
+  <nav class="site-nav" aria-label="주 메뉴"><a href="../">글 목록</a><a href="../tags/">태그</a><a class="rss-link" href="../feed.xml"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="5" cy="15" r="1.5" fill="currentColor"/><path d="M4 9a7 7 0 0 1 7 7M4 4a12 12 0 0 1 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RSS</a><button class="theme-toggle" type="button" hidden><span class="to-dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="visually-hidden">어두운 테마로 전환</span></span><span class="to-light"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="visually-hidden">밝은 테마로 전환</span></span></button></nav>
 </div></header>
 <main id="main" class="wrap">
 <article>
-<header class="post-head"><a class="back-link" href="../index.html">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>패키지에 없는 자동 실행 서비스의 정체</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/index.html#security">#security</a></li><li><a href="../tags/index.html#linux">#linux</a></li><li><a href="../tags/index.html#ec2">#ec2</a></li><li><a href="../tags/index.html#eks">#eks</a></li></ul></header>
+<header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>패키지에 없는 자동 실행 서비스의 정체</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/#security">#security</a></li><li><a href="../tags/#linux">#linux</a></li><li><a href="../tags/#ec2">#ec2</a></li><li><a href="../tags/#eks">#eks</a></li></ul></header>
 <div class="prose"><p class="lead">서버에 <code>system-update</code>라는 서비스가 있습니다. 이름은 그럴듯한데 설치한 기억이 없습니다. 백신은 이상이 없다고 합니다. <strong>지워도 될까요?</strong> 답은 "아직 지우지 마세요"입니다. 누가 넣었는지부터 확인해야 합니다. 내가 설치하지 않았는데 재부팅해도 다시 실행되는 프로그램을 찾는 방법을, 정답을 아는 서버로 재 봤습니다. 숫자는 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
 
 <div class="callout warn"><strong>먼저 결론: 설정 파일과 실행 파일의 출처를 둘 다 물어보세요</strong><code>systemctl</code> 목록에는 이름만 나오고, 사용자 서비스와 cron은 아예 나오지 않았습니다. 패키지 검사로 유명한 <code>rpm -Va</code>는 새로 추가된 파일을 말해 주지 않아 12개 중 10개를 놓쳤습니다. 자동 실행 경로의 파일마다 <strong>"어느 패키지가 넣었나"와 "내용이 그대로인가"</strong>를 함께 물으면 12개를 모두 찾았습니다. 다만 <strong>패키지 밖이라고 악성은 아닙니다.</strong> EKS(AWS의 관리형 Kubernetes)용 서버 이미지에서는 노드의 핵심인 <code>kubelet</code>도 패키지 밖이었습니다. 바로 점검하려면 <a href="#check">점검 방법</a>으로, 이미 찾았다면 <a href="#found">지우기 전에 할 일</a>로 가세요.</div>
@@ -416,7 +416,7 @@ sudo python3 -I check-autostart.py --root /mnt/evidence
 </tr>
 </tbody>
 </table>
-<p><strong>점검 스크립트가 보지 않는 곳</strong>도 있습니다. 셸 시작 파일(<code>.bashrc</code>, <code>/etc/profile.d</code>), udev 규칙, 커널 모듈, PAM, <code>ld.so.preload</code>, 컨테이너의 재시작 설정, 데스크톱 자동 시작, 유닛의 <code>EnvironmentFile</code>입니다. 스크립트가 다시 부르는 다른 스크립트도 따라가지 않습니다. 패키지로 설치된 악성 프로그램은 "패키지 소속"으로 나옵니다. 백도어가 든 패키지가 어느 서버와 컨테이너에 있는지 찾는 방법은 <a href="../backdoored-package-locator/index.html">백도어 패키지가 설치된 서버와 컨테이너의 위치</a>에서 다뤘습니다. "0개"라는 답은 <strong>이 스크립트가 보는 범위에서</strong> 없다는 뜻입니다.</p>
+<p><strong>점검 스크립트가 보지 않는 곳</strong>도 있습니다. 셸 시작 파일(<code>.bashrc</code>, <code>/etc/profile.d</code>), udev 규칙, 커널 모듈, PAM, <code>ld.so.preload</code>, 컨테이너의 재시작 설정, 데스크톱 자동 시작, 유닛의 <code>EnvironmentFile</code>입니다. 스크립트가 다시 부르는 다른 스크립트도 따라가지 않습니다. 패키지로 설치된 악성 프로그램은 "패키지 소속"으로 나옵니다. 백도어가 든 패키지가 어느 서버와 컨테이너에 있는지 찾는 방법은 <a href="../backdoored-package-locator/">백도어 패키지가 설치된 서버와 컨테이너의 위치</a>에서 다뤘습니다. "0개"라는 답은 <strong>이 스크립트가 보는 범위에서</strong> 없다는 뜻입니다.</p>
 <p>공개한 스크립트는 측정에 쓴 것보다 조금 새것입니다. 실험 서버를 지운 뒤 코드 검토에서 찾은 빈틈(역슬래시로 끝나는 주석 다음 줄을 놓침, 환경 변수용 generator 폴더를 안 봄, 특이한 홈 폴더 이름에서 멈춤, Docker 서버에서 실행 중인 컨테이너를 부팅 항목으로 셈)을 고쳤습니다. 16 KiB가 넘는 명령은 해석하지 않고 "확인 불가"로 답합니다. <strong>실험 서버에서는 다시 재지 못했고</strong>, 테스트와 다른 AL2023 서버 1대에서만 전후를 견줬습니다. 그 서버에서는 패키지 소속 항목이 1개 늘고, 실행 중이던 컨테이너 11개가 빠졌고, 나머지는 같았습니다. 그래서 직접 실행하면 전체 항목 수가 본문의 출력과 조금 다를 수 있습니다.</p>
 <p>서버는 모두 t4g.small(arm64)입니다. AL2023은 2023.12.20261219(systemd 252, rpm 4.16), Bottlerocket은 EKS 1.35용 1.72.0을 클러스터 없이 켰습니다. AL2023의 기본 AMI에는 cron이 없어서 <code>cronie</code>를 설치하고 시험했습니다. GuardDuty는 계정에 이미 켜져 있던 설정을 그대로 썼고 에이전트는 1.17.4입니다.</p>
 <p>모든 서버는 사설 서브넷에 두고 Session Manager로만 관리했습니다. 끝난 뒤 자원을 지우고 조회로 확인했습니다(<a href="../assets/data/unpackaged-autostart-services/measured/teardown.txt">teardown.txt</a>). 비용은 <strong>1달러 미만</strong>으로 추정합니다. 서버 시간(t4g.small 시간당 0.0208달러)에 디스크와 스냅샷을 더한 값이고, GuardDuty와 NAT 사용료는 따로 계산하지 않았습니다. 청구서로도 확인하지 않았습니다.</p>
@@ -430,11 +430,11 @@ sudo python3 -I check-autostart.py --root /mnt/evidence
 <li>원리 문서: <a href="https://www.atomai.click/kubernetes-docs/ko/basics/07-systemd-autostart-file-origin">systemd 자동 실행과 파일 출처</a> · <a href="https://www.atomai.click/kubernetes-docs/ko/basics/01-linux-basics">Linux 기초</a> · <a href="https://www.atomai.click/kubernetes-docs/ko/security/08-runtime-security">런타임 보안</a></li>
 <li>이 글의 <a href="../assets/data/unpackaged-autostart-services/README.md">스크립트와 원자료</a></li>
 </ul></div>
-<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../backdoored-package-locator/index.html"><span>← 이전 글</span>백도어 패키지가 설치된 서버와 컨테이너의 위치</a><a href="../iam-policy-auto-approval/index.html"><span>다음 글 →</span>자동 승인해도 되는 IAM 정책 변경의 기준</a></nav>
+<nav class="post-nav" aria-label="이전 글과 다음 글"><a href="../backdoored-package-locator/"><span>← 이전 글</span>백도어 패키지가 설치된 서버와 컨테이너의 위치</a><a href="../iam-policy-auto-approval/"><span>다음 글 →</span>자동 승인해도 되는 IAM 정책 변경의 기준</a></nav>
 </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div><a class="footer-brand" href="../index.html">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
+  <div><a class="footer-brand" href="../">atom.</a><p>직접 구성하고, 측정하고, 기록합니다.</p></div>
   <div class="footer-links"><a href="https://presentation.atomai.click/">발표 자료 <span aria-hidden="true">↗</span></a><a href="../feed.xml">RSS 구독 <span aria-hidden="true">↗</span></a><span>© 2026 Atom</span></div>
 </div></footer>
 <script>
