@@ -32,10 +32,11 @@
   if (!summary) return;
   summary.addEventListener('toggle', () => {
     if (summary.open) {
-      frame.contentWindow.postMessage(JSON.stringify({event: 'command', func: 'pauseVideo', args: []}), new URL(frame.src).origin);
+      frame.contentWindow.postMessage(JSON.stringify({event: 'command', func: 'pauseVideo', args: []}), '*');  // no secrets, and the frame may still be blank
     } else {
       const short = summary.querySelector('iframe');
-      if (short) short.src = short.src;
+      // Replacing the element stops playback; reassigning src of a hidden lazy iframe does not.
+      if (short) short.replaceWith(short.cloneNode());
     }
   });
 })();
