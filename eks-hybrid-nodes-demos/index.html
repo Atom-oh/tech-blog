@@ -36,7 +36,7 @@
 <main id="main" class="wrap">
 <article>
 <header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>EKS Hybrid Nodes를 직접 돌려 봤습니다: gateway를 아껴 써야 하는 이유부터 SNAT 없는 연결, PrivateLink, 링크 단절까지</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-10-19">2026.10.19</time></span></div><ul class="tags"><li><a href="../tags/#eks">#eks</a></li><li><a href="../tags/#hybrid-nodes">#hybrid-nodes</a></li><li><a href="../tags/#cilium">#cilium</a></li><li><a href="../tags/#networking">#networking</a></li></ul></header>
-<div class="prose"><p class="lead">EKS Hybrid Nodes Deep Dive 세션의 5부(라이브 데모)를 준비하며 실제 클러스터에서 직접 테스트했습니다. 이 글에는 세션에서 보여 드린 영상 다섯 편의 내용에 더해, 발표에서 다 설명하지 못한 설정과 실패 원인까지 정리했습니다. 수치는 모두 2026년 10월 15일부터 19일 사이에 측정했습니다. 시나리오마다 1~3회만 측정했으므로 작은 차이는 오차로 봐야 합니다.</p>
+<div class="prose"><p class="lead">EKS Hybrid Nodes Deep Dive 세션의 5부(라이브 데모)를 준비하며 실제 클러스터에서 직접 테스트했습니다. 이 글에는 세션에서 보여 드린 영상 다섯 편의 내용에 더해, 발표에서 다 설명하지 못한 설정과 실패 원인까지 정리했습니다. 수치는 모두 2026년 10월 15일부터 19일 사이에 측정했습니다. 시나리오마다 1~3회(데모 1은 녹화 회차를 포함해 4회)만 측정했으므로 작은 차이는 오차로 봐야 합니다.</p>
 
 <p><link rel="stylesheet" href="../assets/lesson-player.css"></p>
 <figure class="video" id="practice">
@@ -154,7 +154,7 @@
 
 <figure class="video"><video src="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v2-bursting.mp4" poster="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v2-bursting.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 2 녹화 영상 (3분 36초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
 
-<p>온프렘 용량이 차면 Karpenter로 EC2 burst 노드를 띄우고, 부하가 줄면 Pod를 다시 온프렘에만 남기려는 요구가 많습니다. 용량이 부족할 때 클라우드로 확장하는 과정은 쉽습니다. 부하가 줄었을 때 축소하는 과정이 더 까다롭습니다. ReplicaSet은 스케일 인할 때 <code>controller.kubernetes.io/pod-deletion-cost</code>가 낮은 Pod, 같은 노드에 복제본이 많은 Pod, 최근에 만든 Pod 순으로 지웁니다. 위치는 보지 않으므로 온프렘 Pod가 먼저 지워질 수 있습니다.</p>
+<p>온프렘 용량이 차면 Karpenter로 EC2 burst 노드를 띄우고, 부하가 줄면 Pod를 다시 온프렘에만 남기려는 요구가 많습니다. 용량이 부족할 때 클라우드로 확장하는 과정은 쉽습니다. 부하가 줄었을 때 축소하는 과정이 더 까다롭습니다. ReplicaSet은 스케일 인할 때 노드에 배치되지 않았거나, Running이 아니거나, Ready가 아닌 Pod를 먼저 지웁니다. 모두 Running이고 Ready라면 <code>controller.kubernetes.io/pod-deletion-cost</code>가 낮은 Pod부터 지우고, 값이 같으면 같은 노드에 복제본이 많은 Pod, Ready가 된 지 얼마 안 된 Pod 순으로 비교합니다. Ready 경과 시간은 2배 단위 구간으로 묶어 비교하고 같은 구간이면 UID로 정하며, 재시작 횟수와 생성 시각은 Ready 시각이 똑같을 때만 봅니다(<a href="https://github.com/kubernetes/kubernetes/blob/v1.36.0/pkg/controller/controller_utils.go">Kubernetes 1.36 <code>ActivePodsWithRanks</code></a>). 위치는 보지 않으므로 온프렘 Pod가 먼저 지워질 수 있습니다.</p>
 <p>세 시나리오를 같은 순서(3개, 15개, 12개로 예열, 10개, 3개)로 비교했습니다. Pod 요청량은 930m라 hybrid 노드 2대에 8개가 들어갑니다.</p>
 <table>
 <thead>
@@ -192,7 +192,7 @@
 </table>
 <ul>
 <li><strong>A</strong>에서는 온프렘 Pod가 먼저 지워졌습니다.</li>
-<li><strong>B</strong>는 Kyverno가 Pod 바인딩 시점에 노드를 보고 hybrid Pod에 cost를 붙여 온프렘 Pod 8개를 모두 지켰습니다. 남은 클라우드 Pod 2개는 burst 노드 4대에 흩어졌습니다.</li>
+<li><strong>B</strong>는 Kyverno가 Pod 바인딩 시점에 노드를 보고 hybrid Pod에 cost를 붙여 온프렘 Pod 8개를 모두 지켰습니다. 클라우드 Pod 2개가 남았고 burst NodeClaim(표의 burst EC2)은 4개였습니다.</li>
 <li><strong>C</strong>에서는 Karpenter(alpha 기능 게이트)가 비울 수 있는 burst 노드의 Pod에 음수 cost를 설정했습니다. 그 결과 남는 노드는 3대로 줄었고, 정리도 더 빨랐습니다. 다만 1회만 측정했으므로 B와 C의 차이는 반복 측정으로 확인해야 합니다.</li>
 </ul>
 <p>Karpenter는 사용률이 낮아 중단할 수 있는 노드만 순위를 매기고 1~5분마다 다시 계산합니다. 모든 노드가 가득 찬 상태에서 바로 줄이면 기록된 cost가 없어 C가 B와 같아집니다. 이 때문에 데모에서는 12개로 예열한 뒤 기다렸습니다. 녹화 회차에서는 15개가 모두 Ready가 되기까지 35초, 3개로 줄인 뒤 burst NodeClaim이 모두 사라지기까지 약 104초가 걸렸습니다.</p>
@@ -233,7 +233,7 @@
 </tr>
 <tr>
 <td>inference Pod</td>
-<td>컨테이너 1개, <code>istio-proxy</code> 없음, <code>hostNetwork=false</code>, Pod IP <code>172.17.1.161</code></td>
+<td>컨테이너 1개, <code>istio-proxy</code> 없음, <code>hostNetwork=false</code>, Pod IP <code>172.17.x.x</code> (remote pod network)</td>
 </tr>
 <tr>
 <td>클라우드 Pod 호출</td>
@@ -316,10 +316,9 @@
 </tr>
 </tbody>
 </table>
-<p>타깃 갱신은 Load Balancer Controller가 담당합니다. gateway는 VPC 밖 Pod IP로 가는 경로만 제공합니다. ALB 앞단이 아무리 안정적이어도 gateway 리더 전환 중에는 요청이 실패했습니다(191건 중 1건). 중요 서비스를 hybrid Pod에서 ALB로 노출한다면, Pod CIDR을 라우팅 가능하게 만들어 ALB에서 TGW나 DX로 바로 가는 경로를 먼저 검토해야 합니다. 녹화 회차에서도 재시작 50초 뒤 새 Pod IP만 healthy로 남았고, 부하 174건 중 오류는 0이었습니다. 온프렘 클라이언트가 internal ALB를 쓰려면 온프렘 DNS가 ALB 이름을 private IP로 풀어야 합니다(Route 53 Resolver inbound endpoint). AWS 문서도 리전에서 오는 트래픽은 ALB로, 온프렘에서 오는 트래픽은 온프렘 쪽 Ingress나 LB로 받으라고 권장합니다.</p>
+<p>타깃 갱신은 Load Balancer Controller가 담당합니다. gateway는 VPC 밖 Pod IP로 가는 경로만 제공합니다. ALB 앞단이 아무리 안정적이어도 gateway 리더 전환 중에는 요청이 실패했습니다(191건 중 1건). 중요 서비스를 hybrid Pod에서 ALB로 노출한다면, Pod CIDR을 라우팅 가능하게 만들어 ALB에서 TGW나 DX로 바로 가는 경로를 먼저 검토해야 합니다. 녹화 회차에서도 재시작 50초 뒤 새 Pod IP만 healthy로 남았고, 부하 174건 중 오류는 0이었습니다.</p>
+<p>온프렘에서 internal ALB로 들어올 때는 이름 해석도 확인해야 합니다. internal ALB의 기본 DNS 이름은 공개 DNS에서도 private IP로 해석됩니다(<a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html">ELB 동작 방식</a>). 따라서 기본 이름을 쓰는 온프렘 클라이언트에게 필요한 것은 VPC까지의 네트워크 경로이고, private hosted zone의 자체 도메인을 붙였다면 Route 53 Resolver inbound endpoint 같은 DNS 전달 구성이 필요합니다. AWS 문서는 리전에서 오는 트래픽은 ALB로, 온프렘에서 오는 트래픽은 온프렘 쪽 Ingress나 LB로 받으라고 권장합니다.</p>
 <h2 id="conn">7. 데모 5: SNAT 없는 Pod 연결과 PrivateLink</h2>
-
-<figure class="video"><video src="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v5-connectivity.mp4" poster="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v5-connectivity.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 5 녹화 영상 (2분 32초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
 
 <p>"방화벽이 온프렘 Pod를 노드 IP가 아니라 Pod IP로 구분해야 한다"는 요구사항을 받았습니다. 기본 구성에서는 Pod 트래픽이 클러스터 밖으로 나갈 때 Cilium이 노드 IP로 masquerade하고, hybrid 노드 사이는 VXLAN 바깥 헤더(노드 IP)로 감싸지므로 방화벽은 Pod IP를 볼 수 없습니다.</p>
 <h3>지원 범위부터 확인</h3>
@@ -511,7 +510,7 @@ vtep:
 <p>같게 할 수 없습니다. <a href="https://docs.aws.amazon.com/eks/latest/userguide/hybrid-nodes-networking.html">네트워킹 준비 문서</a>는 온프렘 노드 CIDR과 Pod CIDR이 RFC 1918(또는 RFC 6598) 대역 안에 있고, <strong>서로, 그리고 VPC CIDR, Service CIDR과 겹치지 않아야</strong> 한다고 요구합니다. <a href="https://docs.aws.amazon.com/eks/latest/userguide/hybrid-nodes-cni.html">CNI 문서</a>도 Cilium의 Pod CIDR이 온프렘 노드 CIDR과 겹치면 안 된다고 적고 있습니다.</p>
 <p>SNAT을 끄는 것과 Pod IP를 라우팅할 수 있는지는 별개의 문제입니다. SNAT을 끄면 패킷에는 Pod IP가 그대로 실립니다. 라우팅이 가능하려면 네트워크가 그 Pod IP로 가는 응답을 어느 노드로 보내야 하는지 알아야 합니다. 따라서 SNAT을 끄면 응답을 돌려보낼 경로가 반드시 필요합니다.</p>
 <ul>
-<li><strong>Pod IP는 노드 NIC에 붙은 주소가 아닙니다.</strong> Cilium cluster-pool은 노드마다 Pod 블록(이 시험은 <code>/25</code>)을 나눠 주고, Pod는 노드 안의 별도 네트워크 네임스페이스에 있습니다. 라우터는 "172.17.0.128/25는 노드 172.18.38.77로" 같은 L3 경로로 찾아갑니다. Pod IP가 노드 서브넷 안에 있으면 라우터는 그 주소를 같은 링크에 있다고 보고 ARP를 보내는데, 대답할 NIC가 없어 통신이 안 됩니다.</li>
+<li><strong>Pod IP는 노드 NIC에 붙은 주소가 아닙니다.</strong> Cilium cluster-pool은 노드마다 Pod 블록(이 시험은 <code>/25</code>)을 나눠 주고, Pod는 노드 안의 별도 네트워크 네임스페이스에 있습니다. 라우터는 "172.17.0.128/25는 노드 172.18.x.x로" 같은 L3 경로로 찾아갑니다. Pod IP가 노드 서브넷 안에 있으면 라우터는 그 주소를 같은 링크에 있다고 보고 ARP를 보내는데, 대답할 NIC가 없어 통신이 안 됩니다.</li>
 <li><strong>주소가 겹칩니다.</strong> 노드 서브넷 안의 주소를 Pod에 나눠 주면 다른 서버나 장비와 같은 IP를 받을 수 있습니다.</li>
 <li><strong>EKS가 두 대역을 구분해서 씁니다.</strong> control plane은 remote node network로 kubelet(10250)에, remote pod network로 webhook 같은 Pod에 접속합니다. 클라우드 쪽 route table, TGW, SG 규칙도 두 대역을 따로 다룹니다.</li>
 </ul>
@@ -521,7 +520,7 @@ vtep:
 <h3>실제 온프렘에서는 무엇이 달라지나요?</h3>
 <ul>
 <li>정적 경로 대신 Cilium BGP Control Plane으로 노드별 Pod 블록을 온프렘 라우터에 광고합니다. 정적 경로는 노드가 다시 조인해 Pod 블록이 바뀌면 틀어집니다.</li>
-<li>온프렘 DNS 서버에 <code>amazonaws.com</code>(그리고 internal ALB 이름이 있는 영역)을 Route 53 Resolver inbound endpoint로 보내는 조건부 전달 규칙을 둡니다.</li>
+<li>PrivateLink private DNS를 쓰려면 온프렘 DNS 서버에 <code>amazonaws.com</code>을 Route 53 Resolver inbound endpoint로 보내는 조건부 전달 규칙을 둡니다. internal ALB의 기본 DNS 이름에는 이 규칙이 필요 없지만, private hosted zone의 자체 도메인을 쓴다면 그 영역도 전달해야 합니다.</li>
 <li>MTU는 실제 환경에서 다시 확인해야 합니다. 시험 환경에서는 Pod MTU 9001, TGW 한도 8500이었고, 32 MiB TCP 전송과 8500바이트 DF ping에 문제가 없었습니다. DX나 VPN 경로, 그리고 MSS 조정이 없는 UDP는 별도로 검증해야 합니다.</li>
 </ul>
 <h2 id="wrap">10. 정리와 비용</h2>
@@ -577,7 +576,7 @@ vtep:
 <li><a href="https://docs.aws.amazon.com/eks/latest/userguide/hybrid-nodes-ingress.html">Configure Ingress for hybrid nodes</a></li>
 <li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html">AWS PrivateLink for Amazon S3</a></li>
 <li><a href="https://karpenter.sh/preview/concepts/pod-deletion-cost/">Karpenter: pod deletion cost</a></li>
-<li>세션 자료: <a href="https://presentation.atomai.click/eks-hybrid-nodes/toc.html">Deep Dive 덱 목차</a>, <a href="https://presentation.atomai.click/eks-hybrid-nodes/05-live-demo.html">5부 라이브 데모</a>, <a href="https://presentation.atomai.click/eks-hybrid-nodes/demo-guide.html">데모 구현 가이드</a></li>
+<li>세션 자료: <a href="https://presentation.atomai.click/eks-hybrid-nodes/toc.html">Deep Dive 덱 목차</a>, <a href="https://presentation.atomai.click/eks-hybrid-nodes/demo-guide.html">데모 구현 가이드</a></li>
 </ul></div>
 <nav class="post-nav" aria-label="이전 글과 다음 글"><span></span><a href="../eks-automode-karpenter/"><span>다음 글 →</span>EKS Auto Mode와 Karpenter 1.15를 나란히 돌려 봤습니다: 스케일 아웃, Balanced consolidation, Drift, Spot 중단</a></nav>
 </article>
