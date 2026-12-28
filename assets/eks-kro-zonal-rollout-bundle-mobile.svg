@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 850" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
 <title>앱 하나의 정의와 필드의 주인</title>
-<desc>사람은 SpotApp의 spec.version만 바꾼다. kro가 ZoneRollout, ReclaimPolicy, Deployment, ScaledObject, canary용 Rollout, Service와 Istio 규칙을 만든다. AZ별 버전은 ZoneRollout의 status에 전용 제어기가 적고, kro가 읽어 Deployment에 넣는다. Pod 수는 KEDA, PDB와 임시 Pod는 4편의 제어기, canary 판정은 Argo Rollouts가 맡는다.</desc>
+<desc>사람은 SpotApp의 spec.version만 바꾼다. kro가 ZoneRollout, ReclaimPolicy, Deployment, ScaledObject, canary용 Rollout, Service와 Istio 규칙을 만든다. AZ별 버전은 ZoneRollout의 status에 전용 Controller가 적고, kro가 읽어 Deployment에 넣는다. Pod 수는 KEDA, PDB와 임시 Pod는 4편의 Controller, canary 판정은 Argo Rollouts가 맡는다.</desc>
 <defs><marker id="m-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f6b5f"/></marker><marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f5d8a"/></marker><marker id="m-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a03d1c"/></marker><marker id="m-ochre" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#735a25"/></marker><marker id="m-white" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686a63"/></marker></defs>
 <rect width="360" height="850" rx="16" fill="#faf9f6"/>
 <rect x="16" y="16" width="328" height="122" rx="10" fill="#e7f2ec" stroke="#3f6b5f" stroke-width="1.4"/>
@@ -14,7 +14,7 @@
 <rect x="28" y="206" width="304" height="92" rx="10" fill="#fff" stroke="#686a63" stroke-width="1.4"/>
 <text x="42" y="230" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">ZoneRollout 1개</text>
 <text x="42" y="251" font-size="13" fill="#55574f" text-anchor="start">AZ별 버전을 정하는 자리</text>
-<text x="42" y="272" font-size="13.5" fill="#735a25" font-weight="bold" text-anchor="start">ZoneRollout 제어기</text>
+<text x="42" y="272" font-size="13.5" fill="#735a25" font-weight="bold" text-anchor="start">ZoneRollout Controller</text>
 <text x="42" y="289" font-size="13" fill="#55574f" text-anchor="start">AZ별 버전을 status에 한 단계씩</text>
 <rect x="28" y="309" width="304" height="92" rx="10" fill="#fff" stroke="#686a63" stroke-width="1.4"/>
 <text x="42" y="333" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">Deployment 6개</text>
@@ -34,7 +34,7 @@
 <rect x="28" y="618" width="304" height="92" rx="10" fill="#fff" stroke="#686a63" stroke-width="1.4"/>
 <text x="42" y="642" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">ReclaimPolicy 1개</text>
 <text x="42" y="663" font-size="13" fill="#55574f" text-anchor="start">4편의 회수 정책</text>
-<text x="42" y="684" font-size="13.5" fill="#a03d1c" font-weight="bold" text-anchor="start">ReclaimPolicy 제어기</text>
+<text x="42" y="684" font-size="13.5" fill="#a03d1c" font-weight="bold" text-anchor="start">ReclaimPolicy Controller</text>
 <text x="42" y="701" font-size="13" fill="#55574f" text-anchor="start">PDB 6개와 임시 Pod</text>
 <rect x="28" y="721" width="304" height="92" rx="10" fill="#fff" stroke="#686a63" stroke-width="1.4"/>
 <text x="42" y="745" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">Service 2개, Istio 규칙 4개</text>

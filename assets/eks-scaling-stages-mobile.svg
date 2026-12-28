@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 380" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
-<title>부하를 올린 뒤 새 노드가 첫 조회를 처리하기까지</title>
-<desc>OpenSearch search 노드, 기본: 신호 44초까지, 노드 76초까지, OpenSearch 기동 136초까지, 복사본 145초까지. OpenSearch search 노드, 예열: 신호 59초까지, 노드 90초까지, OpenSearch 기동 150초까지, 예열, 복사본 194초까지. Aurora reader, 연결을 새로 맺는 앱: 신호 310초까지, 생성 575초까지.</desc>
+<title>부하를 올린 뒤 새 Node가 첫 조회를 처리하기까지</title>
+<desc>OpenSearch search Node, 기본: 신호 44초까지, Node 76초까지, OpenSearch 기동 136초까지, replica 145초까지. OpenSearch search Node, 예열: 신호 59초까지, Node 90초까지, OpenSearch 기동 150초까지, 예열, replica 194초까지. Aurora reader, 연결을 새로 맺는 앱: 신호 310초까지, 생성 575초까지.</desc>
 <defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6690"/></marker></defs>
 <rect width="360" height="380" rx="16" fill="#faf9f6"/>
 <text x="20" y="34" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">부하를 올린 뒤 첫 조회까지</text>
 <text x="20" y="56" font-size="13" fill="#55574f" text-anchor="start">3회의 중앙값(초)</text>
-<text x="20" y="92" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">OpenSearch search 노드, 기본</text>
+<text x="20" y="92" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">OpenSearch search Node, 기본</text>
 <rect x="20" y="102" width="20.45" height="30" rx="2" fill="#b44824" stroke="none" />
 <rect x="41.95" y="102" width="14.55" height="30" rx="2" fill="#63655d" stroke="none" />
 <rect x="58" y="102" width="28.25" height="30" rx="2" fill="#2f6690" stroke="none" />
 <rect x="87.75" y="102" width="3.15" height="30" rx="2" fill="#5d8fb0" stroke="none" />
 <text x="98.4" y="122" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">145초</text>
-<text x="20" y="178" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">OpenSearch search 노드, 예열</text>
+<text x="20" y="178" font-size="14" fill="#262724" font-weight="bold" text-anchor="start">OpenSearch search Node, 예열</text>
 <rect x="20" y="188" width="28.2" height="30" rx="2" fill="#b44824" stroke="none" />
 <rect x="49.7" y="188" width="13.75" height="30" rx="2" fill="#63655d" stroke="none" />
 <rect x="64.95" y="188" width="28.45" height="30" rx="2" fill="#2f6690" stroke="none" />
@@ -28,9 +28,9 @@
 <rect x="20" y="360" width="12" height="12" rx="2" fill="#b44824" stroke="none" />
 <text x="37" y="371" font-size="12" fill="#262724" text-anchor="start">신호</text>
 <rect x="78" y="360" width="12" height="12" rx="2" fill="#63655d" stroke="none" />
-<text x="95" y="371" font-size="12" fill="#262724" text-anchor="start">노드</text>
+<text x="95" y="371" font-size="12" fill="#262724" text-anchor="start">Node</text>
 <rect x="136" y="360" width="12" height="12" rx="2" fill="#2f6690" stroke="none" />
 <text x="153" y="371" font-size="12" fill="#262724" text-anchor="start">기동·생성</text>
 <rect x="230" y="360" width="12" height="12" rx="2" fill="#5d8fb0" stroke="none" />
-<text x="247" y="371" font-size="12" fill="#262724" text-anchor="start">복사본(예열 포함)</text>
+<text x="247" y="371" font-size="12" fill="#262724" text-anchor="start">replica(예열 포함)</text>
 </svg>

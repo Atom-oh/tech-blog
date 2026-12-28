@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="14" fill="#262724">
 <title>Pod를 늘릴 때의 DB 연결 실패</title>
-<desc>연결 예산이 없는 구성(Pod마다 15개)은 Pod가 4개일 때 실패가 없다가 8개, 12개로 늘면서 약 절반이 실패합니다. 예산을 나눈 구성(7개)은 처음에 대부분 실패하지만 12개가 뜬 뒤 실패가 없습니다.</desc>
+<desc>연결 한도를 따지지 않은 구성(Pod마다 15개)은 Pod가 4개일 때 실패가 없다가 8개, 12개로 늘면서 약 절반이 실패합니다. 연결 한도를 최대 Pod 수로 나눈 구성(7개)은 처음에 대부분 실패하지만 12개가 뜬 뒤 실패가 없습니다.</desc>
 <defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b44824"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6690"/></marker></defs>
 <rect width="960" height="330" rx="16" fill="#faf9f6"/>
 <text x="24" y="34" font-size="18" fill="#262724" font-weight="bold" text-anchor="start">Pod를 늘린 뒤의 요청 실패</text>
