@@ -11,24 +11,20 @@ tags: aurora, mysql, rds, failover, multi-az
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<video controls playsinline preload="none" poster="../assets/videos/aurora-mysql-failover/practice.jpg" aria-label="주문 도중 연결이 끊기면 저장됐을까? Aurora MySQL 장애 전환 실습">
-<source src="../assets/videos/aurora-mysql-failover/practice.mp4" type="video/mp4">
-<source src="../assets/videos/aurora-mysql-failover/practice.webm" type="video/webm">
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4">실습 영상 열기</a>
-</video>
-<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/aurora-mysql-failover/practice.mp4">영상 열기</a> · <a href="../assets/videos/aurora-mysql-failover/practice.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/rU2j-K4IkZw?playsinline=1&amp;enablejsapi=1" title="Aurora MySQL Failover의 수동 전환과 자동 복구, Multi-AZ의 보호 범위 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/rU2j-K4IkZw">YouTube에서 보기</a> · <a href="../assets/videos/aurora-mysql-failover/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/aurora-mysql-failover/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=0" data-second="0"><time>00:00</time>사라진 주문 응답</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=44" data-second="44"><time>00:44</time>쓰기 담당의 교대</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=105" data-second="105"><time>01:45</time>실습 환경 점검</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=165" data-second="165"><time>02:45</time>접속과 기록 준비</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=227" data-second="227"><time>03:47</time>쓰기 관측 시작</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=288" data-second="288"><time>04:48</time>수동 전환 따라가기</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=349" data-second="349"><time>05:49</time>복구 기록 해석</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=413" data-second="413"><time>06:53</time>주문 내역의 읽기 경로</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=515" data-second="515"><time>08:35</time>주문 결과 판정</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=0" data-second="0"><time>00:00</time>사라진 주문 응답</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=44" data-second="44"><time>00:44</time>쓰기 담당의 교대</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=105" data-second="105"><time>01:45</time>실습 환경 점검</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=165" data-second="165"><time>02:45</time>접속과 기록 준비</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=227" data-second="227"><time>03:47</time>쓰기 관측 시작</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=288" data-second="288"><time>04:48</time>수동 전환 따라가기</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=349" data-second="349"><time>05:49</time>복구 기록 해석</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=413" data-second="413"><time>06:53</time>주문 내역의 읽기 경로</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=515" data-second="515"><time>08:35</time>주문 결과 판정</a>
 </nav>
 </details>
 </figure>

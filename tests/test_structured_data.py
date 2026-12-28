@@ -256,9 +256,11 @@ class GeneratedPagesTest(unittest.TestCase):
         self.assertEqual(video["duration"], "PT20S")
         self.assertEqual(video["contentUrl"], f"{build.SITE_URL}/assets/videos/linux-file-read/read.mp4")
 
-    def test_standalone_guide_links_its_two_videos(self):
-        [data] = blocks((ROOT / "elb-envoy-xds-auth-guide/index.html").read_text(encoding="utf-8"))
-        self.assertEqual([v["duration"] for v in data["video"]], ["PT9M20.8S", "PT1M30.1S"])
+    def test_standalone_guide_embeds_youtube_without_video_objects(self):
+        html = (ROOT / "elb-envoy-xds-auth-guide/index.html").read_text(encoding="utf-8")
+        self.assertEqual(html.count('<iframe src="https://www.youtube-nocookie.com/embed/'), 2)
+        [data] = blocks(html)
+        self.assertNotIn("video", data)
         self.assertEqual(data["datePublished"], "2026-11-27")
 
     def test_post_without_video_has_no_video_property(self):

@@ -7,7 +7,7 @@
   <title>금융 문서 개인정보 마스킹, 생성 LLM과 판정 모델을 미세 조정 전후로 비교했습니다: Gemma 4와 Strands Decider v2 실측</title>
   <meta name="description" content="합성 한국어 금융 OCR 문서 77건으로 개인정보 추출 모델(Gemma 4 26B-A4B, Qwen3-8B)을 미세 조정 전후로 측정하고, 같은 크기의 일반 Gemma 4와 Strands Decider v2를 후보 구간 판정과 마스킹 후 유출 검사에서 학습 전후로 비교했습니다. 모든 측정은 L40S 한 장에서 했습니다.">
   <link rel="canonical" href="https://blog.atomai.click/pii-masking-decision-models/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/pii-masking-decision-models/#article","mainEntityOfPage":"https://blog.atomai.click/pii-masking-decision-models/","url":"https://blog.atomai.click/pii-masking-decision-models/","headline":"금융 문서 개인정보 마스킹, 생성 LLM과 판정 모델을 미세 조정 전후로 비교했습니다: Gemma 4와 Strands Decider v2 실측","description":"합성 한국어 금융 OCR 문서 77건으로 개인정보 추출 모델(Gemma 4 26B-A4B, Qwen3-8B)을 미세 조정 전후로 측정하고, 같은 크기의 일반 Gemma 4와 Strands Decider v2를 후보 구간 판정과 마스킹 후 유출 검사에서 학습 전후로 비교했습니다. 모든 측정은 L40S 한 장에서 했습니다.","datePublished":"2026-11-25","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/pii-masking-decision-models.svg","https://blog.atomai.click/assets/videos/pii-masking-decision-models/practice.jpg"],"keywords":["genai","pii","gemma","strands","vllm","benchmark"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/pii-masking-decision-models/#video-1","name":"보험 서류에 남은 이름도 찾을까? Strands Decider v2 실습","description":"실습편 · 9분 21초. 장면: 이름이 남은 이유 · 실험 재료 준비 · 가릴 값 찾아내기 · 판정할 입력 만들기 · 정답과 점수 비교 · 직접 성적 계산하기 · 결과를 진단하는 법 · 현장에 적용해 보기 · 상담 자료 검색용 정제본 만들기 · 마지막 문제와 정리","thumbnailUrl":["https://blog.atomai.click/assets/videos/pii-masking-decision-models/practice.jpg"],"uploadDate":"2026-12-16T13:16:03Z","duration":"PT9M21S","contentUrl":"https://blog.atomai.click/assets/videos/pii-masking-decision-models/practice.mp4","inLanguage":"ko"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/pii-masking-decision-models/#article","mainEntityOfPage":"https://blog.atomai.click/pii-masking-decision-models/","url":"https://blog.atomai.click/pii-masking-decision-models/","headline":"금융 문서 개인정보 마스킹, 생성 LLM과 판정 모델을 미세 조정 전후로 비교했습니다: Gemma 4와 Strands Decider v2 실측","description":"합성 한국어 금융 OCR 문서 77건으로 개인정보 추출 모델(Gemma 4 26B-A4B, Qwen3-8B)을 미세 조정 전후로 측정하고, 같은 크기의 일반 Gemma 4와 Strands Decider v2를 후보 구간 판정과 마스킹 후 유출 검사에서 학습 전후로 비교했습니다. 모든 측정은 L40S 한 장에서 했습니다.","datePublished":"2026-11-25","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/pii-masking-decision-models.svg"],"keywords":["genai","pii","gemma","strands","vllm","benchmark"]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="금융 문서 개인정보 마스킹, 생성 LLM과 판정 모델을 미세 조정 전후로 비교했습니다: Gemma 4와 Strands Decider v2 실측">
   <meta property="og:description" content="합성 한국어 금융 OCR 문서 77건으로 개인정보 추출 모델(Gemma 4 26B-A4B, Qwen3-8B)을 미세 조정 전후로 측정하고, 같은 크기의 일반 Gemma 4와 Strands Decider v2를 후보 구간 판정과 마스킹 후 유출 검사에서 학습 전후로 비교했습니다. 모든 측정은 L40S 한 장에서 했습니다.">
@@ -40,25 +40,21 @@
 
 <p><link rel="stylesheet" href="../assets/lesson-player.css"></p>
 <figure class="video" id="practice">
-<video controls playsinline preload="none" poster="../assets/videos/pii-masking-decision-models/practice.jpg" aria-label="보험 서류에 남은 이름도 찾을까? Strands Decider v2 실습">
-<source src="../assets/videos/pii-masking-decision-models/practice.mp4" type="video/mp4">
-<source src="../assets/videos/pii-masking-decision-models/practice.webm" type="video/webm">
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4">실습 영상 열기</a>
-</video>
-<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/pii-masking-decision-models/practice.mp4">영상 열기</a> · <a href="../assets/videos/pii-masking-decision-models/practice.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/k_4z5H2QX9E?playsinline=1&amp;enablejsapi=1" title="금융 문서 개인정보 마스킹의 생성 LLM·판정 모델 미세 조정 전후 비교 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/k_4z5H2QX9E">YouTube에서 보기</a> · <a href="../assets/videos/pii-masking-decision-models/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/pii-masking-decision-models/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=0" data-second="0"><time>00:00</time>이름이 남은 이유</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=44" data-second="44"><time>00:44</time>실험 재료 준비</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=105" data-second="105"><time>01:45</time>가릴 값 찾아내기</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=166" data-second="166"><time>02:46</time>판정할 입력 만들기</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=226" data-second="226"><time>03:46</time>정답과 점수 비교</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=286" data-second="286"><time>04:46</time>직접 성적 계산하기</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=348" data-second="348"><time>05:48</time>결과를 진단하는 법</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=411" data-second="411"><time>06:51</time>현장에 적용해 보기</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=426" data-second="426"><time>07:06</time>상담 자료 검색용 정제본 만들기</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=530" data-second="530"><time>08:50</time>마지막 문제와 정리</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=0" data-second="0"><time>00:00</time>이름이 남은 이유</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=44" data-second="44"><time>00:44</time>실험 재료 준비</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=105" data-second="105"><time>01:45</time>가릴 값 찾아내기</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=166" data-second="166"><time>02:46</time>판정할 입력 만들기</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=226" data-second="226"><time>03:46</time>정답과 점수 비교</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=286" data-second="286"><time>04:46</time>직접 성적 계산하기</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=348" data-second="348"><time>05:48</time>결과를 진단하는 법</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=411" data-second="411"><time>06:51</time>현장에 적용해 보기</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=426" data-second="426"><time>07:06</time>상담 자료 검색용 정제본 만들기</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=530" data-second="530"><time>08:50</time>마지막 문제와 정리</a>
 </nav>
 </details>
 </figure>
@@ -892,12 +888,6 @@
   addEventListener('storage', function (e) { if (e.key === 'color-scheme') apply(e.newValue); });
 })();
 </script>
-<script>
-document.querySelectorAll('video').forEach(function (v) {
-  v.addEventListener('play', function () {
-    document.querySelectorAll('video').forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
-  });
-});
-</script>
+
 </body>
 </html>

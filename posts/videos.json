@@ -19,96 +19,20 @@
     "uploadDate": "2026-10-23T05:11:31Z",
     "duration": "PT50S"
   },
-  "/assets/videos/aurora-mysql-failover/practice.mp4": {
-    "uploadDate": "2026-12-16T13:16:03Z",
-    "duration": "PT9M20.9S"
-  },
   "/assets/videos/aws-post-quantum-tls-alb/negotiate.mp4": {
     "uploadDate": "2026-12-22T15:31:53+09:00",
     "duration": "PT24.3S"
   },
-  "/assets/videos/ebs-gp3a-eks-logs/practice.mp4": {
-    "uploadDate": "2026-12-16T13:16:03Z",
-    "duration": "PT9M20.8S"
-  },
-  "/assets/videos/ebs-multi-az-db-failover/explainer.mp4": {
-    "uploadDate": "2026-12-16T10:52:11Z",
-    "duration": "PT1M37S"
-  },
-  "/assets/videos/ebs-multi-az-db-failover/practice.mp4": {
-    "uploadDate": "2026-12-16T13:16:03Z",
-    "duration": "PT9M20.7S"
-  },
-  "/assets/videos/eks-automode-karpenter/practice.mp4": {
-    "uploadDate": "2026-12-16T13:16:03Z",
-    "duration": "PT9M21S"
-  },
-  "/assets/videos/eks-capabilities-ack/explainer.mp4": {
-    "uploadDate": "2026-12-16T10:52:11Z",
-    "duration": "PT1M25.5S"
-  },
-  "/assets/videos/eks-capabilities-ack/practice.mp4": {
-    "uploadDate": "2026-12-16T13:16:03Z",
-    "duration": "PT9M20.8S"
-  },
-  "/assets/videos/eks-capabilities-argocd/practice.mp4": {
-    "uploadDate": "2026-12-16T13:16:03Z",
-    "duration": "PT9M21.2S"
-  },
-  "/assets/videos/eks-capabilities-kro/explainer.mp4": {
-    "uploadDate": "2026-12-16T10:52:11Z",
-    "duration": "PT1M22.7S"
-  },
-  "/assets/videos/eks-capabilities-kro/practice.mp4": {
-    "uploadDate": "2026-12-16T13:16:03Z",
-    "duration": "PT9M1.4S"
-  },
-  "/assets/videos/eks-hybrid-nodes-demos/practice.mp4": {
-    "uploadDate": "2026-12-16T13:16:03Z",
-    "duration": "PT9M17.8S"
-  },
-  "/assets/videos/eks-statefulset-gp3a/practice.mp4": {
-    "uploadDate": "2026-12-16T13:16:03Z",
-    "duration": "PT9M20.9S"
-  },
-  "/assets/videos/eks-workload-identity-migration/practice.mp4": {
-    "uploadDate": "2026-12-16T13:16:03Z",
-    "duration": "PT9M20.8S"
-  },
-  "/assets/videos/elb-envoy-istio-gateway/explainer.mp4": {
-    "uploadDate": "2026-12-16T10:52:11Z",
-    "duration": "PT1M31.2S"
-  },
-  "/assets/videos/elb-envoy-istio-gateway/practice.mp4": {
-    "uploadDate": "2026-12-16T13:16:03Z",
-    "duration": "PT9M20.8S"
-  },
-  "/assets/videos/elb-envoy-xds-auth-guide/explainer.mp4": {
-    "uploadDate": "2026-12-16T10:52:11Z",
-    "duration": "PT1M30.1S"
-  },
-  "/assets/videos/elb-envoy-xds-auth-guide/practice.mp4": {
-    "uploadDate": "2026-12-16T13:16:03Z",
-    "duration": "PT9M20.8S"
-  },
-  "/assets/videos/istio-on-eks/practice.mp4": {
-    "uploadDate": "2026-12-16T13:16:03Z",
-    "duration": "PT8M3.9S"
-  },
-  "/assets/videos/linux-file-read/read.mp4": {
-    "uploadDate": "2026-12-19T09:09:25+09:00",
-    "duration": "PT20S"
-  },
-  "/assets/videos/pii-masking-decision-models/practice.mp4": {
-    "uploadDate": "2026-12-16T13:16:03Z",
-    "duration": "PT9M21S"
+  "/assets/videos/eks-all-spot-stability/compare.mp4": {
+    "uploadDate": "2026-12-25T00:00:00+09:00",
+    "duration": "PT26S"
   },
   "/assets/videos/eks-all-spot-stability/reclaim.mp4": {
     "uploadDate": "2026-12-25T00:00:00+09:00",
     "duration": "PT26S"
   },
-  "/assets/videos/eks-all-spot-stability/compare.mp4": {
-    "uploadDate": "2026-12-25T00:00:00+09:00",
-    "duration": "PT26S"
+  "/assets/videos/linux-file-read/read.mp4": {
+    "uploadDate": "2026-12-19T09:09:25+09:00",
+    "duration": "PT20S"
   }
 }

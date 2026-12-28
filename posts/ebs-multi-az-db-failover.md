@@ -12,36 +12,28 @@ tags: ebs, multi-az, mysql, postgresql, ec2, failover
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<video controls playsinline preload="none" poster="../assets/videos/ebs-multi-az-db-failover/practice.jpg" aria-label="디스크를 복제해도 왜 124초나 멈출까? EBS Multi-AZ 실습">
-<source src="../assets/videos/ebs-multi-az-db-failover/practice.mp4" type="video/mp4">
-<source src="../assets/videos/ebs-multi-az-db-failover/practice.webm" type="video/webm">
-<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4">실습 영상 열기</a>
-</video>
-<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4">영상 열기</a> · <a href="../assets/videos/ebs-multi-az-db-failover/practice.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/yjVtdmg8ols?playsinline=1&amp;enablejsapi=1" title="EC2 MySQL·PostgreSQL의 EBS Multi-AZ 볼륨 장애·업그레이드 실측 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/yjVtdmg8ols">YouTube에서 보기</a> · <a href="../assets/videos/ebs-multi-az-db-failover/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=0" data-second="0"><time>00:00</time>주문이 멈춘 순간</a>
-<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=41" data-second="41"><time>00:41</time>실험 환경 맞추기</a>
-<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=100" data-second="100"><time>01:40</time>설정 파일 따라 읽기</a>
-<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=159" data-second="159"><time>02:39</time>주문 기록 추적하기</a>
-<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=219" data-second="219"><time>03:39</time>장애 전환 따라가기</a>
-<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=283" data-second="283"><time>04:43</time>복구 시간 계산하기</a>
-<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=364" data-second="364"><time>06:04</time>다른 구성과 대조하기</a>
-<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=427" data-second="427"><time>07:07</time>장부 두 권 다시 맞추기</a>
-<a href="../assets/videos/ebs-multi-az-db-failover/practice.mp4#t=511" data-second="511"><time>08:31</time>운영 판단과 마무리</a>
+<a href="https://youtu.be/yjVtdmg8ols?t=0" data-second="0"><time>00:00</time>주문이 멈춘 순간</a>
+<a href="https://youtu.be/yjVtdmg8ols?t=41" data-second="41"><time>00:41</time>실험 환경 맞추기</a>
+<a href="https://youtu.be/yjVtdmg8ols?t=100" data-second="100"><time>01:40</time>설정 파일 따라 읽기</a>
+<a href="https://youtu.be/yjVtdmg8ols?t=159" data-second="159"><time>02:39</time>주문 기록 추적하기</a>
+<a href="https://youtu.be/yjVtdmg8ols?t=219" data-second="219"><time>03:39</time>장애 전환 따라가기</a>
+<a href="https://youtu.be/yjVtdmg8ols?t=283" data-second="283"><time>04:43</time>복구 시간 계산하기</a>
+<a href="https://youtu.be/yjVtdmg8ols?t=364" data-second="364"><time>06:04</time>다른 구성과 대조하기</a>
+<a href="https://youtu.be/yjVtdmg8ols?t=427" data-second="427"><time>07:07</time>장부 두 권 다시 맞추기</a>
+<a href="https://youtu.be/yjVtdmg8ols?t=511" data-second="511"><time>08:31</time>운영 판단과 마무리</a>
 </nav>
 </details>
 </figure>
 <details class="short-lesson">
 <summary>요약편 보기 · 1분 37초</summary>
 <figure class="video" id="explainer">
-<video controls playsinline preload="none" poster="../assets/videos/ebs-multi-az-db-failover/explainer.jpg" aria-label="데이터를 두 곳에 저장해도 왜 124초나 멈출까? EBS Multi-AZ">
-<source src="../assets/videos/ebs-multi-az-db-failover/explainer.mp4" type="video/mp4">
-<source src="../assets/videos/ebs-multi-az-db-failover/explainer.webm" type="video/webm">
-<a href="../assets/videos/ebs-multi-az-db-failover/explainer.mp4">영상 열기</a>
-</video>
-<figcaption><a href="../assets/videos/ebs-multi-az-db-failover/explainer.mp4">해설 영상 보기</a> · 데이터를 두 곳에 저장해도 왜 124초나 멈출까? EBS Multi-AZ · <a href="../assets/videos/ebs-multi-az-db-failover/explainer.ko.srt">한국어 자막</a></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/_Bmx3jNVv-c?playsinline=1" title="EC2 MySQL·PostgreSQL의 EBS Multi-AZ 볼륨 장애·업그레이드 실측 | 개념 설명" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><a href="https://youtu.be/_Bmx3jNVv-c">YouTube에서 보기</a> · 데이터를 두 곳에 저장해도 왜 124초나 멈출까? EBS Multi-AZ · <a href="../assets/videos/ebs-multi-az-db-failover/explainer.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/ebs-multi-az-db-failover/explainer.mp4">MP4 파일</a></figcaption>
 </figure>
 </details>
 <script defer src="../assets/lesson-player.js"></script>

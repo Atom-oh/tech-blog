@@ -11,25 +11,21 @@ tags: genai, pii, gemma, strands, vllm, benchmark
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<video controls playsinline preload="none" poster="../assets/videos/pii-masking-decision-models/practice.jpg" aria-label="보험 서류에 남은 이름도 찾을까? Strands Decider v2 실습">
-<source src="../assets/videos/pii-masking-decision-models/practice.mp4" type="video/mp4">
-<source src="../assets/videos/pii-masking-decision-models/practice.webm" type="video/webm">
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4">실습 영상 열기</a>
-</video>
-<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/pii-masking-decision-models/practice.mp4">영상 열기</a> · <a href="../assets/videos/pii-masking-decision-models/practice.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/k_4z5H2QX9E?playsinline=1&amp;enablejsapi=1" title="금융 문서 개인정보 마스킹의 생성 LLM·판정 모델 미세 조정 전후 비교 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/k_4z5H2QX9E">YouTube에서 보기</a> · <a href="../assets/videos/pii-masking-decision-models/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/pii-masking-decision-models/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=0" data-second="0"><time>00:00</time>이름이 남은 이유</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=44" data-second="44"><time>00:44</time>실험 재료 준비</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=105" data-second="105"><time>01:45</time>가릴 값 찾아내기</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=166" data-second="166"><time>02:46</time>판정할 입력 만들기</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=226" data-second="226"><time>03:46</time>정답과 점수 비교</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=286" data-second="286"><time>04:46</time>직접 성적 계산하기</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=348" data-second="348"><time>05:48</time>결과를 진단하는 법</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=411" data-second="411"><time>06:51</time>현장에 적용해 보기</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=426" data-second="426"><time>07:06</time>상담 자료 검색용 정제본 만들기</a>
-<a href="../assets/videos/pii-masking-decision-models/practice.mp4#t=530" data-second="530"><time>08:50</time>마지막 문제와 정리</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=0" data-second="0"><time>00:00</time>이름이 남은 이유</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=44" data-second="44"><time>00:44</time>실험 재료 준비</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=105" data-second="105"><time>01:45</time>가릴 값 찾아내기</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=166" data-second="166"><time>02:46</time>판정할 입력 만들기</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=226" data-second="226"><time>03:46</time>정답과 점수 비교</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=286" data-second="286"><time>04:46</time>직접 성적 계산하기</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=348" data-second="348"><time>05:48</time>결과를 진단하는 법</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=411" data-second="411"><time>06:51</time>현장에 적용해 보기</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=426" data-second="426"><time>07:06</time>상담 자료 검색용 정제본 만들기</a>
+<a href="https://youtu.be/k_4z5H2QX9E?t=530" data-second="530"><time>08:50</time>마지막 문제와 정리</a>
 </nav>
 </details>
 </figure>

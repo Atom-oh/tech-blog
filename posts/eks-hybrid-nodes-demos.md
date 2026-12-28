@@ -11,24 +11,20 @@ tags: eks, hybrid-nodes, cilium, networking
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<video controls playsinline preload="none" poster="../assets/videos/eks-hybrid-nodes-demos/practice.jpg" aria-label="사내 서비스가 왜 이름으로만 안 될까? EKS Hybrid Nodes 실습">
-<source src="../assets/videos/eks-hybrid-nodes-demos/practice.mp4" type="video/mp4">
-<source src="../assets/videos/eks-hybrid-nodes-demos/practice.webm" type="video/webm">
-<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4">실습 영상 열기</a>
-</video>
-<figcaption><strong>실습편 · 9분 18초</strong><span><a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4">영상 열기</a> · <a href="../assets/videos/eks-hybrid-nodes-demos/practice.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/Av2RiZR4kDw?playsinline=1&amp;enablejsapi=1" title="EKS Hybrid Nodes의 링크 단절과 CoreDNS 배치, PrivateLink 연결 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 18초</strong><span><a href="https://youtu.be/Av2RiZR4kDw">YouTube에서 보기</a> · <a href="../assets/videos/eks-hybrid-nodes-demos/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=0" data-second="0"><time>00:00</time>사라진 주소록</a>
-<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=56" data-second="56"><time>00:56</time>실험 환경 읽기</a>
-<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=114" data-second="114"><time>01:54</time>첫 번째 실측</a>
-<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=175" data-second="175"><time>02:55</time>가까운 주소록 찾기</a>
-<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=235" data-second="235"><time>03:55</time>절반만 성공한 이유</a>
-<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=296" data-second="296"><time>04:56</time>배치와 전달 고치기</a>
-<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=355" data-second="355"><time>05:55</time>사설 주소의 함정</a>
-<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=403" data-second="403"><time>06:43</time>사설 연결 기록 읽기</a>
-<a href="../assets/videos/eks-hybrid-nodes-demos/practice.mp4#t=507" data-second="507"><time>08:27</time>결과 해석과 연습</a>
+<a href="https://youtu.be/Av2RiZR4kDw?t=0" data-second="0"><time>00:00</time>사라진 주소록</a>
+<a href="https://youtu.be/Av2RiZR4kDw?t=56" data-second="56"><time>00:56</time>실험 환경 읽기</a>
+<a href="https://youtu.be/Av2RiZR4kDw?t=114" data-second="114"><time>01:54</time>첫 번째 실측</a>
+<a href="https://youtu.be/Av2RiZR4kDw?t=175" data-second="175"><time>02:55</time>가까운 주소록 찾기</a>
+<a href="https://youtu.be/Av2RiZR4kDw?t=235" data-second="235"><time>03:55</time>절반만 성공한 이유</a>
+<a href="https://youtu.be/Av2RiZR4kDw?t=296" data-second="296"><time>04:56</time>배치와 전달 고치기</a>
+<a href="https://youtu.be/Av2RiZR4kDw?t=355" data-second="355"><time>05:55</time>사설 주소의 함정</a>
+<a href="https://youtu.be/Av2RiZR4kDw?t=403" data-second="403"><time>06:43</time>사설 연결 기록 읽기</a>
+<a href="https://youtu.be/Av2RiZR4kDw?t=507" data-second="507"><time>08:27</time>결과 해석과 연습</a>
 </nav>
 </details>
 </figure>

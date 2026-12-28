@@ -13,36 +13,28 @@ tags: eks, eks-capabilities, kro, platform-engineering
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<video controls playsinline preload="none" poster="../assets/videos/eks-capabilities-kro/practice.jpg" aria-label="웹 앱 등록은 됐는데 왜 안 뜰까? EKS 관리형 kro 실습">
-<source src="../assets/videos/eks-capabilities-kro/practice.mp4" type="video/mp4">
-<source src="../assets/videos/eks-capabilities-kro/practice.webm" type="video/webm">
-<a href="../assets/videos/eks-capabilities-kro/practice.mp4">실습 영상 열기</a>
-</video>
-<figcaption><strong>실습편 · 9분 1초</strong><span><a href="../assets/videos/eks-capabilities-kro/practice.mp4">영상 열기</a> · <a href="../assets/videos/eks-capabilities-kro/practice.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/GyeJQlVIjCg?playsinline=1&amp;enablejsapi=1" title="EKS 관리형 kro 사용기: 권한 설정과 이름 충돌 주의점 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 1초</strong><span><a href="https://youtu.be/GyeJQlVIjCg">YouTube에서 보기</a> · <a href="../assets/videos/eks-capabilities-kro/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/eks-capabilities-kro/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="../assets/videos/eks-capabilities-kro/practice.mp4#t=0" data-second="0"><time>00:00</time>멈춰 버린 웹 앱</a>
-<a href="../assets/videos/eks-capabilities-kro/practice.mp4#t=43" data-second="43"><time>00:43</time>실습 환경 준비</a>
-<a href="../assets/videos/eks-capabilities-kro/practice.mp4#t=99" data-second="99"><time>01:39</time>기능과 설계도 확인</a>
-<a href="../assets/videos/eks-capabilities-kro/practice.mp4#t=157" data-second="157"><time>02:37</time>시간 초과 진단</a>
-<a href="../assets/videos/eks-capabilities-kro/practice.mp4#t=215" data-second="215"><time>03:35</time>권한 연결 실습</a>
-<a href="../assets/videos/eks-capabilities-kro/practice.mp4#t=289" data-second="289"><time>04:49</time>웹 앱 만들고 바꾸기</a>
-<a href="../assets/videos/eks-capabilities-kro/practice.mp4#t=349" data-second="349"><time>05:49</time>측정값 읽기</a>
-<a href="../assets/videos/eks-capabilities-kro/practice.mp4#t=394" data-second="394"><time>06:34</time>주문 서비스 준비 시간 읽기</a>
-<a href="../assets/videos/eks-capabilities-kro/practice.mp4#t=482" data-second="482"><time>08:02</time>정리와 마지막 문제</a>
+<a href="https://youtu.be/GyeJQlVIjCg?t=0" data-second="0"><time>00:00</time>멈춰 버린 웹 앱</a>
+<a href="https://youtu.be/GyeJQlVIjCg?t=43" data-second="43"><time>00:43</time>실습 환경 준비</a>
+<a href="https://youtu.be/GyeJQlVIjCg?t=99" data-second="99"><time>01:39</time>기능과 설계도 확인</a>
+<a href="https://youtu.be/GyeJQlVIjCg?t=157" data-second="157"><time>02:37</time>시간 초과 진단</a>
+<a href="https://youtu.be/GyeJQlVIjCg?t=215" data-second="215"><time>03:35</time>권한 연결 실습</a>
+<a href="https://youtu.be/GyeJQlVIjCg?t=289" data-second="289"><time>04:49</time>웹 앱 만들고 바꾸기</a>
+<a href="https://youtu.be/GyeJQlVIjCg?t=349" data-second="349"><time>05:49</time>측정값 읽기</a>
+<a href="https://youtu.be/GyeJQlVIjCg?t=394" data-second="394"><time>06:34</time>주문 서비스 준비 시간 읽기</a>
+<a href="https://youtu.be/GyeJQlVIjCg?t=482" data-second="482"><time>08:02</time>정리와 마지막 문제</a>
 </nav>
 </details>
 </figure>
 <details class="short-lesson">
 <summary>요약편 보기 · 1분 23초</summary>
 <figure class="video" id="explainer">
-<video controls playsinline preload="none" poster="../assets/videos/eks-capabilities-kro/explainer.jpg" aria-label="자동 배포를 켰는데 왜 앱이 안 뜰까? EKS Capabilities 관리형 kro">
-<source src="../assets/videos/eks-capabilities-kro/explainer.mp4" type="video/mp4">
-<source src="../assets/videos/eks-capabilities-kro/explainer.webm" type="video/webm">
-<a href="../assets/videos/eks-capabilities-kro/explainer.mp4">영상 열기</a>
-</video>
-<figcaption><a href="../assets/videos/eks-capabilities-kro/explainer.mp4">해설 영상 보기</a> · 자동 배포를 켰는데 왜 앱이 안 뜰까? EKS Capabilities 관리형 kro · <a href="../assets/videos/eks-capabilities-kro/explainer.ko.srt">한국어 자막</a></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/Ks0TFQxo-z8?playsinline=1" title="EKS 관리형 kro 사용기: 권한 설정과 이름 충돌 주의점 | 개념 설명" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><a href="https://youtu.be/Ks0TFQxo-z8">YouTube에서 보기</a> · 자동 배포를 켰는데 왜 앱이 안 뜰까? EKS Capabilities 관리형 kro · <a href="../assets/videos/eks-capabilities-kro/explainer.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/eks-capabilities-kro/explainer.mp4">MP4 파일</a></figcaption>
 </figure>
 </details>
 <script defer src="../assets/lesson-player.js"></script>

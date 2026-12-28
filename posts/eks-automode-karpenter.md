@@ -11,25 +11,21 @@ tags: eks, karpenter, auto-mode, autoscaling
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<video controls playsinline preload="none" poster="../assets/videos/eks-automode-karpenter/practice.jpg" aria-label="앱 3개가 왜 한꺼번에 멈췄을까? EKS Karpenter 실습">
-<source src="../assets/videos/eks-automode-karpenter/practice.mp4" type="video/mp4">
-<source src="../assets/videos/eks-automode-karpenter/practice.webm" type="video/webm">
-<a href="../assets/videos/eks-automode-karpenter/practice.mp4">실습 영상 열기</a>
-</video>
-<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/eks-automode-karpenter/practice.mp4">영상 열기</a> · <a href="../assets/videos/eks-automode-karpenter/practice.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/eact_zqB1B4?playsinline=1&amp;enablejsapi=1" title="EKS Auto Mode·Karpenter의 Spot 중단·Consolidation·노드 교체 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/eact_zqB1B4">YouTube에서 보기</a> · <a href="../assets/videos/eks-automode-karpenter/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/eks-automode-karpenter/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=0" data-second="0"><time>00:00</time>사라진 복사본</a>
-<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=42" data-second="42"><time>00:42</time>두 환경 준비하기</a>
-<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=102" data-second="102"><time>01:42</time>서버 선택 조건 맞추기</a>
-<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=160" data-second="160"><time>02:40</time>파드 열 개의 자리</a>
-<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=224" data-second="224"><time>03:44</time>서버를 줄이는 순서</a>
-<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=287" data-second="287"><time>04:47</time>스팟 중단 기록 읽기</a>
-<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=349" data-second="349"><time>05:49</time>공백의 원인 찾기</a>
-<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=412" data-second="412"><time>06:52</time>배치 고치고 검증하기</a>
-<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=444" data-second="444"><time>07:24</time>노드 교체 기록 읽기</a>
-<a href="../assets/videos/eks-automode-karpenter/practice.mp4#t=528" data-second="528"><time>08:48</time>실습 정리와 핵심 복습</a>
+<a href="https://youtu.be/eact_zqB1B4?t=0" data-second="0"><time>00:00</time>사라진 복사본</a>
+<a href="https://youtu.be/eact_zqB1B4?t=42" data-second="42"><time>00:42</time>두 환경 준비하기</a>
+<a href="https://youtu.be/eact_zqB1B4?t=102" data-second="102"><time>01:42</time>서버 선택 조건 맞추기</a>
+<a href="https://youtu.be/eact_zqB1B4?t=160" data-second="160"><time>02:40</time>파드 열 개의 자리</a>
+<a href="https://youtu.be/eact_zqB1B4?t=224" data-second="224"><time>03:44</time>서버를 줄이는 순서</a>
+<a href="https://youtu.be/eact_zqB1B4?t=287" data-second="287"><time>04:47</time>스팟 중단 기록 읽기</a>
+<a href="https://youtu.be/eact_zqB1B4?t=349" data-second="349"><time>05:49</time>공백의 원인 찾기</a>
+<a href="https://youtu.be/eact_zqB1B4?t=412" data-second="412"><time>06:52</time>배치 고치고 검증하기</a>
+<a href="https://youtu.be/eact_zqB1B4?t=444" data-second="444"><time>07:24</time>노드 교체 기록 읽기</a>
+<a href="https://youtu.be/eact_zqB1B4?t=528" data-second="528"><time>08:48</time>실습 정리와 핵심 복습</a>
 </nav>
 </details>
 </figure>

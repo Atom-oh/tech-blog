@@ -11,24 +11,20 @@ tags: eks, iam, irsa, pod-identity, security
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<video controls playsinline preload="none" poster="../assets/videos/eks-workload-identity-migration/practice.jpg" aria-label="EKS 실습 노드 권한을 거둬도 주문 앱은 파일을 읽을까?">
-<source src="../assets/videos/eks-workload-identity-migration/practice.mp4" type="video/mp4">
-<source src="../assets/videos/eks-workload-identity-migration/practice.webm" type="video/webm">
-<a href="../assets/videos/eks-workload-identity-migration/practice.mp4">실습 영상 열기</a>
-</video>
-<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/eks-workload-identity-migration/practice.mp4">영상 열기</a> · <a href="../assets/videos/eks-workload-identity-migration/practice.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/XhajOBo1tP0?playsinline=1&amp;enablejsapi=1" title="EKS 노드 역할 권한의 IRSA·Pod Identity 이전과 동작 원리 비교 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/XhajOBo1tP0">YouTube에서 보기</a> · <a href="../assets/videos/eks-workload-identity-migration/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/eks-workload-identity-migration/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="../assets/videos/eks-workload-identity-migration/practice.mp4#t=0" data-second="0"><time>00:00</time>주문서가 막힌 날</a>
-<a href="../assets/videos/eks-workload-identity-migration/practice.mp4#t=44" data-second="44"><time>00:44</time>실습 환경 준비</a>
-<a href="../assets/videos/eks-workload-identity-migration/practice.mp4#t=107" data-second="107"><time>01:47</time>직접 증명하는 앱</a>
-<a href="../assets/videos/eks-workload-identity-migration/practice.mp4#t=168" data-second="168"><time>02:48</time>중개자를 거치는 앱</a>
-<a href="../assets/videos/eks-workload-identity-migration/practice.mp4#t=231" data-second="231"><time>03:51</time>배포 전에 확인하기</a>
-<a href="../assets/videos/eks-workload-identity-migration/practice.mp4#t=292" data-second="292"><time>04:52</time>한 계정에 두 방식이 겹치면</a>
-<a href="../assets/videos/eks-workload-identity-migration/practice.mp4#t=390" data-second="390"><time>06:30</time>공용 권한 회수</a>
-<a href="../assets/videos/eks-workload-identity-migration/practice.mp4#t=453" data-second="453"><time>07:33</time>운영과 원상 복구</a>
-<a href="../assets/videos/eks-workload-identity-migration/practice.mp4#t=513" data-second="513"><time>08:33</time>정리와 마지막 문제</a>
+<a href="https://youtu.be/XhajOBo1tP0?t=0" data-second="0"><time>00:00</time>주문서가 막힌 날</a>
+<a href="https://youtu.be/XhajOBo1tP0?t=44" data-second="44"><time>00:44</time>실습 환경 준비</a>
+<a href="https://youtu.be/XhajOBo1tP0?t=107" data-second="107"><time>01:47</time>직접 증명하는 앱</a>
+<a href="https://youtu.be/XhajOBo1tP0?t=168" data-second="168"><time>02:48</time>중개자를 거치는 앱</a>
+<a href="https://youtu.be/XhajOBo1tP0?t=231" data-second="231"><time>03:51</time>배포 전에 확인하기</a>
+<a href="https://youtu.be/XhajOBo1tP0?t=292" data-second="292"><time>04:52</time>한 계정에 두 방식이 겹치면</a>
+<a href="https://youtu.be/XhajOBo1tP0?t=390" data-second="390"><time>06:30</time>공용 권한 회수</a>
+<a href="https://youtu.be/XhajOBo1tP0?t=453" data-second="453"><time>07:33</time>운영과 원상 복구</a>
+<a href="https://youtu.be/XhajOBo1tP0?t=513" data-second="513"><time>08:33</time>정리와 마지막 문제</a>
 </nav>
 </details>
 </figure>

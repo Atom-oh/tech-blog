@@ -13,37 +13,29 @@ tags: eks, eks-capabilities, ack, platform-engineering
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<video controls playsinline preload="none" poster="../assets/videos/eks-capabilities-ack/practice.jpg" aria-label="쿠버네티스에 적은 설정은 저절로 돌아올까? EKS 관리형 ACK 실습">
-<source src="../assets/videos/eks-capabilities-ack/practice.mp4" type="video/mp4">
-<source src="../assets/videos/eks-capabilities-ack/practice.webm" type="video/webm">
-<a href="../assets/videos/eks-capabilities-ack/practice.mp4">실습 영상 열기</a>
-</video>
-<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/eks-capabilities-ack/practice.mp4">영상 열기</a> · <a href="../assets/videos/eks-capabilities-ack/practice.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/tw950Q_kIiw?playsinline=1&amp;enablejsapi=1" title="EKS 관리형 ACK 사용기와 OSS 비교 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/tw950Q_kIiw">YouTube에서 보기</a> · <a href="../assets/videos/eks-capabilities-ack/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/eks-capabilities-ack/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=0" data-second="0"><time>00:00</time>주문 대기열의 비밀</a>
-<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=42" data-second="42"><time>00:42</time>실습 환경 준비</a>
-<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=100" data-second="100"><time>01:40</time>관리형 기능 켜기</a>
-<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=162" data-second="162"><time>02:42</time>대기열 신청하기</a>
-<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=222" data-second="222"><time>03:42</time>동기화 결과 읽기</a>
-<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=285" data-second="285"><time>04:45</time>설정이 어긋난 순간</a>
-<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=348" data-second="348"><time>05:48</time>복구 원인 추적</a>
-<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=394" data-second="394"><time>06:34</time>관리 주체 바꾸기</a>
-<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=496" data-second="496"><time>08:16</time>복구 원인 추적</a>
-<a href="../assets/videos/eks-capabilities-ack/practice.mp4#t=513" data-second="513"><time>08:33</time>실습 마무리</a>
+<a href="https://youtu.be/tw950Q_kIiw?t=0" data-second="0"><time>00:00</time>주문 대기열의 비밀</a>
+<a href="https://youtu.be/tw950Q_kIiw?t=42" data-second="42"><time>00:42</time>실습 환경 준비</a>
+<a href="https://youtu.be/tw950Q_kIiw?t=100" data-second="100"><time>01:40</time>관리형 기능 켜기</a>
+<a href="https://youtu.be/tw950Q_kIiw?t=162" data-second="162"><time>02:42</time>대기열 신청하기</a>
+<a href="https://youtu.be/tw950Q_kIiw?t=222" data-second="222"><time>03:42</time>동기화 결과 읽기</a>
+<a href="https://youtu.be/tw950Q_kIiw?t=285" data-second="285"><time>04:45</time>설정이 어긋난 순간</a>
+<a href="https://youtu.be/tw950Q_kIiw?t=348" data-second="348"><time>05:48</time>복구 원인 추적</a>
+<a href="https://youtu.be/tw950Q_kIiw?t=394" data-second="394"><time>06:34</time>관리 주체 바꾸기</a>
+<a href="https://youtu.be/tw950Q_kIiw?t=496" data-second="496"><time>08:16</time>복구 원인 추적</a>
+<a href="https://youtu.be/tw950Q_kIiw?t=513" data-second="513"><time>08:33</time>실습 마무리</a>
 </nav>
 </details>
 </figure>
 <details class="short-lesson">
 <summary>요약편 보기 · 1분 26초</summary>
 <figure class="video" id="explainer">
-<video controls playsinline preload="none" poster="../assets/videos/eks-capabilities-ack/explainer.jpg" aria-label="같은 곳에서 신청했는데 왜 우리 팀만 거절될까? EKS 관리형 ACK">
-<source src="../assets/videos/eks-capabilities-ack/explainer.mp4" type="video/mp4">
-<source src="../assets/videos/eks-capabilities-ack/explainer.webm" type="video/webm">
-<a href="../assets/videos/eks-capabilities-ack/explainer.mp4">영상 열기</a>
-</video>
-<figcaption><a href="../assets/videos/eks-capabilities-ack/explainer.mp4">해설 영상 보기</a> · 같은 곳에서 신청했는데 왜 우리 팀만 거절될까? EKS 관리형 ACK · <a href="../assets/videos/eks-capabilities-ack/explainer.ko.srt">한국어 자막</a></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/QUdw9nsptYA?playsinline=1" title="EKS 관리형 ACK 사용기와 OSS 비교 | 개념 설명" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><a href="https://youtu.be/QUdw9nsptYA">YouTube에서 보기</a> · 같은 곳에서 신청했는데 왜 우리 팀만 거절될까? EKS 관리형 ACK · <a href="../assets/videos/eks-capabilities-ack/explainer.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/eks-capabilities-ack/explainer.mp4">MP4 파일</a></figcaption>
 </figure>
 </details>
 <script defer src="../assets/lesson-player.js"></script>

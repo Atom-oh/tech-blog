@@ -7,7 +7,7 @@
   <title>Aurora MySQL Failover: 수동 전환 데모와 자동 복구, Multi-AZ가 지켜 주는 범위</title>
   <meta name="description" content="Aurora MySQL의 수동·자동 Failover를 동작 데모 영상으로 비교합니다. 스토리지 복제와 인스턴스의 Multi-AZ 배치를 구분하고, Reader 승격 우선순위, Writer Endpoint, 재접속과 쓰기 복구를 확인하는 실습 절차를 정리했습니다.">
   <link rel="canonical" href="https://blog.atomai.click/aurora-mysql-failover/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/aurora-mysql-failover/#article","mainEntityOfPage":"https://blog.atomai.click/aurora-mysql-failover/","url":"https://blog.atomai.click/aurora-mysql-failover/","headline":"Aurora MySQL Failover: 수동 전환 데모와 자동 복구, Multi-AZ가 지켜 주는 범위","description":"Aurora MySQL의 수동·자동 Failover를 동작 데모 영상으로 비교합니다. 스토리지 복제와 인스턴스의 Multi-AZ 배치를 구분하고, Reader 승격 우선순위, Writer Endpoint, 재접속과 쓰기 복구를 확인하는 실습 절차를 정리했습니다.","datePublished":"2026-10-23","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/aurora-mysql-failover.svg","https://blog.atomai.click/assets/videos/aurora-mysql-failover/practice.jpg","https://blog.atomai.click/assets/videos/aurora-mysql-failover/manual-poster.jpg","https://blog.atomai.click/assets/videos/aurora-mysql-failover/automatic-poster.jpg"],"keywords":["aurora","mysql","rds","failover","multi-az"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/aurora-mysql-failover/#video-1","name":"주문 도중 연결이 끊기면 저장됐을까? Aurora MySQL 장애 전환 실습","description":"실습편 · 9분 21초. 장면: 사라진 주문 응답 · 쓰기 담당의 교대 · 실습 환경 점검 · 접속과 기록 준비 · 쓰기 관측 시작 · 수동 전환 따라가기 · 복구 기록 해석 · 주문 내역의 읽기 경로 · 주문 결과 판정","thumbnailUrl":["https://blog.atomai.click/assets/videos/aurora-mysql-failover/practice.jpg"],"uploadDate":"2026-12-16T13:16:03Z","duration":"PT9M20.9S","contentUrl":"https://blog.atomai.click/assets/videos/aurora-mysql-failover/practice.mp4","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/aurora-mysql-failover/#video-2","name":"Aurora MySQL 수동 Failover 동작 시뮬레이션","description":"수동 Failover 동작 데모 · 50초 · 무음 · 설명용 시뮬레이션. 영상 길이는 장애 복구 시간과 무관합니다.","thumbnailUrl":["https://blog.atomai.click/assets/videos/aurora-mysql-failover/manual-poster.jpg"],"uploadDate":"2026-10-23T05:11:31Z","duration":"PT50S","contentUrl":"https://blog.atomai.click/assets/videos/aurora-mysql-failover/manual-failover.mp4","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/aurora-mysql-failover/#video-3","name":"Aurora MySQL 자동 Failover 동작 시뮬레이션","description":"자동 Failover 동작 데모 · 50초 · 무음 · 설명용 시뮬레이션. 자연 장애의 감지 시간이나 복구 성능을 측정한 영상이 아닙니다.","thumbnailUrl":["https://blog.atomai.click/assets/videos/aurora-mysql-failover/automatic-poster.jpg"],"uploadDate":"2026-10-23T05:11:31Z","duration":"PT50S","contentUrl":"https://blog.atomai.click/assets/videos/aurora-mysql-failover/automatic-failover.mp4","inLanguage":"ko"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/aurora-mysql-failover/#article","mainEntityOfPage":"https://blog.atomai.click/aurora-mysql-failover/","url":"https://blog.atomai.click/aurora-mysql-failover/","headline":"Aurora MySQL Failover: 수동 전환 데모와 자동 복구, Multi-AZ가 지켜 주는 범위","description":"Aurora MySQL의 수동·자동 Failover를 동작 데모 영상으로 비교합니다. 스토리지 복제와 인스턴스의 Multi-AZ 배치를 구분하고, Reader 승격 우선순위, Writer Endpoint, 재접속과 쓰기 복구를 확인하는 실습 절차를 정리했습니다.","datePublished":"2026-10-23","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/aurora-mysql-failover.svg","https://blog.atomai.click/assets/videos/aurora-mysql-failover/manual-poster.jpg","https://blog.atomai.click/assets/videos/aurora-mysql-failover/automatic-poster.jpg"],"keywords":["aurora","mysql","rds","failover","multi-az"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/aurora-mysql-failover/#video-1","name":"Aurora MySQL 수동 Failover 동작 시뮬레이션","description":"수동 Failover 동작 데모 · 50초 · 무음 · 설명용 시뮬레이션. 영상 길이는 장애 복구 시간과 무관합니다.","thumbnailUrl":["https://blog.atomai.click/assets/videos/aurora-mysql-failover/manual-poster.jpg"],"uploadDate":"2026-10-23T05:11:31Z","duration":"PT50S","contentUrl":"https://blog.atomai.click/assets/videos/aurora-mysql-failover/manual-failover.mp4","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/aurora-mysql-failover/#video-2","name":"Aurora MySQL 자동 Failover 동작 시뮬레이션","description":"자동 Failover 동작 데모 · 50초 · 무음 · 설명용 시뮬레이션. 자연 장애의 감지 시간이나 복구 성능을 측정한 영상이 아닙니다.","thumbnailUrl":["https://blog.atomai.click/assets/videos/aurora-mysql-failover/automatic-poster.jpg"],"uploadDate":"2026-10-23T05:11:31Z","duration":"PT50S","contentUrl":"https://blog.atomai.click/assets/videos/aurora-mysql-failover/automatic-failover.mp4","inLanguage":"ko"}]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="Aurora MySQL Failover: 수동 전환 데모와 자동 복구, Multi-AZ가 지켜 주는 범위">
   <meta property="og:description" content="Aurora MySQL의 수동·자동 Failover를 동작 데모 영상으로 비교합니다. 스토리지 복제와 인스턴스의 Multi-AZ 배치를 구분하고, Reader 승격 우선순위, Writer Endpoint, 재접속과 쓰기 복구를 확인하는 실습 절차를 정리했습니다.">
@@ -40,24 +40,20 @@
 
 <p><link rel="stylesheet" href="../assets/lesson-player.css"></p>
 <figure class="video" id="practice">
-<video controls playsinline preload="none" poster="../assets/videos/aurora-mysql-failover/practice.jpg" aria-label="주문 도중 연결이 끊기면 저장됐을까? Aurora MySQL 장애 전환 실습">
-<source src="../assets/videos/aurora-mysql-failover/practice.mp4" type="video/mp4">
-<source src="../assets/videos/aurora-mysql-failover/practice.webm" type="video/webm">
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4">실습 영상 열기</a>
-</video>
-<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/aurora-mysql-failover/practice.mp4">영상 열기</a> · <a href="../assets/videos/aurora-mysql-failover/practice.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/rU2j-K4IkZw?playsinline=1&amp;enablejsapi=1" title="Aurora MySQL Failover의 수동 전환과 자동 복구, Multi-AZ의 보호 범위 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/rU2j-K4IkZw">YouTube에서 보기</a> · <a href="../assets/videos/aurora-mysql-failover/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/aurora-mysql-failover/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=0" data-second="0"><time>00:00</time>사라진 주문 응답</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=44" data-second="44"><time>00:44</time>쓰기 담당의 교대</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=105" data-second="105"><time>01:45</time>실습 환경 점검</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=165" data-second="165"><time>02:45</time>접속과 기록 준비</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=227" data-second="227"><time>03:47</time>쓰기 관측 시작</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=288" data-second="288"><time>04:48</time>수동 전환 따라가기</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=349" data-second="349"><time>05:49</time>복구 기록 해석</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=413" data-second="413"><time>06:53</time>주문 내역의 읽기 경로</a>
-<a href="../assets/videos/aurora-mysql-failover/practice.mp4#t=515" data-second="515"><time>08:35</time>주문 결과 판정</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=0" data-second="0"><time>00:00</time>사라진 주문 응답</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=44" data-second="44"><time>00:44</time>쓰기 담당의 교대</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=105" data-second="105"><time>01:45</time>실습 환경 점검</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=165" data-second="165"><time>02:45</time>접속과 기록 준비</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=227" data-second="227"><time>03:47</time>쓰기 관측 시작</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=288" data-second="288"><time>04:48</time>수동 전환 따라가기</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=349" data-second="349"><time>05:49</time>복구 기록 해석</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=413" data-second="413"><time>06:53</time>주문 내역의 읽기 경로</a>
+<a href="https://youtu.be/rU2j-K4IkZw?t=515" data-second="515"><time>08:35</time>주문 결과 판정</a>
 </nav>
 </details>
 </figure>

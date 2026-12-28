@@ -11,24 +11,20 @@ tags: ebs, eks, ec2, kubernetes
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<video controls playsinline preload="none" poster="../assets/videos/ebs-gp3a-eks-logs/practice.jpg" aria-label="EKS 로그 폭증에 4시간을 벌려면? EBS gp3a 비용 계산 실습">
-<source src="../assets/videos/ebs-gp3a-eks-logs/practice.mp4" type="video/mp4">
-<source src="../assets/videos/ebs-gp3a-eks-logs/practice.webm" type="video/webm">
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4">실습 영상 열기</a>
-</video>
-<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4">영상 열기</a> · <a href="../assets/videos/ebs-gp3a-eks-logs/practice.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/mVnoEWY1NVI?playsinline=1&amp;enablejsapi=1" title="EKS 노드 로그 폭증 대응, EBS gp3에서 gp3a로의 전환 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/mVnoEWY1NVI">YouTube에서 보기</a> · <a href="../assets/videos/ebs-gp3a-eks-logs/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=0" data-second="0"><time>00:00</time>배포 직후의 위기</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=43" data-second="43"><time>00:43</time>로그가 쌓이는 곳</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=102" data-second="102"><time>01:42</time>대응 시간 계산</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=163" data-second="163"><time>02:43</time>한 달 요금 계산</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=244" data-second="244"><time>04:04</time>요금이 역전되는 선</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=292" data-second="292"><time>04:52</time>교체 전 점검</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=350" data-second="350"><time>05:50</time>삭제 뒤 사용량 검증</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=427" data-second="427"><time>07:07</time>복구 시간으로 용량 정하기</a>
-<a href="../assets/videos/ebs-gp3a-eks-logs/practice.mp4#t=510" data-second="510"><time>08:30</time>현장에서 답 찾기</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=0" data-second="0"><time>00:00</time>배포 직후의 위기</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=43" data-second="43"><time>00:43</time>로그가 쌓이는 곳</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=102" data-second="102"><time>01:42</time>대응 시간 계산</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=163" data-second="163"><time>02:43</time>한 달 요금 계산</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=244" data-second="244"><time>04:04</time>요금이 역전되는 선</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=292" data-second="292"><time>04:52</time>교체 전 점검</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=350" data-second="350"><time>05:50</time>삭제 뒤 사용량 검증</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=427" data-second="427"><time>07:07</time>복구 시간으로 용량 정하기</a>
+<a href="https://youtu.be/mVnoEWY1NVI?t=510" data-second="510"><time>08:30</time>현장에서 답 찾기</a>
 </nav>
 </details>
 </figure>

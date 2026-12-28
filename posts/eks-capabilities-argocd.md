@@ -13,25 +13,21 @@ tags: eks, eks-capabilities, argocd, gitops
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<video controls playsinline preload="none" poster="../assets/videos/eks-capabilities-argocd/practice.jpg" aria-label="깃허브에 올린 설정이 왜 늦게 반영될까? EKS 관리형 Argo CD 실습">
-<source src="../assets/videos/eks-capabilities-argocd/practice.mp4" type="video/mp4">
-<source src="../assets/videos/eks-capabilities-argocd/practice.webm" type="video/webm">
-<a href="../assets/videos/eks-capabilities-argocd/practice.mp4">실습 영상 열기</a>
-</video>
-<figcaption><strong>실습편 · 9분 21초</strong><span><a href="../assets/videos/eks-capabilities-argocd/practice.mp4">영상 열기</a> · <a href="../assets/videos/eks-capabilities-argocd/practice.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/bBoocgOwkBs?playsinline=1&amp;enablejsapi=1" title="EKS 관리형 Argo CD 사용기와 OSS 비교 | 실습" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/bBoocgOwkBs">YouTube에서 보기</a> · <a href="../assets/videos/eks-capabilities-argocd/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/eks-capabilities-argocd/practice.mp4">MP4 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=0" data-second="0"><time>00:00</time>기다림의 정체</a>
-<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=43" data-second="43"><time>00:43</time>실습 환경 준비</a>
-<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=102" data-second="102"><time>01:42</time>관리형 기능 생성</a>
-<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=164" data-second="164"><time>02:44</time>배포 대상 연결</a>
-<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=223" data-second="223"><time>03:43</time>첫 배포 진단</a>
-<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=283" data-second="283"><time>04:43</time>기본 폴링 실험</a>
-<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=347" data-second="347"><time>05:47</time>웹훅 연결 실험</a>
-<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=396" data-second="396"><time>06:36</time>웹훅 결과 검증</a>
-<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=429" data-second="429"><time>07:09</time>자동 복구 시간 읽기</a>
-<a href="../assets/videos/eks-capabilities-argocd/practice.mp4#t=532" data-second="532"><time>08:52</time>실습 정리와 결론</a>
+<a href="https://youtu.be/bBoocgOwkBs?t=0" data-second="0"><time>00:00</time>기다림의 정체</a>
+<a href="https://youtu.be/bBoocgOwkBs?t=43" data-second="43"><time>00:43</time>실습 환경 준비</a>
+<a href="https://youtu.be/bBoocgOwkBs?t=102" data-second="102"><time>01:42</time>관리형 기능 생성</a>
+<a href="https://youtu.be/bBoocgOwkBs?t=164" data-second="164"><time>02:44</time>배포 대상 연결</a>
+<a href="https://youtu.be/bBoocgOwkBs?t=223" data-second="223"><time>03:43</time>첫 배포 진단</a>
+<a href="https://youtu.be/bBoocgOwkBs?t=283" data-second="283"><time>04:43</time>기본 폴링 실험</a>
+<a href="https://youtu.be/bBoocgOwkBs?t=347" data-second="347"><time>05:47</time>웹훅 연결 실험</a>
+<a href="https://youtu.be/bBoocgOwkBs?t=396" data-second="396"><time>06:36</time>웹훅 결과 검증</a>
+<a href="https://youtu.be/bBoocgOwkBs?t=429" data-second="429"><time>07:09</time>자동 복구 시간 읽기</a>
+<a href="https://youtu.be/bBoocgOwkBs?t=532" data-second="532"><time>08:52</time>실습 정리와 결론</a>
 </nav>
 </details>
 </figure>
