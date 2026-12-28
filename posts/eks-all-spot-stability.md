@@ -72,19 +72,22 @@ tags: eks, karpenter, spot, opensearch, dynamodb, istio
 | OpenSearch cluster manager, primary, write replica | On-Demand + EBS | 이 글에서 회수하지 않음 |
 | Karpenter, KEDA, Istio, CoreDNS, Spot 회수를 처리하는 Controller | On-Demand 시스템 Node(AZ마다 1대) | 다른 AZ의 replica가 맡음. Karpenter, KEDA, 이 Controller는 2개씩, istiod와 CoreDNS는 AZ마다 1개씩 3개 |
 
-### NodePool은 하나
+### 예매 앱의 NodePool은 하나
 
-Spot용과 On-Demand용 NodePool을 따로 만들지 않습니다. 하나에 둘 다 허용하면 Karpenter는 Spot을 먼저 사고, Spot이 없을 때 On-Demand를 삽니다. [Karpenter의 capacity type](https://karpenter.sh/docs/concepts/nodepools/#capacity-type)
+예매 앱에는 Spot용과 On-Demand용 NodePool을 따로 만들지 않습니다. 하나에 둘 다 허용하면 Karpenter는 Spot을 먼저 사고, Spot이 없을 때 On-Demand를 삽니다. [Karpenter의 capacity type](https://karpenter.sh/docs/concepts/nodepools/#capacity-type)
 
 ```yaml
 requirements:
   - {key: karpenter.sh/capacity-type, operator: In, values: [spot, on-demand]}
+  - {key: kubernetes.io/arch, operator: In, values: [arm64]}
   - {key: karpenter.k8s.aws/instance-category, operator: In, values: [c, m, r]}
   - {key: karpenter.k8s.aws/instance-generation, operator: Gt, values: ["5"]}
   - {key: karpenter.k8s.aws/instance-size, operator: In, values: [large, xlarge]}
 ```
 
 인스턴스 종류를 넓게 열어 두는 것이 중요합니다. Spot은 종류와 AZ마다 재고가 따로이므로 후보가 많을수록 하나가 없을 때 다른 것을 살 수 있습니다.
+
+OpenSearch는 NodePool을 두 개 씁니다. cluster manager·primary·write replica가 도는 `search-data`는 On-Demand만 사고, search replica가 도는 `search`는 예매 앱처럼 Spot을 먼저 사고 없으면 On-Demand를 삽니다([7장](#search)).
 
 줄일 때는 On-Demand부터 줄입니다. ReplicaSet은 `pod-deletion-cost`가 낮은 Pod를 먼저 지우므로, Spot 회수를 처리하는 Controller가 On-Demand Node의 Pod에 낮은 값을 적습니다. 지난 글과는 반대 방향입니다. 지난 글은 On-Demand를 기본 용량으로 남겨야 했고, 이번에는 On-Demand가 잠깐 빌린 자리이기 때문입니다.
 
@@ -98,7 +101,7 @@ requirements:
 | Node Ready | 29.5초 | 22.5초 |
 | 첫 앱 Pod Ready(최소~최대) | 43.0초(38~56) | **34.0초(32~45)** |
 
-12짝 중 11짝에서 Bottlerocket이 빨랐습니다. 이미지를 받는 시간은 비슷했고, 차이는 부팅하고 클러스터에 등록하는 데서 났습니다. 이 글의 나머지 결과는 모두 Bottlerocket Node에서 쟀습니다.
+12짝 중 11짝에서 Bottlerocket이 빨랐습니다. 이미지를 받는 시간은 비슷했고, 차이는 부팅하고 클러스터에 등록하는 데서 났습니다. 비교한 뒤의 측정에서는 예매 앱과 OpenSearch가 도는 Karpenter Node에 Bottlerocket을 썼습니다. Karpenter, Controller, load generator가 도는 On-Demand 시스템 Node(managed node group)는 바꾸지 않아 AL2023입니다. 4장에 적은 실제 Spot 부족은 이미지를 바꾸기 전의 예비 실행에서 본 것이라 AL2023 Node에서 일어났습니다.
 
 버전은 `bottlerocket@v1.72.0`처럼 고정합니다. `@latest`로 두면 새 AMI가 나왔을 때 Karpenter가 Node를 스스로 교체합니다. [Karpenter의 AMI 관리](https://karpenter.sh/docs/tasks/managing-amis/)
 
@@ -172,7 +175,7 @@ Controller가 멈췄고 지연이 60초면 마지막 종료 신호가 2분을 �
 
 실패율이 회수가 없을 때(0.780%)보다 낮지만 On-Demand가 더 낫다는 뜻은 아닙니다. 이 3회는 시작 직후 Pod가 더 빨리 늘었습니다. 열린 지 20초에 준비된 조회 Pod가 54·53·54개로, 회수가 없을 때의 47·45·46개보다 많았습니다. 기존 Node의 빈자리 때문인지는 분리해 측정하지 않았습니다.
 
-시험 중에 실제 부족도 만났습니다. 예비 실행에서 EC2가 `UnfulfillableCapacity`를 돌려주자 Karpenter는 약 20초 만에 On-Demand로 넘어갔습니다. 이 글의 모의 시험은 NodePool에서 Spot을 빼는 방식이라 "다음 순서로 넘어가는지"만 보여 줍니다. On-Demand까지 없는 상황은 [10장](#limits)에 적었습니다.
+시험 중에 실제 부족도 만났습니다. Node 이미지를 Bottlerocket으로 바꾸기 전의 예비 실행에서 EC2가 `UnfulfillableCapacity`를 돌려주자 Karpenter는 약 20초 만에 On-Demand로 넘어갔습니다. 이 글의 모의 시험은 NodePool에서 Spot을 빼는 방식이라 "다음 순서로 넘어가는지"만 보여 줍니다. On-Demand까지 없는 상황은 [10장](#limits)에 적었습니다.
 
 <h2 id="sale">5. 소문을 읽고 먼저 띄우기</h2>
 
