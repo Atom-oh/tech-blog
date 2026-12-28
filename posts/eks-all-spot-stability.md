@@ -175,7 +175,7 @@ Controller가 멈췄고 지연이 60초면 마지막 종료 신호가 2분을 �
 
 실패율이 회수가 없을 때(0.780%)보다 낮지만 On-Demand가 더 낫다는 뜻은 아닙니다. 이 3회는 시작 직후 Pod가 더 빨리 늘었습니다. 열린 지 20초에 준비된 조회 Pod가 54·53·54개로, 회수가 없을 때의 47·45·46개보다 많았습니다. 기존 Node의 빈자리 때문인지는 분리해 측정하지 않았습니다.
 
-시험 중에 실제 부족도 만났습니다. Node 이미지를 Bottlerocket으로 바꾸기 전의 예비 실행에서 EC2가 `UnfulfillableCapacity`를 돌려주자 Karpenter는 약 20초 만에 On-Demand로 넘어갔습니다. 이 글의 모의 시험은 NodePool에서 Spot을 빼는 방식이라 "다음 순서로 넘어가는지"만 보여 줍니다. On-Demand까지 없는 상황은 [10장](#limits)에 적었습니다.
+시험 중에 실제 부족도 만났습니다. Node 이미지를 Bottlerocket으로 바꾸기 전의 예비 실행에서 EC2가 `UnfulfillableCapacity`를 돌려주자 Karpenter는 약 20초 만에 용량 일부를 On-Demand로 채웠습니다. 당시 Karpenter 로그에서 첫 오류부터 첫 On-Demand Node launch까지 19초였고, 이 로그는 공개 저장소에 없습니다. 공개한 것은 [이 실행의 Node 기록](https://github.com/Atom-oh/eks-all-spot-demo/blob/544d103/measurements/fare/superseded/al2023/sale-arm4-a-trial-1.json)(열리기 전 scale-out에서 새로 생긴 Node 44대 중 On-Demand 2대, 실행 전체로는 3대)과 [변경 기록의 오류 코드](https://github.com/Atom-oh/eks-all-spot-demo/blob/544d103/CRITERIA.md?plain=1#L312)입니다. 이 글의 모의 시험은 NodePool에서 Spot을 빼는 방식이라 "다음 순서로 넘어가는지"만 보여 줍니다. On-Demand까지 없는 상황은 [10장](#limits)에 적었습니다.
 
 <h2 id="sale">5. 소문을 읽고 먼저 띄우기</h2>
 
