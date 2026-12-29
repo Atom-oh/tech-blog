@@ -6,7 +6,7 @@
 <text x="176.0" y="40" font-size="17" fill="#3f6b5f" font-weight="bold" text-anchor="middle">① AWS: 확인과 발급</text>
 <rect x="24" y="54" width="304" height="52" rx="9" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
 <text x="36" y="75" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">EKS (EKS Auth)</text>
-<text x="36" y="96" font-size="14" fill="#5c5e57" font-weight="normal" text-anchor="start">Agent 요청을 받아 Pod의 사실 확인</text>
+<text x="36" y="96" font-size="14" fill="#5c5e57" font-weight="normal" text-anchor="start">에이전트 요청을 받아 Pod의 사실 확인</text>
 <rect x="24" y="113" width="304" height="52" rx="9" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
 <text x="36" y="134" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">attestation 정책 · template</text>
 <text x="36" y="155" font-size="14" fill="#5c5e57" font-weight="normal" text-anchor="start">STS가 사실을 평가</text>
