@@ -11,20 +11,20 @@ tags: istio, service-mesh, eks, ambient
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<iframe src="https://www.youtube-nocookie.com/embed/-RyWH5P7x1g?playsinline=1&amp;enablejsapi=1" title="EKS Istio의 outlier detection과 연결 재사용 | 실습" data-poster="../assets/videos/istio-on-eks/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<figcaption><strong>실습편 · 8분 4초</strong><span><a href="https://youtu.be/-RyWH5P7x1g">YouTube에서 보기</a> · <a href="../assets/videos/istio-on-eks/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/istio-on-eks/practice.mp4">MP4 파일</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/mn8ON3VOUow?playsinline=1&amp;enablejsapi=1" title="EKS Istio의 outlier detection과 연결 재사용 | 실습" data-poster="../assets/videos/istio-on-eks/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 8분 4초</strong><span><a href="https://youtu.be/mn8ON3VOUow">YouTube에서 보기</a> · <a href="../assets/videos/istio-on-eks/practice.ko.srt">한국어 자막 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="https://youtu.be/-RyWH5P7x1g?t=0" data-second="0"><time>00:00</time>사라진 오류</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=31" data-second="31"><time>00:31</time>실험 지도 펼치기</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=82" data-second="82"><time>01:22</time>실습 자료 준비</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=135" data-second="135"><time>02:15</time>서버 네 개 구성하기</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=188" data-second="188"><time>03:08</time>첫 번째 측정</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=243" data-second="243"><time>04:03</time>연결 조건 바꾸기</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=309" data-second="309"><time>05:09</time>오류 서버 제외하기</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=379" data-second="379"><time>06:19</time>요청과 로그 대조하기</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=443" data-second="443"><time>07:23</time>내 점검표에 적용하기</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=0" data-second="0"><time>00:00</time>사라진 오류</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=31" data-second="31"><time>00:31</time>실험 지도 펼치기</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=82" data-second="82"><time>01:22</time>실습 자료 준비</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=135" data-second="135"><time>02:15</time>서버 네 개 구성하기</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=188" data-second="188"><time>03:08</time>첫 번째 측정</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=243" data-second="243"><time>04:03</time>연결 조건 바꾸기</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=309" data-second="309"><time>05:09</time>오류 서버 제외하기</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=379" data-second="379"><time>06:19</time>요청과 로그 대조하기</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=443" data-second="443"><time>07:23</time>내 점검표에 적용하기</a>
 </nav>
 </details>
 </figure>

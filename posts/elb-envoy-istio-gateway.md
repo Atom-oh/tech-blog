@@ -10,20 +10,20 @@ tags: envoy, istio, elb, eks, gateway-api
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
-<iframe src="https://www.youtube-nocookie.com/embed/t_vKseeatjk?playsinline=1&amp;enablejsapi=1" title="ELB for Envoy의 Istio Ingress Gateway 대체 가능성 검토 | 실습" data-poster="../assets/videos/elb-envoy-istio-gateway/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/t_vKseeatjk">YouTube에서 보기</a> · <a href="../assets/videos/elb-envoy-istio-gateway/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/elb-envoy-istio-gateway/practice.mp4">MP4 파일</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/fpE7mv38OL0?playsinline=1&amp;enablejsapi=1" title="ELB for Envoy의 Istio Ingress Gateway 대체 가능성 검토 | 실습" data-poster="../assets/videos/elb-envoy-istio-gateway/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 9분 21초</strong><span><a href="https://youtu.be/fpE7mv38OL0">YouTube에서 보기</a> · <a href="../assets/videos/elb-envoy-istio-gateway/practice.ko.srt">한국어 자막 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="https://youtu.be/t_vKseeatjk?t=0" data-second="0"><time>00:00</time>첫날의 주문</a>
-<a href="https://youtu.be/t_vKseeatjk?t=43" data-second="43"><time>00:43</time>파드 수로 계산하기</a>
-<a href="https://youtu.be/t_vKseeatjk?t=105" data-second="105"><time>01:45</time>분배 설정 읽기</a>
-<a href="https://youtu.be/t_vKseeatjk?t=166" data-second="166"><time>02:46</time>실측 기록 검산</a>
-<a href="https://youtu.be/t_vKseeatjk?t=241" data-second="241"><time>04:01</time>주문 규칙 옮기기</a>
-<a href="https://youtu.be/t_vKseeatjk?t=319" data-second="319"><time>05:19</time>가중치 검증</a>
-<a href="https://youtu.be/t_vKseeatjk?t=382" data-second="382"><time>06:22</time>응답으로 판단하기</a>
-<a href="https://youtu.be/t_vKseeatjk?t=446" data-second="446"><time>07:26</time>요청 제한 위치 찾기</a>
-<a href="https://youtu.be/t_vKseeatjk?t=511" data-second="511"><time>08:31</time>되돌리기와 연습</a>
+<a href="https://youtu.be/fpE7mv38OL0?t=0" data-second="0"><time>00:00</time>첫날의 주문</a>
+<a href="https://youtu.be/fpE7mv38OL0?t=43" data-second="43"><time>00:43</time>파드 수로 계산하기</a>
+<a href="https://youtu.be/fpE7mv38OL0?t=105" data-second="105"><time>01:45</time>분배 설정 읽기</a>
+<a href="https://youtu.be/fpE7mv38OL0?t=166" data-second="166"><time>02:46</time>실측 기록 검산</a>
+<a href="https://youtu.be/fpE7mv38OL0?t=241" data-second="241"><time>04:01</time>주문 규칙 옮기기</a>
+<a href="https://youtu.be/fpE7mv38OL0?t=319" data-second="319"><time>05:19</time>가중치 검증</a>
+<a href="https://youtu.be/fpE7mv38OL0?t=382" data-second="382"><time>06:22</time>응답으로 판단하기</a>
+<a href="https://youtu.be/fpE7mv38OL0?t=446" data-second="446"><time>07:26</time>요청 제한 위치 찾기</a>
+<a href="https://youtu.be/fpE7mv38OL0?t=511" data-second="511"><time>08:31</time>되돌리기와 연습</a>
 </nav>
 </details>
 </figure>
