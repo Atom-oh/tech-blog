@@ -114,13 +114,8 @@ promotion tier는 **0이 가장 높고 15가 가장 낮습니다.** 같은 tier�
 다른 AZ의 Reader를 지정해서 Writer를 옮기는 과정을 보여 줍니다. 영상의 인스턴스 이름과 화면 상태는 설명용 예시입니다.
 
 <figure class="video aurora-video">
-<video controls preload="metadata" muted playsinline poster="/assets/videos/aurora-mysql-failover/manual-poster.jpg" aria-label="Aurora MySQL 수동 Failover 동작 시뮬레이션">
-<source src="/assets/videos/aurora-mysql-failover/manual-failover.mp4" type="video/mp4">
-<source src="/assets/videos/aurora-mysql-failover/manual-failover.webm" type="video/webm">
-<track kind="captions" src="/assets/videos/aurora-mysql-failover/manual.ko.vtt" srclang="ko" label="한국어 단계 요약" default>
-브라우저에서 영상을 재생할 수 없다면 <a href="/assets/videos/aurora-mysql-failover/manual-failover.mp4">MP4 파일</a>을 내려받으세요.
-</video>
-<figcaption>수동 Failover 동작 데모 · 50초 · 무음 · 설명용 시뮬레이션. 영상 길이는 장애 복구 시간과 무관합니다.</figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/iCUz3EN8v2c?playsinline=1" title="Aurora MySQL 수동 Failover 동작 시뮬레이션" data-poster="/assets/videos/aurora-mysql-failover/manual-poster.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>수동 Failover 동작 데모 · 56초 · 한국어 해설 · 설명용 시뮬레이션. 영상 길이는 장애 복구 시간과 무관합니다. <a href="https://youtu.be/iCUz3EN8v2c">YouTube에서 보기</a> · <a href="/assets/videos/aurora-mysql-failover/manual-failover.mp4" data-other-cut>무음 원본 MP4 파일</a></figcaption>
 </figure>
 
 영상에서 확인할 순서는 다음과 같습니다.
@@ -248,13 +243,8 @@ aws rds describe-events \
 이 영상은 Writer 장애를 Aurora가 감지하고, 다른 AZ의 사용 가능한 Reader를 승격하는 경로를 설명합니다. 장애 감지 과정과 이벤트·상태 표시는 모두 시뮬레이션입니다.
 
 <figure class="video aurora-video">
-<video controls preload="metadata" muted playsinline poster="/assets/videos/aurora-mysql-failover/automatic-poster.jpg" aria-label="Aurora MySQL 자동 Failover 동작 시뮬레이션">
-<source src="/assets/videos/aurora-mysql-failover/automatic-failover.mp4" type="video/mp4">
-<source src="/assets/videos/aurora-mysql-failover/automatic-failover.webm" type="video/webm">
-<track kind="captions" src="/assets/videos/aurora-mysql-failover/automatic.ko.vtt" srclang="ko" label="한국어 단계 요약" default>
-브라우저에서 영상을 재생할 수 없다면 <a href="/assets/videos/aurora-mysql-failover/automatic-failover.mp4">MP4 파일</a>을 내려받으세요.
-</video>
-<figcaption>자동 Failover 동작 데모 · 50초 · 무음 · 설명용 시뮬레이션. 자연 장애의 감지 시간이나 복구 성능을 측정한 영상이 아닙니다.</figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/8ASYIoN7J38?playsinline=1" title="Aurora MySQL 자동 Failover 동작 시뮬레이션" data-poster="/assets/videos/aurora-mysql-failover/automatic-poster.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>자동 Failover 동작 데모 · 1분 1초 · 한국어 해설 · 설명용 시뮬레이션. 자연 장애의 감지 시간이나 복구 성능을 측정한 영상이 아닙니다. <a href="https://youtu.be/8ASYIoN7J38">YouTube에서 보기</a> · <a href="/assets/videos/aurora-mysql-failover/automatic-failover.mp4" data-other-cut>무음 원본 MP4 파일</a></figcaption>
 </figure>
 
 동작 흐름은 다음과 같습니다.
@@ -375,8 +365,8 @@ Aurora MySQL의 가용성을 판단할 때에는 **다른 AZ의 승격 가능한
 
 - [관측 스크립트 및 실습 안내](/assets/data/aurora-mysql-failover/README.md)
 - [쓰기 관측 Python 스크립트](/assets/data/aurora-mysql-failover/observe.py)
-- [수동 Failover MP4](/assets/videos/aurora-mysql-failover/manual-failover.mp4) · [WebM](/assets/videos/aurora-mysql-failover/manual-failover.webm) · [한국어 설명 자막](/assets/videos/aurora-mysql-failover/manual.ko.vtt)
-- [자동 Failover MP4](/assets/videos/aurora-mysql-failover/automatic-failover.mp4) · [WebM](/assets/videos/aurora-mysql-failover/automatic-failover.webm) · [한국어 설명 자막](/assets/videos/aurora-mysql-failover/automatic.ko.vtt)
+- [수동 Failover MP4](/assets/videos/aurora-mysql-failover/manual-failover.mp4) · [WebM](/assets/videos/aurora-mysql-failover/manual-failover.webm) · [무음 원본 한국어 설명 자막](/assets/videos/aurora-mysql-failover/manual.ko.vtt)
+- [자동 Failover MP4](/assets/videos/aurora-mysql-failover/automatic-failover.mp4) · [WebM](/assets/videos/aurora-mysql-failover/automatic-failover.webm) · [무음 원본 한국어 설명 자막](/assets/videos/aurora-mysql-failover/automatic.ko.vtt)
 
 ### AWS 공식 참고 자료
 

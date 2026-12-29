@@ -237,7 +237,10 @@ kro는 대상 이름의 객체가 이미 있어도 거부하지 않았습니다.
 
 <h2 id="video">8. 데모 영상</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-capabilities/media/v3-kro.mp4" poster="https://presentation.atomai.click/eks-capabilities/media/v3-kro.jpg" controls preload="metadata" muted playsinline></video><figcaption>관리형 kro 데모 녹화 영상(46초, 무음, 실제 터미널 녹화, 출력이 없는 대기 구간은 2초로 줄임). capability 상태, access entry 그룹과 바인딩, 인스턴스 생성과 변경, ACK 값이 들어간 ConfigMap, 삭제 순서입니다.</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/Yoqo4H1t3eo?playsinline=1" title="EKS 관리형 kro의 인스턴스 생성·변경·삭제" data-poster="../assets/videos/eks-capabilities-kro/v3-kro.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>관리형 kro 데모 녹화 영상(56초, 한국어 해설, 실제 터미널 녹화, 출력이 없는 대기 구간은 2초로 줄임). capability 상태, access entry 그룹과 바인딩, 인스턴스 생성과 변경, ACK 값이 들어간 ConfigMap, 삭제 순서입니다. <a href="https://youtu.be/Yoqo4H1t3eo">YouTube에서 보기</a></figcaption>
+</figure>
 
 영상은 관리형 kro를 다시 만든(2회차) 직후에 녹화했습니다. 화면의 계정 ID는 가렸습니다.
 

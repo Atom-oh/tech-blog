@@ -242,9 +242,15 @@ aws logs create-delivery --delivery-source-name eks-cap-demo-argocd-application 
 
 <h2 id="video">8. 데모 영상</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-capabilities/media/v1-argocd.mp4" poster="https://presentation.atomai.click/eks-capabilities/media/v1-argocd.jpg" controls preload="metadata" muted playsinline></video><figcaption>관리형 Argo CD 터미널 데모(37초, 무음, 실제 터미널 녹화, 출력이 없는 대기 구간은 2초로 줄임). capability 목록, 노드의 Pod, ARN으로 등록한 클러스터, git push부터 webhook 동기화까지 7.0초, drift 복구입니다. 화면의 <code>kro-system</code> Pod는 2편의 self-managed kro 비교용입니다.</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/bb3K3OgaFAI?playsinline=1" title="EKS 관리형 Argo CD의 webhook 동기화와 drift 복구" data-poster="../assets/videos/eks-capabilities-argocd/v1-argocd.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>관리형 Argo CD 터미널 데모(44초, 한국어 해설, 실제 터미널 녹화, 출력이 없는 대기 구간은 2초로 줄임). capability 목록, 노드의 Pod, ARN으로 등록한 클러스터, git push부터 webhook 동기화까지 7.0초, drift 복구입니다. 화면의 <code>kro-system</code> Pod는 2편의 self-managed kro 비교용입니다. <a href="https://youtu.be/bb3K3OgaFAI">YouTube에서 보기</a></figcaption>
+</figure>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-capabilities/media/v2-argocd-ui.mp4" poster="https://presentation.atomai.click/eks-capabilities/media/v2-argocd-ui.jpg" controls preload="metadata" muted playsinline></video><figcaption>관리형 Argo CD UI(34초, 무음). <code>argocd-cm</code>으로 넣은 배너, 앱 목록, demo-web 리소스 트리와 수동 Sync, Lua health check가 적용된 kro 인스턴스, 내장 health check가 적용된 ACK Queue입니다. 커밋 작성자 이메일은 가렸습니다.</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/cYXXW7T6Wtc?playsinline=1" title="EKS 관리형 Argo CD UI의 동기화와 health check 확인" data-poster="../assets/videos/eks-capabilities-argocd/v2-argocd-ui.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>관리형 Argo CD UI(42초, 한국어 해설). <code>argocd-cm</code>으로 넣은 배너, 앱 목록, demo-web 리소스 트리와 수동 Sync, Lua health check가 적용된 kro 인스턴스, 내장 health check가 적용된 ACK Queue입니다. 커밋 작성자 이메일은 가렸습니다. <a href="https://youtu.be/cYXXW7T6Wtc">YouTube에서 보기</a></figcaption>
+</figure>
 
 <h2 id="oss">9. self-managed Argo CD와 비교</h2>
 

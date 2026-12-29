@@ -7,7 +7,7 @@
   <title>cat으로 파일 한 줄을 읽을 때 리눅스 커널은 무슨 일을 할까요?</title>
   <meta name="description" content="리눅스 입문 · cat color.txt를 strace로 기록해, 시스템 콜 openat·read·write와 파일 디스크립터가 blue 네 글자를 파일에서 화면까지 옮기는 과정을 따라가 봅니다.">
   <link rel="canonical" href="https://blog.atomai.click/linux-file-read/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/linux-file-read/#article","mainEntityOfPage":"https://blog.atomai.click/linux-file-read/","url":"https://blog.atomai.click/linux-file-read/","headline":"cat으로 파일 한 줄을 읽을 때 리눅스 커널은 무슨 일을 할까요?","description":"리눅스 입문 · cat color.txt를 strace로 기록해, 시스템 콜 openat·read·write와 파일 디스크립터가 blue 네 글자를 파일에서 화면까지 옮기는 과정을 따라가 봅니다.","datePublished":"2026-12-18","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/linux-file-read.svg","https://blog.atomai.click/assets/videos/linux-file-read/poster.png"],"keywords":["linux"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/linux-file-read/#video-1","name":"cat이 커널에 파일을 열어 달라고 요청한 뒤 5바이트를 출력하고 파일 끝을 확인하는 과정","description":"20초 무음 영상입니다. 위쪽 화살표는 cat의 요청, 아래쪽은 커널의 응답입니다.","thumbnailUrl":["https://blog.atomai.click/assets/videos/linux-file-read/poster.png"],"uploadDate":"2026-12-19T09:09:25+09:00","duration":"PT20S","contentUrl":"https://blog.atomai.click/assets/videos/linux-file-read/read.mp4","inLanguage":"ko"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/linux-file-read/#article","mainEntityOfPage":"https://blog.atomai.click/linux-file-read/","url":"https://blog.atomai.click/linux-file-read/","headline":"cat으로 파일 한 줄을 읽을 때 리눅스 커널은 무슨 일을 할까요?","description":"리눅스 입문 · cat color.txt를 strace로 기록해, 시스템 콜 openat·read·write와 파일 디스크립터가 blue 네 글자를 파일에서 화면까지 옮기는 과정을 따라가 봅니다.","datePublished":"2026-12-18","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/linux-file-read.svg","https://blog.atomai.click/assets/videos/linux-file-read/poster.png"],"keywords":["linux"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/linux-file-read/#video-1","name":"cat 명령의 파일 읽기와 리눅스 커널 시스템 콜","description":"31초 한국어 해설 영상입니다. 위쪽 화살표는 cat의 요청, 아래쪽은 커널의 응답입니다.","thumbnailUrl":["https://blog.atomai.click/assets/videos/linux-file-read/poster.png"],"uploadDate":"2026-12-19T09:09:25+09:00","duration":"PT31.2S","embedUrl":"https://www.youtube-nocookie.com/embed/6PN53cqGXjQ","inLanguage":"ko"}]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="cat으로 파일 한 줄을 읽을 때 리눅스 커널은 무슨 일을 할까요?">
   <meta property="og:description" content="리눅스 입문 · cat color.txt를 strace로 기록해, 시스템 콜 openat·read·write와 파일 디스크립터가 blue 네 글자를 파일에서 화면까지 옮기는 과정을 따라가 봅니다.">
@@ -44,12 +44,8 @@ blue
 <p>이렇게 글자로 컴퓨터와 대화하는 창을 <strong>터미널</strong>이라고 합니다. 첫 줄의 <code>$</code>는 명령을 받을 준비가 됐다는 표시입니다. 그 오른쪽은 제가 입력한 내용이고, 둘째 줄은 컴퓨터가 돌려준 결과입니다.</p>
 <p>얼핏 보면 파일에서 화면까지 한 번에 건너간 것 같습니다. 그런데 제가 이 명령을 실행하면서 리눅스에 들어온 요청을 세어 보니, 이 파일을 한 번 열고 <strong>두 번 읽었습니다.</strong> 터미널로 보낸 건 한 번이었습니다. 한 줄짜리 파일을 왜 두 번 읽었을까요? 영상에서 첫 번째 읽기와 두 번째 읽기에 돌아오는 숫자를 비교해 보세요.</p>
 <figure class="video linux-flow">
-<video controls muted playsinline preload="none" style="aspect-ratio: 4 / 3" poster="../assets/videos/linux-file-read/poster.png" aria-label="cat이 커널에 파일을 열어 달라고 요청한 뒤 5바이트를 출력하고 파일 끝을 확인하는 과정">
-<source src="../assets/videos/linux-file-read/read.mp4" type="video/mp4">
-<source src="../assets/videos/linux-file-read/read.webm" type="video/webm">
-<a href="../assets/videos/linux-file-read/read.mp4">파일 읽기 영상 내려받기</a>
-</video>
-<figcaption>20초 무음 영상입니다. 위쪽 화살표는 cat의 요청, 아래쪽은 커널의 응답입니다.</figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/6PN53cqGXjQ?playsinline=1" title="cat 명령의 파일 읽기와 리눅스 커널 시스템 콜" data-poster="/assets/videos/linux-file-read/poster.png" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>31초 한국어 해설 영상입니다. 위쪽 화살표는 cat의 요청, 아래쪽은 커널의 응답입니다. <a href="https://youtu.be/6PN53cqGXjQ">YouTube에서 보기</a> · <a href="../assets/videos/linux-file-read/read.mp4" data-other-cut>무음 원본 MP4 파일</a></figcaption>
 </figure>
 
 <h2>빈 폴더에 한 줄만 써 보겠습니다</h2>
@@ -193,12 +189,6 @@ rmdir &quot;$work&quot;
   addEventListener('storage', function (e) { if (e.key === 'color-scheme') apply(e.newValue); });
 })();
 </script>
-<script>
-document.querySelectorAll('video').forEach(function (v) {
-  v.addEventListener('play', function () {
-    document.querySelectorAll('video').forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
-  });
-});
-</script>
+
 </body>
 </html>

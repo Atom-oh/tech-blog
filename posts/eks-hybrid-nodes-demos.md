@@ -68,7 +68,10 @@ tags: eks, hybrid-nodes, cilium, networking
 
 <h2 id="demo1">2. 데모 1: Hybrid Nodes gateway 리더 전환, 그리고 권하지 않는 이유</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v1-gateway-failover.mp4" poster="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v1-gateway-failover.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 1 녹화 영상 (2분 58초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/zg5kcXJKkSA?playsinline=1" title="EKS Hybrid Nodes gateway의 리더 전환과 요청 실패 측정" data-poster="../assets/videos/eks-hybrid-nodes-demos/v1-gateway-failover.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 1 녹화 영상 (3분 12초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/zg5kcXJKkSA">YouTube에서 보기</a></figcaption>
+</figure>
 
 이 환경에서는 Hybrid Nodes gateway를 클라우드 VPC 안의 노드 2대에서 실행했습니다. 그중 리더 하나가 VPC route table의 `172.17.0.0/16`(remote pod network) 경로를 자신의 ENI로 변경합니다. 클라우드에서 hybrid Pod로 가는 트래픽은 이 리더를 지나 VXLAN으로 온프렘 노드에 전달됩니다. 리더가 사라지면 Lease를 넘겨받은 다른 gateway가 경로를 자기 ENI로 바꿉니다. gateway와 온프렘 노드 사이 구간은 VXLAN으로 감싸지므로, 그 구간의 방화벽에는 바깥 헤더의 gateway와 노드 IP만 보입니다.
 
@@ -94,7 +97,10 @@ gateway를 꼭 써야 한다면 최소한 다음 조건을 갖춰야 합니다. 
 
 <h2 id="demo2">3. 데모 2: 클라우드로 넘칠 때와 줄일 때 (bursting과 pod-deletion-cost)</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v2-bursting.mp4" poster="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v2-bursting.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 2 녹화 영상 (3분 36초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/Ih5l6c_nhx8?playsinline=1" title="EKS Hybrid Nodes의 EC2 확장과 pod-deletion-cost 기반 축소" data-poster="../assets/videos/eks-hybrid-nodes-demos/v2-bursting.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 2 녹화 영상 (4분 5초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/Ih5l6c_nhx8">YouTube에서 보기</a></figcaption>
+</figure>
 
 온프렘 용량이 차면 Karpenter로 EC2 burst 노드를 띄우고, 부하가 줄면 Pod를 다시 온프렘에만 남기려는 요구가 많습니다. 용량이 부족할 때 클라우드로 확장하는 과정은 쉽습니다. 부하가 줄었을 때 축소하는 과정이 더 까다롭습니다. ReplicaSet은 스케일 인할 때 노드에 배치되지 않았거나, Running이 아니거나, Ready가 아닌 Pod를 먼저 지웁니다. 모두 Running이고 Ready라면 `controller.kubernetes.io/pod-deletion-cost`가 낮은 Pod부터 지우고, 값이 같으면 같은 노드에 복제본이 많은 Pod, Ready가 된 지 얼마 안 된 Pod 순으로 비교합니다. Ready 경과 시간은 2배 단위 구간으로 묶어 비교하고 같은 구간이면 UID로 정하며, 재시작 횟수와 생성 시각은 Ready 시각이 똑같을 때만 봅니다([Kubernetes 1.36 `ActivePodsWithRanks`](https://github.com/kubernetes/kubernetes/blob/v1.36.0/pkg/controller/controller_utils.go)). 위치는 보지 않으므로 온프렘 Pod가 먼저 지워질 수 있습니다.
 
@@ -116,7 +122,10 @@ Karpenter는 사용률이 낮아 중단할 수 있는 노드만 순위를 매기
 
 <h2 id="demo3">4. 데모 3: 온프렘 GPU에서 추론하고 클라우드에서 호출</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v4-gpu.mp4" poster="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v4-gpu.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 3 녹화 영상 (2분 14초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/1Lve_jJHJ3Y?playsinline=1" title="EKS Hybrid Nodes의 GPU 추론 Pod와 클라우드 호출" data-poster="../assets/videos/eks-hybrid-nodes-demos/v4-gpu.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 3 녹화 영상 (2분 28초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/1Lve_jJHJ3Y">YouTube에서 보기</a></figcaption>
+</figure>
 
 시뮬레이션 GPU 호스트(g6.xlarge, NVIDIA L4)를 hybrid node로 조인한 뒤 vLLM으로 작은 모델(`Qwen/Qwen2.5-0.5B-Instruct`)을 띄웠습니다. 클라우드 Pod에서는 ClusterIP Service를 통해 호출했습니다.
 
@@ -149,7 +158,10 @@ gateway를 사용하려면 Cilium에 `l7Proxy: false`를 설정해야 하므로,
 
 <h2 id="alb">6. 데모 4: ALB ip 타깃과 온프렘에서 들어오는 역방향</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v3-alb-reverse.mp4" poster="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v3-alb-reverse.jpg" controls preload="metadata" muted playsinline></video><figcaption>ALB 데모 녹화 영상 (3분 12초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/UKaqy15Bsmc?playsinline=1" title="EKS Hybrid Nodes의 ALB ip 타깃 갱신과 온프렘 역방향 경로" data-poster="../assets/videos/eks-hybrid-nodes-demos/v3-alb-reverse.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>ALB 데모 녹화 영상 (4분 8초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/UKaqy15Bsmc">YouTube에서 보기</a></figcaption>
+</figure>
 
 확인하고 싶은 것은 두 가지였습니다. hybrid Pod IP를 ALB `target-type: ip`로 등록했을 때 Pod IP가 바뀌면 누가 타깃을 갱신하는지, 그리고 온프렘에서 LB로 들어오는 트래픽이 어떤 경로를 거치는지입니다. ALB는 internal로 구성했고, AWS Load Balancer Controller 3.6.0을 사용했습니다.
 
@@ -168,6 +180,11 @@ gateway를 사용하려면 Cilium에 `l7Proxy: false`를 설정해야 하므로,
 온프렘에서 internal ALB로 들어올 때는 이름 해석도 확인해야 합니다. internal ALB의 기본 DNS 이름은 공개 DNS에서도 private IP로 해석됩니다([ELB 동작 방식](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)). 따라서 기본 이름을 쓰는 온프렘 클라이언트에게 필요한 것은 VPC까지의 네트워크 경로이고, private hosted zone의 자체 도메인을 붙였다면 Route 53 Resolver inbound endpoint 같은 DNS 전달 구성이 필요합니다. AWS 문서는 리전에서 오는 트래픽은 ALB로, 온프렘에서 오는 트래픽은 온프렘 쪽 Ingress나 LB로 받으라고 권장합니다.
 
 <h2 id="conn">7. 데모 5: SNAT 없는 Pod 연결과 PrivateLink</h2>
+
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/5EG3mLinclw?playsinline=1" title="EKS Hybrid Nodes의 SNAT 없는 Pod 연결과 PrivateLink 호출" data-poster="../assets/videos/eks-hybrid-nodes-demos/v5-connectivity.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 5 녹화 영상 (3분 38초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/5EG3mLinclw">YouTube에서 보기</a></figcaption>
+</figure>
 
 "방화벽이 온프렘 Pod를 노드 IP가 아니라 Pod IP로 구분해야 한다"는 요구사항을 받았습니다. 기본 구성에서는 Pod 트래픽이 클러스터 밖으로 나갈 때 Cilium이 노드 IP로 masquerade하고, hybrid 노드 사이는 VXLAN 바깥 헤더(노드 IP)로 감싸지므로 방화벽은 Pod IP를 볼 수 없습니다.
 

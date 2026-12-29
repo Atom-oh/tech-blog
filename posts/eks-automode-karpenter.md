@@ -82,7 +82,10 @@ consolidation 정책에도 변화가 있었습니다. `Balanced`는 upstream Kar
 
 <h2 id="demo1">3. 데모 1: 같은 Pending Pod 10개</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-automode-karpenter/media/v1-scaleout.mp4" poster="https://presentation.atomai.click/eks-automode-karpenter/media/v1-scaleout.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 1 녹화 영상 (2분 30초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/Tj5ZAI9z25c?playsinline=1" title="EKS Auto Mode와 Karpenter의 스케일 아웃 비교: Pending Pod 10개" data-poster="../assets/videos/eks-automode-karpenter/v1-scaleout.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 1 녹화 영상 (2분 53초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/Tj5ZAI9z25c">YouTube에서 보기</a></figcaption>
+</figure>
 
 두 클러스터에 같은 순간 `scale --replicas=10`을 보냈습니다(0개에서 10개). 시각은 UTC입니다.
 
@@ -95,7 +98,10 @@ consolidation 정책에도 변화가 있었습니다. `Balanced`는 upstream Kar
 
 <h2 id="demo2">4. 데모 2: 정책을 비워 둔 NodePool의 consolidation</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-automode-karpenter/media/v2-consolidation.mp4" poster="https://presentation.atomai.click/eks-automode-karpenter/media/v2-consolidation.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 2 녹화 영상 (2분 50초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/PyHw9GBBXzw?playsinline=1" title="EKS Auto Mode와 Karpenter의 기본 consolidation 정책 비교" data-poster="../assets/videos/eks-automode-karpenter/v2-consolidation.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 2 녹화 영상 (3분 10초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/PyHw9GBBXzw">YouTube에서 보기</a></figcaption>
+</figure>
 
 먼저 정책을 쓰지 않은 두 NodePool에 실제로 어떤 값이 들어갔는지 확인했습니다.
 
@@ -119,7 +125,10 @@ ConsolidationApproved   score 0.50 >= threshold 0.50 (k: 2, savings 50.0%, disru
 
 <h2 id="demo3">5. 데모 3: NodeClass를 바꾸면 노드는 한 대씩 교체된다</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-automode-karpenter/media/v3-drift.mp4" poster="https://presentation.atomai.click/eks-automode-karpenter/media/v3-drift.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 3 녹화 영상 (2분 40초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/zNDo6r-85VE?playsinline=1" title="EKS Auto Mode와 Karpenter의 NodeClass 변경과 Drift 교체" data-poster="../assets/videos/eks-automode-karpenter/v3-drift.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 3 녹화 영상 (3분 15초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/zNDo6r-85VE">YouTube에서 보기</a></figcaption>
+</figure>
 
 각 클러스터에 demo 노드 두 대(2a, 2b)와 Pod 6개를 두고 NodeClass를 바꿨습니다. Karpenter 쪽은 EC2NodeClass의 AMI alias를 `al2023@v20261003`에서 `al2023@v20261012`로 올렸습니다. Auto Mode는 AMI를 사용자가 고르지 않으므로, NodeClass에 `advancedCompute.kubelet.maxPods: 64`를 추가했습니다.
 
@@ -146,7 +155,10 @@ AMI alias를 `@latest`로 두면 새 AMI가 나올 때마다, 그 EC2NodeClass�
 
 <h2 id="demo4">6. 데모 4: Spot 중단 경고를 받으면</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-automode-karpenter/media/v4-spot.mp4" poster="https://presentation.atomai.click/eks-automode-karpenter/media/v4-spot.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 4 녹화 영상 (2분 30초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/Yjffj8HQb_M?playsinline=1" title="Karpenter의 Spot 중단 처리와 대체 Node 준비 과정" data-poster="../assets/videos/eks-automode-karpenter/v4-spot.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 4 녹화 영상 (3분 2초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/Yjffj8HQb_M">YouTube에서 보기</a></figcaption>
+</figure>
 
 이 데모는 Karpenter 클러스터에서만 돌렸습니다. Auto Mode 인스턴스는 AWS Fault Injection Service(FIS)의 EC2 액션을 지원하지 않기 때문입니다. Auto Mode에서는 Spot 중단 알림을 AWS가 처리하고, 직접 운영하는 Karpenter는 Helm `settings.interruptionQueue`로 지정한 SQS 큐에서 알림을 읽습니다. 큐로 알림을 보내는 EventBridge 규칙은 Karpenter CloudFormation 템플릿에 다섯 개(Spot 중단, rebalance, scheduled change, 인스턴스 상태 변경, capacity reservation 중단)가 있고, 이번 시험에서는 Spot 중단, rebalance, 인스턴스 상태 변경 규칙으로 메시지가 들어왔습니다(아래 표의 `InstanceTerminating`이 상태 변경 메시지입니다).
 

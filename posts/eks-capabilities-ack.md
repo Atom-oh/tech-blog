@@ -219,7 +219,10 @@ adoption과 retain도 확인했습니다.
 
 <h2 id="video">8. 데모 영상</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-capabilities/media/v4-ack.mp4" poster="https://presentation.atomai.click/eks-capabilities/media/v4-ack.jpg" controls preload="metadata" muted playsinline></video><figcaption>관리형 ACK 데모 녹화 영상(31초, 무음, 실제 터미널 녹화, 출력이 없는 대기 구간은 2초로 줄임). capability 상태와 CRD 수, IAMRoleSelector, team-b의 Queue 성공과 Bucket 거부, AWS 리소스에 붙은 태그입니다.</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/GACEIrWR5QU?playsinline=1" title="EKS 관리형 ACK의 Namespace별 IAM 권한 분리" data-poster="../assets/videos/eks-capabilities-ack/v4-ack.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>관리형 ACK 데모 녹화 영상(41초, 한국어 해설, 실제 터미널 녹화, 출력이 없는 대기 구간은 2초로 줄임). capability 상태와 CRD 수, IAMRoleSelector, team-b의 Queue 성공과 Bucket 거부, AWS 리소스에 붙은 태그입니다. <a href="https://youtu.be/GACEIrWR5QU">YouTube에서 보기</a></figcaption>
+</figure>
 
 영상은 관리형 ACK를 다시 만든(2회차) 뒤에 녹화했습니다. 화면의 계정 ID는 가렸습니다.
 

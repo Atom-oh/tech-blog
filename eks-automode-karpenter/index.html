@@ -7,7 +7,7 @@
   <title>EKS Auto Mode와 Karpenter 1.15를 나란히 돌려 봤습니다: 스케일 아웃, Balanced consolidation, Drift, Spot 중단</title>
   <meta name="description" content="EKS 1.37에서 Auto Mode 클러스터와 직접 설치한 Karpenter 1.15.0 클러스터를 같은 조건으로 만들고 스케일 아웃, consolidation, Drift, Spot 중단을 실측한 기록">
   <link rel="canonical" href="https://blog.atomai.click/eks-automode-karpenter/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/eks-automode-karpenter/#article","mainEntityOfPage":"https://blog.atomai.click/eks-automode-karpenter/","url":"https://blog.atomai.click/eks-automode-karpenter/","headline":"EKS Auto Mode와 Karpenter 1.15를 나란히 돌려 봤습니다: 스케일 아웃, Balanced consolidation, Drift, Spot 중단","description":"EKS 1.37에서 Auto Mode 클러스터와 직접 설치한 Karpenter 1.15.0 클러스터를 같은 조건으로 만들고 스케일 아웃, consolidation, Drift, Spot 중단을 실측한 기록","datePublished":"2026-10-21","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/eks-automode-karpenter.svg","https://blog.atomai.click/assets/videos/eks-automode-karpenter/practice.jpg"],"keywords":["eks","karpenter","auto-mode","autoscaling"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-automode-karpenter/#video-1","name":"EKS Auto Mode·Karpenter의 Spot 중단·Consolidation·노드 교체 | 실습","description":"실습편 · 9분 21초. 장면: 사라진 복사본 · 두 환경 준비하기 · 서버 선택 조건 맞추기 · 파드 열 개의 자리 · 서버를 줄이는 순서 · 스팟 중단 기록 읽기 · 공백의 원인 찾기 · 배치 고치고 검증하기 · 노드 교체 기록 읽기 · 실습 정리와 핵심 복습","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-automode-karpenter/practice.jpg"],"uploadDate":"2026-12-16T13:16:03Z","duration":"PT9M21S","contentUrl":"https://blog.atomai.click/assets/videos/eks-automode-karpenter/practice.mp4","embedUrl":"https://www.youtube-nocookie.com/embed/eact_zqB1B4","inLanguage":"ko"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/eks-automode-karpenter/#article","mainEntityOfPage":"https://blog.atomai.click/eks-automode-karpenter/","url":"https://blog.atomai.click/eks-automode-karpenter/","headline":"EKS Auto Mode와 Karpenter 1.15를 나란히 돌려 봤습니다: 스케일 아웃, Balanced consolidation, Drift, Spot 중단","description":"EKS 1.37에서 Auto Mode 클러스터와 직접 설치한 Karpenter 1.15.0 클러스터를 같은 조건으로 만들고 스케일 아웃, consolidation, Drift, Spot 중단을 실측한 기록","datePublished":"2026-10-21","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/eks-automode-karpenter.svg","https://blog.atomai.click/assets/videos/eks-automode-karpenter/practice.jpg","https://blog.atomai.click/assets/videos/eks-automode-karpenter/v1-scaleout.jpg","https://blog.atomai.click/assets/videos/eks-automode-karpenter/v2-consolidation.jpg","https://blog.atomai.click/assets/videos/eks-automode-karpenter/v3-drift.jpg","https://blog.atomai.click/assets/videos/eks-automode-karpenter/v4-spot.jpg"],"keywords":["eks","karpenter","auto-mode","autoscaling"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-automode-karpenter/#video-1","name":"EKS Auto Mode·Karpenter의 Spot 중단·Consolidation·노드 교체 | 실습","description":"실습편 · 9분 21초. 장면: 사라진 복사본 · 두 환경 준비하기 · 서버 선택 조건 맞추기 · 파드 열 개의 자리 · 서버를 줄이는 순서 · 스팟 중단 기록 읽기 · 공백의 원인 찾기 · 배치 고치고 검증하기 · 노드 교체 기록 읽기 · 실습 정리와 핵심 복습","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-automode-karpenter/practice.jpg"],"uploadDate":"2026-12-16T13:16:03Z","duration":"PT9M21S","contentUrl":"https://blog.atomai.click/assets/videos/eks-automode-karpenter/practice.mp4","embedUrl":"https://www.youtube-nocookie.com/embed/eact_zqB1B4","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-automode-karpenter/#video-2","name":"EKS Auto Mode와 Karpenter의 스케일 아웃 비교: Pending Pod 10개","description":"데모 1 녹화 영상 (2분 53초, 한국어 해설, 실제 터미널 녹화 포함)","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-automode-karpenter/v1-scaleout.jpg"],"uploadDate":"2026-12-28T14:01:58Z","duration":"PT2M52.5S","embedUrl":"https://www.youtube-nocookie.com/embed/Tj5ZAI9z25c","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-automode-karpenter/#video-3","name":"EKS Auto Mode와 Karpenter의 기본 consolidation 정책 비교","description":"데모 2 녹화 영상 (3분 10초, 한국어 해설, 실제 터미널 녹화 포함)","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-automode-karpenter/v2-consolidation.jpg"],"uploadDate":"2026-12-28T14:02:01Z","duration":"PT3M9.5S","embedUrl":"https://www.youtube-nocookie.com/embed/PyHw9GBBXzw","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-automode-karpenter/#video-4","name":"EKS Auto Mode와 Karpenter의 NodeClass 변경과 Drift 교체","description":"데모 3 녹화 영상 (3분 15초, 한국어 해설, 실제 터미널 녹화 포함)","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-automode-karpenter/v3-drift.jpg"],"uploadDate":"2026-12-28T14:02:05Z","duration":"PT3M15.4S","embedUrl":"https://www.youtube-nocookie.com/embed/zNDo6r-85VE","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-automode-karpenter/#video-5","name":"Karpenter의 Spot 중단 처리와 대체 Node 준비 과정","description":"데모 4 녹화 영상 (3분 2초, 한국어 해설, 실제 터미널 녹화 포함)","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-automode-karpenter/v4-spot.jpg"],"uploadDate":"2026-12-28T14:02:09Z","duration":"PT3M2.4S","embedUrl":"https://www.youtube-nocookie.com/embed/Yjffj8HQb_M","inLanguage":"ko"}]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="EKS Auto Mode와 Karpenter 1.15를 나란히 돌려 봤습니다: 스케일 아웃, Balanced consolidation, Drift, Spot 중단">
   <meta property="og:description" content="EKS 1.37에서 Auto Mode 클러스터와 직접 설치한 Karpenter 1.15.0 클러스터를 같은 조건으로 만들고 스케일 아웃, consolidation, Drift, Spot 중단을 실측한 기록">
@@ -147,7 +147,10 @@
 <p>기본값은 객체를 만들 때만 들어간다는 점이 중요합니다. 업그레이드만으로 기존 NodePool이 바뀌지는 않지만, GitOps 도구가 정책이 빠진 NodePool을 지웠다 다시 만들거나 새 1.37 클러스터를 부트스트랩하면 <code>Balanced</code>가 들어갑니다. Git에는 값이 없는데 live 객체에는 <code>Balanced</code>가 보이는 상태가 되므로, 정책은 명시해 두는 편이 안전합니다.</p>
 <h2 id="demo1">3. 데모 1: 같은 Pending Pod 10개</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-automode-karpenter/media/v1-scaleout.mp4" poster="https://presentation.atomai.click/eks-automode-karpenter/media/v1-scaleout.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 1 녹화 영상 (2분 30초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/Tj5ZAI9z25c?playsinline=1" title="EKS Auto Mode와 Karpenter의 스케일 아웃 비교: Pending Pod 10개" data-poster="../assets/videos/eks-automode-karpenter/v1-scaleout.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 1 녹화 영상 (2분 53초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/Tj5ZAI9z25c">YouTube에서 보기</a></figcaption>
+</figure>
 
 <p>두 클러스터에 같은 순간 <code>scale --replicas=10</code>을 보냈습니다(0개에서 10개). 시각은 UTC입니다.</p>
 <table>
@@ -180,7 +183,10 @@
 <p>두 클러스터는 같은 초에 NodeClaim을 만들고 같은 인스턴스를 한 대 골랐습니다. 노드를 고르는 판단이 같은 Karpenter 로직이라는 점이 그대로 보입니다. 차이는 노드가 Ready가 되기까지의 시간이었습니다. 다만 이 값은 한 번 잰 결과이고, 노드 OS(Bottlerocket과 AL2023)와 부팅 구성이 다릅니다. 직접 운영한다면 AMI와 부팅 스크립트를 가볍게 하는 만큼 줄일 수 있는 영역이므로, "Auto Mode가 항상 빠르다"로 일반화하지는 않았습니다.</p>
 <h2 id="demo2">4. 데모 2: 정책을 비워 둔 NodePool의 consolidation</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-automode-karpenter/media/v2-consolidation.mp4" poster="https://presentation.atomai.click/eks-automode-karpenter/media/v2-consolidation.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 2 녹화 영상 (2분 50초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/PyHw9GBBXzw?playsinline=1" title="EKS Auto Mode와 Karpenter의 기본 consolidation 정책 비교" data-poster="../assets/videos/eks-automode-karpenter/v2-consolidation.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 2 녹화 영상 (3분 10초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/PyHw9GBBXzw">YouTube에서 보기</a></figcaption>
+</figure>
 
 <p>먼저 정책을 쓰지 않은 두 NodePool에 실제로 어떤 값이 들어갔는지 확인했습니다.</p>
 <table>
@@ -213,7 +219,10 @@ ConsolidationApproved   score 0.50 &gt;= threshold 0.50 (k: 2, savings 50.0%, di
 <p>시간 차이는 비교하지 않았습니다. 녹화 전에 먼저 돌린 회차(UTC 13:55, 녹화가 중간에 끊겨 영상에는 쓰지 않음)에서도 결과는 같았지만(4xlarge를 2xlarge로 교체, Pod 4개 이동), 그때는 Karpenter가 scale-in 후 약 1분, Auto Mode가 약 5분 30초 뒤에 움직였습니다. 회차마다 시점이 달라서 이것을 정책 간 속도 차이로 보기는 어렵습니다.</p>
 <h2 id="demo3">5. 데모 3: NodeClass를 바꾸면 노드는 한 대씩 교체된다</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-automode-karpenter/media/v3-drift.mp4" poster="https://presentation.atomai.click/eks-automode-karpenter/media/v3-drift.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 3 녹화 영상 (2분 40초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/zNDo6r-85VE?playsinline=1" title="EKS Auto Mode와 Karpenter의 NodeClass 변경과 Drift 교체" data-poster="../assets/videos/eks-automode-karpenter/v3-drift.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 3 녹화 영상 (3분 15초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/zNDo6r-85VE">YouTube에서 보기</a></figcaption>
+</figure>
 
 <p>각 클러스터에 demo 노드 두 대(2a, 2b)와 Pod 6개를 두고 NodeClass를 바꿨습니다. Karpenter 쪽은 EC2NodeClass의 AMI alias를 <code>al2023@v20261003</code>에서 <code>al2023@v20261012</code>로 올렸습니다. Auto Mode는 AMI를 사용자가 고르지 않으므로, NodeClass에 <code>advancedCompute.kubelet.maxPods: 64</code>를 추가했습니다.</p>
 <pre><code class="language-bash">kubectl --context akd-karp patch ec2nodeclass default --type merge \
@@ -251,7 +260,10 @@ kubectl --context akd-auto patch nodeclass demo --type merge \
 <p>AMI alias를 <code>@latest</code>로 두면 새 AMI가 나올 때마다, 그 EC2NodeClass를 쓰는 NodeClaim 가운데 AMI가 새 AMI와 다른 것이 모두 Drift 대상이 됩니다. 날짜 버전으로 고정해 두고, 올리는 시점을 사람이 정하는 편을 권합니다. Auto Mode는 AWS가 대략 주 1회 새 AMI를 내고 그것이 Drift 신호가 되어 노드가 교체됩니다.</p>
 <h2 id="demo4">6. 데모 4: Spot 중단 경고를 받으면</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-automode-karpenter/media/v4-spot.mp4" poster="https://presentation.atomai.click/eks-automode-karpenter/media/v4-spot.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 4 녹화 영상 (2분 30초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/Yjffj8HQb_M?playsinline=1" title="Karpenter의 Spot 중단 처리와 대체 Node 준비 과정" data-poster="../assets/videos/eks-automode-karpenter/v4-spot.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 4 녹화 영상 (3분 2초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/Yjffj8HQb_M">YouTube에서 보기</a></figcaption>
+</figure>
 
 <p>이 데모는 Karpenter 클러스터에서만 돌렸습니다. Auto Mode 인스턴스는 AWS Fault Injection Service(FIS)의 EC2 액션을 지원하지 않기 때문입니다. Auto Mode에서는 Spot 중단 알림을 AWS가 처리하고, 직접 운영하는 Karpenter는 Helm <code>settings.interruptionQueue</code>로 지정한 SQS 큐에서 알림을 읽습니다. 큐로 알림을 보내는 EventBridge 규칙은 Karpenter CloudFormation 템플릿에 다섯 개(Spot 중단, rebalance, scheduled change, 인스턴스 상태 변경, capacity reservation 중단)가 있고, 이번 시험에서는 Spot 중단, rebalance, 인스턴스 상태 변경 규칙으로 메시지가 들어왔습니다(아래 표의 <code>InstanceTerminating</code>이 상태 변경 메시지입니다).</p>
 <p>FIS 실험(<code>aws:ec2:send-spot-instance-interruptions</code>, 2분 전 알림)으로 Spot 인스턴스 한 대에 중단 알림을 보냈습니다. 대상 노드(m7i.xlarge spot)에는 spot-app Pod 3개가 모두 있었습니다. 시각은 UTC입니다.</p>
@@ -431,12 +443,6 @@ kubectl --context akd-auto patch nodeclass demo --type merge \
   addEventListener('storage', function (e) { if (e.key === 'color-scheme') apply(e.newValue); });
 })();
 </script>
-<script>
-document.querySelectorAll('video').forEach(function (v) {
-  v.addEventListener('play', function () {
-    document.querySelectorAll('video').forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
-  });
-});
-</script>
+
 </body>
 </html>

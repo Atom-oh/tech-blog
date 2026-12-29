@@ -19,12 +19,8 @@ blue
 얼핏 보면 파일에서 화면까지 한 번에 건너간 것 같습니다. 그런데 제가 이 명령을 실행하면서 리눅스에 들어온 요청을 세어 보니, 이 파일을 한 번 열고 **두 번 읽었습니다.** 터미널로 보낸 건 한 번이었습니다. 한 줄짜리 파일을 왜 두 번 읽었을까요? 영상에서 첫 번째 읽기와 두 번째 읽기에 돌아오는 숫자를 비교해 보세요.
 
 <figure class="video linux-flow">
-<video controls muted playsinline preload="none" style="aspect-ratio: 4 / 3" poster="/assets/videos/linux-file-read/poster.png" aria-label="cat이 커널에 파일을 열어 달라고 요청한 뒤 5바이트를 출력하고 파일 끝을 확인하는 과정">
-<source src="/assets/videos/linux-file-read/read.mp4" type="video/mp4">
-<source src="/assets/videos/linux-file-read/read.webm" type="video/webm">
-<a href="/assets/videos/linux-file-read/read.mp4">파일 읽기 영상 내려받기</a>
-</video>
-<figcaption>20초 무음 영상입니다. 위쪽 화살표는 cat의 요청, 아래쪽은 커널의 응답입니다.</figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/6PN53cqGXjQ?playsinline=1" title="cat 명령의 파일 읽기와 리눅스 커널 시스템 콜" data-poster="/assets/videos/linux-file-read/poster.png" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>31초 한국어 해설 영상입니다. 위쪽 화살표는 cat의 요청, 아래쪽은 커널의 응답입니다. <a href="https://youtu.be/6PN53cqGXjQ">YouTube에서 보기</a> · <a href="/assets/videos/linux-file-read/read.mp4" data-other-cut>무음 원본 MP4 파일</a></figcaption>
 </figure>
 
 ## 빈 폴더에 한 줄만 써 보겠습니다

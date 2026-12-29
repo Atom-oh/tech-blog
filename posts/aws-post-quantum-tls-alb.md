@@ -135,11 +135,8 @@ New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
 영상에는 이 과정에 이어, 같은 클라이언트로 기본값 ALB에 붙는 장면까지 담았습니다. 마지막에 나오는 `prime256v1`은 secp256r1의 다른 이름입니다. `pq.lab`과 `classic.lab`은 실습 호스트에만 등록한 이름입니다.
 
 <figure class="video" id="video-negotiate">
-<video controls playsinline preload="none" muted style="aspect-ratio: 1428 / 902" poster="../assets/videos/aws-post-quantum-tls-alb/negotiate.jpg" aria-label="Amazon Linux 2023에서 양자내성 키 교환을 켜기 전과 후, 그리고 기본값 ALB 연결 비교 터미널 녹화">
-<source src="../assets/videos/aws-post-quantum-tls-alb/negotiate.mp4" type="video/mp4">
-<a href="../assets/videos/aws-post-quantum-tls-alb/negotiate.mp4">영상 열기</a>
-</video>
-<figcaption><strong>AL2023의 PQ 하위 정책 전후와 기본값 ALB 비교 · 24초 · 소리 없음</strong><span><a href="../assets/videos/aws-post-quantum-tls-alb/negotiate.mp4">영상 열기</a> · <a href="/assets/data/aws-post-quantum-tls-alb/terminal/negotiate.txt">터미널 출력</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/5gvneA9s9Bo?playsinline=1" title="Amazon Linux 2023과 ALB의 양자내성 TLS 키 교환 협상 확인" data-poster="../assets/videos/aws-post-quantum-tls-alb/negotiate.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>AL2023의 PQ 하위 정책 전후와 기본값 ALB 비교 · 41초 · 한국어 해설</strong> <span><a href="https://youtu.be/5gvneA9s9Bo">YouTube에서 보기</a> · <a href="/assets/data/aws-post-quantum-tls-alb/terminal/negotiate.txt">터미널 출력</a> · <a href="../assets/videos/aws-post-quantum-tls-alb/negotiate.mp4" data-other-cut>무음 원본 MP4 파일</a></span></figcaption>
 </figure>
 
 ### Go 1.25인데 꺼져 있는 프로그램
