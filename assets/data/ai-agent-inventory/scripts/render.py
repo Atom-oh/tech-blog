@@ -102,13 +102,13 @@ save("agent-inventory-loop-mobile.svg", 360, y + 24, T3, D3, b)
 # ---- 4. from one line of the call record to a person
 T4 = "호출 기록에서 만든 사람 확인까지"
 CHAIN = [("gray", "1. 호출 기록", "Converse", "누군가 모델을 불렀다"), ("mid", "2. 어떤 역할로", "re-09-fn-shared", "함수 둘이 같이 쓰는 역할"), ("ok", "3. 어느 함수가", "re-09-minutes", "AWS가 적은 함수 ARN"), ("ok", "4. 누가 만들었나", "dev-choi", "CreateFunction 기록"), ("no", "5. 지금은", "퇴사자", "사람 명단과 대조")]
-D4 = " ".join(f"{h}: {v}({d})." for _, h, v, d in CHAIN) + " 역할까지만 확인하면 회의록 정리와 환불 도우미가 하나로 집계된다."
-b = [t(28, 42, T4, 22, INK, "bold"), t(28, 68, "퇴사한 사람이 만든 '회의록 정리' 함수를 확인한 순서", 16, MUTED)]
+D4 = " ".join(f"{h}: {v}({d})." for _, h, v, d in CHAIN) + " 역할까지만 확인하면 회의록 정리와 환불 도우미가 하나로 집계된다. dev-choi는 이 실험에서 퇴사자로 정한 사람이다."
+b = [t(28, 42, T4, 22, INK, "bold"), t(28, 68, "퇴사자로 정한 사람이 만든 '회의록 정리' 함수를 확인한 순서", 16, MUTED)]
 for k, (tone, h, v, d) in enumerate(CHAIN):
     x = 28 + k * 183; c, bg = TONE[tone]; b += [box(x, 92, 164, 130, bg, c), t(x + 82, 122, h, 16, c, "bold", "middle"), t(x + 82, 156, v, 16.5 if len(v) < 14 else 15.5, INK, "bold", "middle"), *[t(x + 82, 184 + 21 * i, l, 15, MUTED, "normal", "middle") for i, l in enumerate(d.rsplit(" ", 2 if len(d) > 13 else 1)[:1] + [" ".join(d.rsplit(" ", 2 if len(d) > 13 else 1)[1:])])]] + ([arrow(x + 164, 154, x + 181, 154)] if k < 4 else [])
 b += [f'<path d="M293 222V246" stroke="{TONE["mid"][0]}" stroke-width="2" stroke-dasharray="5 4"/>', box(28, 246, 530, 44, *TONE["mid"][::-1]), t(293, 274, "역할만으로는 회의록 정리와 환불 도우미가 구분되지 않음", 16, TONE["mid"][0], "bold", "middle")]
 save("agent-inventory-trace.svg", 960, 314, T4, D4, b)
-b = [t(16, 32, T4, 20, INK, "bold"), t(16, 56, "퇴사자가 만든 '회의록 정리'를 확인한 순서", 15, MUTED)]; y = 70
+b = [t(16, 32, T4, 20, INK, "bold"), t(16, 56, "퇴사자로 정한 사람이 만든 함수를 확인한 순서", 15, MUTED)]; y = 70
 for k, (tone, h, v, d) in enumerate(CHAIN):
     c, bg = TONE[tone]; b += [box(8, y, 344, 70, bg, c), t(22, y + 28, h, 16, c, "bold"), t(338, y + 28, v, 16, INK, "bold", "end"), t(22, y + 54, d, 15, MUTED)]; y += 70
     if k == 1: b.append(t(180, y + 22, "역할만으로는 두 함수가 구분되지 않음", 15, TONE["mid"][0], "bold", "middle")); y += 32
@@ -145,12 +145,12 @@ if "quarantine" in S:
     ROWS = [("스트리밍 응답", f"{sec(st_['stream_last'])} 뒤 끊김", f"{sec(q['stream_last'])} 뒤 끊김"), ("작업 스레드", f"{sec(st_['work_last'])} 뒤 멈춤", f"{sec(q['work_last'])} 뒤 멈춤"),
             ("같은 세션을 다시 부르면", "바로 다시 답함", f"{sec(old['first_change'])} 뒤 확인에서 거절"), ("새로 부르면", "바로 답함", f"{sec(new['first_change'])} 뒤 확인에서 거절")]
     H = ("세션만 멈추기", "격리")
-    D6 = " ".join(f"{a}: {H[0]} {x}, {H[1]} {y_}." for a, x, y_ in ROWS) + " 격리하지 않은 다른 에이전트는 계속 답했다. 두 방법 모두 역할의 권한은 그대로 남는다."
-    b = [t(28, 42, T6, 22, INK, "bold"), t(28, 68, "각각 3회, 중앙값. 0초는 명령에 답이 온 때", 16, MUTED), t(480, 108, H[0], 18, INK, "bold", "middle"), t(782, 108, H[1], 18, INK, "bold", "middle")]; y = 120
+    D6 = " ".join(f"{a}: {H[0]} {x}, {H[1]} {y_}." for a, x, y_ in ROWS) + " 0초는 명령에 답이 온 때다. 세션만 멈추기는 세션 3개에 보낸 명령에 모두 답이 온 때다. 격리하지 않은 다른 에이전트는 계속 답했다. 두 방법 모두 역할의 권한은 그대로 남는다."
+    b = [t(28, 42, T6, 22, INK, "bold"), t(28, 68, "각각 3회 측정, 중앙값. 0초는 명령에 답이 온 때(세션만 멈추기는 세션 3개에 보낸 명령 모두)", 16, MUTED), t(480, 108, H[0], 18, INK, "bold", "middle"), t(782, 108, H[1], 18, INK, "bold", "middle")]; y = 120
     for k, (a, x, z) in enumerate(ROWS): b += [t(28, y + 32, a, 17, INK, "bold")] + cell(336, y, 288, 50, "ok" if k < 2 else "no", [x], 17) + cell(638, y, 288, 50, "mid" if k < 2 else "ok", [z], 17); y += 58
     b += [box(28, y + 6, 898, 46, *TONE["mid"][::-1]), t(477, y + 35, "두 방법 모두 역할의 권한은 그대로. 필요하면 권한은 따로 회수한다", 17, TONE["mid"][0], "bold", "middle")]
     save("agent-inventory-stop.svg", 960, y + 74, T6, D6, b)
-    b = [t(16, 32, "중지 방법 두 가지", 20, INK, "bold"), t(16, 56, "각각 3회, 중앙값", 15, MUTED)]; y = 70
+    b = [t(16, 32, "중지 방법 두 가지", 20, INK, "bold"), t(16, 56, "각각 3회 측정, 중앙값. 0초는 명령에 답이 온 때", 14, MUTED), t(16, 76, "(세션만 멈추기는 세션 3개에 보낸 명령 모두)", 14, MUTED)]; y = 90
     for k, (a, x, z) in enumerate(ROWS):
         b += [box(8, y, 344, 96, PANEL), t(18, y + 27, a, 16.5, INK, "bold")]
         for j, (h, s) in enumerate(zip(H, (x, z))): c, bg = TONE["no" if k > 1 and j == 0 else "mid" if k < 2 and j else "ok"]; xx = 14 + j * 168; b += [box(xx, y + 38, 164, 52, bg, c, 7, 1.5), t(xx + 82, y + 58, h, 13.5, INK, "normal", "middle"), t(xx + 82, y + 80, s, 15.5, c, "bold", "middle")]

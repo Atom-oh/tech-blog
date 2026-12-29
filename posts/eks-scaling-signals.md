@@ -11,7 +11,7 @@ tags: eks, autoscaling, keda, aurora, opensearch
 
 <p class="lead">트래픽이 늘면 Pod를 늘립니다. 그런데 Pod가 모자란 것이 맞을까요? CPU가 70%인데도 멈춰 있는 Pod, 늘릴수록 더 실패하는 앱, 새로 뜨자마자 실패를 만드는 search Node가 있습니다. <strong>무엇을 보고 늘려야 하고, 늘린 것은 언제부터 일을 할까요?</strong> 서울 리전의 EKS에서 CPU, DB 연결, Aurora reader, OpenSearch를 하나씩 한계까지 밀어 봤습니다.</p>
 
-<div class="callout"><strong>먼저 결론</strong>CPU 평균이 70%여도 100ms 주기의 <strong>26~28%에서 throttling</strong>이 생겼습니다. scale-out 신호를 CPU에서 <strong>in-flight 요청 수</strong>(Pod가 지금 처리하고 있는 요청 수)로 바꾸자 첫 scale-out이 약 35초에서 5~7초로 빨라졌고, 실패하거나 늦은 요청이 6분의 1 이하로 줄었습니다. 그러나 뒤에 있는 <strong>DB의 연결이 먼저 모자라면 늘릴수록 실패</strong>합니다. Pod를 4개에서 12개로 늘린 앱은 마지막 1분에 요청의 43~50%가 실패했습니다. 데이터를 가진 Node는 늘어나는 데 시간이 걸립니다. OpenSearch search Node는 예열까지 3~4분(Node당 0.5GB 이하), Aurora reader는 <strong>약 10분</strong>이 걸렸습니다. search Node도 데이터가 19GB면 10분에 가깝습니다(계산). 새 search Node는 <strong>30초 예열한 뒤에</strong> 조회를 받게 해야 실패가 없었고, 새 reader는 앱이 <strong>연결을 새로 맺어야</strong> 일을 시작했습니다.</div>
+<div class="callout"><strong>먼저 결론</strong>CPU 평균이 70%여도 100ms 주기의 <strong>26~28%에서 throttling</strong>이 생겼습니다. scale-out 신호를 CPU에서 <strong>in-flight 요청 수</strong>, 즉 Pod가 지금 처리하고 있는 요청 수(대기 중인 요청 포함)로 바꾸자 첫 scale-out이 약 35초에서 5~7초로 빨라졌고, 실패하거나 늦은 요청이 6분의 1 이하로 줄었습니다. 그러나 뒤에 있는 <strong>DB의 연결이 먼저 모자라면 늘릴수록 실패</strong>합니다. Pod를 4개에서 12개로 늘린 앱은 마지막 1분에 요청의 43~50%가 실패했습니다. 데이터를 가진 Node는 늘어나는 데 시간이 걸립니다. OpenSearch search Node는 예열까지 3~4분(Node당 0.5GB 이하), Aurora reader는 <strong>약 10분</strong>이 걸렸습니다. search Node도 데이터가 19GB면 10분에 가깝습니다(계산). 새 search Node는 <strong>30초 예열한 뒤에</strong> 조회를 받게 해야 실패가 없었고, 새 reader는 앱이 <strong>연결을 새로 맺어야</strong> 일을 시작했습니다.</div>
 
 <nav class="toc" markdown="1">
 
@@ -55,7 +55,7 @@ scale-out 신호는 "바쁘다"만 알려 주고 "무엇이 모자란지"는 알
 - **request와 limit.** request는 스케줄러가 Node를 고를 때 잡아 두는 양이고, limit은 넘을 수 없는 상한입니다. CPU limit에 닿은 컨테이너는 죽지 않고 [커널이 CPU 사용을 막습니다](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#how-pods-with-resource-limits-are-run).
 - **throttling.** 그렇게 막힌 상태입니다. limit이 1코어면 100ms마다 100ms어치의 CPU 시간을 받습니다. 스레드 4개가 동시에 돌면 25ms 만에 다 쓰고 나머지 75ms를 멈춥니다. 이 글의 throttling 비율은 100ms 주기 가운데 한 번이라도 멈춘 주기의 비율입니다.
 - **HPA(Horizontal Pod Autoscaler).** 신호를 보고 Pod 수를 바꾸는 Kubernetes 기능입니다. KEDA는 Prometheus 같은 외부 metric을 HPA에 넘겨줍니다.
-- **in-flight 요청.** Pod가 받았지만 아직 답하지 못한 요청의 수입니다. 처리가 밀리면 이 수가 쌓입니다.
+- **in-flight 요청.** Pod가 받았지만 아직 답하지 못한 요청의 수(대기 중인 요청 포함)입니다. 처리가 밀리면 이 수가 쌓입니다.
 - **p99.** 요청 100건 중 99건이 이 시간 안에 끝났다는 뜻입니다. 이 글의 지연은 구간별로 센 값의 위쪽 경계라 실제보다 조금 크게 나올 수 있습니다.
 - **나쁜 요청.** 실패했거나 500ms보다 늦은 요청입니다. 클라이언트는 재시도하지 않습니다.
 

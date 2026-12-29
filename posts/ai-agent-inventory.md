@@ -1,7 +1,7 @@
 ---
 title: "회사에서 돌고 있는 AI 에이전트의 목록"
 date: 2026-12-26
-updated: 2026-12-27
+updated: 2026-12-29
 order: 9
 description: "우리 회사에 AI 에이전트가 몇 개인지, 각각 누가 책임지는지 답하는 방법입니다. 정답을 아는 13개를 만들어 AWS Agent Registry의 자동 발견과 CloudTrail 호출 기록을 대조하고, 두 목록에 모두 나타나지 않는 경우까지 확인했습니다."
 tags: security, ai, bedrock, aws
@@ -9,7 +9,7 @@ tags: security, ai, bedrock, aws
 
 # 회사에서 돌고 있는 AI 에이전트의 목록
 
-<p class="lead">보안팀이 묻습니다. <strong>"우리 회사에 AI 에이전트가 몇 개죠?"</strong> 개발팀은 3개, 재무팀은 1개라고 답합니다. 그런데 지난달 퇴사한 사람이 만든 회의록 에이전트는 아무도 말하지 않았고, 지금도 돌고 있습니다. 부서마다 물어서는 맞는 숫자가 나오지 않습니다. 정답을 아는 에이전트를 직접 만들어 놓고, 어떻게 물어야 빠짐없이 나오는지 재 봤습니다. 숫자는 2026년 12월 26일 도쿄 리전에서 쟀습니다.</p>
+<p class="lead">이런 상황을 가정해 보겠습니다. 보안팀이 묻습니다. <strong>"우리 회사에 AI 에이전트가 몇 개죠?"</strong> 개발팀은 3개, 재무팀은 1개라고 답합니다. 그런데 퇴사한 사람이 만든 회의록 에이전트는 아무도 말하지 않았고, 계속 돌고 있습니다. 부서마다 물어서는 맞는 숫자가 나오지 않습니다. 정답을 아는 에이전트를 직접 만들어 놓고, 어떻게 물어야 빠짐없이 나오는지 재 봤습니다. 숫자는 2026년 12월 26일 도쿄 리전에서 쟀습니다.</p>
 
 <div class="callout warn"><strong>먼저 결론: 두 목록을 대조하고, 확인되지 않는 것은 사람에게 물으세요</strong>에이전트 10개 가운데 등록 목록(AWS Agent Registry의 자동 발견)은 3개, 호출 기록(CloudTrail)은 6개를 보여 줬습니다. <strong>합치면 7개</strong>입니다. 호출 기록에만 있던 4개가 "등록되지 않은 에이전트"입니다. 나머지 3개는 <strong>어느 쪽에도 없었습니다.</strong> 한 번도 불리지 않았거나, 다른 주소로 모델을 불렀거나, AWS 밖의 모델을 쓰는 경우입니다. 그리고 자동으로 만들어진 목록의 <strong>책임자 항목은 모두 비어 있었습니다.</strong> 바로 해 보려면 <a href="#check">내 계정에서 세어 보기</a>로 가세요.</div>
 
@@ -70,7 +70,7 @@ for turn in range(4):
 등록 목록에는 누군가 등록했거나 자동 발견이 찾은 자원만 있습니다. 호출 기록에는 등록 여부와 상관없이 Bedrock의 기본 주소(`bedrock-runtime`)에 `Converse`, `InvokeModel` 계열로 모델을 부른 역할이 남고, Lambda라면 함수도 알 수 있습니다. 그래서 **등록되지 않았는데 호출되는 에이전트**는 호출 기록에서 등록 목록을 빼면 확인되고, **등록됐지만 호출 기록이 없는 것**(호출이 없었거나 다른 주소로 부른 것)은 반대로 빼면 확인됩니다.
 
 - **등록 목록**은 AWS Agent Registry입니다. 에이전트와 도구의 목록을 만드는 서비스로 [2026년 8월 31일에 정식 출시](https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available/)됐습니다. 자동 발견을 켜면 [지원하는 종류의 자원](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-auto-detection-resource-types.html)을 스스로 찾아 목록에 올립니다.
-- **호출 기록**은 CloudTrail입니다. AWS에서 누가 무엇을 불렀는지 남기는 기록입니다. Amazon Bedrock의 모델을 `Converse`, `ConverseStream`, `InvokeModel`, `InvokeModelWithResponseStream`으로 부른 기록도 [따로 설정하지 않아도 90일 동안](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html) 볼 수 있습니다. 예외가 있습니다. [양방향 스트리밍과 비동기 호출](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html), [`bedrock-mantle` 주소의 모델 호출](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-cloudtrail-mantle.html)은 데이터 이벤트라, 따로 설정하지 않으면 남지 않습니다.
+- **호출 기록**은 CloudTrail입니다. AWS에서 누가 무엇을 불렀는지 남기는 기록입니다. Amazon Bedrock의 모델을 `Converse`, `ConverseStream`, `InvokeModel`, `InvokeModelWithResponseStream`으로 부른 기록도 [따로 설정하지 않아도 90일 동안](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html) 볼 수 있습니다. 예외가 있습니다. [양방향 스트리밍과 비동기 호출](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html), [`bedrock-mantle` 주소의 모델 호출](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-cloudtrail-mantle.html)은 데이터 이벤트라 이 90일 기록에 나오지 않습니다. 데이터 이벤트를 켜도 추적(trail) 같은 별도 기록에만 남습니다([7장](#blind)).
 
 <figure class="diagram" id="fig-lists">
   <a href="/assets/agent-inventory-lists.svg"><picture>
@@ -122,7 +122,7 @@ for turn in range(4):
 
 이 대기 시간을 잰 [스크립트](/assets/data/ai-agent-inventory/scripts/rounds.py)는 `Converse`만 조회했습니다. 마지막 호출에서 1시간 넘게 지난 10:06(UTC)의 [대조 결과](/assets/data/ai-agent-inventory/measured/article-find-before.txt)는 `Converse`, `ConverseStream`, `InvokeModel`, `InvokeModelWithResponseStream`을 모두 읽었는데, 여기에도 두 함수(`re-09-mantle`, `re-09-outside`)는 없었습니다.
 
-다만 네 가지는 모두 `bedrock-runtime` 호출의 이름입니다. `bedrock-mantle`로 부른 검색 도우미가 기본 기록에 남지 않는다는 판단은 이 조회가 아니라, 그 호출이 데이터 이벤트라는 [문서](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-cloudtrail-mantle.html)에 근거합니다. 다른 이름으로 남았는지는 조회하지 않았습니다. 외부 모델 사용은 코드 안의 가짜 모델이라 남을 호출이 처음부터 없습니다.
+다만 네 가지는 모두 `bedrock-runtime` 호출의 이름입니다. `bedrock-mantle`로 부른 검색 도우미가 기본 기록에 남지 않는다는 판단은 이 조회가 아니라, 그 호출이 데이터 이벤트라는 [문서](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-cloudtrail-mantle.html)에 근거합니다. 문서에 따르면 검색 도우미가 쓴 `/v1/chat/completions` 호출의 이벤트 이름은 `CreateInference`이고, 기본으로 남는 관리 이벤트 목록에는 추론 호출이 없습니다. 실험 계정에서 데이터 이벤트를 켜거나 `CreateInference`를 조회해 확인하지는 않았습니다. 외부 모델 사용은 코드 안의 가짜 모델이라 남을 호출이 처음부터 없습니다.
 
 ### 묶는 기준에 따라 달라지는 답
 
@@ -190,7 +190,7 @@ $ aws cloudtrail lookup-events --region ap-northeast-1 \
 <figure class="diagram" id="fig-trace">
   <a href="/assets/agent-inventory-trace.svg"><picture>
     <source media="(max-width: 820px)" srcset="../assets/agent-inventory-trace-mobile.svg" width="360" height="536">
-    <img class="agent-inventory-figure" src="/assets/agent-inventory-trace.svg" width="960" height="314" loading="lazy" alt="1. 호출 기록: Converse(누군가 모델을 불렀다). 2. 어떤 역할로: re-09-fn-shared(함수 둘이 같이 쓰는 역할). 3. 어느 함수가: re-09-minutes(AWS가 적은 함수 ARN). 4. 누가 만들었나: dev-choi(CreateFunction 기록). 5. 지금은: 퇴사자(사람 명단과 대조). 역할까지만 확인하면 회의록 정리와 환불 도우미가 하나로 집계된다.">
+    <img class="agent-inventory-figure" src="/assets/agent-inventory-trace.svg" width="960" height="314" loading="lazy" alt="1. 호출 기록: Converse(누군가 모델을 불렀다). 2. 어떤 역할로: re-09-fn-shared(함수 둘이 같이 쓰는 역할). 3. 어느 함수가: re-09-minutes(AWS가 적은 함수 ARN). 4. 누가 만들었나: dev-choi(CreateFunction 기록). 5. 지금은: 퇴사자(사람 명단과 대조). 역할까지만 확인하면 회의록 정리와 환불 도우미가 하나로 집계된다. dev-choi는 이 실험에서 퇴사자로 정한 사람이다.">
   </picture></a>
   <figcaption>2번의 역할에 그치지 않고 3번의 함수 ARN까지 확인해야 함수 하나를 특정할 수 있습니다. <a href="/assets/agent-inventory-trace.svg">데스크톱 그림 확대</a> · <a href="/assets/agent-inventory-trace-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -306,7 +306,7 @@ python3 find-agents.py --region ap-northeast-1 --hours 24 --role-prefix re-09- \
     역할: -  호출 0회  마지막 -
 ```
 
-회의록 정리(`re-09-minutes`)가 도입부의 그 에이전트입니다. 등록되지 않았고, 책임자도 없고, 만든 사람은 퇴사했습니다. 야간 보고(`nightly-report`)는 서버에서 역할만 빌려 부른 것이라 만든 기록이 없습니다. 이 역할을 쓰는 서버를 아는 사람을 찾아야 합니다. [전체 출력](/assets/data/ai-agent-inventory/measured/article-find-before.txt)도 올려 두었습니다.
+회의록 정리(`re-09-minutes`)는 도입부의 상황을 재현하려고 만든 에이전트입니다. 등록되지 않았고 책임자 태그가 없으며, 만든 사람 `dev-choi`는 이 실험에서 퇴사자로 정했습니다. 야간 보고(`nightly-report`)는 서버에서 역할만 빌려 부른 것이라 만든 기록이 없습니다. 이 역할을 쓰는 서버를 아는 사람을 찾아야 합니다. [전체 출력](/assets/data/ai-agent-inventory/measured/article-find-before.txt)도 올려 두었습니다.
 
 스크립트가 CloudTrail에서 찾는 이름은 `Converse`, `ConverseStream`, `InvokeModel`, `InvokeModelWithResponseStream` 네 가지입니다. `LookupEvents`는 [초당 두 번까지만](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_LookupEvents.html) 부를 수 있어 페이지를 넘길 때마다 0.55초를 쉽니다. 한 페이지에 최대 50건이므로 호출이 많은 계정에서는 오래 걸립니다. 10만 건이면 쉬는 시간만 약 18분입니다(계산). 그럴 때는 먼저 `--hours`를 줄여 돌려 보세요.
 
@@ -329,10 +329,12 @@ python3 find-agents.py --region ap-northeast-1 --hours 24 --role-prefix re-09- \
 | 나타나지 않은 것 | 이유 | 찾는 방법 |
 |---|---|---|
 | 분기 결산 | 아직 한 번도 부르지 않음 | 기간을 늘려 다시 보기. 모델을 부를 권한이 있는 역할을 모두 확인하기 |
-| 검색 도우미 | `bedrock-mantle`이라는 다른 주소로 부름. 이 호출은 [데이터 이벤트](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-cloudtrail-mantle.html)라 기본 기록에 남지 않음 | CloudTrail 추적에 데이터 이벤트를 켜기(요금이 듦) |
+| 검색 도우미 | `bedrock-mantle`이라는 다른 주소로 부름. 이 호출은 [데이터 이벤트](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-cloudtrail-mantle.html)라 기본 기록에 남지 않음 | CloudTrail 추적(trail)에 `AWS::BedrockMantle::Project` 데이터 이벤트를 켜고, S3에 저장된 로그에서 `CreateInference`를 조회(요금이 듦) |
 | 외부 모델 사용 | AWS 밖의 모델을 불러 Bedrock 기록이 없음 | 외부 모델 회사의 API 키 발급 대장, 청구서, 아웃바운드 트래픽 확인 |
 
 "찾는 방법"은 문서와 제 판단이고 이 실험에서 돌려 보지는 않았습니다. 다른 계정, 다른 리전, 다른 클라우드, 직원 노트북에서 도는 에이전트도 이 두 목록에 포함되지 않습니다.
+
+데이터 이벤트는 켜도 [Event history에 나타나지 않습니다](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html). `LookupEvents`로도 조회되지 않으므로, 이 API를 쓰는 `find-agents.py`의 결과에도 추가되지 않습니다. 추적이 없으면 먼저 만들고, 추적이 S3에 저장한 로그를 Amazon Athena 등으로 따로 조회해 `find-agents.py` 결과와 대조해야 합니다. 양방향 스트리밍과 비동기 호출의 데이터 이벤트도 Event history에 나타나지 않으며, 켜야 하는 리소스 유형은 `bedrock-mantle`과 다릅니다.
 
 EKS(AWS의 관리형 Kubernetes)는 조건부로 지원됩니다. 자동 발견이 지원하지만 **Deployment에 정해진 라벨을 붙인 것만** [찾습니다](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-auto-detection-resource-types.html). 만든 사람이 라벨을 붙여야 하므로, 라벨이 없는 에이전트는 여전히 호출 기록으로 찾아야 합니다. EKS는 시험하지 않고 문서로만 확인했습니다.
 
@@ -352,7 +354,7 @@ metadata:
 
 <h2 id="stop">8. 책임자를 찾지 못한 에이전트의 처리</h2>
 
-회의록 에이전트처럼 책임자를 찾지 못한 것은 바로 지우지 마세요. 누군가 그 결과를 받아 보고 있을 수 있습니다. 되돌릴 수 있는 방법으로 멈추고, 찾는 사람이 나타나는지 기다리는 편이 안전합니다.
+6장의 회의록 정리처럼 책임자를 찾지 못한 에이전트는 바로 지우지 마세요. 누군가 그 결과를 받아 보고 있을 수 있습니다. 되돌릴 수 있는 방법으로 멈추고, 찾는 사람이 나타나는지 기다리는 편이 안전합니다.
 
 AgentCore Runtime에서 도는 에이전트라면 Registry에서 **격리**할 수 있습니다. 새로 부르는 것을 막고, 돌던 세션을 끝내고, 나중에 풀 수 있습니다.
 
@@ -364,10 +366,10 @@ aws agent-registry-control quarantine-registered-workload --region ap-northeast-
 
 <figure class="diagram" id="fig-stop">
   <a href="/assets/agent-inventory-stop.svg"><picture>
-    <source media="(max-width: 820px)" srcset="../assets/agent-inventory-stop-mobile.svg" width="360" height="560">
-    <img class="agent-inventory-figure" src="/assets/agent-inventory-stop.svg" width="960" height="426" loading="lazy" alt="스트리밍 응답: 세션만 멈추기 10초 뒤 끊김, 격리 82초 뒤 끊김. 작업 스레드: 세션만 멈추기 9초 뒤 멈춤, 격리 83초 뒤 멈춤. 같은 세션을 다시 부르면: 세션만 멈추기 바로 다시 답함, 격리 7초 뒤 확인에서 거절. 새로 부르면: 세션만 멈추기 바로 답함, 격리 7초 뒤 확인에서 거절. 격리하지 않은 다른 에이전트는 계속 답했다. 두 방법 모두 역할의 권한은 그대로 남는다.">
+    <source media="(max-width: 820px)" srcset="../assets/agent-inventory-stop-mobile.svg" width="360" height="580">
+    <img class="agent-inventory-figure" src="/assets/agent-inventory-stop.svg" width="960" height="426" loading="lazy" alt="스트리밍 응답: 세션만 멈추기 10초 뒤 끊김, 격리 82초 뒤 끊김. 작업 스레드: 세션만 멈추기 9초 뒤 멈춤, 격리 83초 뒤 멈춤. 같은 세션을 다시 부르면: 세션만 멈추기 바로 다시 답함, 격리 7초 뒤 확인에서 거절. 새로 부르면: 세션만 멈추기 바로 답함, 격리 7초 뒤 확인에서 거절. 0초는 명령에 답이 온 때다. 세션만 멈추기는 세션 3개에 보낸 명령에 모두 답이 온 때다. 격리하지 않은 다른 에이전트는 계속 답했다. 두 방법 모두 역할의 권한은 그대로 남는다.">
   </picture></a>
-  <figcaption>격리는 약 7초(6.5~7.2초) 간격으로 다시 불러 쟀습니다. 명령 직후에는 답했고 다음 확인에서 거절됐으니, 거절은 그 사이에 시작됐습니다. <a href="/assets/agent-inventory-stop.svg">데스크톱 그림 확대</a> · <a href="/assets/agent-inventory-stop-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>격리는 약 7초(6.5~7.2초) 간격으로 다시 불러 쟀습니다. 명령 직후에는 답했고 다음 확인에서 거절됐으니, 거절은 그 사이에 시작됐습니다. 세션만 멈추기의 시간은 세션 3개에 보낸 <code>StopRuntimeSession</code>에 모두 답이 온 때부터 쟀습니다. <a href="/assets/agent-inventory-stop.svg">데스크톱 그림 확대</a> · <a href="/assets/agent-inventory-stop-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 직접 만든 에이전트를 3회 격리했습니다. **새로 부르는 것은 약 7초 뒤의 첫 확인에서 거절됐지만, 이미 하던 일은 80초 넘게 이어졌습니다.** 레코드의 상태가 "격리됨"(`QUARANTINED`)으로 바뀌는 데는 265초(263~266)가 걸렸습니다. 풀고 나서는 6.7~13.3초 뒤의 확인에서 다시 답했습니다. 비교용으로 둔 다른 에이전트는 한 번도 실패하지 않았습니다. [문서](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-quarantining-records.html)는 모든 호출자에게 적용되기까지 5분 넘게 걸릴 수 있다고 하니, 급할 때도 "명령을 실행했으니 멈췄다"고 여기지 말고 확인하세요.
@@ -392,9 +394,9 @@ ValidationException: The agent runtime endpoint is not available for invocation.
 
 부르는 쪽에서 두 가지를 알아 두세요. 이 오류에는 격리됐다는 말이 없어서, 부르는 앱의 담당자는 **입력이 잘못된 줄** 알기 쉽습니다. 그리고 끊긴 스트리밍은 3회 모두 **오류 없이 끝났습니다.** 시험에 쓴 클라이언트(boto3)에서는 답이 중간에 잘린 것과 정상으로 끝난 것이 똑같아 보였습니다. 격리할 때는 그 에이전트를 부르는 쪽에도 알려야 합니다.
 
-세션만 멈추는 명령(`StopRuntimeSession`)은 하던 일을 더 빨리 끊었습니다. 스트리밍은 9.6~9.8초, 작업 스레드는 9.1~10.0초까지 이어졌습니다. 하지만 **같은 세션을 다시 부르자 곧바로 답했습니다.** 막는 명령이 아니라 끝내는 명령이기 때문입니다.
+세션만 멈추는 명령(`StopRuntimeSession`)은 하던 일을 더 빨리 끊었습니다. 한 번 잴 때마다 스트리밍 세션, 작업 스레드 세션, 쓰던 세션에 차례로 명령을 보내고, **세 명령에 모두 답이 온 때**를 0초로 삼았습니다. 스트리밍은 9.6~9.8초, 작업 스레드는 9.1~10.0초까지 이어졌습니다. 각 명령을 보낸 때부터 재면 이보다 길지만, 명령별 시각을 적지 않아 얼마나 긴지는 모릅니다. 하던 일은 끊겼지만 **같은 세션을 다시 부르자 곧바로 답했습니다.** 막는 명령이 아니라 끝내는 명령이기 때문입니다.
 
-격리가 하지 않는 일도 있습니다. 에이전트가 쓰던 **역할의 권한은 그대로 남습니다.** 침해가 의심되면 권한도 회수해야 합니다. 그리고 격리는 자동 발견된 AgentCore Runtime에만 됩니다. 회의록 정리처럼 Lambda에서 도는 것은 격리할 수 없습니다. Lambda는 [동시 실행 수를 0으로](https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html) 두면 새 실행이 멈춘다고 문서에 나와 있습니다. 이 방법은 시험하지 않았습니다.
+격리가 하지 않는 일도 있습니다. 에이전트가 쓰던 **역할의 권한은 그대로 남습니다.** 침해가 의심되면 권한도 회수해야 합니다. 그리고 격리는 자동 발견된 AgentCore Runtime에만 됩니다. 회의록 정리처럼 Lambda에서 도는 것은 격리할 수 없습니다. Lambda는 [reserved concurrency(함수에 예약하는 동시 실행 수)를 0으로](https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html) 설정하면 제한을 없앨 때까지 호출을 처리하지 않는다고 문서에 나와 있습니다. 이미 실행 중인 호출이 어떻게 되는지는 이 문서에 없습니다. 이 방법은 시험하지 않았습니다.
 
 <div class="callout"><strong>확인 문제 3</strong>격리 명령을 실행하자 새 호출이 거절됩니다. 하던 일도 멈췄다고 봐도 될까요?
 <details><summary>답 보기</summary>아직 아닙니다. 이 실험에서는 새 호출이 거절된 뒤에도 하던 일이 1분 넘게 이어졌습니다. 상태가 <code>QUARANTINED</code>로 바뀌었는지, 결과물이 더 생기지 않는지 확인하세요.</details></div>
@@ -408,10 +410,10 @@ ValidationException: The agent runtime endpoint is not available for invocation.
 | 직접 잰 것 | 13개가 두 목록에 나타나는지(호출 기록은 11개를 3회), 나타나고 사라지는 시간(5회), 호출 기록의 지연(7개 대상, 3회), 레코드에 책임자가 있는지, 세션 멈추기와 격리(각 3회) |
 | 한 번만 본 것 | 나중에 만든 감사 도우미와 도구 서버가 호출 기록에 있는지, 자동 발견을 켜기 전부터 있던 자원이 나타나는 시간, 책임자를 필수로 정하고 채우기, 직접 등록하기 |
 | 대체 구성으로 본 것 | AWS 밖의 모델을 쓰는 에이전트. 실제로 밖에 부르지 않고 코드 안의 가짜 모델이 답함. 서버의 cron은 서버 대신 제 작업 컴퓨터에서 역할을 빌려 부름 |
-| 문서와 발표로만 확인한 것 | `LookupEvents`의 초당 호출 한도, EKS 라벨, Lambda 멈추기, `bedrock-mantle` 호출이 기본 기록에 남지 않는 것, 격리가 모두에게 적용되는 시간, Continuum for agents(프리뷰) |
+| 문서와 발표로만 확인한 것 | `LookupEvents`의 초당 호출 한도, EKS 라벨, Lambda reserved concurrency 0, `bedrock-mantle` 추론 호출이 `CreateInference` 데이터 이벤트라 기본 기록에 남지 않는 것, 데이터 이벤트가 Event history와 `LookupEvents`에 나오지 않는 것, 격리가 모두에게 적용되는 시간, Continuum for agents(프리뷰) |
 | 추정한 것 | 비용, 호출 10만 건을 조회할 때 쉬는 시간 |
 | 제 판단 | 6장의 순서, 7장의 "찾는 방법" |
-| 확인하지 못한 것 | 여러 계정을 묶은 조직 범위의 자동 발견, 자원이 수백 개일 때의 시간, 데이터 이벤트를 켰을 때의 결과, `bedrock-mantle` 호출이 네 가지 이름이 아닌 이름으로 기본 기록에 남는지, 다른 클라우드 |
+| 확인하지 못한 것 | 여러 계정을 묶은 조직 범위의 자동 발견, 자원이 수백 개일 때의 시간, 데이터 이벤트를 켰을 때의 결과, 다른 클라우드 |
 
 도쿄에서 잰 이유는 Agent Registry의 [지원 리전](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html)에 서울이 없기 때문입니다. 호출 기록 대조는 서울에서도 같은 방법으로 할 수 있지만 시험은 도쿄에서만 했습니다. 에이전트의 모델은 Amazon Nova 2 Lite와 gpt-oss-20b이고, AWS CLI 2.44.8과 boto3 1.45.8을 썼습니다. 오래된 CLI에는 `agent-registry-control` 명령이 없습니다.
 
