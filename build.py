@@ -209,7 +209,8 @@ class _VideoFigure(HTMLParser):
             self._in_caption = True
         elif tag == "a":
             self._in_link = True
-            if self._in_caption:
+            # data-other-cut marks a file that is a different edit from the embedded player.
+            if self._in_caption and "data-other-cut" not in attrs:
                 self.links.append(attrs.get("href") or "")
             if "data-second" in attrs:
                 self._chapter = []
@@ -260,7 +261,8 @@ def post_videos(p: dict, meta: dict) -> list:
 
     A <video> needs a title (aria-label), a poster file, an MP4 file in the repository and a
     posts/videos.json entry for that MP4. A YouTube <iframe> needs a title, data-poster and an entry for
-    https://youtu.be/<id>; its contentUrl is the MP4 linked in the caption, if any, never a YouTube page.
+    https://youtu.be/<id>; its contentUrl is the MP4 linked in the caption, if any, never a YouTube page
+    and never a link marked data-other-cut (a file that differs from what the player shows).
     Anything else is skipped, so no property is ever guessed.
     """
     videos = []

@@ -119,12 +119,8 @@ Controller가 하는 일은 네 가지입니다.
 Controller는 시스템 Node에 2개를 띄우고 하나만 일합니다. 아래 영상은 평소 부하에서 3대를 회수하고 Controller를 쓴 첫 회차의 기록입니다.
 
 <figure class="video" id="spot-notice">
-<video controls playsinline muted preload="none" poster="../assets/videos/eks-all-spot-stability/reclaim.jpg" aria-label="Spot Node 3대 회수 시험에서 임시 Pod 준비와 마지막 종료 신호 시각 추정">
-<source src="../assets/videos/eks-all-spot-stability/reclaim.mp4" type="video/mp4">
-<track kind="captions" src="../assets/videos/eks-all-spot-stability/reclaim.ko.vtt" srclang="ko" label="한국어">
-<a href="../assets/videos/eks-all-spot-stability/reclaim.mp4">영상 열기</a>
-</video>
-<figcaption><strong>회수 시험 시작 후 2분 · 26초 · 무음</strong> <span><a href="../assets/videos/eks-all-spot-stability/reclaim.mp4">영상 열기</a> · <a href="../assets/videos/eks-all-spot-stability/reclaim.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/_s71SxSKA2c?playsinline=1" title="EKS Spot Node 3대 회수 시험과 Controller의 Pod 이전" data-poster="../assets/videos/eks-all-spot-stability/reclaim.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>회수 시험 시작 후 2분 · 50초 · 한국어 해설</strong> <span><a href="https://youtu.be/_s71SxSKA2c">YouTube에서 보기</a> · <a href="../assets/videos/eks-all-spot-stability/reclaim.ko.srt">무음 원본 자막 파일</a> · <a href="../assets/videos/eks-all-spot-stability/reclaim.mp4" data-other-cut>무음 원본 MP4 파일</a></span></figcaption>
 </figure>
 
 **Controller가 멈춰도 Node는 비워져야 합니다.** 그래서 Karpenter를 끄지 않고 늦춥니다. Controller의 Queue는 통지를 바로 받고, Karpenter의 Queue에는 SQS `DelaySeconds`로 60초를 둡니다. Controller가 일을 마쳤으면 Karpenter가 할 일은 없고, Controller가 멈췄으면 60초 뒤 Karpenter가 이어받습니다.
@@ -243,12 +239,8 @@ HPA는 여러 신호 중 **가장 큰 값**을 씁니다. 그래서 소문은 Po
 아래 영상은 두 구성의 첫 회차에서 특가가 열린 뒤 1분을 나란히 보여 줍니다.
 
 <figure class="video" id="spot-opening">
-<video controls playsinline muted preload="none" poster="../assets/videos/eks-all-spot-stability/compare.jpg" aria-label="조회 Pod 45개와 78개로 시작한 특가 첫 1분 비교와 구성별 3회 결과">
-<source src="../assets/videos/eks-all-spot-stability/compare.mp4" type="video/mp4">
-<track kind="captions" src="../assets/videos/eks-all-spot-stability/compare.ko.vtt" srclang="ko" label="한국어">
-<a href="../assets/videos/eks-all-spot-stability/compare.mp4">영상 열기</a>
-</video>
-<figcaption><strong>78개를 미리 띄운 특가 3회 모두 실패 0건 · 26초 · 무음</strong> <span><a href="../assets/videos/eks-all-spot-stability/compare.mp4">영상 열기</a> · <a href="../assets/videos/eks-all-spot-stability/compare.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/yK59GeNk0kE?playsinline=1" title="EKS Spot 특가 첫 1분의 조회 Pod 45개와 78개 비교" data-poster="../assets/videos/eks-all-spot-stability/compare.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>78개를 미리 띄운 특가 3회 모두 실패 0건 · 40초 · 한국어 해설</strong> <span><a href="https://youtu.be/yK59GeNk0kE">YouTube에서 보기</a> · <a href="../assets/videos/eks-all-spot-stability/compare.ko.srt">무음 원본 자막 파일</a> · <a href="../assets/videos/eks-all-spot-stability/compare.mp4" data-other-cut>무음 원본 MP4 파일</a></span></figcaption>
 </figure>
 
 | 조회 Pod를 미리 띄운 방법 | 회차 | 특가 15분 실패율 | 열릴 때 준비된 조회 Pod | 다 준비된 때 | 추가 비용 |

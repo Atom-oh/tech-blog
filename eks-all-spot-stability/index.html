@@ -7,7 +7,7 @@
   <title>앱 전체를 Spot으로 운영하는 EKS의 안정성</title>
   <meta name="description" content="예매 앱은 요청이 10배로 몰리는 특가 중에, OpenSearch는 일정한 조회 부하에서 Spot Node를 회수하며 실패율과 유실을 쟀습니다. 예매와 색인 유실은 0건이었지만, 전부 회수에서는 두 앱 모두 실패가 늘었습니다.">
   <link rel="canonical" href="https://blog.atomai.click/eks-all-spot-stability/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/eks-all-spot-stability/#article","mainEntityOfPage":"https://blog.atomai.click/eks-all-spot-stability/","url":"https://blog.atomai.click/eks-all-spot-stability/","headline":"앱 전체를 Spot으로 운영하는 EKS의 안정성","description":"예매 앱은 요청이 10배로 몰리는 특가 중에, OpenSearch는 일정한 조회 부하에서 Spot Node를 회수하며 실패율과 유실을 쟀습니다. 예매와 색인 유실은 0건이었지만, 전부 회수에서는 두 앱 모두 실패가 늘었습니다.","datePublished":"2026-12-25","dateModified":"2026-12-28","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/eks-all-spot-stability.svg","https://blog.atomai.click/assets/videos/eks-all-spot-stability/reclaim.jpg","https://blog.atomai.click/assets/videos/eks-all-spot-stability/compare.jpg"],"keywords":["eks","karpenter","spot","opensearch","dynamodb","istio"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-all-spot-stability/#video-1","name":"Spot Node 3대 회수 시험에서 임시 Pod 준비와 마지막 종료 신호 시각 추정","description":"회수 시험 시작 후 2분 · 26초 · 무음","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-all-spot-stability/reclaim.jpg"],"uploadDate":"2026-12-25T00:00:00+09:00","duration":"PT26S","contentUrl":"https://blog.atomai.click/assets/videos/eks-all-spot-stability/reclaim.mp4","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-all-spot-stability/#video-2","name":"조회 Pod 45개와 78개로 시작한 특가 첫 1분 비교와 구성별 3회 결과","description":"78개를 미리 띄운 특가 3회 모두 실패 0건 · 26초 · 무음","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-all-spot-stability/compare.jpg"],"uploadDate":"2026-12-25T00:00:00+09:00","duration":"PT26S","contentUrl":"https://blog.atomai.click/assets/videos/eks-all-spot-stability/compare.mp4","inLanguage":"ko"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/eks-all-spot-stability/#article","mainEntityOfPage":"https://blog.atomai.click/eks-all-spot-stability/","url":"https://blog.atomai.click/eks-all-spot-stability/","headline":"앱 전체를 Spot으로 운영하는 EKS의 안정성","description":"예매 앱은 요청이 10배로 몰리는 특가 중에, OpenSearch는 일정한 조회 부하에서 Spot Node를 회수하며 실패율과 유실을 쟀습니다. 예매와 색인 유실은 0건이었지만, 전부 회수에서는 두 앱 모두 실패가 늘었습니다.","datePublished":"2026-12-25","dateModified":"2026-12-28","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/eks-all-spot-stability.svg","https://blog.atomai.click/assets/videos/eks-all-spot-stability/reclaim.jpg","https://blog.atomai.click/assets/videos/eks-all-spot-stability/compare.jpg"],"keywords":["eks","karpenter","spot","opensearch","dynamodb","istio"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-all-spot-stability/#video-1","name":"EKS Spot Node 3대 회수 시험과 Controller의 Pod 이전","description":"회수 시험 시작 후 2분 · 50초 · 한국어 해설","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-all-spot-stability/reclaim.jpg"],"uploadDate":"2026-12-25T00:00:00+09:00","duration":"PT49.8S","embedUrl":"https://www.youtube-nocookie.com/embed/_s71SxSKA2c","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-all-spot-stability/#video-2","name":"EKS Spot 특가 첫 1분의 조회 Pod 45개와 78개 비교","description":"78개를 미리 띄운 특가 3회 모두 실패 0건 · 40초 · 한국어 해설","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-all-spot-stability/compare.jpg"],"uploadDate":"2026-12-25T00:00:00+09:00","duration":"PT39.6S","embedUrl":"https://www.youtube-nocookie.com/embed/yK59GeNk0kE","inLanguage":"ko"}]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="앱 전체를 Spot으로 운영하는 EKS의 안정성">
   <meta property="og:description" content="예매 앱은 요청이 10배로 몰리는 특가 중에, OpenSearch는 일정한 조회 부하에서 Spot Node를 회수하며 실패율과 유실을 쟀습니다. 예매와 색인 유실은 0건이었지만, 전부 회수에서는 두 앱 모두 실패가 늘었습니다.">
@@ -190,12 +190,8 @@
 </ol>
 <p>Controller는 시스템 Node에 2개를 띄우고 하나만 일합니다. 아래 영상은 평소 부하에서 3대를 회수하고 Controller를 쓴 첫 회차의 기록입니다.</p>
 <figure class="video" id="spot-notice">
-<video controls playsinline muted preload="none" poster="../assets/videos/eks-all-spot-stability/reclaim.jpg" aria-label="Spot Node 3대 회수 시험에서 임시 Pod 준비와 마지막 종료 신호 시각 추정">
-<source src="../assets/videos/eks-all-spot-stability/reclaim.mp4" type="video/mp4">
-<track kind="captions" src="../assets/videos/eks-all-spot-stability/reclaim.ko.vtt" srclang="ko" label="한국어">
-<a href="../assets/videos/eks-all-spot-stability/reclaim.mp4">영상 열기</a>
-</video>
-<figcaption><strong>회수 시험 시작 후 2분 · 26초 · 무음</strong> <span><a href="../assets/videos/eks-all-spot-stability/reclaim.mp4">영상 열기</a> · <a href="../assets/videos/eks-all-spot-stability/reclaim.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/_s71SxSKA2c?playsinline=1" title="EKS Spot Node 3대 회수 시험과 Controller의 Pod 이전" data-poster="../assets/videos/eks-all-spot-stability/reclaim.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>회수 시험 시작 후 2분 · 50초 · 한국어 해설</strong> <span><a href="https://youtu.be/_s71SxSKA2c">YouTube에서 보기</a> · <a href="../assets/videos/eks-all-spot-stability/reclaim.ko.srt">무음 원본 자막 파일</a> · <a href="../assets/videos/eks-all-spot-stability/reclaim.mp4" data-other-cut>무음 원본 MP4 파일</a></span></figcaption>
 </figure>
 
 <p><strong>Controller가 멈춰도 Node는 비워져야 합니다.</strong> 그래서 Karpenter를 끄지 않고 늦춥니다. Controller의 Queue는 통지를 바로 받고, Karpenter의 Queue에는 SQS <code>DelaySeconds</code>로 60초를 둡니다. Controller가 일을 마쳤으면 Karpenter가 할 일은 없고, Controller가 멈췄으면 60초 뒤 Karpenter가 이어받습니다.</p>
@@ -408,12 +404,8 @@ spec:
 <h3>45개와 78개</h3>
 <p>아래 영상은 두 구성의 첫 회차에서 특가가 열린 뒤 1분을 나란히 보여 줍니다.</p>
 <figure class="video" id="spot-opening">
-<video controls playsinline muted preload="none" poster="../assets/videos/eks-all-spot-stability/compare.jpg" aria-label="조회 Pod 45개와 78개로 시작한 특가 첫 1분 비교와 구성별 3회 결과">
-<source src="../assets/videos/eks-all-spot-stability/compare.mp4" type="video/mp4">
-<track kind="captions" src="../assets/videos/eks-all-spot-stability/compare.ko.vtt" srclang="ko" label="한국어">
-<a href="../assets/videos/eks-all-spot-stability/compare.mp4">영상 열기</a>
-</video>
-<figcaption><strong>78개를 미리 띄운 특가 3회 모두 실패 0건 · 26초 · 무음</strong> <span><a href="../assets/videos/eks-all-spot-stability/compare.mp4">영상 열기</a> · <a href="../assets/videos/eks-all-spot-stability/compare.ko.srt">한국어 자막</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/yK59GeNk0kE?playsinline=1" title="EKS Spot 특가 첫 1분의 조회 Pod 45개와 78개 비교" data-poster="../assets/videos/eks-all-spot-stability/compare.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>78개를 미리 띄운 특가 3회 모두 실패 0건 · 40초 · 한국어 해설</strong> <span><a href="https://youtu.be/yK59GeNk0kE">YouTube에서 보기</a> · <a href="../assets/videos/eks-all-spot-stability/compare.ko.srt">무음 원본 자막 파일</a> · <a href="../assets/videos/eks-all-spot-stability/compare.mp4" data-other-cut>무음 원본 MP4 파일</a></span></figcaption>
 </figure>
 
 <table>
@@ -954,12 +946,6 @@ scripts/99-down.sh           # 지우고, 남은 것이 없는지 태그와 API�
   addEventListener('storage', function (e) { if (e.key === 'color-scheme') apply(e.newValue); });
 })();
 </script>
-<script>
-document.querySelectorAll('video').forEach(function (v) {
-  v.addEventListener('play', function () {
-    document.querySelectorAll('video').forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
-  });
-});
-</script>
+
 </body>
 </html>
