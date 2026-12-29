@@ -15,7 +15,7 @@ $ kubectl exec bench-plain -- sh -c "nproc; free -m; cat /sys/fs/cgroup/memory.m
 Mem:           15672        3345        9579           2        2747       12103
 Swap:           1023           0        1023
 2147483648
-$ kubectl describe node i-0c1b8bcf319b10422 (Allocatable / Allocated)
+$ kubectl describe node i-xxxxxxxxxxxxxxxxx (Allocatable / Allocated)
 Capacity:
   cpu:                              4
   eks.amazonaws.com/nitro-sandbox:  20

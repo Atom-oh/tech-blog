@@ -7,7 +7,7 @@ metadata:
     sandbox.amazonaws.com/policy: "<POLICY_ANNOTATION_FROM_GENPOLICY>"
 spec:
   serviceAccountName: attest
-  nodeSelector: {kubernetes.io/hostname: i-0c1b8bcf319b10422}
+  nodeSelector: {kubernetes.io/hostname: i-xxxxxxxxxxxxxxxxx}
   runtimeClassName: confidential-sandbox
   restartPolicy: Never
   enableServiceLinks: false

@@ -2,7 +2,7 @@
 # EKS 1.37 Auto Mode 노드 한 대 (m7g.xlarge)
 $ kubectl get nodes -L node.kubernetes.io/instance-type,eks.amazonaws.com/nitro-sandbox
 NAME                  STATUS   ROLES    AGE   VERSION               INSTANCE-TYPE   NITRO-SANDBOX
-i-0c1b8bcf319b10422   Ready    <none>   63m   v1.37.1-eks-577a51e   m7g.xlarge      true
+i-xxxxxxxxxxxxxxxxx   Ready    <none>   63m   v1.37.1-eks-577a51e   m7g.xlarge      true
 
 # Auto Mode가 미리 만들어 둔 RuntimeClass: 오버헤드가 붙습니다
 $ kubectl get runtimeclass -o custom-columns=NAME:.metadata.name,OVERHEAD:.overhead.podFixed
@@ -25,8 +25,8 @@ rec-plain: apply → Ready 3.08s
 rec-sandbox: apply → Ready 6.92s
 $ kubectl get pod rec-plain rec-sandbox -o custom-columns=NAME:.metadata.name,NODE:.spec.nodeName,RUNTIME:.spec.runtimeClassName
 NAME          NODE                  RUNTIME
-rec-plain     i-0c1b8bcf319b10422   <none>
-rec-sandbox   i-0c1b8bcf319b10422   isolated-sandbox
+rec-plain     i-xxxxxxxxxxxxxxxxx   <none>
+rec-sandbox   i-xxxxxxxxxxxxxxxxx   isolated-sandbox
 
 # 각 Pod 안에서 본 커널 빌드·부팅 ID·가동 시간·장치
 $ kubectl exec rec-plain -- sh -c "$Q"

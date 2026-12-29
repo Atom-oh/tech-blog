@@ -1,13 +1,14 @@
 ---
 title: "AI가 만든 코드는 어디서 돌려야 할까: 컨테이너, Lambda MicroVMs, Nitro Sandboxes 실측"
 date: 2026-12-20
+updated: 2026-12-29
 description: "AI 에이전트가 만든 코드를 실행할 격리 경계를 고르기 위해, 컨테이너와 Lambda MicroVMs, EKS의 Nitro Sandboxes를 같은 탐침 앱으로 띄워 커널, 시작 시간, 멈춤과 재개, 성능 오버헤드, attestation을 실측했습니다."
 tags: lambda, eks, security, isolation
 ---
 
 # AI가 만든 코드는 어디서 돌려야 할까: 컨테이너, Lambda MicroVMs, Nitro Sandboxes 실측
 
-<p class="lead">AI 에이전트가 사용자의 요청을 받아 코드를 쓰고, 그 코드를 바로 실행해 결과를 돌려주는 서비스가 늘고 있습니다. 이때 가장 먼저 정할 것은 그 코드를 <strong>어떤 경계 안에서</strong> 돌릴지입니다. 컨테이너는 빠르지만 호스트 커널을 함께 씁니다. 2026년에 나온 Lambda MicroVMs와 Nitro Sandboxes는 코드마다 자기 커널을 가진 가상 머신을 줍니다. 이 글에서는 같은 탐침 앱을 세 경계에 띄워 커널과 부팅 ID, 시작 시간, 멈췄다 이어 가기, CPU·메모리·네트워크·디스크 오버헤드, attestation을 직접 쟀습니다. 측정은 모두 2026년 12월 20일 UTC 06시부터 08시 사이에 했습니다.</p>
+<p class="lead">AI 에이전트가 사용자의 요청을 받아 코드를 쓰고, 그 코드를 바로 실행해 결과를 돌려주는 서비스가 늘고 있습니다. 이때 가장 먼저 정할 것은 그 코드를 <strong>어떤 경계 안에서</strong> 돌릴지입니다. 컨테이너는 빠르지만 호스트 커널을 함께 씁니다. 2026년에 나온 Lambda MicroVMs와 Nitro Sandboxes는 코드마다 자기 커널을 가진 가상 머신을 줍니다. 이 글에서는 같은 탐침 앱을 세 경계에 띄워 커널과 부팅 ID, 시작 시간, 멈췄다 이어 가기, CPU·메모리·네트워크·디스크 오버헤드, attestation을 직접 쟀습니다. 측정은 모두 2026년 12월 20일 UTC 05시 58분부터 08시 사이에 했습니다.</p>
 
 <div class="callout warn"><strong>먼저 결론: 인프라를 맡길지, 내 노드에 채울지로 고릅니다</strong>세 방식 모두 AI가 만든 코드를 실행할 수 있지만, 커널을 따로 갖는 것은 Lambda MicroVMs와 Nitro Sandboxes입니다. <strong>세션마다 격리 환경을 띄우고 대화가 끊긴 동안 멈춰 두고 싶은데 서버와 네트워크를 운영하고 싶지 않다면 Lambda MicroVMs</strong>가 맞습니다. 도쿄 리전에서 첫 응답까지 1.50초(중앙값, 서울에서 호출한 왕복 포함), 멈춘 뒤 다시 응답까지 0.35초였고, 메모리 값과 파일은 10번 모두 남아 있었습니다. <strong>이미 EKS를 쓰고 있고, 많은 에이전트 작업을 내 노드에 빽빽이 채우거나 VPC 안 리소스에 붙여야 한다면 Nitro Sandboxes</strong>가 맞습니다. 같은 노드의 일반 Pod보다 Ready까지 약 3초 더 걸렸고(4.58초 대 1.37초), CPU와 메모리 대역폭은 5% 안팎 낮았습니다. 다만 네트워크와 디스크에 <strong>기본 스로틀</strong>이 걸려 있어 그대로 두면 같은 노드 Pod 간 TCP가 0.11 Gbps에 머뭅니다. 신뢰하는 코드라면 컨테이너가 가장 빠르지만, 경계는 커널을 공유하는 namespace와 cgroup입니다.</div>
 
@@ -165,6 +166,8 @@ MicroVM마다 카운터를 세 번 올리고 파일에 세 줄을 쓴 뒤, `Susp
 | `ResumeMicrovm` 호출 → 첫 HTTP 200 (120초 멈춤) | 3 | 0.743초 | 0.536~0.750초 |
 | 멈춘 MicroVM에 바로 요청 → 응답 (120초 멈춤) | 3 | 0.676초 | — |
 
+120초 멈춤에서 `ResumeMicrovm`을 부른 3번 중 2번은 첫 요청이 HTTP 502를 받았고 다시 보낸 요청이 200을 받았습니다. 0.743초에는 이 재시도 시간이 들어 있으며, 502가 없던 1번은 0.536초였습니다. 5초 멈춤 10번과 자동 재개에서는 502가 없었습니다. 원인은 확인하지 못했으므로 `ResumeMicrovm` 직후의 요청에는 재시도를 두는 편이 안전합니다.
+
 두 번의 재개 뒤에도 카운터 3, 파일 세 줄, 프로세스 ID, 부팅 ID가 **10번 모두** 그대로였습니다. 멈춘 동안의 가동 시간은 실제 흐른 시간만큼 늘어 있었습니다(6.05초 대 6.05초). 멈춘 MicroVM에는 컴퓨팅 요금이 붙지 않습니다. 대화형 에이전트처럼 사용자가 생각하는 동안 쉬는 시간이 긴 작업에서 이 차이가 큽니다.
 
 ```text
@@ -179,6 +182,8 @@ $ H https://$EP/ | jq "{counter, file, pid, boot_id}"
 }
 ```
 
+녹화에서 한 번 잰 0.50초는 위 10회 범위(0.316~0.409초)보다 느렸습니다. 녹화는 새 Python 프로세스에서 `ResumeMicrovm`을 불렀고 10회 측정과 조건이 같지 않습니다. 차이의 원인은 확인하지 않았습니다.
+
 <h3 id="microvm-snapshot">스냅샷을 나눠 쓴다는 것의 의미</h3>
 
 MicroVM 10대의 부팅 ID는 **두 가지 값뿐**이었습니다. 같은 스냅샷에서 시작한 MicroVM은 부팅 ID도 같습니다. 값이 두 개인 이유는 이미지 빌드가 Graviton3용과 Graviton4용 두 개였기 때문으로 보입니다. 다만 어느 MicroVM이 어느 빌드에서 떴는지는 `GetMicrovm` 응답에 나오지 않아 확인하지 못했습니다. 반면 `/run` 훅에서 `secrets.token_hex(8)`로 만든 값은 10대가 모두 달랐습니다.
@@ -189,7 +194,7 @@ $ H https://$EP/ | jq -c "{vm:1, boot_id, run_token}"; curl -s -H "X-aws-proxy-a
 {"vm":2,"boot_id":"d419d677-2c09-4a4e-8630-9b8a2e6189d0","run_token":"f0838c5c65f55087"}
 ```
 
-AI 에이전트용 샌드박스에서는 이 점이 중요합니다. 이미지를 빌드할 때 만든 세션 ID, 비밀 값, 난수 시드는 그 이미지에서 뜬 모든 MicroVM이 똑같이 갖습니다. 사용자마다 달라야 하는 값은 `/run` 훅이나 첫 요청에서 만들고, 난수는 `/dev/urandom`에서 엔트로피를 받는 CSPRNG로 만들어야 합니다. 개발자 가이드는 OpenSSL을 쓰는 앱이라면 스냅샷에 맞게 패치된 OpenSSL이 든 `al2023-minimal` 기본 이미지를 쓰라고 안내합니다. 멈추기 전에 열어 둔 연결과 임시 자격 증명도 재개 시점에는 끊기거나 만료됐을 수 있으니, `/resume` 훅에서 다시 여는 편이 안전합니다.
+AI 에이전트용 샌드박스에서는 이 점이 중요합니다. 이미지를 빌드할 때 만든 세션 ID, 비밀 값, 난수 시드는 그 이미지에서 뜬 모든 MicroVM이 똑같이 갖습니다. 사용자마다 달라야 하는 값은 `/run` 훅이나 첫 요청에서 만들고, 난수는 `/dev/urandom`에서 엔트로피를 받는 CSPRNG로 만들어야 합니다. 개발자 가이드는 [`/run` 훅이 200을 돌려준 뒤에 외부 요청이 들어온다](https://docs.aws.amazon.com/lambda/latest/dg/microvms-launching.html)고 안내합니다. 그런데 이번 측정에서는 13대 중 2대의 첫 HTTP 200에 `run_token`이 null이었고 `/run` 훅 기록도 없었습니다. 원인은 확인하지 못했습니다. 앱은 `/run` 훅이 끝났는지 직접 확인하고, 끝나기 전의 요청은 거절하거나 그 값을 첫 요청에서 만드는 편이 안전합니다. 개발자 가이드는 OpenSSL을 쓰는 앱이라면 스냅샷에 맞게 패치된 OpenSSL이 든 `al2023-minimal` 기본 이미지를 쓰라고 안내합니다. 멈추기 전에 열어 둔 연결과 임시 자격 증명도 재개 시점에는 끊기거나 만료됐을 수 있으니, `/resume` 훅에서 다시 여는 편이 안전합니다.
 
 <figure class="video" id="video-microvm">
 <video controls playsinline preload="none" muted poster="../assets/videos/ai-code-isolation-microvm-nitro/microvm.jpg" aria-label="Lambda MicroVMs 실행, 멈춤, 재개 터미널 녹화">
@@ -245,7 +250,7 @@ isolated-sandbox       map[eks.amazonaws.com/nitro-sandbox:1 memory:256Mi]
 
 $ kubectl get nodes -L node.kubernetes.io/instance-type,eks.amazonaws.com/nitro-sandbox
 NAME                  STATUS   ROLES    AGE   VERSION               INSTANCE-TYPE   NITRO-SANDBOX
-i-0c1b8bcf319b10422   Ready    <none>   63m   v1.37.1-eks-577a51e   m7g.xlarge      true
+i-xxxxxxxxxxxxxxxxx   Ready    <none>   63m   v1.37.1-eks-577a51e   m7g.xlarge      true
 ```
 
 vCPU 4개인 이 노드는 `eks.amazonaws.com/nitro-sandbox` 용량을 20으로 알렸습니다. 두 RuntimeClass의 차이는 누구를 믿느냐입니다. `isolated-sandbox`는 노드 운영자로부터의 보호까지는 필요 없을 때 쓰고, `confidential-sandbox`는 노드 운영자도 믿지 않을 때 씁니다. confidential 쪽은 [5장](#attest)에서 다룹니다.
@@ -303,7 +308,7 @@ nproc: 1  disks: dm-0 loop0 ... loop7 vda vdb vdc
 | 일반 Pod (runc) | 1.37초 | 1.28~3.86초 |
 | `isolated-sandbox` Pod | **4.58초** | 4.47~10.02초 |
 
-두 시리즈의 가장 느린 값은 모두 여섯 번째 시도였고, 06:52:51부터 06:53:05 사이에 연달아 나왔습니다. API 서버가 기록한 시각에서도 이 구간이 느렸으므로, 일시적으로 노드나 컨트롤 플레인이 바빴던 것으로 보고 중앙값으로 비교했습니다. 샌드박스가 늘 3초쯤 더 걸린 것은 VM을 만들고 게스트 커널을 부팅하는 시간이 더해졌기 때문으로 보입니다. 구간을 나눠 재지는 않았습니다. MicroVM처럼 미리 떠 둔 스냅샷에서 시작하는 방식이 아니므로, 요청마다 새 Pod를 만들기보다 Pod를 미리 띄워 두고 작업을 넘기는 설계가 어울립니다.
+두 시리즈의 가장 느린 값은 모두 여섯 번째 시도였고, 06:52:51부터 06:53:05 사이에 연달아 나왔습니다. API 서버가 기록한 시각에서도 이 구간이 느렸으므로, 일시적으로 노드나 컨트롤 플레인이 바빴던 것으로 보고 중앙값으로 비교했습니다. 샌드박스가 늘 3초쯤 더 걸린 것은 VM을 만들고 게스트 커널을 부팅하는 시간이 더해졌기 때문으로 보입니다. 구간을 나눠 재지는 않았습니다. MicroVM처럼 미리 떠 둔 스냅샷에서 시작하는 방식이 아니므로, 요청마다 새 Pod를 만들기보다 Pod를 미리 띄워 두고 작업을 넘기는 설계가 어울립니다. 이때도 Pod 하나에는 작업 하나만 맡기고 재사용하지 않아야 작업 사이에 VM 경계가 유지됩니다.
 
 <h3 id="nitro-overhead">성능: CPU와 메모리는 5% 안팎, 네트워크와 디스크는 기본 스로틀이 먼저</h3>
 
@@ -334,7 +339,7 @@ CPU와 메모리 읽기 칸의 괄호 안 비율은 표의 일반 Pod 열과 비
 
 **CPU와 메모리 대역폭**은 VM 안이라는 비용이 5% 안팎으로 나타났습니다. `get` 계열 시스템 콜(`getpid`, `getuid` 같은 가벼운 호출)은 오히려 샌드박스가 11% 빨랐습니다. 원인은 확인하지 않았습니다. 이 결과를 시스템 콜 전반의 성능으로 넓혀 읽지는 마세요.
 
-**네트워크**는 기본값에서 0.11 Gbps였습니다. 문서에 적힌 기본값은 들어오고 나가는 대역폭 각각 100 Mbps, 패킷 1,500개/초이고, 9001바이트 MTU에서 패킷 1,500개/초는 약 102 Mbps이므로 측정값이 그 한도에 정확히 걸린 것입니다. 스로틀을 끄면 27.8 Gbps까지 올라가지만, 일반 Pod의 47.7 Gbps보다 42% 낮고 RTT는 세 배쯤 깁니다. 대역폭과 패킷 수는 서로 다른 토큰 버킷으로 제한하므로, 둘 중 하나만 올리면 효과가 없습니다. 주석은 Pod를 만들 때 한 번만 읽으므로 바꾸려면 Pod를 다시 만들어야 합니다.
+**네트워크**는 기본값에서 0.11 Gbps였습니다. 문서에 적힌 기본값은 들어오고 나가는 대역폭 각각 100 Mbps, 패킷 1,500개/초입니다. 9001바이트 MTU에서 패킷 1,500개/초는 약 108 Mbps라서 100 Mbps 대역폭 한도가 먼저 걸립니다. 실측에서도 첫 1초의 burst(약 220 Mbps)를 뺀 9초 평균이 99~101 Mbps였고, burst를 포함한 10초 평균이 0.11 Gbps입니다. EKS 사용 설명서는 1,500 pps의 최대 처리량을 약 102 Mbps로 적고 있어 이 계산과 다릅니다. 스로틀을 끄면 27.8 Gbps까지 올라가지만, 일반 Pod의 47.7 Gbps보다 42% 낮고 RTT는 세 배쯤 깁니다. 대역폭과 패킷 수는 서로 다른 토큰 버킷으로 제한하므로, 둘 중 하나만 올리면 효과가 없습니다. 주석은 Pod를 만들 때 한 번만 읽으므로 바꾸려면 Pod를 다시 만들어야 합니다.
 
 **디스크**는 두 열을 직접 비교하면 안 됩니다. 일반 Pod의 `emptyDir`는 노드의 80 GiB EBS 데이터 볼륨(`nvme1n1`)에 있었고, 3,200 IOPS 근처에서 멈췄습니다. gp3의 기본 성능 3,000 IOPS에 가까운 값이라 볼륨 한도에 걸린 것으로 보입니다(볼륨 종류는 확인하지 않았습니다). 샌드박스의 `emptyDir`는 게스트 안의 10 GiB 가상 디스크(`vdb`)에 있고, 기본값에서는 문서의 오버레이 디스크 한도 1,500 IOPS에 걸렸습니다. 한도를 풀면 수만에서 10만 IOPS가 나왔는데, 범위가 3만~14만으로 넓고 EBS 볼륨의 한도를 훨씬 넘습니다. 노드 쪽 캐시가 개입한 결과로 보이며, 실제 디스크 성능으로 읽으면 안 됩니다. 실무에서 기억할 점은 **기본값에서는 1,500 IOPS, 50 MBps 상한이 걸린다**는 것입니다.
 
@@ -403,7 +408,7 @@ attestation 문서는 KMS에 맡기지 않고 직접도 검증했습니다. COSE
 
 ```text
 $ python verify.py attest-confidential.doc.b64 root/root.pem <predicted PCR17>
-COSE signature: OK (leaf CN=i-0c1b8bcf319b10422-enc01a29270bfb6b4f6.ap-northeast-2.aw )
+COSE signature: OK (leaf CN=i-xxxxxxxxxxxxxxxxx-encxxxxxxxxxxxxxxx1.ap-northeast-2.aw )
 certificate chain: 5 certs, root SHA-256 641a0321a3e244efe456463195d606317ed7cdcc3c1756e09893f3c68f79bb5b
  "17": "58c416dbc2a1dc9942cb0fc61e6fc9526fd9ed7922f81d2af2d8e95294254fafc7c0d36a2b47d1c11c60163d25f0504d"
 PCR17 matches expected: True
@@ -422,7 +427,7 @@ AI 에이전트에 대입하면 이렇습니다. 에이전트가 쓸 API 키나 
 <figure class="diagram" id="compare-figure">
   <a href="/assets/ai-code-isolation-compare.svg"><picture>
     <source media="(max-width: 600px)" srcset="../assets/ai-code-isolation-compare-mobile.svg" width="330" height="1244">
-    <img src="/assets/ai-code-isolation-compare.svg" width="960" height="560" loading="lazy" alt="컨테이너는 호스트 커널을 공유하고 docker run부터 첫 응답까지 0.44초, unpause 0.04초입니다. Lambda MicroVMs는 자체 게스트 커널을 갖고 RunMicrovm부터 첫 응답까지 1.50초, resume 0.35초이며 메모리와 파일이 10번 모두 유지됐습니다. Nitro Sandboxes는 Pod마다 게스트 커널을 갖고 Pod Ready까지 4.58초로 같은 노드 일반 Pod의 1.37초보다 깁니다. 같은 노드 Pod 간 TCP는 일반 Pod 47.6 Gbps, 샌드박스 기본값 0.11 Gbps, 스로틀 해제 27.8 Gbps입니다.">
+    <img src="/assets/ai-code-isolation-compare.svg" width="960" height="560" loading="lazy" alt="컨테이너는 호스트 커널을 공유하고 docker run부터 첫 응답까지 0.44초, unpause 0.04초입니다. Lambda MicroVMs는 자체 게스트 커널을 갖고 RunMicrovm부터 첫 응답까지 1.50초, resume 0.35초이며 메모리와 파일이 10번 모두 유지됐습니다. Nitro Sandboxes는 Pod마다 게스트 커널을 갖고 Pod Ready까지 4.58초로 같은 노드 일반 Pod의 1.37초보다 깁니다. 같은 노드 Pod 간 TCP는 일반 Pod 47.7 Gbps, 샌드박스 기본값 0.11 Gbps, 스로틀 해제 27.8 Gbps입니다.">
   </picture></a>
   <figcaption>실측 중앙값으로 그린 비교. 셀마다 출처는 아래 표에 있습니다. <a href="/assets/ai-code-isolation-compare.svg">데스크톱 그림 확대</a> · <a href="/assets/ai-code-isolation-compare-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -447,9 +452,9 @@ AI 에이전트에 대입하면 이렇습니다. 에이전트가 쓸 API 키나 
 
 EC2 사용 설명서는 이 선택을 “경계를 지키는 기계 장치를 얼마나 직접 운영하고 싶은가”로 나눕니다. 아무것도 운영하고 싶지 않으면 Lambda MicroVMs, 내 인스턴스를 쓰되 워크로드 사이 경계는 AWS가 강제하길 원하면 Nitro Sandboxes, 외부 네트워크도 저장소도 없는 아주 작은 작업으로 민감한 데이터를 다루면 Nitro Enclaves, 자기 하이퍼바이저가 필요하면 중첩 가상화입니다. 측정 결과를 더하면 다음과 같이 고를 수 있습니다.
 
-**Lambda MicroVMs가 맞는 경우.** 코딩 어시스턴트, 노트북, 사용자가 올린 코드를 돌리는 플레이그라운드처럼 사용자나 세션마다 격리 환경이 하나씩 필요하고, 사용자가 답을 읽거나 생각하는 동안 쉬는 시간이 깁니다. 멈춘 동안에는 컴퓨팅 요금이 없고, 다시 이어 가면 0.35초 만에 메모리와 파일이 그대로 돌아옵니다. MicroVM마다 HTTPS 주소가 있어 HTTP/2, gRPC, WebSocket 서버를 그대로 띄울 수 있습니다. 한 MicroVM은 최대 8시간까지 살기 때문에, 그보다 긴 작업은 맞지 않습니다. 스냅샷을 나눠 쓰므로 사용자별 비밀 값과 난수는 `/run` 훅에서 만들어야 합니다.
+**Lambda MicroVMs가 맞는 경우.** 코딩 어시스턴트, 노트북, 사용자가 올린 코드를 돌리는 플레이그라운드처럼 사용자나 세션마다 격리 환경이 하나씩 필요하고, 사용자가 답을 읽거나 생각하는 동안 쉬는 시간이 깁니다. 멈춘 동안에는 컴퓨팅 요금이 없고, 다시 이어 가면 0.35초 만에 메모리와 파일이 그대로 돌아옵니다. MicroVM마다 HTTPS 주소가 있어 HTTP/2, gRPC, WebSocket 서버를 그대로 띄울 수 있습니다. 한 MicroVM은 최대 8시간까지 살기 때문에, 그보다 긴 작업은 맞지 않습니다. 스냅샷을 나눠 쓰므로 사용자별 비밀 값과 난수는 `/run` 훅이나 첫 요청에서 만들고, 값이 준비됐는지 확인한 뒤에 사용해야 합니다.
 
-**Nitro Sandboxes가 맞는 경우.** 이미 EKS로 에이전트 플랫폼을 운영하고 있고, 여러 테넌트의 코드 실행이나 빌드 작업을 한 노드에 채워 노드 비용을 줄이고 싶습니다. Pod 사양 한 줄로 바꿀 수 있고, VPC 안의 데이터베이스나 내부 API에 그대로 붙습니다. Pod마다 약 3초 더 걸리므로 작업마다 새 Pod를 만들기보다 미리 띄운 Pod 풀에 작업을 넘기는 편이 낫습니다. 네트워크와 디스크의 기본 스로틀을 작업에 맞게 정해야 하고, 노드 운영자도 믿지 않는 환경이라면 confidential 모드와 attestation 기반 키 정책을 함께 씁니다.
+**Nitro Sandboxes가 맞는 경우.** 이미 EKS로 에이전트 플랫폼을 운영하고 있고, 여러 테넌트의 코드 실행이나 빌드 작업을 한 노드에 채워 노드 비용을 줄이고 싶습니다. Pod 사양 한 줄로 바꿀 수 있고, VPC 안의 데이터베이스나 내부 API에 그대로 붙습니다. Pod마다 약 3초 더 걸리므로 작업마다 새 Pod를 만들기보다 미리 띄운 Pod 풀에 작업을 넘기는 편이 낫습니다. 다만 VM 경계는 Pod 단위이므로 Pod 하나에는 작업 하나만 맡기고, 작업이 끝나면 그 Pod를 지우고 새 Pod로 풀을 채워야 합니다. 네트워크와 디스크의 기본 스로틀을 작업에 맞게 정해야 하고, 노드 운영자도 믿지 않는 환경이라면 confidential 모드와 attestation 기반 키 정책을 함께 씁니다.
 
 **컨테이너로 충분한 경우.** 실행할 코드를 직접 만들었거나 검토를 마쳐 신뢰할 수 있고, 시작 시간이 가장 중요합니다. 다만 AI가 사용자 요청에 따라 즉석에서 만든 코드는 이 조건에 들지 않는 경우가 많습니다.
 
