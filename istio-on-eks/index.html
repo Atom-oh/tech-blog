@@ -7,7 +7,7 @@
   <title>EKS에서 Istio sidecar와 ambient를 직접 재 봤습니다: 지연, 롤아웃 실패, L7 정책 함정, 관측성까지</title>
   <meta name="description" content="EKS 1.36과 Istio 1.31.2에서 base, sidecar, ambient L4, ambient L7(waypoint) 네 모드를 같은 워크로드로 측정했습니다. 지연과 프록시 CPU, 롤아웃 중 오류와 retry가 가린 실패, ztunnel에서 조용히 무시되는 L7 DENY 정책, 모드별로 남는 텔레메트리를 정리하고 도입과 운영 판단에 연결했습니다.">
   <link rel="canonical" href="https://blog.atomai.click/istio-on-eks/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/istio-on-eks/#article","mainEntityOfPage":"https://blog.atomai.click/istio-on-eks/","url":"https://blog.atomai.click/istio-on-eks/","headline":"EKS에서 Istio sidecar와 ambient를 직접 재 봤습니다: 지연, 롤아웃 실패, L7 정책 함정, 관측성까지","description":"EKS 1.36과 Istio 1.31.2에서 base, sidecar, ambient L4, ambient L7(waypoint) 네 모드를 같은 워크로드로 측정했습니다. 지연과 프록시 CPU, 롤아웃 중 오류와 retry가 가린 실패, ztunnel에서 조용히 무시되는 L7 DENY 정책, 모드별로 남는 텔레메트리를 정리하고 도입과 운영 판단에 연결했습니다.","datePublished":"2026-10-21","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/istio-on-eks.svg","https://blog.atomai.click/assets/videos/istio-on-eks/practice.jpg"],"keywords":["istio","service-mesh","eks","ambient"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/istio-on-eks/#video-1","name":"EKS Istio의 outlier detection과 연결 재사용 | 실습","description":"실습편 · 8분 4초. 장면: 사라진 오류 · 실험 지도 펼치기 · 실습 자료 준비 · 서버 네 개 구성하기 · 첫 번째 측정 · 연결 조건 바꾸기 · 오류 서버 제외하기 · 요청과 로그 대조하기 · 내 점검표에 적용하기","thumbnailUrl":["https://blog.atomai.click/assets/videos/istio-on-eks/practice.jpg"],"uploadDate":"2026-12-17T06:05:58Z","duration":"PT8M3.9S","contentUrl":"https://blog.atomai.click/assets/videos/istio-on-eks/practice.mp4","embedUrl":"https://www.youtube-nocookie.com/embed/-RyWH5P7x1g","inLanguage":"ko"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/istio-on-eks/#article","mainEntityOfPage":"https://blog.atomai.click/istio-on-eks/","url":"https://blog.atomai.click/istio-on-eks/","headline":"EKS에서 Istio sidecar와 ambient를 직접 재 봤습니다: 지연, 롤아웃 실패, L7 정책 함정, 관측성까지","description":"EKS 1.36과 Istio 1.31.2에서 base, sidecar, ambient L4, ambient L7(waypoint) 네 모드를 같은 워크로드로 측정했습니다. 지연과 프록시 CPU, 롤아웃 중 오류와 retry가 가린 실패, ztunnel에서 조용히 무시되는 L7 DENY 정책, 모드별로 남는 텔레메트리를 정리하고 도입과 운영 판단에 연결했습니다.","datePublished":"2026-10-21","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/istio-on-eks.svg","https://blog.atomai.click/assets/videos/istio-on-eks/practice.jpg"],"keywords":["istio","service-mesh","eks","ambient"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/istio-on-eks/#video-1","name":"EKS Istio의 outlier detection과 연결 재사용 | 실습","description":"실습편 · 8분 4초. 장면: 사라진 오류 · 실험 지도 펼치기 · 실습 자료 준비 · 서버 네 개 구성하기 · 첫 번째 측정 · 연결 조건 바꾸기 · 오류 서버 제외하기 · 요청과 로그 대조하기 · 내 점검표에 적용하기","thumbnailUrl":["https://blog.atomai.click/assets/videos/istio-on-eks/practice.jpg"],"uploadDate":"2026-12-17T06:05:58Z","duration":"PT8M3.9S","embedUrl":"https://www.youtube-nocookie.com/embed/mn8ON3VOUow","inLanguage":"ko"}]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="EKS에서 Istio sidecar와 ambient를 직접 재 봤습니다: 지연, 롤아웃 실패, L7 정책 함정, 관측성까지">
   <meta property="og:description" content="EKS 1.36과 Istio 1.31.2에서 base, sidecar, ambient L4, ambient L7(waypoint) 네 모드를 같은 워크로드로 측정했습니다. 지연과 프록시 CPU, 롤아웃 중 오류와 retry가 가린 실패, ztunnel에서 조용히 무시되는 L7 DENY 정책, 모드별로 남는 텔레메트리를 정리하고 도입과 운영 판단에 연결했습니다.">
@@ -40,20 +40,20 @@
 
 <p><link rel="stylesheet" href="../assets/lesson-player.css"></p>
 <figure class="video" id="practice">
-<iframe src="https://www.youtube-nocookie.com/embed/-RyWH5P7x1g?playsinline=1&amp;enablejsapi=1" title="EKS Istio의 outlier detection과 연결 재사용 | 실습" data-poster="../assets/videos/istio-on-eks/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<figcaption><strong>실습편 · 8분 4초</strong><span><a href="https://youtu.be/-RyWH5P7x1g">YouTube에서 보기</a> · <a href="../assets/videos/istio-on-eks/practice.ko.srt">한국어 자막 파일</a> · <a href="../assets/videos/istio-on-eks/practice.mp4">MP4 파일</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/mn8ON3VOUow?playsinline=1&amp;enablejsapi=1" title="EKS Istio의 outlier detection과 연결 재사용 | 실습" data-poster="../assets/videos/istio-on-eks/practice.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>실습편 · 8분 4초</strong><span><a href="https://youtu.be/mn8ON3VOUow">YouTube에서 보기</a> · <a href="../assets/videos/istio-on-eks/practice.ko.srt">한국어 자막 파일</a></span></figcaption>
 <details>
 <summary>장면별로 보기</summary>
 <nav aria-label="실습 영상 구간">
-<a href="https://youtu.be/-RyWH5P7x1g?t=0" data-second="0"><time>00:00</time>사라진 오류</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=31" data-second="31"><time>00:31</time>실험 지도 펼치기</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=82" data-second="82"><time>01:22</time>실습 자료 준비</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=135" data-second="135"><time>02:15</time>서버 네 개 구성하기</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=188" data-second="188"><time>03:08</time>첫 번째 측정</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=243" data-second="243"><time>04:03</time>연결 조건 바꾸기</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=309" data-second="309"><time>05:09</time>오류 서버 제외하기</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=379" data-second="379"><time>06:19</time>요청과 로그 대조하기</a>
-<a href="https://youtu.be/-RyWH5P7x1g?t=443" data-second="443"><time>07:23</time>내 점검표에 적용하기</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=0" data-second="0"><time>00:00</time>사라진 오류</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=31" data-second="31"><time>00:31</time>실험 지도 펼치기</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=82" data-second="82"><time>01:22</time>실습 자료 준비</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=135" data-second="135"><time>02:15</time>서버 네 개 구성하기</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=188" data-second="188"><time>03:08</time>첫 번째 측정</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=243" data-second="243"><time>04:03</time>연결 조건 바꾸기</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=309" data-second="309"><time>05:09</time>오류 서버 제외하기</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=379" data-second="379"><time>06:19</time>요청과 로그 대조하기</a>
+<a href="https://youtu.be/mn8ON3VOUow?t=443" data-second="443"><time>07:23</time>내 점검표에 적용하기</a>
 </nav>
 </details>
 </figure>
