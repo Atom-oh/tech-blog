@@ -44,7 +44,7 @@ tags: security, linux, ecr, eks
 | Ubuntu 26.10 | `2.3-50ubuntu1` | [`2.3-50ubuntu1.1`](https://ubuntu.com/security/notices/USN-9926-1) |
 | Ubuntu 26.04와 그 이전 | 없음. 26.04의 [버전](https://launchpad.net/ubuntu/+source/anacron)은 `2.3-45ubuntu1` | 필요 없음 |
 
-Debian testing(forky)에는 2025년 12월 22일(UTC)에 `2.3-46`이 [들어갔고](https://tracker.debian.org/pkg/anacron), 2026년 12월 25일 13시 39분(한국 시각)에 수정판 `2.3-53.1`이 반영됐습니다. testing 저장소를 쓰는 파생 배포판도 그 사이에 영향받는 버전을 받았을 수 있습니다.
+Debian testing(forky)에는 2025년 12월 22일에 `2.3-46`이 [들어갔고](https://tracker.debian.org/pkg/anacron), 2026년 12월 25일에 수정판 `2.3-53.1`이 반영됐습니다. testing 저장소를 쓰는 파생 배포판도 그 사이에 영향받는 버전을 받았을 수 있습니다.
 
 악용 여부에 대한 공개 평가도 있습니다. CISA는 12월 29일 새벽(한국 시각)에 [CVE 기록](https://cveawg.mitre.org/api/cve/CVE-2026-159651)에 악용 `none`, 자동화 `no`, 기술 영향 `total`이라는 평가를 더했고, [KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) 2026.12.28판에는 이 CVE가 없습니다. 그 시점에 공개된 평가일 뿐입니다. 우리 서버에서 쓰였는지는 따로 조사해야 합니다.
 
@@ -360,7 +360,7 @@ comm -23 \
 | 직접 잰 것 | 다섯 방법의 판정과 찾는 시간(방법마다 5번), 설치 뒤 Inventory에 나타날 때까지(서버 5대, 한 번씩), 이미지를 올린 뒤 Inspector의 첫 스캔까지(지원 OS 이미지 9개), Inspector의 지원 표시와 finding 수, anacron 버전 97개의 비교, 조회 스크립트의 답(5번) |
 | 한 번만 본 것 | Inspector가 에이전트 없는 서버(S9)를 스캔한 시각, 8장의 명령(다른 측정을 마친 뒤 서버 5대를 따로 띄워 셸 방식 네 가지로 한 번씩) |
 | 문서와 기록으로만 확인한 것 | 사건의 경위, 영향 범위, 공격 조건, 배포판의 수정 시각 |
-| 코드로만 확인한 것 | 멀티 아키텍처 묶음의 결과를 Pod에 다시 쓰는 동작(6장) |
+| 코드로만 확인한 것 | 아키텍처마다 버전이 다른 묶음 이미지에서 Pod의 판정(6장) |
 | 추정한 것 | Inspector 서버 목록의 최대 지연 3시간(서버의 타이머 설정에서), 비용 |
 | 제 판단 | 조회 순서 |
 | 확인하지 못한 것 | 진짜 백도어 패키지로 시험했을 때의 차이, CVE 번호가 없던 시간의 Inspector 동작, Inspector Scan API, 서버 수백 대와 이미지 수천 개에서의 시간, 다른 스캐너, Fargate, Windows, 다른 리전 |

@@ -95,7 +95,7 @@
 </tr>
 </tbody>
 </table>
-<p>Debian testing(forky)에는 2025년 12월 22일(UTC)에 <code>2.3-46</code>이 <a href="https://tracker.debian.org/pkg/anacron">들어갔고</a>, 2026년 12월 25일 13시 39분(한국 시각)에 수정판 <code>2.3-53.1</code>이 반영됐습니다. testing 저장소를 쓰는 파생 배포판도 그 사이에 영향받는 버전을 받았을 수 있습니다.</p>
+<p>Debian testing(forky)에는 2025년 12월 22일에 <code>2.3-46</code>이 <a href="https://tracker.debian.org/pkg/anacron">들어갔고</a>, 2026년 12월 25일에 수정판 <code>2.3-53.1</code>이 반영됐습니다. testing 저장소를 쓰는 파생 배포판도 그 사이에 영향받는 버전을 받았을 수 있습니다.</p>
 <p>악용 여부에 대한 공개 평가도 있습니다. CISA는 12월 29일 새벽(한국 시각)에 <a href="https://cveawg.mitre.org/api/cve/CVE-2026-159651">CVE 기록</a>에 악용 <code>none</code>, 자동화 <code>no</code>, 기술 영향 <code>total</code>이라는 평가를 더했고, <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">KEV</a> 2026.12.28판에는 이 CVE가 없습니다. 그 시점에 공개된 평가일 뿐입니다. 우리 서버에서 쓰였는지는 따로 조사해야 합니다.</p>
 <p><strong>조건도 분명합니다.</strong> <a href="https://www.cve.org/CVERecord?id=CVE-2026-159651">CVE 기록</a>은 공격 경로를 '로컬'로 분류합니다. 공격자가 이미 그 서버에 파일을 만들 수 있어야 하고, 심은 사람만 아는 내용의 파일이 필요합니다. 인터넷에서 바로 들어오는 구멍은 아닙니다. CVE 기록은 이 패키지가 기본으로 실행되는 곳을 <strong>데스크톱</strong> 배포판이라고 적습니다. 실험에 쓴 Ubuntu 26.10 서버 AMI와 공식 컨테이너 이미지에는 anacron이 들어 있지 않았습니다. 그래도 누군가 따로 설치했을 수 있으니, 짐작하지 말고 찾아야 합니다.</p>
 <figure class="diagram" id="fig-timeline">
@@ -443,7 +443,7 @@ CID=$(aws ssm send-command --document-name AWS-RunShellScript \
 </tr>
 <tr>
 <td>코드로만 확인한 것</td>
-<td>멀티 아키텍처 묶음의 결과를 Pod에 다시 쓰는 동작(6장)</td>
+<td>아키텍처마다 버전이 다른 묶음 이미지에서 Pod의 판정(6장)</td>
 </tr>
 <tr>
 <td>추정한 것</td>
