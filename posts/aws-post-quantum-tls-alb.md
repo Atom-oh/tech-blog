@@ -136,7 +136,7 @@ New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
 
 <figure class="video" id="video-negotiate">
 <iframe src="https://www.youtube-nocookie.com/embed/5gvneA9s9Bo?playsinline=1" title="Amazon Linux 2023과 ALB의 양자내성 TLS 키 교환 협상 확인" data-poster="../assets/videos/aws-post-quantum-tls-alb/negotiate.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<figcaption><strong>AL2023의 PQ 하위 정책 전후와 기본값 ALB 비교 · 41초 · 한국어 해설</strong><span><a href="https://youtu.be/5gvneA9s9Bo">YouTube에서 보기</a> · <a href="/assets/data/aws-post-quantum-tls-alb/terminal/negotiate.txt">터미널 출력</a> · <a href="../assets/videos/aws-post-quantum-tls-alb/negotiate.mp4" data-other-cut>무음 원본 MP4 파일</a></span></figcaption>
+<figcaption><strong>AL2023의 PQ 하위 정책 전후와 기본값 ALB 비교 · 41초 · 한국어 해설</strong> <span><a href="https://youtu.be/5gvneA9s9Bo">YouTube에서 보기</a> · <a href="/assets/data/aws-post-quantum-tls-alb/terminal/negotiate.txt">터미널 출력</a> · <a href="../assets/videos/aws-post-quantum-tls-alb/negotiate.mp4" data-other-cut>무음 원본 MP4 파일</a></span></figcaption>
 </figure>
 
 ### Go 1.25인데 꺼져 있는 프로그램

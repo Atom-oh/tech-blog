@@ -330,12 +330,12 @@
 </table>
 <p>타깃 갱신은 Load Balancer Controller가 담당합니다. gateway는 VPC 밖 Pod IP로 가는 경로만 제공합니다. ALB 앞단이 아무리 안정적이어도 gateway 리더 전환 중에는 요청이 실패했습니다(191건 중 1건). 중요 서비스를 hybrid Pod에서 ALB로 노출한다면, Pod CIDR을 라우팅 가능하게 만들어 ALB에서 TGW나 DX로 바로 가는 경로를 먼저 검토해야 합니다. 녹화 회차에서도 재시작 50초 뒤 새 Pod IP만 healthy로 남았고, 부하 174건 중 오류는 0이었습니다.</p>
 <p>온프렘에서 internal ALB로 들어올 때는 이름 해석도 확인해야 합니다. internal ALB의 기본 DNS 이름은 공개 DNS에서도 private IP로 해석됩니다(<a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html">ELB 동작 방식</a>). 따라서 기본 이름을 쓰는 온프렘 클라이언트에게 필요한 것은 VPC까지의 네트워크 경로이고, private hosted zone의 자체 도메인을 붙였다면 Route 53 Resolver inbound endpoint 같은 DNS 전달 구성이 필요합니다. AWS 문서는 리전에서 오는 트래픽은 ALB로, 온프렘에서 오는 트래픽은 온프렘 쪽 Ingress나 LB로 받으라고 권장합니다.</p>
+<h2 id="conn">7. 데모 5: SNAT 없는 Pod 연결과 PrivateLink</h2>
+
 <figure class="video">
 <iframe src="https://www.youtube-nocookie.com/embed/5EG3mLinclw?playsinline=1" title="EKS Hybrid Nodes의 SNAT 없는 Pod 연결과 PrivateLink 호출" data-poster="../assets/videos/eks-hybrid-nodes-demos/v5-connectivity.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption>데모 5 녹화 영상 (3분 38초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/5EG3mLinclw">YouTube에서 보기</a></figcaption>
 </figure>
-
-<h2 id="conn">7. 데모 5: SNAT 없는 Pod 연결과 PrivateLink</h2>
 
 <p>"방화벽이 온프렘 Pod를 노드 IP가 아니라 Pod IP로 구분해야 한다"는 요구사항을 받았습니다. 기본 구성에서는 Pod 트래픽이 클러스터 밖으로 나갈 때 Cilium이 노드 IP로 masquerade하고, hybrid 노드 사이는 VXLAN 바깥 헤더(노드 IP)로 감싸지므로 방화벽은 Pod IP를 볼 수 없습니다.</p>
 <h3>지원 범위부터 확인</h3>

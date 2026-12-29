@@ -71,7 +71,7 @@ $ curl -s localhost:18080/ | jq "{uname_r, boot_id, uptime_s}"
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="video-container">
 <iframe src="https://www.youtube-nocookie.com/embed/R_ucUIi28Ag?playsinline=1" title="AI 코드 격리: 컨테이너의 호스트 커널 공유 확인" data-poster="../assets/videos/ai-code-isolation-microvm-nitro/container.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<figcaption><strong>컨테이너 기준선과 비교표 · 1분 8초 · 한국어 해설</strong><span><a href="https://youtu.be/R_ucUIi28Ag">YouTube에서 보기</a> · <a href="/assets/data/ai-code-isolation-microvm-nitro/terminal/container.txt">터미널 출력</a></span></figcaption>
+<figcaption><strong>컨테이너 기준선과 비교표 · 1분 8초 · 한국어 해설</strong> <span><a href="https://youtu.be/R_ucUIi28Ag">YouTube에서 보기</a> · <a href="/assets/data/ai-code-isolation-microvm-nitro/terminal/container.txt">터미널 출력</a></span></figcaption>
 </figure>
 
 <h2 id="microvm">3. Lambda MicroVMs: 스냅샷에서 시작하고 멈춘 자리에서 이어 간다</h2>
@@ -199,7 +199,7 @@ AI 에이전트용 샌드박스에서는 이 점이 중요합니다. 이미지�
 
 <figure class="video" id="video-microvm">
 <iframe src="https://www.youtube-nocookie.com/embed/JgXX503f4p4?playsinline=1" title="AI 코드 격리: Lambda MicroVM의 실행과 suspend·resume" data-poster="../assets/videos/ai-code-isolation-microvm-nitro/microvm.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<figcaption><strong>Lambda MicroVMs 실행 → 멈춤 → 재개 · 1분 12초 · 한국어 해설</strong><span><a href="https://youtu.be/JgXX503f4p4">YouTube에서 보기</a> · <a href="/assets/data/ai-code-isolation-microvm-nitro/terminal/microvm.txt">터미널 출력</a></span></figcaption>
+<figcaption><strong>Lambda MicroVMs 실행 → 멈춤 → 재개 · 1분 12초 · 한국어 해설</strong> <span><a href="https://youtu.be/JgXX503f4p4">YouTube에서 보기</a> · <a href="/assets/data/ai-code-isolation-microvm-nitro/terminal/microvm.txt">터미널 출력</a></span></figcaption>
 </figure>
 
 <h3 id="microvm-cost">요금은 어떻게 붙나</h3>
@@ -358,7 +358,7 @@ Mem:            2156          84        1561           3         510        2039
 
 <figure class="video" id="video-nitro">
 <iframe src="https://www.youtube-nocookie.com/embed/yjvTYRCDRqk?playsinline=1" title="AI 코드 격리: EKS Nitro Sandbox의 게스트 커널과 attestation" data-poster="../assets/videos/ai-code-isolation-microvm-nitro/nitro.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<figcaption><strong>EKS Nitro Sandboxes: 같은 노드, 다른 커널 · 1분 21초 · 한국어 해설</strong><span><a href="https://youtu.be/yjvTYRCDRqk">YouTube에서 보기</a> · <a href="/assets/data/ai-code-isolation-microvm-nitro/terminal/nitro.txt">터미널 출력</a></span></figcaption>
+<figcaption><strong>EKS Nitro Sandboxes: 같은 노드, 다른 커널 · 1분 21초 · 한국어 해설</strong> <span><a href="https://youtu.be/yjvTYRCDRqk">YouTube에서 보기</a> · <a href="/assets/data/ai-code-isolation-microvm-nitro/terminal/nitro.txt">터미널 출력</a></span></figcaption>
 </figure>
 
 <h2 id="attest">5. Nitro Sandboxes의 attestation: 검증된 Pod에만 키를 연다</h2>

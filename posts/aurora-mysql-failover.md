@@ -365,8 +365,8 @@ Aurora MySQL의 가용성을 판단할 때에는 **다른 AZ의 승격 가능한
 
 - [관측 스크립트 및 실습 안내](/assets/data/aurora-mysql-failover/README.md)
 - [쓰기 관측 Python 스크립트](/assets/data/aurora-mysql-failover/observe.py)
-- [수동 Failover MP4](/assets/videos/aurora-mysql-failover/manual-failover.mp4) · [WebM](/assets/videos/aurora-mysql-failover/manual-failover.webm) · [한국어 설명 자막](/assets/videos/aurora-mysql-failover/manual.ko.vtt)
-- [자동 Failover MP4](/assets/videos/aurora-mysql-failover/automatic-failover.mp4) · [WebM](/assets/videos/aurora-mysql-failover/automatic-failover.webm) · [한국어 설명 자막](/assets/videos/aurora-mysql-failover/automatic.ko.vtt)
+- [수동 Failover MP4](/assets/videos/aurora-mysql-failover/manual-failover.mp4) · [WebM](/assets/videos/aurora-mysql-failover/manual-failover.webm) · [무음 원본 한국어 설명 자막](/assets/videos/aurora-mysql-failover/manual.ko.vtt)
+- [자동 Failover MP4](/assets/videos/aurora-mysql-failover/automatic-failover.mp4) · [WebM](/assets/videos/aurora-mysql-failover/automatic-failover.webm) · [무음 원본 한국어 설명 자막](/assets/videos/aurora-mysql-failover/automatic.ko.vtt)
 
 ### AWS 공식 참고 자료
 

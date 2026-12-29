@@ -179,12 +179,12 @@ gateway를 사용하려면 Cilium에 `l7Proxy: false`를 설정해야 하므로,
 
 온프렘에서 internal ALB로 들어올 때는 이름 해석도 확인해야 합니다. internal ALB의 기본 DNS 이름은 공개 DNS에서도 private IP로 해석됩니다([ELB 동작 방식](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)). 따라서 기본 이름을 쓰는 온프렘 클라이언트에게 필요한 것은 VPC까지의 네트워크 경로이고, private hosted zone의 자체 도메인을 붙였다면 Route 53 Resolver inbound endpoint 같은 DNS 전달 구성이 필요합니다. AWS 문서는 리전에서 오는 트래픽은 ALB로, 온프렘에서 오는 트래픽은 온프렘 쪽 Ingress나 LB로 받으라고 권장합니다.
 
+<h2 id="conn">7. 데모 5: SNAT 없는 Pod 연결과 PrivateLink</h2>
+
 <figure class="video">
 <iframe src="https://www.youtube-nocookie.com/embed/5EG3mLinclw?playsinline=1" title="EKS Hybrid Nodes의 SNAT 없는 Pod 연결과 PrivateLink 호출" data-poster="../assets/videos/eks-hybrid-nodes-demos/v5-connectivity.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 <figcaption>데모 5 녹화 영상 (3분 38초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/5EG3mLinclw">YouTube에서 보기</a></figcaption>
 </figure>
-
-<h2 id="conn">7. 데모 5: SNAT 없는 Pod 연결과 PrivateLink</h2>
 
 "방화벽이 온프렘 Pod를 노드 IP가 아니라 Pod IP로 구분해야 한다"는 요구사항을 받았습니다. 기본 구성에서는 Pod 트래픽이 클러스터 밖으로 나갈 때 Cilium이 노드 IP로 masquerade하고, hybrid 노드 사이는 VXLAN 바깥 헤더(노드 IP)로 감싸지므로 방화벽은 Pod IP를 볼 수 없습니다.
 
