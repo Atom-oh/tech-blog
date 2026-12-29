@@ -78,7 +78,7 @@ AWS SDK와 CLI는 [기본 자격 증명 공급자 체인](https://docs.aws.amazo
 2. **Pod 생성 시 주입.** ServiceAccount에 `eks.amazonaws.com/role-arn` 주석이 있으면 EKS의 mutating 웹훅이 새 Pod에 `AWS_ROLE_ARN`, `AWS_WEB_IDENTITY_TOKEN_FILE`, projected 토큰 볼륨을 추가합니다. 실행 중인 Pod는 바뀌지 않으니 rollout이 필요합니다.
 3. **토큰 교환.** SDK가 토큰을 리전 STS(Security Token Service) `AssumeRoleWithWebIdentity`로 보냅니다. STS는 issuer의 공개 키로 서명을 검증하고, `aud`·`sub` 조건을 확인한 뒤 임시 자격 증명을 돌려줍니다.
 
-데모에서 꺼내 본 IRSA 토큰의 클레임은 `aud ["sts.amazonaws.com"]`, `sub system:serviceaccount:wid-d1124:orders-irsa`, 수명 86,400초(24시간)였습니다. 주입된 변수는 `AWS_ROLE_ARN`, `AWS_WEB_IDENTITY_TOKEN_FILE`, `AWS_STS_REGIONAL_ENDPOINTS` 세 개였습니다.
+데모에서 꺼내 본 IRSA 토큰의 클레임은 `aud ["sts.amazonaws.com"]`, `sub system:serviceaccount:wid-<RUN_ID>:orders-irsa`, 수명 86,400초(24시간)였습니다. 주입된 변수는 `AWS_ROLE_ARN`, `AWS_WEB_IDENTITY_TOKEN_FILE`, `AWS_STS_REGIONAL_ENDPOINTS` 세 개였습니다.
 
 <h2 id="podid">4. Pod Identity는 어떻게 동작하나</h2>
 
@@ -110,13 +110,13 @@ AWS는 가능하면 EKS Pod Identity를 쓰라고 권장합니다([비교 문서
 
 <figure class="diagram"><a href="/assets/eks-wid-anim-3.svg"><img src="/assets/eks-wid-anim-3.svg" alt="데모 흐름. 처음에는 orders 앱 세 벌이 모두 IMDS에서 노드 역할을 받아 S3를 읽는다. migrate-irsa 뒤 한 벌은 IRSA 역할을, migrate-podid 뒤 다른 한 벌은 Pod Identity 역할을 받는다. revoke로 노드 역할의 S3 권한을 지우면 레거시 한 벌만 AccessDenied가 된다." loading="lazy"></a><figcaption>데모 순서. 네 단계 모두 같은 클러스터, 같은 노드, 같은 S3 객체입니다.</figcaption></figure>
 
-데모 스크립트(`demo.sh`)가 기존 클러스터에 만드는 리소스는 이름에 run ID가 들어가거나 run 태그가 붙고, 스크립트는 그 이름이나 태그에 해당하는 것만 수정하고 지웁니다. VPC나 보안 그룹은 만들지 않고, 인바운드 포트도 열지 않습니다. 두 번째 터미널에 `watch`를 띄워 두면 세 복사본의 상태가 2초마다 바뀝니다. 아래는 마지막 `revoke` 직후의 실제 화면입니다.
+데모 스크립트(`demo.sh`)가 기존 클러스터에 만드는 리소스는 이름에 run ID가 들어가거나 run 태그가 붙고, 스크립트는 그 이름이나 태그에 해당하는 것만 수정하고 지웁니다. VPC나 보안 그룹은 만들지 않고, 인바운드 포트도 열지 않습니다. 두 번째 터미널에 `watch`를 띄워 두면 세 복사본의 상태가 2초마다 바뀝니다. 아래는 마지막 `revoke` 직후의 실제 화면이며, IAM 역할 이름만 `<NODE_ROLE>`, `<IRSA_ROLE>`, `<POD_IDENTITY_ROLE>` 자리 표시자로 바꿨습니다.
 
 ```text
 COPY            CREDENTIALS    ROLE                           S3        AT
-orders-legacy   node (IMDS)    wid-d1124-node  ← node       denied    04:12:56
-orders-irsa     IRSA (STS)     wid-d1124-irsa                 allowed   04:12:58
-orders-podid    Pod Identity   wid-d1124-podid                allowed   04:12:58
+orders-legacy   node (IMDS)    <NODE_ROLE>  ← node            denied    04:12:56
+orders-irsa     IRSA (STS)     <IRSA_ROLE>                    allowed   04:12:58
+orders-podid    Pod Identity   <POD_IDENTITY_ROLE>            allowed   04:12:58
 ```
 
 | 단계 | 명령 | orders-legacy | orders-irsa | orders-podid | 걸린 시간 |
