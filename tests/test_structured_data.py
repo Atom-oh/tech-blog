@@ -155,6 +155,11 @@ class VideoSelectionTest(unittest.TestCase):
         [video] = self.videos(body, self.youtube_meta)
         self.assertNotIn("contentUrl", video)
 
+    def test_youtube_link_to_another_cut_is_not_the_content_url(self):
+        body = self.youtube.replace('read.mp4">', 'read.mp4" data-other-cut>')
+        [video] = self.videos(body, self.youtube_meta)
+        self.assertNotIn("contentUrl", video)
+
     def test_youtube_embed_without_poster_or_metadata_is_skipped(self):
         self.assertEqual(self.videos(self.youtube.replace("data-poster", "data-x"), self.youtube_meta), [])
         self.assertEqual(self.videos(self.youtube, {}), [])

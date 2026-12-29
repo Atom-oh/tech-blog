@@ -29,7 +29,7 @@ AWS와 Kubernetes 기술 글을 모은 정적 블로그. GitHub Pages(main 브�
 
 본문의 `<video>`는 `aria-label`(영상 제목), 포스터, 저장소 안의 MP4가 있고 `posts/videos.json`에 측정값이 있을 때만 `VideoObject`로 연결됩니다. 영상을 추가한 글이 main에 병합된 뒤 `python3 video_metadata.py`(ffprobe 필요)로 길이와 main에 처음 올라간 시각을 기록하고 다시 빌드하세요. 외부 주소의 `<video>`는 연결하지 않습니다.
 
-YouTube `<iframe>`은 `title`, `data-poster`(저장소 안의 포스터), `posts/videos.json`의 `https://youtu.be/<id>` 항목이 모두 있을 때 `embedUrl`로 연결합니다. 캡션에 MP4 링크가 있으면 `contentUrl`로 함께 넣습니다(YouTube 페이지 주소는 `contentUrl`에 넣지 않습니다). 길이는 올린 원본 MP4를 ffprobe로 잰 값을 적고(IFrame Player API의 `getDuration()`과 1초 넘게 다르면 다른 영상입니다), `uploadDate`는 그 영상 내용을 처음 게시한 시각을 적습니다. `data-poster`는 검색 정보용이며 YouTube 플레이어 화면은 바꾸지 않습니다.
+YouTube `<iframe>`은 `title`, `data-poster`(저장소 안의 포스터), `posts/videos.json`의 `https://youtu.be/<id>` 항목이 모두 있을 때 `embedUrl`로 연결합니다. 캡션에 MP4 링크가 있으면 `contentUrl`로 함께 넣습니다(YouTube 페이지 주소는 `contentUrl`에 넣지 않습니다). 링크한 MP4가 플레이어의 영상과 다른 판(예: 해설을 입히기 전의 무음본)이면 `<a data-other-cut>`로 표시해 `contentUrl`에서 뺍니다. 길이는 올린 원본 MP4를 ffprobe로 잰 값을 적고(IFrame Player API의 `getDuration()`과 1초 넘게 다르면 다른 영상입니다), `uploadDate`는 그 영상 내용을 처음 게시한 시각을 적습니다. `data-poster`는 검색 정보용이며 YouTube 플레이어 화면은 바꾸지 않습니다.
 
 `layout: standalone` 글은 직접 쓴 `<slug>/index.html`을 그대로 두고, 같은 JSON-LD 한 줄만 `<link rel="canonical">` 바로 뒤에 넣습니다. 다시 빌드하면 그 줄만 새로 씁니다. 페이지의 `<h1>`이 front matter `title`과 같아야 하고, 페이지에 직접 쓴 schema.org 마크업이 있으면 빌드가 멈춥니다.
 

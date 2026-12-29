@@ -23,14 +23,6 @@
     "uploadDate": "2026-12-22T15:31:53+09:00",
     "duration": "PT24.3S"
   },
-  "/assets/videos/eks-all-spot-stability/compare.mp4": {
-    "uploadDate": "2026-12-25T00:00:00+09:00",
-    "duration": "PT26S"
-  },
-  "/assets/videos/eks-all-spot-stability/reclaim.mp4": {
-    "uploadDate": "2026-12-25T00:00:00+09:00",
-    "duration": "PT26S"
-  },
   "/assets/videos/linux-file-read/read.mp4": {
     "uploadDate": "2026-12-19T09:09:25+09:00",
     "duration": "PT20S"
@@ -71,6 +63,10 @@
     "uploadDate": "2026-12-16T10:52:11Z",
     "duration": "PT1M37S"
   },
+  "https://youtu.be/_s71SxSKA2c": {
+    "uploadDate": "2026-12-25T00:00:00+09:00",
+    "duration": "PT49.8S"
+  },
   "https://youtu.be/bBoocgOwkBs": {
     "uploadDate": "2026-12-16T13:16:03Z",
     "duration": "PT9M21.2S"
@@ -106,6 +102,10 @@
   "https://youtu.be/xS9ccR3xGKU": {
     "uploadDate": "2026-12-16T13:16:03Z",
     "duration": "PT9M20.8S"
+  },
+  "https://youtu.be/yK59GeNk0kE": {
+    "uploadDate": "2026-12-25T00:00:00+09:00",
+    "duration": "PT39.6S"
   },
   "https://youtu.be/yjVtdmg8ols": {
     "uploadDate": "2026-12-16T13:16:03Z",
