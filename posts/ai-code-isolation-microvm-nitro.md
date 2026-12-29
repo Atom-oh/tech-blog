@@ -194,7 +194,11 @@ $ H https://$EP/ | jq -c "{vm:1, boot_id, run_token}"; curl -s -H "X-aws-proxy-a
 {"vm":2,"boot_id":"d419d677-2c09-4a4e-8630-9b8a2e6189d0","run_token":"f0838c5c65f55087"}
 ```
 
-AI 에이전트용 샌드박스에서는 이 점이 중요합니다. 이미지를 빌드할 때 만든 세션 ID, 비밀 값, 난수 시드는 그 이미지에서 뜬 모든 MicroVM이 똑같이 갖습니다. 사용자마다 달라야 하는 값은 `/run` 훅이나 첫 요청에서 만들고, 난수는 `/dev/urandom`에서 엔트로피를 받는 CSPRNG로 만들어야 합니다. 개발자 가이드는 [`/run` 훅이 200을 돌려준 뒤에 외부 요청이 들어온다](https://docs.aws.amazon.com/lambda/latest/dg/microvms-launching.html)고 안내합니다. 그런데 이번 측정에서는 13대 중 2대의 첫 HTTP 200에 `run_token`이 null이었고 `/run` 훅 기록도 없었습니다. 원인은 확인하지 못했습니다. 앱은 `/run` 훅이 끝났는지 직접 확인하고, 끝나기 전의 요청은 거절하거나 그 값을 첫 요청에서 만드는 편이 안전합니다. 개발자 가이드는 OpenSSL을 쓰는 앱이라면 스냅샷에 맞게 패치된 OpenSSL이 든 `al2023-minimal` 기본 이미지를 쓰라고 안내합니다. 멈추기 전에 열어 둔 연결과 임시 자격 증명도 재개 시점에는 끊기거나 만료됐을 수 있으니, `/resume` 훅에서 다시 여는 편이 안전합니다.
+AI 에이전트용 샌드박스에서는 이 점이 중요합니다. 이미지를 빌드할 때 만든 세션 ID, 비밀 값, 난수 시드는 그 이미지에서 뜬 모든 MicroVM이 똑같이 갖습니다. 사용자마다 달라야 하는 값은 `/run` 훅이나 첫 요청에서 만들고, 난수는 `/dev/urandom`에서 엔트로피를 받는 CSPRNG로 만들어야 합니다.
+
+개발자 가이드는 [`/run` 훅이 200을 돌려준 뒤에 외부 요청이 들어온다](https://docs.aws.amazon.com/lambda/latest/dg/microvms-launching.html)고 안내합니다. 그런데 이번 측정에서는 13대 중 2대의 첫 HTTP 200에 `run_token`이 null이었고 `/run` 훅 기록도 없었습니다. 두 대 모두 약 0.08초 뒤에 훅이 기록됐고, 이후 응답에는 값이 있었습니다. 원인은 확인하지 못했습니다. 앱은 `/run` 훅이 끝났는지 직접 확인하고, 끝나기 전의 요청은 거절하거나 그 값을 첫 요청에서 만드는 편이 안전합니다.
+
+개발자 가이드는 OpenSSL을 쓰는 앱이라면 스냅샷에 맞게 패치된 OpenSSL이 든 `al2023-minimal` 기본 이미지를 쓰라고 안내합니다. 멈추기 전에 열어 둔 연결과 임시 자격 증명도 재개 시점에는 끊기거나 만료됐을 수 있으니, `/resume` 훅에서 다시 여는 편이 안전합니다.
 
 <figure class="video" id="video-microvm">
 <video controls playsinline preload="none" muted poster="../assets/videos/ai-code-isolation-microvm-nitro/microvm.jpg" aria-label="Lambda MicroVMs 실행, 멈춤, 재개 터미널 녹화">

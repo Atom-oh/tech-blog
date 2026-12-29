@@ -1,6 +1,6 @@
 # AI가 만든 코드는 어디서 돌려야 할까: 측정 자료
 
-[본문](/ai-code-isolation-microvm-nitro/)의 숫자를 만든 스크립트, 매니페스트, 원본 결과입니다. 측정은 2026년 12월 20일 UTC 05시 58분~08시에 했습니다. 계정 ID, 암호문, 생성된 정책 주석, VPC·서브넷·보안 그룹 ID는 `<ACCOUNT_ID>` 같은 자리 표시로 바꿨습니다. 녹화 스크립트, 터미널 기록, 영상 `nitro.mp4`의 로컬 작업 폴더 경로는 `<WORKDIR>`로 바꿨습니다(영상은 녹화 원본에서 경로만 바꿔 다시 렌더링했습니다). 원본 iperf·ping 기록과 `versions.txt`의 사설 IP는 `<NODE_IP>`, `<IPERF_SERVER_POD_IP>`, `<PLAIN_POD_IP>`, `<SANDBOX_POD_IP>`, `<SANDBOX_OPEN_POD_IP>`로 바꿨습니다. EC2 instance ID와 NSM `module_id`의 enclave 접미사, node의 `machineID`·`systemUUID`는 같은 길이의 `x`로 가렸습니다. 녹화 영상은 고치지 않았습니다.
+[본문](/ai-code-isolation-microvm-nitro/)의 숫자를 만든 스크립트, 매니페스트, 원본 결과입니다. 측정은 2026년 12월 20일 UTC 05시 58분~08시에 했습니다. 계정 ID, 암호문, 생성된 정책 주석, VPC·서브넷·보안 그룹 ID는 `<ACCOUNT_ID>` 같은 자리 표시로 바꿨습니다. 녹화 스크립트, 터미널 기록, 영상 `nitro.mp4`의 로컬 작업 폴더 경로는 `<WORKDIR>`로 바꿨습니다(영상은 녹화 원본에서 경로만 바꿔 다시 렌더링했습니다). 원본 iperf·ping 기록과 `versions.txt`의 사설 IP는 `<NODE_IP>`, `<IPERF_SERVER_POD_IP>`, `<PLAIN_POD_IP>`, `<SANDBOX_POD_IP>`, `<SANDBOX_OPEN_POD_IP>`로 바꿨습니다. EC2 instance ID, NSM `module_id`의 enclave 접미사, node의 `machineID`·`systemUUID`는 같은 길이의 `x`로 가렸습니다(enclave 접미사의 마지막 숫자 1, 2는 두 문서를 구분하는 표시입니다). attestation 결과의 PCR3(IAM 역할)과 PCR4(instance ID)는 원래 값의 hash라서 함께 가렸습니다. 이 식별자들은 녹화 영상에서는 가리지 않았습니다.
 
 | 폴더 | 내용 |
 |---|---|
