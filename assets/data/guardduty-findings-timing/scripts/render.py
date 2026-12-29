@@ -59,7 +59,7 @@ both("matrix", T, D, (b, y + 10), (m, yy + 6))
 # ---- 3. how long each detection took
 T = "행동부터 탐지, 알림까지 걸린 시간"; L = [("A3", "EICAR 업로드"), ("A1", "퍼블릭 액세스 차단 끄기"), ("A2", "로깅 끄기")]
 pts = {k: [(f["created_s"], f["alert_s"] if f["new_finding"] else None) for r in A[k]["rounds"] for f in r["findings"] if f["within_limit"]] for k, _ in L}
-D = "회차별 값. " + " ".join(f"{n}: 탐지 생성 중앙값 {dur(A[k]['created_s']['median'])}({dur(A[k]['created_s']['min'])}~{dur(A[k]['created_s']['max'])}), 알림 도착 {'중앙값 ' if A[k]['alert_s']['n'] > 1 else ''}{dur(A[k]['alert_s']['median'])}, 새 알림이 온 회차 {A[k]['alert_s']['n']}번{', 갱신 알림 %d번' % A[k]['update_alerts'] if A[k]['update_alerts'] else ''}." for k, n in L)
+D = "회차별 값. " + " ".join(f"{n}: 탐지 {'생성 또는 갱신' if any(not f['new_finding'] for r in A[k]['rounds'] for f in r['findings'] if f['within_limit']) else '생성'} 중앙값 {dur(A[k]['created_s']['median'])}({dur(A[k]['created_s']['min'])}~{dur(A[k]['created_s']['max'])}), 알림 도착 {'중앙값 ' if A[k]['alert_s']['n'] > 1 else ''}{dur(A[k]['alert_s']['median'])}, 새 알림이 온 회차 {A[k]['alert_s']['n']}번{', 갱신 알림 %d번' % A[k]['update_alerts'] if A[k]['update_alerts'] else ''}." for k, n in L)
 def chart(x0, x1, y, gap, size, wide):
     r = []; X = lambda s: x0 + s / 660 * (x1 - x0)
     for k, n in L:
@@ -77,7 +77,7 @@ def chart(x0, x1, y, gap, size, wide):
     for s in (0, 180, 360, 540): r += [line(X(s), y - gap + 68, X(s), y - gap + 76, MUTED, 1.5), t(X(s), y - gap + 94, f"{s // 60}분", size - .5, MUTED, "normal", "start" if s == 0 else "middle")]
     return r, y - gap + 104
 b1, h1 = chart(28, 932, 104, 100, 16, True); m1, h2 = chart(16, 344, 98, 112, 14.5, False)
-both("time", T, D, (head(960, T, "동그라미 = 탐지 생성, 네모 = 알림 도착. 네모가 없는 회차는 새 알림이 오지 않음") + b1, h1), (head(360, T, "동그라미 = 탐지, 네모 = 새 알림. 숫자는 중앙값") + m1, h2))
+both("time", T, D, (head(960, T, "동그라미 = 탐지 생성 또는 갱신, 네모 = 알림 도착. 네모가 없는 회차는 새 알림이 오지 않음") + b1, h1), (head(360, T, "동그라미 = 탐지 생성·갱신, 네모 = 새 알림", "숫자는 중앙값") + m1, h2))
 
 # ---- 4. aggregation
 T = "버킷 5개의 변경과 알림에 적힌 버킷"; Z = ("A1", "퍼블릭 액세스 차단 끄기", "Policy:S3/BucketBlockPublicAccessDisabled"), ("A2", "서버 액세스 로깅 끄기", "Stealth:S3/ServerAccessLoggingDisabled")
