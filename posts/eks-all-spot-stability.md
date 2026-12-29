@@ -218,7 +218,7 @@ spec:
   minReplicaCount: 3
   maxReplicaCount: 40
   triggers:
-    - type: prometheus          # in-flight 요청 수(Pod가 지금 처리하고 있는 요청 수)
+    - type: prometheus          # in-flight 요청 수(Pod가 지금 처리하고 있는 요청 수(대기 중인 요청 포함))
       name: inflight
       metadata:
         serverAddress: http://prometheus.monitoring.svc.cluster.local:9090

@@ -139,7 +139,7 @@ kube-proxy 경로의 켬 한 회차는 p99가 137.6ms로 튀었습니다. 실패
 
 ### AZ마다 따로 scale-out하기
 
-AZ마다 Deployment를 나누고 KEDA로 각각 늘렸습니다. 신호는 그 AZ의 in-flight 요청 수(Pod가 지금 처리하고 있는 요청 수)이고, 목표는 Pod당 7건입니다. Deployment 하나에 HPA(Pod 수를 자동으로 조절하는 Kubernetes 기능) 하나를 두면 이 문제가 풀리지 않습니다. 평균 사용률이 낮게 보이고, 늘어난 Pod가 다른 AZ에 뜰 수도 있기 때문입니다. EKS 모범 사례도 AZ마다 Deployment와 HPA를 두는 방법을 소개합니다. [EKS 네트워크 비용 모범 사례](https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-networking.html)
+AZ마다 Deployment를 나누고 KEDA로 각각 늘렸습니다. 신호는 그 AZ의 in-flight 요청 수(Pod가 지금 처리하고 있는 요청 수(대기 중인 요청 포함))이고, 목표는 Pod당 7건입니다. Deployment 하나에 HPA(Pod 수를 자동으로 조절하는 Kubernetes 기능) 하나를 두면 이 문제가 풀리지 않습니다. 평균 사용률이 낮게 보이고, 늘어난 Pod가 다른 AZ에 뜰 수도 있기 때문입니다. EKS 모범 사례도 AZ마다 Deployment와 HPA를 두는 방법을 소개합니다. [EKS 네트워크 비용 모범 사례](https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-networking.html)
 
 sidecar 경로는 부하가 몰린 뒤 10~20초만 실패했고, 그 뒤로는 3회 모두 0%였습니다. 마지막 2분의 같은 AZ 비율은 100%였습니다. 회차 전체로는 응답의 0.3~0.5%(약 430~710건)가 다른 AZ에서 왔고, 모두 처음 2분에 나왔습니다. 이유는 확인하지 않았습니다. 앱 Node에 빈자리가 있어 Pod만 늘리면 됐던 경우입니다. 새 Node가 필요하면 더 걸립니다. [1편](../eks-all-spot-stability/)에서는 Karpenter가 Node를 만들기 시작한 뒤 첫 Pod가 준비되기까지 34초(중앙값)였습니다.
 
