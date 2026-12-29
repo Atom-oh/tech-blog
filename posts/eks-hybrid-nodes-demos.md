@@ -7,7 +7,7 @@ tags: eks, hybrid-nodes, cilium, networking
 
 # EKS Hybrid Nodes를 직접 돌려 봤습니다: gateway를 아껴 써야 하는 이유부터 SNAT 없는 연결, PrivateLink, 링크 단절까지
 
-<p class="lead">EKS Hybrid Nodes Deep Dive 세션의 5부(라이브 데모)를 준비하며 실제 클러스터에서 직접 테스트했습니다. 이 글에는 세션에서 보여 드린 영상 다섯 편의 내용에 더해, 발표에서 다 설명하지 못한 설정과 실패 원인까지 정리했습니다. 수치는 모두 2026년 10월 15일부터 19일 사이에 측정했습니다. 시나리오마다 1~3회만 측정했으므로 작은 차이는 오차로 봐야 합니다.</p>
+<p class="lead">EKS Hybrid Nodes Deep Dive 세션의 5부(라이브 데모)를 준비하며 실제 클러스터에서 직접 테스트했습니다. 이 글에는 세션에서 보여 드린 영상 다섯 편의 내용에 더해, 발표에서 다 설명하지 못한 설정과 실패 원인까지 정리했습니다. 수치는 모두 2026년 10월 15일부터 19일 사이에 측정했습니다. 시나리오마다 1~3회(데모 1은 녹화 회차를 포함해 4회)만 측정했으므로 작은 차이는 오차로 봐야 합니다.</p>
 
 <link rel="stylesheet" href="../assets/lesson-player.css">
 <figure class="video" id="practice">
@@ -96,7 +96,7 @@ gateway를 꼭 써야 한다면 최소한 다음 조건을 갖춰야 합니다. 
 
 <figure class="video"><video src="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v2-bursting.mp4" poster="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v2-bursting.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 2 녹화 영상 (3분 36초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
 
-온프렘 용량이 차면 Karpenter로 EC2 burst 노드를 띄우고, 부하가 줄면 Pod를 다시 온프렘에만 남기려는 요구가 많습니다. 용량이 부족할 때 클라우드로 확장하는 과정은 쉽습니다. 부하가 줄었을 때 축소하는 과정이 더 까다롭습니다. ReplicaSet은 스케일 인할 때 `controller.kubernetes.io/pod-deletion-cost`가 낮은 Pod, 같은 노드에 복제본이 많은 Pod, 최근에 만든 Pod 순으로 지웁니다. 위치는 보지 않으므로 온프렘 Pod가 먼저 지워질 수 있습니다.
+온프렘 용량이 차면 Karpenter로 EC2 burst 노드를 띄우고, 부하가 줄면 Pod를 다시 온프렘에만 남기려는 요구가 많습니다. 용량이 부족할 때 클라우드로 확장하는 과정은 쉽습니다. 부하가 줄었을 때 축소하는 과정이 더 까다롭습니다. ReplicaSet은 스케일 인할 때 노드에 배치되지 않았거나, Running이 아니거나, Ready가 아닌 Pod를 먼저 지웁니다. 모두 Running이고 Ready라면 `controller.kubernetes.io/pod-deletion-cost`가 낮은 Pod부터 지우고, 값이 같으면 같은 노드에 복제본이 많은 Pod, Ready가 된 지 얼마 안 된 Pod 순으로 비교합니다. Ready 경과 시간은 2배 단위 구간으로 묶어 비교하고 같은 구간이면 UID로 정하며, 재시작 횟수와 생성 시각은 Ready 시각이 똑같을 때만 봅니다([Kubernetes 1.36 `ActivePodsWithRanks`](https://github.com/kubernetes/kubernetes/blob/v1.36.0/pkg/controller/controller_utils.go)). 위치는 보지 않으므로 온프렘 Pod가 먼저 지워질 수 있습니다.
 
 세 시나리오를 같은 순서(3개, 15개, 12개로 예열, 10개, 3개)로 비교했습니다. Pod 요청량은 930m라 hybrid 노드 2대에 8개가 들어갑니다.
 
@@ -107,7 +107,7 @@ gateway를 꼭 써야 한다면 최소한 다음 조건을 갖춰야 합니다. 
 | C | Kyverno + Karpenter `podDeletionCostManagement` | 8 / 2 / 3 | hybrid 3 | 87초 |
 
 - **A**에서는 온프렘 Pod가 먼저 지워졌습니다.
-- **B**는 Kyverno가 Pod 바인딩 시점에 노드를 보고 hybrid Pod에 cost를 붙여 온프렘 Pod 8개를 모두 지켰습니다. 남은 클라우드 Pod 2개는 burst 노드 4대에 흩어졌습니다.
+- **B**는 Kyverno가 Pod 바인딩 시점에 노드를 보고 hybrid Pod에 cost를 붙여 온프렘 Pod 8개를 모두 지켰습니다. 클라우드 Pod 2개가 남았고 burst NodeClaim(표의 burst EC2)은 4개였습니다.
 - **C**에서는 Karpenter(alpha 기능 게이트)가 비울 수 있는 burst 노드의 Pod에 음수 cost를 설정했습니다. 그 결과 남는 노드는 3대로 줄었고, 정리도 더 빨랐습니다. 다만 1회만 측정했으므로 B와 C의 차이는 반복 측정으로 확인해야 합니다.
 
 Karpenter는 사용률이 낮아 중단할 수 있는 노드만 순위를 매기고 1~5분마다 다시 계산합니다. 모든 노드가 가득 찬 상태에서 바로 줄이면 기록된 cost가 없어 C가 B와 같아집니다. 이 때문에 데모에서는 12개로 예열한 뒤 기다렸습니다. 녹화 회차에서는 15개가 모두 Ready가 되기까지 35초, 3개로 줄인 뒤 burst NodeClaim이 모두 사라지기까지 약 104초가 걸렸습니다.
@@ -127,7 +127,7 @@ Karpenter는 사용률이 낮아 중단할 수 있는 노드만 순위를 매기
 | vLLM `v0.19.1` 이미지 다운로드 (9.6 GB, NAT 경로) | 4분 35초 |
 | apply부터 Ready | 7분 14초 |
 | GPU 노드 | taint `nvidia.com/gpu=Exists:NoSchedule`, allocatable `nvidia.com/gpu: 1` |
-| inference Pod | 컨테이너 1개, `istio-proxy` 없음, `hostNetwork=false`, Pod IP `172.17.1.161` |
+| inference Pod | 컨테이너 1개, `istio-proxy` 없음, `hostNetwork=false`, Pod IP `172.17.x.x` (remote pod network) |
 | 클라우드 Pod 호출 | 응답 1초 미만 |
 
 AWS 블로그 예시는 드라이버와 툴킷이 OS 이미지에 들어 있다고 가정합니다. 이번에는 준비 스크립트로 드라이버(`580` 계열)와 툴킷을 설치하고, `nodeadm init` 뒤 `nvidia-ctk runtime configure --runtime=containerd --set-as-default`를 실행했습니다. 실시간 시연 중에 이미지와 모델을 내려받으면 7분 넘게 걸립니다. 미리 받아 두고 호출만 보여 주는 편을 권합니다.
@@ -163,11 +163,11 @@ gateway를 사용하려면 Cilium에 `l7Proxy: false`를 설정해야 하므로,
 | 온프렘 호스트에서 internal ALB로 hybrid Pod | 20/20, 그러나 온프렘, AWS, 온프렘으로 도는 hairpin |
 | 온프렘 호스트에서 hybrid NodePort로 클라우드 Pod | 실패. 노드 IP로 SNAT된 뒤 underlay로 가고, 클라우드 노드 SG가 이 대역에 443만 허용 |
 
-타깃 갱신은 Load Balancer Controller가 담당합니다. gateway는 VPC 밖 Pod IP로 가는 경로만 제공합니다. ALB 앞단이 아무리 안정적이어도 gateway 리더 전환 중에는 요청이 실패했습니다(191건 중 1건). 중요 서비스를 hybrid Pod에서 ALB로 노출한다면, Pod CIDR을 라우팅 가능하게 만들어 ALB에서 TGW나 DX로 바로 가는 경로를 먼저 검토해야 합니다. 녹화 회차에서도 재시작 50초 뒤 새 Pod IP만 healthy로 남았고, 부하 174건 중 오류는 0이었습니다. 온프렘 클라이언트가 internal ALB를 쓰려면 온프렘 DNS가 ALB 이름을 private IP로 풀어야 합니다(Route 53 Resolver inbound endpoint). AWS 문서도 리전에서 오는 트래픽은 ALB로, 온프렘에서 오는 트래픽은 온프렘 쪽 Ingress나 LB로 받으라고 권장합니다.
+타깃 갱신은 Load Balancer Controller가 담당합니다. gateway는 VPC 밖 Pod IP로 가는 경로만 제공합니다. ALB 앞단이 아무리 안정적이어도 gateway 리더 전환 중에는 요청이 실패했습니다(191건 중 1건). 중요 서비스를 hybrid Pod에서 ALB로 노출한다면, Pod CIDR을 라우팅 가능하게 만들어 ALB에서 TGW나 DX로 바로 가는 경로를 먼저 검토해야 합니다. 녹화 회차에서도 재시작 50초 뒤 새 Pod IP만 healthy로 남았고, 부하 174건 중 오류는 0이었습니다.
+
+온프렘에서 internal ALB로 들어올 때는 이름 해석도 확인해야 합니다. internal ALB의 기본 DNS 이름은 공개 DNS에서도 private IP로 해석됩니다([ELB 동작 방식](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)). 따라서 기본 이름을 쓰는 온프렘 클라이언트에게 필요한 것은 VPC까지의 네트워크 경로이고, private hosted zone의 자체 도메인을 붙였다면 Route 53 Resolver inbound endpoint 같은 DNS 전달 구성이 필요합니다. AWS 문서는 리전에서 오는 트래픽은 ALB로, 온프렘에서 오는 트래픽은 온프렘 쪽 Ingress나 LB로 받으라고 권장합니다.
 
 <h2 id="conn">7. 데모 5: SNAT 없는 Pod 연결과 PrivateLink</h2>
-
-<figure class="video"><video src="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v5-connectivity.mp4" poster="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v5-connectivity.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 5 녹화 영상 (2분 32초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
 
 "방화벽이 온프렘 Pod를 노드 IP가 아니라 Pod IP로 구분해야 한다"는 요구사항을 받았습니다. 기본 구성에서는 Pod 트래픽이 클러스터 밖으로 나갈 때 Cilium이 노드 IP로 masquerade하고, hybrid 노드 사이는 VXLAN 바깥 헤더(노드 IP)로 감싸지므로 방화벽은 Pod IP를 볼 수 없습니다.
 
@@ -278,7 +278,7 @@ Pod에서 출발하는 검사는 HTTP 응답만 보지 않고 **서버가 기록
 
 SNAT을 끄는 것과 Pod IP를 라우팅할 수 있는지는 별개의 문제입니다. SNAT을 끄면 패킷에는 Pod IP가 그대로 실립니다. 라우팅이 가능하려면 네트워크가 그 Pod IP로 가는 응답을 어느 노드로 보내야 하는지 알아야 합니다. 따라서 SNAT을 끄면 응답을 돌려보낼 경로가 반드시 필요합니다.
 
-- **Pod IP는 노드 NIC에 붙은 주소가 아닙니다.** Cilium cluster-pool은 노드마다 Pod 블록(이 시험은 `/25`)을 나눠 주고, Pod는 노드 안의 별도 네트워크 네임스페이스에 있습니다. 라우터는 "172.17.0.128/25는 노드 172.18.38.77로" 같은 L3 경로로 찾아갑니다. Pod IP가 노드 서브넷 안에 있으면 라우터는 그 주소를 같은 링크에 있다고 보고 ARP를 보내는데, 대답할 NIC가 없어 통신이 안 됩니다.
+- **Pod IP는 노드 NIC에 붙은 주소가 아닙니다.** Cilium cluster-pool은 노드마다 Pod 블록(이 시험은 `/25`)을 나눠 주고, Pod는 노드 안의 별도 네트워크 네임스페이스에 있습니다. 라우터는 "172.17.0.128/25는 노드 172.18.x.x로" 같은 L3 경로로 찾아갑니다. Pod IP가 노드 서브넷 안에 있으면 라우터는 그 주소를 같은 링크에 있다고 보고 ARP를 보내는데, 대답할 NIC가 없어 통신이 안 됩니다.
 - **주소가 겹칩니다.** 노드 서브넷 안의 주소를 Pod에 나눠 주면 다른 서버나 장비와 같은 IP를 받을 수 있습니다.
 - **EKS가 두 대역을 구분해서 씁니다.** control plane은 remote node network로 kubelet(10250)에, remote pod network로 webhook 같은 Pod에 접속합니다. 클라우드 쪽 route table, TGW, SG 규칙도 두 대역을 따로 다룹니다.
 
@@ -291,7 +291,7 @@ SNAT을 끄는 것과 Pod IP를 라우팅할 수 있는지는 별개의 문제�
 ### 실제 온프렘에서는 무엇이 달라지나요?
 
 - 정적 경로 대신 Cilium BGP Control Plane으로 노드별 Pod 블록을 온프렘 라우터에 광고합니다. 정적 경로는 노드가 다시 조인해 Pod 블록이 바뀌면 틀어집니다.
-- 온프렘 DNS 서버에 `amazonaws.com`(그리고 internal ALB 이름이 있는 영역)을 Route 53 Resolver inbound endpoint로 보내는 조건부 전달 규칙을 둡니다.
+- PrivateLink private DNS를 쓰려면 온프렘 DNS 서버에 `amazonaws.com`을 Route 53 Resolver inbound endpoint로 보내는 조건부 전달 규칙을 둡니다. internal ALB의 기본 DNS 이름에는 이 규칙이 필요 없지만, private hosted zone의 자체 도메인을 쓴다면 그 영역도 전달해야 합니다.
 - MTU는 실제 환경에서 다시 확인해야 합니다. 시험 환경에서는 Pod MTU 9001, TGW 한도 8500이었고, 32 MiB TCP 전송과 8500바이트 DF ping에 문제가 없었습니다. DX나 VPN 경로, 그리고 MSS 조정이 없는 UDP는 별도로 검증해야 합니다.
 
 <h2 id="wrap">10. 정리와 비용</h2>
@@ -320,4 +320,4 @@ SNAT을 끄는 것과 Pod IP를 라우팅할 수 있는지는 별개의 문제�
 - [Configure Ingress for hybrid nodes](https://docs.aws.amazon.com/eks/latest/userguide/hybrid-nodes-ingress.html)
 - [AWS PrivateLink for Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html)
 - [Karpenter: pod deletion cost](https://karpenter.sh/preview/concepts/pod-deletion-cost/)
-- 세션 자료: [Deep Dive 덱 목차](https://presentation.atomai.click/eks-hybrid-nodes/toc.html), [5부 라이브 데모](https://presentation.atomai.click/eks-hybrid-nodes/05-live-demo.html), [데모 구현 가이드](https://presentation.atomai.click/eks-hybrid-nodes/demo-guide.html)
+- 세션 자료: [Deep Dive 덱 목차](https://presentation.atomai.click/eks-hybrid-nodes/toc.html), [데모 구현 가이드](https://presentation.atomai.click/eks-hybrid-nodes/demo-guide.html)

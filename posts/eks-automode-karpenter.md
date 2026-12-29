@@ -139,10 +139,10 @@ kubectl --context akd-auto patch nodeclass demo --type merge \
 
 결과를 확인하며 두 가지를 배웠습니다.
 
-- **maxPods는 상한입니다.** 64를 넣었지만 새 Auto Mode 노드의 `capacity.pods`는 56이었습니다. 실제값은 설정값, 인스턴스가 가질 수 있는 IP 수, 110 중 가장 작은 값입니다.
+- **maxPods는 상한입니다.** 64를 넣었지만 새 Auto Mode 노드의 `capacity.pods`는 56이었습니다. IPv4 클러스터에서 실제값은 설정값, 인스턴스가 가질 수 있는 IP 수, 110 중 가장 작은 값입니다.
 - **같은 EC2NodeClass를 쓰는 NodePool은 함께 교체됩니다.** AMI를 바꾸자 같은 `default` EC2NodeClass를 쓰던 spot NodePool 노드도 Drift로 교체되었습니다. NodeClass를 바꾸기 전에 어떤 NodePool이 그것을 참조하는지 먼저 확인해야 합니다.
 
-AMI alias는 `@latest`로 두면 새 AMI가 나올 때마다 모든 노드가 한꺼번에 Drift 대상이 됩니다. 날짜 버전으로 고정해 두고, 올리는 시점을 사람이 정하는 편을 권합니다. Auto Mode는 AWS가 대략 주 1회 새 AMI를 내고 그것이 Drift 신호가 되어 노드가 교체됩니다.
+AMI alias를 `@latest`로 두면 새 AMI가 나올 때마다, 그 EC2NodeClass를 쓰는 NodeClaim 가운데 AMI가 새 AMI와 다른 것이 모두 Drift 대상이 됩니다. 날짜 버전으로 고정해 두고, 올리는 시점을 사람이 정하는 편을 권합니다. Auto Mode는 AWS가 대략 주 1회 새 AMI를 내고 그것이 Drift 신호가 되어 노드가 교체됩니다.
 
 <h2 id="demo4">6. 데모 4: Spot 중단 경고를 받으면</h2>
 
@@ -161,7 +161,7 @@ FIS 실험(`aws:ec2:send-spot-instance-interruptions`, 2분 전 알림)으로 Sp
 | 14:23:35 | 기존 인스턴스 `InstanceTerminating` |
 | 14:24:00 | 대체 노드(c7i-flex.xlarge spot) Ready, Pod 다시 Running |
 
-Karpenter는 2분을 기다리지 않았습니다. 경고를 받은 즉시 Pod를 비우고 대체 노드를 요청했으며, 6초 뒤에 기존 인스턴스를 직접 종료했습니다. Pod 3개가 그 노드 하나에 있었기 때문에, 대체 노드가 준비될 때까지 **약 30초 동안 Running Pod가 0개**였습니다.
+Karpenter는 2분을 기다리지 않았습니다. 경고를 받은 즉시 Pod를 비우고 대체 노드를 요청했으며, 6초 뒤에는 기존 인스턴스의 `InstanceTerminating` 이벤트가 기록됐습니다(Karpenter는 `shutting-down`과 `terminated` 상태 알림 모두에 이 이벤트를 남기므로, 이것만으로는 종료 완료 여부를 알 수 없습니다). Pod 3개가 그 노드 하나에 있었기 때문에, 대체 노드가 준비될 때까지 **약 30초 동안 Running Pod가 0개**였습니다.
 
 이번 시험에는 PodDisruptionBudget(PDB)을 두지 않았습니다. Karpenter 문서에 따르면 interruption 같은 강제(forceful) 방식은 NodePool budget으로 늦출 수 없고 대체 노드가 준비되기를 기다리지도 않지만, drain은 Eviction API를 쓰므로 PDB로 애플리케이션 중단 속도는 제한할 수 있습니다. 다만 2분 뒤 EC2가 인스턴스를 회수하는 것까지 막지는 못합니다. 그래서 Spot 중단에 대비하려면 topology spread로 replica를 여러 노드와 zone에 나누고, NodePool에 여러 인스턴스 유형을 허용해 대체 용량을 찾기 쉽게 해 두어야 합니다. 처리 주체가 AWS인 Auto Mode에서도 배치 설계는 팀의 몫입니다.
 
