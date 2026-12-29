@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif">
-<title>같은 IAM 역할을 쓰는 Pod가 서로 다른 워크로드 ID를 받는 흐름</title><desc>EKS가 Pod의 사실을 확인해 보고하면 STS가 attestation 정책을 평가하고 template으로 만든 이름을 역할 세션에 넣는다. S3 버킷 정책은 Subject와 Issuer를 확인하고 CloudTrail은 onBehalfOf에 이름을 남기며 AWS 밖의 서비스는 공개 키로 토큰이나 인증서를 검증한다.</desc>
+<title>같은 IAM 역할을 쓰는 Pod가 서로 다른 워크로드 ID를 받는 흐름</title><desc>Pod Identity Agent의 요청을 받은 EKS가 Pod의 사실을 확인해 STS에 보내면, STS가 attestation 정책을 평가하고 template으로 이름을 만든다. EKS는 그 이름이 포함된 역할 세션을 받아 에이전트에 반환하고 에이전트가 Pod에 전달한다. S3 버킷 정책은 Subject와 Issuer를 확인하고 CloudTrail은 onBehalfOf에 이름을 남기며 AWS 밖의 서비스는 공개 키로 토큰이나 인증서를 검증한다.</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#686a63"/></marker></defs>
 <rect width="960" height="430" rx="16" fill="#faf9f6"/>
 <rect x="24" y="56" width="272" height="354" rx="12" fill="#f6e7de" stroke="#a8401f" stroke-width="1.5"/>
@@ -18,20 +18,20 @@
 <text x="52" y="261" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">역할은 같고 이름은 다름</text>
 <rect x="40" y="298" width="240" height="92" rx="10" fill="#fff" stroke="#a8401f" stroke-width="1.2"/>
 <text x="52" y="325" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">Pod Identity Agent</text>
-<text x="52" y="350" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">자격 증명을 Pod에 전달</text>
-<text x="52" y="373" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">만료 전에 갱신</text>
+<text x="52" y="350" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">EKS Auth에 자격 증명 요청</text>
+<text x="52" y="373" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">Pod에 전달, 만료 전 갱신</text>
 <rect x="360" y="74" width="240" height="92" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
-<text x="372" y="101" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">EKS</text>
-<text x="372" y="126" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">Pod의 사실을 확인해 보고</text>
-<text x="372" y="149" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">클러스터, 네임스페이스 등</text>
+<text x="372" y="101" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">attestation 정책 · template</text>
+<text x="372" y="126" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">STS가 사실을 평가</text>
+<text x="372" y="149" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">맞으면 SPIFFE ID를 만듦</text>
 <rect x="360" y="186" width="240" height="92" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
-<text x="372" y="213" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">attestation 정책 · template</text>
-<text x="372" y="238" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">사실이 맞는지 평가</text>
-<text x="372" y="261" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">맞으면 SPIFFE ID를 만듦</text>
+<text x="372" y="213" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">STS 역할 세션</text>
+<text x="372" y="238" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">EKS가 AssumeRole로 받음</text>
+<text x="372" y="261" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">이름 Subject, 발급자 Issuer</text>
 <rect x="360" y="298" width="240" height="92" rx="10" fill="#fff" stroke="#3f6b5f" stroke-width="1.2"/>
-<text x="372" y="325" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">STS 역할 세션</text>
-<text x="372" y="350" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">권한은 역할이 정함</text>
-<text x="372" y="373" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">이름은 Subject와 Issuer</text>
+<text x="372" y="325" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">EKS (EKS Auth)</text>
+<text x="372" y="350" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">Pod 사실을 확인해 STS에 전달</text>
+<text x="372" y="373" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">세션을 받아 에이전트에 반환</text>
 <rect x="680" y="74" width="240" height="92" rx="10" fill="#fff" stroke="#2f5d8a" stroke-width="1.2"/>
 <text x="692" y="101" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">S3 버킷 정책</text>
 <text x="692" y="126" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">Subject와 Issuer를 확인</text>
@@ -44,13 +44,14 @@
 <text x="692" y="325" font-size="16" fill="#262724" font-weight="bold" text-anchor="start">AWS 밖의 서비스</text>
 <text x="692" y="350" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">JWT나 X.509로 이름을 받음</text>
 <text x="692" y="373" font-size="15" fill="#686a63" font-weight="normal" text-anchor="start">공개 키로 검증</text>
-<path d="M280 328H320V120H358" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M280 336H358" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M360 308H350V120H358" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
 <path d="M480 166V184" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
 <path d="M480 278V296" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
-<path d="M360 362H282" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M360 372H282" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
 <path d="M40 344H32V120H38" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
 <path d="M32 232H38" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
-<path d="M600 330H632V120H678" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M600 232H632V120H678" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
 <path d="M632 232H678" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
 <path d="M160 410V421H648V344H678" fill="none" stroke="#686a63" stroke-width="2" marker-end="url(#ah)"/>
 </svg>
