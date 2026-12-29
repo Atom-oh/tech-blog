@@ -1,15 +1,16 @@
 ---
 title: "보안 패치 뒤에도 그대로인 실행 중 커널"
 date: 2026-12-25
+updated: 2026-12-29
 description: "dnf 업데이트는 성공했는데 uname -r은 어제와 같습니다. 이 서버는 안전할까요? 서울 리전의 EC2와 EKS에서 업데이트, 재부팅, 라이브 패치, 노드 교체를 재고, 내 서버가 수정된 커널로 돌고 있는지 판정하는 순서와 스크립트로 정리했습니다."
 tags: security, linux, ec2, eks
 ---
 
 # 보안 패치 뒤에도 그대로인 실행 중 커널
 
-<p class="lead">커널 보안 공지를 보고 <code>dnf</code>로 업데이트했습니다. 명령은 성공했고 새 커널도 설치됐습니다. 그런데 <code>uname -r</code>은 어제와 같습니다. <strong>이 서버는 안전할까요?</strong> 답은 "아직 아니다"입니다. 어떤 서버와 EKS 노드가 정말 수정된 커널로 돌고 있는지, 명령 몇 개로 스스로 판정하는 방법을 정리했습니다. 숫자는 2026년 12월 24일 서울 리전에서 쟀습니다.</p>
+<p class="lead">커널 보안 공지를 보고 <code>dnf</code>로 업데이트했습니다. 명령은 성공했고 새 커널도 설치됐습니다. 그런데 <code>uname -r</code>은 어제와 같습니다. <strong>이 서버는 안전할까요?</strong> 답은 "설치 결과만으로는 알 수 없다"입니다. 어떤 서버와 EKS 노드가 정말 수정된 커널로 돌고 있는지, 명령 몇 개로 스스로 판정하는 방법을 정리했습니다. 숫자는 2026년 12월 24일 서울 리전에서 쟀습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 설치된 커널이 아니라 실행 중인 커널을 공지의 수정 빌드와 비교하세요</strong>업데이트는 디스크에 새 커널을 놓을 뿐이고, 메모리에서 도는 커널은 <strong>재부팅해야</strong> 바뀝니다. Amazon Linux 2023은 그 앞에 함정이 하나 더 있습니다. 저장소 버전이 고정돼 있어 <code>dnf update</code>가 <strong>"할 일 없음"</strong>이라고 답하는데도 취약한 커널일 수 있습니다. EKS 노드는 컨테이너 이미지를 새로 배포해도 그대로이고, <strong>수정된 AMI로 노드를 교체</strong>해야 합니다. 바로 확인하려면 <a href="#decision">판정 순서</a>로 가세요.</div>
+<div class="callout warn"><strong>먼저 결론: 설치된 커널이 아니라 메모리에서 도는 커널이 수정됐는지 확인하세요</strong>일반 커널 업데이트는 디스크에 새 커널을 놓을 뿐이고, 새 빌드를 실행하려면 그 빌드로 <strong>재부팅해야</strong> 합니다. 예외는 해당 CVE용 <strong>라이브 패치</strong>가 실제로 걸린 경우입니다. 이때는 재부팅 없이 그 취약점이 고쳐지고 <code>uname -r</code>은 그대로입니다. 이 글의 사례인 Dirty Wrap에는 측정할 때 라이브 패치가 없었습니다. Amazon Linux 2023은 업데이트 단계에도 함정이 있습니다. 저장소 버전이 고정돼 있어 <code>dnf update</code>가 <strong>"할 일 없음"</strong>이라고 답하는데도 취약한 커널일 수 있습니다. EKS 노드는 컨테이너 이미지를 새로 배포해도 그대로이고, <strong>수정된 AMI로 노드를 교체</strong>한 뒤 모든 노드의 실행 중인 커널을 확인해야 합니다. 바로 확인하려면 <a href="#decision">판정 순서</a>로 가세요.</div>
 
 <nav class="toc" markdown="1">
 
@@ -53,10 +54,10 @@ $ uname -r
     <source media="(max-width: 820px)" srcset="../assets/running-kernel-disk-memory-mobile.svg" width="360" height="1146">
     <img class="running-kernel-figure" src="/assets/running-kernel-disk-memory.svg" width="960" height="432" loading="lazy" alt="업데이트 전에는 디스크와 메모리에 모두 옛 빌드 244.421이 있습니다. 업데이트 뒤에는 디스크에 새 빌드 244.422가 추가되지만 메모리에서는 244.421이 계속 실행됩니다. 재부팅하면 메모리의 커널이 244.422로 바뀝니다.">
   </picture></a>
-  <figcaption>업데이트는 디스크만, 재부팅은 메모리를 바꿉니다. <a href="/assets/running-kernel-disk-memory.svg">데스크톱 그림 확대</a> · <a href="/assets/running-kernel-disk-memory-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>일반 커널 업데이트는 디스크만, 재부팅은 메모리를 바꿉니다. 라이브 패치는 <a href="#livepatch">5장</a>에서 다룹니다. <a href="/assets/running-kernel-disk-memory.svg">데스크톱 그림 확대</a> · <a href="/assets/running-kernel-disk-memory-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-웹 서버 같은 프로그램은 패키지를 올린 뒤 그 프로그램만 다시 시작하면 됩니다. 커널은 모든 프로그램의 바닥이라 혼자 다시 시작할 수 없습니다. 그래서 재부팅이 필요합니다.
+웹 서버 같은 프로그램은 패키지를 올린 뒤 그 프로그램만 다시 시작하면 됩니다. 커널은 모든 프로그램의 바닥이라 혼자 다시 시작할 수 없습니다. 그래서 새 빌드로 바꾸려면 재부팅이 필요합니다. 실행 중인 커널의 일부 함수만 메모리에서 고치는 [라이브 패치](#livepatch)는 예외입니다.
 
 부팅과 업데이트, 라이브 패치가 각각 무엇을 바꾸는지는 [설치된 커널과 실행 중인 커널의 원리](https://www.atomai.click/kubernetes-docs/ko/kernel/06-installed-vs-running-kernel)에서 더 자세히 설명합니다. 내 컴퓨터의 컨테이너와 Pod로 직접 확인하려면 [구분 실습](https://www.atomai.click/kubernetes-docs/ko/labs/kernel/06-installed-vs-running-kernel-lab)을 따라 해 보세요.
 
@@ -120,7 +121,7 @@ $ sudo dnf upgrade --releasever=2023.12.20261219
 반가운 결과도 있었습니다. 저장소를 새 버전으로 옮긴 2번에서 `dnf`는 새 커널이 설치됐는데도 공지를 지우지 않았습니다. 실행 중인 커널까지 보고 답한 것입니다. `needs-restarting -r`도 재부팅이 필요하다고 정확히 알렸습니다. 다만 이 도구는 "부팅한 뒤 바뀐 패키지가 있나"만 답합니다. 업데이트를 아예 안 한 1번에서는 재부팅이 필요 없다고 합니다.
 
 <div class="callout"><strong>확인 문제 1</strong>옆 팀 서버에서 <code>dnf update</code>는 할 일이 없다고 하고 <code>needs-restarting -r</code>은 재부팅이 필요 없다고 합니다. 이 서버는 수정됐을까요?
-<details><summary>정답 보기</summary>알 수 없습니다. 재부팅까지 마친 서버도, 저장소가 옛 버전에 고정된 취약한 서버도 똑같이 답합니다. <code>uname -r</code>을 공지의 수정 빌드와 비교해야 합니다.</details></div>
+<details><summary>정답 보기</summary>알 수 없습니다. 재부팅까지 마친 서버도, 저장소가 옛 버전에 고정된 취약한 서버도 똑같이 답합니다. <code>uname -r</code>을 공지의 수정 빌드와 비교해야 합니다. 라이브 패치를 쓰는 서버라면 그 CVE의 패치가 걸려 있는지도 확인합니다.</details></div>
 
 <h2 id="results">4. 다섯 조건의 결과</h2>
 
@@ -128,10 +129,10 @@ $ sudo dnf upgrade --releasever=2023.12.20261219
 
 <figure class="diagram" id="fig-times">
   <a href="/assets/running-kernel-times.svg"><picture>
-    <source media="(max-width: 820px)" srcset="../assets/running-kernel-times-mobile.svg" width="360" height="690">
-    <img class="running-kernel-figure" src="/assets/running-kernel-times.svg" width="960" height="506" loading="lazy" alt="A 업데이트만: 수정 커널로 바뀌지 않음. 중단 없음. B 업데이트 + 재부팅: 수정 커널로 바뀌기까지 중앙값 47초, 범위 46초~50초. 중단 16초, 범위 16초~20초. C 라이브 패치: 이 CVE용 패치가 없음. 중단 없음. D EKS 노드 교체: 수정 커널로 바뀌기까지 중앙값 9분 40초, 범위 8분 43초~9분 55초. 복제본 2개: 실패 0건, 복제본 1개: 1.5초. E 이미지만 새로 배포: 수정 커널로 바뀌지 않음. 중단은 재지 않음.">
+    <source media="(max-width: 820px)" srcset="../assets/running-kernel-times-mobile.svg" width="360" height="738">
+    <img class="running-kernel-figure" src="/assets/running-kernel-times.svg" width="960" height="530" loading="lazy" alt="A 업데이트만: 수정 커널로 바뀌지 않음. 중단 없음. B 업데이트 + 재부팅: 수정 커널로 바뀌기까지 중앙값 47초, 범위 46초~50초. 중단 16초, 범위 16초~20초. C 라이브 패치: 이 CVE용 패치가 없음. 중단 없음. D EKS 노드 교체: 마지막 옛 노드 관측까지 중앙값 9분 40초, 범위 8분 43초~9분 55초. 첫 수정 노드 Ready까지 58초, 업데이트 완료까지 10분 18초. 복제본 2개: 실패 0건, 복제본 1개: 1.5초. E 이미지만 새로 배포: 수정 커널로 바뀌지 않음. 중단은 재지 않음.">
   </picture></a>
-  <figcaption>수정된 커널로 바뀐 것은 B와 D뿐입니다. D는 노드 두 대를 차례로 바꾸는 시간이고, 노드 수와 앱의 종료 시간에 따라 달라집니다. <a href="/assets/running-kernel-times.svg">데스크톱 그림 확대</a> · <a href="/assets/running-kernel-times-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>수정된 커널로 바뀐 것은 B와 D뿐입니다. D는 노드 두 대를 바꾸기 시작해 옛 노드가 마지막으로 관측될 때까지의 시간이고, 노드 수와 앱의 종료 시간에 따라 달라집니다. <a href="/assets/running-kernel-times.svg">데스크톱 그림 확대</a> · <a href="/assets/running-kernel-times-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 **A. 업데이트만.** 다섯 대 모두 설치된 커널은 `.422`, 실행 중인 커널은 `.421`이었습니다. 부팅마다 바뀌는 식별자 `boot_id`도 그대로였습니다. 기다린다고 바뀌지 않습니다.
@@ -140,7 +141,7 @@ $ sudo dnf upgrade --releasever=2023.12.20261219
 
 **C. 라이브 패치.** 이 CVE에는 쓸 수 없었습니다. [5장](#livepatch)에서 설명합니다.
 
-**D. EKS 노드 교체.** 관리형 노드 그룹의 노드 두 대를 수정된 AMI로 바꿨습니다. 옛 노드가 모두 사라지기까지 중앙값 **9분 40초**(3번 측정, 8분 43초~9분 55초)가 걸렸습니다. 첫 새 노드는 58초(43초~64초) 만에 준비됐지만, 그 뒤 Pod를 옮기고 옛 노드를 하나씩 비우는 데 시간이 듭니다. **그동안은 옛 커널의 노드도 계속 요청을 처리합니다.** 복제본 2개짜리 앱은 7분 11초(중앙값)까지 옛 커널에서 응답했습니다. 명령을 실행한 순간이 아니라 옛 노드가 사라진 순간이 수정이 끝난 때입니다.
+**D. EKS 노드 교체.** 관리형 노드 그룹의 노드 두 대를 수정된 AMI로 바꿨습니다. 업데이트를 요청한 뒤 옛 노드가 마지막으로 관측될 때까지 중앙값 **9분 40초**(3번 측정, 8분 43초~9분 55초)가 걸렸고, 업데이트 API가 완료를 알리기까지는 10분 18초였습니다. 첫 수정 노드는 58초(43초~64초) 만에 Ready가 됐지만, 그 뒤 Pod를 옮기고 옛 노드를 하나씩 비우는 데 시간이 듭니다. **그동안은 옛 커널의 노드도 계속 요청을 처리합니다.** 복제본 2개짜리 앱은 7분 11초(중앙값)까지 옛 커널에서 응답했습니다. 명령을 실행한 순간이 아니라 옛 노드가 사라진 순간이 수정이 끝난 때입니다.
 
 **E. 컨테이너 이미지만 새로 배포.** Pod는 모두 새것으로 바뀌었고 Python 버전도 3.13에서 3.14로 올랐습니다. 그런데 새 Pod 안에서 본 `uname -r`과 `boot_id`는 그 Pod가 뜬 노드의 배포 전 값과 같았습니다. 컨테이너는 자기 커널이 없고 [노드의 커널을 함께 씁니다](https://www.atomai.click/kubernetes-docs/ko/kernel/04-containers-share-kernel). 이미지에 무엇을 넣어도 노드의 커널은 바뀌지 않습니다.
 
@@ -148,7 +149,7 @@ $ sudo dnf upgrade --releasever=2023.12.20261219
 
 커널 라이브 패치는 실행 중인 커널의 함수만 메모리에서 바꿔 끼우는 기능입니다. 재부팅이 필요 없으니 이번에도 이걸로 끝나면 좋겠지만, 그렇지 않았습니다.
 
-**이 CVE의 라이브 패치는 없습니다.** 12월 24일 23시 7분(한국 시간) 기준으로 서울 리전의 AL2023 라이브 패치 저장소에 있는 공지 405건 가운데 CVE-2026-145930을 다룬 것은 0건입니다(arm64와 x86_64 모두). 나중에 나올 수도 있으니 [CVE 페이지](https://explore.alas.aws.amazon.com/CVE-2026-145930.html)나 저장소의 공지를 직접 세는 [livepatch-feed.py](/assets/data/running-kernel-after-patch/scripts/livepatch-feed.py)로 다시 확인하세요(`python3 livepatch-feed.py CVE-2026-145930`). 8장의 판정 스크립트는 이미 설치된 라이브 패치만 봅니다.
+**이 CVE의 라이브 패치는 없었습니다.** 12월 24일 23시 7분(한국 시간) 기준으로 서울 리전의 AL2023 라이브 패치 저장소에 있는 공지 405건 가운데 CVE-2026-145930을 다룬 것은 0건이었습니다(arm64와 x86_64 모두). 12월 29일에 다시 조회해도 같았습니다. 나중에 나올 수도 있으니 [CVE 페이지](https://explore.alas.aws.amazon.com/CVE-2026-145930.html)나 저장소의 공지를 직접 세는 [livepatch-feed.py](/assets/data/running-kernel-after-patch/scripts/livepatch-feed.py)로 다시 확인하세요(`python3 livepatch-feed.py CVE-2026-145930`). 8장의 판정 스크립트는 이미 설치된 라이브 패치만 봅니다.
 
 그런데 켜 보면 **무언가 설치되기는 합니다.**
 
@@ -257,7 +258,7 @@ aws ssm get-parameter --name /aws/service/eks/optimized-ami/1.35/amazon-linux-20
 aws eks update-nodegroup-version --cluster-name <클러스터> --nodegroup-name <노드 그룹> --release-version <위에서 조회한 버전>
 ```
 
-조회한 버전의 끝이 **20261220 이상**인지 보고 교체하세요. AMI **v20261216은 수정 전, v20261220은 수정 후**입니다. 1.35의 두 AMI로 노드를 띄워 변경 기록으로 확인했습니다. 12월 24일 23시 29분(한국 시간)에 GitHub의 Latest 표시와 서울 리전의 SSM 권장값(1.33~1.37)은 모두 20261220이었습니다. 이 표시는 바뀔 수 있으니 직접 조회하세요.
+시험한 **EKS 1.35용 AL2023 arm64 AMI**에서는 **v20261216의 커널이 수정 전, v20261220의 커널이 수정 후**였습니다. 두 AMI로 노드를 띄워 변경 기록으로 확인했습니다. 다른 Kubernetes 버전과 아키텍처의 AMI는 띄워 보지 않았습니다. 12월 24일 23시 29분(한국 시간)에 GitHub의 Latest 표시와 서울 리전의 SSM 권장값(1.33~1.37)이 모두 20261220인 것만 확인했고, 이 값은 바뀔 수 있습니다. 사용하는 AMI의 보안 공지를 확인하고, **AMI 날짜만으로 판정하지 말고 교체한 뒤 모든 노드의 실행 중인 커널을 비교**하세요. 직접 만든 AMI는 부팅한 커널을 따로 확인해야 합니다.
 
 Bottlerocket을 쓴다면 [1.72.0](https://github.com/bottlerocket-os/bottlerocket/releases/tag/v1.72.0) 릴리스 노트에 이 CVE의 수정이 적혀 있습니다. 이번에 시험하지는 않았습니다.
 
@@ -276,10 +277,10 @@ PDB는 "한꺼번에 이만큼은 내리지 말라"는 약속입니다. 이번�
 
 반대로 PDB가 너무 빡빡하면 교체가 멈춥니다. 복제본이 하나인데 `minAvailable: 1`이면 내릴 수 있는 Pod가 없습니다. AWS 문서는 Pod가 15분 안에 노드를 떠나지 못하면 강제 옵션이 없는 업데이트가 `PodEvictionFailure`로 [실패한다고](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html) 설명합니다. 이 경우는 시험하지 않았습니다.
 
-교체 중에는 노드가 잠시 늘어납니다. 이번에는 가용 영역 하나만 쓰는 두 대짜리 노드 그룹이 네 대까지 늘었습니다. AWS [문서](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html)에 따르면 **가용 영역 수의 2배**와 `maxUnavailable` 중 큰 값까지 더 늘 수 있습니다. 가용 영역이 세 개면 **원래 노드에 더해** 최대 여섯 대가 잠시 더 뜹니다(`maxUnavailable`이 6 이하일 때). 서브넷의 남은 IP와 인스턴스 한도를 먼저 확인하세요.
+교체 중에는 노드가 잠시 늘어납니다. 이번에는 가용 영역 하나만 쓰는 두 대짜리 노드 그룹이 네 대까지 늘었습니다. AWS [문서](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html)에 따르면 기본(default) 업데이트 전략은 새 노드를 먼저 띄우며, **가용 영역 수의 2배**와 `maxUnavailable` 중 큰 값까지 더 늘 수 있습니다. 가용 영역이 세 개면 **원래 노드에 더해** 최대 여섯 대가 잠시 더 뜹니다(`maxUnavailable`이 6 이하일 때). 서브넷의 남은 IP와 인스턴스 한도를 먼저 확인하세요. 옛 노드를 먼저 종료하는 minimal 전략은 노드를 늘리지 않습니다.
 
 <div class="callout"><strong>확인 문제 3</strong>보안팀이 "모든 이미지를 최신으로 다시 빌드해 배포했으니 커널 취약점도 해결됐다"고 합니다. 무엇을 보여 주면 될까요?
-<details><summary>정답 보기</summary><code>kubectl get nodes</code>의 <code>KERNEL</code> 열입니다. 배포 전과 같다면 커널은 그대로입니다. 이미지가 아니라 노드의 AMI를 바꿔야 합니다.</details></div>
+<details><summary>정답 보기</summary><code>kubectl get nodes</code>의 <code>KERNEL</code> 열입니다. 배포 전과 같다면 커널은 그대로입니다. 이미지가 아니라 노드의 AMI를 바꿔야 합니다. 교체한 뒤에는 모든 노드의 <code>KERNEL</code> 열을 다시 확인합니다.</details></div>
 
 <h2 id="decision">8. 내 서버 판정 순서</h2>
 

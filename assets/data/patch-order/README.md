@@ -32,7 +32,7 @@ python3 scripts/render.py measured/summary.json <assets 폴더>           # 그�
 | `snapshots.tsv` | 날짜별 NVD 미러 커밋, EPSS 파일의 모델 버전, 건수, sha256 |
 | `measured/summary.json` | 본문의 집계, 검정, 95% 구간, 민감도 |
 | `measured/rounds.json` | 회차별 후보 수, 고친 수, 점수가 없던 수 |
-| `measured/targets.tsv` | 채점 대상 494개. `after_cut`은 순서를 정한 뒤 공개된 것 |
+| `measured/targets.tsv` | 새로 KEV에 오른 494개(채점 대상 243개). `after_cut`은 기준일의 NVD 스냅샷에 없던 것 |
 | `measured/explore.json` | 계획에 없던 추가 계산 |
 | `measured/kev-chain.tsv` | KEV 설명에 이어 쓴다는 말과 다른 CVE가 함께 있는 항목 |
 | `measured/checks.json` | 회차별 9.8점 CVE 수, 미러와 NVD 공식 2026년 파일의 비교(`scripts/checks.py`) |
