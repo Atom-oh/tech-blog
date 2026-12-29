@@ -13,7 +13,7 @@ metadata:
     sandbox.amazonaws.com/overlay-disk-iops: "disabled"
 spec:
   runtimeClassName: isolated-sandbox
-  nodeSelector: {kubernetes.io/hostname: i-0c1b8bcf319b10422}
+  nodeSelector: {kubernetes.io/hostname: i-xxxxxxxxxxxxxxxxx}
   containers:
   - name: main
     image: public.ecr.aws/amazonlinux/amazonlinux:2023

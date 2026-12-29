@@ -5,7 +5,7 @@ metadata:
   labels: {app: attest}
 spec:
   serviceAccountName: attest
-  nodeSelector: {kubernetes.io/hostname: i-0c1b8bcf319b10422}
+  nodeSelector: {kubernetes.io/hostname: i-xxxxxxxxxxxxxxxxx}
 
   restartPolicy: Never
   enableServiceLinks: false

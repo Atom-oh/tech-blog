@@ -36,7 +36,7 @@
   <text x="811.6666666666667" y="340" text-anchor="middle" font-size="15.5" font-weight="normal">—</text>
   <path d="M20 372H940" stroke="#d6d6cf"/>
   <text x="28" y="398" font-size="14" font-weight="bold" fill="#585e52">같은 노드 Pod 간 TCP</text>
-  <text x="298.33333333333337" y="398" text-anchor="middle" font-size="15.5" font-weight="normal">47.6 Gbps (EKS 일반 Pod)</text>
+  <text x="298.33333333333337" y="398" text-anchor="middle" font-size="15.5" font-weight="normal">47.7 Gbps (EKS 일반 Pod)</text>
   <text x="555.0" y="398" text-anchor="middle" font-size="15.5" font-weight="normal">—</text>
   <text x="811.6666666666667" y="398" text-anchor="middle" font-size="15.5" font-weight="normal">0.11 Gbps (기본값) · 27.8 (해제)</text>
   <path d="M20 430H940" stroke="#d6d6cf"/>

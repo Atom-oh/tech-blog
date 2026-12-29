@@ -14,7 +14,7 @@
   <text x="28" y="256" font-size="12.5" fill="#686a63">멈춘 동안의 상태</text>
   <text x="28" y="277" font-size="14.5" font-weight="normal">메모리 유지</text>
   <text x="28" y="306" font-size="12.5" fill="#686a63">같은 노드 Pod 간 TCP</text>
-  <text x="28" y="327" font-size="14.5" font-weight="normal">47.6 Gbps (EKS 일반 Pod)</text>
+  <text x="28" y="327" font-size="14.5" font-weight="normal">47.7 Gbps (EKS 일반 Pod)</text>
   <text x="28" y="356" font-size="12.5" fill="#686a63">비용</text>
   <text x="28" y="377" font-size="14.5" font-weight="normal">노드 비용</text>
   <rect x="12" y="404" width="306" height="374" rx="12" fill="#edf2ef"/>
