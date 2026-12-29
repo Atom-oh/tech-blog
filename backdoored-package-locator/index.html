@@ -38,7 +38,7 @@
 <header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>백도어 패키지가 설치된 서버와 컨테이너의 위치</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/#security">#security</a></li><li><a href="../tags/#linux">#linux</a></li><li><a href="../tags/#ecr">#ecr</a></li><li><a href="../tags/#eks">#eks</a></li></ul></header>
 <div class="prose"><p class="lead">유명 패키지에서 백도어가 나왔습니다. CVE 번호는 아직 없고 스캐너는 조용합니다. <strong>우리 서버 중 어디에 설치돼 있을까요?</strong> 정답을 아는 서버와 이미지 22개를 만들고 다섯 가지 방법으로 찾아 봤습니다. 방법마다 보이는 곳이 달랐고, 가장 위험한 답은 "없음"이었습니다. 숫자는 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: "없음"과 "못 봤음"을 나눠 적으세요</strong>영향받은 배포판인 Ubuntu 26.10과 Debian sid는 <strong>Amazon Inspector의 서버·이미지 스캔이 지원하지 않는 OS</strong>여서 SBOM 보고서에서 경고 없이 빠졌습니다. 꺼진 서버의 옛 목록과 파일만 복사한 이미지는 "없음"처럼 보였습니다. 켜진 서버는 <strong>Run Command</strong>로, 이미지는 <strong>실행 중인 Pod의 imageID</strong>를 Syft로 읽는 것이 가장 빠르고 빠짐이 적었습니다. Pod의 0.9초는 SBOM(이미지의 패키지 목록)이 이미 있을 때 대조한 시간이고, 없으면 목록부터 만들어야 합니다(실험 이미지 13개에 6.6초). 그래도 답을 얻지 못한 대상은 "없음"이 아니라 <strong>"확인 불가"</strong>로 남겨야 합니다. 바로 찾아야 한다면 <a href="#order">조회 순서</a>로 가세요.</div>
+<div class="callout warn"><strong>먼저 결론: "없음"과 "못 봤음"을 나눠 적으세요</strong>영향받은 배포판인 Ubuntu 26.10과 Debian sid는 <strong>Amazon Inspector의 서버·이미지 스캔이 지원하지 않는 OS</strong>여서 SBOM 보고서에서 경고 없이 빠졌습니다. 꺼진 서버의 옛 목록과 파일만 복사한 이미지는 "없음"처럼 보였습니다. 켜진 서버는 <strong>Run Command</strong>로, 이미지는 <strong>실행 중인 Pod의 imageID</strong>를 Syft로 읽는 것이 가장 빠르고 빠짐이 적었습니다. Pod는 SBOM(이미지의 패키지 목록)이 이미 있을 때 대조에 0.9초가 걸렸습니다. SBOM이 없으면 먼저 만들어야 하며, 실험 이미지 13개에는 6.6초가 걸렸습니다. 그래도 답을 얻지 못한 대상은 "없음"이 아니라 <strong>"확인 불가"</strong>로 남겨야 합니다. 바로 찾아야 한다면 <a href="#order">조회 순서</a>로 가세요.</div>
 
 <nav class="toc">
 <p><strong>목차</strong></p>
@@ -77,6 +77,11 @@
 <td>Debian sid</td>
 <td><code>2.3-46</code>~<code>2.3-53</code></td>
 <td><code>2.3-53.1</code></td>
+</tr>
+<tr>
+<td>Debian testing(forky)</td>
+<td><code>2.3-46</code>~<code>2.3-53</code></td>
+<td><code>2.3-53.1</code>(12월 25일 반영)</td>
 </tr>
 <tr>
 <td>Ubuntu 26.10</td>
@@ -284,7 +289,7 @@ $ dpkg --compare-versions 2.3-50ubuntu1.1 lt 2.3-53.1 &amp;&amp; echo 예
 <p>ECR을 훑을 때도 <strong>태그가 없는 이미지를 빼면 안 됩니다.</strong> 태그를 빼앗긴 옛 이미지가 바로 실행 중인 그 이미지이기 때문입니다.</p>
 <h3>여러 아키텍처를 묶은 이미지: digest가 두 겹</h3>
 <p>arm64와 amd64를 묶은 이미지(I13)는 태그가 <strong>묶음(index)의 digest</strong>를 가리키고, 그 안에 아키텍처마다 digest가 따로 있습니다. Pod의 <code>imageID</code>에는 묶음의 digest가 나왔습니다. Syft가 읽은 실제 이미지의 digest는 달랐습니다. 두 값을 그대로 맞춰 보면 "맞는 SBOM 없음"이 나옵니다. SBOM을 저장할 때 <strong>스캔을 요청한 digest와 아키텍처도 함께</strong> 적어 두면 이어집니다.</p>
-<p>7장의 <code>find-package.py</code>를 쓸 때도 주의하세요. 예시처럼 <code>--repos</code>와 <code>--kube-context</code>를 함께 주면, 묶음 digest를 쓰는 Pod에는 <strong>묶음 전체의 결과</strong>를 그대로 씁니다. 묶음의 결과는 아키텍처 하나라도 "있음"이면 "있음"입니다. 그래서 한 아키텍처에만 대상 버전이 있으면 다른 아키텍처의 Pod도 "있음"으로 나올 수 있습니다. 이 방식 때문에 있는 것이 "없음"으로 바뀌지는 않습니다. Pod별로 확인하려면 <code>--repos</code> 없이 <code>--kube-context</code>만 따로 실행하세요. 그러면 Pod가 뜬 노드의 아키텍처를 읽습니다. 이 설명은 코드를 검토한 결과이며, 아키텍처마다 버전이 다른 이미지로 시험하지는 않았습니다.</p>
+<p>7장의 <code>find-package.py</code>를 쓸 때도 주의하세요. 예시처럼 <code>--repos</code>와 <code>--kube-context</code>를 함께 주면, 묶음 digest를 쓰는 Pod에는 <strong>묶음 전체의 결과</strong>를 그대로 씁니다. 묶음의 결과는 아키텍처 하나라도 "있음"이면 "있음"입니다. 그래서 한 아키텍처에만 대상 버전이 있으면 다른 아키텍처의 Pod도 "있음"으로 나올 수 있습니다. 이 방식 때문에 "있음"이 "없음"으로 바뀌는 일은 없습니다. Pod별로 확인하려면 <code>--repos</code> 없이 <code>--kube-context</code>만 따로 실행하세요. 그러면 Pod가 뜬 노드의 아키텍처를 읽습니다. 이 설명은 코드를 검토한 결과이며, 아키텍처마다 버전이 다른 이미지로 시험하지는 않았습니다.</p>
 <h3>패키지 기록이 없는 파일</h3>
 <p>실행 파일만 복사해 넣은 이미지 두 개는 이미지를 보는 세 방법 모두 찾지 못했습니다. 둘은 성격이 다릅니다.</p>
 <ul>
@@ -435,6 +440,10 @@ CID=$(aws ssm send-command --document-name AWS-RunShellScript \
 <tr>
 <td>문서와 기록으로만 확인한 것</td>
 <td>사건의 경위, 영향 범위, 공격 조건, 배포판의 수정 시각</td>
+</tr>
+<tr>
+<td>코드로만 확인한 것</td>
+<td>멀티 아키텍처 묶음의 결과를 Pod에 다시 쓰는 동작(6장)</td>
 </tr>
 <tr>
 <td>추정한 것</td>

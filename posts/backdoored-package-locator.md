@@ -11,7 +11,7 @@ tags: security, linux, ecr, eks
 
 <p class="lead">유명 패키지에서 백도어가 나왔습니다. CVE 번호는 아직 없고 스캐너는 조용합니다. <strong>우리 서버 중 어디에 설치돼 있을까요?</strong> 정답을 아는 서버와 이미지 22개를 만들고 다섯 가지 방법으로 찾아 봤습니다. 방법마다 보이는 곳이 달랐고, 가장 위험한 답은 "없음"이었습니다. 숫자는 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: "없음"과 "못 봤음"을 나눠 적으세요</strong>영향받은 배포판인 Ubuntu 26.10과 Debian sid는 <strong>Amazon Inspector의 서버·이미지 스캔이 지원하지 않는 OS</strong>여서 SBOM 보고서에서 경고 없이 빠졌습니다. 꺼진 서버의 옛 목록과 파일만 복사한 이미지는 "없음"처럼 보였습니다. 켜진 서버는 <strong>Run Command</strong>로, 이미지는 <strong>실행 중인 Pod의 imageID</strong>를 Syft로 읽는 것이 가장 빠르고 빠짐이 적었습니다. Pod의 0.9초는 SBOM(이미지의 패키지 목록)이 이미 있을 때 대조한 시간이고, 없으면 목록부터 만들어야 합니다(실험 이미지 13개에 6.6초). 그래도 답을 얻지 못한 대상은 "없음"이 아니라 <strong>"확인 불가"</strong>로 남겨야 합니다. 바로 찾아야 한다면 <a href="#order">조회 순서</a>로 가세요.</div>
+<div class="callout warn"><strong>먼저 결론: "없음"과 "못 봤음"을 나눠 적으세요</strong>영향받은 배포판인 Ubuntu 26.10과 Debian sid는 <strong>Amazon Inspector의 서버·이미지 스캔이 지원하지 않는 OS</strong>여서 SBOM 보고서에서 경고 없이 빠졌습니다. 꺼진 서버의 옛 목록과 파일만 복사한 이미지는 "없음"처럼 보였습니다. 켜진 서버는 <strong>Run Command</strong>로, 이미지는 <strong>실행 중인 Pod의 imageID</strong>를 Syft로 읽는 것이 가장 빠르고 빠짐이 적었습니다. Pod는 SBOM(이미지의 패키지 목록)이 이미 있을 때 대조에 0.9초가 걸렸습니다. SBOM이 없으면 먼저 만들어야 하며, 실험 이미지 13개에는 6.6초가 걸렸습니다. 그래도 답을 얻지 못한 대상은 "없음"이 아니라 <strong>"확인 불가"</strong>로 남겨야 합니다. 바로 찾아야 한다면 <a href="#order">조회 순서</a>로 가세요.</div>
 
 <nav class="toc" markdown="1">
 
@@ -40,6 +40,7 @@ tags: security, linux, ecr, eks
 |---|---|---|
 | Debian 12, 13(안정판) | [없음](https://security-tracker.debian.org/tracker/CVE-2026-159651) | 필요 없음 |
 | Debian sid | `2.3-46`~`2.3-53` | `2.3-53.1` |
+| Debian testing(forky) | `2.3-46`~`2.3-53` | `2.3-53.1`(12월 25일 반영) |
 | Ubuntu 26.10 | `2.3-50ubuntu1` | [`2.3-50ubuntu1.1`](https://ubuntu.com/security/notices/USN-9926-1) |
 | Ubuntu 26.04와 그 이전 | 없음. 26.04의 [버전](https://launchpad.net/ubuntu/+source/anacron)은 `2.3-45ubuntu1` | 필요 없음 |
 
@@ -213,7 +214,7 @@ ECR을 훑을 때도 **태그가 없는 이미지를 빼면 안 됩니다.** 태
 
 arm64와 amd64를 묶은 이미지(I13)는 태그가 **묶음(index)의 digest**를 가리키고, 그 안에 아키텍처마다 digest가 따로 있습니다. Pod의 `imageID`에는 묶음의 digest가 나왔습니다. Syft가 읽은 실제 이미지의 digest는 달랐습니다. 두 값을 그대로 맞춰 보면 "맞는 SBOM 없음"이 나옵니다. SBOM을 저장할 때 **스캔을 요청한 digest와 아키텍처도 함께** 적어 두면 이어집니다.
 
-7장의 `find-package.py`를 쓸 때도 주의하세요. 예시처럼 `--repos`와 `--kube-context`를 함께 주면, 묶음 digest를 쓰는 Pod에는 **묶음 전체의 결과**를 그대로 씁니다. 묶음의 결과는 아키텍처 하나라도 "있음"이면 "있음"입니다. 그래서 한 아키텍처에만 대상 버전이 있으면 다른 아키텍처의 Pod도 "있음"으로 나올 수 있습니다. 이 방식 때문에 있는 것이 "없음"으로 바뀌지는 않습니다. Pod별로 확인하려면 `--repos` 없이 `--kube-context`만 따로 실행하세요. 그러면 Pod가 뜬 노드의 아키텍처를 읽습니다. 이 설명은 코드를 검토한 결과이며, 아키텍처마다 버전이 다른 이미지로 시험하지는 않았습니다.
+7장의 `find-package.py`를 쓸 때도 주의하세요. 예시처럼 `--repos`와 `--kube-context`를 함께 주면, 묶음 digest를 쓰는 Pod에는 **묶음 전체의 결과**를 그대로 씁니다. 묶음의 결과는 아키텍처 하나라도 "있음"이면 "있음"입니다. 그래서 한 아키텍처에만 대상 버전이 있으면 다른 아키텍처의 Pod도 "있음"으로 나올 수 있습니다. 이 방식 때문에 "있음"이 "없음"으로 바뀌는 일은 없습니다. Pod별로 확인하려면 `--repos` 없이 `--kube-context`만 따로 실행하세요. 그러면 Pod가 뜬 노드의 아키텍처를 읽습니다. 이 설명은 코드를 검토한 결과이며, 아키텍처마다 버전이 다른 이미지로 시험하지는 않았습니다.
 
 ### 패키지 기록이 없는 파일
 
@@ -359,6 +360,7 @@ comm -23 \
 | 직접 잰 것 | 다섯 방법의 판정과 찾는 시간(방법마다 5번), 설치 뒤 Inventory에 나타날 때까지(서버 5대, 한 번씩), 이미지를 올린 뒤 Inspector의 첫 스캔까지(지원 OS 이미지 9개), Inspector의 지원 표시와 finding 수, anacron 버전 97개의 비교, 조회 스크립트의 답(5번) |
 | 한 번만 본 것 | Inspector가 에이전트 없는 서버(S9)를 스캔한 시각, 8장의 명령(다른 측정을 마친 뒤 서버 5대를 따로 띄워 셸 방식 네 가지로 한 번씩) |
 | 문서와 기록으로만 확인한 것 | 사건의 경위, 영향 범위, 공격 조건, 배포판의 수정 시각 |
+| 코드로만 확인한 것 | 멀티 아키텍처 묶음의 결과를 Pod에 다시 쓰는 동작(6장) |
 | 추정한 것 | Inspector 서버 목록의 최대 지연 3시간(서버의 타이머 설정에서), 비용 |
 | 제 판단 | 조회 순서 |
 | 확인하지 못한 것 | 진짜 백도어 패키지로 시험했을 때의 차이, CVE 번호가 없던 시간의 Inspector 동작, Inspector Scan API, 서버 수백 대와 이미지 수천 개에서의 시간, 다른 스캐너, Fargate, Windows, 다른 리전 |

@@ -82,7 +82,7 @@ for i, (k, n, sub, s, why, o, tone) in enumerate(ROWS):
     if k == "D": b += [t(262, y + 82, " · ".join(MORE), 15.5, MUTED)]
     b += lines(714, y, 74, o, 16.5, INK, "start")
 save("running-kernel-times.svg", 960, 84 + 5 * 82 + 36, T2, D2, b)
-b = [t(16, 30, T2, 18, INK, "bold"), t(16, 52, "막대: B는 첫 응답, D는 옛 노드 관측까지(중앙값)", 14, MUTED)]; y = 66
+b = [t(16, 30, T2, 18, INK, "bold"), t(16, 52, "막대: B는 첫 응답, D는 마지막 옛 노드까지(중앙값)", 14, MUTED)]; y = 66
 for k, n, sub, s, why, o, tone in ROWS:
     c, h = TONE[tone][0], (182 if k == "D" else 134) if s else 104; b += [box(8, y, 344, h, PANEL, rx=12), t(20, y + 29, k, 19, c, "bold"), t(44, y + 28, n, 16.5, INK, "bold"), t(340, y + 28, sub, 14, MUTED, anchor="end")]
     if s: w = max(6, 200 * s["median"] / top); b += [box(20, y + 42, w, 20, c, rx=4), t(20 + w + 8, y + 58, sec(s["median"]), 16, c, "bold"), t(20, y + 84, f"{EVENT[k]} · 범위 {rng(s)}", 13.5, MUTED)] + ([t(20, y + 108 + j * 22, m, 14, MUTED) for j, m in enumerate(MORE)] if k == "D" else []) + [t(20, y + h - 20, " · ".join(o) if k == "D" else f"{o[0]} ({o[1]})", 15, INK, "bold")]

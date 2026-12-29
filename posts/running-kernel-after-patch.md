@@ -10,7 +10,7 @@ tags: security, linux, ec2, eks
 
 <p class="lead">커널 보안 공지를 보고 <code>dnf</code>로 업데이트했습니다. 명령은 성공했고 새 커널도 설치됐습니다. 그런데 <code>uname -r</code>은 어제와 같습니다. <strong>이 서버는 안전할까요?</strong> 답은 "설치 결과만으로는 알 수 없다"입니다. 어떤 서버와 EKS 노드가 정말 수정된 커널로 돌고 있는지, 명령 몇 개로 스스로 판정하는 방법을 정리했습니다. 숫자는 2026년 12월 24일 서울 리전에서 쟀습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 설치된 커널이 아니라 메모리에서 도는 커널이 수정됐는지 확인하세요</strong>일반 커널 업데이트는 디스크에 새 커널을 놓을 뿐이고, 새 빌드를 실행하려면 그 빌드로 <strong>재부팅해야</strong> 합니다. 예외는 해당 CVE용 <strong>라이브 패치</strong>가 실제로 걸린 경우입니다. 이때는 재부팅 없이 그 취약점이 고쳐지고 <code>uname -r</code>은 그대로입니다. 이 글의 사례인 Dirty Wrap에는 측정할 때 라이브 패치가 없었습니다. Amazon Linux 2023은 그 앞에 함정이 하나 더 있습니다. 저장소 버전이 고정돼 있어 <code>dnf update</code>가 <strong>"할 일 없음"</strong>이라고 답하는데도 취약한 커널일 수 있습니다. EKS 노드는 컨테이너 이미지를 새로 배포해도 그대로이고, <strong>수정된 AMI로 노드를 교체</strong>한 뒤 모든 노드의 실행 중인 커널을 확인해야 합니다. 바로 확인하려면 <a href="#decision">판정 순서</a>로 가세요.</div>
+<div class="callout warn"><strong>먼저 결론: 설치된 커널이 아니라 메모리에서 도는 커널이 수정됐는지 확인하세요</strong>일반 커널 업데이트는 디스크에 새 커널을 놓을 뿐이고, 새 빌드를 실행하려면 그 빌드로 <strong>재부팅해야</strong> 합니다. 예외는 해당 CVE용 <strong>라이브 패치</strong>가 실제로 걸린 경우입니다. 이때는 재부팅 없이 그 취약점이 고쳐지고 <code>uname -r</code>은 그대로입니다. 이 글의 사례인 Dirty Wrap에는 측정할 때 라이브 패치가 없었습니다. Amazon Linux 2023은 업데이트 단계에도 함정이 있습니다. 저장소 버전이 고정돼 있어 <code>dnf update</code>가 <strong>"할 일 없음"</strong>이라고 답하는데도 취약한 커널일 수 있습니다. EKS 노드는 컨테이너 이미지를 새로 배포해도 그대로이고, <strong>수정된 AMI로 노드를 교체</strong>한 뒤 모든 노드의 실행 중인 커널을 확인해야 합니다. 바로 확인하려면 <a href="#decision">판정 순서</a>로 가세요.</div>
 
 <nav class="toc" markdown="1">
 
@@ -121,7 +121,7 @@ $ sudo dnf upgrade --releasever=2023.12.20261219
 반가운 결과도 있었습니다. 저장소를 새 버전으로 옮긴 2번에서 `dnf`는 새 커널이 설치됐는데도 공지를 지우지 않았습니다. 실행 중인 커널까지 보고 답한 것입니다. `needs-restarting -r`도 재부팅이 필요하다고 정확히 알렸습니다. 다만 이 도구는 "부팅한 뒤 바뀐 패키지가 있나"만 답합니다. 업데이트를 아예 안 한 1번에서는 재부팅이 필요 없다고 합니다.
 
 <div class="callout"><strong>확인 문제 1</strong>옆 팀 서버에서 <code>dnf update</code>는 할 일이 없다고 하고 <code>needs-restarting -r</code>은 재부팅이 필요 없다고 합니다. 이 서버는 수정됐을까요?
-<details><summary>정답 보기</summary>알 수 없습니다. 재부팅까지 마친 서버도, 저장소가 옛 버전에 고정된 취약한 서버도 똑같이 답합니다. <code>uname -r</code>을 공지의 수정 빌드와 비교해야 합니다.</details></div>
+<details><summary>정답 보기</summary>알 수 없습니다. 재부팅까지 마친 서버도, 저장소가 옛 버전에 고정된 취약한 서버도 똑같이 답합니다. <code>uname -r</code>을 공지의 수정 빌드와 비교해야 합니다. 라이브 패치를 쓰는 서버라면 그 CVE의 패치가 걸려 있는지도 확인합니다.</details></div>
 
 <h2 id="results">4. 다섯 조건의 결과</h2>
 
@@ -277,7 +277,7 @@ PDB는 "한꺼번에 이만큼은 내리지 말라"는 약속입니다. 이번�
 
 반대로 PDB가 너무 빡빡하면 교체가 멈춥니다. 복제본이 하나인데 `minAvailable: 1`이면 내릴 수 있는 Pod가 없습니다. AWS 문서는 Pod가 15분 안에 노드를 떠나지 못하면 강제 옵션이 없는 업데이트가 `PodEvictionFailure`로 [실패한다고](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html) 설명합니다. 이 경우는 시험하지 않았습니다.
 
-교체 중에는 노드가 잠시 늘어납니다. 이번에는 가용 영역 하나만 쓰는 두 대짜리 노드 그룹이 네 대까지 늘었습니다. AWS [문서](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html)에 따르면 기본(default) 업데이트 전략은 새 노드를 먼저 띄우며, **가용 영역 수의 2배**와 `maxUnavailable` 중 큰 값까지 더 늘 수 있습니다. 옛 노드를 먼저 종료하는 minimal 전략은 노드를 늘리지 않습니다. 가용 영역이 세 개면 **원래 노드에 더해** 최대 여섯 대가 잠시 더 뜹니다(`maxUnavailable`이 6 이하일 때). 서브넷의 남은 IP와 인스턴스 한도를 먼저 확인하세요.
+교체 중에는 노드가 잠시 늘어납니다. 이번에는 가용 영역 하나만 쓰는 두 대짜리 노드 그룹이 네 대까지 늘었습니다. AWS [문서](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html)에 따르면 기본(default) 업데이트 전략은 새 노드를 먼저 띄우며, **가용 영역 수의 2배**와 `maxUnavailable` 중 큰 값까지 더 늘 수 있습니다. 가용 영역이 세 개면 **원래 노드에 더해** 최대 여섯 대가 잠시 더 뜹니다(`maxUnavailable`이 6 이하일 때). 서브넷의 남은 IP와 인스턴스 한도를 먼저 확인하세요. 옛 노드를 먼저 종료하는 minimal 전략은 노드를 늘리지 않습니다.
 
 <div class="callout"><strong>확인 문제 3</strong>보안팀이 "모든 이미지를 최신으로 다시 빌드해 배포했으니 커널 취약점도 해결됐다"고 합니다. 무엇을 보여 주면 될까요?
 <details><summary>정답 보기</summary><code>kubectl get nodes</code>의 <code>KERNEL</code> 열입니다. 배포 전과 같다면 커널은 그대로입니다. 이미지가 아니라 노드의 AMI를 바꿔야 합니다.</details></div>
