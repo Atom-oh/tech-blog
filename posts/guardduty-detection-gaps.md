@@ -1,6 +1,7 @@
 ---
 title: "GuardDuty 탐지부터 알림까지의 시간과 빈틈"
 date: 2026-12-27
+updated: 2026-12-29
 order: 15
 description: "GuardDuty를 켜면 무엇이 몇 분 뒤에 알려질까요? 무해한 행동 11가지를 5번씩 일으켜 탐지와 알림의 시각을 쟀습니다. 버킷 5개의 로깅을 껐는데 3개는 어느 알림에도 나오지 않은 이유와 내 계정의 빈틈을 찾는 방법을 정리했습니다."
 tags: security, guardduty, s3, eventbridge, reinvent
@@ -52,7 +53,7 @@ CloudTrail 추적(trail)이나 S3 데이터 이벤트 기록을 따로 만들 �
 
 <h2 id="setup">2. 측정 조건</h2>
 
-원래 켜져 있던 detector를 **설정을 바꾸지 않고** 썼습니다. S3 보호와 Lambda 보호가 켜져 있고, 갱신 알림 주기는 기본값인 6시간입니다. 정답표와 판정 기준은 [첫 행동 전에 고정](/assets/data/guardduty-findings-timing/plan.md)했습니다.
+원래 켜져 있던 detector를 **설정을 바꾸지 않고** 썼습니다. S3 보호와 Lambda 보호가 켜져 있고, 갱신 알림 주기는 기본값인 6시간입니다. 정답표와 판정 기준은 [첫 행동 전에 고정](/assets/data/guardduty-findings-timing/plan.md)했습니다. 고정한 기준은 "행동 뒤 180분 안에 그 회차의 자원을 가리키는 탐지가 생김"이었습니다. 그런데 A2는 2회차부터 새 탐지가 생기지 않고 첫 탐지가 갱신됐습니다. 4회차 뒤에 이를 확인하고, 갱신된 탐지가 그 회차의 버킷을 가리키는 경우도 세되 새 탐지는 따로 적기로 했습니다. 처음 문구대로 새 탐지만 세면 A2는 5/5가 아니라 1/5이고, 다른 행동의 횟수는 같습니다.
 
 - **행동**: 새로 만든 버킷과 Lambda에서만 일으켰습니다. 계정 단위의 퍼블릭 액세스 차단을 켜 둔 채라 버킷이 공개된 적은 없습니다.
 - **반복**: 행동마다 5회. B1·B3을 뺀 행동은 12분 간격으로 했습니다. B1·B3의 5회는 검사 플랜을 만들기 전 준비 단계에서 약 4초 간격으로 기록했습니다. 버킷은 회차마다 새것을 썼습니다. Lambda는 하나를 5번 실행했습니다.
@@ -86,16 +87,16 @@ CloudTrail 추적(trail)이나 S3 데이터 이벤트 기록을 따로 만들 �
 |---|---|---|---|---|
 | A3 EICAR 업로드 | `Object:S3/MaliciousFile` | 8.0 High | 1.1초 (0.8초~1.5초) | 26.2초 (8.6초~27.7초) |
 | A1 퍼블릭 액세스 차단 끄기 | `Policy:S3/BucketBlockPublicAccessDisabled` | 2.0 Low | 8분 58초 (7분 32초~9분 28초) | 9분 6초 (7분 40초~9분 33초) |
-| A2 서버 액세스 로깅 끄기 | `Stealth:S3/ServerAccessLoggingDisabled` | 2.0 Low | 8분 55초 (7분 18초~9분 28초) | 9분 7초 (1회차의 새 알림) |
+| A2 서버 액세스 로깅 끄기 | `Stealth:S3/ServerAccessLoggingDisabled` | 2.0 Low | 8분 55초 (7분 18초~9분 28초, 2~5회차는 갱신 시각) | 9분 7초 (1회차의 새 알림) |
 
 중앙값이고 괄호는 최소와 최대입니다.
 
 <figure class="diagram" id="fig-time">
   <a href="/assets/gdgap-time.svg"><picture><source media="(max-width: 820px)" srcset="../assets/gdgap-time-mobile.svg" width="360" height="489"><img class="gdgap-figure" src="/assets/gdgap-time.svg" width="960" height="408" loading="lazy" alt="회차별 값. EICAR 업로드: 탐지 생성 중앙값 1.1초(0.8초~1.5초), 알림 도착 중앙값 26초, 새 알림이 온 회차 5번. 퍼블릭 액세스 차단 끄기: 탐지 생성 중앙값 8분 58초(7분 32초~9분 28초), 알림 도착 중앙값 9분 6초, 새 알림이 온 회차 5번. 로깅 끄기: 탐지 생성 중앙값 8분 55초(7분 18초~9분 28초), 알림 도착 9분 7초, 새 알림이 온 회차 1번, 갱신 알림 1번."></picture></a>
-  <figcaption>회차마다 한 줄입니다. 네모가 없는 회차는 새 알림이 오지 않았습니다. <a href="/assets/gdgap-time.svg">데스크톱 그림 확대</a> · <a href="/assets/gdgap-time-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>회차마다 한 줄입니다. 네모가 없는 회차는 새 알림이 오지 않았습니다. 로깅 끄기 2~5회차의 동그라미는 새 탐지가 아니라 기존 탐지가 갱신된 시각입니다. <a href="/assets/gdgap-time.svg">데스크톱 그림 확대</a> · <a href="/assets/gdgap-time-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
-입력에 따라 시간이 달랐습니다. 파일 검사는 업로드 직후 바로 실행되고, CloudTrail에서 온 탐지는 7분 18초~9분 28초가 걸렸습니다. AWS 블로그는 [로그 기반 탐지에 약 15분](https://aws.amazon.com/blogs/security/get-to-know-amazon-guardduty-runtime-monitoring-for-amazon-ec2/)이 걸리고 시간에 대한 SLA는 없다고 설명합니다. 이 결과도 하루의 표본 5개라 보장된 값이 아닙니다.
+입력에 따라 시간이 달랐습니다. 파일 검사는 업로드 직후 바로 실행되고, CloudTrail에서 온 탐지는 생기거나 갱신되기까지 7분 18초~9분 28초가 걸렸습니다. AWS 블로그는 [로그 기반 탐지에 약 15분](https://aws.amazon.com/blogs/security/get-to-know-amazon-guardduty-runtime-monitoring-for-amazon-ec2/)이 걸리고 시간에 대한 SLA는 없다고 설명합니다. 이 결과도 하루의 표본 5개라 보장된 값이 아닙니다.
 
 버킷 설정을 끈 행동에서 새 탐지가 생긴 6번은 **기다리는 시간의 대부분이 탐지가 만들어지기 전**이었습니다. 그 뒤 4.6~8.1초 만에 큐에 왔습니다. 기존 탐지에 합쳐진 4번은 다릅니다([5장](#merge)). EICAR는 반대로 탐지 뒤 알림까지의 7.5~26.2초가 대부분이었습니다.
 
