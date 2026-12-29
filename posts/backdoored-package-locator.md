@@ -1,6 +1,7 @@
 ---
 title: "백도어 패키지가 설치된 서버와 컨테이너의 위치"
 date: 2026-12-26
+updated: 2026-12-29
 order: 6
 description: "유명 패키지에서 백도어가 나왔는데 CVE 번호는 아직 없고 스캐너는 조용합니다. 서버와 이미지 22개에 같은 이름의 빈 패키지를 넣고 다섯 가지 방법으로 찾아, 무엇이 보이고 무엇이 빠지는지와 조회 순서를 정리했습니다."
 tags: security, linux, ecr, eks
@@ -10,7 +11,7 @@ tags: security, linux, ecr, eks
 
 <p class="lead">유명 패키지에서 백도어가 나왔습니다. CVE 번호는 아직 없고 스캐너는 조용합니다. <strong>우리 서버 중 어디에 설치돼 있을까요?</strong> 정답을 아는 서버와 이미지 22개를 만들고 다섯 가지 방법으로 찾아 봤습니다. 방법마다 보이는 곳이 달랐고, 가장 위험한 답은 "없음"이었습니다. 숫자는 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: "없음"과 "못 봤음"을 나눠 적으세요</strong>영향받은 배포판인 Ubuntu 26.10과 Debian sid는 <strong>Amazon Inspector의 서버·이미지 스캔이 지원하지 않는 OS</strong>여서 SBOM 보고서에서 경고 없이 빠졌습니다. 꺼진 서버의 옛 목록과 파일만 복사한 이미지는 "없음"처럼 보였습니다. 켜진 서버는 <strong>Run Command</strong>로, 이미지는 <strong>실행 중인 Pod의 imageID</strong>를 Syft로 읽는 것이 가장 빠르고 빠짐이 적었습니다. 그래도 답을 얻지 못한 대상은 "없음"이 아니라 <strong>"확인 불가"</strong>로 남겨야 합니다. 바로 찾아야 한다면 <a href="#order">조회 순서</a>로 가세요.</div>
+<div class="callout warn"><strong>먼저 결론: "없음"과 "못 봤음"을 나눠 적으세요</strong>영향받은 배포판인 Ubuntu 26.10과 Debian sid는 <strong>Amazon Inspector의 서버·이미지 스캔이 지원하지 않는 OS</strong>여서 SBOM 보고서에서 경고 없이 빠졌습니다. 꺼진 서버의 옛 목록과 파일만 복사한 이미지는 "없음"처럼 보였습니다. 켜진 서버는 <strong>Run Command</strong>로, 이미지는 <strong>실행 중인 Pod의 imageID</strong>를 Syft로 읽는 것이 가장 빠르고 빠짐이 적었습니다. Pod의 0.9초는 SBOM(이미지의 패키지 목록)이 이미 있을 때 대조한 시간이고, 없으면 목록부터 만들어야 합니다(실험 이미지 13개에 6.6초). 그래도 답을 얻지 못한 대상은 "없음"이 아니라 <strong>"확인 불가"</strong>로 남겨야 합니다. 바로 찾아야 한다면 <a href="#order">조회 순서</a>로 가세요.</div>
 
 <nav class="toc" markdown="1">
 
@@ -33,7 +34,7 @@ tags: security, linux, ecr, eks
 
 `anacron`은 컴퓨터가 꺼져 있어 놓친 정기 작업을 나중에 실행해 주는 프로그램입니다. 2026년 12월 24일, Debian의 anacron에 관리자 권한으로 명령을 실행하는 코드가 숨어 있다는 제보가 공개됐습니다. 약 14시간 반 뒤에 **CVE-2026-159651**이라는 번호가 붙었습니다.
 
-내가 해당하는지부터 봅니다. 아래는 2026년 12월 26일 오전(한국 시각)에 확인한 내용입니다. 조사가 진행 중이라 바뀔 수 있습니다.
+내가 해당하는지부터 봅니다. 아래는 2026년 12월 29일(한국 시각)에 다시 확인한 내용입니다. 조사가 진행 중이라 바뀔 수 있습니다.
 
 | 배포판 | 영향 있음 | 수정 |
 |---|---|---|
@@ -42,7 +43,9 @@ tags: security, linux, ecr, eks
 | Ubuntu 26.10 | `2.3-50ubuntu1` | [`2.3-50ubuntu1.1`](https://ubuntu.com/security/notices/USN-9926-1) |
 | Ubuntu 26.04와 그 이전 | 없음. 26.04의 [버전](https://launchpad.net/ubuntu/+source/anacron)은 `2.3-45ubuntu1` | 필요 없음 |
 
-testing과 그 저장소를 쓰는 파생 배포판도 한때 영향받는 버전을 받았습니다.
+Debian testing(forky)에는 2025년 12월 22일에 `2.3-46`이 [들어갔고](https://tracker.debian.org/pkg/anacron), 2026년 12월 25일에 수정판 `2.3-53.1`이 반영됐습니다. testing 저장소를 쓰는 파생 배포판도 그 사이에 영향받는 버전을 받았을 수 있습니다.
+
+악용 여부에 대한 공개 평가도 있습니다. CISA는 12월 29일 새벽(한국 시각)에 [CVE 기록](https://cveawg.mitre.org/api/cve/CVE-2026-159651)에 악용 `none`, 자동화 `no`, 기술 영향 `total`이라는 평가를 더했고, [KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) 2026.12.28판에는 이 CVE가 없습니다. 그 시점에 공개된 평가일 뿐입니다. 우리 서버에서 쓰였는지는 따로 조사해야 합니다.
 
 **조건도 분명합니다.** [CVE 기록](https://www.cve.org/CVERecord?id=CVE-2026-159651)은 공격 경로를 '로컬'로 분류합니다. 공격자가 이미 그 서버에 파일을 만들 수 있어야 하고, 심은 사람만 아는 내용의 파일이 필요합니다. 인터넷에서 바로 들어오는 구멍은 아닙니다. CVE 기록은 이 패키지가 기본으로 실행되는 곳을 **데스크톱** 배포판이라고 적습니다. 실험에 쓴 Ubuntu 26.10 서버 AMI와 공식 컨테이너 이미지에는 anacron이 들어 있지 않았습니다. 그래도 누군가 따로 설치했을 수 있으니, 짐작하지 말고 찾아야 합니다.
 
@@ -115,7 +118,7 @@ testing과 그 저장소를 쓰는 파생 배포판도 한때 영향받는 버�
 | SSM Inventory | 목록을 올린 적 있는 서버 | 4 / 1 / 1 | 4.8초 | 20~27분(5대) |
 | Inspector SBOM | 지원 OS의 켜진 서버와 이미지(에이전트 없는 서버 포함) | 5 / 2 / 9<br>4회째부터 6 / 2 / 8 | 4분 59초 | 서버는 최대 3시간(추정), 이미지는 18~28초 |
 | Syft | 읽을 수 있는 모든 이미지 | 6 / 1 / 1 | 6.6초 | 바로 |
-| Pod imageID 대조 | 실행 중인 Pod | 5 / 1 / 1 | 0.9초 | SBOM이 있으면 바로 |
+| Pod imageID 대조 | 실행 중인 Pod | 5 / 1 / 1 | 0.9초(SBOM 대조만) | SBOM이 있으면 바로 |
 
 "볼 수 없음"은 영향이 없는 대상까지 센 수입니다. 서버만 보는 방법에는 이미지를, 이미지만 보는 방법에는 서버를 세지 않았습니다. 배포판별 범위로 판정했을 때 **잘못 찾은 것은 없었습니다.** 범위를 하나만 쓰면 달라집니다([5장](#servers)).
 
@@ -123,7 +126,7 @@ testing과 그 저장소를 쓰는 파생 배포판도 한때 영향받는 버�
 
 - **Inventory**: 이 계정은 30분마다 목록을 모읍니다. 서버 5대에 시차를 두고 설치했더니 다음 수집 때 비로소 나타났습니다. 결국 지연은 다음 수집까지 남은 시간입니다. 운이 좋으면 몇 분, 나쁘면 30분쯤입니다.
 - **Inspector의 서버 목록**: 설치하고 약 28분 뒤에 요청한 보고서에도 없었습니다. 서버를 보니 Inspector의 스캐너가 **3시간마다** 실행되도록 설정돼 있었습니다. 스캐너를 직접 한 번 실행하자, 그때 만들어지고 있던 보고서부터 나타났습니다. 최대 3시간은 이 설정으로 추정한 값입니다. [문서](https://docs.aws.amazon.com/inspector/latest/user/scanning-ec2.html)에는 SSM Inventory를 기본 30분마다 평가한다고 적혀 있으니, 내 서버에서는 `systemctl list-timers inspector-vm-scanner.timer`로 확인하세요.
-- **SSM Agent가 없는 서버(S9)**: Inspector가 디스크 스냅샷을 떠서 스캔했습니다. 서버를 켜고 48분 뒤였고, 그래서 SBOM 보고서에 4번째 반복부터 나타났습니다. 이 스캔은 [하이브리드 모드](https://docs.aws.amazon.com/inspector/latest/user/scanning-ec2.html)일 때만 하며, 문서에 적힌 주기는 24시간입니다.
+- **SSM Agent가 없는 서버(S9)**: Inspector가 디스크 스냅샷을 떠서 스캔했습니다. 서버를 켜고 48분 뒤였고, 그래서 SBOM 보고서에 4번째 반복부터 나타났습니다. 이 스캔은 [하이브리드 모드](https://docs.aws.amazon.com/inspector/latest/user/scanning-ec2.html)일 때만 합니다. 문서에 따르면 대상 서버의 정기 스캔은 24시간마다이고, 새로 대상이 된 서버는 매시간 찾아 스캔합니다.
 
 <h2 id="servers">5. 서버의 함정</h2>
 
@@ -208,7 +211,9 @@ ECR을 훑을 때도 **태그가 없는 이미지를 빼면 안 됩니다.** 태
 
 ### 여러 아키텍처를 묶은 이미지: digest가 두 겹
 
-arm64와 amd64를 묶은 이미지(I13)는 태그가 **묶음(index)의 digest**를 가리키고, 그 안에 아키텍처마다 digest가 따로 있습니다. Pod의 `imageID`에는 묶음의 digest가 나왔습니다. Syft가 읽은 실제 이미지의 digest는 달랐습니다. 두 값을 그대로 맞춰 보면 "맞는 SBOM 없음"이 나옵니다. SBOM을 저장할 때 **스캔을 요청한 digest도 함께** 적어 두면 이어집니다.
+arm64와 amd64를 묶은 이미지(I13)는 태그가 **묶음(index)의 digest**를 가리키고, 그 안에 아키텍처마다 digest가 따로 있습니다. Pod의 `imageID`에는 묶음의 digest가 나왔습니다. Syft가 읽은 실제 이미지의 digest는 달랐습니다. 두 값을 그대로 맞춰 보면 "맞는 SBOM 없음"이 나옵니다. SBOM을 저장할 때 **스캔을 요청한 digest와 아키텍처도 함께** 적어 두면 이어집니다.
+
+7장의 `find-package.py`를 쓸 때도 주의하세요. 예시처럼 `--repos`와 `--kube-context`를 함께 주면, 묶음 digest를 쓰는 Pod에는 **묶음 전체의 결과**를 그대로 씁니다. 묶음의 결과는 아키텍처 하나라도 "있음"이면 "있음"입니다. 그래서 한 아키텍처에만 대상 버전이 있으면 다른 아키텍처의 Pod도 "있음"으로 나올 수 있습니다. 이 방식 때문에 있는 것이 "없음"으로 바뀌지는 않습니다. Pod별로 확인하려면 `--repos` 없이 `--kube-context`만 따로 실행하세요. 그러면 Pod가 뜬 노드의 아키텍처를 읽습니다. 이 설명은 코드를 검토한 결과이며, 아키텍처마다 버전이 다른 이미지로 시험하지는 않았습니다.
 
 ### 패키지 기록이 없는 파일
 
@@ -278,7 +283,7 @@ python3 -I find-package.py --name anacron --range '>=2.3-46,<2.3-53.1' \
 남는 틈도 있습니다. 스크립트는 **지금 자격 증명의 계정과 리전 하나만** 봅니다. 계정과 리전이 여럿이면 그만큼 반복해야 합니다. 서버의 "없음"은 **적힌 수집 시각까지만** 맞습니다. 방금 설치된 것까지 보려면 Run Command로 직접 물어야 합니다. 이미지에서 다른 레지스트리의 것은 내려받을 권한이 있어야 읽습니다.
 
 <div class="callout"><strong>확인 문제 2</strong>ECR의 모든 태그를 스캔했고 영향받는 이미지가 없습니다. 실행 중인 Pod도 안전할까요?
-<details><summary>답 보기</summary>모릅니다. Pod가 태그를 빼앗긴 옛 이미지나 다른 레지스트리의 이미지로 돌고 있을 수 있습니다. Pod의 <code>imageID</code>를 모아 그 digest를 스캔하세요.</details></div>
+<details><summary>답 보기</summary>모릅니다. Pod가 태그를 빼앗긴 옛 이미지나 다른 레지스트리의 이미지로 돌고 있을 수 있습니다. Pod의 <code>imageID</code>를 모아 그 digest를 스캔하세요. 여러 아키텍처를 묶은 이미지라면 Pod가 뜬 노드의 아키텍처 이미지를 확인해야 합니다.</details></div>
 
 <h2 id="order">8. 무엇부터 조회할까</h2>
 
@@ -292,7 +297,7 @@ python3 -I find-package.py --name anacron --range '>=2.3-46,<2.3-53.1' \
 
 급한 순서는 **실행 중인 것부터**입니다. 백도어는 실행돼야 작동하니까요. 이 순서는 측정 결과를 보고 제가 정한 것입니다.
 
-1. **실행 중인 Pod.** `imageID`를 모아 Syft로 읽습니다.
+1. **실행 중인 Pod.** `imageID`를 모아 Syft로 읽습니다. 여러 아키텍처를 묶은 이미지는 노드의 아키텍처에 맞는 것을 읽습니다(`syft --platform`).
 2. **켜진 서버.** Run Command로 직접 묻습니다. 방금 설치한 것도 보입니다. **EKS 노드도 여기에 들어갑니다.** Pod의 이미지를 봐도 노드에 설치된 패키지는 보이지 않습니다.
 3. **대답이 없는 서버.** EC2 목록에서 2번으로 답을 얻은 서버를 빼고, 나머지는 Inventory의 마지막 목록을 봅니다. SSM Agent가 없다면 Inspector의 SBOM을 봅니다. 목록에 있으면 "있음", 없으면 "확인 불가"입니다. 꺼진 서버는 **켜기 전에** 표시해 두세요.
 4. **ECR의 나머지 이미지.** 지금은 돌지 않아도 다음 배포에 쓰일 수 있습니다. 태그 없는 이미지까지 봅니다.
@@ -366,7 +371,7 @@ EC2는 t4g.micro 8대와 t4g.small 1대(8장 확인용 t4g.micro 5대는 별도)
 
 <h2 id="refs">10. 참고 자료</h2>
 
-- 사건: [CVE-2026-159651 기록](https://www.cve.org/CVERecord?id=CVE-2026-159651) · [Debian 보안 추적](https://security-tracker.debian.org/tracker/CVE-2026-159651) · [Ubuntu USN-9926-1](https://ubuntu.com/security/notices/USN-9926-1) · [Ubuntu의 anacron 버전 기록](https://launchpad.net/ubuntu/+source/anacron) · [발견 뒤의 과제를 다룬 Matthew Garrett의 글](https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/)
+- 사건: [CVE-2026-159651 기록](https://www.cve.org/CVERecord?id=CVE-2026-159651) · [Debian 보안 추적](https://security-tracker.debian.org/tracker/CVE-2026-159651) · [Ubuntu USN-9926-1](https://ubuntu.com/security/notices/USN-9926-1) · [Ubuntu의 anacron 버전 기록](https://launchpad.net/ubuntu/+source/anacron) · [Debian 패키지 이력](https://tracker.debian.org/pkg/anacron) · [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) · [발견 뒤의 과제를 다룬 Matthew Garrett의 글](https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/)
 - AWS: [Inspector 지원 OS](https://docs.aws.amazon.com/inspector/latest/user/supported.html) · [Inspector SBOM 내보내기](https://docs.aws.amazon.com/inspector/latest/user/sbom-export.html) · [Inspector의 EC2 스캔](https://docs.aws.amazon.com/inspector/latest/user/scanning-ec2.html) · [Systems Manager Inventory](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-inventory.html)
 - 도구: [Syft](https://github.com/anchore/syft) · [dpkg의 버전 비교 규칙](https://manpages.debian.org/trixie/dpkg-dev/deb-version.7.en.html)
 - 원리 문서: [이미지 보안](https://www.atomai.click/kubernetes-docs/ko/security/07-image-security) · [컨테이너 기술](https://www.atomai.click/kubernetes-docs/ko/basics/03-container-technology)

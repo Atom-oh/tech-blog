@@ -7,7 +7,7 @@
   <title>패키지에 없는 자동 실행 서비스의 정체</title>
   <meta name="description" content="설치한 기억이 없는데 재부팅해도 다시 실행되는 서비스가 있습니다. 무해한 자동 실행 항목 12가지를 심은 서버 5대를 여섯 가지 방법으로 점검해, 무엇이 보이고 무엇이 빠지는지와 지우기 전에 할 일을 정리했습니다.">
   <link rel="canonical" href="https://blog.atomai.click/unpackaged-autostart-services/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/unpackaged-autostart-services/#article","mainEntityOfPage":"https://blog.atomai.click/unpackaged-autostart-services/","url":"https://blog.atomai.click/unpackaged-autostart-services/","headline":"패키지에 없는 자동 실행 서비스의 정체","description":"설치한 기억이 없는데 재부팅해도 다시 실행되는 서비스가 있습니다. 무해한 자동 실행 항목 12가지를 심은 서버 5대를 여섯 가지 방법으로 점검해, 무엇이 보이고 무엇이 빠지는지와 지우기 전에 할 일을 정리했습니다.","datePublished":"2026-12-26","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/unpackaged-autostart-services.svg"],"keywords":["security","linux","ec2","eks"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/unpackaged-autostart-services/#article","mainEntityOfPage":"https://blog.atomai.click/unpackaged-autostart-services/","url":"https://blog.atomai.click/unpackaged-autostart-services/","headline":"패키지에 없는 자동 실행 서비스의 정체","description":"설치한 기억이 없는데 재부팅해도 다시 실행되는 서비스가 있습니다. 무해한 자동 실행 항목 12가지를 심은 서버 5대를 여섯 가지 방법으로 점검해, 무엇이 보이고 무엇이 빠지는지와 지우기 전에 할 일을 정리했습니다.","datePublished":"2026-12-26","dateModified":"2026-12-29","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/unpackaged-autostart-services.svg"],"keywords":["security","linux","ec2","eks"]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="패키지에 없는 자동 실행 서비스의 정체">
   <meta property="og:description" content="설치한 기억이 없는데 재부팅해도 다시 실행되는 서비스가 있습니다. 무해한 자동 실행 항목 12가지를 심은 서버 5대를 여섯 가지 방법으로 점검해, 무엇이 보이고 무엇이 빠지는지와 지우기 전에 할 일을 정리했습니다.">
@@ -38,7 +38,7 @@
 <header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>패키지에 없는 자동 실행 서비스의 정체</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/#security">#security</a></li><li><a href="../tags/#linux">#linux</a></li><li><a href="../tags/#ec2">#ec2</a></li><li><a href="../tags/#eks">#eks</a></li></ul></header>
 <div class="prose"><p class="lead">서버에 <code>system-update</code>라는 서비스가 있습니다. 이름은 그럴듯한데 설치한 기억이 없습니다. 백신은 이상이 없다고 합니다. <strong>지워도 될까요?</strong> 답은 "아직 지우지 마세요"입니다. 누가 넣었는지부터 확인해야 합니다. 내가 설치하지 않았는데 재부팅해도 다시 실행되는 프로그램을 찾는 방법을, 정답을 아는 서버로 재 봤습니다. 숫자는 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 설정 파일과 실행 파일의 출처를 둘 다 물어보세요</strong><code>systemctl</code> 목록에는 이름만 나오고, 사용자 서비스와 cron은 아예 나오지 않았습니다. 패키지 검사로 유명한 <code>rpm -Va</code>는 새로 추가된 파일을 말해 주지 않아 12개 중 10개를 놓쳤습니다. 자동 실행 경로의 파일마다 <strong>"어느 패키지가 넣었나"와 "내용이 그대로인가"</strong>를 함께 물으면 12개를 모두 찾았습니다. 다만 <strong>패키지 밖이라고 악성은 아닙니다.</strong> EKS(AWS의 관리형 Kubernetes)용 서버 이미지에서는 노드의 핵심인 <code>kubelet</code>도 패키지 밖이었습니다. 바로 점검하려면 <a href="#check">점검 방법</a>으로, 이미 찾았다면 <a href="#found">지우기 전에 할 일</a>로 가세요.</div>
+<div class="callout warn"><strong>먼저 결론: 설정 파일과 실행 파일의 출처를 둘 다 물어보세요</strong><code>systemctl</code> 목록에는 이름만 나오고, 사용자 서비스와 cron은 아예 나오지 않았습니다. 패키지 검사로 유명한 <code>rpm -Va</code>는 새로 추가된 파일을 말해 주지 않아 12개 중 10개를 놓쳤습니다. 자동 실행 경로의 파일마다 <strong>"어느 패키지가 넣었나"와 "내용이 그대로인가"</strong>를 함께 물으니, 이번 AL2023 실험에서 심은 12가지가 모두 점검 후보로 표시됐습니다. 정상 변경 5가지 중 3가지도 함께 표시됐습니다. <strong>패키지 밖이라고 악성은 아니고, 패키지 소속이라고 안전이 확인된 것도 아닙니다.</strong> EKS(AWS의 관리형 Kubernetes)용 서버 이미지에서는 노드의 핵심인 <code>kubelet</code>도 패키지 밖이었습니다. 바로 점검하려면 <a href="#check">점검 방법</a>으로, 이미 찾았다면 <a href="#found">지우기 전에 할 일</a>로 가세요.</div>
 
 <nav class="toc">
 <p><strong>목차</strong></p>
@@ -108,8 +108,8 @@ S.5....T.    /usr/lib/systemd/system/acpid.service
 <tbody>
 <tr>
 <td>패키지 소속</td>
-<td>패키지가 넣었고 내용도 그대로</td>
-<td>넘어감</td>
+<td>설치된 rpm의 기록과 내용이 일치. <strong>정상이라는 판정은 아님</strong></td>
+<td>우선순위를 낮춤. 침해가 의심되면 믿을 수 있는 이미지나 패키지와 비교하고, 무엇이 언제 실행하는지 확인</td>
 </tr>
 <tr>
 <td>패키지 밖</td>
@@ -129,6 +129,7 @@ S.5....T.    /usr/lib/systemd/system/acpid.service
 </tbody>
 </table>
 <p><code>rpm -Va</code>는 둘째 질문을 모든 패키지에 한꺼번에 하는 명령입니다. 여기에 함정이 있습니다. <strong>기록에 있는 파일만 검사하므로, 기록에 없는 새 파일은 아무 말 없이 지나갑니다.</strong></p>
+<p>"패키지 소속"은 그 서버의 rpm 기록을 기준으로 한 답입니다. 패키지로 설치된 악성 프로그램이나 rpm 기록까지 고친 경우는 걸러지지 않습니다. <code>rpm -V</code>는 내용 지문 말고도 권한, 소유자, 수정 시각 등의 차이를 알리지만, 이 글의 점검 스크립트는 파일 내용을 중심으로 비교하고 <a href="#scope">정해진 자동 실행 경로</a>만 봅니다.</p>
 <h2 id="setup">4. 실험: 정답을 아는 서버 5대</h2>
 
 <p>Amazon Linux 2023(AL2023) 서버 5대에 자동 실행 항목 <strong>12가지</strong>를 똑같이 심었습니다. 악성코드는 쓰지 않았습니다. 심은 스크립트는 <strong>시각과 부팅 번호를 파일에 적기만</strong> 합니다. 오탐을 보려고 관리자가 할 법한 정상 변경 <strong>5가지</strong>도 넣었고, 아무것도 심지 않은 정상 서버를 1대 두었습니다. 정답표와 판정 기준은 <a href="../assets/data/unpackaged-autostart-services/plan.md">심기 전에 고정했습니다</a>.</p>
@@ -234,9 +235,9 @@ S.5....T.    /usr/lib/systemd/system/acpid.service
 <p>반대로 이 방법은 고친 두 가지를 놓쳤습니다. 파일의 <strong>주인이 누구인지만</strong> 묻고 내용은 보지 않으니까요. 두 명령은 서로의 빈틈을 메웁니다. <strong>둘 중 하나만 쓰면 반드시 빠지는 자리가 있습니다.</strong></p>
 <h3>정상 서버와 비교: 폴더 밖은 모른다</h3>
 <p>같은 AMI(서버를 켤 때 쓰는 디스크 이미지)로 켠 정상 서버가 있다면 가장 간단하고 빨랐습니다. 하나를 놓쳤는데, 유닛은 그대로 두고 유닛이 부르는 <strong>실행 파일만 고친 경우</strong>입니다. 비교한 폴더 밖의 파일이었습니다. 유닛이 가리키는 파일까지 목록에 넣어야 합니다.</p>
-<h3>GuardDuty: 조용했지만 실패가 아니다</h3>
+<h3>GuardDuty: 64분 관측에서 경고 없음</h3>
 <p>Runtime Monitoring 에이전트는 심기 전에도, 심고 64분 뒤에도 5대 모두 정상(HEALTHY)이었습니다. 그 시점까지 이 서버들에 대한 경고는 <strong>0건</strong>이었습니다(<a href="../assets/data/unpackaged-autostart-services/measured/findings.txt">조회 결과</a>). 그 뒤는 보지 않았습니다.</p>
-<p><a href="https://docs.aws.amazon.com/guardduty/latest/ug/findings-runtime-monitoring.html">문서</a>를 보면 이유를 짐작할 수 있습니다. 자동 실행과 관련된 두 경고(<code>Persistence:Runtime/SensitiveFileModified</code>, <code>Persistence:Runtime/SuspiciousCommand</code>)는 파일이 바뀌었다고 바로 나오지 않습니다. 문서에 따르면 앞의 것은 파일 변경이 <strong>다른 의심스러운 활동과 이어질 때만</strong>, 뒤의 것은 <strong>관련 활동과 맥락이 평소와 다르거나 의심스러울 때만</strong> 만듭니다. 이 실험의 스크립트는 시각만 적었고 공격 행위를 하지 않았습니다. 그래서 이 결과는 탐지 실패가 아닙니다. 얻을 교훈은 다릅니다. <strong>GuardDuty의 침묵을 "모르는 자동 실행 항목이 없다"로 읽으면 안 됩니다.</strong> 목록을 만드는 일은 따로 해야 합니다.</p>
+<p><a href="https://docs.aws.amazon.com/guardduty/latest/ug/findings-runtime-monitoring.html">문서</a>를 보면 이유를 짐작할 수 있습니다. 자동 실행과 관련된 두 경고(<code>Persistence:Runtime/SensitiveFileModified</code>, <code>Persistence:Runtime/SuspiciousCommand</code>)는 파일이 바뀌었다고 바로 나오지 않습니다. 문서에 따르면 앞의 것은 파일 변경이 <strong>다른 의심스러운 활동과 이어질 때만</strong>, 뒤의 것은 <strong>관련 활동과 맥락이 평소와 다르거나 의심스러울 때만</strong> 만듭니다. 이 실험의 스크립트는 시각만 적었고 공격 행위를 하지 않았습니다. 그래서 이 기록만으로는 경고 조건이 충족됐는지, 실제 공격을 GuardDuty가 얼마나 잘 탐지하는지 판단할 수 없습니다. 얻을 교훈은 분명합니다. <strong>GuardDuty의 침묵을 "모르는 자동 실행 항목이 없다"로 읽으면 안 됩니다.</strong> 목록을 만드는 일은 따로 해야 합니다.</p>
 <div class="callout"><strong>확인 문제 1</strong><code>rpm -Va</code>를 실행했더니 자동 실행과 관련된 줄이 하나도 없습니다. 추가된 서비스가 없다고 말해도 될까요?
 <details><summary>답 보기</summary>안 됩니다. 이 명령은 패키지가 넣은 파일의 변경만 봅니다. 새로 추가된 유닛과 스크립트는 기록에 없어서 출력에도 없습니다.</details></div>
 
@@ -286,7 +287,7 @@ lab-p9.service  [시스템, 부팅 때]
   실행  패키지 소속  /usr/bin/bash  (bash)
   실행  패키지 밖   /opt/lab/lab-p9.sh  2026-12-26T03:55Z
 </code></pre>
-<p>한 항목이 두 칸에 들어갈 수 있어서 칸을 더하면 369보다 큽니다.</p>
+<p>369는 겹치지 않게 센 항목 수입니다. 한 항목에 속한 파일 중 하나는 패키지 밖이고 다른 하나는 내용이 바뀌었으면 두 칸에 모두 셉니다. 그래서 343, 23, 4를 더하면 370입니다.</p>
 <p>두 조각을 나눠 보는 이유가 여기 있습니다. 첫 항목은 <strong>정상 유닛이 바뀐 파일을 부르는</strong> 경우입니다. 유닛만 봤다면 정상입니다. 마지막 항목은 반대로 <strong>패키지 밖 유닛이 패키지의 <code>bash</code>를 부르는</strong> 경우입니다. <code>ExecStart</code>의 첫 단어만 보면 정상 프로그램이지만, 실제로 도는 것은 뒤에 적힌 스크립트입니다.</p>
 <p>종료 코드는 모두 패키지 소속이면 0, 패키지 밖이나 바뀐 것이 있으면 10, 그런 것은 없고 확인 못 한 것만 있으면 30입니다. root가 아닌 계정으로 실행하면 다른 사용자의 홈 폴더를 읽지 못합니다. 그런 곳은 "없음"이 아니라 <strong>"확인 불가"</strong>로 나옵니다. 실험 서버에서는 17개였습니다.</p>
 <p>스크립트 없이 사용자 유닛만 빨리 보려면 이렇게 합니다. 둘째 명령은 linger를 켠 사용자를 보여 줍니다.</p>

@@ -69,19 +69,23 @@ ROWS = [("A", "업데이트만", f"EC2 {nb}대", None, "수정 커널로 바뀌�
          [f"복제본 2개: {'실패 0건' if none_(web) else sec(web['median'])}", f"복제본 1개: {'중단 없음' if none_(single) else sec(single['median'])}"], "ok"),
         ("E", "이미지만 새로 배포", f"{ne}번, 노드 2대씩", None, "수정 커널로 바뀌지 않음", ["중단은 재지 않음"], "no")]
 T2 = "조건별 적용 시간과 중단 시간"
-D2 = " ".join(f"{k} {n}: {'수정 커널로 바뀌기까지 중앙값 ' + sec(s['median']) + ', 범위 ' + rng(s) if s else why}. {', '.join(o)}." for k, n, _, s, why, o, _ in ROWS)
+ready, done = E["first_fixed_node_ready"], E["update_finished"]
+EVENT = {"B": "수정 커널로 바뀌기까지", "D": "마지막 옛 노드 관측까지"}
+MORE = [f"첫 수정 노드 Ready까지 {sec(ready['median'])}", f"업데이트 완료까지 {sec(done['median'])}"]
+D2 = " ".join(f"{k} {n}: {EVENT[k] + ' 중앙값 ' + sec(s['median']) + ', 범위 ' + rng(s) if s else why}. " + (", ".join(MORE) + ". " if k == "D" else "") + f"{', '.join(o)}." for k, n, _, s, why, o, _ in ROWS)
 top = max(r[3]["max"] for r in ROWS if r[3])
-b = [t(28, 40, T2, 21, INK, "bold"), t(28, 66, "막대: 수정된 커널로 바뀌기까지 걸린 시간, 중앙값", 16, MUTED), t(714, 66, "서비스 중단", 16, MUTED)]
+b = [t(28, 40, T2, 21, INK, "bold"), t(28, 66, "막대: B는 수정 커널의 첫 응답, D는 마지막 옛 노드 관측까지(중앙값)", 16, MUTED), t(714, 66, "서비스 중단", 16, MUTED)]
 for i, (k, n, sub, s, why, o, tone) in enumerate(ROWS):
-    y = 84 + i * 82; c = TONE[tone][0]; b += [box(20, y, 924, 74, PANEL, rx=12), t(38, y + 44, k, 22, c, "bold"), t(70, y + 32, n, 17, INK, "bold"), t(70, y + 56, sub, 15.5, MUTED)]
-    if s: w = max(6, 260 * s["median"] / top); b += [box(262, y + 14, w, 22, c, rx=4), t(262 + w + 10, y + 31, sec(s["median"]), 17, c, "bold"), t(262, y + 58, f"범위 {rng(s)}", 15.5, MUTED)]
+    y = 84 + i * 82 + (24 if k == "E" else 0); c, h = TONE[tone][0], 98 if k == "D" else 74; b += [box(20, y, 924, h, PANEL, rx=12), t(38, y + 44, k, 22, c, "bold"), t(70, y + 32, n, 17, INK, "bold"), t(70, y + 56, sub, 15.5, MUTED)]
+    if s: w = max(6, 260 * s["median"] / top); b += [box(262, y + 14, w, 22, c, rx=4), t(262 + w + 10, y + 31, sec(s["median"]), 17, c, "bold"), t(262, y + 58, f"{EVENT[k]} · 범위 {rng(s)}", 15.5, MUTED)]
     else: b += [t(262, y + 43, why, 17, c, "bold")]
+    if k == "D": b += [t(262, y + 82, " · ".join(MORE), 15.5, MUTED)]
     b += lines(714, y, 74, o, 16.5, INK, "start")
-save("running-kernel-times.svg", 960, 84 + 5 * 82 + 12, T2, D2, b)
-b = [t(16, 30, T2, 18, INK, "bold"), t(16, 52, "막대: 수정된 커널로 바뀌기까지, 중앙값", 14, MUTED)]; y = 66
+save("running-kernel-times.svg", 960, 84 + 5 * 82 + 36, T2, D2, b)
+b = [t(16, 30, T2, 18, INK, "bold"), t(16, 52, "막대: B는 첫 응답, D는 옛 노드 관측까지(중앙값)", 14, MUTED)]; y = 66
 for k, n, sub, s, why, o, tone in ROWS:
-    c, h = TONE[tone][0], 134 if s else 104; b += [box(8, y, 344, h, PANEL, rx=12), t(20, y + 29, k, 19, c, "bold"), t(44, y + 28, n, 16.5, INK, "bold"), t(340, y + 28, sub, 14, MUTED, anchor="end")]
-    if s: w = max(6, 200 * s["median"] / top); b += [box(20, y + 42, w, 20, c, rx=4), t(20 + w + 8, y + 58, sec(s["median"]), 16, c, "bold"), t(20, y + 84, f"범위 {rng(s)}", 14.5, MUTED), t(20, y + 114, " · ".join(o) if k == "D" else f"{o[0]} ({o[1]})", 15, INK, "bold")]
+    c, h = TONE[tone][0], (182 if k == "D" else 134) if s else 104; b += [box(8, y, 344, h, PANEL, rx=12), t(20, y + 29, k, 19, c, "bold"), t(44, y + 28, n, 16.5, INK, "bold"), t(340, y + 28, sub, 14, MUTED, anchor="end")]
+    if s: w = max(6, 200 * s["median"] / top); b += [box(20, y + 42, w, 20, c, rx=4), t(20 + w + 8, y + 58, sec(s["median"]), 16, c, "bold"), t(20, y + 84, f"{EVENT[k]} · 범위 {rng(s)}", 13.5, MUTED)] + ([t(20, y + 108 + j * 22, m, 14, MUTED) for j, m in enumerate(MORE)] if k == "D" else []) + [t(20, y + h - 20, " · ".join(o) if k == "D" else f"{o[0]} ({o[1]})", 15, INK, "bold")]
     else: b += [t(20, y + 58, why, 16, c, "bold"), t(20, y + 84, o[0], 15, INK, "bold")]
     y += h + 8
 save("running-kernel-times-mobile.svg", 360, y + 4, T2, D2, b)
