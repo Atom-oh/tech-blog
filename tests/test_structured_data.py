@@ -284,11 +284,12 @@ class GeneratedPagesTest(unittest.TestCase):
         self.assertEqual({u: d for u, d in found.items() if u not in (f"{build.SITE_URL}/", f"{build.SITE_URL}/tags/")},
                          {p["url"]: f'{p["updated"] or p["date"]:%Y-%m-%d}' for p in posts})
 
-    def test_linux_file_read_links_the_20_second_video(self):
+    def test_linux_file_read_links_the_narrated_player_not_the_silent_cut(self):
         [data] = blocks((ROOT / "linux-file-read/index.html").read_text(encoding="utf-8"))
         [video] = data["video"]
-        self.assertEqual(video["duration"], "PT20S")
-        self.assertEqual(video["contentUrl"], f"{build.SITE_URL}/assets/videos/linux-file-read/read.mp4")
+        self.assertEqual(video["duration"], "PT31.2S")
+        self.assertEqual(video["embedUrl"], "https://www.youtube-nocookie.com/embed/6PN53cqGXjQ")
+        self.assertNotIn("contentUrl", video)
 
     def test_standalone_guide_links_its_two_videos(self):
         [data] = blocks((ROOT / "elb-envoy-xds-auth-guide/index.html").read_text(encoding="utf-8"))

@@ -1,59 +1,87 @@
 {
-  "/assets/videos/ai-code-isolation-microvm-nitro/container.mp4": {
-    "uploadDate": "2026-12-21T08:27:27+09:00",
-    "duration": "PT28.6S"
-  },
-  "/assets/videos/ai-code-isolation-microvm-nitro/microvm.mp4": {
-    "uploadDate": "2026-12-21T08:27:27+09:00",
-    "duration": "PT43.4S"
-  },
-  "/assets/videos/ai-code-isolation-microvm-nitro/nitro.mp4": {
-    "uploadDate": "2026-12-21T08:27:27+09:00",
-    "duration": "PT51.3S"
-  },
-  "/assets/videos/aurora-mysql-failover/automatic-failover.mp4": {
-    "uploadDate": "2026-10-23T05:11:31Z",
-    "duration": "PT50S"
-  },
-  "/assets/videos/aurora-mysql-failover/manual-failover.mp4": {
-    "uploadDate": "2026-10-23T05:11:31Z",
-    "duration": "PT50S"
-  },
-  "/assets/videos/aws-post-quantum-tls-alb/negotiate.mp4": {
-    "uploadDate": "2026-12-22T15:31:53+09:00",
-    "duration": "PT24.3S"
-  },
-  "/assets/videos/linux-file-read/read.mp4": {
-    "uploadDate": "2026-12-19T09:09:25+09:00",
-    "duration": "PT20S"
-  },
   "https://youtu.be/0vMWAzCP2pU": {
     "uploadDate": "2026-12-16T10:52:11Z",
     "duration": "PT1M31.2S"
+  },
+  "https://youtu.be/1Lve_jJHJ3Y": {
+    "uploadDate": "2026-12-28T14:02:25Z",
+    "duration": "PT2M27.7S"
+  },
+  "https://youtu.be/5EG3mLinclw": {
+    "uploadDate": "2026-12-28T14:02:30Z",
+    "duration": "PT3M38.2S"
+  },
+  "https://youtu.be/5gvneA9s9Bo": {
+    "uploadDate": "2026-12-22T15:31:53+09:00",
+    "duration": "PT41.5S"
+  },
+  "https://youtu.be/6PN53cqGXjQ": {
+    "uploadDate": "2026-12-19T09:09:25+09:00",
+    "duration": "PT31.2S"
+  },
+  "https://youtu.be/8ASYIoN7J38": {
+    "uploadDate": "2026-10-23T05:11:31Z",
+    "duration": "PT1M1S"
+  },
+  "https://youtu.be/GACEIrWR5QU": {
+    "uploadDate": "2026-12-28T10:53:24Z",
+    "duration": "PT41.5S"
   },
   "https://youtu.be/GyeJQlVIjCg": {
     "uploadDate": "2026-12-16T13:16:03Z",
     "duration": "PT9M1.4S"
   },
+  "https://youtu.be/Ih5l6c_nhx8": {
+    "uploadDate": "2026-12-28T14:02:17Z",
+    "duration": "PT4M5.5S"
+  },
   "https://youtu.be/JIw4dbPuX8I": {
     "uploadDate": "2026-12-16T13:16:03Z",
     "duration": "PT9M17.8S"
+  },
+  "https://youtu.be/JgXX503f4p4": {
+    "uploadDate": "2026-12-21T08:27:27+09:00",
+    "duration": "PT1M12.3S"
   },
   "https://youtu.be/Ks0TFQxo-z8": {
     "uploadDate": "2026-12-16T10:52:11Z",
     "duration": "PT1M22.7S"
   },
+  "https://youtu.be/PyHw9GBBXzw": {
+    "uploadDate": "2026-12-28T14:02:01Z",
+    "duration": "PT3M9.5S"
+  },
   "https://youtu.be/QUdw9nsptYA": {
     "uploadDate": "2026-12-16T10:52:11Z",
     "duration": "PT1M25.5S"
+  },
+  "https://youtu.be/R_ucUIi28Ag": {
+    "uploadDate": "2026-12-21T08:27:27+09:00",
+    "duration": "PT1M8.1S"
   },
   "https://youtu.be/RzxNktF09_o": {
     "uploadDate": "2026-12-16T13:16:03Z",
     "duration": "PT9M20.8S"
   },
+  "https://youtu.be/Tj5ZAI9z25c": {
+    "uploadDate": "2026-12-28T14:01:58Z",
+    "duration": "PT2M52.5S"
+  },
+  "https://youtu.be/UKaqy15Bsmc": {
+    "uploadDate": "2026-12-28T14:02:22Z",
+    "duration": "PT4M8.4S"
+  },
   "https://youtu.be/XhajOBo1tP0": {
     "uploadDate": "2026-12-16T13:16:03Z",
     "duration": "PT9M20.8S"
+  },
+  "https://youtu.be/Yjffj8HQb_M": {
+    "uploadDate": "2026-12-28T14:02:09Z",
+    "duration": "PT3M2.4S"
+  },
+  "https://youtu.be/Yoqo4H1t3eo": {
+    "uploadDate": "2026-12-28T10:53:21Z",
+    "duration": "PT56.1S"
   },
   "https://youtu.be/Z8FvQlYctjw": {
     "uploadDate": "2026-12-16T10:52:11Z",
@@ -71,6 +99,14 @@
     "uploadDate": "2026-12-16T13:16:03Z",
     "duration": "PT9M21.2S"
   },
+  "https://youtu.be/bb3K3OgaFAI": {
+    "uploadDate": "2026-12-28T10:53:15Z",
+    "duration": "PT44.3S"
+  },
+  "https://youtu.be/cYXXW7T6Wtc": {
+    "uploadDate": "2026-12-28T10:53:18Z",
+    "duration": "PT41.5S"
+  },
   "https://youtu.be/eact_zqB1B4": {
     "uploadDate": "2026-12-16T13:16:03Z",
     "duration": "PT9M21S"
@@ -78,6 +114,10 @@
   "https://youtu.be/fpE7mv38OL0": {
     "uploadDate": "2026-12-16T13:16:03Z",
     "duration": "PT9M20.8S"
+  },
+  "https://youtu.be/iCUz3EN8v2c": {
+    "uploadDate": "2026-10-23T05:11:31Z",
+    "duration": "PT55.5S"
   },
   "https://youtu.be/k_4z5H2QX9E": {
     "uploadDate": "2026-12-16T13:16:03Z",
@@ -110,5 +150,17 @@
   "https://youtu.be/yjVtdmg8ols": {
     "uploadDate": "2026-12-16T13:16:03Z",
     "duration": "PT9M20.7S"
+  },
+  "https://youtu.be/yjvTYRCDRqk": {
+    "uploadDate": "2026-12-21T08:27:27+09:00",
+    "duration": "PT1M21.4S"
+  },
+  "https://youtu.be/zNDo6r-85VE": {
+    "uploadDate": "2026-12-28T14:02:05Z",
+    "duration": "PT3M15.4S"
+  },
+  "https://youtu.be/zg5kcXJKkSA": {
+    "uploadDate": "2026-12-28T14:02:13Z",
+    "duration": "PT3M11.6S"
   }
 }

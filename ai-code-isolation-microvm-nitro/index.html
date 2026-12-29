@@ -7,7 +7,7 @@
   <title>AI가 만든 코드는 어디서 돌려야 할까: 컨테이너, Lambda MicroVMs, Nitro Sandboxes 실측</title>
   <meta name="description" content="AI 에이전트가 만든 코드를 실행할 격리 경계를 고르기 위해, 컨테이너와 Lambda MicroVMs, EKS의 Nitro Sandboxes를 같은 탐침 앱으로 띄워 커널, 시작 시간, 멈춤과 재개, 성능 오버헤드, attestation을 실측했습니다.">
   <link rel="canonical" href="https://blog.atomai.click/ai-code-isolation-microvm-nitro/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/ai-code-isolation-microvm-nitro/#article","mainEntityOfPage":"https://blog.atomai.click/ai-code-isolation-microvm-nitro/","url":"https://blog.atomai.click/ai-code-isolation-microvm-nitro/","headline":"AI가 만든 코드는 어디서 돌려야 할까: 컨테이너, Lambda MicroVMs, Nitro Sandboxes 실측","description":"AI 에이전트가 만든 코드를 실행할 격리 경계를 고르기 위해, 컨테이너와 Lambda MicroVMs, EKS의 Nitro Sandboxes를 같은 탐침 앱으로 띄워 커널, 시작 시간, 멈춤과 재개, 성능 오버헤드, attestation을 실측했습니다.","datePublished":"2026-12-20","dateModified":"2026-12-29","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/ai-code-isolation-microvm-nitro.svg","https://blog.atomai.click/assets/videos/ai-code-isolation-microvm-nitro/container.jpg","https://blog.atomai.click/assets/videos/ai-code-isolation-microvm-nitro/microvm.jpg","https://blog.atomai.click/assets/videos/ai-code-isolation-microvm-nitro/nitro.jpg"],"keywords":["lambda","eks","security","isolation"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/ai-code-isolation-microvm-nitro/#video-1","name":"컨테이너 기준선과 세 경계 비교 터미널 녹화","description":"컨테이너 기준선과 비교표 · 29초 · 소리 없음","thumbnailUrl":["https://blog.atomai.click/assets/videos/ai-code-isolation-microvm-nitro/container.jpg"],"uploadDate":"2026-12-21T08:27:27+09:00","duration":"PT28.6S","contentUrl":"https://blog.atomai.click/assets/videos/ai-code-isolation-microvm-nitro/container.mp4","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/ai-code-isolation-microvm-nitro/#video-2","name":"Lambda MicroVMs 실행, 멈춤, 재개 터미널 녹화","description":"Lambda MicroVMs 실행 → 멈춤 → 재개 · 43초 · 소리 없음","thumbnailUrl":["https://blog.atomai.click/assets/videos/ai-code-isolation-microvm-nitro/microvm.jpg"],"uploadDate":"2026-12-21T08:27:27+09:00","duration":"PT43.4S","contentUrl":"https://blog.atomai.click/assets/videos/ai-code-isolation-microvm-nitro/microvm.mp4","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/ai-code-isolation-microvm-nitro/#video-3","name":"EKS Nitro Sandboxes 일반 Pod와 샌드박스 Pod 비교 터미널 녹화","description":"EKS Nitro Sandboxes: 같은 노드, 다른 커널 · 51초 · 소리 없음","thumbnailUrl":["https://blog.atomai.click/assets/videos/ai-code-isolation-microvm-nitro/nitro.jpg"],"uploadDate":"2026-12-21T08:27:27+09:00","duration":"PT51.3S","contentUrl":"https://blog.atomai.click/assets/videos/ai-code-isolation-microvm-nitro/nitro.mp4","inLanguage":"ko"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/ai-code-isolation-microvm-nitro/#article","mainEntityOfPage":"https://blog.atomai.click/ai-code-isolation-microvm-nitro/","url":"https://blog.atomai.click/ai-code-isolation-microvm-nitro/","headline":"AI가 만든 코드는 어디서 돌려야 할까: 컨테이너, Lambda MicroVMs, Nitro Sandboxes 실측","description":"AI 에이전트가 만든 코드를 실행할 격리 경계를 고르기 위해, 컨테이너와 Lambda MicroVMs, EKS의 Nitro Sandboxes를 같은 탐침 앱으로 띄워 커널, 시작 시간, 멈춤과 재개, 성능 오버헤드, attestation을 실측했습니다.","datePublished":"2026-12-20","dateModified":"2026-12-29","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/ai-code-isolation-microvm-nitro.svg","https://blog.atomai.click/assets/videos/ai-code-isolation-microvm-nitro/container.jpg","https://blog.atomai.click/assets/videos/ai-code-isolation-microvm-nitro/microvm.jpg","https://blog.atomai.click/assets/videos/ai-code-isolation-microvm-nitro/nitro.jpg"],"keywords":["lambda","eks","security","isolation"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/ai-code-isolation-microvm-nitro/#video-1","name":"AI 코드 격리: 컨테이너의 호스트 커널 공유 확인","description":"컨테이너 기준선과 비교표 · 1분 8초 · 한국어 해설","thumbnailUrl":["https://blog.atomai.click/assets/videos/ai-code-isolation-microvm-nitro/container.jpg"],"uploadDate":"2026-12-21T08:27:27+09:00","duration":"PT1M8.1S","embedUrl":"https://www.youtube-nocookie.com/embed/R_ucUIi28Ag","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/ai-code-isolation-microvm-nitro/#video-2","name":"AI 코드 격리: Lambda MicroVM의 실행과 suspend·resume","description":"Lambda MicroVMs 실행 → 멈춤 → 재개 · 1분 12초 · 한국어 해설","thumbnailUrl":["https://blog.atomai.click/assets/videos/ai-code-isolation-microvm-nitro/microvm.jpg"],"uploadDate":"2026-12-21T08:27:27+09:00","duration":"PT1M12.3S","embedUrl":"https://www.youtube-nocookie.com/embed/JgXX503f4p4","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/ai-code-isolation-microvm-nitro/#video-3","name":"AI 코드 격리: EKS Nitro Sandbox의 게스트 커널과 attestation","description":"EKS Nitro Sandboxes: 같은 노드, 다른 커널 · 1분 21초 · 한국어 해설","thumbnailUrl":["https://blog.atomai.click/assets/videos/ai-code-isolation-microvm-nitro/nitro.jpg"],"uploadDate":"2026-12-21T08:27:27+09:00","duration":"PT1M21.4S","embedUrl":"https://www.youtube-nocookie.com/embed/yjvTYRCDRqk","inLanguage":"ko"}]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="AI가 만든 코드는 어디서 돌려야 할까: 컨테이너, Lambda MicroVMs, Nitro Sandboxes 실측">
   <meta property="og:description" content="AI 에이전트가 만든 코드를 실행할 격리 경계를 고르기 위해, 컨테이너와 Lambda MicroVMs, EKS의 Nitro Sandboxes를 같은 탐침 앱으로 띄워 커널, 시작 시간, 멈춤과 재개, 성능 오버헤드, attestation을 실측했습니다.">
@@ -123,11 +123,8 @@ $ curl -s localhost:18080/ | jq &quot;{uname_r, boot_id, uptime_s}&quot;
 <p><code>docker run</code>부터 첫 HTTP 200까지는 10번 중앙값 0.44초(0.35~0.68초)였습니다. 컨테이너에도 멈췄다 이어 가는 기능이 있습니다. <code>docker pause</code>는 프로세스를 얼려 두고, 그동안 요청은 시간 초과로 끝납니다. <code>docker unpause</code>부터 첫 응답까지는 5번 중 4번이 0.03~0.04초, 한 번이 0.78초였습니다. 카운터는 3, 프로세스 ID는 1 그대로였습니다. 다만 얼려 둔 동안에도 메모리는 호스트에 그대로 남아 있습니다. <code>docker stop</code>과 <code>docker start</code>로 다시 띄우면 2.31초가 걸렸고 메모리의 카운터는 0으로 돌아갔습니다. 파일 세 줄은 컨테이너의 쓰기 계층에 남아 있었습니다.</p>
 <p><link rel="stylesheet" href="../assets/lesson-player.css"></p>
 <figure class="video" id="video-container">
-<video controls playsinline preload="none" muted poster="../assets/videos/ai-code-isolation-microvm-nitro/container.jpg" aria-label="컨테이너 기준선과 세 경계 비교 터미널 녹화">
-<source src="../assets/videos/ai-code-isolation-microvm-nitro/container.mp4" type="video/mp4">
-<a href="../assets/videos/ai-code-isolation-microvm-nitro/container.mp4">영상 열기</a>
-</video>
-<figcaption><strong>컨테이너 기준선과 비교표 · 29초 · 소리 없음</strong><span><a href="../assets/videos/ai-code-isolation-microvm-nitro/container.mp4">영상 열기</a> · <a href="../assets/data/ai-code-isolation-microvm-nitro/terminal/container.txt">터미널 출력</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/R_ucUIi28Ag?playsinline=1" title="AI 코드 격리: 컨테이너의 호스트 커널 공유 확인" data-poster="../assets/videos/ai-code-isolation-microvm-nitro/container.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>컨테이너 기준선과 비교표 · 1분 8초 · 한국어 해설</strong><span><a href="https://youtu.be/R_ucUIi28Ag">YouTube에서 보기</a> · <a href="../assets/data/ai-code-isolation-microvm-nitro/terminal/container.txt">터미널 출력</a></span></figcaption>
 </figure>
 
 <h2 id="microvm">3. Lambda MicroVMs: 스냅샷에서 시작하고 멈춘 자리에서 이어 간다</h2>
@@ -283,11 +280,8 @@ $ H https://$EP/ | jq &quot;{counter, file, pid, boot_id}&quot;
 <p>개발자 가이드는 <a href="https://docs.aws.amazon.com/lambda/latest/dg/microvms-launching.html"><code>/run</code> 훅이 200을 돌려준 뒤에 외부 요청이 들어온다</a>고 안내합니다. 그런데 이번 측정에서는 13대 중 2대의 첫 HTTP 200에 <code>run_token</code>이 null이었고 <code>/run</code> 훅 기록도 없었습니다. 두 대 모두 약 0.08초 뒤에 훅이 기록됐고, 이후 응답에는 값이 있었습니다. 원인은 확인하지 못했습니다. 앱은 <code>/run</code> 훅이 끝났는지 직접 확인하고, 끝나기 전의 요청은 거절하거나 그 값을 첫 요청에서 만드는 편이 안전합니다.</p>
 <p>개발자 가이드는 OpenSSL을 쓰는 앱이라면 스냅샷에 맞게 패치된 OpenSSL이 든 <code>al2023-minimal</code> 기본 이미지를 쓰라고 안내합니다. 멈추기 전에 열어 둔 연결과 임시 자격 증명도 재개 시점에는 끊기거나 만료됐을 수 있으니, <code>/resume</code> 훅에서 다시 여는 편이 안전합니다.</p>
 <figure class="video" id="video-microvm">
-<video controls playsinline preload="none" muted poster="../assets/videos/ai-code-isolation-microvm-nitro/microvm.jpg" aria-label="Lambda MicroVMs 실행, 멈춤, 재개 터미널 녹화">
-<source src="../assets/videos/ai-code-isolation-microvm-nitro/microvm.mp4" type="video/mp4">
-<a href="../assets/videos/ai-code-isolation-microvm-nitro/microvm.mp4">영상 열기</a>
-</video>
-<figcaption><strong>Lambda MicroVMs 실행 → 멈춤 → 재개 · 43초 · 소리 없음</strong><span><a href="../assets/videos/ai-code-isolation-microvm-nitro/microvm.mp4">영상 열기</a> · <a href="../assets/data/ai-code-isolation-microvm-nitro/terminal/microvm.txt">터미널 출력</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/JgXX503f4p4?playsinline=1" title="AI 코드 격리: Lambda MicroVM의 실행과 suspend·resume" data-poster="../assets/videos/ai-code-isolation-microvm-nitro/microvm.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>Lambda MicroVMs 실행 → 멈춤 → 재개 · 1분 12초 · 한국어 해설</strong><span><a href="https://youtu.be/JgXX503f4p4">YouTube에서 보기</a> · <a href="../assets/data/ai-code-isolation-microvm-nitro/terminal/microvm.txt">터미널 출력</a></span></figcaption>
 </figure>
 
 <h3 id="microvm-cost">요금은 어떻게 붙나</h3>
@@ -496,11 +490,8 @@ Mem:            2156          84        1561           3         510        2039
 </code></pre>
 <p>2 GiB 제한을 준 샌드박스 Pod의 게스트에는 CPU 1개와 메모리 2,156 MiB가 보였습니다. 일반 Pod는 노드 전체(CPU 4개, 15,672 MiB)를 보면서 cgroup으로 2 GiB에 묶입니다. 스케줄러는 샌드박스 Pod 하나에 메모리 256 MiB(confidential은 512 MiB)를 더 잡으므로, 작은 Pod를 많이 띄울수록 이 오버헤드의 비중이 커집니다. 256 MiB 제한을 준 탐침 Pod의 게스트는 약 401 MiB를 보였습니다.</p>
 <figure class="video" id="video-nitro">
-<video controls playsinline preload="none" muted poster="../assets/videos/ai-code-isolation-microvm-nitro/nitro.jpg" aria-label="EKS Nitro Sandboxes 일반 Pod와 샌드박스 Pod 비교 터미널 녹화">
-<source src="../assets/videos/ai-code-isolation-microvm-nitro/nitro.mp4" type="video/mp4">
-<a href="../assets/videos/ai-code-isolation-microvm-nitro/nitro.mp4">영상 열기</a>
-</video>
-<figcaption><strong>EKS Nitro Sandboxes: 같은 노드, 다른 커널 · 51초 · 소리 없음</strong><span><a href="../assets/videos/ai-code-isolation-microvm-nitro/nitro.mp4">영상 열기</a> · <a href="../assets/data/ai-code-isolation-microvm-nitro/terminal/nitro.txt">터미널 출력</a></span></figcaption>
+<iframe src="https://www.youtube-nocookie.com/embed/yjvTYRCDRqk?playsinline=1" title="AI 코드 격리: EKS Nitro Sandbox의 게스트 커널과 attestation" data-poster="../assets/videos/ai-code-isolation-microvm-nitro/nitro.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><strong>EKS Nitro Sandboxes: 같은 노드, 다른 커널 · 1분 21초 · 한국어 해설</strong><span><a href="https://youtu.be/yjvTYRCDRqk">YouTube에서 보기</a> · <a href="../assets/data/ai-code-isolation-microvm-nitro/terminal/nitro.txt">터미널 출력</a></span></figcaption>
 </figure>
 
 <h2 id="attest">5. Nitro Sandboxes의 attestation: 검증된 Pod에만 키를 연다</h2>
@@ -770,12 +761,6 @@ PCR17 matches expected: True
   addEventListener('storage', function (e) { if (e.key === 'color-scheme') apply(e.newValue); });
 })();
 </script>
-<script>
-document.querySelectorAll('video').forEach(function (v) {
-  v.addEventListener('play', function () {
-    document.querySelectorAll('video').forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
-  });
-});
-</script>
+
 </body>
 </html>

@@ -7,7 +7,7 @@
   <title>EKS Hybrid Nodes를 직접 돌려 봤습니다: gateway를 아껴 써야 하는 이유부터 SNAT 없는 연결, PrivateLink, 링크 단절까지</title>
   <meta name="description" content="온프렘을 시뮬레이션한 클러스터에서 Hybrid Nodes gateway, bursting, GPU 추론, ALB, Pod IP 가시성, PrivateLink, CoreDNS 단절을 실측한 기록">
   <link rel="canonical" href="https://blog.atomai.click/eks-hybrid-nodes-demos/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/eks-hybrid-nodes-demos/#article","mainEntityOfPage":"https://blog.atomai.click/eks-hybrid-nodes-demos/","url":"https://blog.atomai.click/eks-hybrid-nodes-demos/","headline":"EKS Hybrid Nodes를 직접 돌려 봤습니다: gateway를 아껴 써야 하는 이유부터 SNAT 없는 연결, PrivateLink, 링크 단절까지","description":"온프렘을 시뮬레이션한 클러스터에서 Hybrid Nodes gateway, bursting, GPU 추론, ALB, Pod IP 가시성, PrivateLink, CoreDNS 단절을 실측한 기록","datePublished":"2026-10-19","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/eks-hybrid-nodes-demos.svg","https://blog.atomai.click/assets/videos/eks-hybrid-nodes-demos/practice.jpg"],"keywords":["eks","hybrid-nodes","cilium","networking"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-hybrid-nodes-demos/#video-1","name":"EKS Hybrid Nodes의 링크 단절과 CoreDNS 배치, PrivateLink 연결 | 실습","description":"실습편 · 9분 18초. 장면: 사라진 주소록 · 실험 환경 읽기 · 첫 번째 실측 · 가까운 주소록 찾기 · 절반만 성공한 이유 · 배치와 전달 고치기 · 사설 주소의 함정 · 사설 연결 기록 읽기 · 결과 해석과 연습","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-hybrid-nodes-demos/practice.jpg"],"uploadDate":"2026-12-16T13:16:03Z","duration":"PT9M17.8S","embedUrl":"https://www.youtube-nocookie.com/embed/JIw4dbPuX8I","inLanguage":"ko"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://blog.atomai.click/eks-hybrid-nodes-demos/#article","mainEntityOfPage":"https://blog.atomai.click/eks-hybrid-nodes-demos/","url":"https://blog.atomai.click/eks-hybrid-nodes-demos/","headline":"EKS Hybrid Nodes를 직접 돌려 봤습니다: gateway를 아껴 써야 하는 이유부터 SNAT 없는 연결, PrivateLink, 링크 단절까지","description":"온프렘을 시뮬레이션한 클러스터에서 Hybrid Nodes gateway, bursting, GPU 추론, ALB, Pod IP 가시성, PrivateLink, CoreDNS 단절을 실측한 기록","datePublished":"2026-10-19","author":[{"@type":"Person","name":"Atom","url":"https://blog.atomai.click/"}],"inLanguage":"ko","isPartOf":{"@type":"Blog","name":"Atom 기술 블로그","url":"https://blog.atomai.click/"},"image":["https://blog.atomai.click/assets/covers/eks-hybrid-nodes-demos.svg","https://blog.atomai.click/assets/videos/eks-hybrid-nodes-demos/practice.jpg","https://blog.atomai.click/assets/videos/eks-hybrid-nodes-demos/v1-gateway-failover.jpg","https://blog.atomai.click/assets/videos/eks-hybrid-nodes-demos/v2-bursting.jpg","https://blog.atomai.click/assets/videos/eks-hybrid-nodes-demos/v4-gpu.jpg","https://blog.atomai.click/assets/videos/eks-hybrid-nodes-demos/v3-alb-reverse.jpg","https://blog.atomai.click/assets/videos/eks-hybrid-nodes-demos/v5-connectivity.jpg"],"keywords":["eks","hybrid-nodes","cilium","networking"],"video":[{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-hybrid-nodes-demos/#video-1","name":"EKS Hybrid Nodes의 링크 단절과 CoreDNS 배치, PrivateLink 연결 | 실습","description":"실습편 · 9분 18초. 장면: 사라진 주소록 · 실험 환경 읽기 · 첫 번째 실측 · 가까운 주소록 찾기 · 절반만 성공한 이유 · 배치와 전달 고치기 · 사설 주소의 함정 · 사설 연결 기록 읽기 · 결과 해석과 연습","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-hybrid-nodes-demos/practice.jpg"],"uploadDate":"2026-12-16T13:16:03Z","duration":"PT9M17.8S","embedUrl":"https://www.youtube-nocookie.com/embed/JIw4dbPuX8I","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-hybrid-nodes-demos/#video-2","name":"EKS Hybrid Nodes gateway의 리더 전환과 요청 실패 측정","description":"데모 1 녹화 영상 (3분 12초, 한국어 해설, 실제 터미널 녹화 포함)","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-hybrid-nodes-demos/v1-gateway-failover.jpg"],"uploadDate":"2026-12-28T14:02:13Z","duration":"PT3M11.6S","embedUrl":"https://www.youtube-nocookie.com/embed/zg5kcXJKkSA","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-hybrid-nodes-demos/#video-3","name":"EKS Hybrid Nodes의 EC2 확장과 pod-deletion-cost 기반 축소","description":"데모 2 녹화 영상 (4분 5초, 한국어 해설, 실제 터미널 녹화 포함)","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-hybrid-nodes-demos/v2-bursting.jpg"],"uploadDate":"2026-12-28T14:02:17Z","duration":"PT4M5.5S","embedUrl":"https://www.youtube-nocookie.com/embed/Ih5l6c_nhx8","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-hybrid-nodes-demos/#video-4","name":"EKS Hybrid Nodes의 GPU 추론 Pod와 클라우드 호출","description":"데모 3 녹화 영상 (2분 28초, 한국어 해설, 실제 터미널 녹화 포함)","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-hybrid-nodes-demos/v4-gpu.jpg"],"uploadDate":"2026-12-28T14:02:25Z","duration":"PT2M27.7S","embedUrl":"https://www.youtube-nocookie.com/embed/1Lve_jJHJ3Y","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-hybrid-nodes-demos/#video-5","name":"EKS Hybrid Nodes의 ALB ip 타깃 갱신과 온프렘 역방향 경로","description":"ALB 데모 녹화 영상 (4분 8초, 한국어 해설, 실제 터미널 녹화 포함)","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-hybrid-nodes-demos/v3-alb-reverse.jpg"],"uploadDate":"2026-12-28T14:02:22Z","duration":"PT4M8.4S","embedUrl":"https://www.youtube-nocookie.com/embed/UKaqy15Bsmc","inLanguage":"ko"},{"@type":"VideoObject","@id":"https://blog.atomai.click/eks-hybrid-nodes-demos/#video-6","name":"EKS Hybrid Nodes의 SNAT 없는 Pod 연결과 PrivateLink 호출","description":"데모 5 녹화 영상 (3분 38초, 한국어 해설, 실제 터미널 녹화 포함)","thumbnailUrl":["https://blog.atomai.click/assets/videos/eks-hybrid-nodes-demos/v5-connectivity.jpg"],"uploadDate":"2026-12-28T14:02:30Z","duration":"PT3M38.2S","embedUrl":"https://www.youtube-nocookie.com/embed/5EG3mLinclw","inLanguage":"ko"}]}</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="EKS Hybrid Nodes를 직접 돌려 봤습니다: gateway를 아껴 써야 하는 이유부터 SNAT 없는 연결, PrivateLink, 링크 단절까지">
   <meta property="og:description" content="온프렘을 시뮬레이션한 클러스터에서 Hybrid Nodes gateway, bursting, GPU 추론, ALB, Pod IP 가시성, PrivateLink, CoreDNS 단절을 실측한 기록">
@@ -118,7 +118,10 @@
 <p>데모 1~4는 <strong>VXLAN 오버레이 + Hybrid Nodes gateway</strong> 위에서 돌렸습니다. gateway는 온프렘 네트워크에 Pod CIDR을 광고할 수 없을 때, 클라우드에서 hybrid Pod로 가는 경로를 대신 만들어 주는 구성 요소입니다. 데모 5와 DNS 단절 시험은 같은 클러스터를 <strong>native routing(VXLAN 없음, masquerade 끔)</strong>으로 바꾼 뒤 돌렸습니다. 두 모드의 차이는 7절에서 설명합니다.</p>
 <h2 id="demo1">2. 데모 1: Hybrid Nodes gateway 리더 전환, 그리고 권하지 않는 이유</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v1-gateway-failover.mp4" poster="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v1-gateway-failover.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 1 녹화 영상 (2분 58초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/zg5kcXJKkSA?playsinline=1" title="EKS Hybrid Nodes gateway의 리더 전환과 요청 실패 측정" data-poster="../assets/videos/eks-hybrid-nodes-demos/v1-gateway-failover.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 1 녹화 영상 (3분 12초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/zg5kcXJKkSA">YouTube에서 보기</a></figcaption>
+</figure>
 
 <p>이 환경에서는 Hybrid Nodes gateway를 클라우드 VPC 안의 노드 2대에서 실행했습니다. 그중 리더 하나가 VPC route table의 <code>172.17.0.0/16</code>(remote pod network) 경로를 자신의 ENI로 변경합니다. 클라우드에서 hybrid Pod로 가는 트래픽은 이 리더를 지나 VXLAN으로 온프렘 노드에 전달됩니다. 리더가 사라지면 Lease를 넘겨받은 다른 gateway가 경로를 자기 ENI로 바꿉니다. gateway와 온프렘 노드 사이 구간은 VXLAN으로 감싸지므로, 그 구간의 방화벽에는 바깥 헤더의 gateway와 노드 IP만 보입니다.</p>
 <p>클라우드 Pod에서 hybrid Pod를 1초에 한 번 호출하는 동안 리더 Pod를 삭제하는 방식으로 시험했습니다.</p>
@@ -152,7 +155,10 @@
 <p>gateway를 꼭 써야 한다면 최소한 다음 조건을 갖춰야 합니다. 클라이언트와 서비스의 재시도와 타임아웃, gateway 노드의 다중 AZ 배치와 PodDisruptionBudget, 노드 교체 작업의 사전 공지와 트래픽이 적은 시간대 실행, 리더 전환과 경로 변경 시각의 모니터링이 필요합니다. 가능하다면 Pod CIDR을 BGP로 광고해 gateway 없이 통신하는 구성을 먼저 검토하는 편을 권합니다.</p>
 <h2 id="demo2">3. 데모 2: 클라우드로 넘칠 때와 줄일 때 (bursting과 pod-deletion-cost)</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v2-bursting.mp4" poster="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v2-bursting.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 2 녹화 영상 (3분 36초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/Ih5l6c_nhx8?playsinline=1" title="EKS Hybrid Nodes의 EC2 확장과 pod-deletion-cost 기반 축소" data-poster="../assets/videos/eks-hybrid-nodes-demos/v2-bursting.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 2 녹화 영상 (4분 5초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/Ih5l6c_nhx8">YouTube에서 보기</a></figcaption>
+</figure>
 
 <p>온프렘 용량이 차면 Karpenter로 EC2 burst 노드를 띄우고, 부하가 줄면 Pod를 다시 온프렘에만 남기려는 요구가 많습니다. 용량이 부족할 때 클라우드로 확장하는 과정은 쉽습니다. 부하가 줄었을 때 축소하는 과정이 더 까다롭습니다. ReplicaSet은 스케일 인할 때 노드에 배치되지 않았거나, Running이 아니거나, Ready가 아닌 Pod를 먼저 지웁니다. 모두 Running이고 Ready라면 <code>controller.kubernetes.io/pod-deletion-cost</code>가 낮은 Pod부터 지우고, 값이 같으면 같은 노드에 복제본이 많은 Pod, Ready가 된 지 얼마 안 된 Pod 순으로 비교합니다. Ready 경과 시간은 2배 단위 구간으로 묶어 비교하고 같은 구간이면 UID로 정하며, 재시작 횟수와 생성 시각은 Ready 시각이 똑같을 때만 봅니다(<a href="https://github.com/kubernetes/kubernetes/blob/v1.36.0/pkg/controller/controller_utils.go">Kubernetes 1.36 <code>ActivePodsWithRanks</code></a>). 위치는 보지 않으므로 온프렘 Pod가 먼저 지워질 수 있습니다.</p>
 <p>세 시나리오를 같은 순서(3개, 15개, 12개로 예열, 10개, 3개)로 비교했습니다. Pod 요청량은 930m라 hybrid 노드 2대에 8개가 들어갑니다.</p>
@@ -200,7 +206,10 @@
 
 <h2 id="demo3">4. 데모 3: 온프렘 GPU에서 추론하고 클라우드에서 호출</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v4-gpu.mp4" poster="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v4-gpu.jpg" controls preload="metadata" muted playsinline></video><figcaption>데모 3 녹화 영상 (2분 14초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/1Lve_jJHJ3Y?playsinline=1" title="EKS Hybrid Nodes의 GPU 추론 Pod와 클라우드 호출" data-poster="../assets/videos/eks-hybrid-nodes-demos/v4-gpu.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 3 녹화 영상 (2분 28초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/1Lve_jJHJ3Y">YouTube에서 보기</a></figcaption>
+</figure>
 
 <p>시뮬레이션 GPU 호스트(g6.xlarge, NVIDIA L4)를 hybrid node로 조인한 뒤 vLLM으로 작은 모델(<code>Qwen/Qwen2.5-0.5B-Instruct</code>)을 띄웠습니다. 클라우드 Pod에서는 ClusterIP Service를 통해 호출했습니다.</p>
 <table>
@@ -275,7 +284,10 @@
 <p>지연(sidecar에서 sidecar, 순차 300회, p50 / p90 / p99, ms)은 클라우드에서 클라우드 1.32 / 1.87 / 1.99, 클라우드에서 hybrid 2.46 / 2.90 / 3.00, hybrid에서 hybrid 0.62 / 0.93 / 1.00, hybrid에서 클라우드 2.11 / 2.77 / 2.92였습니다. gateway를 건너면 약 1ms가 더해집니다. ambient 모드와 gateway 처리량 한계는 확인하지 않았습니다.</p>
 <h2 id="alb">6. 데모 4: ALB ip 타깃과 온프렘에서 들어오는 역방향</h2>
 
-<figure class="video"><video src="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v3-alb-reverse.mp4" poster="https://presentation.atomai.click/eks-hybrid-nodes-1h/media/v3-alb-reverse.jpg" controls preload="metadata" muted playsinline></video><figcaption>ALB 데모 녹화 영상 (3분 12초, 무음, 실제 터미널 녹화 포함)</figcaption></figure>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/UKaqy15Bsmc?playsinline=1" title="EKS Hybrid Nodes의 ALB ip 타깃 갱신과 온프렘 역방향 경로" data-poster="../assets/videos/eks-hybrid-nodes-demos/v3-alb-reverse.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>ALB 데모 녹화 영상 (4분 8초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/UKaqy15Bsmc">YouTube에서 보기</a></figcaption>
+</figure>
 
 <p>확인하고 싶은 것은 두 가지였습니다. hybrid Pod IP를 ALB <code>target-type: ip</code>로 등록했을 때 Pod IP가 바뀌면 누가 타깃을 갱신하는지, 그리고 온프렘에서 LB로 들어오는 트래픽이 어떤 경로를 거치는지입니다. ALB는 internal로 구성했고, AWS Load Balancer Controller 3.6.0을 사용했습니다.</p>
 <table>
@@ -318,6 +330,11 @@
 </table>
 <p>타깃 갱신은 Load Balancer Controller가 담당합니다. gateway는 VPC 밖 Pod IP로 가는 경로만 제공합니다. ALB 앞단이 아무리 안정적이어도 gateway 리더 전환 중에는 요청이 실패했습니다(191건 중 1건). 중요 서비스를 hybrid Pod에서 ALB로 노출한다면, Pod CIDR을 라우팅 가능하게 만들어 ALB에서 TGW나 DX로 바로 가는 경로를 먼저 검토해야 합니다. 녹화 회차에서도 재시작 50초 뒤 새 Pod IP만 healthy로 남았고, 부하 174건 중 오류는 0이었습니다.</p>
 <p>온프렘에서 internal ALB로 들어올 때는 이름 해석도 확인해야 합니다. internal ALB의 기본 DNS 이름은 공개 DNS에서도 private IP로 해석됩니다(<a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html">ELB 동작 방식</a>). 따라서 기본 이름을 쓰는 온프렘 클라이언트에게 필요한 것은 VPC까지의 네트워크 경로이고, private hosted zone의 자체 도메인을 붙였다면 Route 53 Resolver inbound endpoint 같은 DNS 전달 구성이 필요합니다. AWS 문서는 리전에서 오는 트래픽은 ALB로, 온프렘에서 오는 트래픽은 온프렘 쪽 Ingress나 LB로 받으라고 권장합니다.</p>
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/5EG3mLinclw?playsinline=1" title="EKS Hybrid Nodes의 SNAT 없는 Pod 연결과 PrivateLink 호출" data-poster="../assets/videos/eks-hybrid-nodes-demos/v5-connectivity.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption>데모 5 녹화 영상 (3분 38초, 한국어 해설, 실제 터미널 녹화 포함) <a href="https://youtu.be/5EG3mLinclw">YouTube에서 보기</a></figcaption>
+</figure>
+
 <h2 id="conn">7. 데모 5: SNAT 없는 Pod 연결과 PrivateLink</h2>
 
 <p>"방화벽이 온프렘 Pod를 노드 IP가 아니라 Pod IP로 구분해야 한다"는 요구사항을 받았습니다. 기본 구성에서는 Pod 트래픽이 클러스터 밖으로 나갈 때 Cilium이 노드 IP로 masquerade하고, hybrid 노드 사이는 VXLAN 바깥 헤더(노드 IP)로 감싸지므로 방화벽은 Pod IP를 볼 수 없습니다.</p>
@@ -604,12 +621,6 @@ vtep:
   addEventListener('storage', function (e) { if (e.key === 'color-scheme') apply(e.newValue); });
 })();
 </script>
-<script>
-document.querySelectorAll('video').forEach(function (v) {
-  v.addEventListener('play', function () {
-    document.querySelectorAll('video').forEach(function (o) { if (o !== v && !o.paused) o.pause(); });
-  });
-});
-</script>
+
 </body>
 </html>
