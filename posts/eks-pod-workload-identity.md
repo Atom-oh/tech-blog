@@ -1,7 +1,7 @@
 ---
 title: "Pod 단위 워크로드 ID"
 date: 2026-12-21
-updated: 2026-12-27
+updated: 2026-12-29
 description: "여러 EKS Pod가 IAM 역할 하나를 함께 쓸 때 누가 불렀는지 가리는 방법으로, IAM agent and workload identity(프리뷰)의 구조와 S3 버킷 정책, CloudTrail 기록, ID 발급 중단 방법을 공개 문서를 바탕으로 정리했습니다."
 tags: eks, iam, pod-identity, security, spiffe
 ---
@@ -42,8 +42,8 @@ AWS 안에서 Pod를 구분할 방법이 이것뿐인 것은 아닙니다. EKS P
 
 <figure class="diagram" id="flow-figure">
   <a href="/assets/eks-pod-wid-flow.svg"><picture>
-    <source media="(max-width: 820px)" srcset="../assets/eks-pod-wid-flow-mobile.svg" width="360" height="718">
-    <img class="configmap-stale-figure" src="/assets/eks-pod-wid-flow.svg" width="960" height="430" loading="lazy" alt="EKS 노드에는 같은 IAM 역할을 쓰지만 서비스 계정이 다른 Pod 두 개와 EKS Pod Identity Agent가 있습니다. EKS가 Pod의 사실을 확인해 보고하면, STS가 attestation 정책을 평가하고 template으로 이름을 만들어 역할 세션에 넣고, 에이전트가 이를 Pod에 전달합니다. S3 버킷 정책이 Subject와 Issuer를 확인하고, CloudTrail은 onBehalfOf에 이름을 남기며, AWS 밖의 서비스는 공개 키로 JWT나 X.509 인증서를 검증합니다.">
+    <source media="(max-width: 820px)" srcset="../assets/eks-pod-wid-flow-mobile.svg" width="360" height="777">
+    <img class="configmap-stale-figure" src="/assets/eks-pod-wid-flow.svg" width="960" height="430" loading="lazy" alt="EKS 노드에는 같은 IAM 역할을 쓰지만 서비스 계정이 다른 Pod 두 개와 EKS Pod Identity Agent가 있습니다. 에이전트가 EKS Auth에 자격 증명을 요청하면 EKS가 Pod의 사실을 확인해 STS에 보내고, STS가 attestation 정책을 평가해 template으로 이름을 만듭니다. EKS는 이 이름이 포함된 역할 세션을 받아 에이전트에 반환하고, 에이전트가 이를 Pod에 전달합니다. S3 버킷 정책이 Subject와 Issuer를 확인하고, CloudTrail은 onBehalfOf에 이름을 남기며, AWS 밖의 서비스는 공개 키로 JWT나 X.509 인증서를 검증합니다.">
   </picture></a>
   <figcaption>IAM과 EKS 사용 설명서의 설명을 옮긴 흐름입니다. <a href="/assets/eks-pod-wid-flow.svg">데스크톱 그림 확대</a> · <a href="/assets/eks-pod-wid-flow-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
@@ -56,9 +56,9 @@ AWS 안에서 Pod를 구분할 방법이 이것뿐인 것은 아닙니다. EKS P
 
 attestation은 워크로드가 스스로 신원을 주장하는 대신, 워크로드를 실행하는 플랫폼이 사실을 확인해 보고하는 절차입니다. EKS에서는 [다음 순서](https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html#awi-at-runtime)로 진행됩니다.
 
-1. EKS가 Pod의 서비스 계정 토큰을 검증하고 Pod의 사실을 모읍니다. [EKS가 확인하는 사실](https://docs.aws.amazon.com/eks/latest/userguide/pod-identity-workload-identity.html#pod-id-wi-attestation)은 클러스터 이름과 ARN, 네임스페이스, 서비스 계정, Pod 이름과 UID, 노드 이름입니다.
-2. STS(AWS Security Token Service)가 이 사실을 attestation 정책과 비교합니다. 맞으면 template에 따라 이름을 만듭니다.
-3. EKS가 그 이름이 포함된 역할 세션을 받습니다. EKS Pod Identity Agent가 이 자격 증명을 Pod에 전달합니다.
+1. EKS Pod Identity Agent가 Pod의 서비스 계정 토큰을 보내 EKS Auth API의 [`AssumeRoleForPodIdentity`](https://docs.aws.amazon.com/eks/latest/APIReference/API_auth_AssumeRoleForPodIdentity.html)를 호출합니다. EKS는 토큰을 검증하고 Pod의 사실을 모읍니다. [EKS가 확인하는 사실](https://docs.aws.amazon.com/eks/latest/userguide/pod-identity-workload-identity.html#pod-id-wi-attestation)은 클러스터 이름과 ARN, 네임스페이스, 서비스 계정, Pod 이름과 UID, 노드 이름입니다.
+2. EKS가 [`sts:IssueWorkloadIdentityContext`](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-how)를 호출해 이 사실과 template 참조를 STS(AWS Security Token Service)에 보냅니다. STS는 사실을 attestation 정책과 비교하고, 맞으면 template에 따라 이름을 만들어 서명된 context를 돌려줍니다.
+3. EKS는 이 context로 `AssumeRole`을 호출해 그 이름이 포함된 역할 세션을 받습니다. EKS Pod Identity Agent는 EKS Auth 응답으로 이 자격 증명을 받아 Pod에 전달합니다.
 4. Pod는 평소처럼 AWS 서비스를 부릅니다. AWS SDK가 쓰던 [Pod Identity 자격 증명에 ID가 포함되므로](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-eks.html#wi-eks-use-creds) 애플리케이션 코드는 바꾸지 않습니다.
 
 <h2 id="perpod">3. 서비스 계정 단위와 Pod 단위</h2>
@@ -176,7 +176,7 @@ IAM 문서는 [두 가지 일을 구분](https://docs.aws.amazon.com/IAM/latest/
 
 template 삭제는 워크로드 하나를 고르는 방법이 아닙니다. [IAM 문서](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke)는 그 template의 모든 ID 발급이 중단된다고 적습니다. template 하나를 여러 서비스 계정이 함께 쓰면 모두에 영향이 있습니다. 워크로드 하나만 대상으로 하려면 attestation 정책에서 그 워크로드를 제외하거나 역할에 `Deny`를 넣습니다. 문서는 이 두 방법이 다른 워크로드에는 영향을 주지 않는다고 설명합니다.
 
-attestation 정책을 바꾼 뒤 실행 중인 Pod가 ID를 유지하는 시간은 [최대 6시간](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke-running)입니다. association에 target role(Pod Identity가 이어서 맡는 두 번째 역할)을 지정했다면 59분입니다. 더 빨리 적용하려면 Pod를 다시 시작합니다. 문서는 표의 앞 세 가지 방법이 보통 1분 안에 적용된다고 적고 있습니다. attestation 정책은 이때부터 새 Pod에 적용된다는 뜻입니다.
+attestation 정책을 바꾼 뒤 실행 중인 Pod가 ID를 유지하는 시간은 [최대 6시간](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-revoke-running)입니다. IAM 문서는 target role(Pod Identity가 이어서 맡는 두 번째 역할)을 지정한 association이면 59분이라고 적지만, EKS API 참조는 [워크로드 ID를 켠 association에는 `targetRoleArn`을 함께 쓸 수 없다](https://docs.aws.amazon.com/eks/latest/APIReference/API_UpdatePodIdentityAssociation.html)고 합니다. 따라서 최대 6시간을 기준으로 잡습니다. 더 빨리 적용하려면 Pod를 다시 시작합니다. IAM 문서는 표의 앞 세 가지 방법이 보통 1분 안에 적용된다고 적고 있습니다. attestation 정책은 이때부터 새 Pod에 적용된다는 뜻입니다.
 
 이미 발급된 자격 증명을 취소하는 방법은 없습니다. JWT-SVID는 최대 1시간, EKS의 X.509-SVID는 12시간인 만료 시각까지 유효합니다. AWS 밖의 서비스는 이 시간 동안 계속 받아들일 수 있습니다.
 
