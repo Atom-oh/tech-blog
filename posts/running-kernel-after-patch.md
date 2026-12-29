@@ -280,7 +280,7 @@ PDB는 "한꺼번에 이만큼은 내리지 말라"는 약속입니다. 이번�
 교체 중에는 노드가 잠시 늘어납니다. 이번에는 가용 영역 하나만 쓰는 두 대짜리 노드 그룹이 네 대까지 늘었습니다. AWS [문서](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html)에 따르면 기본(default) 업데이트 전략은 새 노드를 먼저 띄우며, **가용 영역 수의 2배**와 `maxUnavailable` 중 큰 값까지 더 늘 수 있습니다. 가용 영역이 세 개면 **원래 노드에 더해** 최대 여섯 대가 잠시 더 뜹니다(`maxUnavailable`이 6 이하일 때). 서브넷의 남은 IP와 인스턴스 한도를 먼저 확인하세요. 옛 노드를 먼저 종료하는 minimal 전략은 노드를 늘리지 않습니다.
 
 <div class="callout"><strong>확인 문제 3</strong>보안팀이 "모든 이미지를 최신으로 다시 빌드해 배포했으니 커널 취약점도 해결됐다"고 합니다. 무엇을 보여 주면 될까요?
-<details><summary>정답 보기</summary><code>kubectl get nodes</code>의 <code>KERNEL</code> 열입니다. 배포 전과 같다면 커널은 그대로입니다. 이미지가 아니라 노드의 AMI를 바꿔야 합니다.</details></div>
+<details><summary>정답 보기</summary><code>kubectl get nodes</code>의 <code>KERNEL</code> 열입니다. 배포 전과 같다면 커널은 그대로입니다. 이미지가 아니라 노드의 AMI를 바꿔야 합니다. 교체한 뒤에는 모든 노드의 <code>KERNEL</code> 열을 다시 확인합니다.</details></div>
 
 <h2 id="decision">8. 내 서버 판정 순서</h2>
 

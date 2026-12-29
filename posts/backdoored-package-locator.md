@@ -11,7 +11,7 @@ tags: security, linux, ecr, eks
 
 <p class="lead">유명 패키지에서 백도어가 나왔습니다. CVE 번호는 아직 없고 스캐너는 조용합니다. <strong>우리 서버 중 어디에 설치돼 있을까요?</strong> 정답을 아는 서버와 이미지 22개를 만들고 다섯 가지 방법으로 찾아 봤습니다. 방법마다 보이는 곳이 달랐고, 가장 위험한 답은 "없음"이었습니다. 숫자는 2026년 12월 26일 서울 리전에서 쟀습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: "없음"과 "못 봤음"을 나눠 적으세요</strong>영향받은 배포판인 Ubuntu 26.10과 Debian sid는 <strong>Amazon Inspector의 서버·이미지 스캔이 지원하지 않는 OS</strong>여서 SBOM 보고서에서 경고 없이 빠졌습니다. 꺼진 서버의 옛 목록과 파일만 복사한 이미지는 "없음"처럼 보였습니다. 켜진 서버는 <strong>Run Command</strong>로, 이미지는 <strong>실행 중인 Pod의 imageID</strong>를 Syft로 읽는 것이 가장 빠르고 빠짐이 적었습니다. Pod는 SBOM(이미지의 패키지 목록)이 이미 있을 때 대조에 0.9초가 걸렸습니다. SBOM이 없으면 먼저 만들어야 하며, 실험 이미지 13개에는 6.6초가 걸렸습니다. 그래도 답을 얻지 못한 대상은 "없음"이 아니라 <strong>"확인 불가"</strong>로 남겨야 합니다. 바로 찾아야 한다면 <a href="#order">조회 순서</a>로 가세요.</div>
+<div class="callout warn"><strong>먼저 결론: "없음"과 "못 봤음"을 나눠 적으세요</strong>영향받는 배포판 가운데 실험에 쓴 Ubuntu 26.10과 Debian sid는 <strong>Amazon Inspector의 서버·이미지 스캔이 지원하지 않는 OS</strong>여서 SBOM(소프트웨어 구성 목록) 보고서에서 경고 없이 빠졌습니다. 꺼진 서버의 옛 목록과 파일만 복사한 이미지는 "없음"처럼 보였습니다. 켜진 서버는 <strong>Run Command</strong>로, 이미지는 <strong>실행 중인 Pod의 imageID</strong>를 Syft로 읽는 것이 가장 빠르고 빠짐이 적었습니다. Pod는 SBOM이 이미 있을 때 대조에 0.9초가 걸렸습니다. SBOM이 없으면 먼저 만들어야 하며, 실험 이미지 13개에는 6.6초가 걸렸습니다. 그래도 답을 얻지 못한 대상은 "없음"이 아니라 <strong>"확인 불가"</strong>로 남겨야 합니다. 바로 찾아야 한다면 <a href="#order">조회 순서</a>로 가세요.</div>
 
 <nav class="toc" markdown="1">
 
@@ -44,7 +44,7 @@ tags: security, linux, ecr, eks
 | Ubuntu 26.10 | `2.3-50ubuntu1` | [`2.3-50ubuntu1.1`](https://ubuntu.com/security/notices/USN-9926-1) |
 | Ubuntu 26.04와 그 이전 | 없음. 26.04의 [버전](https://launchpad.net/ubuntu/+source/anacron)은 `2.3-45ubuntu1` | 필요 없음 |
 
-Debian testing(forky)에는 2025년 12월 22일에 `2.3-46`이 [들어갔고](https://tracker.debian.org/pkg/anacron), 2026년 12월 25일에 수정판 `2.3-53.1`이 반영됐습니다. testing 저장소를 쓰는 파생 배포판도 그 사이에 영향받는 버전을 받았을 수 있습니다.
+Debian testing(forky)에는 2025년 12월 22일(UTC)에 `2.3-46`이 [들어갔고](https://tracker.debian.org/pkg/anacron), 2026년 12월 25일 13시 39분(한국 시각)에 수정판 `2.3-53.1`이 반영됐습니다. testing 저장소를 쓰는 파생 배포판도 그 사이에 영향받는 버전을 받았을 수 있습니다.
 
 악용 여부에 대한 공개 평가도 있습니다. CISA는 12월 29일 새벽(한국 시각)에 [CVE 기록](https://cveawg.mitre.org/api/cve/CVE-2026-159651)에 악용 `none`, 자동화 `no`, 기술 영향 `total`이라는 평가를 더했고, [KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) 2026.12.28판에는 이 CVE가 없습니다. 그 시점에 공개된 평가일 뿐입니다. 우리 서버에서 쓰였는지는 따로 조사해야 합니다.
 

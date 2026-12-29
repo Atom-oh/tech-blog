@@ -38,7 +38,7 @@
 <header class="post-head"><a class="back-link" href="../">← 모든 글</a><p class="eyebrow">ENGINEERING NOTES</p><h1>심각도 점수만 본 패치 순서의 빈틈</h1><div class="post-author"><span class="author-avatar" aria-hidden="true">a.</span><span><strong>Atom</strong><time datetime="2026-12-26">2026.12.26</time></span></div><ul class="tags"><li><a href="../tags/#security">#security</a></li><li><a href="../tags/#inspector">#inspector</a></li></ul></header>
 <div class="prose"><p class="lead">취약점 목록에 '보통' 등급이 200건 쌓여 있습니다. 급한 '심각'부터 고치고 나머지는 다음 달로 미뤘습니다. 그런데 공격자는 심각도 등급 순서대로 공격하지 않습니다. 등급이 낮은 취약점 두세 개를 이어 써서 침입하기도 합니다. <strong>그렇다면 무엇부터 고쳐야 할까요?</strong> 매달 1일에 순서를 정했다고 치고, 다음 기준일까지 CISA의 악용 확인 목록(KEV)에 새로 오른 취약점으로 18개월을 채점해 봤습니다. 자료는 2026년 12월 26일에 받았습니다.</p>
 
-<div class="callout warn"><strong>먼저 결론: 점수를 바꾸는 것보다 "확인된 악용"과 "매일"이 먼저입니다</strong>순서를 정한 날의 NVD(미국의 취약점 데이터베이스) 스냅샷에 이미 있었고 다음 기준일까지 KEV에 새로 오른 것은 243개입니다. '심각'만 고쳤다면 그중 <strong>131개를 놓쳤습니다.</strong> 악용 예측 점수인 EPSS로 바꿔도, '심각'과 같은 수를 고칠 때는 나아졌다고 말할 수 없었습니다. 더 큰 빈틈은 따로 있었습니다. KEV에 새로 오른 494개 중 <strong>251개는 순서를 정한 날의 스냅샷에 없던 취약점</strong>이었습니다. 이 결과와 공식 지침을 합쳐 제가 권하는 순서는 이렇습니다. ① 악용이 확인된 것(KEV), 그 안에서는 인터넷에 열린 서버부터 ② 나머지는 CVSS와 EPSS를 번갈아. 그리고 <strong>매일 다시</strong> 매깁니다. 바로 해 보려면 <a href="#tool">내 목록으로 다시 매기기</a>로 가세요.</div>
+<div class="callout warn"><strong>먼저 결론: 점수를 바꾸는 것보다 "확인된 악용"과 "매일"이 먼저입니다</strong>순서를 정한 날의 NVD(미국 NIST가 운영하는 취약점 데이터베이스) 스냅샷에 이미 있었고 다음 기준일까지 KEV에 새로 오른 것은 243개입니다. '심각'만 고쳤다면 그중 <strong>131개를 놓쳤습니다.</strong> 악용 예측 점수인 EPSS로 바꿔도, '심각'과 같은 수를 고칠 때는 나아졌다고 말할 수 없었습니다. 더 큰 빈틈은 따로 있었습니다. KEV에 새로 오른 494개 중 <strong>251개는 순서를 정한 날의 스냅샷에 없던 취약점</strong>이었습니다. 이 결과와 공식 지침을 합쳐 제가 권하는 순서는 이렇습니다. ① 악용이 확인된 것(KEV), 그 안에서는 인터넷에 열린 서버부터 ② 나머지는 CVSS와 EPSS를 번갈아. 그리고 <strong>매일 다시</strong> 매깁니다. 바로 해 보려면 <a href="#tool">내 목록으로 다시 매기기</a>로 가세요.</div>
 
 <nav class="toc">
 <p><strong>목차</strong></p>
@@ -93,7 +93,7 @@
     <source media="(max-width: 820px)" srcset="../assets/patchorder-chain-mobile.svg" width="360" height="582">
     <img class="patchorder-figure" src="../assets/patchorder-chain.svg" width="960" height="310" loading="lazy" alt="CVE-2025-49706은 CVSS 6.5 보통이고 정상 사용자인 척하는 취약점. CVE-2025-49704는 CVSS 8.8 높음이고 권한 있는 사용자가 코드를 실행하는 취약점. 둘을 이으면 로그인 없이 서버에서 코드를 실행. 9.0 이상만 급히 고치면 둘 다 다음 달로 밀림.">
   </picture></a>
-  <figcaption>점수는 Microsoft가 매긴 값이고 NVD(미국 NIST가 운영하는 취약점 데이터베이스)에서 확인했습니다. <a href="../assets/patchorder-chain.svg">데스크톱 그림 확대</a> · <a href="../assets/patchorder-chain-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>점수는 Microsoft가 매긴 값이고 NVD에서 확인했습니다. <a href="../assets/patchorder-chain.svg">데스크톱 그림 확대</a> · <a href="../assets/patchorder-chain-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 <p>하나는 정상 사용자인 척하게 해 주지만 그것만으로는 서버를 장악하지 못합니다. 다른 하나는 코드를 실행하지만 권한이 있어야 합니다. <strong>첫 번째가 두 번째에 필요한 권한을 마련해 줍니다.</strong> 둘 다 9.0점이 안 되니 "심각만 급히"라는 규칙에는 걸리지 않습니다. 패치는 7월 8일에 나왔고, 두 취약점은 7월 22일 KEV에 올랐습니다.</p>
