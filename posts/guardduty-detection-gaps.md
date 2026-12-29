@@ -94,7 +94,7 @@ CloudTrail 추적(trail)이나 S3 데이터 이벤트 기록을 따로 만들 �
 중앙값이고 괄호는 최소와 최대입니다.
 
 <figure class="diagram" id="fig-time">
-  <a href="/assets/gdgap-time.svg"><picture><source media="(max-width: 820px)" srcset="../assets/gdgap-time-mobile.svg" width="360" height="489"><img class="gdgap-figure" src="/assets/gdgap-time.svg" width="960" height="408" loading="lazy" alt="회차별 값. EICAR 업로드: 탐지 생성 중앙값 1.1초(0.8초~1.5초), 알림 도착 중앙값 26초, 새 알림이 온 회차 5번. 퍼블릭 액세스 차단 끄기: 탐지 생성 중앙값 8분 58초(7분 32초~9분 28초), 알림 도착 중앙값 9분 6초, 새 알림이 온 회차 5번. 로깅 끄기: 탐지 생성 중앙값 8분 55초(7분 18초~9분 28초), 알림 도착 9분 7초, 새 알림이 온 회차 1번, 갱신 알림 1번."></picture></a>
+  <a href="/assets/gdgap-time.svg"><picture><source media="(max-width: 820px)" srcset="../assets/gdgap-time-mobile.svg" width="360" height="489"><img class="gdgap-figure" src="/assets/gdgap-time.svg" width="960" height="408" loading="lazy" alt="회차별 값. EICAR 업로드: 탐지 생성 중앙값 1.1초(0.8초~1.5초), 알림 도착 중앙값 26초, 새 알림이 온 회차 5번. 퍼블릭 액세스 차단 끄기: 탐지 생성 중앙값 8분 58초(7분 32초~9분 28초), 알림 도착 중앙값 9분 6초, 새 알림이 온 회차 5번. 로깅 끄기: 탐지 생성 또는 갱신 중앙값 8분 55초(7분 18초~9분 28초), 알림 도착 9분 7초, 새 알림이 온 회차 1번, 갱신 알림 1번."></picture></a>
   <figcaption>회차마다 한 줄입니다. 네모가 없는 회차는 새 알림이 오지 않았습니다. 로깅 끄기 2~5회차의 동그라미는 새 탐지가 아니라 기존 탐지가 갱신된 시각입니다. <a href="/assets/gdgap-time.svg">데스크톱 그림 확대</a> · <a href="/assets/gdgap-time-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
