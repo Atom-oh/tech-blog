@@ -422,7 +422,7 @@ $ python verify.py attest-isolated.doc.b64 root/root.pem <isolated 기본 PCR17>
 PCR17 matches expected: True
 ```
 
-PCR 0~8 목록과 `module_id` 줄, isolated 문서의 `COSE signature`·`certificate chain` 줄은 줄였습니다. isolated 문서를 confidential PCR17과 비교하면 `False`가 나오는 경우까지 포함한 원래 출력은 [attest-verify.txt](/assets/data/ai-code-isolation-microvm-nitro/eks/results/attest-verify.txt)에 있습니다.
+PCR 0~8 목록과 `module_id` 줄, isolated 문서의 `COSE signature`·`certificate chain` 줄은 줄였습니다. isolated 문서를 confidential PCR17과 비교하면 `False`가 나오는 경우까지 포함한 식별자를 가린 원래 출력은 [attest-verify.txt](/assets/data/ai-code-isolation-microvm-nitro/eks/results/attest-verify.txt)에 있습니다.
 
 AI 에이전트에 대입하면 이렇습니다. 에이전트가 쓸 API 키나 고객 데이터를 KMS로 감싸 두고, **정해진 이미지와 정해진 명령으로 뜬 샌드박스에서만** 풀리게 할 수 있습니다. 누군가 매니페스트의 명령이나 환경 변수를 바꾸면 정책 검사에서 컨테이너 생성이 거부되고, 정책 자체를 바꾸면 PCR17이 달라져 KMS가 키를 내주지 않습니다.
 
