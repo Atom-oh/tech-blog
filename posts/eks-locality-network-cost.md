@@ -12,6 +12,11 @@ tags: eks, istio, networking, cost, keda
 
 <div class="callout"><strong>먼저 결론</strong>같은 AZ 라우팅을 켜자 앱의 AZ 간 통신은 4분에 약 2.1GB에서 <strong>0</strong>이 됐습니다. 초당 600건이 한 달 내내 이어진다면 약 $434입니다(계산). 대신 <strong>한 AZ에 부하가 몰리면 다른 AZ의 여유를 쓰지 못합니다</strong>. 그 AZ의 용량을 넘은 만큼, 곧 그 AZ에서 보낸 요청의 25%가 실패했습니다(Istio sidecar). AZ마다 따로 scale-out하자 20초 안에 회복했습니다. sidecar 없이 kube-proxy만 쓴 경로는 75%가 실패했고 <strong>Pod를 늘려도 그대로였습니다</strong>. 연결을 오래 재사용하는 시험 클라이언트의 요청이, 빨리 거절하는 Pod 하나로 몰렸기 때문으로 보입니다. NAT에서는 무료인 S3 gateway endpoint부터 붙이세요. Node가 이미지를 받을 때 NAT를 지나는 바이트가 이미지 크기의 101~102%에서 0.1% 이하로 줄었습니다.</div>
 
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/QaVpp5MmP4o?playsinline=1" title="옆 건물은 한가한데 왜 실패할까? EKS 네트워크 요금 아끼는 순서 | 스팟으로 EKS 2/5" data-poster="../assets/videos/eks-locality-network-cost/youtube.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><a href="https://youtu.be/QaVpp5MmP4o">YouTube에서 보기</a> · 한국어 해설 · 4분 29초 · <a href="https://youtu.be/QaVpp5MmP4o?t=50">00:50 같은 AZ 라우팅으로 얼마나 아낄까?</a> · <a href="https://youtu.be/QaVpp5MmP4o?t=176">02:56 함정: 새 Pod가 놀고 있다</a></figcaption>
+</figure>
+
 <nav class="toc" markdown="1">
 
 **목차**

@@ -13,6 +13,11 @@ tags: kubernetes, eks, crd, controller, karpenter, spot
 
 <div class="callout"><strong>먼저 결론</strong>회수를 절반 처리했을 때 Controller를 강제로 죽였습니다. 옮긴 Pod 수를 <strong>메모리에 둔 <a href="../eks-all-spot-stability/">1편</a>의 Controller는 8회 모두 Pod 3개를 더 내보냈고</strong>, 9개여야 할 Pod가 6개로 줄었습니다. 잃을 Pod의 목록을 <strong>행동하기 전에 status에 적은 새 Controller는 재시작 11회를 포함한 20회 모두 0개</strong>였습니다. 다만 새 자리가 정책의 마감(55초)보다 늦게 생기는 추가 시험에서는 새 Controller도 3개를 더 내보내 합격하지 못했습니다. 모두 컴퓨터 안의 시험용 클러스터(kind)에서 쟀고, 1편에서 "Controller와 Karpenter 기본 처리는 차이가 없다"고 한 결과는 그대로입니다.</div>
 
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/T5md2TV-jXg?playsinline=1" title="일하던 제어기가 도중에 죽으면? 새 제어기가 이어받는 법 | 스팟으로 EKS 4/5" data-poster="../assets/videos/eks-crd-controller/youtube.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><a href="https://youtu.be/T5md2TV-jXg">YouTube에서 보기</a> · 한국어 해설 · 6분 9초 · <a href="https://youtu.be/T5md2TV-jXg?t=78">01:18 남은 Pod 3개, 준비된 Pod 3개</a> · <a href="https://youtu.be/T5md2TV-jXg?t=214">03:34 Controller를 똑같이 꺼 보기</a></figcaption>
+</figure>
+
 <nav class="toc" markdown="1">
 
 **목차**

@@ -13,6 +13,11 @@ tags: eks, autoscaling, keda, aurora, opensearch
 
 <div class="callout"><strong>먼저 결론</strong>CPU 평균이 70%여도 100ms 주기의 <strong>26~28%에서 throttling</strong>이 생겼습니다. scale-out 신호를 CPU에서 <strong>in-flight 요청 수</strong>, 즉 Pod가 지금 처리하고 있는 요청 수(대기 중인 요청 포함)로 바꾸자 첫 scale-out이 약 35초에서 5~7초로 빨라졌고, 실패하거나 늦은 요청이 6분의 1 이하로 줄었습니다. 그러나 뒤에 있는 <strong>DB의 연결이 먼저 모자라면 늘릴수록 실패</strong>합니다. Pod를 4개에서 12개로 늘린 앱은 마지막 1분에 요청의 43~50%가 실패했습니다. 데이터를 가진 Node는 늘어나는 데 시간이 걸립니다. OpenSearch search Node는 예열까지 3~4분(Node당 0.5GB 이하), Aurora reader는 <strong>약 10분</strong>이 걸렸습니다. search Node도 데이터가 19GB면 10분에 가깝습니다(계산). 새 search Node는 <strong>30초 예열한 뒤에</strong> 조회를 받게 해야 실패가 없었고, 새 reader는 앱이 <strong>연결을 새로 맺어야</strong> 일을 시작했습니다.</div>
 
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/aPUZLSRgi6w?playsinline=1" title="Pod를 늘렸는데 왜 더 실패할까? 늘리기 전에 볼 것 | 스팟으로 EKS 3/5" data-poster="../assets/videos/eks-scaling-signals/youtube.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><a href="https://youtu.be/aPUZLSRgi6w">YouTube에서 보기</a> · 한국어 해설 · 7분 14초 · <a href="https://youtu.be/aPUZLSRgi6w?t=35">00:35 무엇이 막혔나</a> · <a href="https://youtu.be/aPUZLSRgi6w?t=126">02:06 Pod는 언제 늘리나</a></figcaption>
+</figure>
+
 <nav class="toc" markdown="1">
 
 **목차**
