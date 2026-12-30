@@ -1,0 +1,19 @@
+cloudfront distribution: gone
+cloudfront vpc origin: gone
+internal alb: gone
+target group: gone
+security group: gone
+network interfaces: gone
+lambda function: gone
+iam role: gone
+lambda log group: gone
+web acl cf: gone
+waf log group cf: gone
+web acl alb: gone
+waf log group alb: gone
+log bucket: gone
+glue database: gone
+remaining: 0
+
+# fallback-query.txt의 임시 log group(blog-wafbody-tmp-fallback)은 query 직후 삭제. 이름 접두사 blog-wafbody 조회 0건.
+temporary log group: gone

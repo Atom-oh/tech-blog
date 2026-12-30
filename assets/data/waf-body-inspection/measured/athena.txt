@@ -1,0 +1,30 @@
+== 1-oversize-inventory.sql
+httpsourcename  method  uri  action  terminatingruleid  requests  max_bytes  inspected_bytes
+ALB             POST    /    ALLOW   Default_Action     30        16384      8192
+ALB             POST    /    BLOCK   marker-match       30        16384      8192
+CF              POST    /    ALLOW   Default_Action     30        24576      16384
+CF              POST    /    BLOCK   marker-match       30        24576      16384
+(4 rows)
+
+== 2-allowed-uninspected.sql
+hour_utc                 httpsourcename  client_ip       uri  requests  uninspected_bytes
+2026-12-30 02:00:00.000  CF              203.0.113.1     /    30        204805
+2026-12-30 02:00:00.000  ALB             203.0.113.2   /    4         32768
+2026-12-30 02:00:00.000  ALB             203.0.113.3   /    5         24578
+2026-12-30 02:00:00.000  ALB             203.0.113.4   /    3         24576
+2026-12-30 02:00:00.000  ALB             203.0.113.5   /    3         24576
+2026-12-30 02:00:00.000  ALB             203.0.113.6  /    3         24576
+2026-12-30 02:00:00.000  ALB             203.0.113.7   /    3         16385
+2026-12-30 02:00:00.000  ALB             203.0.113.8   /    3         16385
+2026-12-30 02:00:00.000  ALB             203.0.113.9   /    3         16385
+2026-12-30 02:00:00.000  ALB             203.0.113.10   /    2         16384
+2026-12-30 02:00:00.000  ALB             203.0.113.11    /    1         8192
+(11 rows)
+
+== 3-oversize-field-vs-size.sql
+httpsourcename  flagged  larger  requests
+ALB             true     true    60
+ALB                      false   69
+CF              true     true    60
+CF                       false   199
+(4 rows)

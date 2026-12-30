@@ -1,0 +1,12 @@
+# 마스킹한 waf-logs-*.jsonl.gz를 임시 log group에 다시 넣고 실행(event 시각만 현재로 바꿈)
+filter action = "ALLOW" and oversizeFields.0 = "REQUEST_BODY"
+| stats count(*) as requests by httpRequest.uri, httpSourceName
+| sort requests desc
+
+== uri  httpSourceName  requests
+/  CF  340
+/  ALB  180
+/api  CF  25
+/upload  CF  20
+/api  ALB  15
+/upload  ALB  10

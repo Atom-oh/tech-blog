@@ -1,0 +1,17 @@
+# S3로 log를 보낸 재측정의 도착 건수 (probe 제외). bucket을 지우기 전에 object를 직접 읽어 센 값.
+
+마지막 재측정 (phase마다 client 요청 40건)
+httpSourceName  phase                 records
+ALB             alb8-block-match-s3   40
+ALB             alb8-count-s3         40
+CF              alb8-block-match-s3   40
+CF              alb8-count-s3         40
+CF              cf16-block-match-s3   40
+CF              cf16-count-s3         40
+
+버린 앞선 두 번 (object는 다음 실행 전에 삭제)
+1회: logging을 CloudWatch에서 S3로 바꾼 직후 실행. CloudFront log도 일부만 확인됨
+     (약 15분 뒤 cf16-block-match-s3 27/40, cf16-count-s3 23/40). 원인은 확인하지 못함.
+     ALB 단계는 CloudFront web ACL이 body를 차단하는 상태여서 요청 대부분이 ALB에 닿지 않음.
+2회: ALB 단계에서 같은 script 실수(CloudFront에서 먼저 차단)로 ALB log가 phase당 5건.
+     CloudFront log는 phase당 40건 모두 확인됨.

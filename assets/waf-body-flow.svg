@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>WAF가 보는 범위와 origin이 받는 범위</title><desc>Client가 보낸 body 중 CloudFront 16KB, ALB 8KB까지의 앞부분만 host service가 AWS WAF에 전달한다. WAF가 허용하면 host service는 body 전체를 origin에 보낸다.</desc><rect width="960" height="460" rx="16" fill="#faf9f6"/>
+<text x="28" y="42" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">WAF가 보는 범위와 origin이 받는 범위</text>
+<text x="28" y="68" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">24KB body를 보낸 경우 (CloudFront 기본 한도)</text>
+<rect x="28" y="150" width="190" height="90" rx="8" fill="#ecebe5"/><text x="123.0" y="190.1" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">Client</text><text x="123.0" y="211.1" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">24KB body</text>
+<rect x="330" y="150" width="250" height="90" rx="8" fill="#ecebe5"/><text x="455.0" y="190.1" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">Host service</text><text x="455.0" y="211.1" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">CloudFront · ALB</text>
+<rect x="330" y="300" width="250" height="80" rx="8" fill="#f6ddd1"/><text x="455.0" y="335.1" font-size="16" fill="#a53f1c" font-weight="bold" text-anchor="middle">AWS WAF</text><text x="455.0" y="356.1" font-size="16" fill="#a53f1c" font-weight="normal" text-anchor="middle">앞 16KB만 검사</text>
+<rect x="720" y="150" width="212" height="90" rx="8" fill="#ecebe5"/><text x="826.0" y="190.1" font-size="16" fill="#262724" font-weight="bold" text-anchor="middle">Origin</text><text x="826.0" y="211.1" font-size="16" fill="#262724" font-weight="normal" text-anchor="middle">24KB 전부 수신</text>
+<path d="M218 195L328 195" stroke="#262724" stroke-width="2.5" fill="none"/><path d="M319 189L328 195L319 201" stroke="#262724" stroke-width="2.5" fill="none"/>
+<path d="M430 240L430 298" stroke="#262724" stroke-width="2.5" fill="none"/><path d="M424 289L430 298L436 289" stroke="#262724" stroke-width="2.5" fill="none"/>
+<text x="422" y="275" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="end">앞 16KB</text>
+<path d="M520 300L520 244" stroke="#262724" stroke-width="2.5" fill="none"/><path d="M514 253L520 244L526 253" stroke="#262724" stroke-width="2.5" fill="none"/>
+<text x="530" y="275" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">Allow / Block</text>
+<path d="M580 195L718 195" stroke="#262724" stroke-width="2.5" fill="none"/><path d="M709 189L718 195L709 201" stroke="#262724" stroke-width="2.5" fill="none"/>
+<text x="650" y="184" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">Allow면 전체</text>
+<text x="28" y="424" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">body 24KB</text>
+<rect x="130" y="406" width="535" height="28" fill="#dcebe2"/><rect x="665" y="406" width="267" height="28" fill="#f6ddd1"/>
+<text x="397" y="425" font-size="14" fill="#2f5f51" font-weight="bold" text-anchor="middle">검사함: 0 ~ 16,383 byte</text>
+<text x="798" y="425" font-size="14" fill="#a53f1c" font-weight="bold" text-anchor="middle">검사 안 함: 8KB</text>
+</svg>

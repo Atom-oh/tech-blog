@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 502" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>body 크기 rule의 oversize handling별 match 여부</title><desc>SizeConstraint GT threshold. CloudFront 16KB, ALB 8KB에서 같은 결과. GT 한도+4KB, body 한도 + 1B: CONTINUE no match, MATCH match, NO_MATCH no match / GT 한도+4KB, body 한도 + 8KB: CONTINUE match, MATCH match, NO_MATCH no match / GT 한도+4KB, body 한도 × 3: CONTINUE match, MATCH match, NO_MATCH no match / GT 한도+4KB, body 한도 × 8: CONTINUE match, MATCH match, NO_MATCH no match / GT 한도×4, body 한도 + 1B: CONTINUE no match, MATCH match, NO_MATCH no match / GT 한도×4, body 한도 + 8KB: CONTINUE no match, MATCH match, NO_MATCH no match / GT 한도×4, body 한도 × 3: CONTINUE no match, MATCH match, NO_MATCH no match / GT 한도×4, body 한도 × 8: CONTINUE match, MATCH match, NO_MATCH no match</desc><rect width="960" height="502" rx="16" fill="#faf9f6"/>
+<text x="28" y="42" font-size="22" fill="#262724" font-weight="bold" text-anchor="start">body 크기 rule의 oversize handling별 match 여부</text>
+<text x="28" y="68" font-size="15" fill="#5f615a" font-weight="normal" text-anchor="start">threshold를 검사 한도보다 크게 잡은 SizeConstraint, CloudFront = ALB, 칸마다 5/5</text>
+<text x="28" y="112" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">SizeConstraint GT 한도+4KB</text>
+<text x="300" y="138" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">body 한도 + 1B</text>
+<text x="464" y="138" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">body 한도 + 8KB</text>
+<text x="628" y="138" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">body 한도 × 3</text>
+<text x="792" y="138" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">body 한도 × 8</text>
+<text x="28" y="174" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">CONTINUE</text>
+<rect x="224" y="152" width="152" height="34" rx="8" fill="#ecebe5"/><text x="300.0" y="173.9" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">no match</text>
+<rect x="388" y="152" width="152" height="34" rx="8" fill="#d9e3f0"/><text x="464.0" y="173.9" font-size="14" fill="#1f4a7a" font-weight="bold" text-anchor="middle">match</text>
+<rect x="552" y="152" width="152" height="34" rx="8" fill="#d9e3f0"/><text x="628.0" y="173.9" font-size="14" fill="#1f4a7a" font-weight="bold" text-anchor="middle">match</text>
+<rect x="716" y="152" width="152" height="34" rx="8" fill="#d9e3f0"/><text x="792.0" y="173.9" font-size="14" fill="#1f4a7a" font-weight="bold" text-anchor="middle">match</text>
+<text x="28" y="214" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">MATCH</text>
+<rect x="224" y="192" width="152" height="34" rx="8" fill="#d9e3f0"/><text x="300.0" y="213.9" font-size="14" fill="#1f4a7a" font-weight="bold" text-anchor="middle">match</text>
+<rect x="388" y="192" width="152" height="34" rx="8" fill="#d9e3f0"/><text x="464.0" y="213.9" font-size="14" fill="#1f4a7a" font-weight="bold" text-anchor="middle">match</text>
+<rect x="552" y="192" width="152" height="34" rx="8" fill="#d9e3f0"/><text x="628.0" y="213.9" font-size="14" fill="#1f4a7a" font-weight="bold" text-anchor="middle">match</text>
+<rect x="716" y="192" width="152" height="34" rx="8" fill="#d9e3f0"/><text x="792.0" y="213.9" font-size="14" fill="#1f4a7a" font-weight="bold" text-anchor="middle">match</text>
+<text x="28" y="254" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">NO_MATCH</text>
+<rect x="224" y="232" width="152" height="34" rx="8" fill="#ecebe5"/><text x="300.0" y="253.9" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">no match</text>
+<rect x="388" y="232" width="152" height="34" rx="8" fill="#ecebe5"/><text x="464.0" y="253.9" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">no match</text>
+<rect x="552" y="232" width="152" height="34" rx="8" fill="#ecebe5"/><text x="628.0" y="253.9" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">no match</text>
+<rect x="716" y="232" width="152" height="34" rx="8" fill="#ecebe5"/><text x="792.0" y="253.9" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">no match</text>
+<text x="28" y="312" font-size="17" fill="#262724" font-weight="bold" text-anchor="start">SizeConstraint GT 한도×4</text>
+<text x="300" y="338" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">body 한도 + 1B</text>
+<text x="464" y="338" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">body 한도 + 8KB</text>
+<text x="628" y="338" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">body 한도 × 3</text>
+<text x="792" y="338" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="middle">body 한도 × 8</text>
+<text x="28" y="374" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">CONTINUE</text>
+<rect x="224" y="352" width="152" height="34" rx="8" fill="#ecebe5"/><text x="300.0" y="373.9" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">no match</text>
+<rect x="388" y="352" width="152" height="34" rx="8" fill="#ecebe5"/><text x="464.0" y="373.9" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">no match</text>
+<rect x="552" y="352" width="152" height="34" rx="8" fill="#ecebe5"/><text x="628.0" y="373.9" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">no match</text>
+<rect x="716" y="352" width="152" height="34" rx="8" fill="#d9e3f0"/><text x="792.0" y="373.9" font-size="14" fill="#1f4a7a" font-weight="bold" text-anchor="middle">match</text>
+<text x="28" y="414" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">MATCH</text>
+<rect x="224" y="392" width="152" height="34" rx="8" fill="#d9e3f0"/><text x="300.0" y="413.9" font-size="14" fill="#1f4a7a" font-weight="bold" text-anchor="middle">match</text>
+<rect x="388" y="392" width="152" height="34" rx="8" fill="#d9e3f0"/><text x="464.0" y="413.9" font-size="14" fill="#1f4a7a" font-weight="bold" text-anchor="middle">match</text>
+<rect x="552" y="392" width="152" height="34" rx="8" fill="#d9e3f0"/><text x="628.0" y="413.9" font-size="14" fill="#1f4a7a" font-weight="bold" text-anchor="middle">match</text>
+<rect x="716" y="392" width="152" height="34" rx="8" fill="#d9e3f0"/><text x="792.0" y="413.9" font-size="14" fill="#1f4a7a" font-weight="bold" text-anchor="middle">match</text>
+<text x="28" y="454" font-size="15" fill="#262724" font-weight="normal" text-anchor="start">NO_MATCH</text>
+<rect x="224" y="432" width="152" height="34" rx="8" fill="#ecebe5"/><text x="300.0" y="453.9" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">no match</text>
+<rect x="388" y="432" width="152" height="34" rx="8" fill="#ecebe5"/><text x="464.0" y="453.9" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">no match</text>
+<rect x="552" y="432" width="152" height="34" rx="8" fill="#ecebe5"/><text x="628.0" y="453.9" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">no match</text>
+<rect x="716" y="432" width="152" height="34" rx="8" fill="#ecebe5"/><text x="792.0" y="453.9" font-size="14" fill="#262724" font-weight="bold" text-anchor="middle">no match</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>긴 문서의 앞부분만 검사창에 들어가고 뒷부분은 그대로 서버로 향하는 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#2a3448" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e3e6ef"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#2a3448" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- the body: a long strip, only its head is inside the scanner -->
+    <path d="M24 134h208v44H24z" fill="#fffdf6"/>
+    <path d="M24 134h88v44H24z" fill="#9dbfae"/>
+    <path d="M38 148h56M38 164h40M126 148h46M126 164h62"/>
+    <!-- the part that is never inspected, with a marker -->
+    <path d="M190 144h24v24h-24z" fill="#efc3ad"/>
+    <!-- inspection lens over the head -->
+    <circle cx="68" cy="156" r="62"/>
+    <path d="M25 200l-10 40" stroke-width="12"/>
+    <path d="M112 100V70" stroke-dasharray="3 9"/><path d="M112 212v30" stroke-dasharray="3 9"/>
+    <!-- origin server receives everything -->
+    <path d="M244 100h56v112h-56zM244 137h56M244 175h56" fill="#d98a5f"/>
+    <path d="M256 118h4M256 156h4M256 193h4M270 118h18M270 156h18M270 193h18"/>
+  </g>
+</svg>

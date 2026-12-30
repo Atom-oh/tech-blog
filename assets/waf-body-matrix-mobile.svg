@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 620" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif"><title>표식 위치와 oversize handling별 Block rule 결과</title><desc>body에 표식 문자열이 있으면 Block하는 rule. CloudFront 16KB와 ALB 8KB 기본 한도에서 결과가 같았고 칸마다 5번씩 쟀다. 표식이 한도 직전에 끝남: CONTINUE 차단, MATCH 차단, NO_MATCH 통과 / 표식이 한도에 걸침: CONTINUE 통과, MATCH 차단, NO_MATCH 통과 / 표식이 한도에서 시작: CONTINUE 통과, MATCH 차단, NO_MATCH 통과 / 표식이 한도 + 4KB: CONTINUE 통과, MATCH 차단, NO_MATCH 통과 / 표식 없는 oversize body: CONTINUE 통과, MATCH 차단, NO_MATCH 통과</desc><rect width="360" height="620" rx="16" fill="#faf9f6"/>
+<text x="18" y="34" font-size="19" fill="#262724" font-weight="bold" text-anchor="start">표식 위치 × oversize handling</text>
+<text x="18" y="58" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="start">Block rule 결과, CF 16KB = ALB 8KB</text>
+<text x="18" y="92" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">표식이 한도 직전에 끝남</text>
+<text x="70" y="112" font-size="12" fill="#5f615a" font-weight="normal" text-anchor="middle">CONTINUE</text>
+<rect x="18" y="120" width="104" height="52" rx="8" fill="#dcebe2"/><text x="70.0" y="141.7" font-size="12" fill="#2f5f51" font-weight="bold" text-anchor="middle">차단</text><text x="70.0" y="158.7" font-size="12" fill="#2f5f51" font-weight="normal" text-anchor="middle">403</text>
+<text x="180" y="112" font-size="12" fill="#5f615a" font-weight="normal" text-anchor="middle">MATCH</text>
+<rect x="128" y="120" width="104" height="52" rx="8" fill="#dcebe2"/><text x="180.0" y="141.7" font-size="12" fill="#2f5f51" font-weight="bold" text-anchor="middle">차단</text><text x="180.0" y="158.7" font-size="12" fill="#2f5f51" font-weight="normal" text-anchor="middle">403</text>
+<text x="290" y="112" font-size="12" fill="#5f615a" font-weight="normal" text-anchor="middle">NO_MATCH</text>
+<rect x="238" y="120" width="104" height="52" rx="8" fill="#f6ddd1"/><text x="290.0" y="141.7" font-size="12" fill="#a53f1c" font-weight="bold" text-anchor="middle">통과</text><text x="290.0" y="158.7" font-size="12" fill="#a53f1c" font-weight="normal" text-anchor="middle">origin 도달</text>
+<text x="18" y="200" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">표식이 한도에 걸침</text>
+<text x="70" y="220" font-size="12" fill="#5f615a" font-weight="normal" text-anchor="middle">CONTINUE</text>
+<rect x="18" y="228" width="104" height="52" rx="8" fill="#f6ddd1"/><text x="70.0" y="249.7" font-size="12" fill="#a53f1c" font-weight="bold" text-anchor="middle">통과</text><text x="70.0" y="266.7" font-size="12" fill="#a53f1c" font-weight="normal" text-anchor="middle">origin 도달</text>
+<text x="180" y="220" font-size="12" fill="#5f615a" font-weight="normal" text-anchor="middle">MATCH</text>
+<rect x="128" y="228" width="104" height="52" rx="8" fill="#dcebe2"/><text x="180.0" y="249.7" font-size="12" fill="#2f5f51" font-weight="bold" text-anchor="middle">차단</text><text x="180.0" y="266.7" font-size="12" fill="#2f5f51" font-weight="normal" text-anchor="middle">403</text>
+<text x="290" y="220" font-size="12" fill="#5f615a" font-weight="normal" text-anchor="middle">NO_MATCH</text>
+<rect x="238" y="228" width="104" height="52" rx="8" fill="#f6ddd1"/><text x="290.0" y="249.7" font-size="12" fill="#a53f1c" font-weight="bold" text-anchor="middle">통과</text><text x="290.0" y="266.7" font-size="12" fill="#a53f1c" font-weight="normal" text-anchor="middle">origin 도달</text>
+<text x="18" y="308" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">표식이 한도에서 시작</text>
+<text x="70" y="328" font-size="12" fill="#5f615a" font-weight="normal" text-anchor="middle">CONTINUE</text>
+<rect x="18" y="336" width="104" height="52" rx="8" fill="#f6ddd1"/><text x="70.0" y="357.7" font-size="12" fill="#a53f1c" font-weight="bold" text-anchor="middle">통과</text><text x="70.0" y="374.7" font-size="12" fill="#a53f1c" font-weight="normal" text-anchor="middle">origin 도달</text>
+<text x="180" y="328" font-size="12" fill="#5f615a" font-weight="normal" text-anchor="middle">MATCH</text>
+<rect x="128" y="336" width="104" height="52" rx="8" fill="#dcebe2"/><text x="180.0" y="357.7" font-size="12" fill="#2f5f51" font-weight="bold" text-anchor="middle">차단</text><text x="180.0" y="374.7" font-size="12" fill="#2f5f51" font-weight="normal" text-anchor="middle">403</text>
+<text x="290" y="328" font-size="12" fill="#5f615a" font-weight="normal" text-anchor="middle">NO_MATCH</text>
+<rect x="238" y="336" width="104" height="52" rx="8" fill="#f6ddd1"/><text x="290.0" y="357.7" font-size="12" fill="#a53f1c" font-weight="bold" text-anchor="middle">통과</text><text x="290.0" y="374.7" font-size="12" fill="#a53f1c" font-weight="normal" text-anchor="middle">origin 도달</text>
+<text x="18" y="416" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">표식이 한도 + 4KB</text>
+<text x="70" y="436" font-size="12" fill="#5f615a" font-weight="normal" text-anchor="middle">CONTINUE</text>
+<rect x="18" y="444" width="104" height="52" rx="8" fill="#f6ddd1"/><text x="70.0" y="465.7" font-size="12" fill="#a53f1c" font-weight="bold" text-anchor="middle">통과</text><text x="70.0" y="482.7" font-size="12" fill="#a53f1c" font-weight="normal" text-anchor="middle">origin 도달</text>
+<text x="180" y="436" font-size="12" fill="#5f615a" font-weight="normal" text-anchor="middle">MATCH</text>
+<rect x="128" y="444" width="104" height="52" rx="8" fill="#dcebe2"/><text x="180.0" y="465.7" font-size="12" fill="#2f5f51" font-weight="bold" text-anchor="middle">차단</text><text x="180.0" y="482.7" font-size="12" fill="#2f5f51" font-weight="normal" text-anchor="middle">403</text>
+<text x="290" y="436" font-size="12" fill="#5f615a" font-weight="normal" text-anchor="middle">NO_MATCH</text>
+<rect x="238" y="444" width="104" height="52" rx="8" fill="#f6ddd1"/><text x="290.0" y="465.7" font-size="12" fill="#a53f1c" font-weight="bold" text-anchor="middle">통과</text><text x="290.0" y="482.7" font-size="12" fill="#a53f1c" font-weight="normal" text-anchor="middle">origin 도달</text>
+<text x="18" y="524" font-size="15" fill="#262724" font-weight="bold" text-anchor="start">표식 없는 oversize body</text>
+<text x="70" y="544" font-size="12" fill="#5f615a" font-weight="normal" text-anchor="middle">CONTINUE</text>
+<rect x="18" y="552" width="104" height="52" rx="8" fill="#dcebe2"/><text x="70.0" y="573.7" font-size="12" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text><text x="70.0" y="590.7" font-size="12" fill="#2f5f51" font-weight="normal" text-anchor="middle">원하는 결과</text>
+<text x="180" y="544" font-size="12" fill="#5f615a" font-weight="normal" text-anchor="middle">MATCH</text>
+<rect x="128" y="552" width="104" height="52" rx="8" fill="#f6ddd1"/><text x="180.0" y="573.7" font-size="12" fill="#a53f1c" font-weight="bold" text-anchor="middle">차단</text><text x="180.0" y="590.7" font-size="12" fill="#a53f1c" font-weight="normal" text-anchor="middle">오탐</text>
+<text x="290" y="544" font-size="12" fill="#5f615a" font-weight="normal" text-anchor="middle">NO_MATCH</text>
+<rect x="238" y="552" width="104" height="52" rx="8" fill="#dcebe2"/><text x="290.0" y="573.7" font-size="12" fill="#2f5f51" font-weight="bold" text-anchor="middle">통과</text><text x="290.0" y="590.7" font-size="12" fill="#2f5f51" font-weight="normal" text-anchor="middle">원하는 결과</text>
+</svg>

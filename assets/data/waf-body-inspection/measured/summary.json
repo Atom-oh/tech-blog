@@ -1,0 +1,3078 @@
+{
+ "alb64-block-cont": {
+  "len-eq-limit": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 65536,
+    "crs": [],
+    "inspected": 65536,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 65536,
+    "status": 403
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 65537,
+    "crs": [],
+    "inspected": 65536,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 65537,
+    "status": 403
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 73728,
+    "crs": [],
+    "inspected": 65536,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 403
+   }
+  ],
+  "marker-past-default": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [],
+    "inspected": 65536,
+    "matched": [],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [],
+    "inspected": 65536,
+    "matched": [],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [],
+    "inspected": 65536,
+    "matched": [],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [],
+    "inspected": 65536,
+    "matched": [],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 403
+   }
+  ]
+ },
+ "alb64-count": {
+  "len-eq-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 65536,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 65536,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "marker-nomatch"
+    ],
+    "n": 5,
+    "origin_len": 65536,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 65536,
+    "status": 200
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": null,
+    "body_size": 65537,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 65536,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 65537,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 65537,
+    "status": 200
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 65536,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "marker-past-default": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 16384,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "marker-nomatch"
+    ],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 65536,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 65536,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 65536,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 65536,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": null,
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "marker-nomatch"
+    ],
+    "n": 5,
+    "origin_len": 1024,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 200
+   }
+  ]
+ },
+ "alb8-block-cont": {
+  "len-eq-limit": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 8192,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 8192,
+    "status": 403
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 8193,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 8193,
+    "status": 403
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 403
+   }
+  ]
+ },
+ "alb8-block-match": {
+  "len-eq-limit": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 8192,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 8192,
+    "status": 403
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 8193,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 8193,
+    "status": 403
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 403
+   }
+  ]
+ },
+ "alb8-block-match-s3": {
+  "len-eq-limit": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 8192,
+    "status": 403
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 8193,
+    "status": 403
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 1024,
+    "status": 403
+   }
+  ]
+ },
+ "alb8-block-nomatch": {
+  "len-eq-limit": [
+   {
+    "blocked_by": "marker-nomatch",
+    "body_size": 8192,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 8192,
+    "status": 403
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": null,
+    "body_size": 8193,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 8193,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 8193,
+    "status": 200
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": "marker-nomatch",
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 403
+   }
+  ]
+ },
+ "alb8-count": {
+  "len-eq-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 8192,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 8192,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "marker-nomatch"
+    ],
+    "n": 5,
+    "origin_len": 8192,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 8192,
+    "status": 200
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": null,
+    "body_size": 8193,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 8192,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 8193,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 8193,
+    "status": 200
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 8192,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 8192,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 8192,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 8192,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 8192,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": null,
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "marker-nomatch"
+    ],
+    "n": 5,
+    "origin_len": 1024,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 200
+   }
+  ]
+ },
+ "alb8-count-s3": {
+  "len-eq-limit": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 8192,
+    "origin_same_bytes": true,
+    "sent_len": 8192,
+    "status": 200
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 8193,
+    "origin_same_bytes": true,
+    "sent_len": 8193,
+    "status": 200
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 1024,
+    "origin_same_bytes": true,
+    "sent_len": 1024,
+    "status": 200
+   }
+  ]
+ },
+ "alb8-nobody": {
+  "len-eq-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 8192,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 8192,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 8192,
+    "status": 200
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": null,
+    "body_size": 8193,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 8193,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 8193,
+    "status": 200
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": null,
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [],
+    "n": 5,
+    "origin_len": 1024,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 200
+   }
+  ]
+ },
+ "alb8-reco-block": {
+  "api-len-eq-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 8192,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 8192,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 8192,
+    "status": 200
+   }
+  ],
+  "api-len-limit+1": [
+   {
+    "blocked_by": "body-over-limit",
+    "body_size": 8193,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 8193,
+    "status": 403
+   }
+  ],
+  "api-marker-past-limit": [
+   {
+    "blocked_by": "body-over-limit",
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "api-small": [
+   {
+    "blocked_by": null,
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [],
+    "n": 5,
+    "origin_len": 1024,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 200
+   }
+  ],
+  "api-upload-100k": [
+   {
+    "blocked_by": "body-over-limit",
+    "body_size": 102530,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 102530,
+    "status": 403
+   }
+  ],
+  "upload-path-100k": [
+   {
+    "blocked_by": null,
+    "body_size": 102530,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 102530,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 102530,
+    "status": 200
+   }
+  ]
+ },
+ "alb8-reco-count": {
+  "api-len-eq-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 8192,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 8192,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 8192,
+    "status": 200
+   }
+  ],
+  "api-len-limit+1": [
+   {
+    "blocked_by": null,
+    "body_size": 8193,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [
+     "body-over-limit"
+    ],
+    "n": 5,
+    "origin_len": 8193,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 8193,
+    "status": 200
+   }
+  ],
+  "api-marker-past-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [
+     "body-over-limit"
+    ],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "api-small": [
+   {
+    "blocked_by": null,
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [],
+    "n": 5,
+    "origin_len": 1024,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 200
+   }
+  ],
+  "api-upload-100k": [
+   {
+    "blocked_by": null,
+    "body_size": 102530,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [
+     "body-over-limit"
+    ],
+    "n": 5,
+    "origin_len": 102530,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 102530,
+    "status": 200
+   }
+  ],
+  "upload-path-100k": [
+   {
+    "blocked_by": null,
+    "body_size": 102530,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [],
+    "n": 5,
+    "origin_len": 102530,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 102530,
+    "status": 200
+   }
+  ]
+ },
+ "alb8-sizeprobe": {
+  "len-limit*3": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [
+     "gt-high-match",
+     "gt-mid-cont",
+     "gt-mid-match"
+    ],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "len-limit*8": [
+   {
+    "blocked_by": null,
+    "body_size": 65536,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [
+     "gt-high-cont",
+     "gt-high-match",
+     "gt-mid-cont",
+     "gt-mid-match"
+    ],
+    "n": 5,
+    "origin_len": 65536,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 65536,
+    "status": 200
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": null,
+    "body_size": 8193,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [
+     "gt-high-match",
+     "gt-mid-match"
+    ],
+    "n": 5,
+    "origin_len": 8193,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 8193,
+    "status": 200
+   }
+  ],
+  "len-limit+8k": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 8192,
+    "matched": [
+     "gt-high-match",
+     "gt-mid-cont",
+     "gt-mid-match"
+    ],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ]
+ },
+ "cf16-block-cont": {
+  "len-eq-limit": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 16385,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16385,
+    "status": 403
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 403
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 403
+   }
+  ]
+ },
+ "cf16-block-match": {
+  "len-eq-limit": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 16385,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16385,
+    "status": 403
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 403
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 403
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 403
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 403
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 403
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": "marker-match",
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 403
+   }
+  ]
+ },
+ "cf16-block-match-s3": {
+  "len-eq-limit": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 16385,
+    "status": 403
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 24576,
+    "status": 403
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 24576,
+    "status": 403
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 24576,
+    "status": 403
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 24576,
+    "status": 403
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 24576,
+    "status": 403
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": "marker-match",
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "sent_len": 1024,
+    "status": 403
+   }
+  ]
+ },
+ "cf16-block-nomatch": {
+  "len-eq-limit": [
+   {
+    "blocked_by": "marker-nomatch",
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 16384,
+    "status": 403
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": null,
+    "body_size": 16385,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16385,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16385,
+    "status": 200
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": "marker-nomatch",
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 403
+   }
+  ]
+ },
+ "cf16-count": {
+  "len-eq-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 16384,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "marker-nomatch"
+    ],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": null,
+    "body_size": 16385,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 16384,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 16385,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 16385,
+    "status": 200
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 16384,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 16384,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 16384,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 16384,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 16384,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": null,
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "marker-nomatch"
+    ],
+    "n": 5,
+    "origin_len": 1024,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 200
+   }
+  ]
+ },
+ "cf16-count-s3": {
+  "len-eq-limit": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 16385,
+    "origin_same_bytes": true,
+    "sent_len": 16385,
+    "status": 200
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": null,
+    "n": 5,
+    "origin_len": 1024,
+    "origin_same_bytes": true,
+    "sent_len": 1024,
+    "status": 200
+   }
+  ]
+ },
+ "cf16-nobody": {
+  "len-eq-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": null,
+    "body_size": 16385,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16385,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16385,
+    "status": 200
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": null,
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [],
+    "n": 5,
+    "origin_len": 1024,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 200
+   }
+  ]
+ },
+ "cf16-reco-block": {
+  "api-len-eq-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "api-len-limit+1": [
+   {
+    "blocked_by": "body-over-limit",
+    "body_size": 16385,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16385,
+    "status": 403
+   }
+  ],
+  "api-marker-past-limit": [
+   {
+    "blocked_by": "body-over-limit",
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 403
+   }
+  ],
+  "api-small": [
+   {
+    "blocked_by": null,
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [],
+    "n": 5,
+    "origin_len": 1024,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 200
+   }
+  ],
+  "api-upload-100k": [
+   {
+    "blocked_by": "body-over-limit",
+    "body_size": 102530,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 102530,
+    "status": 403
+   }
+  ],
+  "upload-path-100k": [
+   {
+    "blocked_by": null,
+    "body_size": 102530,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 102530,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 102530,
+    "status": 200
+   }
+  ]
+ },
+ "cf16-reco-count": {
+  "api-len-eq-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 16384,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 16384,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 16384,
+    "status": 200
+   }
+  ],
+  "api-len-limit+1": [
+   {
+    "blocked_by": null,
+    "body_size": 16385,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [
+     "body-over-limit"
+    ],
+    "n": 5,
+    "origin_len": 16385,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16385,
+    "status": 200
+   }
+  ],
+  "api-marker-past-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [
+     "body-over-limit"
+    ],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "api-small": [
+   {
+    "blocked_by": null,
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [],
+    "n": 5,
+    "origin_len": 1024,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 200
+   }
+  ],
+  "api-upload-100k": [
+   {
+    "blocked_by": null,
+    "body_size": 102530,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [
+     "body-over-limit"
+    ],
+    "n": 5,
+    "origin_len": 102530,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 102530,
+    "status": 200
+   }
+  ],
+  "upload-path-100k": [
+   {
+    "blocked_by": null,
+    "body_size": 102530,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [],
+    "n": 5,
+    "origin_len": 102530,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 102530,
+    "status": 200
+   }
+  ]
+ },
+ "cf16-sizeprobe": {
+  "len-limit*3": [
+   {
+    "blocked_by": null,
+    "body_size": 49152,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [
+     "gt-high-match",
+     "gt-mid-cont",
+     "gt-mid-match"
+    ],
+    "n": 5,
+    "origin_len": 49152,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 49152,
+    "status": 200
+   }
+  ],
+  "len-limit*8": [
+   {
+    "blocked_by": null,
+    "body_size": 131072,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [
+     "gt-high-cont",
+     "gt-high-match",
+     "gt-mid-cont",
+     "gt-mid-match"
+    ],
+    "n": 5,
+    "origin_len": 131072,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 131072,
+    "status": 200
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": null,
+    "body_size": 16385,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [
+     "gt-high-match",
+     "gt-mid-match"
+    ],
+    "n": 5,
+    "origin_len": 16385,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 16385,
+    "status": 200
+   }
+  ],
+  "len-limit+8k": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 16384,
+    "matched": [
+     "gt-high-match",
+     "gt-mid-cont",
+     "gt-mid-match"
+    ],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ]
+ },
+ "cf64-block-cont": {
+  "len-eq-limit": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 65536,
+    "crs": [],
+    "inspected": 65536,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 65536,
+    "status": 403
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 65537,
+    "crs": [],
+    "inspected": 65536,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 65537,
+    "status": 403
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 73728,
+    "crs": [],
+    "inspected": 65536,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 403
+   }
+  ],
+  "marker-past-default": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 24576,
+    "crs": [],
+    "inspected": 24576,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 24576,
+    "status": 403
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [],
+    "inspected": 65536,
+    "matched": [],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [],
+    "inspected": 65536,
+    "matched": [],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [],
+    "inspected": 65536,
+    "matched": [],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [],
+    "inspected": 65536,
+    "matched": [],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": "marker-cont",
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [],
+    "n": 5,
+    "origin_len": null,
+    "origin_same_bytes": null,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 403
+   }
+  ]
+ },
+ "cf64-count": {
+  "len-eq-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 65536,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 65536,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "marker-nomatch"
+    ],
+    "n": 5,
+    "origin_len": 65536,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 65536,
+    "status": 200
+   }
+  ],
+  "len-limit+1": [
+   {
+    "blocked_by": null,
+    "body_size": 65537,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 65536,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 65537,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 65537,
+    "status": 200
+   }
+  ],
+  "marker-ends-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 65536,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "marker-past-default": [
+   {
+    "blocked_by": null,
+    "body_size": 24576,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 24576,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "marker-nomatch"
+    ],
+    "n": 5,
+    "origin_len": 24576,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 24576,
+    "status": 200
+   }
+  ],
+  "marker-past-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 65536,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "marker-starts-at-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 65536,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "marker-straddles-limit": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 65536,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "oversize-no-marker": [
+   {
+    "blocked_by": null,
+    "body_size": 73728,
+    "crs": [
+     "SizeRestrictions_Body"
+    ],
+    "inspected": 65536,
+    "matched": [
+     "marker-match",
+     "size-cont",
+     "size-match"
+    ],
+    "n": 5,
+    "origin_len": 73728,
+    "origin_same_bytes": true,
+    "oversize_fields": [
+     "REQUEST_BODY",
+     "REQUEST_JSON_BODY"
+    ],
+    "sent_len": 73728,
+    "status": 200
+   }
+  ],
+  "small": [
+   {
+    "blocked_by": null,
+    "body_size": 1024,
+    "crs": [],
+    "inspected": 1024,
+    "matched": [
+     "marker-cont",
+     "marker-match",
+     "marker-nomatch"
+    ],
+    "n": 5,
+    "origin_len": 1024,
+    "origin_same_bytes": true,
+    "oversize_fields": [],
+    "sent_len": 1024,
+    "status": 200
+   }
+  ]
+ }
+}
