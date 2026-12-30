@@ -131,6 +131,58 @@ class TargetGroupFilter(unittest.TestCase):
             self.assertEqual(jmespath.search(query, {"TagDescriptions": [{"ResourceArn": "arn:x", "Tags": tags}]}), found)
 
 
+MADE = {"CLUSTER_ROLE": "imc-cluster-role", "NODE_ROLE": "imc-node-role", "OPS_ROLE": "imc-ops-role",
+        "LBC_ROLE": "imc-lbc-role", "PROFILE": "imc-ops", "LBC_POLICY": "imc-lbc-policy", "C1": "imc-c1", "C2": "imc-c2"}
+MARKS = "".join(f"MADE_{k}={v}\n" for k, v in MADE.items())
+# Calls that delete or change something that was found by name or tag.
+DESTRUCTIVE = ("delete-", "revoke-", "release-", "detach-", "remove-", "terminate-")
+
+
+class Ownership(Lab):
+    def test_name_collision_fails_preflight(self):
+        for needle, found in [("eks list-clusters", "imc-c1"), ("iam list-roles", "imc-node-role"),
+                              ("list-instance-profiles", "imc-ops"), ("iam list-policies", "imc-lbc-policy"),
+                              ("elbv2 describe-load-balancers", "imc-c2-eastwest")]:
+            r = Preconditions.preflight(self, [needle, found, "", 0])
+            self.assertNotEqual(r.returncode, 0, needle)
+            self.assertIn(found, r.stderr)
+
+    def test_create_steps_mark_only_what_succeeded(self):
+        (self.dir / "bin/curl").write_text("#!/bin/sh\n")
+        (self.dir / "bin/curl").chmod(0o755)
+        r = self.sh("./10-iam.sh", [["create-role --role-name imc-node-role", *missing("EntityAlreadyExists")]])
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(self.state.read_text(), "MADE_CLUSTER_ROLE=imc-cluster-role\n")
+        r = self.sh("./30-clusters.sh", [["create-cluster --name imc-c2", *missing("ResourceInUseException")]],
+                    state="S1_1=a\nS1_2=b\nS2_1=c\nS2_2=d\n")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("MADE_C1=imc-c1", self.state.read_text())
+        self.assertNotIn("MADE_C2", self.state.read_text())
+
+    def test_teardown_with_an_empty_state_leaves_a_same_named_lab_alone(self):
+        theirs = [["get-caller-identity", "ACCOUNT", "", 0], ["describe-vpcs", "vpc-9", "", 0],
+                  ["elbv2 describe-load-balancers", "theirs", "", 0], ["list-clusters", "imc-c1", "", 0],
+                  ["describe-vpc-endpoints", "vpce-theirs", "", 0], ["describe-nat-gateways", "nat-theirs", "", 0],
+                  ["describe-addresses", "eipalloc-theirs", "", 0], ["describe-security-groups", "sg-theirs", "", 0],
+                  ["describe-subnets", "subnet-theirs", "", 0], ["describe-route-tables", "rtb-theirs", "", 0],
+                  ["list-attached-role-policies", "arn:theirs", "", 0]]
+        r = self.sh("./99-teardown.sh", theirs)
+        self.assertNotEqual(r.returncode, 0)  # the check still sees their resources
+        self.assertEqual([c for c in self.calls() if any(f" {d}" in c for d in DESTRUCTIVE)], [])
+
+    def test_prefix_of_another_lab_is_not_matched_by_wildcard(self):
+        self.sh("./99-teardown.sh", Teardown.RULES, state="V1=vpc-1\nV2=vpc-2\n" + MARKS)
+        self.assertEqual([c for c in self.calls("describe-") if "Values=imc-*" in c or "Values=imc-private-*" in c], [])
+
+    def test_failed_delete_keeps_the_ownership_role(self):
+        # a tag lookup that errors leaves nothing to delete; only the final check notices what is left
+        rules = [["describe-subnets --filters", *missing("Throttling")], *Teardown.RULES]
+        r = self.sh("./99-teardown.sh", rules, state="S2_1=subnet-1\n" + Teardown.STATE)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(self.calls("delete-role --role-name imc-cluster-role"), [])
+        self.assertIn("MADE_CLUSTER_ROLE", self.state.read_text())
+
+
 class Teardown(Lab):
     helpers = 'source ./env.sh; set +e; eval "$(sed -n \'/^# Deletes can be refused/,/^union()/p\' 99-teardown.sh)"; '
 
@@ -151,7 +203,7 @@ class Teardown(Lab):
         live = self.sh(self.helpers + "gone x endpoint_live vpce-1", [["describe-vpc-endpoints", "Deleting", "", 0]])
         self.assertNotEqual(live.returncode, 0)
 
-    STATE = "V1=vpc-1\nV2=vpc-2\nNAT=nat-second\nEIP=eipalloc-second\nSG_OPS=sg-ops\nCSG1=sg-eks1\n"
+    STATE = "V1=vpc-1\nV2=vpc-2\nNAT=nat-second\nEIP=eipalloc-second\nSG_OPS=sg-ops\nCSG1=sg-eks1\n" + MARKS
     RULES = [["elbv2 describe-load-balancers --names", *missing("LoadBalancerNotFound")],
              ["get-resource-configuration", *missing("ResourceNotFoundException")],
              ["eks describe-cluster", *missing("ResourceNotFoundException")],
@@ -173,8 +225,12 @@ class Teardown(Lab):
         for g in ("sg-ops", "sg-eks1"):
             self.assertTrue(self.calls(f"delete-security-group --group-id {g}"))
             self.assertIn(f"security group to delete: {g}", r.stderr)
-        # tag lookups are limited to the two lab VPCs (endpoints, and three security group queries)
-        self.assertEqual(len(self.calls("Name=vpc-id,Values=vpc-1,vpc-2 Name=tag")), 4)
+        # tag lookups are limited to the two lab VPCs: endpoints, lab SGs, and two tag keys for each cluster
+        self.assertEqual(len(self.calls("Name=vpc-id,Values=vpc-1,vpc-2 Name=tag")), 6)
+        for c in ("imc-c1", "imc-c2"):
+            self.assertTrue(self.calls(f"eks delete-cluster --name {c}"))
+        for name in ("imc-cluster-role", "imc-node-role", "imc-ops-role", "imc-lbc-role"):
+            self.assertTrue(self.calls(f"delete-role --role-name {name}"))
         self.assertFalse(self.state.read_text() if self.state.exists() else "")
         self.assertEqual(len(list(self.dir.glob("state.env.deleted-*"))), 1)
 
@@ -182,11 +238,15 @@ class Teardown(Lab):
         left = [["list-resource-gateways", "rgw-left", "", 0], *self.RULES]
         r = self.sh("./99-teardown.sh", left, state=self.STATE)
         self.assertNotEqual(r.returncode, 0)
-        self.assertEqual(self.state.read_text(), self.STATE)
+        state = self.state.read_text()
+        self.assertIn("NAT=nat-second\n", state)
+        self.assertIn("MADE_CLUSTER_ROLE=imc-cluster-role\n", state)  # the next run still owns the prefix
+        self.assertNotIn("MADE_NODE_ROLE", state)
+        self.assertEqual(self.calls("delete-role --role-name imc-cluster-role"), [])
 
     def test_unknown_vpc_skips_tag_lookups(self):
-        r = self.sh("./99-teardown.sh", self.RULES, state="NAT=nat-second\n")
-        self.assertIn("skipping tag lookups", r.stderr)
+        r = self.sh("./99-teardown.sh", self.RULES, state="NAT=nat-second\n" + MARKS)
+        self.assertIn("skipping VPC tag lookups", r.stderr)
         self.assertEqual(self.calls("Values=imc-nat Name=state"), [])
         self.assertEqual(self.calls("Name=vpc-id,Values= "), [])
         self.assertTrue(self.calls("delete-nat-gateway --nat-gateway-id nat-second"))

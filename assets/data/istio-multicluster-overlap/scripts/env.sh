@@ -30,6 +30,10 @@ save() { [[ -n $2 && $2 != None ]] || { log "empty value for $1; stop"; exit 1; 
 # Create steps do not run twice: a second run would add resources and forget the IDs of the first ones.
 fresh() { local v; for v in "$@"; do
   [[ -z ${!v:-} ]] || { log "$v is already in $STATE: run 99-teardown.sh before creating again"; exit 1; }; done; }
+# MADE_* in the state file: names this state's own create calls made. 99-teardown.sh deletes a resource by name,
+# or looks one up by tag, only with its mark, so another lab with the same PREFIX is left alone.
+made()   { local v="MADE_$1"; [[ ${!v:-} == "$2" ]]; }   # key name
+unmake() { sed -i "/^MADE_$1=/d" "$STATE"; unset "MADE_$1"; }
 # ARNs of the target groups the load balancer controller made for the two lab clusters.
 lbc_target_groups() { local arns a
   arns=$(aws elbv2 describe-target-groups --query "TargetGroups[?starts_with(TargetGroupName,'k8s-istiosys')].TargetGroupArn" --output text) || return

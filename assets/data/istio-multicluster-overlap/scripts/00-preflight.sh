@@ -38,6 +38,17 @@ lab,used=[[ip.ip_network(c) for c in a.split()] for a in sys.argv[1:]]
 sys.exit(any(x.overlaps(y) for x in lab for y in used))' "$C2_SUBNET_CIDRS" "$used" ||
   fail "C2_SUBNET_CIDRS ($C2_SUBNET_CIDRS) overlaps an existing subnet of VPC2"
 log "EIPs in use: $(aws ec2 describe-addresses --query 'length(Addresses)') / quota $(aws service-quotas get-service-quota --service-code ec2 --quota-code L-0263D0A3 --query Quota.Value)"
-log "EKS name collisions: $(aws eks list-clusters --query "clusters[?starts_with(@, '$P-')]" --output text)"
-log "IAM name collisions: $(aws iam list-roles --query "Roles[?starts_with(RoleName, '$P-')].RoleName" --output text)"
+# The lab's names must be free: the create steps would stop half way, next to somebody else's resources.
+taken() { # what "aws list command"...
+  local what=$1 found; shift
+  found=$("$@") || { log "cannot list $what"; exit 1; }
+  [[ -z $found || $found == None ]] || fail "$what already exists (another lab with PREFIX=$P?): $found"
+}
+taken "EKS cluster" aws eks list-clusters --query "clusters[?@=='$C1' || @=='$C2']" --output text
+taken "IAM role" aws iam list-roles --output text \
+  --query "Roles[?RoleName=='$P-cluster-role' || RoleName=='$P-node-role' || RoleName=='$P-ops-role' || RoleName=='$P-lbc-role'].RoleName"
+taken "instance profile" aws iam list-instance-profiles --query "InstanceProfiles[?InstanceProfileName=='$P-ops'].InstanceProfileName" --output text
+taken "IAM policy" aws iam list-policies --scope Local --query "Policies[?PolicyName=='$P-lbc-policy'].PolicyName" --output text
+taken "load balancer" aws elbv2 describe-load-balancers --output text \
+  --query "LoadBalancers[?LoadBalancerName=='$C1-eastwest' || LoadBalancerName=='$C2-eastwest'].LoadBalancerName"
 ((failed == 0)) || { log "preflight failed"; exit 1; }

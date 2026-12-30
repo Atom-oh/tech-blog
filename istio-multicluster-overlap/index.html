@@ -1415,7 +1415,7 @@ done
 <li>첫 장애 시험의 "정상" 실패 3건의 원인</li>
 </ul>
 <p>실행 script와 <code>kind</code> 재현은 <a href="../assets/data/istio-multicluster-overlap/README.md"><code>assets/data/istio-multicluster-overlap/</code></a>에 있습니다. script는 기존 VPC를 Name tag로 조회하며 VPC를 만들지 않습니다. 정리는 <code>99-teardown.sh</code>(LoadBalancer Service → resource endpoint → resource configuration → resource gateway → node group, cluster → NAT, EIP → SG, subnet → IAM 순서)와 <code>98-verify-gone.sh</code>를 씁니다.</p>
-<p>삭제 script는 삭제 호출을 재시도하고, <code>NotFound</code> 계열 오류만 삭제 완료로 봅니다. NAT gateway, EIP, resource endpoint, subnet, route table은 state 파일의 ID에 더해 lab VPC의 tag 조회 결과도 지우고, <code>98-verify-gone.sh</code>의 모든 줄이 비어야 state 파일을 치웁니다. 만드는 script는 state에 ID가 있으면 멈추므로, 중간에 실패하면 <code>99-teardown.sh</code>를 먼저 실행합니다.</p>
+<p>삭제 script는 삭제 호출을 재시도하고, <code>NotFound</code> 계열 오류만 삭제 완료로 봅니다. IAM과 EKS 자원은 state에 "이 lab이 만들었다"는 표시가 있는 것만 지우므로, 이름이 같은 다른 lab의 것은 남습니다. NAT gateway, EIP, resource endpoint, SG, subnet, route table은 state 파일의 ID를 지우고, IAM 표시가 있을 때만 tag와 정확한 이름으로 찾은 것도 지웁니다. <code>98-verify-gone.sh</code>의 모든 줄이 비어야 state 파일을 치웁니다. preflight는 같은 이름의 자원이 이미 있으면 exit 1로 끝납니다. 만드는 script는 state에 ID가 있으면 멈추므로, 중간에 실패하면 <code>99-teardown.sh</code>를 먼저 실행합니다.</p>
 <p><strong>이 글의 생성, 삭제 script는 시험 뒤에 고친 것입니다.</strong> 고친 부분은 mock <code>aws</code> CLI test로 확인했고, preflight와 조회 명령만 실제 account에서 읽기 전용으로 실행했습니다. 고친 최종본으로 새 환경을 만들고 지우는 과정은 실행하지 않았습니다.</p>
 <details class="code" data-src="scripts/99-teardown.sh">
 <summary>script: 시험 자원 삭제 <code>scripts/99-teardown.sh</code></summary>
@@ -1454,19 +1454,26 @@ endpoint_live() { # a deleted endpoint can still be described for a while
 }
 union() { tr ' \t' '\n\n' &lt;&lt;&lt;&quot;$*&quot; | grep -vxE '(None)?' | sort -u; }
 
-# Tag lookups are limited to the two lab VPCs. Without both VPC IDs, only the IDs in the state file are used.
+# IAM role names are unique in the account: with the mark of $P-cluster-role, this state owns the PREFIX.
+# Without it, only the IDs recorded in the state file are deleted (no tag or name lookups).
+owner=0; made CLUSTER_ROLE &quot;$P-cluster-role&quot; &amp;&amp; owner=1
+((owner)) || log &quot;no mark for $P-cluster-role in $STATE: deleting only what the state records&quot;
+mine=(); made C1 &quot;$C1&quot; &amp;&amp; mine+=(&quot;$C1&quot;); made C2 &quot;$C2&quot; &amp;&amp; mine+=(&quot;$C2&quot;)
+# Tag lookups are limited to the two lab VPCs (the Elastic IP lookup has no VPC to filter on).
+# Without both VPC IDs, the VPC lookups are skipped.
 V1=${V1:-$(vpc_id &quot;$C1_VPC_NAME&quot;)}; V2=${V2:-$(vpc_id &quot;$C2_VPC_NAME&quot;)}
 vpcs=&quot;&quot;
 [[ $V1 == vpc-* &amp;&amp; $V2 == vpc-* ]] &amp;&amp; vpcs=&quot;$V1,$V2&quot;
-[[ -n $vpcs ]] || log &quot;VPC IDs unknown: skipping tag lookups&quot;
+[[ -n $vpcs ]] || log &quot;VPC IDs unknown: skipping VPC tag lookups&quot;
+look=&quot;&quot;; ((owner)) &amp;&amp; look=$vpcs
 tag=&quot;Name=tag:$TAG_KEY,Values=$TAG_VALUE&quot;
 
 # 1. LoadBalancer Services first, so the controller removes its NLBs and security groups.
 if [[ -n ${OPS:-} ]]; then
   &quot;$H/ssh-ops.sh&quot; run 'for c in c1 c2; do kubectl --context $c -n istio-system delete svc istio-eastwestgateway --timeout=300s; done'
 fi
-for i in 1 2; do
-  n=&quot;$P-c$i-eastwest&quot;
+for c in &quot;${mine[@]}&quot;; do
+  n=&quot;$c-eastwest&quot;
   gone &quot;NLB $n&quot; aws elbv2 describe-load-balancers --names &quot;$n&quot; &amp;&amp; continue
   # The controller did not remove it, and nothing will once the cluster is gone.
   arn=$(aws elbv2 describe-load-balancers --names &quot;$n&quot; --query 'LoadBalancers[0].LoadBalancerArn' --output text) &amp;&amp;
@@ -1476,7 +1483,7 @@ done
 
 # 2. Resource endpoints -&gt; resource configurations -&gt; resource gateways.
 ids=&quot;${VPCE_GW1:-} ${VPCE_GW2:-} ${VPCE_API1:-} ${VPCE_API2:-}&quot;
-[[ -n $vpcs ]] &amp;&amp; ids=&quot;$ids $(aws ec2 describe-vpc-endpoints --filters &quot;Name=vpc-id,Values=$vpcs&quot; &quot;$tag&quot; &quot;Name=tag:Name,Values=$P-*&quot; \
+[[ -n $look ]] &amp;&amp; ids=&quot;$ids $(aws ec2 describe-vpc-endpoints --filters &quot;Name=vpc-id,Values=$vpcs&quot; &quot;$tag&quot; &quot;Name=tag:Name,Values=$P-api1,$P-api2,$P-gw1,$P-gw2&quot; \
   --query 'VpcEndpoints[?State!=`deleted`].VpcEndpointId' --output text)&quot;
 endpoints=$(union &quot;$ids&quot;)
 for id in $endpoints; do retry aws ec2 delete-vpc-endpoints --vpc-endpoint-ids &quot;$id&quot;; done
@@ -1495,33 +1502,40 @@ for v in RGW1 RGW2; do
 done
 
 # 3. Node groups, clusters, the controller's target groups, instance.
-for c in &quot;$C1&quot; &quot;$C2&quot;; do retry aws eks delete-nodegroup --cluster-name &quot;$c&quot; --nodegroup-name ng; done
-for c in &quot;$C1&quot; &quot;$C2&quot;; do aws eks wait nodegroup-deleted --cluster-name &quot;$c&quot; --nodegroup-name ng; retry aws eks delete-cluster --name &quot;$c&quot;; done
-for c in &quot;$C1&quot; &quot;$C2&quot;; do aws eks wait cluster-deleted --name &quot;$c&quot;; gone &quot;$c&quot; aws eks describe-cluster --name &quot;$c&quot;; done
-for a in $(lbc_target_groups); do retry aws elbv2 delete-target-group --target-group-arn &quot;$a&quot;; done
+for c in &quot;${mine[@]}&quot;; do retry aws eks delete-nodegroup --cluster-name &quot;$c&quot; --nodegroup-name ng; done
+for c in &quot;${mine[@]}&quot;; do aws eks wait nodegroup-deleted --cluster-name &quot;$c&quot; --nodegroup-name ng; retry aws eks delete-cluster --name &quot;$c&quot;; done
+for c in &quot;${mine[@]}&quot;; do aws eks wait cluster-deleted --name &quot;$c&quot;; gone &quot;$c&quot; aws eks describe-cluster --name &quot;$c&quot;; done
+if ((${#mine[@]})); then
+  for a in $(C1=${mine[0]} C2=${mine[1]:-${mine[0]}} lbc_target_groups); do retry aws elbv2 delete-target-group --target-group-arn &quot;$a&quot;; done
+fi
 if [[ -n ${OPS:-} ]]; then
   retry aws ec2 terminate-instances --instance-ids &quot;$OPS&quot;; aws ec2 wait instance-terminated --instance-ids &quot;$OPS&quot;
 fi
 
 # 4. NAT gateway and EIP (billed per hour, delete before the slow leftovers).
 ids=&quot;${NAT:-}&quot;
-[[ -n $vpcs ]] &amp;&amp; ids=&quot;$ids $(aws ec2 describe-nat-gateways --filter &quot;Name=vpc-id,Values=$V2&quot; &quot;$tag&quot; &quot;Name=tag:Name,Values=$P-nat&quot; \
+[[ -n $look ]] &amp;&amp; ids=&quot;$ids $(aws ec2 describe-nat-gateways --filter &quot;Name=vpc-id,Values=$V2&quot; &quot;$tag&quot; &quot;Name=tag:Name,Values=$P-nat&quot; \
   Name=state,Values=pending,available,failed --query 'NatGateways[].NatGatewayId' --output text)&quot;
 for id in $(union &quot;$ids&quot;); do
   retry aws ec2 delete-nat-gateway --nat-gateway-id &quot;$id&quot;
   aws ec2 wait nat-gateway-deleted --nat-gateway-ids &quot;$id&quot;
 done
-ids=&quot;${EIP:-} $(aws ec2 describe-addresses --filters &quot;$tag&quot; &quot;Name=tag:Name,Values=$P-nat&quot; --query 'Addresses[].AllocationId' --output text)&quot;
+ids=&quot;${EIP:-}&quot;
+((owner)) &amp;&amp; ids=&quot;$ids $(aws ec2 describe-addresses --filters &quot;$tag&quot; &quot;Name=tag:Name,Values=$P-nat&quot; --query 'Addresses[].AllocationId' --output text)&quot;
 for id in $(union &quot;$ids&quot;); do retry aws ec2 release-address --allocation-id &quot;$id&quot;; done
 
 # 5. Security groups (lab ones, the controller's and EKS's), subnets, route tables. ENIs take a while to disappear.
 ids=&quot;${SG_OPS:-} ${SG_GW1:-} ${SG_GW2:-} ${SG_RGW1:-} ${SG_RGW2:-} ${SG_EP1:-} ${SG_EP2:-} ${CSG1:-} ${CSG2:-}&quot;
+if [[ -n $look ]]; then
+  ids=&quot;$ids $(aws ec2 describe-security-groups --filters &quot;Name=vpc-id,Values=$look&quot; &quot;$tag&quot; &quot;Name=group-name,Values=$P-ops,$P-gw1,$P-gw2,$P-rgw1,$P-rgw2,$P-ep1,$P-ep2&quot; --query 'SecurityGroups[].GroupId' --output text)&quot;
+fi
 if [[ -n $vpcs ]]; then
-  vf=&quot;Name=vpc-id,Values=$vpcs&quot;
-  ids=&quot;$ids $(aws ec2 describe-security-groups --filters &quot;$vf&quot; &quot;$tag&quot; &quot;Name=group-name,Values=$P-*&quot; --query 'SecurityGroups[].GroupId' --output text)&quot;
-  ids=&quot;$ids $(aws ec2 describe-security-groups --filters &quot;$vf&quot; &quot;Name=tag:elbv2.k8s.aws/cluster,Values=$C1,$C2&quot; --query 'SecurityGroups[].GroupId' --output text)&quot;
-  # EKS cannot delete a cluster security group that our rules still reference, so it can be left behind.
-  ids=&quot;$ids $(aws ec2 describe-security-groups --filters &quot;$vf&quot; &quot;Name=tag:aws:eks:cluster-name,Values=$C1,$C2&quot; --query 'SecurityGroups[].GroupId' --output text)&quot;
+  for c in &quot;${mine[@]}&quot;; do
+    for key in elbv2.k8s.aws/cluster aws:eks:cluster-name; do
+      # EKS cannot delete a cluster security group that our rules still reference, so it can be left behind.
+      ids=&quot;$ids $(aws ec2 describe-security-groups --filters &quot;Name=vpc-id,Values=$vpcs&quot; &quot;Name=tag:$key,Values=$c&quot; --query 'SecurityGroups[].GroupId' --output text)&quot;
+    done
+  done
 fi
 sgs=$(union &quot;$ids&quot;)
 for g in $sgs; do # show every target before touching its rules
@@ -1537,35 +1551,48 @@ for g in $sgs; do
   gone &quot;$g&quot; aws ec2 describe-security-groups --group-ids &quot;$g&quot;
 done
 ids=&quot;${S2_1:-} ${S2_2:-}&quot;
-[[ -n $vpcs ]] &amp;&amp; ids=&quot;$ids $(aws ec2 describe-subnets --filters &quot;Name=vpc-id,Values=$V2&quot; &quot;$tag&quot; &quot;Name=tag:Name,Values=$P-private-*&quot; --query 'Subnets[].SubnetId' --output text)&quot;
+[[ -n $look ]] &amp;&amp; ids=&quot;$ids $(aws ec2 describe-subnets --filters &quot;Name=vpc-id,Values=$V2&quot; &quot;$tag&quot; &quot;Name=tag:Name,Values=$P-private-1,$P-private-2&quot; --query 'Subnets[].SubnetId' --output text)&quot;
 for id in $(union &quot;$ids&quot;); do
   for _ in $(seq 60); do aws ec2 delete-subnet --subnet-id &quot;$id&quot; 2&gt;/dev/null &amp;&amp; break
     aws ec2 describe-subnets --subnet-ids &quot;$id&quot; &gt;/dev/null 2&gt;&amp;1 || break; sleep 10; done
   gone &quot;$id&quot; aws ec2 describe-subnets --subnet-ids &quot;$id&quot;
 done
 ids=&quot;${RTB2:-}&quot;
-[[ -n $vpcs ]] &amp;&amp; ids=&quot;$ids $(aws ec2 describe-route-tables --filters &quot;Name=vpc-id,Values=$V2&quot; &quot;$tag&quot; &quot;Name=tag:Name,Values=$P-private&quot; --query 'RouteTables[].RouteTableId' --output text)&quot;
+[[ -n $look ]] &amp;&amp; ids=&quot;$ids $(aws ec2 describe-route-tables --filters &quot;Name=vpc-id,Values=$V2&quot; &quot;$tag&quot; &quot;Name=tag:Name,Values=$P-private&quot; --query 'RouteTables[].RouteTableId' --output text)&quot;
 for id in $(union &quot;$ids&quot;); do
   retry aws ec2 delete-route-table --route-table-id &quot;$id&quot; &amp;&amp; gone &quot;$id&quot; aws ec2 describe-route-tables --route-table-ids &quot;$id&quot;
 done
 
-# 6. IAM.
+# 6. IAM, only what this state made. $P-cluster-role is the last to go (below).
 ACCT=$(aws sts get-caller-identity --query Account --output text)
-retry aws iam remove-role-from-instance-profile --instance-profile-name &quot;$P-ops&quot; --role-name &quot;$P-ops-role&quot;
-retry aws iam delete-instance-profile --instance-profile-name &quot;$P-ops&quot;
-retry aws iam delete-role-policy --role-name &quot;$P-ops-role&quot; --policy-name eks-describe
-for r in &quot;$P-cluster-role&quot; &quot;$P-node-role&quot; &quot;$P-ops-role&quot; &quot;$P-lbc-role&quot;; do
-  for a in $(aws iam list-attached-role-policies --role-name &quot;$r&quot; --query 'AttachedPolicies[].PolicyArn' --output text); do
-    retry aws iam detach-role-policy --role-name &quot;$r&quot; --policy-arn &quot;$a&quot;
+if made PROFILE &quot;$P-ops&quot;; then
+  retry aws iam remove-role-from-instance-profile --instance-profile-name &quot;$P-ops&quot; --role-name &quot;$P-ops-role&quot;
+  retry aws iam delete-instance-profile --instance-profile-name &quot;$P-ops&quot; &amp;&amp; unmake PROFILE
+fi
+made OPS_ROLE &quot;$P-ops-role&quot; &amp;&amp; retry aws iam delete-role-policy --role-name &quot;$P-ops-role&quot; --policy-name eks-describe
+drop_role() { # mark name
+  local a
+  made &quot;$1&quot; &quot;$2&quot; || return 0
+  for a in $(aws iam list-attached-role-policies --role-name &quot;$2&quot; --query 'AttachedPolicies[].PolicyArn' --output text); do
+    retry aws iam detach-role-policy --role-name &quot;$2&quot; --policy-arn &quot;$a&quot;
   done
-  retry aws iam delete-role --role-name &quot;$r&quot;; gone &quot;$r&quot; aws iam get-role --role-name &quot;$r&quot;
-done
-retry aws iam delete-policy --policy-arn &quot;arn:aws:iam::$ACCT:policy/$P-lbc-policy&quot;
+  retry aws iam delete-role --role-name &quot;$2&quot;; gone &quot;$2&quot; aws iam get-role --role-name &quot;$2&quot; &amp;&amp; unmake &quot;$1&quot;
+}
+drop_role NODE_ROLE &quot;$P-node-role&quot;; drop_role OPS_ROLE &quot;$P-ops-role&quot;; drop_role LBC_ROLE &quot;$P-lbc-role&quot;
+made LBC_POLICY &quot;$P-lbc-policy&quot; &amp;&amp;
+  retry aws iam delete-policy --policy-arn &quot;arn:aws:iam::$ACCT:policy/$P-lbc-policy&quot; &amp;&amp; unmake LBC_POLICY
 rm -f &quot;$(dirname &quot;$STATE&quot;)/ops_key&quot; &quot;$(dirname &quot;$STATE&quot;)/ops_key.pub&quot; &quot;$(dirname &quot;$STATE&quot;)/known_hosts&quot; &quot;$(dirname &quot;$STATE&quot;)/ops.env&quot;
 # Set the state file aside only when every line of the check is empty, so the create steps can run again.
 left=$(&quot;$H/98-verify-gone.sh&quot;); rc=$?
+# $P-cluster-role marks this state as the owner of the PREFIX, so it stays while anything else is left:
+# the next run then still finds the leftovers by tag.
+if ((!rc)) &amp;&amp; made CLUSTER_ROLE &quot;$P-cluster-role&quot; &amp;&amp;
+  ! grep -vxE &quot;IAM roles: $P-cluster-role *&quot; &lt;&lt;&lt;&quot;$left&quot; | grep -qvE ': *$'; then
+  drop_role CLUSTER_ROLE &quot;$P-cluster-role&quot;
+  left=$(&quot;$H/98-verify-gone.sh&quot;); rc=$?
+fi
 echo &quot;$left&quot;
-if ((rc)) || grep -qvE ': *$' &lt;&lt;&lt;&quot;$left&quot;; then log &quot;resources remain (or the check failed): $STATE is kept, run this again&quot;; exit 1; fi
+if ((rc)) || grep -qvE ': *$' &lt;&lt;&lt;&quot;$left&quot;; then log &quot;resources remain (or the check failed): $STATE is kept. Run this again; what this state did not create is not deleted&quot;; exit 1; fi
 mv &quot;$STATE&quot; &quot;$STATE.deleted-$(date -u +%Y%m%dT%H%M%SZ)&quot;
 </code></pre>
 </details>

@@ -31,7 +31,7 @@ export C1_VPC_NAME=<vpc-1> C2_VPC_NAME=<vpc-2>
 export C1_SUBNET_NAMES="<private-a> <private-b>" C2_NAT_SUBNET_NAME=<public-subnet-of-vpc-2>
 # 선택: C2_SUBNET_CIDRS="10.0.3.0/24 10.0.4.0/24", C2_SUBNET_AZS="ap-northeast-2a ap-northeast-2b", OPERATOR_CIDR=<host의 /32만 허용, VPC 1 API 접근용>
 cd scripts
-./00-preflight.sh          # 읽기 전용. DNS 속성, AZ 겹침, subnet, CIDR 겹침을 검사하고 어긋나면 exit 1
+./00-preflight.sh          # 읽기 전용. DNS 속성, AZ 겹침, subnet, CIDR 겹침, 이름 충돌을 검사하고 어긋나면 exit 1
 ./10-iam.sh && ./20-network.sh && ./30-clusters.sh && ./40-ops-instance.sh
 ./45-gateway-sg.sh && ./50-api-endpoint.sh && ./55-push-ops.sh
 ./ssh-ops.sh run 'cd lab && ./00-tools.sh && ./10-lbc.sh && ./20-istio.sh && ./30-remote-secrets.sh && ./40-apps.sh && ./50-check.sh'
@@ -45,7 +45,14 @@ cd scripts
 ./99-teardown.sh           # 마지막에 98-verify-gone.sh 실행. 모든 줄이 비어야 state 파일을 치움
 ```
 
-만드는 script는 state 파일(`~/.istio-mc/state.env`)에 그 단계의 ID가 있으면 멈춥니다. **중간에 실패하면 같은 script를 다시 실행하지 말고 `99-teardown.sh`를 먼저 실행하세요.** `99-teardown.sh`는 state의 ID를 지우고, NAT gateway, EIP, VPC endpoint, subnet, route table은 lab VPC의 tag 조회 결과도 지웁니다. resource configuration, resource gateway, EKS 클러스터, instance는 state와 이름을 기준으로 지우므로 `98-verify-gone.sh`의 결과를 확인하세요.
+만드는 script는 state 파일(`~/.istio-mc/state.env`)에 그 단계의 ID가 있으면 멈춥니다. **중간에 실패하면 같은 script를 다시 실행하지 말고 `99-teardown.sh`를 먼저 실행하세요.**
+
+`99-teardown.sh`는 **자기 state에 기록이 있는 것만** 지웁니다.
+
+- IAM role, instance profile, policy와 EKS 클러스터(node group, NLB, controller의 target group, SG 포함)는 `10-iam.sh`, `30-clusters.sh`가 만들기에 성공하면 남기는 `MADE_*` 표시가 있어야 지웁니다. 이름이 같은 다른 lab의 것은 지우지 않습니다.
+- NAT gateway, EIP, VPC endpoint, SG, subnet, route table은 state의 ID를 지우고, `$P-cluster-role` 표시가 있을 때만 tag와 정확한 이름으로 찾은 것도 지웁니다.
+- state 파일을 잃었으면 `99-teardown.sh`는 아무것도 지우지 않습니다. `98-verify-gone.sh`의 결과를 보고 자기 것인지 확인한 뒤 직접 지우세요.
+- `$P-cluster-role`은 다른 자원이 모두 없어진 뒤에 지웁니다. 남은 것이 있으면 다시 실행하세요.
 
 **생성과 삭제 script는 시험 뒤에 고쳤습니다.** 고친 부분은 `tests/test_istio_overlap_scripts.py`의 mock `aws` CLI로 확인했고, preflight와 조회 명령만 실제 account에서 읽기 전용으로 실행했습니다. 이 최종본으로 새 환경을 처음부터 만들고 지워 보지는 않았습니다.
 

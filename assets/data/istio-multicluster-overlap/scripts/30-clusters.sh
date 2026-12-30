@@ -4,16 +4,17 @@ source "$(dirname "$0")/env.sh"
 ACCT=$(aws sts get-caller-identity --query Account --output text)
 role_arn() { echo "arn:aws:iam::$ACCT:role/$1"; }
 
-create() { # cluster subnet1 subnet2
+create() { # cluster subnet1 subnet2 mark
   aws eks create-cluster --name "$1" --kubernetes-version "$K8S_VERSION" \
     --role-arn "$(role_arn "$P-cluster-role")" \
     --resources-vpc-config "subnetIds=$2,$3,endpointPublicAccess=false,endpointPrivateAccess=true" \
     --access-config authenticationMode=API,bootstrapClusterCreatorAdminPermissions=true \
     --upgrade-policy supportType=STANDARD --tags "$TAG_KEY=$TAG_VALUE" >/dev/null
+  save "MADE_$4" "$1"
   log "creating $1"
 }
-create "$C1" "$S1_1" "$S1_2"
-create "$C2" "$S2_1" "$S2_2"
+create "$C1" "$S1_1" "$S1_2" C1
+create "$C2" "$S2_1" "$S2_2" C2
 for c in "$C1" "$C2"; do aws eks wait cluster-active --name "$c"; done
 
 for c in "$C1" "$C2"; do
