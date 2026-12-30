@@ -2,6 +2,7 @@
 # Each cluster's private API endpoint, reachable from the OTHER VPC under its unchanged DNS name:
 # resource gateway (provider VPC) + resource configuration + resource VPC endpoint (consumer VPC).
 source "$(dirname "$0")/env.sh"
+fresh SG_RGW1 SG_RGW2 SG_EP1 SG_EP2 RGW1 RGW2 RC_API1 VPCE_API1 RC_API2 VPCE_API2
 
 save SG_RGW1 "$(new_sg "$V1" "$P-rgw1" "resource gateway in VPC1")"
 save SG_RGW2 "$(new_sg "$V2" "$P-rgw2" "resource gateway in VPC2")"

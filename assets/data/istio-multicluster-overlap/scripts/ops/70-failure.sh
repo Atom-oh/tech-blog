@@ -29,5 +29,5 @@ spec:
     outlierDetection: {consecutive5xxErrors: 3, interval: 5s, baseEjectionTime: 60s}
 YAML
 sleep 10
-scenario "outlierDetection (locality-aware failover)"
+scenario "outlierDetection only"
 k1 -n sample delete destinationrule helloworld

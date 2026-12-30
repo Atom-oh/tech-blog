@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # A private instance in VPC2 runs kubectl/istioctl: the operator host has no route into VPC2 (same CIDR as VPC1).
 source "$(dirname "$0")/env.sh"
+fresh SG_OPS OPS
+# Checked before anything is created: only one address may reach the VPC1 API.
+[[ -z ${OPERATOR_CIDR:-} || $OPERATOR_CIDR =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}/32$ ]] ||
+  { log "OPERATOR_CIDR must be a single address (x.x.x.x/32)"; exit 1; }
 
 save SG_OPS "$(new_sg "$V2" "$P-ops" "ops instance, no ingress")"
 AMI=$(aws ssm get-parameter --name /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64 --query Parameter.Value --output text)

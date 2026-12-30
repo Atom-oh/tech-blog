@@ -2,6 +2,7 @@
 # Each east-west gateway NLB, reachable from the other VPC under the NLB's own DNS name.
 # istiod resolves that name itself, so no Istio setting changes.
 source "$(dirname "$0")/env.sh"
+fresh RC_GW1 VPCE_GW1 RC_GW2 VPCE_GW2
 for i in 1 2; do
   save "NLB$i" "$(aws elbv2 describe-load-balancers --names "$P-c$i-eastwest" --query 'LoadBalancers[0].DNSName' --output text)"
 done

@@ -12,10 +12,11 @@ q "VPC endpoints"           aws ec2 describe-vpc-endpoints --filters "$f" --quer
 q "subnets"                 aws ec2 describe-subnets --filters "$f" --query 'Subnets[].SubnetId' --output text
 q "route tables"            aws ec2 describe-route-tables --filters "$f" --query 'RouteTables[].RouteTableId' --output text
 q "security groups"         aws ec2 describe-security-groups --filters "$f" --query 'SecurityGroups[].GroupId' --output text
-q "controller/EKS SGs"      aws ec2 describe-security-groups --query "SecurityGroups[?starts_with(GroupName,'eks-cluster-sg-$P-') || starts_with(GroupName,'k8s-istiosys') || starts_with(GroupName,'k8s-traffic-$P')].GroupId" --output text
+q "controller SGs"          aws ec2 describe-security-groups --filters "Name=tag:elbv2.k8s.aws/cluster,Values=$C1,$C2" --query 'SecurityGroups[].GroupId' --output text
+q "EKS cluster SGs"         aws ec2 describe-security-groups --filters "Name=tag:aws:eks:cluster-name,Values=$C1,$C2" --query 'SecurityGroups[].GroupId' --output text
 q "network interfaces"      aws ec2 describe-network-interfaces --query "NetworkInterfaces[?contains(Description,'$P-')].NetworkInterfaceId" --output text
 q "load balancers"          aws elbv2 describe-load-balancers --query "LoadBalancers[?starts_with(LoadBalancerName,'$P-')].LoadBalancerName" --output text
-q "target groups"           aws elbv2 describe-target-groups --query "TargetGroups[?starts_with(TargetGroupName,'k8s-istiosys')].TargetGroupName" --output text
+q "target groups"           lbc_target_groups
 q "resource gateways"       aws vpc-lattice list-resource-gateways --query "items[?starts_with(name,'$P-')].id" --output text
 q "resource configurations" aws vpc-lattice list-resource-configurations --query "items[?starts_with(name,'$P-')].id" --output text
 q "IAM roles"               aws iam list-roles --query "Roles[?starts_with(RoleName,'$P-')].RoleName" --output text

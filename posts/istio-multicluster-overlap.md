@@ -11,9 +11,9 @@ tags: eks, istio, networking, aws, vpc-lattice
 <p class="lead">두 VPC의 CIDR이 같으면 VPC peering을 만들 수 없고, 상대 internal NLB와 private API endpoint의 주소는 <strong>자기 VPC의 주소 대역</strong>이 됩니다. 서울 리전에서 <code>10.0.0.0/16</code> VPC 두 개에 private-only EKS를 하나씩 만들고, Istio sidecar multi-primary multi-network를 <strong>VPC resource endpoint</strong>(VPC Lattice resource gateway + resource configuration)로 연결했습니다.</p>
 
 <div class="callout warn"><strong>먼저 결론</strong><ul>
-<li>공식 multi-network 절차에 internal NLB annotation만 더하면 <b>10번 모두 timeout</b>이었습니다. istiod가 상대 NLB 이름을 겹치는 대역의 주소로 해석합니다.</li>
+<li>API server만 resource endpoint로 연결하고 gateway는 internal NLB로만 두면 <b>10번 모두 timeout</b>이었습니다. istiod가 상대 NLB 이름을 겹치는 대역의 주소로 해석합니다.</li>
 <li>resource configuration의 custom domain을 <b>상대의 EKS endpoint 이름, NLB 이름 그대로</b> 두면 Istio 설정과 remote secret을 바꾸지 않고 연결됩니다. 10번 모두 <code>200</code>이었고 mTLS의 SPIFFE ID가 유지됐습니다.</li>
-<li>이 경로의 VPC Lattice resource 연결과 NLB는 각각 idle timeout이 350초입니다. 420초 쉰 뒤 기본 설정의 sidecar는 <b>첫 요청이 timeout</b>이었습니다. <code>DestinationRule</code>의 <code>tcpKeepalive</code>를 설정한 client는 실패하지 않았습니다(비교 1회).</li>
+<li>이 경로의 VPC Lattice resource 연결과 NLB는 각각 idle timeout이 350초입니다. 기본 설정의 sidecar는 3회 모두 <b>처음 1~2개 요청이 timeout</b>이었습니다(420초 쉰 뒤 2회, 약 9분 쉰 뒤 1회). <code>DestinationRule</code>의 <code>tcpKeepalive</code>를 설정한 client는 실패하지 않았습니다(비교 1회).</li>
 <li>평균 지연은 같은 클러스터 안 호출보다 작은 요청에서 1.2~1.4ms, 64KiB에서 약 1.5ms 길었습니다.</li>
 </ul></div>
 
@@ -47,7 +47,7 @@ tags: eks, istio, networking, aws, vpc-lattice
 | Pod CIDR | 상대 Pod IP가 로컬 주소가 되어 도달하지 못함 | 지원 |
 | VPC CIDR | 도달하지 못함 | Pod 경로는 해결되지만 **gateway 주소와 API server 주소**가 겹치므로 별도 연결이 필요 |
 
-Pod CIDR과 Service CIDR이 겹치는 경우는 `kind` 클러스터 두 개를 같은 `10.244.0.0/16`, `10.96.0.0/16`으로 만들어 확인했습니다(Istio 1.32.2, MetalLB). network 이름을 다르게 두면 두 클러스터의 Pod IP가 같은데도 10번 모두 `200`이었습니다. **network 이름을 같게 두면** client sidecar의 endpoint가 상대 Pod IP(`10.244.0.9:8080`, 자기 클러스터에서는 다른 Pod의 주소)가 되어 10번 모두 timeout이었습니다. network 이름은 클러스터마다 다르게 줘야 합니다.
+Pod CIDR과 Service CIDR이 겹치는 경우는 `kind` 클러스터 두 개를 같은 `10.244.0.0/16`, `10.96.0.0/16`으로 만들어 확인했습니다(Istio 1.32.2, MetalLB). network 이름을 다르게 두면 두 클러스터의 Pod IP가 같은데도 10번 모두 `200`이었습니다. **network 이름을 같게 두면** client sidecar의 endpoint가 상대 Pod IP(`10.244.0.9:8080`, 자기 클러스터의 Pod CIDR 안이라 상대 클러스터로 나가지 않는 주소)가 되어 10번 모두 timeout이었습니다. network 이름은 클러스터마다 다르게 줘야 합니다.
 
 VPC CNI에서는 Pod IP가 VPC 주소이므로 VPC CIDR이 겹치면 Pod CIDR도 겹칠 수 있습니다. 아래는 이 경우입니다.
 
@@ -66,12 +66,12 @@ VPC CNI에서는 Pod IP가 VPC 주소이므로 VPC CIDR이 겹치면 Pod CIDR도
     <source media="(max-width: 820px)" srcset="../assets/istio-mc-overlap-path-mobile.svg" width="360" height="550">
     <img src="/assets/istio-mc-overlap-path.svg" width="960" height="470" alt="VPC 1의 sidecar는 VPC 1 안의 resource endpoint에 접속하고, VPC 2의 resource gateway가 internal NLB와 east-west gateway를 거쳐 Pod로 전달한다. istiod도 resource endpoint와 상대 resource gateway를 거쳐 상대 EKS API server에 접속한다.">
   </picture></a>
-  <figcaption>resource endpoint 4개(방향마다 API, gateway), resource gateway 2개를 만듭니다. <a href="/assets/istio-mc-overlap-path.svg">데스크톱 그림 확대</a> · <a href="/assets/istio-mc-overlap-path-mobile.svg">모바일 그림 확대</a></figcaption>
+  <figcaption>resource endpoint 4개(방향마다 API, gateway)와 resource gateway 2개(VPC마다 1개)를 만듭니다. <a href="/assets/istio-mc-overlap-path.svg">데스크톱 그림 확대</a> · <a href="/assets/istio-mc-overlap-path-mobile.svg">모바일 그림 확대</a></figcaption>
 </figure>
 
 설치 절차 자체(`cacerts`, `gen-eastwest-gateway.sh`, `expose-services.yaml`, remote secret 교환)는 [kubernetes-docs의 multi-cluster 문서](https://www.atomai.click/kubernetes-docs/ko/service-mesh/istio/advanced/02-multi-cluster)와 같습니다. 달라지는 것은 다음 세 가지입니다.
 
-1. east-west gateway Service를 internal NLB로 만들고, subnet과 security group을 지정하고, port는 15443만 엽니다.
+1. east-west gateway Service를 internal NLB로 만들고, subnet과 security group(SG)을 지정하고, port는 15443만 엽니다.
 2. 상대 API server와 상대 gateway를 resource endpoint로 연결합니다.
 3. cross-VPC host에 `tcpKeepalive`를 설정합니다([7절](#idle)).
 
@@ -163,9 +163,9 @@ done
 
 <h2 id="fail">3. 그대로 설치하면 실패하는 지점</h2>
 
-API server만 연결하고 gateway 연결은 만들지 않은 상태에서 먼저 요청했습니다. `istioctl remote-clusters`는 `synced`였습니다. cluster1의 sidecar가 받은 `httpbin` endpoint는 상대 NLB의 private IP 두 개였습니다(IP는 예시 값).
+API server만 연결하고 gateway 연결은 만들지 않은 상태에서 먼저 요청했습니다. `istioctl remote-clusters`는 `synced`였습니다. cluster1의 sidecar가 받은 `httpbin` endpoint는 상대 NLB의 private IP 두 개였습니다(IP는 예시 값). 이때 NLB의 SG에는 ingress 규칙이 없었고, 뒤의 `70-gateway-endpoint.sh`는 SG 규칙 추가와 resource endpoint 생성을 함께 합니다. 규칙이 있었더라도 두 VPC 사이에 route가 없으므로 VPC 1에서 이 주소로 보낸 packet은 상대 VPC에 가지 않습니다.
 
-`50-check.sh`의 출력에서 endpoint 두 줄(`10.0.3.20:15443`, `10.0.4.20:15443`)이 상대 NLB의 private IP이고, `exit code 28`은 `curl` timeout입니다.
+아래 파일은 `30-remote-secrets.sh`, `40-apps.sh`, `50-check.sh`의 출력에 따로 실행한 `nslookup`과 istiod log를 이어 붙인 것입니다. endpoint 두 줄(`10.0.3.20:15443`, `10.0.4.20:15443`)이 상대 NLB의 private IP이고, `exit code 28`은 `curl` timeout입니다.
 
 <details class="code" data-src="measured/baseline-before-gateway-endpoints.log" markdown="1">
 <summary>출력: gateway 연결 전, 10번 모두 timeout <code>measured/baseline-before-gateway-endpoints.log</code></summary>
@@ -272,6 +272,7 @@ done | sort | uniq -c
 # The custom domain name equals the target FQDN, so clients in the consumer VPC keep using the original name.
 source "$(dirname "$0")/env.sh"
 name=$1 rgw=$2 fqdn=$3 port=$4 vpc=$5 sg=$6 s1=$7 s2=$8 rc_var=$9 ep_var=${10}
+fresh "$rc_var" "$ep_var"
 
 save "$rc_var" "$(aws vpc-lattice create-resource-configuration --name "$name" --type SINGLE \
   --resource-gateway-identifier "$rgw" --protocol TCP --port-ranges "$port" \
@@ -305,6 +306,7 @@ done
 # Each cluster's private API endpoint, reachable from the OTHER VPC under its unchanged DNS name:
 # resource gateway (provider VPC) + resource configuration + resource VPC endpoint (consumer VPC).
 source "$(dirname "$0")/env.sh"
+fresh SG_RGW1 SG_RGW2 SG_EP1 SG_EP2 RGW1 RGW2 RC_API1 VPCE_API1 RC_API2 VPCE_API2
 
 save SG_RGW1 "$(new_sg "$V1" "$P-rgw1" "resource gateway in VPC1")"
 save SG_RGW2 "$(new_sg "$V2" "$P-rgw2" "resource gateway in VPC2")"
@@ -383,6 +385,7 @@ gateway도 같은 방법이며 대상과 custom domain이 **상대 NLB 이름**,
 # Each east-west gateway NLB, reachable from the other VPC under the NLB's own DNS name.
 # istiod resolves that name itself, so no Istio setting changes.
 source "$(dirname "$0")/env.sh"
+fresh RC_GW1 VPCE_GW1 RC_GW2 VPCE_GW2
 for i in 1 2; do
   save "NLB$i" "$(aws elbv2 describe-load-balancers --names "$P-c$i-eastwest" --query 'LoadBalancers[0].DNSName' --output text)"
 done
@@ -396,7 +399,7 @@ allow_from_sg "$SG_EP2" 15443 "$CSG2"
 
 </details>
 
-만든 뒤 Istio 설정을 바꾸거나 istiod를 재시작하지 않았습니다. 마지막 endpoint를 생성하고 약 1분 뒤 확인했을 때 cluster1 sidecar의 endpoint는 VPC 1 안의 주소 하나(`10.0.3.50:15443`)였고 10번 모두 `200`이었습니다. 전환에 걸린 최소 시간은 재지 않았습니다.
+만든 뒤 Istio 설정을 바꾸거나 istiod를 재시작하지 않았습니다. 마지막 endpoint를 생성하고 약 1분 뒤 확인했을 때 cluster1 sidecar의 endpoint는 VPC 1 안의 주소 하나(`10.0.3.50:15443`)였고 10번 모두 `200`이었습니다. 전환에 걸린 최소 시간은 재지 않았습니다. resource endpoint는 Availability Zone(AZ)이 다른 subnet 두 개에 만들었지만 sidecar의 endpoint는 연결 전 2개에서 연결 후 1개가 됐습니다. 주소가 하나만 보인 이유와 AZ 장애 때의 동작은 시험하지 않았습니다.
 
 <details class="code" data-src="measured/after-gateway-endpoints.log" markdown="1">
 <summary>출력: gateway 연결 후, 10번 모두 200 <code>measured/after-gateway-endpoints.log</code></summary>
@@ -745,7 +748,7 @@ cluster2의 east-west gateway를 0개로 줄였을 때(client timeout 3초)는 �
 | 없음 | v1 30, v2 27, 실패 3 | v1 37, **실패 23** | v1 34, v2 26 |
 | `outlierDetection`만 | v1 35, v2 25 | v1 36, **실패 24** | v1 26, v2 34 |
 
-첫 행 "정상"의 실패 3건은 gateway를 다시 만든 직후였고 NLB target 등록 중으로 추정합니다(원인은 확인하지 않았습니다).
+첫 행 "정상"의 실패 3건은 원인을 확인하지 않았습니다. 이 실행 직전에 중간에 멈춘 앞선 실행이 gateway를 0개로 줄였다가 다시 늘렸지만(그 log는 덮어써 남아 있지 않습니다), 이것이 원인인지는 확인하지 않았습니다.
 
 <details class="code" data-src="measured/failure.log" markdown="1">
 <summary>출력: gateway 0개, client timeout 3초 <code>measured/failure.log</code></summary>
@@ -823,7 +826,7 @@ spec:
     outlierDetection: {consecutive5xxErrors: 3, interval: 5s, baseEjectionTime: 60s}
 YAML
 sleep 10
-scenario "outlierDetection (locality-aware failover)"
+scenario "outlierDetection only"
 k1 -n sample delete destinationrule helloworld
 ```
 
@@ -855,6 +858,8 @@ spec:
 | `+ connectTimeout: 1s` | 3초 | v1 60, 실패 0 | 1.14초 |
 
 `75-failover-connect-timeout.sh`의 첫 출력 `Established connection`이 gateway Pod가 0개일 때도 TCP 연결이 되는 증거입니다.
+
+`connectTimeout: 1s`를 더한 시험에서 실패가 0건인 것은, 1초 뒤 연결 실패로 처리된 요청을 Istio의 [기본 retry](https://github.com/istio/istio/blob/release-1.32/pilot/pkg/networking/core/route/retry/retry.go)(2회, `connect-failure` 포함, 이미 시도한 host 제외)가 다른 endpoint로 보냈기 때문으로 추정합니다. `outlierDetection`은 연속 3회 실패한 뒤에야 endpoint를 제외합니다. `outlierDetection` 없이 `connectTimeout`만 둔 시험은 하지 않아 두 설정의 기여를 나누지 못했습니다. `outlierDetection`만 둔 시험은 client timeout(15초)이 기본 `connectTimeout`(10초)보다 긴데도 1건이 15.0초에 실패했고, 원인을 확인하지 않았습니다.
 
 <details class="code" data-src="measured/failover-connect-timeout.log" markdown="1">
 <summary>출력: TCP 연결 확인과 connectTimeout 전후 <code>measured/failover-connect-timeout.log</code></summary>
@@ -938,7 +943,9 @@ gw 1; k2 -n istio-system rollout status deploy/istio-eastwestgateway --timeout=1
 
 2회차의 `tcpKeepalive` 값은 `DestinationRule`을 다시 적용해 connection pool이 새로 만들어졌을 수 있어 쓰지 않습니다. 실패한 요청 뒤의 요청은 4~20ms에 `200`이었습니다. sidecar가 이미 닫힌 연결을 pool에 남겨 두고 있다가, 그 연결에 실린 요청이 응답을 받지 못한 것으로 판단합니다. Envoy의 connection 통계는 Istio 기본 설정에서 노출되지 않아 직접 확인하지 못했습니다.
 
-3회차 출력에서 `000 15.00…`이 timeout입니다. 첫 "warm requests"(직전 요청 약 9분 뒤)가 2회차, "requests after idle"이 3회차입니다. 1회차는 이 script의 앞 version으로 실행해 header가 다릅니다.
+1회차의 idle 뒤 요청(07:04:58)은 [8절](#eni)의 control plane elastic network interface(ENI) 교체(07:04:47~07:05:13)와 시각이 겹칩니다. data 경로는 API server의 ENI를 지나지 않아 관계가 없을 것으로 보지만 분리해 확인하지 않았습니다.
+
+3회차 출력에서 `000 15.00…`이 timeout입니다. 첫 "warm requests"가 2회차입니다. 직전 요청은 07:06:28에 끝났는데(약 9분 전), 그 실행은 idle 뒤 단계에서 API 연결이 거부돼 중단됐고 log를 다음 실행이 덮어써 공개 파일에 없습니다. "requests after idle"이 3회차입니다. 1회차는 이 script의 앞 version으로 실행해 header가 다릅니다.
 
 <details class="code" data-src="measured/idle-data-round3.log" markdown="1">
 <summary>출력: 2회차와 3회차, 세 client 비교 <code>measured/idle-data-round3.log</code></summary>
@@ -1106,7 +1113,7 @@ spec:
 
 핵심은 `tcpKeepalive`입니다. `time: 200s` 동안 data가 없으면 probe를 보내고 `interval: 30s` 간격으로 반복합니다. `time`은 350초보다 짧아야 합니다. 시험에서는 `workloadSelector`로 client 하나에만 적용했으며, selector를 빼고 모든 client에 적용하는 형태는 시험하지 않았습니다. 이 설정은 `DestinationRule`의 host마다 적용되므로 cluster를 넘는 host를 빠뜨리지 않아야 합니다. `meshConfig`의 전역 `tcpKeepalive`는 시험하지 않았습니다. 재시도가 설정된 요청은 결과가 다를 수 있으며, 긴 timeout 없이 요청하는 client는 더 오래 기다립니다.
 
-istiod의 원격 watch는 data plane과 다르게 동작했습니다. 900초 동안 변화 없이 둔 뒤 cluster2의 Deployment를 0으로 줄이면 cluster1 sidecar의 endpoint에서 1초 뒤 사라졌고, 다시 늘리면 4초 뒤 나타났습니다(Pod 기동 포함).
+istiod의 원격 watch는 data plane과 다르게 동작했습니다. 900초 동안 설정 변화 없이 둔 뒤 cluster2의 Deployment를 0으로 줄이면 cluster1 sidecar의 endpoint에서 1초 뒤 사라졌고, 다시 늘리면 4초 뒤 나타났습니다(Pod 기동 포함). 이 900초는 TCP 연결에 packet이 없었다는 뜻이 아닙니다. Kubernetes client의 HTTP/2 health check나 watch bookmark가 연결을 유지했을 수 있습니다.
 
 <details class="code" data-src="measured/idle-control-plane.log" markdown="1">
 <summary>출력: 900초 idle 뒤 endpoint 전파 <code>measured/idle-control-plane.log</code></summary>
@@ -1156,7 +1163,7 @@ for k in k1 k2; do $k -n istio-system logs deploy/istiod --since-time="$since" |
 
 - resource configuration의 대상이 IP가 아니라 domain 이름이므로 설정은 바꾸지 않았습니다.
 - 교체 약 9분 뒤(07:13) VPC 2에서 cluster1 API로 보낸 연결 몇 번이 `connection refused`였습니다. 1분 안에 다시 확인하니 20번 연속 `401`(연결 성공)이었습니다.
-- 실패가 관찰된 것은 cluster2의 istiod가 cluster1 API를 보는 경로입니다. 이 방향은 직전 20분의 istiod log에 원격 watch 관련 warn/error가 없었고 `remote-clusters`가 `synced`였다는 것까지만 확인했습니다. endpoint 전파를 다시 잰 것은 반대 방향이며, cluster1이 cluster2의 변화를 2초, 3초 만에 받았습니다.
+- 실패가 관찰된 것은 cluster2의 istiod가 cluster1 API를 보는 경로입니다. 이 방향은 직전 20분의 istiod log에 원격 watch 관련 warn/error(double-HBONE 안내 제외)가 없었고 `remote-clusters`가 `synced`였다는 것까지만 확인했습니다. warn/error는 걸러 낸 결과가 비어 있어 아래 출력에 줄이 없습니다. endpoint 전파를 다시 잰 것은 반대 방향이며, cluster1이 cluster2의 변화를 2초, 3초 만에 받았습니다.
 
 <details class="code" data-src="measured/eks-api-eni.log" markdown="1">
 <summary>기록: ENI 교체 시각과 API 연결 결과 <code>measured/eks-api-eni.log</code></summary>
@@ -1173,6 +1180,27 @@ imc-c2  10.0.3.31  in-use  07:05:13
 07:13:41  401@10.0.3.60
 07:13:45  000 (connection refused)
 ~07:14    401@10.0.3.60 x20
+```
+
+</details>
+
+<details class="code" data-src="measured/istiod-after-eni.log" markdown="1">
+<summary>출력: 교체 뒤 양쪽 istiod Pod와 remote-clusters <code>measured/istiod-after-eni.log</code></summary>
+
+```text
+== k1 istiod
+NAME                      READY   STATUS    RESTARTS   AGE
+istiod-76488b5444-2pmpd   1/1     Running   0          64m
+== k2 istiod
+NAME                    READY   STATUS    RESTARTS   AGE
+istiod-fb7b685c-h4c2c   1/1     Running   0          63m
+== remote-clusters
+NAME         SECRET                                        STATUS     ISTIOD                    REVISION
+cluster2                                                   synced     istiod-fb7b685c-h4c2c     default
+cluster1     istio-system/istio-remote-secret-cluster1     synced     istiod-fb7b685c-h4c2c     default
+NAME         SECRET                                        STATUS     ISTIOD                      REVISION
+cluster1                                                   synced     istiod-76488b5444-2pmpd     default
+cluster2     istio-system/istio-remote-secret-cluster2     synced     istiod-76488b5444-2pmpd     default
 ```
 
 </details>
@@ -1294,7 +1322,7 @@ done
 
 </details>
 
-연결에 드는 시간 요금(서울, Pricing API, 2026-12-30 조회)은 resource endpoint가 resource당 $0.026/h, NLB가 $0.0225/h입니다. 4개 endpoint와 2개 NLB를 730시간 두면 약 $109이며, endpoint 요금이 AZ별이면 약 $185입니다. 어느 쪽인지는 청구로 확인하지 않았습니다. 데이터 처리 요금은 별도입니다.
+연결에 드는 시간 요금(서울, Pricing API, 2026-12-30 조회)은 resource endpoint가 resource당 $0.026/h, NLB가 $0.0225/h입니다. 4개 endpoint와 2개 NLB를 730시간 두면 약 $109이며, endpoint 요금이 AZ별이면 약 $185입니다. Pricing API의 단위는 "per hour per VPC resource"이고 [PrivateLink 요금 페이지](https://aws.amazon.com/privatelink/pricing/)의 resource endpoint 계산 예시도 AZ 수를 곱하지 않아 $109 쪽으로 보이지만, 청구로 확인하지 않았습니다. 데이터 처리 요금은 별도입니다(서울 첫 구간, Pricing API 항목 기준 consumer $0.01/GB, provider $0.006/GB).
 
 <h2 id="options">10. 다른 방안의 선택 기준</h2>
 
@@ -1306,7 +1334,7 @@ done
 | **resource endpoint** (이 글) | CIDR 중복, 연결 대상이 적을 때 | 단방향, 350초 idle timeout, endpoint와 gateway의 AZ가 겹쳐야 함 | 약 $109~185 |
 | PrivateLink endpoint service | NLB 기반 구성이 표준일 때 | gateway 이름을 Route 53 private hosted zone으로 바꿔야 하고, API용 NLB는 ENI 교체에 맞춘 target 갱신 자동화 필요 | 약 $142 (2 AZ) |
 | TGW + private NAT | 이미 TGW가 중심일 때 | 겹치지 않는 secondary CIDR, route 설계 | 약 $221 + 데이터 |
-| VPC Lattice service로 서비스만 공개 | 메시를 합칠 필요가 없을 때 | Istio identity가 이어지지 않음 | 별도 |
+| VPC Lattice service로 서비스만 공개 | mesh를 합칠 필요가 없을 때 | Istio identity가 이어지지 않음 | 별도 |
 | IPv6 클러스터 | 새로 만들 수 있을 때 | 클러스터 재생성 | 검토 부족 |
 
 custom networking과 prefix delegation은 IP 부족 대책이며 겹치는 VPC 사이의 연결 수단이 아닙니다. ambient multicluster는 data plane 선택이므로 위 연결 방안 중 하나가 여전히 필요합니다. 클러스터가 3개 이상이면 endpoint 수가 방향 수에 비례해 늘어나므로 service network 방식과 다시 비교해야 합니다. 장기적으로는 IPAM으로 중복을 만들지 않는 편이 낫습니다.
@@ -1326,19 +1354,24 @@ sidecar의 [multicluster mesh와 multi-network는 Beta](https://istio.io/latest/
 
 <h2 id="scope">12. 미검증 항목과 정리</h2>
 
-측정 조건은 같은 Region, 같은 account, 클러스터 2개, 2026-12-30 하루의 몇 시간입니다. 다음은 확인하지 않았습니다.
+측정 조건은 같은 리전, 같은 account, 클러스터 2개, 2026-12-30 하루의 몇 시간입니다. 다음은 확인하지 않았습니다.
 
-- cross-Region, cross-account, 클러스터 3개 이상
+- 리전 간, account 간 구성, 클러스터 3개 이상
 - ambient, IPv6, TGW, PrivateLink endpoint service 방식
 - headless Service와 StatefulSet
 - resource gateway의 domain 재조회 주기와 ENI 교체 시 중단 시간
 - idle 뒤 실패를 만든 timeout이 VPC Lattice와 NLB 중 어느 쪽인지
 - 장시간(하루 이상) 운영, 대역폭 한계
 - resource endpoint 요금의 AZ별 과금 여부
+- `outlierDetection` 없이 `connectTimeout`만 둔 failover, `outlierDetection`만 둔 시험에서 15.0초 실패 1건의 원인
+- sidecar에 resource endpoint 주소가 하나만 보인 이유와 AZ 장애 때의 동작
+- 첫 장애 시험의 "정상" 실패 3건의 원인
 
 실행 script와 `kind` 재현은 [`assets/data/istio-multicluster-overlap/`](../assets/data/istio-multicluster-overlap/README.md)에 있습니다. script는 기존 VPC를 Name tag로 조회하며 VPC를 만들지 않습니다. 정리는 `99-teardown.sh`(LoadBalancer Service → resource endpoint → resource configuration → resource gateway → node group, cluster → NAT, EIP → SG, subnet → IAM 순서)와 `98-verify-gone.sh`를 씁니다.
 
-삭제 script는 실패할 수 있는 호출을 `retry`로 감싸고, 이미 없는 자원(`NotFound`)은 성공으로 봅니다. `98-verify-gone.sh`는 모든 줄이 비어 있어야 합니다.
+삭제 script는 삭제 호출을 재시도하고, `NotFound` 계열 오류만 삭제 완료로 봅니다. NAT gateway, EIP, resource endpoint, subnet, route table은 state 파일의 ID에 더해 lab VPC의 tag 조회 결과도 지우고, `98-verify-gone.sh`의 모든 줄이 비어야 state 파일을 치웁니다. 만드는 script는 state에 ID가 있으면 멈추므로, 중간에 실패하면 `99-teardown.sh`를 먼저 실행합니다.
+
+**이 글의 생성, 삭제 script는 시험 뒤에 고친 것입니다.** 고친 부분은 mock `aws` CLI test로 확인했고, preflight와 조회 명령만 실제 account에서 읽기 전용으로 실행했습니다. 고친 최종본으로 새 환경을 만들고 지우는 과정은 실행하지 않았습니다.
 
 <details class="code" data-src="scripts/99-teardown.sh" markdown="1">
 <summary>script: 시험 자원 삭제 <code>scripts/99-teardown.sh</code></summary>
@@ -1354,28 +1387,58 @@ retry() {
   local err
   for _ in $(seq 60); do
     err=$("$@" 2>&1 >/dev/null) && return 0
-    [[ $err == *NotFound* ]] && return 0   # already deleted: safe to run again
+    [[ $err == *NotFound* || $err == *NoSuchEntity* ]] && return 0   # already deleted: safe to run again
     sleep 10
   done
   echo "$err" >&2; return 1
 }
+# gone NAME CHECK...: the check has to fail with a "not found" error. Any other error (throttling,
+# expired credentials) says nothing about the resource, so it is checked again.
+gone() {
+  local d=$1 err; shift
+  for _ in $(seq 90); do
+    if ! err=$("$@" 2>&1 >/dev/null); then
+      grep -qiE 'NotFound|NoSuchEntity|does not exist' <<<"$err" && { log "gone: $d"; return 0; }
+      log "$d: check failed, retrying: $err"
+    fi
+    sleep 10
+  done
+  log "STILL PRESENT: $d"; return 1
+}
+endpoint_live() { # a deleted endpoint can still be described for a while
+  local s
+  s=$(aws ec2 describe-vpc-endpoints --vpc-endpoint-ids "$1" --query 'VpcEndpoints[0].State' --output text) || return
+  [[ ${s,,} != deleted ]] || { echo "NotFound: $1 is deleted" >&2; return 1; }
+}
+union() { tr ' \t' '\n\n' <<<"$*" | grep -vxE '(None)?' | sort -u; }
 
-gone() { local d=$1; shift; for _ in $(seq 90); do "$@" >/dev/null 2>&1 || { log "gone: $d"; return 0; }; sleep 10; done; log "STILL PRESENT: $d"; return 1; }
+# Tag lookups are limited to the two lab VPCs. Without both VPC IDs, only the IDs in the state file are used.
+V1=${V1:-$(vpc_id "$C1_VPC_NAME")}; V2=${V2:-$(vpc_id "$C2_VPC_NAME")}
+vpcs=""
+[[ $V1 == vpc-* && $V2 == vpc-* ]] && vpcs="$V1,$V2"
+[[ -n $vpcs ]] || log "VPC IDs unknown: skipping tag lookups"
+tag="Name=tag:$TAG_KEY,Values=$TAG_VALUE"
 
 # 1. LoadBalancer Services first, so the controller removes its NLBs and security groups.
 if [[ -n ${OPS:-} ]]; then
   "$H/ssh-ops.sh" run 'for c in c1 c2; do kubectl --context $c -n istio-system delete svc istio-eastwestgateway --timeout=300s; done'
 fi
-for i in 1 2; do gone "NLB $P-c$i-eastwest" aws elbv2 describe-load-balancers --names "$P-c$i-eastwest"; done
+for i in 1 2; do
+  n="$P-c$i-eastwest"
+  gone "NLB $n" aws elbv2 describe-load-balancers --names "$n" && continue
+  # The controller did not remove it, and nothing will once the cluster is gone.
+  arn=$(aws elbv2 describe-load-balancers --names "$n" --query 'LoadBalancers[0].LoadBalancerArn' --output text) &&
+    retry aws elbv2 delete-load-balancer --load-balancer-arn "$arn"
+  gone "NLB $n" aws elbv2 describe-load-balancers --names "$n" || { log "delete $n, then run this again"; exit 1; }
+done
 
 # 2. Resource endpoints -> resource configurations -> resource gateways.
-for v in VPCE_GW1 VPCE_GW2 VPCE_API1 VPCE_API2; do
-  [[ -n ${!v:-} ]] && aws ec2 delete-vpc-endpoints --vpc-endpoint-ids "${!v}" >/dev/null
-done
-for v in VPCE_GW1 VPCE_GW2 VPCE_API1 VPCE_API2; do
-  id=${!v:-}; [[ -n $id ]] || continue
-  gone "$id" bash -c "s=\$(aws ec2 describe-vpc-endpoints --vpc-endpoint-ids $id --query 'VpcEndpoints[0].State' --output text) && [[ \$s != deleted ]]"
-done
+ids="${VPCE_GW1:-} ${VPCE_GW2:-} ${VPCE_API1:-} ${VPCE_API2:-}"
+[[ -n $vpcs ]] && ids="$ids $(aws ec2 describe-vpc-endpoints --filters "Name=vpc-id,Values=$vpcs" "$tag" "Name=tag:Name,Values=$P-*" \
+  --query 'VpcEndpoints[?State!=`deleted`].VpcEndpointId' --output text)"
+endpoints=$(union "$ids")
+for id in $endpoints; do retry aws ec2 delete-vpc-endpoints --vpc-endpoint-ids "$id"; done
+for id in $endpoints; do gone "$id" endpoint_live "$id"; done
 for v in RC_GW1 RC_GW2 RC_API1 RC_API2; do
   [[ -n ${!v:-} ]] && retry aws vpc-lattice delete-resource-configuration --resource-configuration-identifier "${!v}"
 done
@@ -1383,33 +1446,44 @@ for v in RC_GW1 RC_GW2 RC_API1 RC_API2; do
   [[ -n ${!v:-} ]] && gone "${!v}" aws vpc-lattice get-resource-configuration --resource-configuration-identifier "${!v}"
 done
 for v in RGW1 RGW2; do
-  [[ -n ${!v:-} ]] && aws vpc-lattice delete-resource-gateway --resource-gateway-identifier "${!v}" >/dev/null
+  [[ -n ${!v:-} ]] && retry aws vpc-lattice delete-resource-gateway --resource-gateway-identifier "${!v}"
 done
 for v in RGW1 RGW2; do
   [[ -n ${!v:-} ]] && gone "${!v}" aws vpc-lattice get-resource-gateway --resource-gateway-identifier "${!v}"
 done
 
-# 3. Node groups, clusters, instance.
-for c in "$C1" "$C2"; do aws eks delete-nodegroup --cluster-name "$c" --nodegroup-name ng >/dev/null; done
+# 3. Node groups, clusters, the controller's target groups, instance.
+for c in "$C1" "$C2"; do retry aws eks delete-nodegroup --cluster-name "$c" --nodegroup-name ng; done
 for c in "$C1" "$C2"; do aws eks wait nodegroup-deleted --cluster-name "$c" --nodegroup-name ng; retry aws eks delete-cluster --name "$c"; done
 for c in "$C1" "$C2"; do aws eks wait cluster-deleted --name "$c"; gone "$c" aws eks describe-cluster --name "$c"; done
+for a in $(lbc_target_groups); do retry aws elbv2 delete-target-group --target-group-arn "$a"; done
 if [[ -n ${OPS:-} ]]; then
-  aws ec2 terminate-instances --instance-ids "$OPS" >/dev/null; aws ec2 wait instance-terminated --instance-ids "$OPS"
+  retry aws ec2 terminate-instances --instance-ids "$OPS"; aws ec2 wait instance-terminated --instance-ids "$OPS"
 fi
 
 # 4. NAT gateway and EIP (billed per hour, delete before the slow leftovers).
-if [[ -n ${NAT:-} ]]; then
-  aws ec2 delete-nat-gateway --nat-gateway-id "$NAT" >/dev/null
-  aws ec2 wait nat-gateway-deleted --nat-gateway-ids "$NAT"
-fi
-[[ -n ${EIP:-} ]] && aws ec2 release-address --allocation-id "$EIP"
+ids="${NAT:-}"
+[[ -n $vpcs ]] && ids="$ids $(aws ec2 describe-nat-gateways --filter "Name=vpc-id,Values=$V2" "$tag" "Name=tag:Name,Values=$P-nat" \
+  Name=state,Values=pending,available,failed --query 'NatGateways[].NatGatewayId' --output text)"
+for id in $(union "$ids"); do
+  retry aws ec2 delete-nat-gateway --nat-gateway-id "$id"
+  aws ec2 wait nat-gateway-deleted --nat-gateway-ids "$id"
+done
+ids="${EIP:-} $(aws ec2 describe-addresses --filters "$tag" "Name=tag:Name,Values=$P-nat" --query 'Addresses[].AllocationId' --output text)"
+for id in $(union "$ids"); do retry aws ec2 release-address --allocation-id "$id"; done
 
-# 5. Security groups (lab ones and the controller's), subnets, route table. ENIs take a while to disappear.
-sgs=$(aws ec2 describe-security-groups --filters "Name=tag:$TAG_KEY,Values=$TAG_VALUE" --query 'SecurityGroups[].GroupId' --output text)
-sgs="$sgs $(aws ec2 describe-security-groups --filters "Name=tag:elbv2.k8s.aws/cluster,Values=$C1,$C2" --query 'SecurityGroups[].GroupId' --output text)"
-# EKS cannot delete a cluster security group that our rules still reference, so it can be left behind.
-for c in "$C1" "$C2"; do
-  sgs="$sgs $(aws ec2 describe-security-groups --filters "Name=group-name,Values=eks-cluster-sg-$c-*" --query 'SecurityGroups[].GroupId' --output text)"
+# 5. Security groups (lab ones, the controller's and EKS's), subnets, route tables. ENIs take a while to disappear.
+ids="${SG_OPS:-} ${SG_GW1:-} ${SG_GW2:-} ${SG_RGW1:-} ${SG_RGW2:-} ${SG_EP1:-} ${SG_EP2:-} ${CSG1:-} ${CSG2:-}"
+if [[ -n $vpcs ]]; then
+  vf="Name=vpc-id,Values=$vpcs"
+  ids="$ids $(aws ec2 describe-security-groups --filters "$vf" "$tag" "Name=group-name,Values=$P-*" --query 'SecurityGroups[].GroupId' --output text)"
+  ids="$ids $(aws ec2 describe-security-groups --filters "$vf" "Name=tag:elbv2.k8s.aws/cluster,Values=$C1,$C2" --query 'SecurityGroups[].GroupId' --output text)"
+  # EKS cannot delete a cluster security group that our rules still reference, so it can be left behind.
+  ids="$ids $(aws ec2 describe-security-groups --filters "$vf" "Name=tag:aws:eks:cluster-name,Values=$C1,$C2" --query 'SecurityGroups[].GroupId' --output text)"
+fi
+sgs=$(union "$ids")
+for g in $sgs; do # show every target before touching its rules
+  log "security group to delete: $(aws ec2 describe-security-groups --group-ids "$g" --query 'SecurityGroups[0].[GroupId,GroupName,VpcId]' --output text 2>/dev/null || echo "$g (already gone)")"
 done
 for g in $sgs; do # break cross-references first
   rules=$(aws ec2 describe-security-group-rules --filters "Name=group-id,Values=$g" --query 'SecurityGroupRules[?!IsEgress].SecurityGroupRuleId' --output text)
@@ -1420,28 +1494,37 @@ for g in $sgs; do
     aws ec2 describe-security-groups --group-ids "$g" >/dev/null 2>&1 || break; sleep 10; done
   gone "$g" aws ec2 describe-security-groups --group-ids "$g"
 done
-for v in S2_1 S2_2; do
-  id=${!v:-}; [[ -n $id ]] || continue
+ids="${S2_1:-} ${S2_2:-}"
+[[ -n $vpcs ]] && ids="$ids $(aws ec2 describe-subnets --filters "Name=vpc-id,Values=$V2" "$tag" "Name=tag:Name,Values=$P-private-*" --query 'Subnets[].SubnetId' --output text)"
+for id in $(union "$ids"); do
   for _ in $(seq 60); do aws ec2 delete-subnet --subnet-id "$id" 2>/dev/null && break
     aws ec2 describe-subnets --subnet-ids "$id" >/dev/null 2>&1 || break; sleep 10; done
   gone "$id" aws ec2 describe-subnets --subnet-ids "$id"
 done
-[[ -n ${RTB2:-} ]] && aws ec2 delete-route-table --route-table-id "$RTB2" && gone "$RTB2" aws ec2 describe-route-tables --route-table-ids "$RTB2"
+ids="${RTB2:-}"
+[[ -n $vpcs ]] && ids="$ids $(aws ec2 describe-route-tables --filters "Name=vpc-id,Values=$V2" "$tag" "Name=tag:Name,Values=$P-private" --query 'RouteTables[].RouteTableId' --output text)"
+for id in $(union "$ids"); do
+  retry aws ec2 delete-route-table --route-table-id "$id" && gone "$id" aws ec2 describe-route-tables --route-table-ids "$id"
+done
 
 # 6. IAM.
 ACCT=$(aws sts get-caller-identity --query Account --output text)
-aws iam remove-role-from-instance-profile --instance-profile-name "$P-ops" --role-name "$P-ops-role"
-aws iam delete-instance-profile --instance-profile-name "$P-ops"
-aws iam delete-role-policy --role-name "$P-ops-role" --policy-name eks-describe
+retry aws iam remove-role-from-instance-profile --instance-profile-name "$P-ops" --role-name "$P-ops-role"
+retry aws iam delete-instance-profile --instance-profile-name "$P-ops"
+retry aws iam delete-role-policy --role-name "$P-ops-role" --policy-name eks-describe
 for r in "$P-cluster-role" "$P-node-role" "$P-ops-role" "$P-lbc-role"; do
   for a in $(aws iam list-attached-role-policies --role-name "$r" --query 'AttachedPolicies[].PolicyArn' --output text); do
-    aws iam detach-role-policy --role-name "$r" --policy-arn "$a"
+    retry aws iam detach-role-policy --role-name "$r" --policy-arn "$a"
   done
-  aws iam delete-role --role-name "$r"; gone "$r" aws iam get-role --role-name "$r"
+  retry aws iam delete-role --role-name "$r"; gone "$r" aws iam get-role --role-name "$r"
 done
-aws iam delete-policy --policy-arn "arn:aws:iam::$ACCT:policy/$P-lbc-policy"
+retry aws iam delete-policy --policy-arn "arn:aws:iam::$ACCT:policy/$P-lbc-policy"
 rm -f "$(dirname "$STATE")/ops_key" "$(dirname "$STATE")/ops_key.pub" "$(dirname "$STATE")/known_hosts" "$(dirname "$STATE")/ops.env"
-"$H/98-verify-gone.sh"
+# Set the state file aside only when every line of the check is empty, so the create steps can run again.
+left=$("$H/98-verify-gone.sh"); rc=$?
+echo "$left"
+if ((rc)) || grep -qvE ': *$' <<<"$left"; then log "resources remain (or the check failed): $STATE is kept, run this again"; exit 1; fi
+mv "$STATE" "$STATE.deleted-$(date -u +%Y%m%dT%H%M%SZ)"
 ```
 
 </details>
@@ -1464,10 +1547,11 @@ q "VPC endpoints"           aws ec2 describe-vpc-endpoints --filters "$f" --quer
 q "subnets"                 aws ec2 describe-subnets --filters "$f" --query 'Subnets[].SubnetId' --output text
 q "route tables"            aws ec2 describe-route-tables --filters "$f" --query 'RouteTables[].RouteTableId' --output text
 q "security groups"         aws ec2 describe-security-groups --filters "$f" --query 'SecurityGroups[].GroupId' --output text
-q "controller/EKS SGs"      aws ec2 describe-security-groups --query "SecurityGroups[?starts_with(GroupName,'eks-cluster-sg-$P-') || starts_with(GroupName,'k8s-istiosys') || starts_with(GroupName,'k8s-traffic-$P')].GroupId" --output text
+q "controller SGs"          aws ec2 describe-security-groups --filters "Name=tag:elbv2.k8s.aws/cluster,Values=$C1,$C2" --query 'SecurityGroups[].GroupId' --output text
+q "EKS cluster SGs"         aws ec2 describe-security-groups --filters "Name=tag:aws:eks:cluster-name,Values=$C1,$C2" --query 'SecurityGroups[].GroupId' --output text
 q "network interfaces"      aws ec2 describe-network-interfaces --query "NetworkInterfaces[?contains(Description,'$P-')].NetworkInterfaceId" --output text
 q "load balancers"          aws elbv2 describe-load-balancers --query "LoadBalancers[?starts_with(LoadBalancerName,'$P-')].LoadBalancerName" --output text
-q "target groups"           aws elbv2 describe-target-groups --query "TargetGroups[?starts_with(TargetGroupName,'k8s-istiosys')].TargetGroupName" --output text
+q "target groups"           lbc_target_groups
 q "resource gateways"       aws vpc-lattice list-resource-gateways --query "items[?starts_with(name,'$P-')].id" --output text
 q "resource configurations" aws vpc-lattice list-resource-configurations --query "items[?starts_with(name,'$P-')].id" --output text
 q "IAM roles"               aws iam list-roles --query "Roles[?starts_with(RoleName,'$P-')].RoleName" --output text

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # VPC2: one NAT gateway, two private lab subnets, one route table. Existing subnets and route tables are not touched.
 source "$(dirname "$0")/env.sh"
+fresh EIP NAT RTB2 S2_1 S2_2
 
 V1=$(vpc_id "$C1_VPC_NAME"); V2=$(vpc_id "$C2_VPC_NAME")
 [[ $V1 != None && $V2 != None ]] || exit 1

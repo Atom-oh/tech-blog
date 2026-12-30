@@ -24,7 +24,17 @@ mkdir -p "$(dirname "$STATE")"; touch "$STATE"
 source "$STATE"
 
 log()  { printf '[%s] %s\n' "$(date -u +%H:%M:%S)" "$*" >&2; }
-save() { sed -i "/^$1=/d" "$STATE"; printf '%s=%q\n' "$1" "$2" >> "$STATE"; printf -v "$1" '%s' "$2"; log "$1=$2"; }
+# save() refuses an empty or "None" value, so a failed AWS call cannot overwrite a recorded resource ID.
+save() { [[ -n $2 && $2 != None ]] || { log "empty value for $1; stop"; exit 1; }
+  sed -i "/^$1=/d" "$STATE"; printf '%s=%q\n' "$1" "$2" >> "$STATE"; printf -v "$1" '%s' "$2"; log "$1=$2"; }
+# Create steps do not run twice: a second run would add resources and forget the IDs of the first ones.
+fresh() { local v; for v in "$@"; do
+  [[ -z ${!v:-} ]] || { log "$v is already in $STATE: run 99-teardown.sh before creating again"; exit 1; }; done; }
+# ARNs of the target groups the load balancer controller made for the two lab clusters.
+lbc_target_groups() { local arns a
+  arns=$(aws elbv2 describe-target-groups --query "TargetGroups[?starts_with(TargetGroupName,'k8s-istiosys')].TargetGroupArn" --output text) || return
+  for a in $arns; do [[ $a == None ]] || aws elbv2 describe-tags --resource-arns "$a" --output text \
+    --query "TagDescriptions[?Tags[?Key=='elbv2.k8s.aws/cluster' && (Value=='$C1' || Value=='$C2')]].ResourceArn"; done; }
 
 vpc_id()    { aws ec2 describe-vpcs --filters "Name=tag:Name,Values=$1" --query 'Vpcs[0].VpcId' --output text; }
 vpc_cidr()  { aws ec2 describe-vpcs --vpc-ids "$1" --query 'Vpcs[0].CidrBlock' --output text; }
