@@ -3,7 +3,7 @@ title: "ELB for Envoy가 Istio Ingress Gateway를 대체할 수 있을까?"
 date: 2026-11-26
 updated: 2026-12-27
 description: "온프레미스 Pod 50개와 EKS 10~300개의 분배를 예로 들어, Gateway API로 Istio 인입 정책을 옮기고 Blue/Green 클러스터 사이에 요청을 단계적으로 이전하는 방법을 실측값과 함께 살펴봅니다."
-tags: envoy, istio, elb, eks, gateway-api
+tags: envoy, istio, elb, eks, gateway-api, reinvent
 ---
 
 **ELB for Envoy**를 쓰면 AWS가 Envoy 프록시의 패치와 확장을 맡고, 사용자는 리스너와 라우팅 규칙을 정의합니다. Istio Ingress Gateway의 역할을 어디까지 맡길 수 있을까요? 관리형 Envoy에 설정을 직접 넣으면 경로 재작성, 가중치 라우팅, 요청 제한을 별도 xDS 서버 없이 쓸 수 있습니다. 글의 수치는 대부분 도쿄 리전에서 직접 측정한 값입니다. 계산한 값과 로컬 Envoy에서 재현한 값도 있고, 그런 값에는 따로 표시했습니다. [AWS 출시 공지](https://aws.amazon.com/ko/about-aws/whats-new/2026/11/elastic-load-balancing-for-envoy-generally-available/)

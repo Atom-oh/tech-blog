@@ -3,7 +3,7 @@ title: "시크릿 없는 외부 API 호출"
 date: 2026-12-22
 updated: 2026-12-29
 description: "EKS Pod에 API 키를 저장하지 않고 IAM agent and workload identity(프리뷰)의 수명이 짧은 JWT로 AWS 밖 API에 인증하는 구조를 정리했습니다. 토큰을 받는 두 경로, 외부 서비스의 검증 항목, 수명과 발급 중단을 공개 문서로 설명합니다."
-tags: eks, iam, pod-identity, security, jwt, spiffe
+tags: eks, iam, pod-identity, security, jwt, spiffe, reinvent
 ---
 
 # 시크릿 없는 외부 API 호출

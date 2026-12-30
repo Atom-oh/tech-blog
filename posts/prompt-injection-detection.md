@@ -4,7 +4,7 @@ date: 2026-12-26
 updated: 2026-12-27
 order: 11
 description: "고객 메일 끝에 숨은 지시를 검사 API가 잡아 줄까요? 직접 만든 한국어·영어 문장 220개를 Amazon Bedrock Guardrails의 InvokeGuardrailChecks로 검사해, 잡는 것과 놓치는 것, 앱에서 검사를 둘 자리를 정리했습니다."
-tags: genai, bedrock, security
+tags: genai, bedrock, security, reinvent
 ---
 
 # 프롬프트 인젝션 탐지 API가 잡는 공격과 놓치는 공격

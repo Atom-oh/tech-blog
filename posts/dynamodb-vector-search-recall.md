@@ -4,7 +4,7 @@ date: 2026-12-26
 updated: 2026-12-27
 order: 20
 description: "비슷한 글 10개를 찾아 달라고 하면 진짜 가장 비슷한 10개가 올까요? 문단 10만 개를 DynamoDB와 S3 Vectors에 똑같이 넣고 정확도와 속도를 재고 비용을 계산해, 어느 쪽에 둘지 고르는 기준을 정리했습니다."
-tags: dynamodb, s3, vector-search, ai
+tags: dynamodb, s3, vector-search, ai, reinvent
 ---
 
 # DynamoDB 벡터 검색과 S3 Vectors의 선택 기준

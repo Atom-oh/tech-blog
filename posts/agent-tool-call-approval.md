@@ -4,7 +4,7 @@ date: 2026-12-26
 updated: 2026-12-28
 order: 12
 description: "'사장님이 허락했다'는 고객의 말에 AI 상담원이 한도를 넘는 환불을 부릅니다. 규칙을 프롬프트에만 적을 때와 실행 전에 정책으로 검사할 때를 대화 360번으로 비교하고, 정답을 아는 호출 60개로 정책이 못 막는 것까지 정리했습니다."
-tags: genai, bedrock, security
+tags: genai, bedrock, security, reinvent
 ---
 
 # AI 에이전트의 위험한 도구 호출을 모델 밖에서 막는 방법

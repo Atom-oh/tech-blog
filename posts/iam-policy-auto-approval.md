@@ -4,7 +4,7 @@ date: 2026-12-26
 updated: 2026-12-27
 order: 8
 description: "버킷 하나를 읽는 권한을 받는 데 며칠이 걸립니다. 정답을 아는 IAM 정책 변경 36개를 Access Analyzer의 검사로 나눠 보고, 무엇을 자동으로 통과시켜도 되고 무엇을 사람이 봐야 하는지 정리했습니다."
-tags: security, iam
+tags: security, iam, reinvent
 ---
 
 # 자동 승인해도 되는 IAM 정책 변경의 기준

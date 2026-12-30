@@ -4,7 +4,7 @@ date: 2026-12-26
 updated: 2026-12-27
 order: 29
 description: "사기를 더 잡으려고 기준을 조이면 정상 고객도 더 막힙니다. 실제 카드 거래 28만 건으로 그 대가를 세고, 내 서비스의 손해액으로 기준값을 고르는 스크립트를 만들었습니다."
-tags: security, machine-learning
+tags: security, machine-learning, reinvent
 ---
 
 # 사기 탐지 기준값의 대가

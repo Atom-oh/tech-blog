@@ -4,7 +4,7 @@ date: 2026-12-26
 updated: 2026-12-27
 order: 23
 description: "같은 Express 앱을 이벤트 함수와 Lambda Web Functions에 올리고 요청 200개를 한꺼번에 보냈습니다. 실행 환경은 190여 개, 71개, 3개로 달랐고, 같은 전역 변수 버그가 떠 있는 환경의 수에 따라 숨었다가 드러났습니다. 요금이 달라지는 방식과 고칠 코드를 정리했습니다."
-tags: lambda, serverless, nodejs
+tags: lambda, serverless, nodejs, reinvent
 ---
 
 # 요청 200개를 받는 Lambda 실행 환경의 수

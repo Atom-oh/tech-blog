@@ -3,7 +3,7 @@ title: "AI가 만든 코드는 어디서 돌려야 할까: 컨테이너, Lambda 
 date: 2026-12-20
 updated: 2026-12-29
 description: "AI 에이전트가 만든 코드를 실행할 격리 경계를 고르기 위해, 컨테이너와 Lambda MicroVMs, EKS의 Nitro Sandboxes를 같은 탐침 앱으로 띄워 커널, 시작 시간, 멈춤과 재개, 성능 오버헤드, attestation을 실측했습니다."
-tags: lambda, eks, security, isolation
+tags: lambda, eks, security, isolation, reinvent
 ---
 
 # AI가 만든 코드는 어디서 돌려야 할까: 컨테이너, Lambda MicroVMs, Nitro Sandboxes 실측

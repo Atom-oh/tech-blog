@@ -4,7 +4,7 @@ date: 2026-12-26
 updated: 2026-12-27
 order: 24
 description: "Lambda를 내 계정의 EC2 인스턴스에서 돌리면 언제부터 싸질까요? 같은 코드를 일반 Lambda와 Managed Instances에 올려 네 가지 부하에서 비용과 응답 시간을 재고, 내 함수의 손익분기를 구하는 계산기를 만들었습니다."
-tags: serverless, lambda, cost
+tags: serverless, lambda, cost, reinvent
 ---
 
 # Lambda Managed Instances의 손익분기

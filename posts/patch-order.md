@@ -4,7 +4,7 @@ date: 2026-12-26
 updated: 2026-12-29
 order: 10
 description: "취약점 목록에서 '심각'부터 고치고 '보통'은 다음 달로 미뤘습니다. 18개월치 공개 자료로 그 순서를 채점해, 심각도 점수가 놓치는 것과 순서를 다시 정하는 방법을 정리했습니다."
-tags: security, inspector
+tags: security, inspector, reinvent
 ---
 
 # 심각도 점수만 본 패치 순서의 빈틈
