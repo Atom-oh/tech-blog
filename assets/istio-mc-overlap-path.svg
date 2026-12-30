@@ -21,5 +21,5 @@
 <path d="M696 332L744 332" stroke="#262724" stroke-width="2.5" fill="none" stroke-dasharray="7 6"/><path d="M735 337L744 332L735 327" stroke="#262724" stroke-width="2.5" fill="none"/>
 <text x="480" y="150" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">15443 · mTLS 유지</text>
 <text x="480" y="320" font-size="13" fill="#5f615a" font-weight="normal" text-anchor="middle">443 · TLS 유지</text>
-<text x="28" y="448" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">실선: data plane, 점선: control plane. 두 VPC 사이에는 peering, TGW route가 없다.</text>
+<text x="28" y="448" font-size="14" fill="#5f615a" font-weight="normal" text-anchor="start">실선: data plane, 점선: control plane. 두 VPC 사이에는 peering, Transit Gateway route가 없다.</text>
 </svg>

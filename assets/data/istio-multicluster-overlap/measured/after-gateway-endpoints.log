@@ -11,8 +11,8 @@ imc-c2-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com
 --- 10 requests from cluster1
      10 200
 --- NLB2 resolved inside cluster1
-Server:		172.20.0.10
-Address:	172.20.0.10:53
+Server:		<cluster-dns>
+Address:	<cluster-dns>:53
 
 Name:	imc-c2-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com
 Address: 10.0.3.50

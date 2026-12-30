@@ -30,8 +30,8 @@ command terminated with exit code 28
 --- NLB2 resolved in VPC2 (where it lives)
 10.0.4.20
 --- NLB2 resolved inside cluster1
-Server:		172.20.0.10
-Address:	172.20.0.10:53
+Server:		<cluster-dns>
+Address:	<cluster-dns>:53
 
 Non-authoritative answer:
 

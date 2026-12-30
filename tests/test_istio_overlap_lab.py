@@ -49,7 +49,9 @@ class Numbers(unittest.TestCase):
         self.assertEqual(len(rows), 12)
         self.assertTrue(all(set(re.findall(r'"(\d+)"', r[-1])) == {"200"} for r in rows))
         post = POST.read_text(encoding="utf-8")
-        for prefix, column, shown in [("in-cluster-qps200", 3, "2.45~2.47"), ("cross-qps200", 3, "3.43~3.49"),
+        for prefix, column, shown in [("in-cluster-qps200", 2, "2.24~2.26"), ("cross-qps200", 2, "3.42~3.64"),
+                                      ("in-cluster-64k", 2, "3.16~3.18"), ("cross-64k", 2, "4.62~4.72"),
+                                      ("in-cluster-qps200", 3, "2.45~2.47"), ("cross-qps200", 3, "3.43~3.49"),
                                       ("in-cluster-qps200", 6, "3.84~4.11"), ("cross-qps200", 6, "7.7~14.5"),
                                       ("in-cluster-64k", 3, "3.17~3.23"), ("cross-64k", 3, "4.54~4.56")]:
             values = [float(r[column]) for r in rows if r[0].startswith(prefix)]

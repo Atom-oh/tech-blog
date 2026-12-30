@@ -4,7 +4,15 @@ source "$(dirname "$0")/env.sh"
 set +e
 H="$(dirname "$0")"
 # Deletes can be refused for a while (API throttling, "update in progress"): try again.
-retry() { for _ in $(seq 60); do "$@" >/dev/null && return 0; sleep 10; done; return 1; }
+retry() {
+  local err
+  for _ in $(seq 60); do
+    err=$("$@" 2>&1 >/dev/null) && return 0
+    [[ $err == *NotFound* ]] && return 0   # already deleted: safe to run again
+    sleep 10
+  done
+  echo "$err" >&2; return 1
+}
 
 gone() { local d=$1; shift; for _ in $(seq 90); do "$@" >/dev/null 2>&1 || { log "gone: $d"; return 0; }; sleep 10; done; log "STILL PRESENT: $d"; return 1; }
 
@@ -53,6 +61,10 @@ fi
 # 5. Security groups (lab ones and the controller's), subnets, route table. ENIs take a while to disappear.
 sgs=$(aws ec2 describe-security-groups --filters "Name=tag:$TAG_KEY,Values=$TAG_VALUE" --query 'SecurityGroups[].GroupId' --output text)
 sgs="$sgs $(aws ec2 describe-security-groups --filters "Name=tag:elbv2.k8s.aws/cluster,Values=$C1,$C2" --query 'SecurityGroups[].GroupId' --output text)"
+# EKS cannot delete a cluster security group that our rules still reference, so it can be left behind.
+for c in "$C1" "$C2"; do
+  sgs="$sgs $(aws ec2 describe-security-groups --filters "Name=group-name,Values=eks-cluster-sg-$c-*" --query 'SecurityGroups[].GroupId' --output text)"
+done
 for g in $sgs; do # break cross-references first
   rules=$(aws ec2 describe-security-group-rules --filters "Name=group-id,Values=$g" --query 'SecurityGroupRules[?!IsEgress].SecurityGroupRuleId' --output text)
   [[ -n $rules && $rules != None ]] && aws ec2 revoke-security-group-ingress --group-id "$g" --security-group-rule-ids $rules >/dev/null

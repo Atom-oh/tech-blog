@@ -41,8 +41,8 @@
 <div class="callout warn"><strong>먼저 결론</strong><ul>
 <li>공식 multi-network 절차에 internal NLB annotation만 더하면 <b>10번 모두 timeout</b>이었습니다. istiod가 상대 NLB 이름을 겹치는 대역의 주소로 해석합니다.</li>
 <li>resource configuration의 custom domain을 <b>상대의 EKS endpoint 이름, NLB 이름 그대로</b> 두면 Istio 설정과 remote secret을 바꾸지 않고 연결됩니다. 10번 모두 <code>200</code>이었고 mTLS의 SPIFFE ID가 유지됐습니다.</li>
-<li>VPC Lattice는 350초 동안 traffic이 없는 연결을 닫습니다. 기본 설정의 sidecar는 idle 뒤 <b>첫 요청이 timeout</b>이었습니다. <code>DestinationRule</code>의 <code>tcpKeepalive</code>를 설정한 client는 실패하지 않았습니다(비교 1회).</li>
-<li>지연은 같은 클러스터 안 호출보다 p50이 약 1ms(64KiB는 약 1.4ms) 길었습니다.</li>
+<li>이 경로의 VPC Lattice resource 연결과 NLB는 각각 idle timeout이 350초입니다. 420초 쉰 뒤 기본 설정의 sidecar는 <b>첫 요청이 timeout</b>이었습니다. <code>DestinationRule</code>의 <code>tcpKeepalive</code>를 설정한 client는 실패하지 않았습니다(비교 1회).</li>
+<li>평균 지연은 같은 클러스터 안 호출보다 작은 요청에서 1.2~1.4ms, 64KiB에서 약 1.5ms 길었습니다.</li>
 </ul></div>
 
 <nav class="toc">
@@ -106,7 +106,7 @@
 <tbody>
 <tr>
 <td>VPC</td>
-<td>기존 VPC 두 개, 둘 다 <code>10.0.0.0/16</code>, peering과 TGW route 없음</td>
+<td>기존 VPC 두 개, 둘 다 <code>10.0.0.0/16</code>, peering과 Transit Gateway(TGW) route 없음</td>
 </tr>
 <tr>
 <td>EKS</td>
@@ -205,7 +205,7 @@ $ kubectl --context c1 get nodes            # VPC 1 클러스터의 node 2대가
 <p><code>meshNetworks</code>에 gateway 주소를 정적으로 넣는 방법도 <code>kind</code>에서 확인했습니다. <code>topology.istio.io/network</code> label이 있는 gateway Service가 있으면 istiod는 <strong>label로 발견한 주소만</strong> endpoint에 썼고, <code>meshNetworks</code> 주소는 label을 제거한 뒤에야 쓰였습니다(1.32.2). <a href="https://github.com/istio/istio/blob/release-1.32/pilot/pkg/xds/endpoints/ep_filters.go"><code>ep_filters.go</code></a>가 해당 cluster의 gateway를 먼저 고르기 때문입니다. 정적 주소로 덮어쓰려면 label도 제거해야 하므로, EKS 구성에서는 DNS를 바꾸는 방식을 썼습니다.</p>
 <h2 id="verify">6. 검증: identity, 정책, 한쪽 장애</h2>
 
-<p><code>helloworld</code> v1은 cluster1, v2는 cluster2에 두고 cluster1에서 20번 호출하면 v1 8번, v2 12번이었습니다. HTTP <code>200</code>만으로는 mTLS identity가 유지됐는지 알 수 없어, cluster2의 <code>httpbin</code>이 받은 XFCC header와 <code>AuthorizationPolicy</code>를 확인했습니다.</p>
+<p><code>helloworld</code> v1은 cluster1, v2는 cluster2에 두고 cluster1에서 20번 호출하면 v1 8번, v2 12번이었습니다. HTTP <code>200</code>만으로는 mTLS identity가 유지됐는지 알 수 없어, cluster2의 <code>httpbin</code>이 받은 <code>x-forwarded-client-cert</code> header와 <code>AuthorizationPolicy</code>를 확인했습니다.</p>
 <pre><code class="language-text">By=spiffe://cluster.local/ns/sample/sa/httpbin;...;URI=spiffe://cluster.local/ns/sample/sa/curl
 
 # cluster2에 sample/curl principal만 허용하는 AuthorizationPolicy
@@ -274,7 +274,7 @@ spec:
 </table>
 <h2 id="idle">7. idle connection</h2>
 
-<p>VPC Lattice의 resource 연결에는 <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/quotas.html">350초 idle timeout</a>이 있고, 문서는 TCP keepalive로 늘릴 수 있다고 적습니다. 요청 5개를 보내고 쉰 뒤 다시 5개를 보냈습니다(client timeout 15초).</p>
+<p>이 경로에는 350초 idle timeout이 두 개 있습니다. VPC Lattice의 <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/quotas.html">resource 연결</a>(문서는 TCP keepalive로 늘릴 수 있다고 적음)과 <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/update-idle-timeout.html">NLB TCP listener</a>(기본값, 변경 가능)입니다. <strong>어느 쪽이 연결을 닫았는지는 분리해서 시험하지 않았습니다.</strong> 같은 클러스터 안 대조는 두 구간을 모두 거치지 않습니다. 요청 5개를 보내고 쉰 뒤 다시 5개를 보냈습니다(client timeout 15초).</p>
 <table>
 <thead>
 <tr>
@@ -323,7 +323,7 @@ spec:
 <ul>
 <li>resource configuration의 대상이 IP가 아니라 domain 이름이므로 설정은 바꾸지 않았습니다.</li>
 <li>교체 약 9분 뒤(07:13) VPC 2에서 cluster1 API로 보낸 연결 몇 번이 <code>connection refused</code>였습니다. 1분 안에 다시 확인하니 20번 연속 <code>401</code>(연결 성공)이었습니다.</li>
-<li>그 뒤 cluster1이 cluster2의 endpoint 변화를 2초, 3초 만에 받았고, 직전 20분의 istiod log에 원격 watch 관련 warn/error는 없었습니다. 반대 방향의 전파는 다시 확인하지 않았습니다.</li>
+<li>실패가 관찰된 것은 cluster2의 istiod가 cluster1 API를 보는 경로입니다. 이 방향은 직전 20분의 istiod log에 원격 watch 관련 warn/error가 없었고 <code>remote-clusters</code>가 <code>synced</code>였다는 것까지만 확인했습니다. endpoint 전파를 다시 잰 것은 반대 방향이며, cluster1이 cluster2의 변화를 2초, 3초 만에 받았습니다.</li>
 </ul>
 <p>resource gateway가 이전 ENI 주소로 연결한 것으로 추정하지만 확인하지 못했습니다. domain 대상을 <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-gateway.html">다시 조회하는 주기</a>는 문서에서 찾지 못했고, 연결이 몇 분 동안 실패했는지도 재지 않았습니다. 이 구성을 운영하려면 양쪽 istiod의 원격 API 연결 오류와 <code>istioctl remote-clusters</code> 상태를 감시해야 합니다.</p>
 <h2 id="cost">9. 지연과 비용</h2>
@@ -334,6 +334,7 @@ spec:
 <tr>
 <th>부하</th>
 <th>경로</th>
+<th>평균</th>
 <th>p50</th>
 <th>p90</th>
 <th>p99</th>
@@ -343,6 +344,7 @@ spec:
 <tr>
 <td>200 qps, 연결 8, 작은 요청</td>
 <td>안</td>
+<td>2.24~2.26</td>
 <td>2.45~2.47</td>
 <td>2.91~2.92</td>
 <td>3.84~4.11</td>
@@ -350,6 +352,7 @@ spec:
 <tr>
 <td></td>
 <td>cross</td>
+<td>3.42~3.64</td>
 <td>3.43~3.49</td>
 <td>3.93~3.96</td>
 <td>7.7~14.5</td>
@@ -357,6 +360,7 @@ spec:
 <tr>
 <td>50 qps, 연결 4, 64KiB</td>
 <td>안</td>
+<td>3.16~3.18</td>
 <td>3.17~3.23</td>
 <td>3.88</td>
 <td>5.08~5.42</td>
@@ -364,12 +368,14 @@ spec:
 <tr>
 <td></td>
 <td>cross</td>
+<td>4.62~4.72</td>
 <td>4.54~4.56</td>
 <td>4.98~5.05</td>
 <td>9.0~9.4</td>
 </tr>
 </tbody>
 </table>
+<p><code>fortio</code> histogram의 이 구간 bucket 폭은 1ms이고 percentile은 bucket 안에서 보간한 값입니다. 작은 요청의 percentile은 대부분 3~4ms bucket 하나에 걸리므로, 경로 간 차이는 평균으로 비교합니다.</p>
 <p>cross 경로에는 resource endpoint, resource gateway, NLB, east-west gateway가 모두 포함됩니다. 직접 routing이 가능한 구성과는 비교하지 않았고, AZ를 고정하지 않았습니다.</p>
 <p>연결에 드는 시간 요금(서울, Pricing API, 2026-12-30 조회)은 resource endpoint가 resource당 $0.026/h, NLB가 $0.0225/h입니다. 4개 endpoint와 2개 NLB를 730시간 두면 약 $109이며, endpoint 요금이 AZ별이면 약 $185입니다. 어느 쪽인지는 청구로 확인하지 않았습니다. 데이터 처리 요금은 별도입니다.</p>
 <h2 id="options">10. 다른 방안의 선택 기준</h2>
@@ -400,7 +406,7 @@ spec:
 <tr>
 <td>PrivateLink endpoint service</td>
 <td>NLB 기반 구성이 표준일 때</td>
-<td>gateway 이름을 PHZ로 바꿔야 하고, API용 NLB는 ENI 교체에 맞춘 target 갱신 자동화 필요</td>
+<td>gateway 이름을 Route 53 private hosted zone으로 바꿔야 하고, API용 NLB는 ENI 교체에 맞춘 target 갱신 자동화 필요</td>
 <td>약 $142 (2 AZ)</td>
 </tr>
 <tr>
@@ -431,9 +437,10 @@ spec:
 <li>resource VPC endpoint의 상태값은 <code>Available</code>(대문자 A)입니다. interface endpoint의 <code>available</code>만 기다리는 script는 끝나지 않습니다.</li>
 <li>cross-cluster 확인은 <code>remote-clusters</code>의 <code>synced</code>나 endpoint의 <code>HEALTHY</code>가 아니라 <strong>실제 요청</strong>으로 합니다.</li>
 <li>failover 시험의 client timeout이 <code>connectTimeout</code>보다 짧으면 <code>outlierDetection</code>이 동작하지 않는 것처럼 보입니다.</li>
-<li>idle 시간 없이 연속 요청만 보내면 350초 문제가 나타나지 않습니다.</li>
+<li>idle 시간 없이 연속 요청만 보내면 idle timeout 문제가 나타나지 않습니다.</li>
 <li><code>kind</code>에서 MetalLB 주소 범위는 <code>kind</code> docker network의 실제 subnet 안에서 잡아야 합니다. <code>/16</code>으로 가정해 범위를 잡았더니 subnet 밖이 되어 모든 요청이 timeout이었습니다.</li>
 <li>정리할 때 <code>delete-resource-configuration</code>이 <code>ThrottlingException</code>으로, <code>eks delete-cluster</code>가 "update in progress"로 거부됐습니다. 삭제 호출은 재시도해야 합니다.</li>
+<li>클러스터를 지운 뒤에도 EKS cluster security group(<code>eks-cluster-sg-*</code>)이 남았습니다. endpoint SG의 rule이 이 SG를 참조하고 있었기 때문으로 판단합니다. rule을 먼저 지우고 직접 삭제해야 했습니다.</li>
 <li>load가 높은 host에서는 <code>kind</code> 생성이 kubeadm timeout으로 실패해 timeout을 늘렸습니다.</li>
 </ul>
 <h2 id="scope">12. 미검증 항목과 정리</h2>
@@ -444,10 +451,11 @@ spec:
 <li>ambient, IPv6, TGW, PrivateLink endpoint service 방식</li>
 <li>headless Service와 StatefulSet</li>
 <li>resource gateway의 domain 재조회 주기와 ENI 교체 시 중단 시간</li>
+<li>idle 뒤 실패를 만든 timeout이 VPC Lattice와 NLB 중 어느 쪽인지</li>
 <li>장시간(하루 이상) 운영, 대역폭 한계</li>
 <li>resource endpoint 요금의 AZ별 과금 여부</li>
 </ul>
-<p>실행 script와 <code>kind</code> 재현은 <a href="https://github.com/Atom-oh/tech-blog/tree/main/assets/data/istio-multicluster-overlap"><code>assets/data/istio-multicluster-overlap/</code></a>에 있습니다. script는 기존 VPC를 Name tag로 조회하며 VPC를 만들지 않습니다. 정리는 <code>99-teardown.sh</code>(LoadBalancer Service → resource endpoint → resource configuration → resource gateway → node group, cluster → NAT, EIP → SG, subnet → IAM 순서)와 <code>98-verify-gone.sh</code>를 씁니다.</p>
+<p>실행 script와 <code>kind</code> 재현은 <a href="../assets/data/istio-multicluster-overlap/README.md"><code>assets/data/istio-multicluster-overlap/</code></a>에 있습니다. script는 기존 VPC를 Name tag로 조회하며 VPC를 만들지 않습니다. 정리는 <code>99-teardown.sh</code>(LoadBalancer Service → resource endpoint → resource configuration → resource gateway → node group, cluster → NAT, EIP → SG, subnet → IAM 순서)와 <code>98-verify-gone.sh</code>를 씁니다.</p>
 <h2 id="refs">13. 참고 자료</h2>
 
 <ul>
