@@ -13,6 +13,11 @@ tags: kubernetes, eks, kro, canary, argo-rollouts, karpenter, spot
 
 <div class="callout"><strong>먼저 결론</strong>앱 전체가 리소스 하나로 배포됐습니다. 서울의 EKS에서 버전 한 줄을 바꾸자 <strong>3회 모두 canary → AZ a → b → c 순서로 올라갔고 실패한 요청은 0건</strong>이었습니다. 요청의 20%가 실패하는 버전은 6회 모두 되돌려졌습니다. canary에서 걸리면 약 30초, AZ a까지 올라간 뒤 걸리면 약 2분이고, 그사이 회차마다 73~228건이 실패했습니다. 배포 중에 Spot Node 3대를 회수하고 직접 만든 Controller 두 개를 죽여도 4회 모두 이어서 끝났습니다. 실패는 결함이 있던 첫 회차의 139건(0.083%)뿐이고, 결함을 고친 뒤 3회는 0건입니다. 회수를 12번 더 해서 찾은 원인은 <strong>Controller가 임시 Deployment에 kro의 라벨까지 복사한 것</strong>이었습니다(<a href="#cause">주의할 점</a>). <a href="../eks-all-spot-stability/">1편</a> 저장소의 원안은 로컬 시험(kind)에서 <strong>manifest를 통째로 바꿔 넣으면 세 AZ가 한꺼번에 바뀌었고, 배포를 맡은 Job이 죽으면 절반에서 멈췄습니다.</strong></div>
 
+<figure class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/bpnILKY7HRA?playsinline=1" title="여섯 곳을 고치는 배포, 한 줄로 끝낼 수 있을까? 나쁘면 되돌아오게 | 스팟으로 EKS 5/5" data-poster="../assets/videos/eks-kro-zonal-rollout/youtube.jpg" width="800" height="450" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<figcaption><a href="https://youtu.be/bpnILKY7HRA">YouTube에서 보기</a> · 한국어 해설 · 4분 56초 · <a href="https://youtu.be/bpnILKY7HRA?t=46">00:46 여섯 곳을 한 줄로</a> · <a href="https://youtu.be/bpnILKY7HRA?t=177">02:57 첫 AZ에서 멈추기</a></figcaption>
+</figure>
+
 <nav class="toc" markdown="1">
 
 **목차**
