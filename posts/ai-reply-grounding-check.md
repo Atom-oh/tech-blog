@@ -4,7 +4,7 @@ date: 2026-12-26
 updated: 2026-12-27
 order: 34
 description: "AI가 쓴 고객 답변에 없는 메뉴가 섞여 있습니다. 문장마다 설명서의 근거를 대조하는 검사를 붙이고, 틀린 답을 몇 개 막는지와 맞는 답을 몇 개 잘못 막는지를 함께 쟀습니다."
-tags: genai, bedrock
+tags: genai, bedrock, reinvent
 ---
 
 # AI 답변을 내보내기 전의 근거 검사

@@ -2,7 +2,7 @@
 title: "AWS 양자내성 TLS 점검: 콘솔과 CDK의 ALB 기본 정책 차이"
 date: 2026-12-22
 description: "내 AWS 트래픽이 양자내성 키 교환을 쓰는지 패킷 캡처, ALB connection log, CloudTrail로 확인하고 켜는 방법을 정리했습니다. CLI로 만든 ALB와 기능 플래그가 없는 CDK 프로젝트의 ALB는 기본값이 2016년 정책이고, OpenSSL 3.5가 있어도 꺼져 있는 클라이언트가 있었습니다."
-tags: security, elb, tls, post-quantum
+tags: security, elb, tls, post-quantum, reinvent
 ---
 
 # AWS 양자내성 TLS 점검: 콘솔과 CDK의 ALB 기본 정책 차이

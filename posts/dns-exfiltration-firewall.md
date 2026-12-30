@@ -4,7 +4,7 @@ date: 2026-12-26
 updated: 2026-12-27
 order: 13
 description: "인터넷을 막은 서버에서도 DNS 조회는 나갑니다. 가짜 데이터를 실은 조회와 정상 조회를 섞어 Route 53 Resolver DNS Firewall의 도메인 목록과 Advanced 탐지가 무엇을 잡고 무엇을 놓치는지 서울 리전에서 쟀습니다."
-tags: security, aws, route53, dns
+tags: security, aws, route53, dns, reinvent
 ---
 
 # DNS 조회로 새는 데이터의 탐지와 차단

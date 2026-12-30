@@ -4,7 +4,7 @@ date: 2026-12-26
 updated: 2026-12-29
 order: 32
 description: "AI 에이전트에게 스킬 목록을 전부 보여 줄까요, 좁혀서 보여 줄까요? 지어낸 스킬 1,000개와 답을 정해 둔 질문 200개로 전부, 역할, 검색을 견줘 정답률과 토큰 비용을 쟀습니다."
-tags: genai, bedrock
+tags: genai, bedrock, reinvent
 ---
 
 # 에이전트에게 보여 줄 스킬의 수

@@ -4,7 +4,7 @@ date: 2026-12-26
 updated: 2026-12-29
 order: 9
 description: "우리 회사에 AI 에이전트가 몇 개인지, 각각 누가 책임지는지 답하는 방법입니다. 정답을 아는 13개를 만들어 AWS Agent Registry의 자동 발견과 CloudTrail 호출 기록을 대조하고, 두 목록에 모두 나타나지 않는 경우까지 확인했습니다."
-tags: security, ai, bedrock, aws
+tags: security, ai, bedrock, aws, reinvent
 ---
 
 # 회사에서 돌고 있는 AI 에이전트의 목록

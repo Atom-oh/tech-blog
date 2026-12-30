@@ -3,7 +3,7 @@ title: "Pod 단위 워크로드 ID"
 date: 2026-12-21
 updated: 2026-12-29
 description: "여러 EKS Pod가 IAM 역할 하나를 함께 쓸 때 누가 불렀는지 가리는 방법으로, IAM agent and workload identity(프리뷰)의 구조와 S3 버킷 정책, CloudTrail 기록, ID 발급 중단 방법을 공개 문서를 바탕으로 정리했습니다."
-tags: eks, iam, pod-identity, security, spiffe
+tags: eks, iam, pod-identity, security, spiffe, reinvent
 ---
 
 # Pod 단위 워크로드 ID

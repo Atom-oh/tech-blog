@@ -3,7 +3,7 @@ title: "EC2에서 직접 운영하는 MySQL·PostgreSQL, EBS Multi-AZ 볼륨으�
 date: 2026-12-04
 updated: 2026-12-27
 description: "EBS Multi-AZ 볼륨을 EC2 자체 운영 MySQL 8.4·PostgreSQL 17에 붙여 단일 인스턴스, 동기 복제와 같은 조건으로 비교했습니다. 호스트 장애, 인스턴스 타입 변경, 마이너 업그레이드와 롤백, 재이중화, 쓰기 지연과 요금을 측정하고 자동 전환(watchdog, EventBridge, Lambda) 구성을 정리했습니다."
-tags: ebs, multi-az, mysql, postgresql, ec2, failover
+tags: ebs, multi-az, mysql, postgresql, ec2, failover, reinvent
 ---
 
 # EC2에서 직접 운영하는 MySQL·PostgreSQL, EBS Multi-AZ 볼륨으로 무엇을 얻나: 장애·업그레이드 실측
