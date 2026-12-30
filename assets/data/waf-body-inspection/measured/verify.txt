@@ -1,0 +1,4 @@
+# 글 10장의 명령을 시험 환경의 CONTINUE Block rule에 대해 실행한 출력.
+# 시험 환경에는 비밀 header 검사가 있어 -H "x-lab-key: ..." 한 줄을 더했다.
+before.txt 403
+after.txt 200

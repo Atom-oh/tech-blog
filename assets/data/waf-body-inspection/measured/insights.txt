@@ -1,0 +1,70 @@
+== 1-oversize-inventory.cwl [cf]
+httpRequest.httpMethod  httpRequest.uri  action  terminatingRuleId  requests  max_bytes  inspected_bytes
+POST                    /                ALLOW   Default_Action     340       131072     65536
+POST                    /                BLOCK   marker-match       60        24576      16384
+POST                    /                BLOCK   marker-cont        30        73728      65536
+POST                    /api             ALLOW   Default_Action     25        102530     16384
+POST                    /upload          ALLOW   Default_Action     20        102530     16384
+POST                    /api             BLOCK   body-over-limit    15        102530     16384
+(6 rows)
+
+== 1-oversize-inventory.cwl [alb]
+httpRequest.httpMethod  httpRequest.uri  action  terminatingRuleId  requests  max_bytes  inspected_bytes
+POST                    /                ALLOW   Default_Action     180       73728      65536
+POST                    /                BLOCK   marker-match       30        16384      8192
+POST                    /                BLOCK   marker-cont        20        73728      65536
+POST                    /api             ALLOW   Default_Action     15        102530     8192
+POST                    /api             BLOCK   body-over-limit    15        102530     8192
+POST                    /upload          ALLOW   Default_Action     10        102530     8192
+(6 rows)
+
+== 2-allowed-uninspected.cwl [cf]
+hour                     httpRequest.clientIp  httpRequest.uri  requests  uninspected_bytes
+2026-12-30 01:00:00.000  203.0.113.1           /                340       6635565
+2026-12-30 01:00:00.000  203.0.113.1           /upload          20        1722920
+2026-12-30 01:00:00.000  203.0.113.1           /api             25        1333155
+(3 rows)
+
+== 2-allowed-uninspected.cwl [alb]
+hour                     httpRequest.clientIp  httpRequest.uri  requests  uninspected_bytes
+2026-12-30 01:00:00.000  203.0.113.2         /upload          3         283014
+2026-12-30 01:00:00.000  203.0.113.3        /api             6         205062
+2026-12-30 01:00:00.000  203.0.113.4        /upload          2         188676
+2026-12-30 01:00:00.000  203.0.113.5        /                22        155652
+2026-12-30 01:00:00.000  203.0.113.6        /                12        147458
+2026-12-30 01:00:00.000  203.0.113.7         /api             3         102531
+2026-12-30 01:00:00.000  203.0.113.2         /api             3         102531
+2026-12-30 01:00:00.000  203.0.113.8         /api             3         102531
+2026-12-30 01:00:00.000  203.0.113.9        /                5         98304
+2026-12-30 01:00:00.000  203.0.113.10        /upload          1         94338
+2026-12-30 01:00:00.000  203.0.113.8         /upload          1         94338
+2026-12-30 01:00:00.000  203.0.113.3        /upload          1         94338
+2026-12-30 01:00:00.000  203.0.113.7         /upload          1         94338
+2026-12-30 01:00:00.000  203.0.113.11          /upload          1         94338
+2026-12-30 01:00:00.000  203.0.113.12        /                5         90112
+(15 rows)
+(first 15 shown)
+
+== 3-body-size-baseline.cwl [cf]
+httpRequest.httpMethod  httpRequest.uri  requests  p50     p99     max_bytes
+POST                    /                1417      1024    73728   131072
+POST                    /upload          20        102530  102530  102530
+POST                    /api             100       16384   102530  102530
+(3 rows)
+
+== 3-body-size-baseline.cwl [alb]
+httpRequest.httpMethod  httpRequest.uri  requests  p50     p99     max_bytes
+POST                    /upload          10        102530  102530  102530
+POST                    /api             50        8193    102530  102530
+POST                    /                558       1024    73728   73728
+(3 rows)
+
+== 4-count-before-block.cwl [cf]
+httpRequest.httpMethod  httpRequest.uri  action  terminatingRuleId  would_block  max_bytes
+POST                    /api             ALLOW   Default_Action     15           102530
+(1 rows)
+
+== 4-count-before-block.cwl [alb]
+httpRequest.httpMethod  httpRequest.uri  action  terminatingRuleId  would_block  max_bytes
+POST                    /api             ALLOW   Default_Action     15           102530
+(1 rows)
