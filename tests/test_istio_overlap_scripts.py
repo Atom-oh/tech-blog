@@ -183,6 +183,26 @@ class Ownership(Lab):
         self.assertIn("MADE_CLUSTER_ROLE", self.state.read_text())
 
 
+class StaleMarks(Lab):
+    def test_second_run_leaves_a_new_cluster_of_the_same_name_alone(self):
+        left = [["list-resource-gateways", "rgw-left", "", 0], *Teardown.RULES]
+        self.assertNotEqual(self.sh("./99-teardown.sh", left, state=Teardown.STATE).returncode, 0)
+        state = self.state.read_text()
+        self.assertNotIn("MADE_C1", state)
+        self.assertNotIn("MADE_C2", state)
+        self.sh("./99-teardown.sh", left)
+        for call in ("eks delete-cluster", "eks delete-nodegroup", "delete-load-balancer", "delete-target-group"):
+            self.assertEqual(self.calls(call), [], call)
+
+    def test_cluster_that_is_still_there_keeps_its_mark(self):
+        rules = [["describe-cluster --name imc-c2", "still-there", "", 0], ["eks list-clusters", "imc-c2", "", 0],
+                 *Teardown.RULES]
+        self.assertNotEqual(self.sh("./99-teardown.sh", rules, state=Teardown.STATE).returncode, 0)
+        state = self.state.read_text()
+        self.assertNotIn("MADE_C1", state)
+        self.assertIn("MADE_C2=imc-c2", state)
+
+
 class Teardown(Lab):
     helpers = 'source ./env.sh; set +e; eval "$(sed -n \'/^# Deletes can be refused/,/^union()/p\' 99-teardown.sh)"; '
 

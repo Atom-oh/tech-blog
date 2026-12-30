@@ -1504,7 +1504,12 @@ done
 # 3. Node groups, clusters, the controller's target groups, instance.
 for c in &quot;${mine[@]}&quot;; do retry aws eks delete-nodegroup --cluster-name &quot;$c&quot; --nodegroup-name ng; done
 for c in &quot;${mine[@]}&quot;; do aws eks wait nodegroup-deleted --cluster-name &quot;$c&quot; --nodegroup-name ng; retry aws eks delete-cluster --name &quot;$c&quot;; done
-for c in &quot;${mine[@]}&quot;; do aws eks wait cluster-deleted --name &quot;$c&quot;; gone &quot;$c&quot; aws eks describe-cluster --name &quot;$c&quot;; done
+deleted=()   # marks to clear once the steps that still use the cluster names are done
+for k in C1 C2; do
+  c=${!k}
+  made &quot;$k&quot; &quot;$c&quot; || continue
+  aws eks wait cluster-deleted --name &quot;$c&quot;; gone &quot;$c&quot; aws eks describe-cluster --name &quot;$c&quot; &amp;&amp; deleted+=(&quot;$k&quot;)
+done
 if ((${#mine[@]})); then
   for a in $(C1=${mine[0]} C2=${mine[1]:-${mine[0]}} lbc_target_groups); do retry aws elbv2 delete-target-group --target-group-arn &quot;$a&quot;; done
 fi
@@ -1550,6 +1555,8 @@ for g in $sgs; do
     aws ec2 describe-security-groups --group-ids &quot;$g&quot; &gt;/dev/null 2&gt;&amp;1 || break; sleep 10; done
   gone &quot;$g&quot; aws ec2 describe-security-groups --group-ids &quot;$g&quot;
 done
+# A deleted cluster's name is free again: without this, a later run would delete a new cluster of that name.
+for k in &quot;${deleted[@]}&quot;; do unmake &quot;$k&quot;; done
 ids=&quot;${S2_1:-} ${S2_2:-}&quot;
 [[ -n $look ]] &amp;&amp; ids=&quot;$ids $(aws ec2 describe-subnets --filters &quot;Name=vpc-id,Values=$V2&quot; &quot;$tag&quot; &quot;Name=tag:Name,Values=$P-private-1,$P-private-2&quot; --query 'Subnets[].SubnetId' --output text)&quot;
 for id in $(union &quot;$ids&quot;); do

@@ -49,7 +49,7 @@ cd scripts
 
 `99-teardown.sh`는 **자기 state에 기록이 있는 것만** 지웁니다.
 
-- IAM role, instance profile, policy와 EKS 클러스터(node group, NLB, controller의 target group, SG 포함)는 `10-iam.sh`, `30-clusters.sh`가 만들기에 성공하면 남기는 `MADE_*` 표시가 있어야 지웁니다. 이름이 같은 다른 lab의 것은 지우지 않습니다.
+- IAM role, instance profile, policy와 EKS 클러스터(node group, NLB, controller의 target group, SG 포함)는 `10-iam.sh`, `30-clusters.sh`가 만들기에 성공하면 남기는 `MADE_*` 표시가 있어야 지웁니다. 이름이 같은 다른 lab의 것은 지우지 않습니다. 클러스터 삭제를 확인하면 표시를 지우므로, 그 뒤에도 남은 controller의 target group과 SG는 `98-verify-gone.sh` 결과를 보고 직접 지우세요.
 - NAT gateway, EIP, VPC endpoint, SG, subnet, route table은 state의 ID를 지우고, `$P-cluster-role` 표시가 있을 때만 tag와 정확한 이름으로 찾은 것도 지웁니다.
 - state 파일을 잃었으면 `99-teardown.sh`는 아무것도 지우지 않습니다. `98-verify-gone.sh`의 결과를 보고 자기 것인지 확인한 뒤 직접 지우세요.
 - `$P-cluster-role`은 다른 자원이 모두 없어진 뒤에 지웁니다. 남은 것이 있으면 다시 실행하세요.
