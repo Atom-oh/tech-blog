@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" fill="none">
+  <title>같은 주소 대역의 두 network를 가운데 통로 두 개로 연결한 그림</title>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#2a3448" opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect x="-500" y="-300" width="1320" height="900" fill="#e3e6ef"/>
+  <rect x="-500" y="-300" width="1320" height="900" fill="url(#dots)"/>
+  <g stroke="#2a3448" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M24 66h96v168H24z" fill="#fffdf6"/>
+    <path d="M200 66h96v168h-96z" fill="#fffdf6"/>
+    <path d="M44 90h56v34H44zM220 90h56v34h-56z" fill="#9dbfae"/>
+    <path d="M44 138h56v34H44zM220 138h56v34h-56z" fill="#9dbfae"/>
+    <path d="M44 186h56v26H44zM220 186h56v26h-56z" fill="#efc3ad"/>
+    <path d="M120 100h80v24h-80zM120 176h80v24h-80z" fill="#d98a5f"/>
+    <path d="M140 112h34M166 104l8 8-8 8M180 188h-34M154 180l-8 8 8 8"/>
+    <path d="M60 50h24M236 50h24"/>
+  </g>
+</svg>

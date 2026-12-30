@@ -1,0 +1,51 @@
+destinationrule.networking.istio.io "httpbin-keepalive" deleted from sample namespace
+No resources found
+deployment.apps/curl-ka unchanged
+destinationrule.networking.istio.io/httpbin-keepalive created
+deployment "curl-ka" successfully rolled out
+deployment "curl" successfully rolled out
+deployment "curl" successfully rolled out
+[07:15:23] warm requests
+-- no-keepalive
+000 15.002833s
+000 15.001949s
+200 0.017510s
+200 0.004493s
+200 0.015925s
+-- keepalive
+200 0.026190s
+200 0.017905s
+200 0.004647s
+200 0.004390s
+200 0.004473s
+-- in-cluster
+200 0.004632s
+200 0.005686s
+200 0.004054s
+200 0.003791s
+200 0.003477s
+[07:15:56] idle 420s
+[07:22:56] requests after idle
+-- no-keepalive
+000 15.002439s
+200 0.018739s
+200 0.007090s
+200 0.004761s
+200 0.017232s
+-- keepalive
+200 0.004974s
+200 0.004115s
+200 0.004561s
+200 0.004607s
+200 0.004879s
+-- in-cluster
+200 0.003533s
+200 0.003636s
+200 0.003132s
+200 0.003318s
+200 0.003516s
+[07:23:12] client sidecar upstream stats
+-- curl
+(no matching stats)
+-- curl-ka
+(no matching stats)

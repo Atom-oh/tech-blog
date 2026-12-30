@@ -1,0 +1,39 @@
+# Shared settings. Source this from every script on the operator host.
+set -euo pipefail
+export AWS_REGION="${AWS_REGION:-ap-northeast-2}" AWS_PAGER=""
+
+# Existing VPCs, looked up by Name tag. No script creates a VPC.
+C1_VPC_NAME="${C1_VPC_NAME:?set the Name tag of VPC 1}"
+C2_VPC_NAME="${C2_VPC_NAME:?set the Name tag of VPC 2 (same CIDR as VPC 1)}"
+# Two existing private subnets (different AZs, with NAT egress) in VPC 1, by Name tag.
+C1_SUBNET_NAMES="${C1_SUBNET_NAMES:?two subnet Name tags, space separated}"
+# VPC 2: an existing public subnet for the lab NAT gateway, and two unused CIDRs for lab subnets.
+C2_NAT_SUBNET_NAME="${C2_NAT_SUBNET_NAME:?Name tag of an existing public subnet in VPC 2}"
+C2_SUBNET_CIDRS="${C2_SUBNET_CIDRS:-10.0.3.0/24 10.0.4.0/24}"
+C2_SUBNET_AZS="${C2_SUBNET_AZS:-${AWS_REGION}a ${AWS_REGION}b}"
+
+P="${PREFIX:-imc}"
+C1="$P-c1" C2="$P-c2"
+K8S_VERSION="${K8S_VERSION:-1.36}"
+NODE_TYPE="${NODE_TYPE:-t4g.large}"
+TAG_KEY=project TAG_VALUE="${TAG_VALUE:-istio-mc-overlap}"
+
+STATE="${STATE:-$HOME/.istio-mc/state.env}"
+mkdir -p "$(dirname "$STATE")"; touch "$STATE"
+# shellcheck disable=SC1090
+source "$STATE"
+
+log()  { printf '[%s] %s\n' "$(date -u +%H:%M:%S)" "$*" >&2; }
+save() { sed -i "/^$1=/d" "$STATE"; printf '%s=%q\n' "$1" "$2" >> "$STATE"; printf -v "$1" '%s' "$2"; log "$1=$2"; }
+
+vpc_id()    { aws ec2 describe-vpcs --filters "Name=tag:Name,Values=$1" --query 'Vpcs[0].VpcId' --output text; }
+vpc_cidr()  { aws ec2 describe-vpcs --vpc-ids "$1" --query 'Vpcs[0].CidrBlock' --output text; }
+subnet_id() { aws ec2 describe-subnets --filters "Name=vpc-id,Values=$1" "Name=tag:Name,Values=$2" --query 'Subnets[0].SubnetId' --output text; }
+tagspec()   { echo "ResourceType=$1,Tags=[{Key=Name,Value=$2},{Key=$TAG_KEY,Value=$TAG_VALUE}]"; }
+new_sg() { # vpc name description
+  aws ec2 create-security-group --vpc-id "$1" --group-name "$2" --description "$3" \
+    --tag-specifications "$(tagspec security-group "$2")" --query GroupId --output text
+}
+allow_from_sg() { # target-sg port source-sg
+  aws ec2 authorize-security-group-ingress --group-id "$1" --protocol tcp --port "$2" --source-group "$3" >/dev/null
+}

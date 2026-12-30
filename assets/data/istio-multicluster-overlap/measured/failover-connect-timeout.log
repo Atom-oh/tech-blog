@@ -1,0 +1,19 @@
+destinationrule.networking.istio.io "helloworld" deleted from sample namespace
+deployment.apps/istio-eastwestgateway scaled
+--- plain TCP connect from cluster1 to the peer gateway address while the gateway has no pod
+*   Trying 10.0.3.50:15443...
+* Established connection to imc-c2-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com (10.0.3.50 port 15443) from 10.0.3.51 port 40000 
+=== A. outlierDetection only, client timeout 15s
+destinationrule.networking.istio.io/helloworld created
+1 000 -
+29 200 v1
+slowest 15.001527s
+destinationrule.networking.istio.io "helloworld" deleted from sample namespace
+=== B. outlierDetection + connectTimeout 1s, client timeout 3s
+destinationrule.networking.istio.io/helloworld created
+60 200 v1
+slowest 1.136300s
+destinationrule.networking.istio.io "helloworld" deleted from sample namespace
+deployment.apps/istio-eastwestgateway scaled
+Waiting for deployment "istio-eastwestgateway" rollout to finish: 0 of 1 updated replicas are available...
+deployment "istio-eastwestgateway" successfully rolled out
