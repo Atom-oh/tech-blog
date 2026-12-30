@@ -10,8 +10,13 @@ CF              cf16-block-match-s3   40
 CF              cf16-count-s3         40
 
 버린 앞선 두 번 (object는 다음 실행 전에 삭제)
-1회: logging을 CloudWatch에서 S3로 바꾼 직후 실행. CloudFront log도 일부만 확인됨
-     (약 15분 뒤 cf16-block-match-s3 27/40, cf16-count-s3 23/40). 원인은 확인하지 못함.
-     ALB 단계는 CloudFront web ACL이 body를 차단하는 상태여서 요청 대부분이 ALB에 닿지 않음.
-2회: ALB 단계에서 같은 script 실수(CloudFront에서 먼저 차단)로 ALB log가 phase당 5건.
-     CloudFront log는 phase당 40건 모두 확인됨.
+
+1회: logging 대상을 CloudWatch에서 S3로 바꾸고 60초 뒤 시작. script 실수 없음
+     (client 결과 alb8-count-s3 200 40건, alb8-block-match-s3 403 40건, CloudFront web ACL은 body rule 없음).
+     마지막 요청에서 10분 넘게 지난 뒤의 도착 건수(phase당 40건 중):
+       ALB  alb8-count-s3 5,  alb8-block-match-s3 10
+       CF   alb8-count-s3 12, alb8-block-match-s3 20, cf16-count-s3 23, cf16-block-match-s3 27
+     CloudWatch log group에도 이 요청들의 record는 없었음. 지연인지 유실인지와 원인은 확인하지 못함.
+
+2회: CloudFront web ACL을 block-match로 둔 채 ALB를 잰 script 실수. ALB 요청 대부분이 CloudFront에서 403
+     (alb8-count-s3 40건 중 35건)이라 ALB log는 phase당 5건. CloudFront log는 phase당 40건 모두 확인.

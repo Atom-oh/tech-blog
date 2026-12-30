@@ -209,7 +209,7 @@ hour_utc                 httpsourcename  client_ip       uri  requests  uninspec
 (11 rows 중 앞 3개)
 ```
 
-S3로 바꿔 다시 잰 축소 matrix의 결과입니다. 마지막 실행에서는 CloudFront와 ALB log 240건(phase마다 40건, probe 제외)이 [모두 도착했습니다](/assets/data/waf-body-inspection/measured/s3-delivery.txt). 그 앞의 두 번은 ALB를 잴 때 CloudFront web ACL을 차단 상태로 둔 제 script 실수가 있어 버렸습니다. 그중 **logging 대상을 S3로 바꾼 직후의 첫 실행에서는 CloudFront log도 일부만 확인됐고 원인은 확인하지 못했습니다.** log 대상을 바꿨다면 도착 건수를 대조하세요. 같은 client의 요청이 ALB log에서는 여러 주소(CloudFront 쪽)로 흩어지는 것이 보입니다.
+S3로 바꿔 다시 잰 축소 matrix의 결과입니다. 마지막 실행에서는 CloudFront와 ALB log 240건(phase마다 40건, probe 제외)이 [모두 도착했습니다](/assets/data/waf-body-inspection/measured/s3-delivery.txt). 그 앞의 두 번은 버렸습니다. **logging 대상을 S3로 바꾸고 60초 뒤에 시작한 첫 번째 실행은 CloudFront와 ALB 모두 40건 중 5~27건만 S3에서 확인됐고, 지연인지 유실인지와 원인을 확인하지 못했습니다.** 두 번째는 CloudFront web ACL을 차단 상태로 둔 채 ALB를 잰 제 script 실수였습니다. log 대상을 바꿨다면 도착 건수를 대조하세요. 같은 client의 요청이 ALB log에서는 여러 주소(CloudFront 쪽)로 흩어지는 것이 보입니다.
 
 WAF web ACL 하나에는 log destination을 **하나만** 둘 수 있습니다. CloudWatch와 S3 query를 모두 운영하려면 한쪽으로 보낸 뒤 복제해야 합니다. 경로별 inventory, Count 확인, `oversizeFields` 대조를 포함한 [전체 query](/assets/data/waf-body-inspection/README.md)와 [실행 결과](/assets/data/waf-body-inspection/measured/insights.txt)를 올렸습니다.
 
@@ -333,7 +333,7 @@ done
 |---|---|
 | 직접 잰 것 | 위 matrix(경우마다 5번), CloudFront 16·64KB, ALB 8·64KB, origin이 받은 길이와 SHA-256, WAF log field, Logs Insights와 Athena query, 업로드 예외 |
 | 문서로만 확인한 것 | 32·48KB와 다른 resource의 한도, AppSync, managed 내용 rule의 `CONTINUE`, gRPC body는 검사 대상이 아니라는 점, 요금 |
-| 확인하지 못한 것 | `Content-Length` 없는 chunked 전송, 압축 body, HTTP/2의 body 검사 시점, JSON body rule의 판정, header·cookie oversize, 128KB보다 큰 body, 다른 managed rule group, Firehose 전달, 지연 시간, 운영 traffic의 오탐 비율 |
+| 확인하지 못한 것 | `Content-Length` 없는 chunked 전송, 압축 body, HTTP/2의 body 검사 시점, JSON body rule의 판정, header·cookie oversize, 128KB보다 큰 body, 다른 managed rule group, Firehose 전달, logging 대상을 바꾼 직후 S3에 log 일부만 있었던 원인, 지연 시간, 운영 traffic의 오탐 비율 |
 
 2026년 12월 30일 서울 리전(CloudFront web ACL은 us-east-1)에서 쟀습니다. 설정을 바꿀 때마다 새 연결 20번에서 새 설정이 확인된 뒤 45초를 더 기다려 측정했습니다. 검사를 피하는 변형과 공격 payload는 만들지 않았습니다. 자원은 약 2시간 10분 동안 켰고 비용은 1달러 미만으로 추정합니다(청구서로 확인하지 않음). 끝난 뒤 모두 지우고 [없어진 것을 확인했습니다](/assets/data/waf-body-inspection/measured/teardown.txt).
 

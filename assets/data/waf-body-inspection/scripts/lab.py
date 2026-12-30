@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WAF body inspection lab: CloudFront -> internal ALB (VPC origin) -> Lambda echo.
 
-Usage: lab.py up | run GROUP... | s3 | athena | down | gone
+Usage: lab.py up | run GROUP... | s3 | down | gone
 Creates no VPC. State (resource ids, shared-secret header value) goes to ../results/state.json, which is
 gitignored. Every request carries a harmless marker string only; point this at nothing but your own stack.
 """

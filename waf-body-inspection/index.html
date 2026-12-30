@@ -256,7 +256,7 @@ ORDER BY uninspected_bytes DESC
 2026-12-30 02:00:00.000  ALB             203.0.113.3     /    5         24578
 (11 rows 중 앞 3개)
 </code></pre>
-<p>S3로 바꿔 다시 잰 축소 matrix의 결과입니다. 마지막 실행에서는 CloudFront와 ALB log 240건(phase마다 40건, probe 제외)이 <a href="../assets/data/waf-body-inspection/measured/s3-delivery.txt">모두 도착했습니다</a>. 그 앞의 두 번은 ALB를 잴 때 CloudFront web ACL을 차단 상태로 둔 제 script 실수가 있어 버렸습니다. 그중 <strong>logging 대상을 S3로 바꾼 직후의 첫 실행에서는 CloudFront log도 일부만 확인됐고 원인은 확인하지 못했습니다.</strong> log 대상을 바꿨다면 도착 건수를 대조하세요. 같은 client의 요청이 ALB log에서는 여러 주소(CloudFront 쪽)로 흩어지는 것이 보입니다.</p>
+<p>S3로 바꿔 다시 잰 축소 matrix의 결과입니다. 마지막 실행에서는 CloudFront와 ALB log 240건(phase마다 40건, probe 제외)이 <a href="../assets/data/waf-body-inspection/measured/s3-delivery.txt">모두 도착했습니다</a>. 그 앞의 두 번은 버렸습니다. <strong>logging 대상을 S3로 바꾸고 60초 뒤에 시작한 첫 번째 실행은 CloudFront와 ALB 모두 40건 중 5~27건만 S3에서 확인됐고, 지연인지 유실인지와 원인을 확인하지 못했습니다.</strong> 두 번째는 CloudFront web ACL을 차단 상태로 둔 채 ALB를 잰 제 script 실수였습니다. log 대상을 바꿨다면 도착 건수를 대조하세요. 같은 client의 요청이 ALB log에서는 여러 주소(CloudFront 쪽)로 흩어지는 것이 보입니다.</p>
 <p>WAF web ACL 하나에는 log destination을 <strong>하나만</strong> 둘 수 있습니다. CloudWatch와 S3 query를 모두 운영하려면 한쪽으로 보낸 뒤 복제해야 합니다. 경로별 inventory, Count 확인, <code>oversizeFields</code> 대조를 포함한 <a href="../assets/data/waf-body-inspection/README.md">전체 query</a>와 <a href="../assets/data/waf-body-inspection/measured/insights.txt">실행 결과</a>를 올렸습니다.</p>
 <h2 id="rule">7. WAF rule</h2>
 
@@ -389,7 +389,7 @@ done
 </tr>
 <tr>
 <td>확인하지 못한 것</td>
-<td><code>Content-Length</code> 없는 chunked 전송, 압축 body, HTTP/2의 body 검사 시점, JSON body rule의 판정, header·cookie oversize, 128KB보다 큰 body, 다른 managed rule group, Firehose 전달, 지연 시간, 운영 traffic의 오탐 비율</td>
+<td><code>Content-Length</code> 없는 chunked 전송, 압축 body, HTTP/2의 body 검사 시점, JSON body rule의 판정, header·cookie oversize, 128KB보다 큰 body, 다른 managed rule group, Firehose 전달, logging 대상을 바꾼 직후 S3에 log 일부만 있었던 원인, 지연 시간, 운영 traffic의 오탐 비율</td>
 </tr>
 </tbody>
 </table>

@@ -30,6 +30,7 @@ export VPC_NAME=<기존 VPC의 Name tag> SUBNET_NAMES=<private subnet Name 2개,
 python3 scripts/lab.py up
 python3 scripts/lab.py run cf alb      # 약 30분
 python3 scripts/analyze.py collect && python3 scripts/analyze.py summary && python3 scripts/analyze.py insights
+# s3는 logging 전환 60초 뒤 측정을 시작한다. 첫 실행에서 log 일부만 확인된 적이 있으니 도착 건수를 대조할 것
 python3 scripts/lab.py s3 && python3 scripts/analyze.py athena   # S3 log가 도착할 때까지 10분쯤 기다린 뒤 athena
 python3 scripts/lab.py down            # 끝에 gone을 실행해 남은 자원을 확인
 ```
