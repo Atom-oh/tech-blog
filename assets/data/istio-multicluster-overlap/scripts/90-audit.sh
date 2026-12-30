@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Read-only security audit of the lab: run after every create step.
+# Read-only security audit of the lab: run after each create step from 30-clusters.sh on.
 source "$(dirname "$0")/env.sh"
 for c in "$C1" "$C2"; do aws eks describe-cluster --name "$c" --query 'cluster.[name,resourcesVpcConfig.endpointPublicAccess]' --output text; done
 for v in "$V1" "$V2"; do

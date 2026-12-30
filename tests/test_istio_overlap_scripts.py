@@ -1,6 +1,6 @@
 """Control flow of the Istio overlapping-VPC lab scripts against a mock `aws` and `sleep`. No AWS call: this checks
 what the scripts do with an answer, not that AWS accepts a filter or returns that answer."""
-import json, os, shutil, subprocess, sys, tempfile, unittest
+import importlib.util, json, os, re, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "assets/data/istio-multicluster-overlap/scripts"
@@ -94,6 +94,41 @@ class Preconditions(Lab):
             r = self.preflight(*args.get("override", []), **args.get("env", {}))
             self.assertNotEqual(r.returncode, 0, message)
             self.assertIn(message, r.stderr)
+
+
+class CreateSteps(Lab):
+    def test_recorded_id_stops_the_step_before_any_call(self):
+        for command, variable in [("./40-ops-instance.sh", "OPS"), ("./45-gateway-sg.sh", "SG_GW2"),
+                                  ("./50-api-endpoint.sh", "RGW1"), ("./70-gateway-endpoint.sh", "VPCE_GW2"),
+                                  ("./expose.sh n rgw f 443 vpc sg s1 s2 RC_X VPCE_X", "VPCE_X")]:
+            r = self.sh(command, state=f"{variable}=recorded\n")
+            self.assertNotEqual(r.returncode, 0, command)
+            self.assertIn(f"{variable} is already in", r.stderr, command)
+            self.assertEqual(self.calls(), [], command)
+
+    def test_iam_policy_scope_and_temp_file(self):
+        (self.dir / "bin/curl").write_text('#!/bin/sh\nwhile [ $# -gt 0 ]; do [ "$1" = -o ] && echo {} >"$2"; shift; done\n')
+        (self.dir / "bin/curl").chmod(0o755)
+        (self.dir / "tmp").mkdir()
+        r = self.sh("./10-iam.sh", [["get-caller-identity", "ACCOUNT", "", 0], ["create-policy", "arn:lbc", "", 0]],
+                    TMPDIR=str(self.dir / "tmp"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        document = self.calls("put-role-policy")[0].split("--policy-document ", 1)[1]
+        self.assertEqual(json.loads(document)["Statement"][0]["Resource"],
+                         "arn:aws:eks:ap-northeast-2:ACCOUNT:cluster/imc-*")
+        self.assertIn(f"file://{self.dir / 'tmp'}/", self.calls("create-policy")[0])
+        self.assertEqual(list((self.dir / "tmp").iterdir()), [])
+
+
+class TargetGroupFilter(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec("jmespath"), "jmespath not installed")
+    def test_only_the_lab_clusters_match(self):
+        import jmespath
+        query = re.search(r'--query "(TagDescriptions[^"]+)"', (SCRIPTS / "env.sh").read_text())[1]
+        query = query.replace("$C1", "imc-c1").replace("$C2", "imc-c2")
+        for cluster, found in [("imc-c1", ["arn:x"]), ("imc-c2", ["arn:x"]), ("imc-c1-prod", []), ("other", [])]:
+            tags = [{"Key": "elbv2.k8s.aws/cluster", "Value": cluster}]
+            self.assertEqual(jmespath.search(query, {"TagDescriptions": [{"ResourceArn": "arn:x", "Tags": tags}]}), found)
 
 
 class Teardown(Lab):

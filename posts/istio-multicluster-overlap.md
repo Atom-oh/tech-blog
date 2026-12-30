@@ -945,7 +945,7 @@ gw 1; k2 -n istio-system rollout status deploy/istio-eastwestgateway --timeout=1
 
 1회차의 idle 뒤 요청(07:04:58)은 [8절](#eni)의 control plane elastic network interface(ENI) 교체(07:04:47~07:05:13)와 시각이 겹칩니다. data 경로는 API server의 ENI를 지나지 않아 관계가 없을 것으로 보지만 분리해 확인하지 않았습니다.
 
-3회차 출력에서 `000 15.00…`이 timeout입니다. 첫 "warm requests"가 2회차입니다. 직전 요청은 07:06:28에 끝났는데(약 9분 전), 그 실행은 idle 뒤 단계에서 API 연결이 거부돼 중단됐고 log를 다음 실행이 덮어써 공개 파일에 없습니다. "requests after idle"이 3회차입니다. 1회차는 이 script의 앞 version으로 실행해 header가 다릅니다.
+3회차 출력에서 `000 15.00…`이 timeout입니다. 첫 "warm requests"가 2회차입니다. 직전 요청은 07:06:28에 끝났는데(약 9분 전), 그 실행의 idle 뒤 단계에서는 cluster1 API 연결이 거부돼 cluster1 client의 요청이 전송되지 않았고, 그 log를 다음 실행이 덮어써 공개 파일에 없습니다. "requests after idle"이 3회차입니다. 1회차는 이 script의 앞 version으로 실행해 header가 다릅니다.
 
 <details class="code" data-src="measured/idle-data-round3.log" markdown="1">
 <summary>출력: 2회차와 3회차, 세 client 비교 <code>measured/idle-data-round3.log</code></summary>

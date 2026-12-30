@@ -968,7 +968,7 @@ gw 1; k2 -n istio-system rollout status deploy/istio-eastwestgateway --timeout=1
 </table>
 <p>2회차의 <code>tcpKeepalive</code> 값은 <code>DestinationRule</code>을 다시 적용해 connection pool이 새로 만들어졌을 수 있어 쓰지 않습니다. 실패한 요청 뒤의 요청은 4~20ms에 <code>200</code>이었습니다. sidecar가 이미 닫힌 연결을 pool에 남겨 두고 있다가, 그 연결에 실린 요청이 응답을 받지 못한 것으로 판단합니다. Envoy의 connection 통계는 Istio 기본 설정에서 노출되지 않아 직접 확인하지 못했습니다.</p>
 <p>1회차의 idle 뒤 요청(07:04:58)은 <a href="#eni">8절</a>의 control plane elastic network interface(ENI) 교체(07:04:47~07:05:13)와 시각이 겹칩니다. data 경로는 API server의 ENI를 지나지 않아 관계가 없을 것으로 보지만 분리해 확인하지 않았습니다.</p>
-<p>3회차 출력에서 <code>000 15.00…</code>이 timeout입니다. 첫 "warm requests"가 2회차입니다. 직전 요청은 07:06:28에 끝났는데(약 9분 전), 그 실행은 idle 뒤 단계에서 API 연결이 거부돼 중단됐고 log를 다음 실행이 덮어써 공개 파일에 없습니다. "requests after idle"이 3회차입니다. 1회차는 이 script의 앞 version으로 실행해 header가 다릅니다.</p>
+<p>3회차 출력에서 <code>000 15.00…</code>이 timeout입니다. 첫 "warm requests"가 2회차입니다. 직전 요청은 07:06:28에 끝났는데(약 9분 전), 그 실행의 idle 뒤 단계에서는 cluster1 API 연결이 거부돼 cluster1 client의 요청이 전송되지 않았고, 그 log를 다음 실행이 덮어써 공개 파일에 없습니다. "requests after idle"이 3회차입니다. 1회차는 이 script의 앞 version으로 실행해 header가 다릅니다.</p>
 <details class="code" data-src="measured/idle-data-round3.log">
 <summary>출력: 2회차와 3회차, 세 client 비교 <code>measured/idle-data-round3.log</code></summary>
 <pre><code class="language-text">destinationrule.networking.istio.io &quot;httpbin-keepalive&quot; deleted from sample namespace
