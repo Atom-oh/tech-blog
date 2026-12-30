@@ -1,6 +1,6 @@
 """Istio overlapping-VPC lab: the scripts create no VPC and open nothing to the world, the published files
-carry no identifiers, and the latency figures in the article follow from measured/latency.tsv. No AWS call."""
-import re, unittest
+carry no identifiers, and the latency figures in the article follow from measured/latency.txt. No AWS call."""
+import html, re, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,7 +45,7 @@ class Safety(unittest.TestCase):
 
 class Numbers(unittest.TestCase):
     def test_latency_table(self):
-        rows = [l.split("\t") for l in (LAB / "measured/latency.tsv").read_text().splitlines()[1:]]
+        rows = [l.split() for l in (LAB / "measured/latency.txt").read_text().splitlines()[1:]]
         self.assertEqual(len(rows), 12)
         self.assertTrue(all(set(re.findall(r'"(\d+)"', r[-1])) == {"200"} for r in rows))
         post = POST.read_text(encoding="utf-8")
@@ -59,6 +59,37 @@ class Numbers(unittest.TestCase):
             self.assertAlmostEqual(min(values), low, delta=0.05, msg=prefix)
             self.assertAlmostEqual(max(values), high, delta=0.05, msg=prefix)
             self.assertIn(shown, post)
+
+
+class Folds(unittest.TestCase):
+    FOLD = re.compile(r'<details class="code" data-src="([^"]+)" markdown="1">\n<summary>[^\n]+</summary>\n\n'
+                      r'```\w+\n(.*?)\n```\n\n</details>', re.S)
+    post = POST.read_text(encoding="utf-8")
+
+    def test_every_block_is_a_fold_that_matches_its_file(self):
+        folds = self.FOLD.findall(self.post)
+        self.assertEqual(len(folds), self.post.count("<details"))
+        self.assertEqual(self.post.count("```"), 2 * len(folds))  # no code outside a fold
+        for path, body in folds:
+            self.assertEqual(body, (LAB / path).read_text(encoding="utf-8").rstrip("\n"), path)
+
+    def test_built_page_shows_the_same_text(self):
+        page = (ROOT / "istio-multicluster-overlap/index.html").read_text(encoding="utf-8")
+        blocks = re.findall(r'<details class="code" data-src="([^"]+)">\s*<summary>.*?</summary>\s*'
+                            r'<pre><code class="language-\w+">(.*?)</code></pre>\s*</details>', page, re.S)
+        self.assertEqual([p for p, _ in blocks], [p for p, _ in self.FOLD.findall(self.post)])
+        for path, body in blocks:
+            source = (LAB / path).read_text(encoding="utf-8").expandtabs(4)  # markdown expands tabs
+            self.assertEqual(html.unescape(body).rstrip("\n"), source.rstrip("\n"), path)
+
+    def test_yaml_samples_use_the_settings_the_scripts_tested(self):
+        ops = LAB / "scripts/ops"
+        for sample, script in [("destinationrule-connect-timeout", "75-failover-connect-timeout.sh"),
+                               ("destinationrule-keepalive", "85-idle-data-plane.sh")]:
+            code = (ops / script).read_text(encoding="utf-8")
+            text = (LAB / f"yaml/{sample}.yaml").read_text(encoding="utf-8")
+            for setting in re.findall(r"(?:outlierDetection|connectTimeout|tcpKeepalive|workloadSelector): [^\n]*?\}", text):
+                self.assertIn(setting.replace("connectionPool: {tcp: {", ""), code, sample)
 
 
 if __name__ == "__main__":

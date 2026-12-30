@@ -77,35 +77,173 @@ VPC CNI에서는 Pod IP가 VPC 주소이므로 VPC CIDR이 겹치면 Pod CIDR도
 
 AWS Load Balancer Controller는 source range를 지정하지 않으면 [`0.0.0.0/0`이 기본값](https://kubernetes-sigs.github.io/aws-load-balancer-controller/latest/guide/service/annotations/)입니다. internal NLB라도 SG에 그 규칙이 생기므로, ingress가 없는 SG를 미리 만들어 지정하고 resource gateway SG만 허용했습니다.
 
-```yaml
-# gen-eastwest-gateway.sh 출력에 더한 부분 (scripts/ops/eastwest.sh)
-k8s:
-  serviceAnnotations:
-    service.beta.kubernetes.io/aws-load-balancer-type: external
-    service.beta.kubernetes.io/aws-load-balancer-scheme: internal
-    service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: ip
-    service.beta.kubernetes.io/aws-load-balancer-name: imc-c2-eastwest
-    service.beta.kubernetes.io/aws-load-balancer-subnets: "<subnet-a>,<subnet-b>"
-    service.beta.kubernetes.io/aws-load-balancer-security-groups: <미리 만든 SG>
-    service.beta.kubernetes.io/aws-load-balancer-manage-backend-security-group-rules: "true"
-  service:
-    ports:
-      - name: tls
-        port: 15443
-        targetPort: 15443
+`eastwest.sh`에서 볼 줄은 다음입니다. `aws-load-balancer-scheme: internal`은 NLB를 internal로 만들고, `aws-load-balancer-security-groups`는 미리 만든 SG를 붙여 `0.0.0.0/0` 규칙이 생기지 않게 합니다. SG를 직접 지정하면 controller가 target 쪽 규칙을 만들지 않으므로 `manage-backend-security-group-rules: "true"`를 함께 둡니다. `ports`에는 15443만 남겨 공식 script의 15021, 15012, 15017은 열지 않습니다.
+
+<details class="code" data-src="scripts/ops/eastwest.sh" markdown="1">
+<summary>script: internal NLB용 east-west gateway IstioOperator <code>scripts/ops/eastwest.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# eastwest.sh NETWORK LB_NAME SUBNETS SECURITY_GROUP
+# samples/multicluster/gen-eastwest-gateway.sh output with three changes:
+#   internal NLB with our subnets and security group (never 0.0.0.0/0), and only port 15443.
+cat <<YAML
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+metadata:
+  name: eastwest
+spec:
+  profile: empty
+  components:
+    ingressGateways:
+      - name: istio-eastwestgateway
+        enabled: true
+        label:
+          istio: eastwestgateway
+          app: istio-eastwestgateway
+          topology.istio.io/network: $1
+        k8s:
+          env:
+            - name: ISTIO_META_REQUESTED_NETWORK_VIEW
+              value: $1
+          serviceAnnotations:
+            service.beta.kubernetes.io/aws-load-balancer-type: external
+            service.beta.kubernetes.io/aws-load-balancer-scheme: internal
+            service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: ip
+            service.beta.kubernetes.io/aws-load-balancer-name: $2
+            service.beta.kubernetes.io/aws-load-balancer-subnets: "$3"
+            service.beta.kubernetes.io/aws-load-balancer-security-groups: $4
+            service.beta.kubernetes.io/aws-load-balancer-manage-backend-security-group-rules: "true"
+          service:
+            ports:
+              - name: tls
+                port: 15443
+                targetPort: 15443
+  values:
+    gateways:
+      istio-ingressgateway:
+        injectionTemplate: gateway
+    global:
+      network: $1
+YAML
 ```
+
+</details>
+
+istiod 설치는 `20-istio.sh`가 두 클러스터에 같은 순서로 합니다. 공통 root CA로 `cacerts`를 만들고, `istio-system` namespace에 `topology.istio.io/network` label을 붙이고, 클러스터마다 다른 `clusterName`과 `network`를 주고, `expose-services.yaml`을 적용합니다.
+
+<details class="code" data-src="scripts/ops/20-istio.sh" markdown="1">
+<summary>script: root CA, istiod, east-west gateway 설치 <code>scripts/ops/20-istio.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# Shared root CA, istiod (multi-primary, one network name per cluster) and the east-west gateways.
+source "$(dirname "$0")/common.sh"
+H="$(cd "$(dirname "$0")" && pwd)"
+mkdir -p ~/certs && cd ~/certs
+make -f "$ISTIO_DIR/tools/certs/Makefile.selfsigned.mk" root-ca >/dev/null
+make -f "$ISTIO_DIR/tools/certs/Makefile.selfsigned.mk" cluster1-cacerts cluster2-cacerts >/dev/null
+for i in 1 2; do
+  k="kubectl --context c$i"
+  $k create namespace istio-system
+  $k -n istio-system create secret generic cacerts \
+    --from-file=cluster$i/ca-cert.pem --from-file=cluster$i/ca-key.pem \
+    --from-file=cluster$i/root-cert.pem --from-file=cluster$i/cert-chain.pem
+  $k label namespace istio-system topology.istio.io/network=network$i
+  istioctl install --context "c$i" -y --set profile=minimal --set values.global.meshID=mesh1 \
+    --set values.global.multiCluster.clusterName=cluster$i --set values.global.network=network$i \
+    --set meshConfig.accessLogFile=/dev/stdout
+  s1="S${i}_1" s2="S${i}_2" sg="SG_GW$i"
+  "$H/eastwest.sh" network$i "$P-c$i-eastwest" "${!s1},${!s2}" "${!sg}" | istioctl install --context "c$i" -y -f -
+  $k apply -n istio-system -f "$ISTIO_DIR/samples/multicluster/expose-services.yaml"
+done
+```
+
+</details>
 
 <h2 id="fail">3. 그대로 설치하면 실패하는 지점</h2>
 
 API server만 연결하고 gateway 연결은 만들지 않은 상태에서 먼저 요청했습니다. `istioctl remote-clusters`는 `synced`였습니다. cluster1의 sidecar가 받은 `httpbin` endpoint는 상대 NLB의 private IP 두 개였습니다(IP는 예시 값).
 
+`50-check.sh`의 출력에서 endpoint 두 줄(`10.0.3.20:15443`, `10.0.4.20:15443`)이 상대 NLB의 private IP이고, `exit code 28`은 `curl` timeout입니다.
+
+<details class="code" data-src="measured/baseline-before-gateway-endpoints.log" markdown="1">
+<summary>출력: gateway 연결 전, 10번 모두 timeout <code>measured/baseline-before-gateway-endpoints.log</code></summary>
+
 ```text
-ENDPOINT             STATUS      OUTLIER CHECK
-10.0.3.20:15443      HEALTHY     OK
-10.0.4.20:15443      HEALTHY     OK
+secret/istio-remote-secret-cluster1 created
+secret/istio-remote-secret-cluster2 created
+Waiting for deployment "httpbin" rollout to finish: 0 of 1 updated replicas are available...
+deployment "httpbin" successfully rolled out
+deployment "curl" successfully rolled out
+deployment "curl" successfully rolled out
+--- istiod cluster1 remote clusters
+NAME         SECRET                                        STATUS     ISTIOD                      REVISION
+cluster1                                                   synced     istiod-76488b5444-2pmpd     default
+cluster2     istio-system/istio-remote-secret-cluster2     synced     istiod-76488b5444-2pmpd     default
+--- endpoints of httpbin seen by the client sidecar in cluster1
+ENDPOINT             STATUS      OUTLIER CHECK     CLUSTER
+10.0.3.20:15443     HEALTHY     OK                outbound|8000||httpbin.sample.svc.cluster.local
+10.0.4.20:15443     HEALTHY     OK                outbound|8000||httpbin.sample.svc.cluster.local
+--- east-west gateway Services
+imc-c1-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com
+imc-c2-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com
 --- 10 requests from cluster1
-command terminated with exit code 28      # 10번 모두 curl timeout
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+     10 000
+--- NLB2 resolved in VPC2 (where it lives)
+10.0.4.20
+--- NLB2 resolved inside cluster1
+Server:		<cluster-dns>
+Address:	<cluster-dns>:53
+
+Non-authoritative answer:
+
+Non-authoritative answer:
+Name:	imc-c2-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com
+Address: 10.0.4.20
+
+---
+2026-12-30T06:15:15.655519Z	info	delta	CDS: PUSH for node:istio-eastwestgateway-7df59fb447-xxzsz.istio-system resources:35 removed:0 size:30.7kB cached:0/17
+2026-12-30T06:15:15.655675Z	warn	ads	Workload istiod on network network2 does not support mTLS or double-HBONE, skipping
+2026-12-30T06:15:15.655801Z	warn	ads	Workload istiod on network network2 does not support mTLS or double-HBONE, skipping
+2026-12-30T06:15:15.655894Z	warn	ads	Workload istio-eastwestgateway on network network2 does not support mTLS or double-HBONE, skipping
+2026-12-30T06:15:15.656410Z	info	delta	EDS: PUSH for node:istio-eastwestgateway-7df59fb447-xxzsz.istio-system resources:34 removed:0 size:5.2kB empty:2 cached:0/34 unknown-identity:0
+2026-12-30T06:15:15.656565Z	warn	ads	Workload istiod on network network2 does not support mTLS or double-HBONE, skipping
+2026-12-30T06:15:15.656675Z	warn	ads	Workload istiod on network network2 does not support mTLS or double-HBONE, skipping
+2026-12-30T06:15:15.656748Z	info	delta	LDS: PUSH for node:istio-eastwestgateway-7df59fb447-xxzsz.istio-system resources:1 removed:0 size:19.8kB
 ```
+
+</details>
+
+<details class="code" data-src="scripts/ops/50-check.sh" markdown="1">
+<summary>script: endpoint 주소와 요청 10번 확인 <code>scripts/ops/50-check.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# What cluster1 resolves for httpbin, and ten requests from cluster1.
+source "$(dirname "$0")/common.sh"
+echo "--- istiod cluster1 remote clusters";  istioctl --context c1 remote-clusters
+echo "--- endpoints of httpbin seen by the client sidecar in cluster1"
+istioctl --context c1 proxy-config endpoints deploy/curl -n sample --cluster 'outbound|8000||httpbin.sample.svc.cluster.local'
+echo "--- east-west gateway Services"
+for k in k1 k2; do $k -n istio-system get svc istio-eastwestgateway -o jsonpath='{.status.loadBalancer.ingress[0].hostname}{"\n"}'; done
+echo "--- 10 requests from cluster1"
+for _ in $(seq 10); do
+  k1 -n sample exec deploy/curl -c curl -- curl -s -o /dev/null -w '%{http_code}\n' --max-time 8 http://httpbin:8000/status/200 || true
+done | sort | uniq -c
+```
+
+</details>
 
 `remote-clusters`와 endpoint의 `HEALTHY`는 data plane 도달을 뜻하지 않습니다. gateway 주소가 NLB hostname이면 [istiod가 hostname을 해석](https://github.com/istio/istio/blob/release-1.32/pilot/pkg/model/network.go)해 sidecar에 IP를 내려줍니다. 그 IP는 상대 VPC에서는 NLB이지만 VPC 1에서는 자기 VPC 대역의 주소입니다.
 
@@ -123,50 +261,482 @@ command terminated with exit code 28      # 10번 모두 curl timeout
 
 핵심은 resource configuration의 **custom domain을 대상 domain과 같은 이름**으로 두는 것입니다. 호출 VPC에서는 원래 EKS endpoint 이름이 VPC 안의 endpoint 주소로 해석되므로 kubeconfig, 인증서 검증, `istioctl create-remote-secret`을 그대로 씁니다.
 
-```bash
-aws vpc-lattice create-resource-configuration --name imc-api1 --type SINGLE \
-  --resource-gateway-identifier "$RGW" --protocol TCP --port-ranges 443 \
-  --resource-configuration-definition \
-    "{\"dnsResource\":{\"domainName\":\"$FQDN\",\"ipAddressType\":\"IPV4\"}}" \
-  --custom-domain-name "$FQDN"
+`expose.sh`가 resource configuration 하나와 resource endpoint 하나를 만듭니다. `dnsResource.domainName`과 `--custom-domain-name`에 **같은 `$fqdn`**을 넣는 것, endpoint의 `--dns-options`에 그 FQDN만 지정하는 것이 핵심입니다. `50-api-endpoint.sh`는 SG 규칙과 resource gateway를 만든 뒤 `expose.sh`를 방향마다 한 번씩 부릅니다.
 
-aws ec2 create-vpc-endpoint --vpc-endpoint-type Resource --vpc-id "$CONSUMER_VPC" \
-  --subnet-ids "$S1" "$S2" --security-group-ids "$SG_EP" \
-  --resource-configuration-arn "$RC_ARN" --private-dns-enabled \
-  --dns-options "{\"PrivateDnsPreference\":\"SPECIFIED_DOMAINS_ONLY\",\"PrivateDnsSpecifiedDomains\":[\"$FQDN\"]}"
+<details class="code" data-src="scripts/expose.sh" markdown="1">
+<summary>script: resource configuration과 resource endpoint 생성 <code>scripts/expose.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# expose.sh NAME RESOURCE_GATEWAY FQDN PORT CONSUMER_VPC ENDPOINT_SG SUBNET1 SUBNET2 STATE_RC STATE_VPCE
+# The custom domain name equals the target FQDN, so clients in the consumer VPC keep using the original name.
+source "$(dirname "$0")/env.sh"
+name=$1 rgw=$2 fqdn=$3 port=$4 vpc=$5 sg=$6 s1=$7 s2=$8 rc_var=$9 ep_var=${10}
+
+save "$rc_var" "$(aws vpc-lattice create-resource-configuration --name "$name" --type SINGLE \
+  --resource-gateway-identifier "$rgw" --protocol TCP --port-ranges "$port" \
+  --resource-configuration-definition "{\"dnsResource\":{\"domainName\":\"$fqdn\",\"ipAddressType\":\"IPV4\"}}" \
+  --custom-domain-name "$fqdn" --tags "$TAG_KEY=$TAG_VALUE" --query id --output text)"
+rc=${!rc_var}
+until [[ $(aws vpc-lattice get-resource-configuration --resource-configuration-identifier "$rc" --query status --output text) == ACTIVE ]]; do sleep 5; done
+arn=$(aws vpc-lattice get-resource-configuration --resource-configuration-identifier "$rc" --query arn --output text)
+
+# SPECIFIED_DOMAINS_ONLY: the domain is not "verified" (we do not own it), so it has to be listed here.
+# Set it at creation; a single-resource endpoint does not apply later DNS option changes.
+save "$ep_var" "$(aws ec2 create-vpc-endpoint --vpc-endpoint-type Resource --vpc-id "$vpc" \
+  --subnet-ids "$s1" "$s2" --security-group-ids "$sg" --resource-configuration-arn "$arn" \
+  --private-dns-enabled \
+  --dns-options "{\"PrivateDnsPreference\":\"SPECIFIED_DOMAINS_ONLY\",\"PrivateDnsSpecifiedDomains\":[\"$fqdn\"]}" \
+  --tag-specifications "$(tagspec vpc-endpoint "$name")" --query VpcEndpoint.VpcEndpointId --output text)"
+ep=${!ep_var}
+# Resource endpoints report "Available" (capital A), unlike interface endpoints, so compare case-insensitively.
+until s=$(aws ec2 describe-vpc-endpoints --vpc-endpoint-ids "$ep" --query 'VpcEndpoints[0].State' --output text) && [[ ${s,,} == available ]]; do
+  [[ ${s,,} == failed || ${s,,} == rejected ]] && { echo "endpoint $ep: $s"; exit 1; }; sleep 10
+done
 ```
+
+</details>
+
+<details class="code" data-src="scripts/50-api-endpoint.sh" markdown="1">
+<summary>script: SG, resource gateway, API server 양방향 연결 <code>scripts/50-api-endpoint.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# Each cluster's private API endpoint, reachable from the OTHER VPC under its unchanged DNS name:
+# resource gateway (provider VPC) + resource configuration + resource VPC endpoint (consumer VPC).
+source "$(dirname "$0")/env.sh"
+
+save SG_RGW1 "$(new_sg "$V1" "$P-rgw1" "resource gateway in VPC1")"
+save SG_RGW2 "$(new_sg "$V2" "$P-rgw2" "resource gateway in VPC2")"
+save SG_EP1 "$(new_sg "$V1" "$P-ep1" "resource endpoints in VPC1")"
+save SG_EP2 "$(new_sg "$V2" "$P-ep2" "resource endpoints in VPC2")"
+allow_from_sg "$CSG1" 443 "$SG_RGW1"          # cluster 1 API accepts its resource gateway
+allow_from_sg "$CSG2" 443 "$SG_RGW2"
+allow_from_sg "$SG_EP1" 443 "$CSG1"           # cluster 1 pods (istiod) reach the endpoint for API 2
+allow_from_sg "$SG_EP2" 443 "$CSG2"           # cluster 2 pods (istiod) reach the endpoint for API 1
+allow_from_sg "$SG_EP2" 443 "$SG_OPS"         # ops instance reaches API 1
+
+save RGW1 "$(aws vpc-lattice create-resource-gateway --name "$P-rgw1" --vpc-identifier "$V1" --subnet-ids "$S1_1" "$S1_2" \
+  --security-group-ids "$SG_RGW1" --tags "$TAG_KEY=$TAG_VALUE" --query id --output text)"
+save RGW2 "$(aws vpc-lattice create-resource-gateway --name "$P-rgw2" --vpc-identifier "$V2" --subnet-ids "$S2_1" "$S2_2" \
+  --security-group-ids "$SG_RGW2" --tags "$TAG_KEY=$TAG_VALUE" --query id --output text)"
+for g in "$RGW1" "$RGW2"; do
+  until [[ $(aws vpc-lattice get-resource-gateway --resource-gateway-identifier "$g" --query status --output text) == ACTIVE ]]; do sleep 5; done
+done
+
+"$(dirname "$0")/expose.sh" "$P-api1" "$RGW1" "$EP1" 443 "$V2" "$SG_EP2" "$S2_1" "$S2_2" RC_API1 VPCE_API1
+"$(dirname "$0")/expose.sh" "$P-api2" "$RGW2" "$EP2" 443 "$V1" "$SG_EP1" "$S1_1" "$S1_2" RC_API2 VPCE_API2
+```
+
+</details>
 
 EKS endpoint 이름은 내 소유 domain이 아니므로 검증할 수 없습니다. 이때는 호출 측에서 [`SPECIFIED_DOMAINS_ONLY`로 정확한 FQDN을 지정](https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-configuration.html)해야 private DNS가 만들어집니다. 상위 domain이나 wildcard를 지정하면 그 domain의 다른 traffic까지 VPC Lattice로 향합니다. 단일 resource endpoint는 생성 뒤의 DNS 설정 변경이 적용되지 않으므로 생성할 때 지정합니다.
 
 security group은 cluster SG ← resource gateway SG(443), endpoint SG ← 호출 클러스터 cluster SG(443)입니다. VPC 2의 작업 instance에서 확인한 결과입니다(이름과 주소는 예시 값).
 
+`dig` 결과가 VPC 2 안의 주소(`10.0.3.60`)이고, 인증서의 `subjectAltName`이 원래 endpoint 이름과 일치하며, 인증 없는 요청은 `401`입니다. kubeconfig를 고치지 않고 `kubectl get nodes`가 양쪽에서 동작했습니다.
+
+<details class="code" data-src="measured/api-endpoint-check.log" markdown="1">
+<summary>출력: VPC 2에서 본 cluster1 API 연결 확인 <code>measured/api-endpoint-check.log</code></summary>
+
 ```text
-$ dig +short EXAMPLE1.gr7.ap-northeast-2.eks.amazonaws.com
-10.0.3.60                                   # VPC 2 안의 resource endpoint
-subjectAltName: "EXAMPLE1.gr7.ap-northeast-2.eks.amazonaws.com" matches cert
-< HTTP/2 401                                # 인증 없는 요청
-$ kubectl --context c1 get nodes            # VPC 1 클러스터의 node 2대가 Ready
+NAME                                            STATUS   ROLES    AGE   VERSION
+ip-10-0-2-11.ap-northeast-2.compute.internal   Ready    <none>   14m   v1.36.8-eks-5a71a98
+ip-10-0-3-11.ap-northeast-2.compute.internal   Ready    <none>   14m   v1.36.8-eks-5a71a98
+NAME                                            STATUS   ROLES    AGE   VERSION
+ip-10-0-3-12.ap-northeast-2.compute.internal   Ready    <none>   14m   v1.36.8-eks-5a71a98
+ip-10-0-4-11.ap-northeast-2.compute.internal   Ready    <none>   14m   v1.36.8-eks-5a71a98
+--- DNS
+10.0.3.60
+---
+10.0.4.60
+10.0.3.61
+--- TLS to cluster1 API by its own name
+*   Trying 10.0.3.60:443...
+*   subject: CN=kube-apiserver
+*   subjectAltName: "EXAMPLE1.gr7.ap-northeast-2.eks.amazonaws.com" matches cert's "EXAMPLE1.gr7.ap-northeast-2.eks.amazonaws.com"
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://EXAMPLE1.gr7.ap-northeast-2.eks.amazonaws.com/version
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: EXAMPLE1.gr7.ap-northeast-2.eks.amazonaws.com]
+* [HTTP/2] [1] [:path: /version]
+* [HTTP/2] [1] [user-agent: curl/8.21.0]
+* [HTTP/2] [1] [accept: */*]
+> GET /version HTTP/2
+< HTTP/2 401 
 ```
+
+</details>
 
 <h2 id="gateway">5. east-west gateway 연결과 istiod의 주소 해석</h2>
 
 gateway도 같은 방법이며 대상과 custom domain이 **상대 NLB 이름**, port가 15443입니다. NLB SG는 resource gateway SG의 15443만 허용합니다.
 
+`70-gateway-endpoint.sh`는 NLB 이름을 조회해 같은 `expose.sh`에 넘깁니다. ingress 규칙은 NLB SG ← resource gateway SG, endpoint SG ← 호출 클러스터 SG의 15443뿐입니다.
+
+<details class="code" data-src="scripts/70-gateway-endpoint.sh" markdown="1">
+<summary>script: east-west gateway NLB 양방향 연결 <code>scripts/70-gateway-endpoint.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# Each east-west gateway NLB, reachable from the other VPC under the NLB's own DNS name.
+# istiod resolves that name itself, so no Istio setting changes.
+source "$(dirname "$0")/env.sh"
+for i in 1 2; do
+  save "NLB$i" "$(aws elbv2 describe-load-balancers --names "$P-c$i-eastwest" --query 'LoadBalancers[0].DNSName' --output text)"
+done
+allow_from_sg "$SG_GW1" 15443 "$SG_RGW1"   # each NLB accepts only the resource gateway in its own VPC
+allow_from_sg "$SG_GW2" 15443 "$SG_RGW2"
+allow_from_sg "$SG_EP1" 15443 "$CSG1"   # cluster 1 pods dial gateway 2 through the endpoint in VPC1
+allow_from_sg "$SG_EP2" 15443 "$CSG2"
+"$(dirname "$0")/expose.sh" "$P-gw1" "$RGW1" "$NLB1" 15443 "$V2" "$SG_EP2" "$S2_1" "$S2_2" RC_GW1 VPCE_GW1
+"$(dirname "$0")/expose.sh" "$P-gw2" "$RGW2" "$NLB2" 15443 "$V1" "$SG_EP1" "$S1_1" "$S1_2" RC_GW2 VPCE_GW2
+```
+
+</details>
+
 만든 뒤 Istio 설정을 바꾸거나 istiod를 재시작하지 않았습니다. 마지막 endpoint를 생성하고 약 1분 뒤 확인했을 때 cluster1 sidecar의 endpoint는 VPC 1 안의 주소 하나(`10.0.3.50:15443`)였고 10번 모두 `200`이었습니다. 전환에 걸린 최소 시간은 재지 않았습니다.
 
+<details class="code" data-src="measured/after-gateway-endpoints.log" markdown="1">
+<summary>출력: gateway 연결 후, 10번 모두 200 <code>measured/after-gateway-endpoints.log</code></summary>
+
+```text
+--- istiod cluster1 remote clusters
+NAME         SECRET                                        STATUS     ISTIOD                      REVISION
+cluster1                                                   synced     istiod-76488b5444-2pmpd     default
+cluster2     istio-system/istio-remote-secret-cluster2     synced     istiod-76488b5444-2pmpd     default
+--- endpoints of httpbin seen by the client sidecar in cluster1
+ENDPOINT             STATUS      OUTLIER CHECK     CLUSTER
+10.0.3.50:15443     HEALTHY     OK                outbound|8000||httpbin.sample.svc.cluster.local
+--- east-west gateway Services
+imc-c1-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com
+imc-c2-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com
+--- 10 requests from cluster1
+     10 200
+--- NLB2 resolved inside cluster1
+Server:		<cluster-dns>
+Address:	<cluster-dns>:53
+
+Name:	imc-c2-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com
+Address: 10.0.3.50
+```
+
+</details>
+
 `meshNetworks`에 gateway 주소를 정적으로 넣는 방법도 `kind`에서 확인했습니다. `topology.istio.io/network` label이 있는 gateway Service가 있으면 istiod는 **label로 발견한 주소만** endpoint에 썼고, `meshNetworks` 주소는 label을 제거한 뒤에야 쓰였습니다(1.32.2). [`ep_filters.go`](https://github.com/istio/istio/blob/release-1.32/pilot/pkg/xds/endpoints/ep_filters.go)가 해당 cluster의 gateway를 먼저 고르기 때문입니다. 정적 주소로 덮어쓰려면 label도 제거해야 하므로, EKS 구성에서는 DNS를 바꾸는 방식을 썼습니다.
+
+`variants.sh meshnetworks`의 출력에서 label이 있을 때의 endpoint는 label로 발견한 `172.18.255.200`이고, label을 제거한 뒤에는 `meshNetworks`에 넣은 `172.18.255.201`입니다(주소는 예시 값). network 이름을 같게 둔 경우([1절](#overlap))의 출력도 함께 둡니다.
+
+<details class="code" data-src="measured/kind-meshnetworks.log" markdown="1">
+<summary>출력: label 발견 주소와 meshNetworks의 우선순위 <code>measured/kind-meshnetworks.log</code></summary>
+
+```text
+service/eastwest-alt created
+service/eastwest-alt selector updated
+configmap/istio patched
+deployment.apps/istiod restarted
+Waiting for deployment "istiod" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "istiod" rollout to finish: 1 old replicas are pending termination...
+deployment "istiod" successfully rolled out
+=== labelled Service 172.18.255.200 + meshNetworks 172.18.255.201
+--- endpoints of httpbin as cluster1 sees them
+ENDPOINT                  STATUS      OUTLIER CHECK     CLUSTER
+172.18.255.200:15443     HEALTHY     OK                outbound|8000||httpbin.sample.svc.cluster.local
+--- 10 requests
+     10 200
+service/istio-eastwestgateway unlabeled
+=== label removed: meshNetworks address only
+--- endpoints of httpbin as cluster1 sees them
+ENDPOINT                  STATUS      OUTLIER CHECK     CLUSTER
+172.18.255.201:15443     HEALTHY     OK                outbound|8000||httpbin.sample.svc.cluster.local
+--- 10 requests
+     10 200
+service/istio-eastwestgateway labeled
+configmap/istio patched
+deployment.apps/istiod restarted
+Waiting for deployment "istiod" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "istiod" rollout to finish: 1 old replicas are pending termination...
+deployment "istiod" successfully rolled out
+service "eastwest-alt" deleted from istio-system namespace
+```
+
+</details>
+
+<details class="code" data-src="measured/kind-same-network.log" markdown="1">
+<summary>출력: network 이름을 같게 둔 경우 <code>measured/kind-same-network.log</code></summary>
+
+```text
+--- endpoints of httpbin as cluster1 sees them
+ENDPOINT            STATUS      OUTLIER CHECK     CLUSTER
+10.244.0.9:8080     HEALTHY     OK                outbound|8000||httpbin.sample.svc.cluster.local
+--- pod IPs (cluster1 / cluster2)
+istio-system/istiod-59d87cc967-5nnbv 10.244.0.15
+sample/curl-67f4dc58b-rshff 10.244.0.16
+istio-system/istiod-74b5b8d96-mj52l 10.244.0.6
+sample/httpbin-6594cb8444-bjc94 10.244.0.9
+--- 10 requests
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+     10 000
+```
+
+</details>
+
+<details class="code" data-src="kind/kind-overlap.sh" markdown="1">
+<summary>script: CIDR이 같은 kind 클러스터 2개 <code>kind/kind-overlap.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# Local reproduction: two kind clusters with IDENTICAL pod and Service CIDRs, Istio multi-primary multi-network.
+# Needs docker, kind, kubectl, openssl and an unpacked Istio release in $ISTIO_DIR.
+#   ./kind-overlap.sh up                 create both clusters, Istio, gateways, remote secrets, apps
+#   ./kind-overlap.sh check              send requests from cluster1 and print the endpoints it uses
+#   ./kind-overlap.sh down
+set -euo pipefail
+ISTIO_DIR="${ISTIO_DIR:?path of the unpacked istio release}"
+METALLB_VERSION="${METALLB_VERSION:-v0.15.2}"
+WORK="${WORK:-$HOME/.istio-mc/kind}"; mkdir -p "$WORK"
+export KUBECONFIG="$WORK/kubeconfig"
+I="$ISTIO_DIR/bin/istioctl"
+NET1="${NET1:-network1}" NET2="${NET2:-network2}"
+
+k1() { kubectl --context kind-cluster1 "$@"; }
+k2() { kubectl --context kind-cluster2 "$@"; }
+
+certs() { # one root CA shared by both clusters
+  mkdir -p "$WORK/certs"
+  ( cd "$WORK/certs"
+    make -f "$ISTIO_DIR/tools/certs/Makefile.selfsigned.mk" root-ca >/dev/null
+    make -f "$ISTIO_DIR/tools/certs/Makefile.selfsigned.mk" cluster1-cacerts cluster2-cacerts >/dev/null )
+}
+
+mesh() { # context cluster network lb-range
+  local ctx=$1 name=$2 net=$3 range=$4 k="kubectl --context $1"
+  $k create namespace istio-system
+  $k -n istio-system create secret generic cacerts $(for f in ca-cert ca-key root-cert cert-chain; do echo "--from-file=$f.pem=$WORK/certs/$name/$f.pem"; done)
+  $k label namespace istio-system "topology.istio.io/network=$net"
+  $k apply -f "https://raw.githubusercontent.com/metallb/metallb/$METALLB_VERSION/config/manifests/metallb-native.yaml" >/dev/null
+  $k -n metallb-system rollout status deploy/controller --timeout=300s
+  $k -n metallb-system rollout status ds/speaker --timeout=300s
+  until printf 'apiVersion: metallb.io/v1beta1\nkind: IPAddressPool\nmetadata: {name: lb, namespace: metallb-system}\nspec: {addresses: ["%s"]}\n---\napiVersion: metallb.io/v1beta1\nkind: L2Advertisement\nmetadata: {name: lb, namespace: metallb-system}\n' "$range" | $k apply -f -; do sleep 5; done
+  "$I" install --context "$ctx" -y --set profile=minimal --set values.global.meshID=mesh1 \
+    --set values.global.multiCluster.clusterName="$name" --set values.global.network="$net"
+  "$ISTIO_DIR/samples/multicluster/gen-eastwest-gateway.sh" --network "$net" | "$I" install --context "$ctx" -y -f -
+  $k apply -n istio-system -f "$ISTIO_DIR/samples/multicluster/expose-services.yaml"
+}
+
+up() {
+  for c in cluster1 cluster2; do
+    # Same CIDRs on purpose. The longer kubeadm timeouts only matter on a busy host.
+    cat <<CFG | kind create cluster --name "$c" --config - --wait 300s
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+networking:
+  podSubnet: 10.244.0.0/16
+  serviceSubnet: 10.96.0.0/16
+kubeadmConfigPatches:
+  - |
+    kind: InitConfiguration
+    timeouts:
+      controlPlaneComponentHealthCheck: 10m0s
+      kubernetesAPICall: 3m0s
+CFG
+  done
+  # Two LoadBalancer ranges taken from the END of the kind network (its mask is not always /16).
+  local subnet r1 r2
+  subnet=$(docker network inspect kind -f '{{range .IPAM.Config}}{{println .Subnet}}{{end}}' | grep -E '^[0-9]+\.' | head -1)
+  read -r r1 r2 <<<"$(python3 -c 'import ipaddress,sys; b=ipaddress.ip_network(sys.argv[1]).broadcast_address; print(f"{b-60}-{b-41} {b-40}-{b-21}")' "$subnet")"
+  certs
+  mesh kind-cluster1 cluster1 "$NET1" "$r1"
+  mesh kind-cluster2 cluster2 "$NET2" "$r2"
+  for n in 1 2; do
+    other=$((3-n))
+    ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "cluster$n-control-plane")
+    "$I" create-remote-secret --context "kind-cluster$n" --name "cluster$n" --server "https://$ip:6443" |
+      kubectl --context "kind-cluster$other" apply -f -
+  done
+  apps
+}
+
+apps() {
+  for k in k1 k2; do
+    $k create namespace sample
+    $k label namespace sample istio-injection=enabled
+    $k apply -n sample -f "$ISTIO_DIR/samples/httpbin/httpbin.yaml"
+  done
+  k1 apply -n sample -f "$ISTIO_DIR/samples/curl/curl.yaml"
+  k1 -n sample scale deploy/httpbin --replicas=0   # every request from cluster1 must cross clusters
+  k2 -n sample rollout status deploy/httpbin --timeout=300s
+  k1 -n sample rollout status deploy/curl --timeout=300s
+}
+
+check() {
+  echo "--- endpoints of httpbin as cluster1 sees them"
+  "$I" --context kind-cluster1 proxy-config endpoints deploy/curl -n sample --cluster 'outbound|8000||httpbin.sample.svc.cluster.local'
+  echo "--- pod IPs (cluster1 / cluster2)"
+  k1 get pods -A -o wide --no-headers | awk '$1=="sample"||$1=="istio-system"{print $1"/"$2, $7}'
+  k2 get pods -A -o wide --no-headers | awk '$1=="sample"||$1=="istio-system"{print $1"/"$2, $7}'
+  echo "--- 10 requests"
+  for _ in $(seq 10); do
+    k1 -n sample exec deploy/curl -c curl -- curl -s -o /dev/null -w '%{http_code}\n' --max-time 5 http://httpbin:8000/status/200 || true
+  done | sort | uniq -c
+}
+
+down() { kind delete cluster --name cluster1; kind delete cluster --name cluster2; rm -rf "$WORK"; }
+"${1:?up|check|down}"
+```
+
+</details>
+
+<details class="code" data-src="kind/variants.sh" markdown="1">
+<summary>script: meshNetworks, 같은 network 이름 실험 <code>kind/variants.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# Run after `kind-overlap.sh up`. Two experiments that show which setting matters:
+#   meshnetworks  drop the gateway Service label in cluster2 and point cluster1 at an address with meshNetworks
+#   same-network  give both clusters the same network name (what happens with a single-network install)
+set -euo pipefail
+H="$(cd "$(dirname "$0")" && pwd)"
+ISTIO_DIR="${ISTIO_DIR:?}"; export KUBECONFIG="${WORK:-$HOME/.istio-mc/kind}/kubeconfig"
+I="$ISTIO_DIR/bin/istioctl"
+k1() { kubectl --context kind-cluster1 "$@"; }
+k2() { kubectl --context kind-cluster2 "$@"; }
+check() { "$H/kind-overlap.sh" check 2>&1 | sed -n '/--- endpoints/,/--- pod IPs/p;/--- 10 requests/,$p' | grep -v 'pod IPs'; }
+ip() { k2 -n istio-system get svc "$1" -o jsonpath='{.status.loadBalancer.ingress[0].ip}'; }
+
+meshnetworks() {
+  # A second LoadBalancer in front of the same gateway Pods, without the network label.
+  k2 -n istio-system create service loadbalancer eastwest-alt --tcp=15443:15443
+  k2 -n istio-system set selector svc eastwest-alt istio=eastwestgateway
+  sleep 10; local alt; alt=$(ip eastwest-alt)
+  local patch="{\"data\":{\"meshNetworks\":\"networks:\\n  network2:\\n    endpoints:\\n    - fromRegistry: cluster2\\n    gateways:\\n    - address: $alt\\n      port: 15443\\n\"}}"
+  k1 -n istio-system patch configmap istio --type merge -p "$patch"
+  k1 -n istio-system rollout restart deploy/istiod; k1 -n istio-system rollout status deploy/istiod --timeout=180s
+  sleep 20
+  echo "=== labelled Service $(ip istio-eastwestgateway) + meshNetworks $alt"; check
+  k2 -n istio-system label svc istio-eastwestgateway topology.istio.io/network-
+  sleep 20
+  echo "=== label removed: meshNetworks address only"; check
+  # restore
+  k2 -n istio-system label svc istio-eastwestgateway topology.istio.io/network=network2
+  k1 -n istio-system patch configmap istio --type merge -p '{"data":{"meshNetworks":"networks: {}"}}'
+  k1 -n istio-system rollout restart deploy/istiod; k1 -n istio-system rollout status deploy/istiod --timeout=180s
+  k2 -n istio-system delete svc eastwest-alt
+}
+
+same-network() {
+  for n in 1 2; do
+    k="kubectl --context kind-cluster$n"
+    $k label namespace istio-system topology.istio.io/network=network1 --overwrite
+    "$I" install --context "kind-cluster$n" -y --set profile=minimal --set values.global.meshID=mesh1 \
+      --set values.global.multiCluster.clusterName="cluster$n" --set values.global.network=network1 >/dev/null
+    $k -n istio-system delete deploy,svc istio-eastwestgateway --ignore-not-found
+    $k -n sample rollout restart deploy; 
+  done
+  k1 -n istio-system rollout restart deploy/istiod
+  k1 -n sample rollout status deploy/curl --timeout=300s; k2 -n sample rollout status deploy/httpbin --timeout=300s
+  sleep 20
+  echo "=== both clusters on network1"; check
+}
+"${1:?meshnetworks|same-network}"
+```
+
+</details>
 
 <h2 id="verify">6. 검증: identity, 정책, 한쪽 장애</h2>
 
 `helloworld` v1은 cluster1, v2는 cluster2에 두고 cluster1에서 20번 호출하면 v1 8번, v2 12번이었습니다. HTTP `200`만으로는 mTLS identity가 유지됐는지 알 수 없어, cluster2의 `httpbin`이 받은 `x-forwarded-client-cert` header와 `AuthorizationPolicy`를 확인했습니다.
 
-```text
-By=spiffe://cluster.local/ns/sample/sa/httpbin;...;URI=spiffe://cluster.local/ns/sample/sa/curl
+`x-forwarded-client-cert`의 `By=…/sa/httpbin`은 받은 쪽, `URI=…/sa/curl`은 cluster1의 호출자 identity입니다. 이 principal만 허용하는 `AuthorizationPolicy`를 cluster2에 두면 `sa/curl`은 `200`, 다른 ServiceAccount는 `403`입니다.
 
-# cluster2에 sample/curl principal만 허용하는 AuthorizationPolicy
+<details class="code" data-src="measured/verify.log" markdown="1">
+<summary>출력: 분산, identity, AuthorizationPolicy <code>measured/verify.log</code></summary>
+
+```text
+service/helloworld created
+service/helloworld created
+deployment.apps/helloworld-v1 created
+deployment.apps/helloworld-v2 created
+Waiting for deployment "helloworld-v1" rollout to finish: 0 of 1 updated replicas are available...
+deployment "helloworld-v1" successfully rolled out
+deployment "helloworld-v2" successfully rolled out
+--- 20 requests from k1
+      8 v1,
+     12 v2,
+--- 20 requests from k2
+     10 v1,
+     10 v2,
+--- identity as the server in cluster2 sees it (client in cluster1)
+    "X-Forwarded-Client-Cert": [
+      "By=spiffe://cluster.local/ns/sample/sa/httpbin;Hash=<hash>;Subject=\"\";URI=spiffe://cluster.local/ns/sample/sa/curl"
+    ],
+--- AuthorizationPolicy in cluster2: only principal sample/curl
+authorizationpolicy.security.istio.io/httpbin-curl-only created
+serviceaccount/other created
+pod/other created
+pod/other condition met
 sa/curl:  200
 sa/other: RBAC: access denied 403
+authorizationpolicy.security.istio.io "httpbin-curl-only" deleted from sample namespace
+pod "other" deleted from sample namespace
+serviceaccount "other" deleted from sample namespace
 ```
+
+</details>
+
+<details class="code" data-src="scripts/ops/60-verify.sh" markdown="1">
+<summary>script: identity와 정책 검증 <code>scripts/ops/60-verify.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# Identity, authorization and both directions. helloworld v1 runs in cluster1, v2 in cluster2.
+source "$(dirname "$0")/common.sh"
+S="$ISTIO_DIR/samples/helloworld/helloworld.yaml"
+for k in k1 k2; do $k apply -n sample -l service=helloworld -f "$S"; done
+k1 apply -n sample -l version=v1 -f "$S"
+k2 apply -n sample -l version=v2 -f "$S"
+k1 -n sample rollout status deploy/helloworld-v1 --timeout=300s
+k2 -n sample rollout status deploy/helloworld-v2 --timeout=300s
+sleep 20
+for k in k1 k2; do
+  echo "--- 20 requests from $k"
+  for _ in $(seq 20); do $k -n sample exec deploy/curl -c curl -- curl -s --max-time 8 http://helloworld:5000/hello; done | awk '{print $3}' | sort | uniq -c
+done
+echo "--- identity as the server in cluster2 sees it (client in cluster1)"
+k1 -n sample exec deploy/curl -c curl -- curl -s --max-time 8 http://httpbin:8000/headers | grep -i -A2 'x-forwarded-client-cert'
+echo "--- AuthorizationPolicy in cluster2: only principal sample/curl"
+k2 apply -n sample -f - <<'YAML'
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata: {name: httpbin-curl-only}
+spec:
+  selector: {matchLabels: {app: httpbin}}
+  action: ALLOW
+  rules:
+    - from: [{source: {principals: ["cluster.local/ns/sample/sa/curl"]}}]
+YAML
+# A second client in cluster1 with a different ServiceAccount.
+k1 -n sample create serviceaccount other
+k1 -n sample run other --image=curlimages/curl:8.16.0 --overrides='{"spec":{"serviceAccountName":"other"}}' --command -- sleep infinity
+k1 -n sample wait --for=condition=Ready pod/other --timeout=120s
+sleep 15
+echo -n "sa/curl:  "; k1 -n sample exec deploy/curl -c curl -- curl -s -o /dev/null -w '%{http_code}\n' --max-time 8 http://httpbin:8000/status/200
+echo -n "sa/other: "; k1 -n sample exec other -c other -- curl -s --max-time 8 -w ' %{http_code}\n' http://httpbin:8000/status/200
+k2 -n sample delete authorizationpolicy httpbin-curl-only
+k1 -n sample delete pod other --now; k1 -n sample delete serviceaccount other
+```
+
+</details>
 
 cluster2의 east-west gateway를 0개로 줄였을 때(client timeout 3초)는 다음과 같았습니다.
 
@@ -177,7 +747,94 @@ cluster2의 east-west gateway를 0개로 줄였을 때(client timeout 3초)는 �
 
 첫 행 "정상"의 실패 3건은 gateway를 다시 만든 직후였고 NLB target 등록 중으로 추정합니다(원인은 확인하지 않았습니다).
 
+<details class="code" data-src="measured/failure.log" markdown="1">
+<summary>출력: gateway 0개, client timeout 3초 <code>measured/failure.log</code></summary>
+
+```text
+=== no DestinationRule
+-- healthy
+      3 000 
+     30 200 v1
+     27 200 v2
+deployment.apps/istio-eastwestgateway scaled
+pod/istio-eastwestgateway-6958789b8c-7mmqb condition met
+-- cluster2 gateway down
+     23 000 
+     37 200 v1
+deployment.apps/istio-eastwestgateway scaled
+Waiting for deployment "istio-eastwestgateway" rollout to finish: 0 of 1 updated replicas are available...
+deployment "istio-eastwestgateway" successfully rolled out
+-- recovered
+     34 200 v1
+     26 200 v2
+destinationrule.networking.istio.io/helloworld created
+=== outlierDetection (locality-aware failover)
+-- healthy
+     35 200 v1
+     25 200 v2
+deployment.apps/istio-eastwestgateway scaled
+pod/istio-eastwestgateway-6958789b8c-kpxdb condition met
+-- cluster2 gateway down
+     24 000 
+     36 200 v1
+deployment.apps/istio-eastwestgateway scaled
+Waiting for deployment "istio-eastwestgateway" rollout to finish: 0 of 1 updated replicas are available...
+deployment "istio-eastwestgateway" successfully rolled out
+-- recovered
+     26 200 v1
+     34 200 v2
+destinationrule.networking.istio.io "helloworld" deleted from sample namespace
+```
+
+</details>
+
+<details class="code" data-src="scripts/ops/70-failure.sh" markdown="1">
+<summary>script: 한쪽 gateway 장애 시험 <code>scripts/ops/70-failure.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# One side fails: cluster2's east-west gateway is scaled to zero while helloworld runs in both clusters.
+source "$(dirname "$0")/common.sh"
+load() { # 60 requests from cluster1 in one exec; counts per "status version" (000 = timeout/no connection)
+  k1 -n sample exec deploy/curl -c curl -- sh -c '
+    for i in $(seq 60); do
+      rm -f /tmp/r
+      code=$(curl -s -o /tmp/r -w "%{http_code}" --max-time 3 http://helloworld:5000/hello)
+      ver=""; [ "$code" = 200 ] && ver=$(cut -d" " -f3 /tmp/r | tr -d ,)
+      echo "$code $ver"
+    done' | sort | uniq -c
+}
+gw() { k2 -n istio-system scale deploy/istio-eastwestgateway --replicas="$1"; }
+scenario() {
+  echo "=== $1"; echo "-- healthy"; load
+  gw 0; k2 -n istio-system wait --for=delete pod -l istio=eastwestgateway --timeout=120s; sleep 30
+  echo "-- cluster2 gateway down"; load
+  gw 1; k2 -n istio-system rollout status deploy/istio-eastwestgateway --timeout=180s; sleep 60
+  echo "-- recovered"; load
+}
+scenario "no DestinationRule"
+k1 apply -n sample -f - <<'YAML'
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata: {name: helloworld}
+spec:
+  host: helloworld.sample.svc.cluster.local
+  trafficPolicy:
+    outlierDetection: {consecutive5xxErrors: 3, interval: 5s, baseEjectionTime: 60s}
+YAML
+sleep 10
+scenario "outlierDetection (locality-aware failover)"
+k1 -n sample delete destinationrule helloworld
+```
+
+</details>
+
 `outlierDetection`만으로는 바뀌지 않았습니다. gateway Pod가 없어도 resource endpoint는 **TCP 연결을 받아 줍니다**. sidecar는 connect에 성공한 뒤 TLS handshake에서 멈추고, client timeout(3초)이 Envoy의 기본 `connectTimeout`(10초)보다 짧으면 실패가 기록되기 전에 요청이 취소됩니다. `connectTimeout`을 client timeout보다 짧게 둡니다.
+
+더할 설정은 `connectionPool.tcp.connectTimeout: 1s` 한 줄이고, `outlierDetection`은 그대로 둡니다.
+
+<details class="code" data-src="yaml/destinationrule-connect-timeout.yaml" markdown="1">
+<summary>YAML: outlierDetection과 connectTimeout DestinationRule <code>yaml/destinationrule-connect-timeout.yaml</code></summary>
 
 ```yaml
 apiVersion: networking.istio.io/v1
@@ -190,10 +847,84 @@ spec:
     connectionPool: {tcp: {connectTimeout: 1s}}
 ```
 
+</details>
+
 | 설정 | client timeout | 결과 | 가장 느린 요청 |
 |---|---|---|---|
 | `outlierDetection`만 | 15초 | v1 29, 실패 1 | 15.0초 |
 | `+ connectTimeout: 1s` | 3초 | v1 60, 실패 0 | 1.14초 |
+
+`75-failover-connect-timeout.sh`의 첫 출력 `Established connection`이 gateway Pod가 0개일 때도 TCP 연결이 되는 증거입니다.
+
+<details class="code" data-src="measured/failover-connect-timeout.log" markdown="1">
+<summary>출력: TCP 연결 확인과 connectTimeout 전후 <code>measured/failover-connect-timeout.log</code></summary>
+
+```text
+destinationrule.networking.istio.io "helloworld" deleted from sample namespace
+deployment.apps/istio-eastwestgateway scaled
+--- plain TCP connect from cluster1 to the peer gateway address while the gateway has no pod
+*   Trying 10.0.3.50:15443...
+* Established connection to imc-c2-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com (10.0.3.50 port 15443) from 10.0.3.51 port 40000 
+=== A. outlierDetection only, client timeout 15s
+destinationrule.networking.istio.io/helloworld created
+1 000 -
+29 200 v1
+slowest 15.001527s
+destinationrule.networking.istio.io "helloworld" deleted from sample namespace
+=== B. outlierDetection + connectTimeout 1s, client timeout 3s
+destinationrule.networking.istio.io/helloworld created
+60 200 v1
+slowest 1.136300s
+destinationrule.networking.istio.io "helloworld" deleted from sample namespace
+deployment.apps/istio-eastwestgateway scaled
+Waiting for deployment "istio-eastwestgateway" rollout to finish: 0 of 1 updated replicas are available...
+deployment "istio-eastwestgateway" successfully rolled out
+```
+
+</details>
+
+<details class="code" data-src="scripts/ops/75-failover-connect-timeout.sh" markdown="1">
+<summary>script: connectTimeout 시험 <code>scripts/ops/75-failover-connect-timeout.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# Why did outlierDetection alone not help, and what does? cluster2's east-west gateway is scaled to zero.
+source "$(dirname "$0")/common.sh"
+NLB2=$(k2 -n istio-system get svc istio-eastwestgateway -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+load() { # N requests with client timeout T: counts per "status version", and the slowest request
+  k1 -n sample exec deploy/curl -c curl -- sh -c '
+    for i in $(seq '"$1"'); do
+      rm -f /tmp/r
+      out=$(curl -s -o /tmp/r -w "%{http_code} %{time_total}" --max-time '"$2"' http://helloworld:5000/hello)
+      ver=-; [ "${out% *}" = 200 ] && ver=$(cut -d" " -f3 /tmp/r | tr -d ,)
+      echo "${out% *} $ver ${out#* }"
+    done' | awk '{n[$1" "$2]++; if($3>max)max=$3} END{for(k in n)print n[k], k; print "slowest", max"s"}'
+}
+gw() { k2 -n istio-system scale deploy/istio-eastwestgateway --replicas="$1"; }
+dr() { # extra trafficPolicy lines
+  { cat <<'YAML'
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata: {name: helloworld}
+spec:
+  host: helloworld.sample.svc.cluster.local
+  trafficPolicy:
+    outlierDetection: {consecutive5xxErrors: 3, interval: 5s, baseEjectionTime: 60s}
+YAML
+    if [[ -n ${1:-} ]]; then printf '%s\n' "$1"; fi; } | k1 apply -n sample -f -
+}
+gw 0; k2 -n istio-system wait --for=delete pod -l istio=eastwestgateway --timeout=120s; sleep 30
+echo "--- plain TCP connect from cluster1 to the peer gateway address while the gateway has no pod"
+k1 -n sample exec deploy/curl -c curl -- curl -sv --max-time 5 "telnet://$NLB2:15443" </dev/null 2>&1 | grep -iE "trying|connected|established|timed out|refused" || true
+echo "=== A. outlierDetection only, client timeout 15s"; dr; sleep 15; load 30 15
+k1 -n sample delete destinationrule helloworld; sleep 90
+echo "=== B. outlierDetection + connectTimeout 1s, client timeout 3s"
+dr '    connectionPool: {tcp: {connectTimeout: 1s}}'; sleep 15; load 60 3
+k1 -n sample delete destinationrule helloworld
+gw 1; k2 -n istio-system rollout status deploy/istio-eastwestgateway --timeout=180s
+```
+
+</details>
 
 <h2 id="idle">7. idle connection</h2>
 
@@ -207,16 +938,217 @@ spec:
 
 2회차의 `tcpKeepalive` 값은 `DestinationRule`을 다시 적용해 connection pool이 새로 만들어졌을 수 있어 쓰지 않습니다. 실패한 요청 뒤의 요청은 4~20ms에 `200`이었습니다. sidecar가 이미 닫힌 연결을 pool에 남겨 두고 있다가, 그 연결에 실린 요청이 응답을 받지 못한 것으로 판단합니다. Envoy의 connection 통계는 Istio 기본 설정에서 노출되지 않아 직접 확인하지 못했습니다.
 
-```yaml
-trafficPolicy:
-  connectionPool:
-    tcp:
-      tcpKeepalive: {time: 200s, interval: 30s, probes: 3}
+3회차 출력에서 `000 15.00…`이 timeout입니다. 첫 "warm requests"(직전 요청 약 9분 뒤)가 2회차, "requests after idle"이 3회차입니다. 1회차는 이 script의 앞 version으로 실행해 header가 다릅니다.
+
+<details class="code" data-src="measured/idle-data-round3.log" markdown="1">
+<summary>출력: 2회차와 3회차, 세 client 비교 <code>measured/idle-data-round3.log</code></summary>
+
+```text
+destinationrule.networking.istio.io "httpbin-keepalive" deleted from sample namespace
+No resources found
+deployment.apps/curl-ka unchanged
+destinationrule.networking.istio.io/httpbin-keepalive created
+deployment "curl-ka" successfully rolled out
+deployment "curl" successfully rolled out
+deployment "curl" successfully rolled out
+[07:15:23] warm requests
+-- no-keepalive
+000 15.002833s
+000 15.001949s
+200 0.017510s
+200 0.004493s
+200 0.015925s
+-- keepalive
+200 0.026190s
+200 0.017905s
+200 0.004647s
+200 0.004390s
+200 0.004473s
+-- in-cluster
+200 0.004632s
+200 0.005686s
+200 0.004054s
+200 0.003791s
+200 0.003477s
+[07:15:56] idle 420s
+[07:22:56] requests after idle
+-- no-keepalive
+000 15.002439s
+200 0.018739s
+200 0.007090s
+200 0.004761s
+200 0.017232s
+-- keepalive
+200 0.004974s
+200 0.004115s
+200 0.004561s
+200 0.004607s
+200 0.004879s
+-- in-cluster
+200 0.003533s
+200 0.003636s
+200 0.003132s
+200 0.003318s
+200 0.003516s
+[07:23:12] client sidecar upstream stats
+-- curl
+(no matching stats)
+-- curl-ka
+(no matching stats)
 ```
 
-`time`은 350초보다 짧아야 합니다. 이 설정은 `DestinationRule`의 host마다 적용되므로 cluster를 넘는 host를 빠뜨리지 않아야 합니다. `meshConfig`의 전역 `tcpKeepalive`는 시험하지 않았습니다. 재시도가 설정된 요청은 결과가 다를 수 있으며, 긴 timeout 없이 요청하는 client는 더 오래 기다립니다.
+</details>
+
+<details class="code" data-src="measured/idle-data-round1.log" markdown="1">
+<summary>출력: 1회차, 420초 idle <code>measured/idle-data-round1.log</code></summary>
+
+```text
+[06:57:58] warm requests (cluster1 -> cluster2)
+200 0.028536s
+200 0.027665s
+200 0.004200s
+200 0.004573s
+200 0.004618s
+[06:57:58] idle 420s
+[07:04:58] requests after idle
+000 15.002033s
+000 15.002212s
+200 0.017475s
+200 0.018556s
+200 0.004579s
+```
+
+</details>
+
+<details class="code" data-src="scripts/ops/85-idle-data-plane.sh" markdown="1">
+<summary>script: idle 뒤 요청 비교 <code>scripts/ops/85-idle-data-plane.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# VPC Lattice closes a resource connection after 350s without traffic. Three clients idle, then send again:
+#   no-keepalive  cluster1 -> cluster2, mesh defaults
+#   keepalive     cluster1 -> cluster2, DestinationRule tcpKeepalive (applies to this client only)
+#   in-cluster    cluster2 -> cluster2, control that does not cross the resource endpoint
+source "$(dirname "$0")/common.sh"
+IDLE="${IDLE:-420}"
+
+# The connect-timeout test leaves a DestinationRule behind. Start from mesh defaults.
+k1 -n sample delete destinationrule --all --ignore-not-found
+k2 -n sample delete destinationrule --all --ignore-not-found
+
+k1 -n sample apply -f - <<'YAML'
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: curl-ka}
+spec:
+  selector: {matchLabels: {app: curl-ka}}
+  template:
+    metadata: {labels: {app: curl-ka}}
+    spec:
+      serviceAccountName: curl
+      containers:
+        - name: curl
+          image: curlimages/curl:8.11.1
+          command: ["sleep", "infinity"]
+---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata: {name: httpbin-keepalive}
+spec:
+  workloadSelector: {matchLabels: {app: curl-ka}}
+  host: httpbin.sample.svc.cluster.local
+  trafficPolicy:
+    connectionPool:
+      tcp:
+        tcpKeepalive: {time: 200s, interval: 30s, probes: 3}
+YAML
+k1 -n sample rollout status deploy/curl-ka --timeout=180s
+k1 -n sample rollout status deploy/curl --timeout=180s
+k2 -n sample rollout status deploy/curl --timeout=180s
+sleep 10
+
+send() { $1 -n sample exec deploy/$2 -c curl -- sh -c '
+  for i in 1 2 3 4 5; do curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" --max-time 15 http://httpbin.sample:8000/get; done' 2>&1; }
+arms() { echo "-- no-keepalive"; send k1 curl; echo "-- keepalive"; send k1 curl-ka; echo "-- in-cluster"; send k2 curl; }
+stats() { for d in curl curl-ka; do echo "-- $d"; k1 -n sample exec deploy/$d -c istio-proxy -- pilot-agent request GET stats 2>/dev/null |
+  grep -E 'httpbin.*upstream_cx_(total|active|destroy|connect_timeout):|httpbin.*upstream_rq_(total|timeout):' || echo "(no matching stats)"; done; }
+
+log "warm requests"; arms
+log "idle ${IDLE}s"; sleep "$IDLE"
+log "requests after idle"
+for a in "k1 curl no-keepalive" "k1 curl-ka keepalive" "k2 curl in-cluster"; do
+  set -- $a; send $1 $2 > /tmp/idle-$3.txt &
+done; wait
+for n in no-keepalive keepalive in-cluster; do echo "-- $n"; cat /tmp/idle-$n.txt; done
+log "client sidecar upstream stats"; stats
+```
+
+</details>
+
+<details class="code" data-src="yaml/destinationrule-keepalive.yaml" markdown="1">
+<summary>YAML: tcpKeepalive DestinationRule <code>yaml/destinationrule-keepalive.yaml</code></summary>
+
+```yaml
+# As tested: applies to the app: curl-ka client only. time must be shorter than the path's 350s idle timeout.
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata: {name: httpbin-keepalive}
+spec:
+  workloadSelector: {matchLabels: {app: curl-ka}}
+  host: httpbin.sample.svc.cluster.local
+  trafficPolicy:
+    connectionPool:
+      tcp:
+        tcpKeepalive: {time: 200s, interval: 30s, probes: 3}
+```
+
+</details>
+
+핵심은 `tcpKeepalive`입니다. `time: 200s` 동안 data가 없으면 probe를 보내고 `interval: 30s` 간격으로 반복합니다. `time`은 350초보다 짧아야 합니다. 시험에서는 `workloadSelector`로 client 하나에만 적용했으며, selector를 빼고 모든 client에 적용하는 형태는 시험하지 않았습니다. 이 설정은 `DestinationRule`의 host마다 적용되므로 cluster를 넘는 host를 빠뜨리지 않아야 합니다. `meshConfig`의 전역 `tcpKeepalive`는 시험하지 않았습니다. 재시도가 설정된 요청은 결과가 다를 수 있으며, 긴 timeout 없이 요청하는 client는 더 오래 기다립니다.
 
 istiod의 원격 watch는 data plane과 다르게 동작했습니다. 900초 동안 변화 없이 둔 뒤 cluster2의 Deployment를 0으로 줄이면 cluster1 sidecar의 endpoint에서 1초 뒤 사라졌고, 다시 늘리면 4초 뒤 나타났습니다(Pod 기동 포함).
+
+<details class="code" data-src="measured/idle-control-plane.log" markdown="1">
+<summary>출력: 900초 idle 뒤 endpoint 전파 <code>measured/idle-control-plane.log</code></summary>
+
+```text
+[06:39:41] idle 900s
+--- remote-clusters after idle
+NAME         SECRET                                        STATUS     ISTIOD                      REVISION
+cluster1                                                   synced     istiod-76488b5444-2pmpd     default
+cluster2     istio-system/istio-remote-secret-cluster2     synced     istiod-76488b5444-2pmpd     default
+remote endpoints before change: 1
+deployment.apps/helloworld-v2 scaled
+removal seen by cluster1 after 1s
+deployment.apps/helloworld-v2 scaled
+re-add seen by cluster1 after 4s
+--- istiod warnings/errors about the remote cluster since 2026-12-30T06:39:41Z
+```
+
+</details>
+
+<details class="code" data-src="scripts/ops/80-idle.sh" markdown="1">
+<summary>script: istiod 원격 watch 확인 <code>scripts/ops/80-idle.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# Leave the mesh idle, then change something in cluster2 and time how long cluster1 takes to see it.
+source "$(dirname "$0")/common.sh"
+IDLE="${IDLE:-900}"
+since=$(date -u +%FT%TZ); log "idle ${IDLE}s"; sleep "$IDLE"
+remote() { istioctl --context c1 proxy-config endpoints deploy/curl -n sample --cluster 'outbound|5000||helloworld.sample.svc.cluster.local' | grep -c ':15443' || true; }
+echo "--- remote-clusters after idle"; istioctl --context c1 remote-clusters; echo "remote endpoints before change: $(remote)"
+start=$(date +%s); k2 -n sample scale deploy/helloworld-v2 --replicas=0
+until [[ $(remote) == 0 ]]; do sleep 1; (( $(date +%s)-start > 600 )) && break; done
+echo "removal seen by cluster1 after $(( $(date +%s)-start ))s"
+start=$(date +%s); k2 -n sample scale deploy/helloworld-v2 --replicas=1
+until [[ $(remote) != 0 ]]; do sleep 1; (( $(date +%s)-start > 600 )) && break; done
+echo "re-add seen by cluster1 after $(( $(date +%s)-start ))s"
+echo "--- istiod warnings/errors about the remote cluster since $since"
+for k in k1 k2; do $k -n istio-system logs deploy/istiod --since-time="$since" | grep -E $'\t(warn|error)\t' | grep -viE 'does not support mTLS or double-HBONE' | cut -c1-220 | tail -10 || true; done
+```
+
+</details>
 
 <h2 id="eni">8. control plane ENI 교체</h2>
 
@@ -225,6 +1157,44 @@ istiod의 원격 watch는 data plane과 다르게 동작했습니다. 900초 동
 - resource configuration의 대상이 IP가 아니라 domain 이름이므로 설정은 바꾸지 않았습니다.
 - 교체 약 9분 뒤(07:13) VPC 2에서 cluster1 API로 보낸 연결 몇 번이 `connection refused`였습니다. 1분 안에 다시 확인하니 20번 연속 `401`(연결 성공)이었습니다.
 - 실패가 관찰된 것은 cluster2의 istiod가 cluster1 API를 보는 경로입니다. 이 방향은 직전 20분의 istiod log에 원격 watch 관련 warn/error가 없었고 `remote-clusters`가 `synced`였다는 것까지만 확인했습니다. endpoint 전파를 다시 잰 것은 반대 방향이며, cluster1이 cluster2의 변화를 2초, 3초 만에 받았습니다.
+
+<details class="code" data-src="measured/eks-api-eni.log" markdown="1">
+<summary>기록: ENI 교체 시각과 API 연결 결과 <code>measured/eks-api-eni.log</code></summary>
+
+```text
+# Control plane ENI attach times after the change (cluster creation started 05:46 UTC). IPs are example values.
+imc-c1  10.0.3.30  in-use  07:04:47
+imc-c1  10.0.2.30  in-use  07:04:53
+imc-c2  10.0.4.30  in-use  07:05:03
+imc-c2  10.0.3.31  in-use  07:05:13
+# From VPC 2 to the cluster1 API through the resource endpoint (status@endpoint)
+07:13:28  kubectl: connection refused (two consecutive commands)
+07:13:39  401@10.0.3.60
+07:13:41  401@10.0.3.60
+07:13:45  000 (connection refused)
+~07:14    401@10.0.3.60 x20
+```
+
+</details>
+
+<details class="code" data-src="measured/propagation-after-eni.log" markdown="1">
+<summary>출력: 교체 뒤 endpoint 전파 <code>measured/propagation-after-eni.log</code></summary>
+
+```text
+[07:23:17] idle 5s
+--- remote-clusters after idle
+NAME         SECRET                                        STATUS     ISTIOD                      REVISION
+cluster1                                                   synced     istiod-76488b5444-2pmpd     default
+cluster2     istio-system/istio-remote-secret-cluster2     synced     istiod-76488b5444-2pmpd     default
+remote endpoints before change: 1
+deployment.apps/helloworld-v2 scaled
+removal seen by cluster1 after 2s
+deployment.apps/helloworld-v2 scaled
+re-add seen by cluster1 after 3s
+--- istiod warnings/errors about the remote cluster since 2026-12-30T07:23:17Z
+```
+
+</details>
 
 resource gateway가 이전 ENI 주소로 연결한 것으로 추정하지만 확인하지 못했습니다. domain 대상을 [다시 조회하는 주기](https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-gateway.html)는 문서에서 찾지 못했고, 연결이 몇 분 동안 실패했는지도 재지 않았습니다. 이 구성을 운영하려면 양쪽 istiod의 원격 API 연결 오류와 `istioctl remote-clusters` 상태를 감시해야 합니다.
 
@@ -242,6 +1212,87 @@ resource gateway가 이전 ENI 주소로 연결한 것으로 추정하지만 확
 `fortio` histogram의 이 구간 bucket 폭은 1ms이고 percentile은 bucket 안에서 보간한 값입니다. 작은 요청의 percentile은 대부분 3~4ms bucket 하나에 걸리므로, 경로 간 차이는 평균으로 비교합니다.
 
 cross 경로에는 resource endpoint, resource gateway, NLB, east-west gateway가 모두 포함됩니다. 직접 routing이 가능한 구성과는 비교하지 않았고, AZ를 고정하지 않았습니다.
+
+<details class="code" data-src="measured/latency.txt" markdown="1">
+<summary>측정값: 12회 실행의 지연 <code>measured/latency.txt</code></summary>
+
+```text
+run                  actual_qps  avg_ms  p50_ms  p75_ms  p90_ms  p99_ms  p999_ms  ret_codes
+cross-64k-1          49.9        4.62    4.54    4.81    4.98    9.43    40.52    {"200":3000}
+cross-64k-2          49.9        4.72    4.56    4.84    5.05    9.00    18.00    {"200":3000}
+cross-64k-3          49.9        4.64    4.54    4.82    4.99    9.17    25.00    {"200":3000}
+cross-qps200-1       199.9       3.42    3.43    3.74    3.93    7.67    26.67    {"200":12000}
+cross-qps200-2       199.9       3.58    3.49    3.77    3.94    9.46    55.00    {"200":12000}
+cross-qps200-3       199.9       3.64    3.43    3.76    3.96    14.53   65.00    {"200":12000}
+in-cluster-64k-1     49.9        3.16    3.18    3.62    3.88    5.12    15.00    {"200":3000}
+in-cluster-64k-2     49.9        3.17    3.23    3.64    3.88    5.08    18.00    {"200":3000}
+in-cluster-64k-3     49.9        3.18    3.17    3.61    3.88    5.42    16.00    {"200":3000}
+in-cluster-qps200-1  199.9       2.26    2.47    2.75    2.92    4.11    12.67    {"200":12000}
+in-cluster-qps200-2  199.9       2.24    2.45    2.74    2.91    3.84    15.00    {"200":12000}
+in-cluster-qps200-3  199.9       2.25    2.47    2.75    2.91    3.86    12.33    {"200":12000}
+```
+
+</details>
+
+<details class="code" data-src="scripts/ops/90-measure.sh" markdown="1">
+<summary>script: fortio 지연 측정 <code>scripts/ops/90-measure.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# Same load from cluster1 (crosses VPCs) and from cluster2 (stays in cluster2), alternating, same server.
+source "$(dirname "$0")/common.sh"
+IMG=fortio/fortio:1.76.0
+for k in k1 k2; do
+  $k apply -n sample -f - <<YAML
+apiVersion: v1
+kind: Service
+metadata: {name: fortio-server}
+spec:
+  selector: {app: fortio-server}
+  ports: [{name: http, port: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: fortio-client}
+spec:
+  selector: {matchLabels: {app: fortio-client}}
+  template:
+    metadata: {labels: {app: fortio-client}}
+    spec: {containers: [{name: fortio, image: $IMG, args: [server]}]}
+YAML
+done
+k2 apply -n sample -f - <<YAML
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: fortio-server}
+spec:
+  selector: {matchLabels: {app: fortio-server}}
+  template:
+    metadata: {labels: {app: fortio-server}}
+    spec: {containers: [{name: fortio, image: $IMG, args: [server]}]}
+YAML
+k1 -n sample rollout status deploy/fortio-client --timeout=180s
+k2 -n sample rollout status deploy/fortio-client --timeout=180s
+k2 -n sample rollout status deploy/fortio-server --timeout=180s
+sleep 20
+mkdir -p ~/results
+run() { # context qps connections payload label
+  kubectl --context "$1" -n sample exec deploy/fortio-client -c fortio -- \
+    fortio load -quiet -qps "$2" -c "$3" -t 60s -payload-size "$4" -uniform -json - http://fortio-server:8080/echo \
+    > ~/results/"$5".json 2>/dev/null
+  jq -r --arg l "$5" '[$l, .ActualQPS, .DurationHistogram.Avg, (.DurationHistogram.Percentiles[]|.Value), (.RetCodes|tostring)] | @tsv' ~/results/"$5".json
+}
+for n in 1 2 3; do
+  run c2 200 8 0 in-cluster-qps200-$n
+  run c1 200 8 0 cross-qps200-$n
+done
+for n in 1 2 3; do
+  run c2 50 4 65536 in-cluster-64k-$n
+  run c1 50 4 65536 cross-64k-$n
+done
+```
+
+</details>
 
 연결에 드는 시간 요금(서울, Pricing API, 2026-12-30 조회)은 resource endpoint가 resource당 $0.026/h, NLB가 $0.0225/h입니다. 4개 endpoint와 2개 NLB를 730시간 두면 약 $109이며, endpoint 요금이 AZ별이면 약 $185입니다. 어느 쪽인지는 청구로 확인하지 않았습니다. 데이터 처리 요금은 별도입니다.
 
@@ -286,6 +1337,146 @@ sidecar의 [multicluster mesh와 multi-network는 Beta](https://istio.io/latest/
 - resource endpoint 요금의 AZ별 과금 여부
 
 실행 script와 `kind` 재현은 [`assets/data/istio-multicluster-overlap/`](../assets/data/istio-multicluster-overlap/README.md)에 있습니다. script는 기존 VPC를 Name tag로 조회하며 VPC를 만들지 않습니다. 정리는 `99-teardown.sh`(LoadBalancer Service → resource endpoint → resource configuration → resource gateway → node group, cluster → NAT, EIP → SG, subnet → IAM 순서)와 `98-verify-gone.sh`를 씁니다.
+
+삭제 script는 실패할 수 있는 호출을 `retry`로 감싸고, 이미 없는 자원(`NotFound`)은 성공으로 봅니다. `98-verify-gone.sh`는 모든 줄이 비어 있어야 합니다.
+
+<details class="code" data-src="scripts/99-teardown.sh" markdown="1">
+<summary>script: 시험 자원 삭제 <code>scripts/99-teardown.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# Delete everything the lab created, then verify. Safe to run again after a partial failure.
+source "$(dirname "$0")/env.sh"
+set +e
+H="$(dirname "$0")"
+# Deletes can be refused for a while (API throttling, "update in progress"): try again.
+retry() {
+  local err
+  for _ in $(seq 60); do
+    err=$("$@" 2>&1 >/dev/null) && return 0
+    [[ $err == *NotFound* ]] && return 0   # already deleted: safe to run again
+    sleep 10
+  done
+  echo "$err" >&2; return 1
+}
+
+gone() { local d=$1; shift; for _ in $(seq 90); do "$@" >/dev/null 2>&1 || { log "gone: $d"; return 0; }; sleep 10; done; log "STILL PRESENT: $d"; return 1; }
+
+# 1. LoadBalancer Services first, so the controller removes its NLBs and security groups.
+if [[ -n ${OPS:-} ]]; then
+  "$H/ssh-ops.sh" run 'for c in c1 c2; do kubectl --context $c -n istio-system delete svc istio-eastwestgateway --timeout=300s; done'
+fi
+for i in 1 2; do gone "NLB $P-c$i-eastwest" aws elbv2 describe-load-balancers --names "$P-c$i-eastwest"; done
+
+# 2. Resource endpoints -> resource configurations -> resource gateways.
+for v in VPCE_GW1 VPCE_GW2 VPCE_API1 VPCE_API2; do
+  [[ -n ${!v:-} ]] && aws ec2 delete-vpc-endpoints --vpc-endpoint-ids "${!v}" >/dev/null
+done
+for v in VPCE_GW1 VPCE_GW2 VPCE_API1 VPCE_API2; do
+  id=${!v:-}; [[ -n $id ]] || continue
+  gone "$id" bash -c "s=\$(aws ec2 describe-vpc-endpoints --vpc-endpoint-ids $id --query 'VpcEndpoints[0].State' --output text) && [[ \$s != deleted ]]"
+done
+for v in RC_GW1 RC_GW2 RC_API1 RC_API2; do
+  [[ -n ${!v:-} ]] && retry aws vpc-lattice delete-resource-configuration --resource-configuration-identifier "${!v}"
+done
+for v in RC_GW1 RC_GW2 RC_API1 RC_API2; do
+  [[ -n ${!v:-} ]] && gone "${!v}" aws vpc-lattice get-resource-configuration --resource-configuration-identifier "${!v}"
+done
+for v in RGW1 RGW2; do
+  [[ -n ${!v:-} ]] && aws vpc-lattice delete-resource-gateway --resource-gateway-identifier "${!v}" >/dev/null
+done
+for v in RGW1 RGW2; do
+  [[ -n ${!v:-} ]] && gone "${!v}" aws vpc-lattice get-resource-gateway --resource-gateway-identifier "${!v}"
+done
+
+# 3. Node groups, clusters, instance.
+for c in "$C1" "$C2"; do aws eks delete-nodegroup --cluster-name "$c" --nodegroup-name ng >/dev/null; done
+for c in "$C1" "$C2"; do aws eks wait nodegroup-deleted --cluster-name "$c" --nodegroup-name ng; retry aws eks delete-cluster --name "$c"; done
+for c in "$C1" "$C2"; do aws eks wait cluster-deleted --name "$c"; gone "$c" aws eks describe-cluster --name "$c"; done
+if [[ -n ${OPS:-} ]]; then
+  aws ec2 terminate-instances --instance-ids "$OPS" >/dev/null; aws ec2 wait instance-terminated --instance-ids "$OPS"
+fi
+
+# 4. NAT gateway and EIP (billed per hour, delete before the slow leftovers).
+if [[ -n ${NAT:-} ]]; then
+  aws ec2 delete-nat-gateway --nat-gateway-id "$NAT" >/dev/null
+  aws ec2 wait nat-gateway-deleted --nat-gateway-ids "$NAT"
+fi
+[[ -n ${EIP:-} ]] && aws ec2 release-address --allocation-id "$EIP"
+
+# 5. Security groups (lab ones and the controller's), subnets, route table. ENIs take a while to disappear.
+sgs=$(aws ec2 describe-security-groups --filters "Name=tag:$TAG_KEY,Values=$TAG_VALUE" --query 'SecurityGroups[].GroupId' --output text)
+sgs="$sgs $(aws ec2 describe-security-groups --filters "Name=tag:elbv2.k8s.aws/cluster,Values=$C1,$C2" --query 'SecurityGroups[].GroupId' --output text)"
+# EKS cannot delete a cluster security group that our rules still reference, so it can be left behind.
+for c in "$C1" "$C2"; do
+  sgs="$sgs $(aws ec2 describe-security-groups --filters "Name=group-name,Values=eks-cluster-sg-$c-*" --query 'SecurityGroups[].GroupId' --output text)"
+done
+for g in $sgs; do # break cross-references first
+  rules=$(aws ec2 describe-security-group-rules --filters "Name=group-id,Values=$g" --query 'SecurityGroupRules[?!IsEgress].SecurityGroupRuleId' --output text)
+  [[ -n $rules && $rules != None ]] && aws ec2 revoke-security-group-ingress --group-id "$g" --security-group-rule-ids $rules >/dev/null
+done
+for g in $sgs; do
+  for _ in $(seq 60); do aws ec2 delete-security-group --group-id "$g" >/dev/null 2>&1 && break
+    aws ec2 describe-security-groups --group-ids "$g" >/dev/null 2>&1 || break; sleep 10; done
+  gone "$g" aws ec2 describe-security-groups --group-ids "$g"
+done
+for v in S2_1 S2_2; do
+  id=${!v:-}; [[ -n $id ]] || continue
+  for _ in $(seq 60); do aws ec2 delete-subnet --subnet-id "$id" 2>/dev/null && break
+    aws ec2 describe-subnets --subnet-ids "$id" >/dev/null 2>&1 || break; sleep 10; done
+  gone "$id" aws ec2 describe-subnets --subnet-ids "$id"
+done
+[[ -n ${RTB2:-} ]] && aws ec2 delete-route-table --route-table-id "$RTB2" && gone "$RTB2" aws ec2 describe-route-tables --route-table-ids "$RTB2"
+
+# 6. IAM.
+ACCT=$(aws sts get-caller-identity --query Account --output text)
+aws iam remove-role-from-instance-profile --instance-profile-name "$P-ops" --role-name "$P-ops-role"
+aws iam delete-instance-profile --instance-profile-name "$P-ops"
+aws iam delete-role-policy --role-name "$P-ops-role" --policy-name eks-describe
+for r in "$P-cluster-role" "$P-node-role" "$P-ops-role" "$P-lbc-role"; do
+  for a in $(aws iam list-attached-role-policies --role-name "$r" --query 'AttachedPolicies[].PolicyArn' --output text); do
+    aws iam detach-role-policy --role-name "$r" --policy-arn "$a"
+  done
+  aws iam delete-role --role-name "$r"; gone "$r" aws iam get-role --role-name "$r"
+done
+aws iam delete-policy --policy-arn "arn:aws:iam::$ACCT:policy/$P-lbc-policy"
+rm -f "$(dirname "$STATE")/ops_key" "$(dirname "$STATE")/ops_key.pub" "$(dirname "$STATE")/known_hosts" "$(dirname "$STATE")/ops.env"
+"$H/98-verify-gone.sh"
+```
+
+</details>
+
+<details class="code" data-src="scripts/98-verify-gone.sh" markdown="1">
+<summary>script: 남은 자원 확인 <code>scripts/98-verify-gone.sh</code></summary>
+
+```bash
+#!/usr/bin/env bash
+# Read-only: every line must be empty.
+source "$(dirname "$0")/env.sh"
+f="Name=tag:$TAG_KEY,Values=$TAG_VALUE"
+q() { echo "$1: $("${@:2}" 2>&1 | tr '\n' ' ')"; }
+q "EKS clusters"            aws eks list-clusters --query "clusters[?starts_with(@,'$P-')]" --output text
+q "instances"               aws ec2 describe-instances --filters "$f" Name=instance-state-name,Values=pending,running,stopping,stopped --query 'Reservations[].Instances[].InstanceId' --output text
+q "volumes"                 aws ec2 describe-volumes --filters "$f" --query 'Volumes[].VolumeId' --output text
+q "NAT gateways"            aws ec2 describe-nat-gateways --filter "$f" Name=state,Values=pending,available,deleting --query 'NatGateways[].NatGatewayId' --output text
+q "Elastic IPs"             aws ec2 describe-addresses --filters "$f" --query 'Addresses[].AllocationId' --output text
+q "VPC endpoints"           aws ec2 describe-vpc-endpoints --filters "$f" --query 'VpcEndpoints[?State!=`deleted`].VpcEndpointId' --output text
+q "subnets"                 aws ec2 describe-subnets --filters "$f" --query 'Subnets[].SubnetId' --output text
+q "route tables"            aws ec2 describe-route-tables --filters "$f" --query 'RouteTables[].RouteTableId' --output text
+q "security groups"         aws ec2 describe-security-groups --filters "$f" --query 'SecurityGroups[].GroupId' --output text
+q "controller/EKS SGs"      aws ec2 describe-security-groups --query "SecurityGroups[?starts_with(GroupName,'eks-cluster-sg-$P-') || starts_with(GroupName,'k8s-istiosys') || starts_with(GroupName,'k8s-traffic-$P')].GroupId" --output text
+q "network interfaces"      aws ec2 describe-network-interfaces --query "NetworkInterfaces[?contains(Description,'$P-')].NetworkInterfaceId" --output text
+q "load balancers"          aws elbv2 describe-load-balancers --query "LoadBalancers[?starts_with(LoadBalancerName,'$P-')].LoadBalancerName" --output text
+q "target groups"           aws elbv2 describe-target-groups --query "TargetGroups[?starts_with(TargetGroupName,'k8s-istiosys')].TargetGroupName" --output text
+q "resource gateways"       aws vpc-lattice list-resource-gateways --query "items[?starts_with(name,'$P-')].id" --output text
+q "resource configurations" aws vpc-lattice list-resource-configurations --query "items[?starts_with(name,'$P-')].id" --output text
+q "IAM roles"               aws iam list-roles --query "Roles[?starts_with(RoleName,'$P-')].RoleName" --output text
+q "instance profiles"       aws iam list-instance-profiles --query "InstanceProfiles[?starts_with(InstanceProfileName,'$P-')].InstanceProfileName" --output text
+q "IAM policies"            aws iam list-policies --scope Local --query "Policies[?starts_with(PolicyName,'$P-')].PolicyName" --output text
+q "log groups"              aws logs describe-log-groups --log-group-name-prefix "/aws/eks/$P-" --query 'logGroups[].logGroupName' --output text
+```
+
+</details>
 
 <h2 id="refs">13. 참고 자료</h2>
 

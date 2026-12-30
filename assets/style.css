@@ -219,6 +219,10 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 code { background: var(--code-bg); color: var(--code-text); padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere; }
 pre { background: var(--pre-bg); color: var(--pre-text); border: 1px solid var(--border); padding: 22px 24px; border-radius: 8px; overflow-x: auto; line-height: 1.8; margin: 24px 0; }
 pre code { background: none; color: inherit; padding: 0; overflow-wrap: normal; }
+details.code { margin: 16px 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+details.code > summary { cursor: pointer; padding: 10px 16px; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+details.code > summary code { font-weight: 400; }
+details.code > pre { margin: 0; border-width: 1px 0 0; border-radius: 0 0 7px 7px; max-width: 100%; }
 .policy-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
 .policy-pair > div { min-width: 0; }
 .policy-pair pre { margin: 4px 0 0; padding: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }

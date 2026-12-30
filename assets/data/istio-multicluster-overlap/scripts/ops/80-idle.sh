@@ -12,4 +12,4 @@ start=$(date +%s); k2 -n sample scale deploy/helloworld-v2 --replicas=1
 until [[ $(remote) != 0 ]]; do sleep 1; (( $(date +%s)-start > 600 )) && break; done
 echo "re-add seen by cluster1 after $(( $(date +%s)-start ))s"
 echo "--- istiod warnings/errors about the remote cluster since $since"
-for k in k1 k2; do $k -n istio-system logs deploy/istiod --since-time="$since" | grep -E $'\t(warn|error)\t' | grep -viE 'does not support mTLS or double-HBONE' | cut -c1-220 | tail -10; done
+for k in k1 k2; do $k -n istio-system logs deploy/istiod --since-time="$since" | grep -E $'\t(warn|error)\t' | grep -viE 'does not support mTLS or double-HBONE' | cut -c1-220 | tail -10 || true; done

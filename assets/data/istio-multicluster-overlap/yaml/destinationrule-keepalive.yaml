@@ -1,0 +1,11 @@
+# As tested: applies to the app: curl-ka client only. time must be shorter than the path's 350s idle timeout.
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata: {name: httpbin-keepalive}
+spec:
+  workloadSelector: {matchLabels: {app: curl-ka}}
+  host: httpbin.sample.svc.cluster.local
+  trafficPolicy:
+    connectionPool:
+      tcp:
+        tcpKeepalive: {time: 200s, interval: 30s, probes: 3}

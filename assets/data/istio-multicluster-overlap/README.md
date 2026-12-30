@@ -45,6 +45,10 @@ cd scripts
 
 `60-verify.sh`부터 `90-measure.sh`까지는 앞 단계가 만든 app을 씁니다. `20-istio.sh`가 만드는 root CA key는 작업 instance의 `~/certs`에만 있고 instance를 지우면 함께 없어집니다.
 
+## `yaml/`
+
+글의 `DestinationRule` 두 개입니다. 시험 script 안의 설정과 같은 값입니다.
+
 ## `measured/`
 
-2026-12-30 서울 리전의 출력과 값입니다. IP, endpoint 이름, NLB 이름, hash는 예시 값으로 바꿨습니다. `latency.tsv`는 `fortio` JSON에서 뽑았습니다. `idle-data-round3.log`의 첫 "warm requests"가 글의 2회차입니다(직전 요청 약 9분 뒤).
+2026-12-30 서울 리전의 출력과 값입니다. IP, endpoint 이름, NLB 이름, hash는 예시 값으로 바꿨습니다. `latency.txt`는 `fortio` JSON에서 뽑았습니다. `idle-data-round3.log`의 첫 "warm requests"가 글의 2회차입니다(직전 요청 약 9분 뒤).
