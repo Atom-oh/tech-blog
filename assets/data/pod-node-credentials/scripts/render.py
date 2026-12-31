@@ -134,7 +134,7 @@ if S.get("policy"):
     save("node-cred-block-mobile.svg", 360, 70 + 182 * 5, T, D, b)
 
 # ---- 4. 세션을 끊은 뒤 옛 자격 증명이 통한 비율
-SERIES = [("s3", "S3 읽기", NO[0], ""), ("ec2", "EC2 조회", "#2b5d8a", "7 5")]
+SERIES = [("s3", "S3 읽기(합산)", NO[0], ""), ("ec2", "EC2 조회(연결 유지)", "#2b5d8a", "7 5")]
 
 
 def curve_plot(x, y, w, h, small):
@@ -151,8 +151,8 @@ def curve_plot(x, y, w, h, small):
 if S.get("held", {}).get("denied"):
     T = "세션을 끊은 뒤에도 통한 호출의 비율"
     ok = lambda a, s: 100 * (1 - next(f for b, f, _ in S["held"]["denied"][a] if b == s))
-    D = f"노드 역할에 세션 끊기 정책을 붙인 뒤 옛 자격 증명으로 부른 호출이 성공한 비율. {S['held']['runs']}번, 노드 2대, 30초 묶음. " + " ".join(f"{n}: " + ", ".join(f"{lab} {ok(a, s):.0f}%" for s, lab in ((0, "처음 30초"), (30, "30초~1분"), (120, "2분~2분 30초"), (300, "5분~5분 30초"), (600, "10분~10분 30초"))) + "." for a, n, *_ in SERIES)
-    key = lambda x, y, size: sum(([line(x + i * size * 9, y - 5, x + 30 + i * size * 9, y - 5, c, 3, d), t(x + 38 + i * size * 9, y, n, size)] for i, (_, n, c, d) in enumerate(SERIES)), [])
+    D = f"노드 역할에 세션 끊기 정책을 붙인 뒤 옛 자격 증명으로 부른 호출이 성공한 비율. {S['held']['runs']}번, 노드 2대, 30초 묶음. S3는 세 클라이언트 합산, EC2 조회는 연결을 유지한 호출. " + " ".join(f"{n}: " + ", ".join(f"{lab} {ok(a, s):.0f}%" for s, lab in ((0, "처음 30초"), (30, "30초~1분"), (120, "2분~2분 30초"), (300, "5분~5분 30초"), (600, "10분~10분 30초"))) + "." for a, n, *_ in SERIES)
+    key = lambda x, y, size: sum(([line(x + i * size * 11, y - 5, x + 30 + i * size * 11, y - 5, c, 3, d), t(x + 38 + i * size * 11, y, n, size)] for i, (_, n, c, d) in enumerate(SERIES)), [])
     save("node-cred-cut.svg", 960, 440, T, D, [t(28, 42, T, 22, INK, "bold"), t(28, 68, "가로는 정책을 붙이는 명령부터 지난 시간. 0%가 돼야 다 끊긴 것", 16, MUTED)] + key(28, 100, 16) + curve_plot(90, 130, 830, 250, 15))
     save("node-cred-cut-mobile.svg", 360, 380, T, D, [t(16, 32, "끊은 뒤에도 통한 호출의 비율", 19, INK, "bold"), t(16, 56, "0%가 돼야 다 끊긴 것", 15, MUTED)] + key(16, 84, 14) + curve_plot(60, 104, 280, 220, 14))
 

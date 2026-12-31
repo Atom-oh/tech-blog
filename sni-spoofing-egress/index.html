@@ -123,7 +123,7 @@ curl -sS -m 5 -o /dev/null --resolve example.com:443:34.71.45.200 https://exampl
 </tr>
 </tbody>
 </table>
-<p>정책의 IP 검증이 "끔"인 조건은 그 출발 IP를 <code>SourceIPRanges</code>에서 빼서 만들었습니다.</p>
+<p>정책의 IP 검증이 "끔"인 조건은 그 출발 IP를 <code>SourceIPRanges</code>(검증할 출발지를 정하는 항목)에서 빼서 만들었습니다.</p>
 <p>목적지는 누구나 접속해도 되는 시험용 사이트입니다. TLS 악수까지만 하고 끊었고, 이름을 속인 연결로는 데이터를 보내지 않았습니다. 서버의 인증서를 받으면 "통과"로 셌습니다. 방화벽이 끊으면 RST가 돌아옵니다. 조건과 예상은 <a href="../assets/data/sni-spoofing-egress/plan.md">측정 전에 고정했습니다</a>.</p>
 <h2 id="checks">3. 검사가 일어나는 두 시점</h2>
 
@@ -443,7 +443,7 @@ edit_types '. - [&quot;AWS_ROUTE_53_RESOLVED_DOMAIN&quot;]'   # 이름 조건까
 <tbody>
 <tr>
 <td>직접 잰 것</td>
-<td>위조와 정상 연결의 결과(경우마다 10~30번), 켜기 전 조회 15개, 다른 리졸버 50번, 다른 가용 영역, CNAME, ECH(각 10번, 조회 상태를 바꿔 3회), 조회 직후 연결(S3 200번, 조회된 적 없는 IP 200개), 3시간 동안의 재연결, 7장의 명령</td>
+<td>위조와 정상 연결의 결과(경우마다 10~30번), 켜기 전 조회 15개, 다른 리졸버 50번, 다른 가용 영역, CNAME, ECH(각 10번, 조회 상태를 바꿔 3회), 조회 직후 연결(S3 200번, 조회된 적 없는 IP 200개), 3시간 동안의 재연결, 7장의 명령, <code>SourceIPRanges</code>에 <code>/32</code>로 넣은 출발지와 뺀 출발지의 차이</td>
 </tr>
 <tr>
 <td>로그와 대조</td>
@@ -451,7 +451,7 @@ edit_types '. - [&quot;AWS_ROUTE_53_RESOLVED_DOMAIN&quot;]'   # 이름 조건까
 </tr>
 <tr>
 <td>문서로만 확인한 것</td>
-<td>조회 기록을 여러 VPC가 함께 쓴다는 것, Transit Gateway 연결 방식, 24시간 관찰, 지원하지 않는 가용 영역의 동작, 기록이 만료된 뒤의 동작, <code>BypassDestinationValidationIPRanges</code>가 실제 연결에 미치는 효과(설정이 저장되는 것만 확인), <code>SourceIPRanges</code>를 빈 목록이나 대역(CIDR)으로 적었을 때의 동작</td>
+<td>조회 기록을 여러 VPC가 함께 쓴다는 것, Transit Gateway 연결 방식, 24시간 관찰, 지원하지 않는 가용 영역의 동작, 기록이 만료된 뒤의 동작, <code>BypassDestinationValidationIPRanges</code>가 실제 연결에 미치는 효과(설정이 저장되는 것만 확인), <code>SourceIPRanges</code>를 빈 목록이나 <code>/32</code>보다 넓은 대역으로 적었을 때의 동작</td>
 </tr>
 <tr>
 <td>추정한 것</td>

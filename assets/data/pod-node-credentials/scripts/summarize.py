@@ -109,14 +109,18 @@ def held():
         if r["do"] == "attach": first.append((ts(r["begun"]), ts(r["cutoff"]), "cut-long"))
     if ia: first.append((ts(ia[0]["begun"]), ts(ia[0]["cutoff"]), "tail"))
     b, last = collections.defaultdict(lambda: [0, 0]), collections.defaultdict(list)
+    by_client = collections.defaultdict(list)
     for t0, cutoff, name in first:
-        ok = {}
+        ok, per = {}, {}
         for r in rows(name):
             if "kind" not in r or not 0 <= ts(r["t"]) - t0 < span or (r["kind"] == "new" and (not r.get("issued") or ts(r["issued"]) >= cutoff)): continue
             x = ts(r["t"]) - t0; c = b[(r["api"], int(x // 30) * 30)]; c[0] += r["r"] != "ok"; c[1] += 1
             key = (r["api"], r["node"]); ok[key] = max(ok.get(key, 0), x if r["r"] == "ok" else 0)
+            key = (r["api"], r["kind"], r["node"]); per[key] = max(per.get(key, 0), x if r["r"] == "ok" else 0)
         for (api, _), x in ok.items(): last[api].append(round(x, 1))
+        for (api, kind, _), x in per.items(): by_client[f"{api} {kind}"].append(round(x, 1))
     return {"runs": len(first), "span": span, "last_ok": {a: {**spread(v), "each": sorted(v)} for a, v in last.items()},
+            "last_ok_by_client": {k: {**spread(v), "each": sorted(v)} for k, v in sorted(by_client.items())},
             "denied": {a: [[s, round(x / n, 4), n] for (a2, s), (x, n) in sorted(b.items()) if a2 == a] for a in sorted({k[0] for k in b})}}
 
 
