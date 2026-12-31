@@ -9,7 +9,7 @@ c01 order → sidecar ─mTLS→ VPC Lattice ─(SNI: gw.c02…)→ c02 mesh-gat
 
 ## 검증 범위
 
-2026-12-31 서울 리전에서 commit `a21a93c`의 script로 생성부터 삭제까지 한 번 실행했다. `10.0.0.0/16`인 VPC 2개에 private-only EKS 1.36 3개(c01은 client VPC, c02와 c03은 server VPC, cluster당 t4g.large 2대), Istio 1.32.2, AWS Gateway API Controller v2.5.0, Argo Rollouts v1.8.3이다.
+2026-12-31 서울 리전에서 commit `2c33e33`의 script로 생성부터 삭제까지 수정 없이 실행했다(같은 날 이전 commit `a21a93c`의 script로도 한 번 실행했고 아래 결과가 같았다). `10.0.0.0/16`인 VPC 2개에 private-only EKS 1.36 3개(c01은 client VPC, c02와 c03은 server VPC, cluster당 t4g.large 2대), Istio 1.32.2, AWS Gateway API Controller v2.5.0, Argo Rollouts v1.8.3이다.
 
 | 확인한 항목 | 결과 |
 |---|---|
@@ -22,9 +22,9 @@ c01 order → sidecar ─mTLS→ VPC Lattice ─(SNI: gw.c02…)→ c02 mesh-gat
 | 생성 직후 점검 | public endpoint 없음, public IP 없음, world ingress 없음, load balancer 없음, VPC 수 변화 없음 |
 | 삭제 | `99-cleanup.sh` 뒤 `98-verify-gone.sh`의 모든 항목이 `none`. 빈 state에서 다시 실행하면 아무것도 지우지 않음 |
 
-Chart 테스트 10개(helm-unittest)는 실행 전에 local에서 통과했다. `tools/lint.py`의 namespace 검사는 실행을 시작한 뒤에 추가했고 `05` 단계에서 통과했다.
+Chart 테스트 10개(helm-unittest)는 실행 전에 local에서 통과했다. `tools/lint.py`의 검사는 `05` 단계에서 통과했다.
 
-**AWS에서 실행한 것은 commit `a21a93c`의 script다.** 그 뒤에 검토를 반영해 script, GitOps values, AppProject, workflow를 고쳤다(삭제 대상의 account와 region 확인, 환경 변수 차단, preflight 검사 추가, root CA 위치 등). 고친 부분은 AWS에서 다시 실행하지 않았고, script의 분기는 `tests/test_istio_lattice_scripts.py`의 mock `aws` CLI로만 확인했다.
+`2c33e33`에는 첫 실행 뒤에 고친 내용(삭제 대상의 account와 region 확인, 환경 변수 차단, preflight 검사 추가, root CA 위치 등)이 들어 있다. 다른 account가 공유한 Lattice service를 건너뛰는 분기와 다른 `PREFIX`의 자원을 세지 않는 분기는 해당 자원이 없어 `tests/test_istio_lattice_scripts.py`의 mock `aws` CLI로만 확인했다.
 
 **확인하지 않음:** Argo CD, GitHub Actions(`ci/`, `.github/`), `07-canary.sh reset`, 10분 연결 제한과 idle timeout의 동작, gateway나 cluster 장애, 리전이나 account가 다른 구성, 부하와 지연.
 

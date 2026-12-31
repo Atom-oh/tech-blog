@@ -56,9 +56,11 @@ state에는 만든 account, region, prefix(`LAB_*`)도 기록합니다. 만드�
 - state 파일을 잃었으면 `99-teardown.sh`는 아무것도 지우지 않습니다. `98-verify-gone.sh`의 결과를 보고 자기 것인지 확인한 뒤 직접 지우세요.
 - `$P-cluster-role`은 다른 자원이 모두 없어진 뒤에 지웁니다. 남은 것이 있으면 다시 실행하세요.
 
-**AWS에서 실행한 것은 commit `7b8cea3`의 script이며, 그 뒤에 추가한 account, region 확인과 환경 변수 차단은 AWS에서 다시 실행하지 않고 mock test로만 확인했습니다.**
+**마지막으로 AWS에서 실행한 것은 commit `2c33e33`의 script입니다(2026-12-31, 수정 없음).** 생성, gateway 연결 전과 후의 10회 요청(전부 timeout, 전부 `200`), `60-verify.sh`, `90-audit.sh`, `99-teardown.sh`, 빈 state에서의 재실행(지운 것 없음)입니다. `70-failure.sh`부터 `90-measure.sh`까지와 생성 script 재실행은 이때 실행하지 않았고, 아래 `7b8cea3` 실행에서 확인했습니다. 다른 `PREFIX`의 lab이 함께 있는 경우는 mock test로만 확인했습니다.
 
-**생성과 삭제 script는 첫 시험 뒤에 고쳤고, 고친 script(commit `7b8cea3`)를 2026-12-31에 AWS에서 수정 없이 생성부터 삭제까지 실행했습니다.** 빈 state에서 `99-teardown.sh`를 다시 실행하면 아무것도 지우지 않았습니다. 중간 실패 뒤의 삭제 같은 분기는 `tests/test_istio_overlap_scripts.py`의 mock `aws` CLI로만 확인했고, `variants.sh`의 `kind` 재현은 다시 실행하지 않았습니다. 그 실행에서 위 순서대로만 해서는 안 됐던 것은 다음과 같습니다.
+- 첫 번째 `99-teardown.sh`는 자원을 지운 뒤 마지막 확인에서 IAM `ListRoles`가 `Throttling`으로 거부되어 exit 1로 끝나고 state를 남겼습니다(role이 600개 넘는 account). 다시 실행해 성공했습니다.
+
+그 전에 **생성과 삭제 script는 첫 시험 뒤에 고쳤고, 고친 script(commit `7b8cea3`)를 2026-12-31에 AWS에서 수정 없이 생성부터 삭제까지 실행했습니다.** 빈 state에서 `99-teardown.sh`를 다시 실행하면 아무것도 지우지 않았습니다. 중간 실패 뒤의 삭제 같은 분기는 `tests/test_istio_overlap_scripts.py`의 mock `aws` CLI로만 확인했고, `variants.sh`의 `kind` 재현은 다시 실행하지 않았습니다. 그 실행에서 위 순서대로만 해서는 안 됐던 것은 다음과 같습니다.
 
 - `40-apps.sh` 직후의 `50-check.sh`는 sidecar의 endpoint가 상대 Pod IP였습니다. istiod가 새 NLB 이름을 해석한 뒤(약 3분) `50-check.sh`를 다시 실행했습니다.
 - `90-measure.sh`는 두 번 exit 1이었습니다. `fortio` warmup 요청의 `i/o timeout`이었고 script는 stderr를 버려 메시지가 없습니다. `kubectl -n sample rollout restart deploy/fortio-client`를 cluster 두 곳에서 실행한 뒤 다시 실행해 성공했습니다. script는 고치지 않았습니다.
