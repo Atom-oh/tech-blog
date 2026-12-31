@@ -92,6 +92,8 @@ scripts/98-verify-gone.sh        # 이름과 tag로 남은 자원이 없는지 �
 4. Progressive Syncs를 켠다. 켜지 않으면 `mesh-clusters`는 자동으로 sync되지 않는다.
 5. `argocd/`를 적용한다. `ring` 순서가 0(호출 cluster)부터라, 처음 한 번은 c02와 c03을 먼저 수동 sync한다.
 
+`mesh-apps` AppProject는 gateway의 AuthorizationPolicy 때문에 `mesh-system`에도 배포할 수 있다. `tools/lint.py`는 앱 values의 `namespace`가 `<name>-ns`인지 검사하지만, 앱 저장소 권한을 팀별로 나누는 환경에서는 이 AuthorizationPolicy를 별도 AppProject로 분리해야 한다.
+
 ## 문제 해결
 
 | 증상 | 확인할 것 |

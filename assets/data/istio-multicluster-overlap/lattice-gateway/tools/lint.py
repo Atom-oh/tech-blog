@@ -18,6 +18,9 @@ for f in sorted(root.glob(f"apps/*/{env}.yaml")):
     d = yaml.safe_load(f.read_text())
     if d["cluster"] not in clusters:
         errors.append(f"{f}: 없는 cluster {d['cluster']}"); continue
+    # ApplicationSet은 namespace 값을 배포 위치로 쓴다. mesh-system 같은 곳에 앱이 배포되지 않게 막는다
+    if d["namespace"] != f"{d['name']}-ns" or d["name"] != f.parent.name:
+        errors.append(f"{f}: namespace는 <name>-ns, name은 디렉터리 이름이어야 함")
     key = (d["cluster"], d["namespace"], d["name"])
     if key in apps:
         errors.append(f"{f}: 같은 cluster와 namespace에 {d['name']} 중복")
