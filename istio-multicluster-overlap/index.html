@@ -1780,17 +1780,20 @@ mv &quot;$STATE&quot; &quot;$STATE.deleted-$(date -u +%Y%m%dT%H%M%SZ)&quot;
 source &quot;$(dirname &quot;$0&quot;)/env.sh&quot;
 if recorded; then same_target; fi
 log &quot;checking region $AWS_REGION, PREFIX=$P&quot;
-f=&quot;Name=tag:$TAG_KEY,Values=$TAG_VALUE&quot;
+# Every PREFIX uses the same project tag, so only the Name tags these scripts give are counted.
+# Add the name here when a script creates a new one. No wildcard: &quot;$P-*&quot; also matches a PREFIX such as &quot;$P-b&quot;.
+names=&quot;$P-nat,$P-private,$P-private-1,$P-private-2,$P-ops,$P-gw1,$P-gw2,$P-rgw1,$P-rgw2,$P-ep1,$P-ep2,$P-api1,$P-api2&quot;
+f=(&quot;Name=tag:$TAG_KEY,Values=$TAG_VALUE&quot; &quot;Name=tag:Name,Values=$names&quot;)
 q() { echo &quot;$1: $(&quot;${@:2}&quot; 2&gt;&amp;1 | tr '\n' ' ')&quot;; }
 q &quot;EKS clusters&quot;            aws eks list-clusters --query &quot;clusters[?starts_with(@,'$P-')]&quot; --output text
-q &quot;instances&quot;               aws ec2 describe-instances --filters &quot;$f&quot; Name=instance-state-name,Values=pending,running,stopping,stopped --query 'Reservations[].Instances[].InstanceId' --output text
-q &quot;volumes&quot;                 aws ec2 describe-volumes --filters &quot;$f&quot; --query 'Volumes[].VolumeId' --output text
-q &quot;NAT gateways&quot;            aws ec2 describe-nat-gateways --filter &quot;$f&quot; Name=state,Values=pending,available,deleting --query 'NatGateways[].NatGatewayId' --output text
-q &quot;Elastic IPs&quot;             aws ec2 describe-addresses --filters &quot;$f&quot; --query 'Addresses[].AllocationId' --output text
-q &quot;VPC endpoints&quot;           aws ec2 describe-vpc-endpoints --filters &quot;$f&quot; --query 'VpcEndpoints[?State!=`deleted`].VpcEndpointId' --output text
-q &quot;subnets&quot;                 aws ec2 describe-subnets --filters &quot;$f&quot; --query 'Subnets[].SubnetId' --output text
-q &quot;route tables&quot;            aws ec2 describe-route-tables --filters &quot;$f&quot; --query 'RouteTables[].RouteTableId' --output text
-q &quot;security groups&quot;         aws ec2 describe-security-groups --filters &quot;$f&quot; --query 'SecurityGroups[].GroupId' --output text
+q &quot;instances&quot;               aws ec2 describe-instances --filters &quot;${f[@]}&quot; Name=instance-state-name,Values=pending,running,stopping,stopped --query 'Reservations[].Instances[].InstanceId' --output text
+q &quot;volumes&quot;                 aws ec2 describe-volumes --filters &quot;${f[@]}&quot; --query 'Volumes[].VolumeId' --output text
+q &quot;NAT gateways&quot;            aws ec2 describe-nat-gateways --filter &quot;${f[@]}&quot; Name=state,Values=pending,available,deleting --query 'NatGateways[].NatGatewayId' --output text
+q &quot;Elastic IPs&quot;             aws ec2 describe-addresses --filters &quot;${f[@]}&quot; --query 'Addresses[].AllocationId' --output text
+q &quot;VPC endpoints&quot;           aws ec2 describe-vpc-endpoints --filters &quot;${f[@]}&quot; --query 'VpcEndpoints[?State!=`deleted`].VpcEndpointId' --output text
+q &quot;subnets&quot;                 aws ec2 describe-subnets --filters &quot;${f[@]}&quot; --query 'Subnets[].SubnetId' --output text
+q &quot;route tables&quot;            aws ec2 describe-route-tables --filters &quot;${f[@]}&quot; --query 'RouteTables[].RouteTableId' --output text
+q &quot;security groups&quot;         aws ec2 describe-security-groups --filters &quot;${f[@]}&quot; --query 'SecurityGroups[].GroupId' --output text
 q &quot;controller SGs&quot;          aws ec2 describe-security-groups --filters &quot;Name=tag:elbv2.k8s.aws/cluster,Values=$C1,$C2&quot; --query 'SecurityGroups[].GroupId' --output text
 q &quot;EKS cluster SGs&quot;         aws ec2 describe-security-groups --filters &quot;Name=tag:aws:eks:cluster-name,Values=$C1,$C2&quot; --query 'SecurityGroups[].GroupId' --output text
 q &quot;network interfaces&quot;      aws ec2 describe-network-interfaces --query &quot;NetworkInterfaces[?contains(Description,'$P-')].NetworkInterfaceId&quot; --output text

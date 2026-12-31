@@ -148,4 +148,5 @@ scripts/98-verify-gone.sh        # 이름과 tag로 남은 자원이 없는지 �
 - controller IAM 정책을 필요한 action과 자원으로 축소
 - 이미지를 digest로 고정, gateway replica 3 이상, canary 대기 시간과 기준값 조정
 - 샘플 Prometheus를 운영용으로 교체
+- metrics-server 설치. 없으면 HPA가 CPU 사용률을 읽지 못해 replica를 조정하지 않는다
 - 이중화 cluster의 failover 설계. 이 구성에는 자동 failover가 없다

@@ -110,10 +110,44 @@ class Cleanup(Lattice):
         self.assertIn("SN=sn-1", self.state.read_text())
 
     def test_targets_are_deregistered_with_their_port(self):
-        rules = [["list-target-groups", "tg-1\tarn:tg-1", "", 0], ["list-tags-for-resource", "1/imlg-c02/vpc-2", "", 0],
+        rules = [["list-target-groups", "tg-1\tarn:aws:vpc-lattice:ap-northeast-2:ACCOUNT:targetgroup/tg-1", "", 0], ["list-tags-for-resource", "1/imlg-c02/vpc-2", "", 0],
                  ["list-targets", "10.0.0.5\t8080", "", 0], *GONE]
         self.sh("./99-cleanup.sh", rules, state=STATE)
         self.assertIn("--targets id=10.0.0.5,port=8080", self.calls("deregister-targets")[0])
+
+    SHARED = ["list-services", "svc-own\tarn:aws:vpc-lattice:ap-northeast-2:ACCOUNT:service/svc-own\n"
+              "svc-shared\tarn:aws:vpc-lattice:ap-northeast-2:OTHER:service/svc-shared", "", 0]
+    FOREIGN_TAGS = ["service/svc-shared", *base.missing("AccessDeniedException")]
+
+    def test_service_shared_by_another_account_is_not_looked_up(self):
+        for state in (STATE, ""):  # 빈 state에서는 sts로 자기 account를 확인한다
+            r = self.sh("source ./env.sh; source ./aws-lib.sh; lattice_list services",
+                        [self.FOREIGN_TAGS, self.SHARED, ["list-tags-for-resource", "1/imlg-c01/vpc-1", "", 0]],
+                        state=state or "\n")
+            self.assertEqual((r.returncode, r.stdout), (0, "svc-own\n"), r.stderr)
+            self.assertEqual(self.calls("svc-shared"), [])
+
+    def test_unknown_own_account_fails_the_listing(self):
+        r = self.sh("source ./env.sh; source ./aws-lib.sh; lattice_list services",
+                    [["get-caller-identity", *base.missing("ExpiredToken")], self.SHARED], state="\n")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(r.stdout, "")
+        self.assertEqual(self.calls("list-tags"), [])
+
+    def test_other_prefix_resources_are_not_counted(self):
+        # Name filter가 붙은 조회는 비어 있고, project tag만으로 조회하면 다른 PREFIX의 자원이 보인다
+        own_name = ["Name=tag:Name,Values=imlg-nat,imlg-private,", "", "", 0]
+        other = [["describe-nat-gateways", "nat-other", "", 0], ["describe-addresses --filters", "eipalloc-other", "", 0],
+                 ["describe-subnets", "subnet-other", "", 0]]
+        r = self.sh("./98-verify-gone.sh", [own_name, *other, *GONE], state=STATE)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        r = self.sh("./98-verify-gone.sh", [["imlg-api Name=state", "nat-mine", "", 0], *GONE],
+                    state=STATE)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("LEFT  NAT gateway: nat-mine", r.stdout)
+
+    def test_verify_counts_every_name_the_scripts_give(self):
+        base.check_names(self, self.scripts, "imlg")
 
     def test_cluster_security_group_left_by_eks_is_deleted(self):
         # 처음 조회에는 있고, 삭제 호출 뒤에 없어진다

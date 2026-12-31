@@ -19,6 +19,19 @@ def missing(code):
     return ["", f"An error occurred ({code}) when calling the operation: not there", 254]
 
 
+def check_names(test, scripts, prefix):
+    """98-verify-gone.sh counts by an exact list of Name tags: a name missing there would be reported as gone."""
+    listed = re.search(r'^names="(.*)"$', (scripts / "98-verify-gone.sh").read_text(), re.M).group(1)
+    listed = set(listed.replace("$P", prefix).split(","))
+    given = set()
+    for path in scripts.glob("*.sh"):
+        for name in re.findall(r'(?:tagspec [a-z-]+|new_sg "[^"]+"|expose\.sh\)?") "\$P-([^"]+)"', path.read_text()):
+            numbered = re.search(r"\$\(\(i\+1\)\)|\$i", name)
+            given |= {f"{prefix}-{name.replace(numbered.group(0), str(i))}" for i in (1, 2)} if numbered \
+                else {f"{prefix}-{name}"}
+    test.assertEqual(given, listed)
+
+
 LAB = "LAB_ACCOUNT=ACCOUNT\nLAB_REGION=ap-northeast-2\nLAB_PREFIX=imc\n"
 
 
@@ -237,7 +250,7 @@ class Teardown(Lab):
              ["describe-subnets --subnet-ids", *missing("InvalidSubnetID.NotFound")],
              ["describe-route-tables --route-table-ids", *missing("InvalidRouteTableID.NotFound")],
              ["Name=tag:Name,Values=imc-nat Name=state", "nat-first\tnat-second", "", 0],
-             ["describe-addresses --filters Name=tag:project,Values=istio-mc-overlap Name=tag:Name",
+             ["describe-addresses --filters Name=tag:project,Values=istio-mc-overlap Name=tag:Name,Values=imc-nat --query",
               "eipalloc-first", "", 0]]
 
     def test_deletes_state_and_tagged_resources_then_sets_state_aside(self):
@@ -268,6 +281,18 @@ class Teardown(Lab):
         self.assertIn("MADE_CLUSTER_ROLE=imc-cluster-role\n", state)  # the next run still owns the prefix
         self.assertNotIn("MADE_NODE_ROLE", state)
         self.assertEqual(self.calls("delete-role --role-name imc-cluster-role"), [])
+
+    def test_verify_counts_only_this_prefix(self):
+        # the project tag is the same for every PREFIX
+        r = self.sh("./98-verify-gone.sh", state=self.STATE)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        tagged = self.calls("Name=tag:project,")
+        self.assertEqual(len(tagged), 8)
+        for call in tagged:
+            self.assertIn("Name=tag:Name,Values=imc-nat,imc-private,", call)
+
+    def test_verify_counts_every_name_the_scripts_give(self):
+        check_names(self, self.scripts, "imc")
 
     def test_unknown_vpc_skips_tag_lookups(self):
         r = self.sh("./99-teardown.sh", self.RULES, state=LAB + "NAT=nat-second\n" + MARKS)
