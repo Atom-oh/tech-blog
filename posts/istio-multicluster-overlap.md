@@ -1466,7 +1466,7 @@ sidecar의 [multicluster mesh와 multi-network는 Beta](https://istio.io/latest/
 
 <h2 id="scope">12. 미검증 항목과 정리</h2>
 
-측정 조건은 같은 리전, 같은 account, 클러스터 2개, 2026-12-30의 몇 시간과 2026-12-31 재실행 약 3시간입니다. 다음은 확인하지 않았습니다.
+측정 조건은 같은 리전, 같은 account, 클러스터 2개, 2026-12-30의 몇 시간과 2026-12-31 재실행 약 3시간입니다. 10절의 Lattice 샘플은 2026-12-31에 클러스터 3개로 따로 약 50분 실행했습니다. 다음은 확인하지 않았습니다.
 
 - 리전 간, account 간 구성, 클러스터 3개 이상
 - ambient, IPv6, TGW, PrivateLink endpoint service 방식

@@ -16,7 +16,7 @@ c01 order → sidecar ─mTLS→ VPC Lattice ─(SNI: gw.c02…)→ c02 mesh-gat
 | `order`(c01) → `shop`(c02), `member`(c03) | 성공 |
 | 다른 ServiceAccount의 Pod → `shop` | `403` |
 | 서버 app이 받은 `X-Forwarded-Client-Cert` | gateway가 받은 호출자 `spiffe://c01.mesh.example/ns/order-ns/sa/order`와 app sidecar가 받은 gateway `spiffe://c02.mesh.example/ns/mesh-system/sa/mesh-gateway` |
-| 호출 sidecar가 본 endpoint | c02, c03 모두 `169.254.171.x:443`(link-local). Lattice target은 서버 VPC의 gateway Pod IP |
+| 호출 sidecar가 본 endpoint | c02, c03 모두 `169.254.171.x:443`(link-local). Lattice target 4개는 모두 port 8080, `HEALTHY` |
 | `good` canary | 10%, 30%, 50%를 거쳐 승격. AnalysisRun `Successful`, 약 6분 |
 | `bad` canary | 10% 단계에서 AnalysisRun `Failed`, 자동 abort. 약 2분. 호출 측에서 `400`, `409`, `500` 확인 |
 | 생성 직후 점검 | public endpoint 없음, public IP 없음, world ingress 없음, load balancer 없음, VPC 수 변화 없음 |
