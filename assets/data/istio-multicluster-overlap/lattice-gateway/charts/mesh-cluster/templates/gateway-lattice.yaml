@@ -1,0 +1,48 @@
+{{- if .Values.gateway.enabled }}
+{{- $n := .Values.gateway.name }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: {{ .Values.lattice.serviceNetwork }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  gatewayClassName: amazon-vpc-lattice
+  listeners:
+    - name: tls
+      protocol: TLS
+      port: 443
+      tls: { mode: Passthrough }
+---
+apiVersion: {{ .Values.lattice.tlsRouteApiVersion }}
+kind: TLSRoute
+metadata:
+  name: gateway-{{ .Values.clusterName }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  parentRefs:
+    - { name: {{ .Values.lattice.serviceNetwork }}, sectionName: tls }
+  hostnames:                         # Lattice는 첫 번째 hostname만 쓴다
+    - gw.{{ .Values.clusterName }}.{{ .Values.meshDomain }}
+  rules:
+    - backendRefs:
+        - { name: {{ $n }}, kind: Service, port: 8080 }
+---
+apiVersion: application-networking.k8s.aws/v1alpha1
+kind: TargetGroupPolicy
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  targetRef: { group: "", kind: Service, name: {{ $n }} }
+  protocol: TCP                      # protocolVersion을 함께 쓰면 정책이 무효가 된다
+  healthCheck:
+    enabled: true
+    protocol: HTTP
+    protocolVersion: HTTP1
+    port: 15021
+    path: /healthz/ready
+    intervalSeconds: 5
+    timeoutSeconds: 2
+    healthyThresholdCount: 2
+    unhealthyThresholdCount: 2
+{{- end }}

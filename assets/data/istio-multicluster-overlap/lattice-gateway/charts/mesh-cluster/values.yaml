@@ -1,0 +1,35 @@
+# 이 chart는 cluster당 한 번, namespace mesh-system에 설치한다.
+clusterName: ""                      # 필수. 예: c01
+trustDomain: ""                      # 필수. 이 cluster의 Istio trust domain
+meshDomain: mesh.example.internal    # SNI와 DNS 이름의 뒷부분. gw.<cluster>.<meshDomain>
+
+# 다른 cluster의 호출을 받을 때만 켠다. 호출만 하는 cluster는 false.
+gateway:
+  enabled: true
+  name: mesh-gateway
+  replicas: { min: 3, max: 10 }
+  targetCPU: 70
+  resources:
+    requests: { cpu: 200m, memory: 256Mi }
+    limits: { memory: 1Gi }
+
+lattice:
+  serviceNetwork: my-service-network # 실제 service network 이름과 같아야 한다
+  tlsRouteApiVersion: gateway.networking.k8s.io/v1
+
+# 이 cluster가 연결할 서버 cluster
+links: []
+#  - { name: c02, trustDomain: c02.mesh.example }
+
+# DNS를 쓰지 않을 때만 지정. Lattice가 발급한 도메인을 cluster별로 넣는다.
+linkAddresses: {}
+#  c02: gateway-mesh-system-0123.7d67968.vpc-lattice-svcs.ap-northeast-2.on.aws
+
+# 이 cluster의 앱이 호출할 다른 cluster의 서비스
+imports: []
+#  - { name: shop, namespace: shop-ns, cluster: c02, port: 8080, timeout: 15s }
+createImportNamespaces: true
+
+connectionPool:
+  maxConnectionDuration: 540s        # Lattice의 10분 제한보다 짧게
+  idleTimeout: 50s                   # Lattice의 기본 idle 제한 60초보다 짧게

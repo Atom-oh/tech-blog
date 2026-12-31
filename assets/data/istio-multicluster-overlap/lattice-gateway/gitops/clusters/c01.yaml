@@ -1,0 +1,11 @@
+# 호출만 하는 cluster
+clusterName: c01
+trustDomain: c01.mesh.example
+ring: "0"
+gateway: { enabled: false }
+links:
+  - { name: c02, trustDomain: c02.mesh.example }
+  - { name: c03, trustDomain: c03.mesh.example }
+imports:
+  - { name: shop, namespace: shop-ns, cluster: c02, port: 8080, timeout: 15s }
+  - { name: member, namespace: member-ns, cluster: c03, port: 8080, timeout: 15s }

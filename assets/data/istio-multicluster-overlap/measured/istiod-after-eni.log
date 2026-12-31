@@ -1,0 +1,13 @@
+== k1 istiod
+NAME                      READY   STATUS    RESTARTS   AGE
+istiod-76488b5444-2pmpd   1/1     Running   0          64m
+== k2 istiod
+NAME                    READY   STATUS    RESTARTS   AGE
+istiod-fb7b685c-h4c2c   1/1     Running   0          63m
+== remote-clusters
+NAME         SECRET                                        STATUS     ISTIOD                    REVISION
+cluster2                                                   synced     istiod-fb7b685c-h4c2c     default
+cluster1     istio-system/istio-remote-secret-cluster1     synced     istiod-fb7b685c-h4c2c     default
+NAME         SECRET                                        STATUS     ISTIOD                      REVISION
+cluster1                                                   synced     istiod-76488b5444-2pmpd     default
+cluster2     istio-system/istio-remote-secret-cluster2     synced     istiod-76488b5444-2pmpd     default

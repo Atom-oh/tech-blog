@@ -1,0 +1,113 @@
+{{- $n := .Values.name }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  selector: { app: {{ $n }} }
+  ports: [{ name: http, port: {{ .Values.servicePort }}, targetPort: http }]
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicas }}
+  {{- end }}
+  revisionHistoryLimit: 3
+  selector: { matchLabels: { app: {{ $n }} } }
+  strategy:
+    canary:
+      trafficRouting:
+        istio:
+          virtualService: { name: {{ $n }}, routes: [primary] }
+          destinationRule: { name: {{ $n }}, stableSubsetName: stable, canarySubsetName: canary }
+      {{- if .Values.canary.analysis.enabled }}
+      analysis:
+        startingStep: 1              # 첫 weight가 적용된 뒤 시작
+        templates: [{ templateName: {{ $n }}-canary }]
+        args:
+          - name: canary-hash
+            valueFrom: { podTemplateHashValue: Latest }
+      {{- end }}
+      steps:
+        {{- range .Values.canary.steps }}
+        - setWeight: {{ .weight }}
+        {{- if .pause }}
+        - pause: { duration: {{ .pause }} }
+        {{- else }}
+        - pause: {}
+        {{- end }}
+        {{- end }}
+  template:
+    metadata:
+      labels:
+        app: {{ $n }}
+        sidecar.istio.io/inject: "true"
+      annotations:
+        proxy.istio.io/config: '{"holdApplicationUntilProxyStarts":true}'
+    spec:
+      serviceAccountName: {{ $n }}
+      securityContext: {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: { matchLabels: { app: {{ $n }} } }
+      containers:
+        - name: app
+          image: {{ include "mesh-app.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- with .Values.command }}
+          command: {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.args }}
+          args: {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.env }}
+          env: {{- toYaml . | nindent 12 }}
+          {{- end }}
+          ports: [{ name: http, containerPort: {{ .Values.containerPort }} }]
+          readinessProbe:
+            httpGet: { path: {{ .Values.probes.readiness.path }}, port: http }
+            periodSeconds: 5
+            failureThreshold: {{ .Values.probes.readiness.failureThreshold }}
+          livenessProbe:
+            httpGet: { path: {{ .Values.probes.liveness.path }}, port: http }
+            periodSeconds: 10
+            failureThreshold: {{ .Values.probes.liveness.failureThreshold }}
+          securityContext: {{- toYaml .Values.securityContext | nindent 12 }}
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+{{- if .Values.autoscaling.enabled }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  scaleTargetRef: { apiVersion: argoproj.io/v1alpha1, kind: Rollout, name: {{ $n }} }
+  minReplicas: {{ .Values.autoscaling.min }}
+  maxReplicas: {{ .Values.autoscaling.max }}
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: {{ .Values.autoscaling.targetCPU }} } }
+{{- end }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  maxUnavailable: 1
+  selector: { matchLabels: { app: {{ $n }} } }

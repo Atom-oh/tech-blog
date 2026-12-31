@@ -1,0 +1,50 @@
+secret/istio-remote-secret-cluster1 created
+secret/istio-remote-secret-cluster2 created
+Waiting for deployment "httpbin" rollout to finish: 0 of 1 updated replicas are available...
+deployment "httpbin" successfully rolled out
+deployment "curl" successfully rolled out
+deployment "curl" successfully rolled out
+--- istiod cluster1 remote clusters
+NAME         SECRET                                        STATUS     ISTIOD                      REVISION
+cluster1                                                   synced     istiod-76488b5444-2pmpd     default
+cluster2     istio-system/istio-remote-secret-cluster2     synced     istiod-76488b5444-2pmpd     default
+--- endpoints of httpbin seen by the client sidecar in cluster1
+ENDPOINT             STATUS      OUTLIER CHECK     CLUSTER
+10.0.3.20:15443     HEALTHY     OK                outbound|8000||httpbin.sample.svc.cluster.local
+10.0.4.20:15443     HEALTHY     OK                outbound|8000||httpbin.sample.svc.cluster.local
+--- east-west gateway Services
+imc-c1-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com
+imc-c2-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com
+--- 10 requests from cluster1
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+     10 000
+--- NLB2 resolved in VPC2 (where it lives)
+10.0.4.20
+--- NLB2 resolved inside cluster1
+Server:		<cluster-dns>
+Address:	<cluster-dns>:53
+
+Non-authoritative answer:
+
+Non-authoritative answer:
+Name:	imc-c2-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com
+Address: 10.0.4.20
+
+---
+2026-12-30T06:15:15.655519Z	info	delta	CDS: PUSH for node:istio-eastwestgateway-7df59fb447-xxzsz.istio-system resources:35 removed:0 size:30.7kB cached:0/17
+2026-12-30T06:15:15.655675Z	warn	ads	Workload istiod on network network2 does not support mTLS or double-HBONE, skipping
+2026-12-30T06:15:15.655801Z	warn	ads	Workload istiod on network network2 does not support mTLS or double-HBONE, skipping
+2026-12-30T06:15:15.655894Z	warn	ads	Workload istio-eastwestgateway on network network2 does not support mTLS or double-HBONE, skipping
+2026-12-30T06:15:15.656410Z	info	delta	EDS: PUSH for node:istio-eastwestgateway-7df59fb447-xxzsz.istio-system resources:34 removed:0 size:5.2kB empty:2 cached:0/34 unknown-identity:0
+2026-12-30T06:15:15.656565Z	warn	ads	Workload istiod on network network2 does not support mTLS or double-HBONE, skipping
+2026-12-30T06:15:15.656675Z	warn	ads	Workload istiod on network network2 does not support mTLS or double-HBONE, skipping
+2026-12-30T06:15:15.656748Z	info	delta	LDS: PUSH for node:istio-eastwestgateway-7df59fb447-xxzsz.istio-system resources:1 removed:0 size:19.8kB

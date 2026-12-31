@@ -1,0 +1,5 @@
+# 요청의 약 1/3이 500, 400, 409 중 하나로 실패한다
+args: [--port=8080, --ui-message=shop-bad, --random-error=true]
+probes:                              # probe도 오류를 받으므로 재시작되지 않게 완화
+  readiness: { path: /readyz, failureThreshold: 20 }
+  liveness: { path: /healthz, failureThreshold: 20 }

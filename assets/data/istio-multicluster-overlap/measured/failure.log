@@ -1,0 +1,33 @@
+=== no DestinationRule
+-- healthy
+      3 000 
+     30 200 v1
+     27 200 v2
+deployment.apps/istio-eastwestgateway scaled
+pod/istio-eastwestgateway-6958789b8c-7mmqb condition met
+-- cluster2 gateway down
+     23 000 
+     37 200 v1
+deployment.apps/istio-eastwestgateway scaled
+Waiting for deployment "istio-eastwestgateway" rollout to finish: 0 of 1 updated replicas are available...
+deployment "istio-eastwestgateway" successfully rolled out
+-- recovered
+     34 200 v1
+     26 200 v2
+destinationrule.networking.istio.io/helloworld created
+=== outlierDetection (locality-aware failover)
+-- healthy
+     35 200 v1
+     25 200 v2
+deployment.apps/istio-eastwestgateway scaled
+pod/istio-eastwestgateway-6958789b8c-kpxdb condition met
+-- cluster2 gateway down
+     24 000 
+     36 200 v1
+deployment.apps/istio-eastwestgateway scaled
+Waiting for deployment "istio-eastwestgateway" rollout to finish: 0 of 1 updated replicas are available...
+deployment "istio-eastwestgateway" successfully rolled out
+-- recovered
+     26 200 v1
+     34 200 v2
+destinationrule.networking.istio.io "helloworld" deleted from sample namespace

@@ -1,0 +1,20 @@
+--- istiod cluster1 remote clusters
+NAME         SECRET                                        STATUS     ISTIOD                      REVISION
+cluster1                                                   synced     istiod-76488b5444-2pmpd     default
+cluster2     istio-system/istio-remote-secret-cluster2     synced     istiod-76488b5444-2pmpd     default
+--- endpoints of httpbin seen by the client sidecar in cluster1
+ENDPOINT             STATUS      OUTLIER CHECK     CLUSTER
+10.0.3.50:15443     HEALTHY     OK                outbound|8000||httpbin.sample.svc.cluster.local
+--- east-west gateway Services
+imc-c1-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com
+imc-c2-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com
+--- 10 requests from cluster1
+     10 200
+--- NLB2 resolved inside cluster1
+Server:		<cluster-dns>
+Address:	<cluster-dns>:53
+
+Name:	imc-c2-eastwest-EXAMPLE.elb.ap-northeast-2.amazonaws.com
+Address: 10.0.3.50
+
+

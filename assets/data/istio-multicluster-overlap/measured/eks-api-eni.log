@@ -1,0 +1,11 @@
+# Control plane ENI attach times after the change (cluster creation started 05:46 UTC). IPs are example values.
+imc-c1  10.0.3.30  in-use  07:04:47
+imc-c1  10.0.2.30  in-use  07:04:53
+imc-c2  10.0.4.30  in-use  07:05:03
+imc-c2  10.0.3.31  in-use  07:05:13
+# From VPC 2 to the cluster1 API through the resource endpoint (status@endpoint)
+07:13:28  kubectl: connection refused (two consecutive commands)
+07:13:39  401@10.0.3.60
+07:13:41  401@10.0.3.60
+07:13:45  000 (connection refused)
+~07:14    401@10.0.3.60 x20

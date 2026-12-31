@@ -1,0 +1,31 @@
+suite: mesh-app
+release: { name: shop, namespace: shop-ns }
+values: [../../../gitops/apps/shop/prd.yaml]
+tests:
+  - it: 공개한 앱은 mesh와 gateway에 같은 비율을 적용한다
+    template: templates/routing.yaml
+    documentIndex: 0
+    asserts:
+      - equal: { path: spec.gateways, value: [mesh, mesh-system/mesh-gateway] }
+  - it: gateway 정책은 호출자와 Host를 함께 제한한다
+    template: templates/security.yaml
+    documentIndex: 2
+    asserts:
+      - equal: { path: metadata.namespace, value: mesh-system }
+      - equal: { path: "spec.rules[0].from[0].source.principals", value: [c01.mesh.example/ns/order-ns/sa/order] }
+      - equal: { path: "spec.rules[0].to[0].operation.hosts[0]", value: shop.shop-ns.svc.cluster.local }
+  - it: digest가 tag보다 우선한다
+    template: templates/workload.yaml
+    documentIndex: 2
+    set: { image.digest: "sha256:0123456789012345678901234567890123456789012345678901234567890123" }
+    asserts:
+      - equal: { path: "spec.template.spec.containers[0].image", value: "ghcr.io/stefanprodan/podinfo@sha256:0123456789012345678901234567890123456789012345678901234567890123" }
+  - it: HPA를 쓰면 replicas를 적지 않는다
+    template: templates/workload.yaml
+    documentIndex: 2
+    set: { autoscaling.enabled: true }
+    asserts: [{ notExists: { path: spec.replicas } }]
+  - it: 공개하지 않은 앱에 allowFrom을 쓰면 실패한다
+    template: templates/security.yaml
+    set: { exposed: false }
+    asserts: [{ failedTemplate: { errorPattern: "exposed=true" } }]

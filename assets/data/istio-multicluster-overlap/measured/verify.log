@@ -1,0 +1,27 @@
+service/helloworld created
+service/helloworld created
+deployment.apps/helloworld-v1 created
+deployment.apps/helloworld-v2 created
+Waiting for deployment "helloworld-v1" rollout to finish: 0 of 1 updated replicas are available...
+deployment "helloworld-v1" successfully rolled out
+deployment "helloworld-v2" successfully rolled out
+--- 20 requests from k1
+      8 v1,
+     12 v2,
+--- 20 requests from k2
+     10 v1,
+     10 v2,
+--- identity as the server in cluster2 sees it (client in cluster1)
+    "X-Forwarded-Client-Cert": [
+      "By=spiffe://cluster.local/ns/sample/sa/httpbin;Hash=<hash>;Subject=\"\";URI=spiffe://cluster.local/ns/sample/sa/curl"
+    ],
+--- AuthorizationPolicy in cluster2: only principal sample/curl
+authorizationpolicy.security.istio.io/httpbin-curl-only created
+serviceaccount/other created
+pod/other created
+pod/other condition met
+sa/curl:  200
+sa/other: RBAC: access denied 403
+authorizationpolicy.security.istio.io "httpbin-curl-only" deleted from sample namespace
+pod "other" deleted from sample namespace
+serviceaccount "other" deleted from sample namespace

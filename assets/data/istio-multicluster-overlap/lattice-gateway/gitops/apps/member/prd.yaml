@@ -1,0 +1,19 @@
+name: member
+namespace: member-ns
+cluster: c03
+trustDomain: c03.mesh.example
+image: { repository: ghcr.io/stefanprodan/podinfo, tag: 6.7.1 }   # 운영은 digest를 쓴다
+command: [./podinfo]
+args:
+  - --port=8080
+  - --ui-message=member-v1
+podSecurityContext: { runAsNonRoot: true, runAsUser: 100, seccompProfile: { type: RuntimeDefault } }
+exposed: true
+allowFrom:
+  - c01.mesh.example/ns/order-ns/sa/order
+canary:
+  steps:                             # 샘플용으로 짧게
+    - { weight: 10, pause: 2m }
+    - { weight: 30, pause: 2m }
+    - { weight: 50, pause: 2m }
+  analysis: { interval: 20s, p99Ms: 1000 }

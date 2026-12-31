@@ -1,0 +1,36 @@
+# cluster당 mesh-cluster 하나. ring 0 → 1 → 2 순서로 배포한다.
+# Progressive Syncs를 켜야 한다. 끄면 strategy가 무시되고 자동 sync도 없다.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata: { name: mesh-clusters, namespace: argocd }
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: https://github.com/REPLACE_ME/lattice-mesh-sample.git
+        revision: main
+        files: [{ path: "gitops/clusters/*.yaml" }]
+  syncPolicy: { preserveResourcesOnDeletion: true }     # 파일 실수로 gateway가 지워지지 않게
+  strategy:
+    type: RollingSync
+    rollingSync:
+      steps:
+        - matchExpressions: [{ key: ring, operator: In, values: ["0"] }]
+        - matchExpressions: [{ key: ring, operator: In, values: ["1"] }]
+          maxUpdate: 25%
+        - matchExpressions: [{ key: ring, operator: In, values: ["2"] }]
+          maxUpdate: 10%
+  template:
+    metadata:
+      name: "mesh-{{ .clusterName }}"
+      labels: { ring: "{{ .ring }}" }
+    spec:
+      project: mesh-platform
+      destination: { name: "{{ .clusterName }}", namespace: mesh-system }
+      source:
+        repoURL: https://github.com/REPLACE_ME/lattice-mesh-sample.git
+        targetRevision: main
+        path: charts/mesh-cluster
+        helm: { releaseName: mesh-cluster, valueFiles: ["/{{ .path.path }}/{{ .path.filename }}"] }
+      syncPolicy: { syncOptions: [CreateNamespace=true] }

@@ -1,0 +1,20 @@
+--- endpoints of httpbin as cluster1 sees them
+ENDPOINT            STATUS      OUTLIER CHECK     CLUSTER
+10.244.0.9:8080     HEALTHY     OK                outbound|8000||httpbin.sample.svc.cluster.local
+--- pod IPs (cluster1 / cluster2)
+istio-system/istiod-59d87cc967-5nnbv 10.244.0.15
+sample/curl-67f4dc58b-rshff 10.244.0.16
+istio-system/istiod-74b5b8d96-mj52l 10.244.0.6
+sample/httpbin-6594cb8444-bjc94 10.244.0.9
+--- 10 requests
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+command terminated with exit code 28
+     10 000

@@ -1,0 +1,25 @@
+NAME                                            STATUS   ROLES    AGE   VERSION
+ip-10-0-2-11.ap-northeast-2.compute.internal   Ready    <none>   14m   v1.36.8-eks-5a71a98
+ip-10-0-3-11.ap-northeast-2.compute.internal   Ready    <none>   14m   v1.36.8-eks-5a71a98
+NAME                                            STATUS   ROLES    AGE   VERSION
+ip-10-0-3-12.ap-northeast-2.compute.internal   Ready    <none>   14m   v1.36.8-eks-5a71a98
+ip-10-0-4-11.ap-northeast-2.compute.internal   Ready    <none>   14m   v1.36.8-eks-5a71a98
+--- DNS
+10.0.3.60
+---
+10.0.4.60
+10.0.3.61
+--- TLS to cluster1 API by its own name
+*   Trying 10.0.3.60:443...
+*   subject: CN=kube-apiserver
+*   subjectAltName: "EXAMPLE1.gr7.ap-northeast-2.eks.amazonaws.com" matches cert's "EXAMPLE1.gr7.ap-northeast-2.eks.amazonaws.com"
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://EXAMPLE1.gr7.ap-northeast-2.eks.amazonaws.com/version
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: EXAMPLE1.gr7.ap-northeast-2.eks.amazonaws.com]
+* [HTTP/2] [1] [:path: /version]
+* [HTTP/2] [1] [user-agent: curl/8.21.0]
+* [HTTP/2] [1] [accept: */*]
+> GET /version HTTP/2
+< HTTP/2 401 

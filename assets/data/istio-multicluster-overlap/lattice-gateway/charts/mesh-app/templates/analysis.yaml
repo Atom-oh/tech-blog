@@ -1,0 +1,45 @@
+{{- with .Values.canary.analysis }}
+{{- if .enabled }}
+{{- $sel := "reporter=\"destination\",rollouts_pod_template_hash=\"{{args.canary-hash}}\"" }}
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: {{ $.Values.name }}-canary
+  namespace: {{ $.Release.Namespace }}
+spec:
+  args: [{ name: canary-hash }]
+  # 요청이 minRequests보다 적으면 결과가 비고, 성공도 실패도 아닌 Inconclusive가 된다.
+  metrics:
+    - name: success-rate
+      interval: {{ .interval }}
+      initialDelay: {{ .initialDelay }}
+      failureLimit: {{ .failureLimit }}
+      inconclusiveLimit: {{ .inconclusiveLimit }}
+      successCondition: len(result) > 0 && result[0] >= {{ .successRate }}
+      failureCondition: len(result) > 0 && result[0] < {{ .successRate }}
+      provider:
+        prometheus:
+          address: {{ .prometheus }}
+          query: |
+            (
+              (sum(rate(istio_requests_total{ {{- $sel }},response_code!~"5.."}[2m])) or vector(0))
+              /
+              sum(rate(istio_requests_total{ {{- $sel }}}[2m]))
+            )
+            and on() (sum(increase(istio_requests_total{ {{- $sel }}}[2m])) >= {{ .minRequests }})
+    - name: latency-p99
+      interval: {{ .interval }}
+      initialDelay: {{ .initialDelay }}
+      failureLimit: {{ .failureLimit }}
+      inconclusiveLimit: {{ .inconclusiveLimit }}
+      successCondition: len(result) > 0 && result[0] <= {{ .p99Ms }}
+      failureCondition: len(result) > 0 && result[0] > {{ .p99Ms }}
+      provider:
+        prometheus:
+          address: {{ .prometheus }}
+          query: |
+            histogram_quantile(0.99,
+              sum by (le) (rate(istio_request_duration_milliseconds_bucket{ {{- $sel }}}[2m])))
+            and on() (sum(increase(istio_requests_total{ {{- $sel }}}[2m])) >= {{ .minRequests }})
+{{- end }}
+{{- end }}

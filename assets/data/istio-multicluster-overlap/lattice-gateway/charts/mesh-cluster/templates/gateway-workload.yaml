@@ -1,0 +1,74 @@
+{{- if .Values.gateway.enabled }}
+{{- $n := .Values.gateway.name }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  type: ClusterIP
+  selector: { istio: {{ $n }} }
+  ports:
+    - { name: https-mesh, port: 8080, targetPort: 8080 }
+    - { name: status, port: 15021, targetPort: 15021 }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  # replicas는 HPA가 관리하므로 적지 않는다
+  selector: { matchLabels: { istio: {{ $n }} } }
+  strategy:
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  template:
+    metadata:
+      labels:
+        istio: {{ $n }}
+        sidecar.istio.io/inject: "true"
+      annotations:
+        inject.istio.io/templates: gateway
+        proxy.istio.io/config: '{"terminationDrainDuration":"30s"}'
+    spec:
+      serviceAccountName: {{ $n }}
+      terminationGracePeriodSeconds: 60
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: { matchLabels: { istio: {{ $n }} } }
+      containers:
+        - name: istio-proxy
+          image: auto                # istiod가 실제 proxy image로 바꾼다
+          ports: [{ name: https-mesh, containerPort: 8080 }]
+          resources: {{- toYaml .Values.gateway.resources | nindent 12 }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: {{ $n }} }
+  minReplicas: {{ .Values.gateway.replicas.min }}
+  maxReplicas: {{ .Values.gateway.replicas.max }}
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: {{ .Values.gateway.targetCPU }} } }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  maxUnavailable: 1
+  selector: { matchLabels: { istio: {{ $n }} } }
+{{- end }}

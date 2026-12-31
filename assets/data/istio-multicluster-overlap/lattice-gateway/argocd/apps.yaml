@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata: { name: mesh-apps-prd, namespace: argocd }
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: https://github.com/REPLACE_ME/lattice-mesh-sample.git
+        revision: main
+        files: [{ path: "gitops/apps/*/prd.yaml" }]
+  template:
+    metadata: { name: "{{ .name }}-prd" }
+    spec:
+      project: mesh-apps
+      destination: { name: "{{ .cluster }}", namespace: "{{ .namespace }}" }
+      source:
+        repoURL: https://github.com/REPLACE_ME/lattice-mesh-sample.git
+        targetRevision: main
+        path: charts/mesh-app
+        helm: { releaseName: "{{ .name }}", valueFiles: ["/{{ .path.path }}/{{ .path.filename }}"] }
+      syncPolicy:
+        automated: { prune: true, selfHeal: true }
+        syncOptions: [CreateNamespace=true, ApplyOutOfSyncOnly=true, RespectIgnoreDifferences=true]
+      ignoreDifferences:             # Rollouts가 바꾸는 값은 되돌리지 않는다
+        - group: networking.istio.io
+          kind: VirtualService
+          jqPathExpressions: [".spec.http[].route[].weight"]
+        - group: networking.istio.io
+          kind: DestinationRule
+          jqPathExpressions: ['.spec.subsets[].labels."rollouts-pod-template-hash"']

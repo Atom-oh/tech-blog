@@ -1,0 +1,12 @@
+--- endpoints of httpbin as cluster1 sees them
+ENDPOINT                  STATUS      OUTLIER CHECK     CLUSTER
+172.18.255.200:15443     HEALTHY     OK                outbound|8000||httpbin.sample.svc.cluster.local
+--- pod IPs (cluster1 / cluster2)
+istio-system/istio-eastwestgateway-76787c979c-287wr 10.244.0.7
+istio-system/istiod-685dd9d84f-rtpj8 10.244.0.6
+sample/curl-76c6cddfb7-mqgnn 10.244.0.9
+istio-system/istio-eastwestgateway-7d99857f7f-n6slr 10.244.0.7
+istio-system/istiod-74b5b8d96-mj52l 10.244.0.6
+sample/httpbin-b47c7789b-ssmmd 10.244.0.8
+--- 10 requests
+     10 200

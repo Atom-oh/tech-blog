@@ -1,0 +1,11 @@
+[06:39:41] idle 900s
+--- remote-clusters after idle
+NAME         SECRET                                        STATUS     ISTIOD                      REVISION
+cluster1                                                   synced     istiod-76488b5444-2pmpd     default
+cluster2     istio-system/istio-remote-secret-cluster2     synced     istiod-76488b5444-2pmpd     default
+remote endpoints before change: 1
+deployment.apps/helloworld-v2 scaled
+removal seen by cluster1 after 1s
+deployment.apps/helloworld-v2 scaled
+re-add seen by cluster1 after 4s
+--- istiod warnings/errors about the remote cluster since 2026-12-30T06:39:41Z

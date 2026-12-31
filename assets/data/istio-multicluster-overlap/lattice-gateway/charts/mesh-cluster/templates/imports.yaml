@@ -1,0 +1,48 @@
+{{- $links := list }}
+{{- range .Values.links }}{{ $links = append $links .name }}{{ end }}
+{{- $ns := list }}
+{{- range .Values.imports }}{{ $ns = append $ns .namespace }}{{ end }}
+{{- if .Values.createImportNamespaces }}
+{{- range $ns | uniq }}
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ . }}
+  annotations:
+    helm.sh/resource-policy: keep
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+{{- end }}
+{{- end }}
+{{- range $i := .Values.imports }}
+{{- if not (has $i.cluster $links) }}{{ fail (printf "import %s의 cluster %s가 links에 없습니다" $i.name $i.cluster) }}{{ end }}
+{{- $host := printf "%s.%s.svc.cluster.local" $i.name $i.namespace }}
+---
+# selector가 없는 Service. 이름과 ClusterIP만 만들고, 요청은 sidecar가 가로챈다.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $i.name }}
+  namespace: {{ $i.namespace }}
+  labels: { mesh-import/cluster: {{ $i.cluster }} }
+spec:
+  ports: [{ name: http, port: {{ $i.port }}, targetPort: {{ $i.port }} }]
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: {{ $i.name }}-import
+  namespace: {{ $i.namespace }}
+spec:
+  hosts: [{{ $host }}]
+  http:
+    - name: to-{{ $i.cluster }}
+      rewrite: { authority: {{ $host }} }        # gateway가 서비스를 찾도록 전체 이름으로 통일
+      {{- with $i.timeout }}
+      timeout: {{ . }}
+      {{- end }}
+      route:
+        - destination:
+            host: gw-{{ $i.cluster }}.lattice.internal
+            port: { number: 8080 }
+{{- end }}

@@ -1,0 +1,27 @@
+service/eastwest-alt created
+service/eastwest-alt selector updated
+configmap/istio patched
+deployment.apps/istiod restarted
+Waiting for deployment "istiod" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "istiod" rollout to finish: 1 old replicas are pending termination...
+deployment "istiod" successfully rolled out
+=== labelled Service 172.18.255.200 + meshNetworks 172.18.255.201
+--- endpoints of httpbin as cluster1 sees them
+ENDPOINT                  STATUS      OUTLIER CHECK     CLUSTER
+172.18.255.200:15443     HEALTHY     OK                outbound|8000||httpbin.sample.svc.cluster.local
+--- 10 requests
+     10 200
+service/istio-eastwestgateway unlabeled
+=== label removed: meshNetworks address only
+--- endpoints of httpbin as cluster1 sees them
+ENDPOINT                  STATUS      OUTLIER CHECK     CLUSTER
+172.18.255.201:15443     HEALTHY     OK                outbound|8000||httpbin.sample.svc.cluster.local
+--- 10 requests
+     10 200
+service/istio-eastwestgateway labeled
+configmap/istio patched
+deployment.apps/istiod restarted
+Waiting for deployment "istiod" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "istiod" rollout to finish: 1 old replicas are pending termination...
+deployment "istiod" successfully rolled out
+service "eastwest-alt" deleted from istio-system namespace
