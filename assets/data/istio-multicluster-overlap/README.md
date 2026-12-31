@@ -54,7 +54,10 @@ cd scripts
 - state 파일을 잃었으면 `99-teardown.sh`는 아무것도 지우지 않습니다. `98-verify-gone.sh`의 결과를 보고 자기 것인지 확인한 뒤 직접 지우세요.
 - `$P-cluster-role`은 다른 자원이 모두 없어진 뒤에 지웁니다. 남은 것이 있으면 다시 실행하세요.
 
-**생성과 삭제 script는 시험 뒤에 고쳤습니다.** 고친 부분은 `tests/test_istio_overlap_scripts.py`의 mock `aws` CLI로 확인했고, preflight와 조회 명령만 실제 account에서 읽기 전용으로 실행했습니다. 이 최종본으로 새 환경을 처음부터 만들고 지워 보지는 않았습니다.
+**생성과 삭제 script는 첫 시험 뒤에 고쳤고, 고친 script(commit `7b8cea3`)를 2026-12-31에 AWS에서 수정 없이 생성부터 삭제까지 실행했습니다.** 빈 state에서 `99-teardown.sh`를 다시 실행하면 아무것도 지우지 않았습니다. 중간 실패 뒤의 삭제 같은 분기는 `tests/test_istio_overlap_scripts.py`의 mock `aws` CLI로만 확인했고, `variants.sh`의 `kind` 재현은 다시 실행하지 않았습니다. 그 실행에서 위 순서대로만 해서는 안 됐던 것은 다음과 같습니다.
+
+- `40-apps.sh` 직후의 `50-check.sh`는 sidecar의 endpoint가 상대 Pod IP였습니다. istiod가 새 NLB 이름을 해석한 뒤(약 3분) `50-check.sh`를 다시 실행했습니다.
+- `90-measure.sh`는 두 번 exit 1이었습니다. `fortio` warmup 요청의 `i/o timeout`이었고 script는 stderr를 버려 메시지가 없습니다. `kubectl -n sample rollout restart deploy/fortio-client`를 cluster 두 곳에서 실행한 뒤 다시 실행해 성공했습니다. script는 고치지 않았습니다.
 
 `60-verify.sh`부터 `90-measure.sh`까지는 앞 단계가 만든 app을 씁니다. `20-istio.sh`가 만드는 root CA key는 작업 instance의 `~/certs`에만 있고 instance를 지우면 함께 없어집니다.
 
@@ -73,4 +76,5 @@ cd scripts
 - `api-endpoint-check.log`, `eks-api-eni.log`, `istiod-after-eni.log`: 수동 명령의 출력과 기록입니다.
 - `kind-same-network.log`: 앞 version 또는 수동 명령의 출력이라 `variants.sh same-network`의 `=== both clusters on network1` 줄이 없고 Pod IP 목록이 있습니다.
 - `idle-data-round1.log`: `85-idle-data-plane.sh`의 앞 version입니다.
+- `rerun-latency.txt`, `rerun-idle-nlb900.log`: 2026-12-31 재실행의 값입니다. 뒤의 것은 공개 script에 없는 조사용 script(cluster마다 한 방향의 `curl`, `tcpdump` container, NLB idle timeout 900초)의 출력입니다.
 - `failure.log`: 둘째 시험의 제목이 앞 version의 `outlierDetection (locality-aware failover)`입니다. 정상일 때 v1 35, v2 25여서 locality 우선 동작을 보여 주지 않으므로 지금 script는 `outlierDetection only`로 출력합니다.

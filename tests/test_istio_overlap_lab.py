@@ -60,6 +60,24 @@ class Numbers(unittest.TestCase):
             self.assertAlmostEqual(max(values), high, delta=0.05, msg=prefix)
             self.assertIn(shown, post)
 
+    def test_rerun_latency_table(self):
+        rows = [l.split() for l in (LAB / "measured/rerun-latency.txt").read_text().splitlines()[1:]]
+        self.assertEqual(len(rows), 12)
+        post = POST.read_text(encoding="utf-8")
+        for prefix, column, shown in [("in-cluster-qps200", 2, "2.31~2.40"), ("cross-qps200", 2, "4.73~4.92"),
+                                      ("in-cluster-64k", 2, "3.15~3.25"), ("cross-64k", 2, "5.86~5.97"),
+                                      ("in-cluster-qps200", 3, "2.49~2.51"), ("cross-qps200", 3, "4.60~4.64"),
+                                      ("in-cluster-qps200", 5, "2.92~2.93"), ("cross-qps200", 5, "4.97~5.25"),
+                                      ("in-cluster-64k", 5, "3.88~3.93"), ("cross-64k", 5, "6.33~6.63"),
+                                      ("in-cluster-qps200", 6, "4.19~4.87"), ("cross-qps200", 6, "6.8~10.8"),
+                                      ("in-cluster-64k", 3, "3.15~3.34"), ("cross-64k", 3, "5.68~5.78"),
+                                      ("in-cluster-64k", 6, "4.94~6.55"), ("cross-64k", 6, "8.3~8.7")]:
+            values = [float(r[column]) for r in rows if r[0].startswith(prefix)]
+            low, high = (float(x) for x in shown.split("~"))
+            self.assertAlmostEqual(min(values), low, delta=0.05, msg=prefix)
+            self.assertAlmostEqual(max(values), high, delta=0.05, msg=prefix)
+            self.assertIn(shown, post)
+
 
 class Folds(unittest.TestCase):
     FOLD = re.compile(r'<details class="code" data-src="([^"]+)" markdown="1">\n<summary>[^\n]+</summary>\n\n'

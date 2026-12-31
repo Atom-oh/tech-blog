@@ -1,0 +1,41 @@
+# 2026-12-31 rerun. tcp.idle_timeout.seconds=900 on both NLB listeners, new client Pods. IPs are example values.
+[02:16:10] warm requests
+-- cluster1 -> srv2 (NLB2)
+200 0.039196s
+200 0.030091s
+200 0.009909s
+200 0.007666s
+200 0.008085s
+-- cluster2 -> srv1 (NLB1)
+200 0.034320s
+200 0.024849s
+200 0.006649s
+200 0.006345s
+200 0.006772s
+[02:16:11] idle 420s
+[02:23:11] requests after idle
+-- cluster1 -> srv2 (NLB2)
+000 15.001551s
+000 15.001833s
+200 0.026221s
+200 0.008080s
+200 0.008273s
+-- cluster2 -> srv1 (NLB1)
+000 15.002733s
+200 0.020696s
+200 0.008424s
+000 15.002210s
+200 0.020502s
+
+# tcpdump in the cluster1 client Pod: one of the connections opened by the warm requests, after the idle
+02:23:12.534 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:12.762 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:12.982 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:13.422 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:14.292 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:16.052 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:19.492 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:26.452 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:40.532 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+
+# tcpdump in the east-west gateway Pods: packets on the connections opened by the warm requests, after the idle: 0

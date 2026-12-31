@@ -13,8 +13,8 @@ tags: eks, istio, networking, aws, vpc-lattice
 <div class="callout warn"><strong>먼저 결론</strong><ul>
 <li>API server만 resource endpoint로 연결하고 gateway는 internal NLB로만 두면 <b>10번 모두 timeout</b>이었습니다. istiod가 상대 NLB 이름을 겹치는 대역의 주소로 해석합니다.</li>
 <li>resource configuration의 custom domain을 <b>상대의 EKS endpoint 이름, NLB 이름 그대로</b> 두면 Istio 설정과 remote secret을 바꾸지 않고 연결됩니다. 10번 모두 <code>200</code>이었고 mTLS의 SPIFFE ID가 유지됐습니다.</li>
-<li>이 경로의 VPC Lattice resource 연결과 NLB는 각각 idle timeout이 350초입니다. 기본 설정의 sidecar는 3회 모두 <b>처음 1~2개 요청이 timeout</b>이었습니다(420초 쉰 뒤 2회, 약 9분 쉰 뒤 1회). <code>DestinationRule</code>의 <code>tcpKeepalive</code>를 설정한 client는 실패하지 않았습니다(비교 1회).</li>
-<li>평균 지연은 같은 클러스터 안 호출보다 작은 요청에서 1.2~1.4ms, 64KiB에서 약 1.5ms 길었습니다.</li>
+<li>이 경로의 VPC Lattice resource 연결과 NLB는 idle timeout 기본값이 각각 350초입니다. 기본 설정의 sidecar는 첫 시험 3회(420초 쉰 뒤 2회, 약 9분 쉰 뒤 1회)와 재실행에서 <b>idle 뒤 요청 1~2개가 timeout</b>이었습니다. 재실행에서 NLB를 900초로 올려도 같아, 원인은 NLB idle timeout이 아니었습니다. <code>DestinationRule</code>의 <code>tcpKeepalive</code>를 설정한 client는 실패하지 않았습니다.</li>
+<li>평균 지연은 같은 클러스터 안 호출보다 길었습니다. 작은 요청은 첫 시험 1.2~1.4ms, 재실행 2.3~2.6ms, 64KiB는 첫 시험 약 1.5ms, 재실행 2.6~2.8ms였습니다.</li>
 </ul></div>
 
 <nav class="toc" markdown="1">
@@ -166,6 +166,8 @@ done
 API server만 연결하고 gateway 연결은 만들지 않은 상태에서 먼저 요청했습니다. `istioctl remote-clusters`는 `synced`였습니다. cluster1의 sidecar가 받은 `httpbin` endpoint는 상대 NLB의 private IP 두 개였습니다(IP는 예시 값). 이때 NLB의 SG에는 ingress 규칙이 없었고, 뒤의 `70-gateway-endpoint.sh`는 SG 규칙 추가와 resource endpoint 생성을 함께 합니다. 규칙이 있었더라도 두 VPC 사이에 route가 없으므로 VPC 1에서 이 주소로 보낸 packet은 상대 VPC에 가지 않습니다.
 
 아래 파일은 `30-remote-secrets.sh`, `40-apps.sh`, `50-check.sh`의 출력에 따로 실행한 `nslookup`과 istiod log를 이어 붙인 것입니다. endpoint 두 줄(`10.0.3.20:15443`, `10.0.4.20:15443`)이 상대 NLB의 private IP이고, `exit code 28`은 `curl` timeout입니다.
+
+2026-12-31 재실행에서는 gateway Service를 만든 직후 istiod가 상대 NLB 이름을 해석하지 못해(`could not resolve hostname`) sidecar의 endpoint가 상대 Pod IP였습니다. 약 3분 뒤 해석에 성공하자 NLB의 private IP(이번에는 하나)로 바뀌었고 10번 모두 timeout이었습니다. `50-check.sh`의 endpoint가 NLB 주소가 아니면 몇 분 뒤 다시 실행합니다.
 
 <details class="code" data-src="measured/baseline-before-gateway-endpoints.log" markdown="1">
 <summary>출력: gateway 연결 전, 10번 모두 timeout <code>measured/baseline-before-gateway-endpoints.log</code></summary>
@@ -399,7 +401,7 @@ allow_from_sg "$SG_EP2" 15443 "$CSG2"
 
 </details>
 
-만든 뒤 Istio 설정을 바꾸거나 istiod를 재시작하지 않았습니다. 마지막 endpoint를 생성하고 약 1분 뒤 확인했을 때 cluster1 sidecar의 endpoint는 VPC 1 안의 주소 하나(`10.0.3.50:15443`)였고 10번 모두 `200`이었습니다. 전환에 걸린 최소 시간은 재지 않았습니다. resource endpoint는 Availability Zone(AZ)이 다른 subnet 두 개에 만들었지만 sidecar의 endpoint는 연결 전 2개에서 연결 후 1개가 됐습니다. 주소가 하나만 보인 이유와 AZ 장애 때의 동작은 시험하지 않았습니다.
+만든 뒤 Istio 설정을 바꾸거나 istiod를 재시작하지 않았습니다. 마지막 endpoint를 생성하고 약 1분 뒤 확인했을 때 cluster1 sidecar의 endpoint는 VPC 1 안의 주소 하나(`10.0.3.50:15443`)였고 10번 모두 `200`이었습니다. 전환에 걸린 최소 시간은 재지 않았습니다. resource endpoint는 Availability Zone(AZ)이 다른 subnet 두 개에 만들었지만 sidecar의 endpoint는 연결 전 2개에서 연결 후 1개가 됐습니다. 주소가 하나만 보인 이유와 AZ 장애 때의 동작은 시험하지 않았습니다. 재실행에서는 연결 전과 후 모두 1개였고, 연결 후 10번 모두 `200`이었습니다.
 
 <details class="code" data-src="measured/after-gateway-endpoints.log" markdown="1">
 <summary>출력: gateway 연결 후, 10번 모두 200 <code>measured/after-gateway-endpoints.log</code></summary>
@@ -748,6 +750,8 @@ cluster2의 east-west gateway를 0개로 줄였을 때(client timeout 3초)는 �
 | 없음 | v1 30, v2 27, 실패 3 | v1 37, **실패 23** | v1 34, v2 26 |
 | `outlierDetection`만 | v1 35, v2 25 | v1 36, **실패 24** | v1 26, v2 34 |
 
+2026-12-31 재실행에서는 `outlierDetection`만 둔 시험의 정상, gateway 0개, 복구가 모두 v1 60이었습니다. 이때 cluster1의 client와 `helloworld-v1`은 같은 zone의 node에, `helloworld-v2`는 다른 zone의 node에 있었습니다. `outlierDetection`을 두면 locality-aware failover가 켜져 같은 zone의 endpoint로 보내므로, 이 배치에서는 cluster2로 가는 요청이 없어 failover가 시험되지 않았습니다. 그래서 위 표와 아래 `connectTimeout` 결과는 첫 시험의 값입니다. `DestinationRule` 없는 시험은 재실행에서도 정상 30/30, gateway 0개에서 실패 24, 성공 36(모두 v1)이었습니다.
+
 첫 행 "정상"의 실패 3건은 원인을 확인하지 않았습니다. 이 실행 직전에 중간에 멈춘 앞선 실행이 gateway를 0개로 줄였다가 다시 늘렸지만(그 log는 덮어써 남아 있지 않습니다), 이것이 원인인지는 확인하지 않았습니다.
 
 <details class="code" data-src="measured/failure.log" markdown="1">
@@ -933,7 +937,7 @@ gw 1; k2 -n istio-system rollout status deploy/istio-eastwestgateway --timeout=1
 
 <h2 id="idle">7. idle connection</h2>
 
-이 경로에는 350초 idle timeout이 두 개 있습니다. VPC Lattice의 [resource 연결](https://docs.aws.amazon.com/vpc-lattice/latest/ug/quotas.html)(문서는 TCP keepalive로 늘릴 수 있다고 적음)과 [NLB TCP listener](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/update-idle-timeout.html)(기본값, 변경 가능)입니다. **어느 쪽이 연결을 닫았는지는 분리해서 시험하지 않았습니다.** 같은 클러스터 안 대조는 두 구간을 모두 거치지 않습니다. 요청 5개를 보내고 쉰 뒤 다시 5개를 보냈습니다(client timeout 15초).
+이 경로에는 350초 idle timeout이 두 개 있습니다. VPC Lattice의 [resource 연결](https://docs.aws.amazon.com/vpc-lattice/latest/ug/quotas.html)(문서는 TCP keepalive로 늘릴 수 있다고 적음)과 [NLB TCP listener](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/update-idle-timeout.html)(기본값, 변경 가능)입니다. **첫 시험에서는 어느 쪽 때문인지 나누지 못했고, 2026-12-31 재실행에서 아래와 같이 좁혔습니다.** 같은 클러스터 안 대조는 두 구간을 모두 거치지 않습니다. 요청 5개를 보내고 쉰 뒤 다시 5개를 보냈습니다(client timeout 15초).
 
 | 회차 | 쉰 시간 | 기본 설정 (cross-cluster) | `tcpKeepalive` (cross-cluster) | 같은 클러스터 안 |
 |---|---|---|---|---|
@@ -941,7 +945,58 @@ gw 1; k2 -n istio-system rollout status deploy/istio-eastwestgateway --timeout=1
 | 2 | 약 9분 | **timeout 2** | 무효 | 시험 안 함 |
 | 3 | 420초 | **timeout 1** | timeout 0 | timeout 0 |
 
-2회차의 `tcpKeepalive` 값은 `DestinationRule`을 다시 적용해 connection pool이 새로 만들어졌을 수 있어 쓰지 않습니다. 실패한 요청 뒤의 요청은 4~20ms에 `200`이었습니다. sidecar가 이미 닫힌 연결을 pool에 남겨 두고 있다가, 그 연결에 실린 요청이 응답을 받지 못한 것으로 판단합니다. Envoy의 connection 통계는 Istio 기본 설정에서 노출되지 않아 직접 확인하지 못했습니다.
+2회차의 `tcpKeepalive` 값은 `DestinationRule`을 다시 적용해 connection pool이 새로 만들어졌을 수 있어 쓰지 않습니다. 실패한 요청 뒤의 요청은 4~20ms에 `200`이었습니다. sidecar가 더 이상 packet이 전달되지 않는 연결을 pool에 남겨 두고 있다가, 그 연결에 실린 요청이 응답을 받지 못한 것으로 판단합니다. Envoy의 connection 통계는 Istio 기본 설정에서 노출되지 않아 직접 확인하지 못했습니다.
+
+**재실행: NLB idle timeout은 원인이 아니었습니다.** 두 NLB listener의 `tcp.idle_timeout.seconds`를 900으로 올리고 client Pod를 새로 만든 뒤(새 연결) 420초를 쉬었습니다. 양방향 모두 5개 중 2개가 timeout이었습니다. `tcpdump`에서 client Pod는 약 28초 동안 같은 segment를 9번 보냈고 ACK도 RST도 받지 않았습니다. 그 연결의 packet은 idle 뒤 east-west gateway Pod에 도착하지 않았습니다. 따라서 NLB timeout 없이도 실패가 생기고, 양 끝은 연결이 끊긴 것을 통지받지 못합니다. 남는 구간은 VPC Lattice의 resource endpoint와 resource gateway이고 문서의 350초 idle timeout과 맞지만, Lattice 안에서 packet이 버려지는 것을 직접 본 것은 아닙니다. 1회 시험이며, NLB 350초만으로 실패가 생기는지는 시험하지 않았습니다. 같은 재실행의 `85-idle-data-plane.sh`에서는 keepalive가 없는 client가 5개 중 2개 timeout, keepalive client와 같은 클러스터 안 대조는 5개 모두 `200`이었습니다.
+
+<details class="code" data-src="measured/rerun-idle-nlb900.log" markdown="1">
+<summary>출력: NLB 900초에서 420초 idle, client와 gateway의 packet <code>measured/rerun-idle-nlb900.log</code></summary>
+
+```text
+# 2026-12-31 rerun. tcp.idle_timeout.seconds=900 on both NLB listeners, new client Pods. IPs are example values.
+[02:16:10] warm requests
+-- cluster1 -> srv2 (NLB2)
+200 0.039196s
+200 0.030091s
+200 0.009909s
+200 0.007666s
+200 0.008085s
+-- cluster2 -> srv1 (NLB1)
+200 0.034320s
+200 0.024849s
+200 0.006649s
+200 0.006345s
+200 0.006772s
+[02:16:11] idle 420s
+[02:23:11] requests after idle
+-- cluster1 -> srv2 (NLB2)
+000 15.001551s
+000 15.001833s
+200 0.026221s
+200 0.008080s
+200 0.008273s
+-- cluster2 -> srv1 (NLB1)
+000 15.002733s
+200 0.020696s
+200 0.008424s
+000 15.002210s
+200 0.020502s
+
+# tcpdump in the cluster1 client Pod: one of the connections opened by the warm requests, after the idle
+02:23:12.534 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:12.762 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:12.982 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:13.422 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:14.292 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:16.052 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:19.492 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:26.452 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+02:23:40.532 IP 10.0.2.10.41074 > 10.0.3.10.15443: Flags [P.], seq 9349:10134, ack 14100, length 785
+
+# tcpdump in the east-west gateway Pods: packets on the connections opened by the warm requests, after the idle: 0
+```
+
+</details>
 
 1회차의 idle 뒤 요청(07:04:58)은 [8절](#eni)의 control plane elastic network interface(ENI) 교체(07:04:47~07:05:13)와 시각이 겹칩니다. data 경로는 API server의 ENI를 지나지 않아 관계가 없을 것으로 보지만 분리해 확인하지 않았습니다.
 
@@ -1161,6 +1216,8 @@ for k in k1 k2; do $k -n istio-system logs deploy/istiod --since-time="$since" |
 
 클러스터를 만들고 약 80분 뒤, 시험과 무관하게 **두 클러스터의 EKS control plane ENI가 모두 새 ENI로 바뀌었습니다**(07:04:47~07:05:13 UTC). EKS는 [upgrade나 control plane scaling 때 ENI를 다시 만듭니다](https://aws.amazon.com/blogs/containers/enable-private-access-to-the-amazon-eks-kubernetes-api-with-aws-privatelink/).
 
+2026-12-31 재실행에서도 클러스터를 만들기 시작하고 약 85분 뒤(02:04:45~02:05:03 UTC) 두 클러스터의 control plane ENI가 새 ENI로 바뀌었습니다. 이때는 API 연결을 따로 확인하지 않았습니다. 아래는 첫 시험의 관찰입니다.
+
 - resource configuration의 대상이 IP가 아니라 domain 이름이므로 설정은 바꾸지 않았습니다.
 - 교체 약 9분 뒤(07:13) VPC 2에서 cluster1 API로 보낸 연결 몇 번이 `connection refused`였습니다. 1분 안에 다시 확인하니 20번 연속 `401`(연결 성공)이었습니다.
 - 실패가 관찰된 것은 cluster2의 istiod가 cluster1 API를 보는 경로입니다. 이 방향은 직전 20분의 istiod log에 원격 watch 관련 warn/error(double-HBONE 안내 제외)가 없었고 `remote-clusters`가 `synced`였다는 것까지만 확인했습니다. warn/error는 걸러 낸 결과가 비어 있어 아래 출력에 줄이 없습니다. endpoint 전파를 다시 잰 것은 반대 방향이며, cluster1이 cluster2의 변화를 2초, 3초 만에 받았습니다.
@@ -1236,6 +1293,38 @@ resource gateway가 이전 ENI 주소로 연결한 것으로 추정하지만 확
 | | cross | 3.42~3.64 | 3.43~3.49 | 3.93~3.96 | 7.7~14.5 |
 | 50 qps, 연결 4, 64KiB | 안 | 3.16~3.18 | 3.17~3.23 | 3.88 | 5.08~5.42 |
 | | cross | 4.62~4.72 | 4.54~4.56 | 4.98~5.05 | 9.0~9.4 |
+
+2026-12-31 재실행에서는 cross 경로가 첫 시험보다 느렸습니다. 원인은 확인하지 않았습니다(두 시험 모두 AZ를 고정하지 않았습니다).
+
+| 부하 | 경로 | 평균 | p50 | p90 | p99 |
+|---|---|---|---|---|---|
+| 200 qps, 연결 8, 작은 요청 | 안 | 2.31~2.40 | 2.49~2.51 | 2.92~2.93 | 4.19~4.87 |
+| | cross | 4.73~4.92 | 4.60~4.64 | 4.97~5.25 | 6.8~10.8 |
+| 50 qps, 연결 4, 64KiB | 안 | 3.15~3.25 | 3.15~3.34 | 3.88~3.93 | 4.94~6.55 |
+| | cross | 5.86~5.97 | 5.68~5.78 | 6.33~6.63 | 8.3~8.7 |
+
+재실행의 12회 중 안 경로 1회에서 12,000개 중 1개가 `503`이었고 나머지는 모두 `200`이었습니다. `90-measure.sh`는 처음 두 번의 실행에서 exit 1이었습니다. cluster1 client의 `fortio` 결과 파일이 0 byte였고, 같은 명령을 stderr를 남겨 실행하니 시작할 때의 warmup 요청이 `i/o timeout`이었습니다. 앞선 load가 남긴 idle 연결([7절](#idle))과 맞는 증상이지만 확인하지는 않았습니다. `fortio-client`를 재시작한 뒤의 세 번째 실행은 12회를 모두 마쳤고, 위 표는 그 결과입니다. script는 고치지 않았습니다.
+
+<details class="code" data-src="measured/rerun-latency.txt" markdown="1">
+<summary>측정값: 재실행 12회의 지연 <code>measured/rerun-latency.txt</code></summary>
+
+```text
+run                  actual_qps  avg_ms  p50_ms  p75_ms  p90_ms  p99_ms  p999_ms  ret_codes
+cross-64k-1          49.9        5.86    5.68    5.90    6.33    8.42    18.00   {"200":3000}
+cross-64k-2          49.9        5.97    5.78    5.98    6.63    8.33    20.00   {"200":3000}
+cross-64k-3          49.9        5.90    5.74    5.94    6.47    8.67    16.00   {"200":3000}
+cross-qps200-1       199.9       4.73    4.60    4.83    4.97    6.83    17.00   {"200":12000}
+cross-qps200-2       199.9       4.92    4.61    4.87    5.25    10.80   33.00   {"200":12000}
+cross-qps200-3       199.9       4.76    4.64    4.86    4.99    7.06    15.75   {"200":12000}
+in-cluster-64k-1     49.9        3.17    3.29    3.67    3.90    4.94    13.00   {"200":3000}
+in-cluster-64k-2     49.9        3.25    3.34    3.71    3.93    6.55    14.00   {"200":3000}
+in-cluster-64k-3     49.9        3.15    3.15    3.61    3.88    5.88    12.00   {"200":3000}
+in-cluster-qps200-1  199.9       2.31    2.50    2.76    2.92    4.19    13.14   {"200":12000}
+in-cluster-qps200-2  199.9       2.34    2.49    2.76    2.92    4.31    26.25   {"200":12000}
+in-cluster-qps200-3  199.9       2.40    2.51    2.77    2.93    4.87    22.00   {"200":11999,"503":1}
+```
+
+</details>
 
 `fortio` histogram의 이 구간 bucket 폭은 1ms이고 percentile은 bucket 안에서 보간한 값입니다. 작은 요청의 percentile은 대부분 3~4ms bucket 하나에 걸리므로, 경로 간 차이는 평균으로 비교합니다.
 
@@ -1346,7 +1435,9 @@ sidecar의 [multicluster mesh와 multi-network는 Beta](https://istio.io/latest/
 - resource VPC endpoint의 상태값은 `Available`(대문자 A)입니다. interface endpoint의 `available`만 기다리는 script는 끝나지 않습니다.
 - cross-cluster 확인은 `remote-clusters`의 `synced`나 endpoint의 `HEALTHY`가 아니라 **실제 요청**으로 합니다.
 - failover 시험의 client timeout이 `connectTimeout`보다 짧으면 `outlierDetection`이 동작하지 않는 것처럼 보입니다.
-- idle 시간 없이 연속 요청만 보내면 idle timeout 문제가 나타나지 않습니다.
+- 짧은 연속 요청만으로는 idle timeout 문제가 드러나지 않습니다. 420초 이상 쉰 뒤의 요청을 따로 확인합니다. 부하 시험도 connection pool에 남은 idle 연결 때문에 시작에서 실패할 수 있습니다(`90-measure.sh`, 원인 미확인).
+- gateway Service를 만든 직후에는 istiod가 NLB 이름을 해석하지 못해 endpoint가 상대 Pod IP일 수 있습니다.
+- failover 시험 전에 client와 server Pod의 zone을 확인합니다. `outlierDetection`의 locality 우선 때문에 요청이 상대 클러스터로 가지 않을 수 있습니다.
 - `kind`에서 MetalLB 주소 범위는 `kind` docker network의 실제 subnet 안에서 잡아야 합니다. `/16`으로 가정해 범위를 잡았더니 subnet 밖이 되어 모든 요청이 timeout이었습니다.
 - 정리할 때 `delete-resource-configuration`이 `ThrottlingException`으로, `eks delete-cluster`가 "update in progress"로 거부됐습니다. 삭제 호출은 재시도해야 합니다.
 - 클러스터를 지운 뒤에도 EKS cluster security group(`eks-cluster-sg-*`)이 남았습니다. endpoint SG의 rule이 이 SG를 참조하고 있었기 때문으로 판단합니다. rule을 먼저 지우고 직접 삭제해야 했습니다.
@@ -1354,13 +1445,14 @@ sidecar의 [multicluster mesh와 multi-network는 Beta](https://istio.io/latest/
 
 <h2 id="scope">12. 미검증 항목과 정리</h2>
 
-측정 조건은 같은 리전, 같은 account, 클러스터 2개, 2026-12-30 하루의 몇 시간입니다. 다음은 확인하지 않았습니다.
+측정 조건은 같은 리전, 같은 account, 클러스터 2개, 2026-12-30의 몇 시간과 2026-12-31 재실행 약 3시간입니다. 다음은 확인하지 않았습니다.
 
 - 리전 간, account 간 구성, 클러스터 3개 이상
 - ambient, IPv6, TGW, PrivateLink endpoint service 방식
 - headless Service와 StatefulSet
 - resource gateway의 domain 재조회 주기와 ENI 교체 시 중단 시간
-- idle 뒤 실패를 만든 timeout이 VPC Lattice와 NLB 중 어느 쪽인지
+- idle 뒤 packet이 VPC Lattice 안에서 버려지는지의 직접 확인, NLB 350초 timeout만으로 실패가 생기는지
+- `90-measure.sh`가 두 번 실패한 원인
 - 장시간(하루 이상) 운영, 대역폭 한계
 - resource endpoint 요금의 AZ별 과금 여부
 - `outlierDetection` 없이 `connectTimeout`만 둔 failover, `outlierDetection`만 둔 시험에서 15.0초 실패 1건의 원인
@@ -1371,7 +1463,7 @@ sidecar의 [multicluster mesh와 multi-network는 Beta](https://istio.io/latest/
 
 삭제 script는 삭제 호출을 재시도하고, `NotFound` 계열 오류만 삭제 완료로 봅니다. IAM과 EKS 자원은 state에 "이 lab이 만들었다"는 표시가 있는 것만 지우므로, 이름이 같은 다른 lab의 것은 남습니다. NAT gateway, EIP, resource endpoint, SG, subnet, route table은 state 파일의 ID를 지우고, IAM 표시가 있을 때만 tag와 정확한 이름으로 찾은 것도 지웁니다. `98-verify-gone.sh`의 모든 줄이 비어야 state 파일을 치웁니다. preflight는 같은 이름의 자원이 이미 있으면 exit 1로 끝납니다. 만드는 script는 state에 ID가 있으면 멈추므로, 중간에 실패하면 `99-teardown.sh`를 먼저 실행합니다.
 
-**이 글의 생성, 삭제 script는 시험 뒤에 고친 것입니다.** 고친 부분은 mock `aws` CLI test로 확인했고, preflight와 조회 명령만 실제 account에서 읽기 전용으로 실행했습니다. 고친 최종본으로 새 환경을 만들고 지우는 과정은 실행하지 않았습니다.
+**생성, 삭제 script는 첫 시험 뒤에 고쳤고, 고친 script(commit `7b8cea3`)를 2026-12-31에 새 clone에서 수정 없이 처음부터 끝까지 실행했습니다.** 생성, 생성 재실행(모든 생성 단계가 중단됐고 자원이 늘지 않음), gateway 연결 전과 후의 10회 요청(전부 timeout, 전부 `200`), `60`~`90` 시험, 삭제, 빈 state에서의 삭제 재실행(지운 것 없음)입니다. 삭제는 `98-verify-gone.sh`의 모든 줄이 비는 것까지 확인했습니다. `90-measure.sh`는 두 번 실패한 뒤 세 번째에 성공했습니다([9절](#cost)). `variants.sh`의 `kind` 재현은 다시 실행하지 않았습니다. 중간에 실패한 상태에서의 삭제처럼 정상 경로가 아닌 분기는 mock `aws` CLI test로만 확인했습니다.
 
 <details class="code" data-src="scripts/99-teardown.sh" markdown="1">
 <summary>script: 시험 자원 삭제 <code>scripts/99-teardown.sh</code></summary>
