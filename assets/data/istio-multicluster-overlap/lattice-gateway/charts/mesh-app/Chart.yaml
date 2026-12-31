@@ -1,0 +1,5 @@
+apiVersion: v2
+name: mesh-app
+description: 앱 배포 (Argo Rollouts canary, Istio 라우팅, 접근 제어)
+type: application
+version: 0.1.0

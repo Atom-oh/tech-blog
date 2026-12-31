@@ -1,0 +1,43 @@
+name: ""                             # 필수
+trustDomain: ""                      # 필수. 앱이 있는 cluster의 trust domain
+
+image: { repository: "", tag: "", digest: "", pullPolicy: IfNotPresent }   # digest가 tag보다 우선
+command: []
+args: []
+env: []
+containerPort: 8080
+servicePort: 8080
+resources:
+  requests: { cpu: 100m, memory: 128Mi }
+  limits: { memory: 256Mi }
+podSecurityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: [ALL] } }
+probes:
+  readiness: { path: /readyz, failureThreshold: 3 }
+  liveness: { path: /healthz, failureThreshold: 3 }
+
+replicas: 2                          # autoscaling.enabled=true이면 쓰지 않는다
+autoscaling: { enabled: false, min: 2, max: 10, targetCPU: 70 }
+
+# 다른 cluster에 공개
+exposed: false
+meshGateway: { name: mesh-gateway, namespace: mesh-system }
+allowFrom: []                        # 다른 cluster의 호출자. gateway에서 검사
+#  - c01.mesh.example/ns/order-ns/sa/order
+localAllowFrom: []                   # 같은 cluster의 호출자. 앱 sidecar에서 검사
+
+canary:
+  steps:
+    - { weight: 10, pause: 5m }      # pause를 비우면 수동 승인
+    - { weight: 30, pause: 10m }
+    - { weight: 50, pause: 10m }
+  analysis:
+    enabled: true
+    prometheus: http://prometheus.istio-system.svc.cluster.local:9090
+    interval: 30s
+    initialDelay: 60s
+    failureLimit: 2                  # 3번째 실패에서 abort
+    inconclusiveLimit: 5             # 요청이 적어 판정하지 못한 횟수. 넘으면 일시 정지
+    minRequests: 20                  # 최근 2분의 최소 요청 수
+    successRate: 0.99
+    p99Ms: 500

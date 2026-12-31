@@ -1,0 +1,24 @@
+# order의 신원으로 shop을 계속 호출하고 버전과 상태 코드를 기록한다
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: loadgen, namespace: order-ns }
+spec:
+  selector: { matchLabels: { app: loadgen } }
+  template:
+    metadata:
+      labels: { app: loadgen, sidecar.istio.io/inject: "true" }
+      annotations: { proxy.istio.io/config: '{"holdApplicationUntilProxyStarts":true}' }
+    spec:
+      serviceAccountName: order
+      containers:
+        - name: app
+          image: ghcr.io/stefanprodan/podinfo:6.7.1
+          command: [sh, -c]
+          args:
+            - |
+              while true; do
+                r=$(curl -s -m 5 -w '\nHTTP %{http_code}' http://shop.shop-ns:8080/)
+                echo "$(echo "$r" | sed -n 's/.*"message": *"\([^"]*\)".*/\1/p') $(echo "$r" | tail -1)"
+                sleep 0.1
+              done
+          resources: { requests: { cpu: 50m, memory: 32Mi } }

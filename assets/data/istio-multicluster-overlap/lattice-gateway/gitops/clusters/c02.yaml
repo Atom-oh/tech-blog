@@ -1,0 +1,7 @@
+# 호출을 받는 cluster
+clusterName: c02
+trustDomain: c02.mesh.example
+ring: "1"
+gateway:
+  enabled: true
+  replicas: { min: 2, max: 4 }       # 샘플용. 운영은 3 이상

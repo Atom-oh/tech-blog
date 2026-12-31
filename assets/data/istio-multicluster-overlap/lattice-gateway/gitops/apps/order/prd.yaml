@@ -1,0 +1,19 @@
+name: order
+namespace: order-ns
+cluster: c01
+trustDomain: c01.mesh.example
+image: { repository: ghcr.io/stefanprodan/podinfo, tag: 6.7.1 }   # 운영은 digest를 쓴다
+command: [./podinfo]
+args:
+  - --port=8080
+  - --ui-message=order-v1
+  - --backend-url=http://shop.shop-ns:8080/echo
+  - --backend-url=http://member.member-ns:8080/echo
+podSecurityContext: { runAsNonRoot: true, runAsUser: 100, seccompProfile: { type: RuntimeDefault } }
+exposed: false
+canary:
+  steps:                             # 샘플용으로 짧게
+    - { weight: 10, pause: 2m }
+    - { weight: 30, pause: 2m }
+    - { weight: 50, pause: 2m }
+  analysis: { interval: 20s, p99Ms: 1000 }

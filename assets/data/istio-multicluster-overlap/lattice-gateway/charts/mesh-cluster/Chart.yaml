@@ -1,0 +1,5 @@
+apiVersion: v2
+name: mesh-cluster
+description: Cluster 간 연결 (Istio L7 gateway, VPC Lattice, link, import)
+type: application
+version: 0.1.0

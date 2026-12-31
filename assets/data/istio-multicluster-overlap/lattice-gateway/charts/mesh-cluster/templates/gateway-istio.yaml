@@ -1,0 +1,23 @@
+{{- if .Values.gateway.enabled }}
+{{- $n := .Values.gateway.name }}
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  selector: { istio: {{ $n }} }
+  servers:
+    - port: { number: 8080, name: https-mesh, protocol: HTTPS }
+      tls: { mode: ISTIO_MUTUAL }
+      hosts: ["*"]
+---
+# rule이 없는 ALLOW 정책 = 기본 차단. 서비스별 허용은 mesh-app이 추가한다.
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: {{ $n }}-default-deny
+  namespace: {{ .Release.Namespace }}
+spec:
+  selector: { matchLabels: { istio: {{ $n }} } }
+{{- end }}

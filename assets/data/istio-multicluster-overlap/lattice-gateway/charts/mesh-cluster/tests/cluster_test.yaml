@@ -1,0 +1,35 @@
+suite: mesh-cluster
+release: { name: mesh-cluster, namespace: mesh-system }
+tests:
+  - it: SNI가 서버의 TLSRoute hostname 규칙과 같다
+    values: [../../../gitops/clusters/c01.yaml]
+    template: templates/links.yaml
+    documentIndex: 1
+    asserts:
+      - equal: { path: spec.trafficPolicy.tls.sni, value: gw.c02.mesh.example.internal }
+      - equal: { path: "spec.trafficPolicy.tls.subjectAltNames[0]", value: spiffe://c02.mesh.example/ns/mesh-system/sa/mesh-gateway }
+  - it: 서버 TLSRoute는 gateway로 보낸다
+    values: [../../../gitops/clusters/c02.yaml]
+    template: templates/gateway-lattice.yaml
+    documentIndex: 1
+    asserts:
+      - equal: { path: spec.hostnames, value: [gw.c02.mesh.example.internal] }
+      - equal: { path: "spec.rules[0].backendRefs[0].name", value: mesh-gateway }
+  - it: 주소를 지정하면 DNS 이름 대신 쓴다
+    values: [../../../gitops/clusters/c01.yaml]
+    set: { linkAddresses: { c02: abc.example.on.aws } }
+    template: templates/links.yaml
+    documentIndex: 0
+    asserts:
+      - equal: { path: "spec.endpoints[0].address", value: abc.example.on.aws }
+  - it: 호출 전용 cluster에는 gateway를 만들지 않는다
+    values: [../../../gitops/clusters/c01.yaml]
+    templates: [templates/gateway-workload.yaml, templates/gateway-istio.yaml, templates/gateway-lattice.yaml]
+    asserts: [{ hasDocuments: { count: 0 } }]
+  - it: links에 없는 cluster의 import는 실패한다
+    set:
+      clusterName: c01
+      trustDomain: c01.mesh.example
+      imports: [{ name: shop, namespace: shop-ns, cluster: c09, port: 8080 }]
+    template: templates/imports.yaml
+    asserts: [{ failedTemplate: { errorPattern: "links에 없습니다" } }]

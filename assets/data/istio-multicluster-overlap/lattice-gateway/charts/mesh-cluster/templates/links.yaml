@@ -1,0 +1,33 @@
+{{- range $l := .Values.links }}
+{{- if eq $l.name $.Values.clusterName }}{{ fail (printf "links에 자기 자신(%s)을 넣을 수 없습니다" $l.name) }}{{ end }}
+{{- $sni := printf "gw.%s.%s" $l.name $.Values.meshDomain }}
+---
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: gw-{{ $l.name }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  hosts: [gw-{{ $l.name }}.lattice.internal]     # mesh 안에서만 쓰는 이름. DNS에 없다
+  location: MESH_INTERNAL
+  resolution: DNS
+  ports: [{ number: 8080, name: http, protocol: HTTP, targetPort: 443 }]
+  endpoints: [{ address: {{ get $.Values.linkAddresses $l.name | default $sni }} }]
+---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: gw-{{ $l.name }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  host: gw-{{ $l.name }}.lattice.internal
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+      sni: {{ $sni }}                # 서버 cluster의 TLSRoute hostname과 같다
+      subjectAltNames:
+        - spiffe://{{ $l.trustDomain }}/ns/{{ $.Release.Namespace }}/sa/{{ $.Values.gateway.name }}
+    connectionPool:
+      tcp: { maxConnectionDuration: {{ $.Values.connectionPool.maxConnectionDuration }} }
+      http: { idleTimeout: {{ $.Values.connectionPool.idleTimeout }} }
+{{- end }}

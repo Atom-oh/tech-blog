@@ -1,0 +1,10 @@
+# order와 같은 namespace지만 ServiceAccount가 달라 거부돼야 한다
+apiVersion: v1
+kind: Pod
+metadata:
+  name: intruder
+  namespace: order-ns
+  labels: { app: intruder, sidecar.istio.io/inject: "true" }
+spec:
+  containers:
+    - { name: app, image: "ghcr.io/stefanprodan/podinfo:6.7.1" }

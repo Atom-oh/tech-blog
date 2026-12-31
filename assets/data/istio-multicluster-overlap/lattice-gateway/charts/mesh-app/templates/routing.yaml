@@ -1,0 +1,32 @@
+{{- $n := .Values.name }}
+{{- $host := include "mesh-app.host" . }}
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  hosts: [{{ $host }}]
+  gateways:
+    - mesh
+    {{- if .Values.exposed }}
+    - {{ .Values.meshGateway.namespace }}/{{ .Values.meshGateway.name }}
+    {{- end }}
+  http:
+    - name: primary                  # Rollout이 이 route의 weight를 바꾼다
+      route:
+        - destination: { host: {{ $host }}, subset: stable }
+          weight: 100
+        - destination: { host: {{ $host }}, subset: canary }
+          weight: 0
+---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  host: {{ $host }}
+  subsets:                           # Rollout이 rollouts-pod-template-hash label을 추가한다
+    - { name: stable, labels: { app: {{ $n }} } }
+    - { name: canary, labels: { app: {{ $n }} } }

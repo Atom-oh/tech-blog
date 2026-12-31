@@ -1,0 +1,32 @@
+# GitOps 저장소의 PR 검사
+name: validate
+on:
+  pull_request:
+  push: { branches: [main] }
+permissions: { contents: read }
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - run: pip install pyyaml
+      - name: Cluster 사이의 일관성
+        run: python3 tools/lint.py
+      - name: Chart 테스트
+        run: |
+          helm plugin install https://github.com/helm-unittest/helm-unittest --version v0.7.0
+          helm unittest charts/mesh-cluster charts/mesh-app
+      - name: 렌더링
+        run: |
+          mkdir -p out
+          for f in gitops/clusters/*.yaml; do c=$(basename "$f" .yaml)
+            helm template mesh-cluster charts/mesh-cluster -n mesh-system -f "$f" > "out/$c-cluster.yaml"; done
+          for f in gitops/apps/*/prd.yaml; do a=$(basename "$(dirname "$f")")
+            helm template "$a" charts/mesh-app -n "$a-ns" -f "$f" > "out/$a.yaml"; done
+      - name: Istio 분석
+        run: |
+          curl -fsSL https://github.com/istio/istio/releases/download/1.32.2/istioctl-1.32.2-linux-amd64.tar.gz | tar xz
+          ./istioctl analyze --use-kube=false --failure-threshold Error out/c02-cluster.yaml out/shop.yaml
+          ./istioctl analyze --use-kube=false --failure-threshold Error out/c03-cluster.yaml out/member.yaml
+          ./istioctl analyze --use-kube=false --failure-threshold Error out/c01-cluster.yaml out/order.yaml

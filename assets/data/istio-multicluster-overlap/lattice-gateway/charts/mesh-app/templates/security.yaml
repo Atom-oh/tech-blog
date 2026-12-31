@@ -1,0 +1,43 @@
+{{- $n := .Values.name }}
+{{- $host := include "mesh-app.host" . }}
+{{- $gw := .Values.meshGateway }}
+{{- $local := .Values.localAllowFrom }}
+{{- if .Values.exposed }}
+{{- $local = prepend $local (printf "%s/ns/%s/sa/%s" .Values.trustDomain $gw.namespace $gw.name) }}
+{{- end }}
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  selector: { matchLabels: { app: {{ $n }} } }
+  mtls: { mode: STRICT }
+---
+# 앱은 mesh-gateway와 localAllowFrom만 받는다. 둘 다 없으면 모두 차단한다.
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: {{ $n }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  selector: { matchLabels: { app: {{ $n }} } }
+  {{- with $local }}
+  rules:
+    - from: [{ source: { principals: {{ toJson . }} } }]
+  {{- end }}
+{{- if and .Values.allowFrom (not .Values.exposed) }}{{ fail "allowFrom은 exposed=true일 때만 쓸 수 있습니다" }}{{ end }}
+{{- if and .Values.exposed .Values.allowFrom }}
+---
+# 다른 cluster의 원래 호출자는 gateway에서만 보이므로 여기서 Host와 함께 검사한다.
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: {{ .Release.Namespace }}-{{ $n }}
+  namespace: {{ $gw.namespace }}
+spec:
+  selector: { matchLabels: { istio: {{ $gw.name }} } }
+  rules:
+    - from: [{ source: { principals: {{ toJson .Values.allowFrom }} } }]
+      to: [{ operation: { hosts: ["{{ $host }}", "{{ $host }}:*"] } }]
+{{- end }}
