@@ -1424,17 +1424,17 @@ done
 | PrivateLink endpoint service | NLB 기반 구성이 표준일 때 | gateway 이름을 Route 53 private hosted zone으로 바꿔야 하고, API용 NLB는 ENI 교체에 맞춘 target 갱신 자동화 필요 | 약 $142 (2 AZ) |
 | TGW + private NAT | 이미 TGW가 중심일 때 | 겹치지 않는 secondary CIDR, route 설계 | 약 $221 + 데이터 |
 | VPC Lattice HTTP/HTTPS service로 서비스만 공개 | mesh identity가 필요 없을 때 | Lattice가 HTTP를 처리하고 HTTPS는 TLS를 종료하므로 Istio mTLS identity가 이어지지 않음 | 별도 |
-| VPC Lattice TLS passthrough service와 cluster마다 Istio L7 gateway | cluster가 많고 gateway에서 TLS를 끝내도 될 때 | 원래 호출자의 identity는 gateway까지, 자동 failover 없음, 연결 최대 10분 | 별도 |
+| VPC Lattice TLS passthrough service와 클러스터마다 Istio L7 gateway | 클러스터가 많고 gateway에서 TLS를 끝내도 될 때 | 원래 호출자의 identity는 gateway까지, 자동 failover 없음, 연결 최대 10분 | 별도 |
 | IPv6 클러스터 | 새로 만들 수 있을 때 | 클러스터 재생성 | 검토 부족 |
 
 custom networking과 prefix delegation은 IP 부족 대책이며 겹치는 VPC 사이의 연결 수단이 아닙니다. ambient multicluster는 data plane 선택이므로 위 연결 방안 중 하나가 여전히 필요합니다. 클러스터가 3개 이상이면 endpoint 수가 방향 수에 비례해 늘어나므로 service network 방식과 다시 비교해야 합니다. 장기적으로는 IPAM으로 중복을 만들지 않는 편이 낫습니다.
 
-service network 방식의 한 가지는 [Lattice TLS passthrough](https://docs.aws.amazon.com/vpc-lattice/latest/ug/tls-listeners.html)를 쓰는 설계입니다. 요청을 받는 cluster마다 Istio L7 gateway 하나를 Lattice service로 등록하고, Lattice는 SNI로 cluster를 고릅니다. 호출 cluster의 sidecar는 `ServiceEntry`와 [`DestinationRule`](https://istio.io/latest/docs/reference/config/networking/destination-rule/)(`ISTIO_MUTUAL`, `subjectAltNames`에 상대 gateway의 SPIFFE ID)로 연결합니다. gateway는 [`ISTIO_MUTUAL`](https://istio.io/latest/docs/reference/config/networking/gateway/)로 mTLS를 받아 HTTP `Host`로 서비스를 고르고, 호출자 principal을 `AuthorizationPolicy`로 검사합니다. Lattice에 등록하는 대상은 서비스 수가 아니라 cluster 수만큼 늘어납니다. remote secret을 쓰지 않고 cluster마다 별도 mesh(공통 root CA, cluster별 trust domain)를 두므로, 이 글의 multi-primary 구성과 다릅니다.
+service network 방식의 한 가지는 [Lattice TLS passthrough](https://docs.aws.amazon.com/vpc-lattice/latest/ug/tls-listeners.html)를 쓰는 설계입니다. 요청을 받는 클러스터마다 Istio L7 gateway 하나를 Lattice service로 등록하고, Lattice는 SNI로 클러스터를 고릅니다. 호출 클러스터의 sidecar는 `ServiceEntry`와 [`DestinationRule`](https://istio.io/latest/docs/reference/config/networking/destination-rule/)(`ISTIO_MUTUAL`, `subjectAltNames`에 상대 gateway의 SPIFFE ID)로 연결합니다. gateway는 [`ISTIO_MUTUAL`](https://istio.io/latest/docs/reference/config/networking/gateway/)로 mTLS를 받아 HTTP `Host`로 서비스를 고르고, 호출자 principal을 `AuthorizationPolicy`로 검사합니다. Lattice에 등록하는 대상은 서비스 수가 아니라 클러스터 수만큼 늘어납니다. remote secret을 쓰지 않고 클러스터마다 별도 mesh(공통 root CA, 클러스터별 trust domain)를 두므로, 이 글의 multi-primary 구성과 다릅니다.
 
 이 설계는 별도 샘플로 chart test, manifest schema 검사, `istioctl analyze` 1.32.2까지만 확인했고 **EKS와 Lattice에서 실행하지 않았습니다.** Lattice service는 [link-local 주소를 써서 겹치는 IPv4 대역에도 쓸 수 있다](https://aws.amazon.com/blogs/networking-and-content-delivery/build-secure-multi-account-multi-vpc-connectivity-for-your-applications-with-amazon-vpc-lattice/)고 AWS는 설명하지만, 이 설계를 CIDR이 겹치는 환경에서 시험하지는 않았습니다. 한계는 다음과 같습니다.
 
 - 호출자의 TLS는 gateway에서 끝나고 gateway에서 app까지는 새 mTLS입니다. app의 sidecar가 보는 identity는 gateway이므로 원래 호출자는 gateway에서 검사해야 합니다.
-- cluster 사이의 자동 failover가 없습니다.
+- 클러스터 사이의 자동 failover가 없습니다.
 - VPC association으로는 VPC 하나를 service network 하나에만 연결할 수 있습니다. 더 연결하려면 service network 유형의 VPC endpoint를 씁니다.
 - TLS listener의 auth policy는 anonymous principal만 지원합니다.
 - Lattice **service** 연결은 [최대 10분이고 idle timeout 기본값은 60초(60~600초)](https://docs.aws.amazon.com/vpc-lattice/latest/ug/quotas.html)입니다. [7절](#idle)의 350초는 Lattice **resource** 연결의 값이며 resource에는 최대 연결 시간이 없습니다. 위 설계는 sidecar의 `maxConnectionDuration`을 540초, `idleTimeout`을 50초로 둡니다. 10분을 넘는 streaming에는 맞지 않습니다.
