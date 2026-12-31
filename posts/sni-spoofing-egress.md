@@ -1,6 +1,7 @@
 ---
 title: "SNI를 속인 나가는 연결의 차단과 오탐"
 date: 2026-12-27
+updated: 2026-12-31
 order: 14
 description: "허용 목록이 TLS의 이름(SNI)만 보면 다른 서버로 가는 연결도 통과합니다. AWS Network Firewall의 Resolved IP Validation이 무엇을 막고, 어떤 정상 연결을 끊고, 무엇을 놓치는지 서울 리전에서 쟀습니다."
 tags: security, aws, network, network-firewall, reinvent
@@ -79,6 +80,8 @@ curl: (60) SSL: no alternative certificate subject name matches target hostname 
 | SNI + 정책 검증 | REJECT | 위와 같음 |
 | SNI + 조회 이름 | REJECT | SNI가 목록에 있고, 목적지가 **그 이름으로 조회된 IP**면 통과 |
 | 조회 이름만 | REJECT | SNI는 보지 않고, 목적지가 허용한 이름으로 조회된 IP면 통과 |
+
+정책의 IP 검증이 "끔"인 조건은 그 출발 IP를 `SourceIPRanges`에서 빼서 만들었습니다.
 
 목적지는 누구나 접속해도 되는 시험용 사이트입니다. TLS 악수까지만 하고 끊었고, 이름을 속인 연결로는 데이터를 보내지 않았습니다. 서버의 인증서를 받으면 "통과"로 셌습니다. 방화벽이 끊으면 RST가 돌아옵니다. 조건과 예상은 [측정 전에 고정했습니다](/assets/data/sni-spoofing-egress/plan.md).
 
@@ -327,7 +330,7 @@ find fwlogs -path '*flow*' -name '*.gz' -exec zcat {} + \
 고칠 수 없는 정상 연결이 있으면 검증할 범위를 조정합니다. 두 항목은 뜻이 반대입니다.
 
 - `BypassDestinationValidationIPRanges`: 검증에서 **뺄 목적지**. IP로 직접 접속해야 하는 곳만 적습니다. 많이 적을수록 틈도 커집니다.
-- `SourceIPRanges`: **검증할 출발지**. 적으면 그 대역만 검증하고 나머지 출발지는 검증하지 않습니다. 항목을 **적지 않으면** 방화벽의 VPC와 방화벽에 추가로 붙인 VPC의 대역만 검증합니다. Transit Gateway로 다른 VPC의 연결까지 받는 중앙 방화벽이라면 방화벽 VPC의 대역까지 함께 직접 적어야 합니다. **빈 목록 `[]`은 [아무것도 검증하지 않습니다](https://docs.aws.amazon.com/network-firewall/latest/APIReference/API_Route53ResolvedIPValidation.html)**
+- `SourceIPRanges`: **검증할 출발지**. 적으면 그 대역만 검증하고 나머지 출발지는 검증하지 않습니다. 항목을 **적지 않으면** 방화벽의 VPC와 방화벽에 추가로 붙인 VPC의 대역만 검증합니다. Transit Gateway로 다른 VPC의 연결을 받는 중앙 구성에서는 클라이언트 대역을 직접 적어야 합니다. Transit Gateway에 직접 붙인 방화벽은 자체 VPC가 없어 생략 시 기본값이 `10.0.0.0/16`이므로 [클라이언트 대역을 모두 적습니다](https://docs.aws.amazon.com/network-firewall/latest/developerguide/route53-resolved-ip-validation-policy-setting.html). **빈 목록 `[]`은 [아무것도 검증하지 않습니다](https://docs.aws.amazon.com/network-firewall/latest/APIReference/API_Route53ResolvedIPValidation.html)**
 
 두 항목은 `set_validation`의 둘째 인자로 넣습니다. 이미 REJECT로 켰다면 첫 인자도 REJECT로 적으세요.
 
@@ -443,7 +446,7 @@ Resolved IP Validation은 AWS 발표자가 소개했습니다. IP가 조회됐�
 |---|---|
 | 직접 잰 것 | 위조와 정상 연결의 결과(경우마다 10~30번), 켜기 전 조회 15개, 다른 리졸버 50번, 다른 가용 영역, CNAME, ECH(각 10번, 조회 상태를 바꿔 3회), 조회 직후 연결(S3 200번, 조회된 적 없는 IP 200개), 3시간 동안의 재연결, 7장의 명령 |
 | 로그와 대조 | 대조한 연결 7,926건 중 7,886건을 방화벽 로그에서 찾았고 판정이 모두 맞았습니다. 나머지 40건은 ECH 도구가 출발 포트를 남기지 않아 대조하지 못했습니다 |
-| 문서로만 확인한 것 | 조회 기록을 여러 VPC가 함께 쓴다는 것, Transit Gateway 연결 방식, 24시간 관찰, 지원하지 않는 가용 영역의 동작, 기록이 만료된 뒤의 동작, 검증 범위 두 항목이 실제 연결에 미치는 효과(설정이 저장되는 것만 확인) |
+| 문서로만 확인한 것 | 조회 기록을 여러 VPC가 함께 쓴다는 것, Transit Gateway 연결 방식, 24시간 관찰, 지원하지 않는 가용 영역의 동작, 기록이 만료된 뒤의 동작, `BypassDestinationValidationIPRanges`가 실제 연결에 미치는 효과(설정이 저장되는 것만 확인), `SourceIPRanges`를 빈 목록이나 대역(CIDR)으로 적었을 때의 동작 |
 | 추정한 것 | flow 로그가 늦은 까닭(연결의 유휴 시간과 전달 지연), 설정을 바꾼 직후 어긋난 까닭(여러 장비에 차례로 반영), 비용 |
 | 확인하지 못한 것 | 조회 기록이 사라지는 때와 `CONTINUE`가 아닌 설정, 엔진이 다시 시작될 때의 기존 연결, DoH, 운영 트래픽의 오탐 비율, 중앙 집중 구성, IPv6와 QUIC, Next Generation 정책, 다른 리전, 실제 악성 코드 |
 
