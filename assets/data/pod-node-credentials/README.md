@@ -64,4 +64,4 @@ python3 summarize.py $WORKDIR/raw > summary.json && python3 render.py summary.js
 | `measured/whoami.txt` | 시험 파드에서 부른 `GetCallerIdentity`의 출력. 파드가 노드 역할로 보인다 |
 | `measured/survey-templates.txt` | 노드 그룹을 만든 방법별 AMI 종류와 버전, 시작 템플릿의 메타데이터 설정 |
 | `measured/teardown.txt` | 자원을 지우고 확인한 출력 |
-| `measured/summary.json` | 본문과 그림이 쓰는 집계 |
+| `measured/summary.json` | 본문과 그림이 쓰는 집계. `held.last_ok_by_client`의 `s3 new` 40초·62초는 새 자격 증명으로 바뀌어 기록이 멈춘 관찰이며, 그때 끊겼다는 뜻이 아니다 |

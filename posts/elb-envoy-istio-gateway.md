@@ -1,7 +1,7 @@
 ---
 title: "ELB for Envoy가 Istio Ingress Gateway를 대체할 수 있을까?"
 date: 2026-11-26
-updated: 2026-12-27
+updated: 2026-12-31
 description: "온프레미스 Pod 50개와 EKS 10~300개의 분배를 예로 들어, Gateway API로 Istio 인입 정책을 옮기고 Blue/Green 클러스터 사이에 요청을 단계적으로 이전하는 방법을 실측값과 함께 살펴봅니다."
 tags: envoy, istio, elb, eks, gateway-api, reinvent
 ---
@@ -281,7 +281,7 @@ transport_socket:
 | 가중치 **60:30:10**, 120건 | **70** | **35** | **15** |
 | 가중치 **10:30:60**, 120건 | **10** | **33** | **77** |
 
-표의 값은 **각 앱이 받은 요청을 되돌려 준 응답**입니다. 클라이언트가 `x-order-hop: seed`와 `x-order-source: original`을 보내면 앱에는 `seed,ingress`와 `public-api`가 도착합니다. 가중치는 요청마다 적용되는 선택 비율이라 60:30:10을 120건에 적용해도 정확히 72:36:12가 되지는 않습니다. 점검 경로 `/matrix/maintenance`는 백엔드를 부르지 않고 Envoy가 직접 `503 orders under maintenance`를 반환합니다. [세 백엔드의 요청별 원자료](/assets/data/elb-envoy-tokyo/backend-matrix.json) · [검증 스크립트](/assets/data/elb-envoy-tokyo/probe.py)
+표의 값은 **각 앱이 받은 요청을 되돌려 준 응답**입니다. 검증 스크립트는 이 두 헤더를 보내지 않았고, Envoy 라우트가 먼저 `x-order-hop: seed`와 `x-order-source: original`을 넣었습니다. 비교용 라우트에서는 앱에 이 값이 그대로 도착했고, `add`와 `set`을 적용한 변경 라우트에서는 `seed,ingress`와 `public-api`가 도착했습니다. 가중치는 요청마다 적용되는 선택 비율이라 60:30:10을 120건에 적용해도 정확히 72:36:12가 되지는 않습니다. 점검 경로 `/matrix/maintenance`는 백엔드를 부르지 않고 Envoy가 직접 `503 orders under maintenance`를 반환합니다. [세 백엔드의 요청별 원자료](/assets/data/elb-envoy-tokyo/backend-matrix.json) · [검증 스크립트](/assets/data/elb-envoy-tokyo/probe.py)
 
 **429에 표식을 달면 어느 계층이 거부했는지 바로 알 수 있습니다.** 예제의 인입 로컬 제한(경로별 토큰 2개)은 429에 `x-lab-limit: local`을 붙입니다. 글로벌 제한은 세 목적지가 RLS 카운터 하나(한도 3)를 함께 쓰므로, 목적지가 달라도 세 건이 통과한 뒤에는 모두 `OVER_LIMIT`과 429가 됩니다. 거부된 요청은 백엔드에 도달하지 않습니다. Pod별 한도는 인입이 아니라 [Pod 인바운드](#pod-limit)에서 집행합니다.
 
