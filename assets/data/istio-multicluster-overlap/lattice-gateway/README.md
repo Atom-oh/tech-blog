@@ -22,9 +22,9 @@ c01 order → sidecar ─mTLS→ VPC Lattice ─(SNI: gw.c02…)→ c02 mesh-gat
 | 생성 직후 점검 | public endpoint 없음, public IP 없음, world ingress 없음, load balancer 없음, VPC 수 변화 없음 |
 | 삭제 | `99-cleanup.sh` 뒤 `98-verify-gone.sh`의 모든 항목이 `none`. 빈 state에서 다시 실행하면 아무것도 지우지 않음 |
 
-Chart 테스트 10개(helm-unittest)는 실행 전에 local에서 통과했다. `tools/lint.py`의 검사는 `05` 단계에서 통과했다.
+Chart 테스트 10개(helm-unittest)는 local에서 통과했다. `tools/lint.py`의 검사는 `05` 단계에서 통과했다.
 
-`2c33e33`에는 첫 실행 뒤에 고친 내용(삭제 대상의 account와 region 확인, 환경 변수 차단, preflight 검사 추가, root CA 위치 등)이 들어 있다. 다른 account가 공유한 Lattice service를 건너뛰는 분기와 다른 `PREFIX`의 자원을 세지 않는 분기는 해당 자원이 없어 `tests/test_istio_lattice_scripts.py`의 mock `aws` CLI로만 확인했다.
+`2c33e33`에는 첫 실행 뒤에 고친 내용(삭제 대상의 account와 region 확인, 환경 변수 차단, preflight 검사 추가, root CA 위치 등)이 들어 있다. account, region 확인이 거부하는 경우, 환경 변수 차단, 다른 account가 공유한 Lattice service를 건너뛰는 분기, 다른 `PREFIX`의 자원을 세지 않는 분기는 `tests/test_istio_lattice_scripts.py`의 mock `aws` CLI로만 확인했다.
 
 **확인하지 않음:** Argo CD, GitHub Actions(`ci/`, `.github/`), `07-canary.sh reset`, 10분 연결 제한과 idle timeout의 동작, gateway나 cluster 장애, 리전이나 account가 다른 구성, 부하와 지연.
 
