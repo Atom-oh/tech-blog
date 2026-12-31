@@ -45,6 +45,8 @@ cd scripts
 ./99-teardown.sh           # 마지막에 98-verify-gone.sh 실행. 모든 줄이 비어야 state 파일을 치움
 ```
 
+state에는 만든 account, region, prefix(`LAB_*`)도 기록합니다. 만드는 script와 `99-teardown.sh`, `98-verify-gone.sh`는 현재 값이 다르면 아무것도 바꾸지 않고 멈춥니다. `LAB_*`가 없는 이전 state는 세 줄을 직접 넣어야 합니다. state에 없는 값은 같은 이름의 환경 변수가 있어도 쓰지 않습니다.
+
 만드는 script는 state 파일(`~/.istio-mc/state.env`)에 그 단계의 ID가 있으면 멈춥니다. **중간에 실패하면 같은 script를 다시 실행하지 말고 `99-teardown.sh`를 먼저 실행하세요.**
 
 `99-teardown.sh`는 **자기 state에 기록이 있는 것만** 지웁니다.
@@ -53,6 +55,8 @@ cd scripts
 - NAT gateway, EIP, VPC endpoint, SG, subnet, route table은 state의 ID를 지우고, `$P-cluster-role` 표시가 있을 때만 tag와 정확한 이름으로 찾은 것도 지웁니다.
 - state 파일을 잃었으면 `99-teardown.sh`는 아무것도 지우지 않습니다. `98-verify-gone.sh`의 결과를 보고 자기 것인지 확인한 뒤 직접 지우세요.
 - `$P-cluster-role`은 다른 자원이 모두 없어진 뒤에 지웁니다. 남은 것이 있으면 다시 실행하세요.
+
+**AWS에서 실행한 것은 commit `7b8cea3`의 script이며, 그 뒤에 추가한 account, region 확인과 환경 변수 차단은 AWS에서 다시 실행하지 않고 mock test로만 확인했습니다.**
 
 **생성과 삭제 script는 첫 시험 뒤에 고쳤고, 고친 script(commit `7b8cea3`)를 2026-12-31에 AWS에서 수정 없이 생성부터 삭제까지 실행했습니다.** 빈 state에서 `99-teardown.sh`를 다시 실행하면 아무것도 지우지 않았습니다. 중간 실패 뒤의 삭제 같은 분기는 `tests/test_istio_overlap_scripts.py`의 mock `aws` CLI로만 확인했고, `variants.sh`의 `kind` 재현은 다시 실행하지 않았습니다. 그 실행에서 위 순서대로만 해서는 안 됐던 것은 다음과 같습니다.
 

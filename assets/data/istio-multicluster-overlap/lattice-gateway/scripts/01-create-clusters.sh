@@ -6,6 +6,7 @@ set -euo pipefail; source "$(dirname "$0")/env.sh"
 CLIENT_SUBNET_CIDRS="${CLIENT_SUBNET_CIDRS:-10.0.3.0/24 10.0.4.0/24}"
 CLIENT_SUBNET_AZS="${CLIENT_SUBNET_AZS:-${AWS_REGION}a ${AWS_REGION}b}"
 fresh MADE_CLUSTER_ROLE NAT SG_OPS OPS
+bind
 
 V1=$(vpc_id "$CLIENT_VPC_NAME"); V2=$(vpc_id "$SERVER_VPC_NAME")
 [[ $V1 == vpc-* && $V2 == vpc-* ]] || { log "VPC not found; stop (do not create one)"; exit 1; }
@@ -30,7 +31,7 @@ role NODE_ROLE "$P-node-role" ec2.amazonaws.com '"sts:AssumeRole"' \
   $M/AmazonEKSWorkerNodePolicy $M/AmazonEKS_CNI_Policy $M/AmazonEC2ContainerRegistryReadOnly
 role OPS_ROLE "$P-ops-role" ec2.amazonaws.com '"sts:AssumeRole"' $M/AmazonSSMManagedInstanceCore
 aws iam put-role-policy --role-name "$P-ops-role" --policy-name lab-read --policy-document \
-  "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"eks:DescribeCluster\",\"Resource\":\"arn:aws:eks:$AWS_REGION:$ACCT:cluster/$P-*\"},{\"Effect\":\"Allow\",\"Action\":[\"vpc-lattice:ListTargetGroups\",\"vpc-lattice:ListTargets\"],\"Resource\":\"*\"}]}"
+  "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"eks:DescribeCluster\",\"Resource\":\"arn:aws:eks:$AWS_REGION:$ACCT:cluster/$P-*\"},{\"Effect\":\"Allow\",\"Action\":[\"vpc-lattice:ListTargetGroups\",\"vpc-lattice:ListTargets\",\"vpc-lattice:ListTagsForResource\"],\"Resource\":\"*\"}]}"
 aws iam create-instance-profile --instance-profile-name "$P-ops" >/dev/null
 save MADE_PROFILE "$P-ops"
 aws iam add-role-to-instance-profile --instance-profile-name "$P-ops" --role-name "$P-ops-role"

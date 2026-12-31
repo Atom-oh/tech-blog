@@ -22,7 +22,9 @@ c01 order → sidecar ─mTLS→ VPC Lattice ─(SNI: gw.c02…)→ c02 mesh-gat
 | 생성 직후 점검 | public endpoint 없음, public IP 없음, world ingress 없음, load balancer 없음, VPC 수 변화 없음 |
 | 삭제 | `99-cleanup.sh` 뒤 `98-verify-gone.sh`의 모든 항목이 `none`. 빈 state에서 다시 실행하면 아무것도 지우지 않음 |
 
-Chart 테스트 10개(helm-unittest)와 `tools/lint.py`는 실행 전에 통과했다.
+Chart 테스트 10개(helm-unittest)는 실행 전에 local에서 통과했다. `tools/lint.py`의 namespace 검사는 실행을 시작한 뒤에 추가했고 `05` 단계에서 통과했다.
+
+**AWS에서 실행한 것은 commit `a21a93c`의 script다.** 그 뒤에 검토를 반영해 script, GitOps values, AppProject, workflow를 고쳤다(삭제 대상의 account와 region 확인, 환경 변수 차단, preflight 검사 추가, root CA 위치 등). 고친 부분은 AWS에서 다시 실행하지 않았고, script의 분기는 `tests/test_istio_lattice_scripts.py`의 mock `aws` CLI로만 확인했다.
 
 **확인하지 않음:** Argo CD, GitHub Actions(`ci/`, `.github/`), `07-canary.sh reset`, 10분 연결 제한과 idle timeout의 동작, gateway나 cluster 장애, 리전이나 account가 다른 구성, 부하와 지연.
 
@@ -30,10 +32,14 @@ Chart 테스트 10개(helm-unittest)와 `tools/lint.py`는 실행 전에 통과�
 
 ## 준비물
 
-- 작업 host: AWS CLI v2와 Session Manager plugin, ssh, helm 3.8 이상, python3, curl. kubectl과 istioctl은 ops instance에 script가 설치한다.
+- 작업 host: Linux와 bash 4 이상(script가 GNU `sed -i`와 `${x,,}`를 쓴다), AWS CLI v2와 Session Manager plugin, ssh, helm 3.8 이상, python3, curl. kubectl과 istioctl은 ops instance에 script가 설치한다.
 - **이미 있는 VPC 2개.** 호출 cluster용(client)과 서버 cluster용(server). script는 VPC를 만들지 않고 Name tag로 찾으며, 못 찾으면 멈춘다. 두 VPC 모두 DNS hostnames와 DNS resolution이 켜져 있고 Lattice service network 연결이 없어야 한다(VPC당 1개만 가능).
-- Server VPC: NAT 기본 경로가 있는 private subnet 2개, subnet당 여유 IP 60개 이상.
-- Client VPC: NAT gateway를 둘 public subnet 1개와 비어 있는 CIDR 2개. NAT gateway와 private subnet 2개는 script가 만들고 지운다.
+- Server VPC: NAT 기본 경로가 있는 private subnet 2개(서로 다른 AZ), subnet당 여유 IP 60개 이상.
+- Client VPC: NAT gateway를 둘 public subnet 1개와 비어 있는 CIDR 2개. NAT gateway와 private subnet 2개는 script가 만들고 지운다. 두 subnet의 AZ는 `CLIENT_SUBNET_AZS`(기본값 `ap-northeast-2a ap-northeast-2b`)로 정하며, 하나 이상이 server subnet의 AZ와 같아야 한다.
+- **controller의 IAM 권한은 넓다.** AWS가 배포하는 권장 정책을 그대로 쓰며 `Resource: "*"`에 `vpc-lattice:*`와 일부 S3, CloudWatch Logs, tag 권한을 허용한다. 다른 workload의 Lattice 자원도 바꿀 수 있으므로 공유 account에서는 주의한다.
+- service network 연결은 cluster가 아니라 client VPC 전체에 적용된다. Security Group은 c01 node만 허용한다. 공유 VPC라면 그 VPC는 이 실행 동안 다른 service network에 연결할 수 없다.
+- service network의 auth policy는 설정하지 않는다. 접근 제어는 Security Group, mesh gateway의 mTLS와 `AuthorizationPolicy`가 한다.
+- script는 metrics-server를 설치하지 않는다. gateway의 HPA는 CPU 값을 받지 못해 확장하지 않을 것으로 본다(확인하지 않음).
 - EKS, EC2, NAT gateway, VPC Lattice 비용이 발생한다.
 
 ## 받기
@@ -45,7 +51,9 @@ cd tech-blog/assets/data/istio-multicluster-overlap/lattice-gateway
 
 ## 실행
 
-모두 작업 host에서 시작한다. EKS endpoint가 private only여서 02, 03, 05, 06, 07은 `ssh-ops.sh`로 ops instance에서 실행한다. 만든 자원의 ID는 `~/.imlg/state.env`에, kubeconfig는 `~/.imlg/kubeconfig`에 둔다. Root CA key는 ops instance의 `.work/`에만 있고 instance를 삭제하면 없어진다.
+모두 작업 host에서 시작한다. EKS endpoint가 private only여서 02, 03, 05, 06, 07은 `ssh-ops.sh`로 ops instance에서 실행한다. 만든 자원의 ID는 `~/.imlg/state.env`에, kubeconfig는 `~/.imlg/kubeconfig`에 둔다. Root CA key는 ops instance의 `~/.imlg/ca`에만 있고 instance를 삭제하면 없어진다. `push-ops.sh`를 다시 실행해도 남는다.
+
+state에는 만든 account, region, prefix도 기록한다. 다른 값으로 실행하면 만드는 script와 `99-cleanup.sh`는 아무것도 바꾸지 않고 멈춘다. state에 없는 값은 같은 이름의 환경 변수가 있어도 쓰지 않는다.
 
 ```bash
 export CLIENT_VPC_NAME=<client VPC> SERVER_VPC_NAME=<server VPC>
@@ -63,7 +71,10 @@ ops 03-install-platform.sh
 scripts/04-lattice.sh            # service network, client VPC 연결, SG, IAM, controller
 ops 05-deploy.sh
 ops 06-test.sh                   # 모두 PASS여야 한다
+scripts/97-check-guardrails.sh   # gateway 배포 뒤에 한 번 더
 ```
+
+**`01`이나 `04`가 중간에 실패하면 다시 실행하지 않고 `99-cleanup.sh`를 먼저 실행한다**(다시 실행하면 `already in state`로 멈춘다). `04`가 마지막 controller 설치에서만 실패했으면 `ops 04-controller.sh <account ID>`만 다시 실행하면 된다.
 
 ### Canary
 
@@ -82,7 +93,7 @@ scripts/99-cleanup.sh            # state에 기록한 자원만 지우고 삭제
 scripts/98-verify-gone.sh        # 이름과 tag로 남은 자원이 없는지 확인한다
 ```
 
-`99-cleanup.sh`는 state가 비어 있으면 아무것도 지우지 않는다. 같은 이름의 service network가 이미 있으면 `04-lattice.sh`는 그것을 쓰지 않고 멈춘다. IAM role과 policy 이름에는 모두 `imlg-` prefix가 붙는다.
+`99-cleanup.sh`는 state가 비어 있으면 아무것도 지우지 않고, 조회가 실패하거나 `98-verify-gone.sh`에 `LEFT`가 있으면 state를 남긴다. 그때는 원인을 고치고 다시 실행한다. 같은 이름의 service network가 이미 있으면 `04-lattice.sh`는 그것을 쓰지 않고 멈춘다. IAM role과 policy 이름에는 모두 `imlg-` prefix가 붙는다.
 
 ## 구성
 
@@ -103,20 +114,21 @@ scripts/98-verify-gone.sh        # 이름과 tag로 남은 자원이 없는지 �
 1. 서버: `gitops/apps/<앱>/prd.yaml`에 `exposed: true`와 `allowFrom`
 2. 호출: `gitops/clusters/<호출 cluster>.yaml`의 `links`와 `imports`
 3. `python3 tools/lint.py`
+4. `scripts/push-ops.sh`, `ops 05-deploy.sh`. `05`는 `shop`을 values의 version으로 되돌리므로 canary를 실행한 뒤라면 `ops 07-canary.sh reset`을 먼저 한다.
 
 앱은 `http://<서비스>.<namespace>:<port>`로 호출한다.
 
 ## Argo CD로 전환
 
 1. Argo CD에 cluster를 `c01`, `c02`, `c03`이라는 이름으로 등록한다.
-2. `argocd/`의 `REPLACE_ME`를 저장소 주소로 바꾼다.
+2. `argocd/`의 `REPLACE_ME`를 저장소 주소로 바꾼다. `gitops/clusters/c02.yaml`, `c03.yaml`의 `lattice.serviceNetwork`를 service network 이름(`PREFIX`를 바꿨다면 `<PREFIX>-sn`)에 맞춘다.
 3. Lattice 주소를 정한다. 둘 중 하나가 필요하다.
    - **DNS(권장):** Lattice controller chart의 `installExternalDNSCRD=true`와 ExternalDNS의 CRD source를 켠다. Private hosted zone을 호출 VPC에 연결한다. `gw.c02.mesh.example.internal`이 자동으로 등록된다.
    - **직접 입력:** `.work/link-addresses.yaml`의 `linkAddresses`를 `gitops/clusters/c01.yaml`에 넣는다.
 4. Progressive Syncs를 켠다. 켜지 않으면 `mesh-clusters`는 자동으로 sync되지 않는다.
 5. `argocd/`를 적용한다. `ring` 순서가 0(호출 cluster)부터라, 처음 한 번은 c02와 c03을 먼저 수동 sync한다.
 
-`mesh-apps` AppProject는 gateway의 AuthorizationPolicy 때문에 `mesh-system`에도 배포할 수 있다. `tools/lint.py`는 앱 values의 `namespace`가 `<name>-ns`인지 검사하지만, 앱 저장소 권한을 팀별로 나누는 환경에서는 이 AuthorizationPolicy를 별도 AppProject로 분리해야 한다.
+`mesh-apps` AppProject는 gateway의 AuthorizationPolicy 때문에 `mesh-system`에도 배포할 수 있다. `tools/lint.py`는 앱 values의 `namespace`가 `<name>-ns`인지 검사하지만, 앱 저장소 권한을 팀별로 나누는 환경에서는 이 AuthorizationPolicy를 별도 AppProject로 분리해야 한다. 두 AppProject가 같은 저장소를 읽으므로 `gitops/clusters`, `charts`, `argocd`에는 CODEOWNERS를 두고, `tools/lint.py`를 포함한 검사를 PR의 필수 검사로 걸어야 한다.
 
 ## 문제 해결
 
@@ -132,6 +144,8 @@ scripts/98-verify-gone.sh        # 이름과 tag로 남은 자원이 없는지 �
 ## 운영 전에 바꿀 것
 
 - Root key를 AWS Private CA나 HSM에 보관
+- intermediate CA에 이름 제한이 없어, 한 cluster의 CA key가 유출되면 다른 trust domain의 identity도 만들 수 있다
+- controller IAM 정책을 필요한 action과 자원으로 축소
 - 이미지를 digest로 고정, gateway replica 3 이상, canary 대기 시간과 기준값 조정
 - 샘플 Prometheus를 운영용으로 교체
 - 이중화 cluster의 failover 설계. 이 구성에는 자동 failover가 없다

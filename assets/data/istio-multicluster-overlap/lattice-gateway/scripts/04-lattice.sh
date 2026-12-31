@@ -4,6 +4,7 @@
 set -euo pipefail; source "$(dirname "$0")/env.sh"
 H="$(cd "$(dirname "$0")" && pwd)"
 fresh SN SNVA MADE_LATTICE_ROLE
+bind
 found=$(aws vpc-lattice list-service-networks --query "items[?name=='$SERVICE_NETWORK'].id" --output text)
 [[ -z $found || $found == None ]] || { log "service network $SERVICE_NETWORK exists and is not ours; stop"; exit 1; }
 save SN "$(aws vpc-lattice create-service-network --name "$SERVICE_NETWORK" --tags "$TAG_KEY=$TAG_VALUE" --query id --output text)"

@@ -33,6 +33,7 @@ for c in $SERVER_CLUSTERS; do
   echo "INFO  $c pod IP: $(k "$c" get pods -A -l 'app in (shop,member)' -o jsonpath='{.items[*].status.podIP}')"
 done
 
-T=$(aws vpc-lattice list-target-groups --region "$AWS_REGION" --query "items[?protocol=='TCP'].id" --output text)
+source "$(dirname "$0")/aws-lib.sh"
+T=$(lattice_list target-groups) || ng "target group 조회 실패"
 for t in $T; do aws vpc-lattice list-targets --region "$AWS_REGION" --target-group-identifier "$t" --query 'items[].[id,port,status]' --output text; done
 exit $FAIL

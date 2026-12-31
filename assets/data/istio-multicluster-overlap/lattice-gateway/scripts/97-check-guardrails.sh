@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # [작업 host] 읽기 전용. private EKS, public IP 없음, world ingress 없음, load balancer 없음, VPC 수 변화 없음.
 set -euo pipefail; source "$(dirname "$0")/env.sh"
+if recorded; then same_target; fi
 bad=0; check() { if [[ $2 == "$3" ]]; then echo "OK    $1: $2"; else echo "FAIL  $1: $2 (expected $3)"; bad=1; fi; }
 sgs=()
 for c in $CLUSTERS; do

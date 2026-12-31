@@ -2,6 +2,7 @@
 # IAM roles: EKS cluster, node, ops instance, and AWS Load Balancer Controller (EKS Pod Identity).
 source "$(dirname "$0")/env.sh"
 LBC_VERSION="${LBC_VERSION:-v3.8.0}"
+bind
 
 trust() { printf '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"%s"},"Action":[%s]}]}' "$1" "$2"; }
 role() { # mark name service actions policy-arn...

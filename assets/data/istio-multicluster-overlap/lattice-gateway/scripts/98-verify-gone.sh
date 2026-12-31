@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # [작업 host] 읽기 전용. state와 무관하게 이 lab의 이름과 tag로 남은 자원을 센다. 하나라도 있으면 exit 1.
 set -euo pipefail; source "$(dirname "$0")/env.sh"; source "$(dirname "$0")/aws-lib.sh"
+if recorded; then same_target; fi
+log "checking region $AWS_REGION, PREFIX=$P"
 left=0
 check() { local what=$1 found; shift; found=$("$@") || { log "cannot check $what"; exit 1; }
   found=$(tr '\n\t' '  ' <<<"$found"); found=${found%% }

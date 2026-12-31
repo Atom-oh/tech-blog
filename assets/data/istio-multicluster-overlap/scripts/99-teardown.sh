@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Delete everything the lab created, then verify. Safe to run again after a partial failure.
 source "$(dirname "$0")/env.sh"
+# Delete nothing from another account, region or PREFIX than the one that made the state.
+if recorded; then same_target; fi
 set +e
 H="$(dirname "$0")"
 # Deletes can be refused for a while (API throttling, "update in progress"): try again.

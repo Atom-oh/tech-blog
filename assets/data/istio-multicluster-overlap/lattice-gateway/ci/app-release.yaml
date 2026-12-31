@@ -16,10 +16,11 @@ jobs:
         with: { role-to-assume: "${{ vars.ECR_PUSH_ROLE_ARN }}", aws-region: "${{ env.AWS_REGION }}" }
       - id: ecr
         uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2
+      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
       - id: build
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
-        with: { push: true, tags: "${{ steps.ecr.outputs.registry }}/${{ env.APP }}:${{ github.sha }}" }
+        with: { push: true, platforms: linux/arm64, tags: "${{ steps.ecr.outputs.registry }}/${{ env.APP }}:${{ github.sha }}" }
       - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
       - run: cosign sign --yes "$REPO@$DIGEST"
         env: { REPO: "${{ steps.ecr.outputs.registry }}/${{ env.APP }}", DIGEST: "${{ steps.build.outputs.digest }}" }

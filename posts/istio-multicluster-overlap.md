@@ -275,6 +275,7 @@ done | sort | uniq -c
 source "$(dirname "$0")/env.sh"
 name=$1 rgw=$2 fqdn=$3 port=$4 vpc=$5 sg=$6 s1=$7 s2=$8 rc_var=$9 ep_var=${10}
 fresh "$rc_var" "$ep_var"
+bind
 
 save "$rc_var" "$(aws vpc-lattice create-resource-configuration --name "$name" --type SINGLE \
   --resource-gateway-identifier "$rgw" --protocol TCP --port-ranges "$port" \
@@ -309,6 +310,7 @@ done
 # resource gateway (provider VPC) + resource configuration + resource VPC endpoint (consumer VPC).
 source "$(dirname "$0")/env.sh"
 fresh SG_RGW1 SG_RGW2 SG_EP1 SG_EP2 RGW1 RGW2 RC_API1 VPCE_API1 RC_API2 VPCE_API2
+bind
 
 save SG_RGW1 "$(new_sg "$V1" "$P-rgw1" "resource gateway in VPC1")"
 save SG_RGW2 "$(new_sg "$V2" "$P-rgw2" "resource gateway in VPC2")"
@@ -388,6 +390,7 @@ gateway도 같은 방법이며 대상과 custom domain이 **상대 NLB 이름**,
 # istiod resolves that name itself, so no Istio setting changes.
 source "$(dirname "$0")/env.sh"
 fresh RC_GW1 VPCE_GW1 RC_GW2 VPCE_GW2
+bind
 for i in 1 2; do
   save "NLB$i" "$(aws elbv2 describe-load-balancers --names "$P-c$i-eastwest" --query 'LoadBalancers[0].DNSName' --output text)"
 done
@@ -1431,7 +1434,7 @@ custom networking과 prefix delegation은 IP 부족 대책이며 겹치는 VPC �
 
 service network 방식의 한 가지는 [Lattice TLS passthrough](https://docs.aws.amazon.com/vpc-lattice/latest/ug/tls-listeners.html)를 쓰는 설계입니다. 요청을 받는 클러스터마다 Istio L7 gateway 하나를 Lattice service로 등록하고, Lattice는 SNI로 클러스터를 고릅니다. 호출 클러스터의 sidecar는 `ServiceEntry`와 [`DestinationRule`](https://istio.io/latest/docs/reference/config/networking/destination-rule/)(`ISTIO_MUTUAL`, `subjectAltNames`에 상대 gateway의 SPIFFE ID)로 연결합니다. gateway는 [`ISTIO_MUTUAL`](https://istio.io/latest/docs/reference/config/networking/gateway/)로 mTLS를 받아 HTTP `Host`로 서비스를 고르고, 호출자 principal을 `AuthorizationPolicy`로 검사합니다. Lattice에 등록하는 대상은 서비스 수가 아니라 클러스터 수만큼 늘어납니다. remote secret을 쓰지 않고 클러스터마다 별도 mesh(공통 root CA, 클러스터별 trust domain)를 두므로, 이 글의 multi-primary 구성과 다릅니다.
 
-2026-12-31에 이 설계를 [별도 샘플](../assets/data/istio-multicluster-overlap/lattice-gateway/README.md)로 서울 리전에서 한 번 실행했습니다. script, chart, GitOps values는 [GitHub의 샘플 폴더](https://github.com/Atom-oh/tech-blog/tree/main/assets/data/istio-multicluster-overlap/lattice-gateway)에서 받습니다. `10.0.0.0/16`인 VPC 2개에 private-only EKS 3개를 두고, 호출 클러스터 1개와 서버 클러스터 2개를 서로 다른 VPC에 배치했습니다. Lattice service network는 호출 쪽 VPC에만 연결했습니다.
+2026-12-31에 이 설계를 [별도 샘플](../assets/data/istio-multicluster-overlap/lattice-gateway/README.md)로 서울 리전에서 한 번 실행했습니다. script, chart, GitOps values는 [GitHub의 샘플 폴더](https://github.com/Atom-oh/tech-blog/tree/main/assets/data/istio-multicluster-overlap/lattice-gateway)에서 받습니다. `10.0.0.0/16`인 VPC 2개에 private-only EKS 3개를 두고, 호출 클러스터 1개와 서버 클러스터 2개를 서로 다른 VPC에 배치했습니다. Lattice service network는 호출 쪽 VPC에만 연결했습니다. 실행한 것은 commit `a21a93c`의 script입니다. 그 뒤에 삭제 대상 확인 등을 고쳤고, 고친 부분은 AWS에서 다시 실행하지 않았습니다.
 
 | 확인한 항목 | 결과 |
 |---|---|
@@ -1468,7 +1471,7 @@ sidecar의 [multicluster mesh와 multi-network는 Beta](https://istio.io/latest/
 
 측정 조건은 같은 리전, 같은 account, 클러스터 2개, 2026-12-30의 몇 시간과 2026-12-31 재실행 약 3시간입니다. 10절의 Lattice 샘플은 2026-12-31에 클러스터 3개로 따로 약 50분 실행했습니다. 다음은 확인하지 않았습니다.
 
-- 리전 간, account 간 구성, 클러스터 3개 이상
+- 리전 간, account 간 구성, Istio multi-primary에서 클러스터 3개 이상
 - ambient, IPv6, TGW, PrivateLink endpoint service 방식
 - 10절의 Lattice TLS passthrough 설계의 연결 시간 제한, 장애 때의 동작, 지연, Argo CD와 GitHub Actions 연동
 - headless Service와 StatefulSet
@@ -1485,6 +1488,8 @@ sidecar의 [multicluster mesh와 multi-network는 Beta](https://istio.io/latest/
 
 삭제 script는 삭제 호출을 재시도하고, `NotFound` 계열 오류만 삭제 완료로 봅니다. IAM과 EKS 자원은 state에 "이 lab이 만들었다"는 표시가 있는 것만 지우므로, 이름이 같은 다른 lab의 것은 남습니다. NAT gateway, EIP, resource endpoint, SG, subnet, route table은 state 파일의 ID를 지우고, IAM 표시가 있을 때만 tag와 정확한 이름으로 찾은 것도 지웁니다. `98-verify-gone.sh`의 모든 줄이 비어야 state 파일을 치웁니다. preflight는 같은 이름의 자원이 이미 있으면 exit 1로 끝납니다. 만드는 script는 state에 ID가 있으면 멈추므로, 중간에 실패하면 `99-teardown.sh`를 먼저 실행합니다.
 
+**아래 AWS 실행 뒤에 account, region 확인과 환경 변수 차단을 script에 추가했습니다. 추가한 부분은 AWS에서 다시 실행하지 않고 mock test로만 확인했습니다.**
+
 **생성, 삭제 script는 첫 시험 뒤에 고쳤고, 고친 script(commit `7b8cea3`)를 2026-12-31에 새 clone에서 수정 없이 처음부터 끝까지 실행했습니다.** 생성, 생성 재실행(모든 생성 단계가 중단됐고 자원이 늘지 않음), gateway 연결 전과 후의 10회 요청(전부 timeout, 전부 `200`), `60`~`90` 시험, 삭제, 빈 state에서의 삭제 재실행(지운 것 없음)입니다. 삭제는 `98-verify-gone.sh`의 모든 줄이 비는 것까지 확인했습니다. `90-measure.sh`는 두 번 실패한 뒤 세 번째에 성공했습니다([9절](#cost)). `variants.sh`의 `kind` 재현은 다시 실행하지 않았습니다. 중간에 실패한 상태에서의 삭제처럼 정상 경로가 아닌 분기는 mock `aws` CLI test로만 확인했습니다.
 
 <details class="code" data-src="scripts/99-teardown.sh" markdown="1">
@@ -1494,6 +1499,8 @@ sidecar의 [multicluster mesh와 multi-network는 Beta](https://istio.io/latest/
 #!/usr/bin/env bash
 # Delete everything the lab created, then verify. Safe to run again after a partial failure.
 source "$(dirname "$0")/env.sh"
+# Delete nothing from another account, region or PREFIX than the one that made the state.
+if recorded; then same_target; fi
 set +e
 H="$(dirname "$0")"
 # Deletes can be refused for a while (API throttling, "update in progress"): try again.
@@ -1684,6 +1691,8 @@ mv "$STATE" "$STATE.deleted-$(date -u +%Y%m%dT%H%M%SZ)"
 #!/usr/bin/env bash
 # Read-only: every line must be empty.
 source "$(dirname "$0")/env.sh"
+if recorded; then same_target; fi
+log "checking region $AWS_REGION, PREFIX=$P"
 f="Name=tag:$TAG_KEY,Values=$TAG_VALUE"
 q() { echo "$1: $("${@:2}" 2>&1 | tr '\n' ' ')"; }
 q "EKS clusters"            aws eks list-clusters --query "clusters[?starts_with(@,'$P-')]" --output text

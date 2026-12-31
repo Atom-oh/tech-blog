@@ -12,16 +12,18 @@ C2_NAT_SUBNET_NAME="${C2_NAT_SUBNET_NAME:?Name tag of an existing public subnet 
 C2_SUBNET_CIDRS="${C2_SUBNET_CIDRS:-10.0.3.0/24 10.0.4.0/24}"
 C2_SUBNET_AZS="${C2_SUBNET_AZS:-${AWS_REGION}a ${AWS_REGION}b}"
 
-P="${PREFIX:-imc}"
-C1="$P-c1" C2="$P-c2"
 K8S_VERSION="${K8S_VERSION:-1.36}"
 NODE_TYPE="${NODE_TYPE:-t4g.large}"
 TAG_KEY=project TAG_VALUE="${TAG_VALUE:-istio-mc-overlap}"
 
 STATE="${STATE:-$HOME/.istio-mc/state.env}"
 mkdir -p "$(dirname "$STATE")"; touch "$STATE"
+# These names come from the state file only: a value exported in the shell must not create or delete anything.
+for _v in $(compgen -v | grep -E '^(LAB_|MADE_|CSG|EP[0-9]|NLB|SG_|S[12]_|RC_|VPCE|RGW)') V1 V2 EIP NAT RTB2 OPS; do unset "$_v"; done; unset _v
 # shellcheck disable=SC1090
 source "$STATE"
+P="${PREFIX:-${LAB_PREFIX:-imc}}"
+C1="$P-c1" C2="$P-c2"
 
 log()  { printf '[%s] %s\n' "$(date -u +%H:%M:%S)" "$*" >&2; }
 # save() refuses an empty or "None" value, so a failed AWS call cannot overwrite a recorded resource ID.
@@ -39,6 +41,27 @@ lbc_target_groups() { local arns a
   arns=$(aws elbv2 describe-target-groups --query "TargetGroups[?starts_with(TargetGroupName,'k8s-istiosys')].TargetGroupArn" --output text) || return
   for a in $arns; do [[ $a == None ]] || aws elbv2 describe-tags --resource-arns "$a" --output text \
     --query "TagDescriptions[?Tags[?Key=='elbv2.k8s.aws/cluster' && (Value=='$C1' || Value=='$C2')]].ResourceArn"; done; }
+
+# Does the state record anything besides LAB_* (resource IDs, MADE_* marks)?
+recorded() { grep -qvE '^(LAB_[A-Z]+=.*)?$' "$STATE"; }
+# The recorded IDs mean something only in the account and region that made them: elsewhere every ID is NotFound,
+# which the teardown reads as deleted.
+same_target() {
+  local a
+  [[ -n ${LAB_REGION:-} && -n ${LAB_ACCOUNT:-} && -n ${LAB_PREFIX:-} ]] ||
+    { log "$STATE has no LAB_REGION, LAB_ACCOUNT, LAB_PREFIX: add them for where its resources were made"; exit 1; }
+  [[ $LAB_REGION == "$AWS_REGION" && $LAB_PREFIX == "$P" ]] ||
+    { log "state was made in $LAB_REGION with PREFIX=$LAB_PREFIX, not $AWS_REGION with PREFIX=$P; nothing was changed"; exit 1; }
+  a=$(aws sts get-caller-identity --query Account --output text) || { log "cannot read the account; nothing was changed"; exit 1; }
+  [[ $a == "$LAB_ACCOUNT" ]] || { log "state belongs to another account; nothing was changed"; exit 1; }
+}
+# Called by every create step before it creates anything.
+bind() {
+  local a
+  if recorded; then same_target; return; fi
+  a=$(aws sts get-caller-identity --query Account --output text) || { log "cannot read the account"; exit 1; }
+  save LAB_ACCOUNT "$a"; save LAB_REGION "$AWS_REGION"; save LAB_PREFIX "$P"
+}
 
 vpc_id()    { aws ec2 describe-vpcs --filters "Name=tag:Name,Values=$1" --query 'Vpcs[0].VpcId' --output text; }
 vpc_cidr()  { aws ec2 describe-vpcs --vpc-ids "$1" --query 'Vpcs[0].CidrBlock' --output text; }

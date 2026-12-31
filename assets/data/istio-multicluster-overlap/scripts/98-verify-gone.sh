@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Read-only: every line must be empty.
 source "$(dirname "$0")/env.sh"
+if recorded; then same_target; fi
+log "checking region $AWS_REGION, PREFIX=$P"
 f="Name=tag:$TAG_KEY,Values=$TAG_VALUE"
 q() { echo "$1: $("${@:2}" 2>&1 | tr '\n' ' ')"; }
 q "EKS clusters"            aws eks list-clusters --query "clusters[?starts_with(@,'$P-')]" --output text

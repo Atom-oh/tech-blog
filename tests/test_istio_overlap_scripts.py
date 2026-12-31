@@ -19,7 +19,12 @@ def missing(code):
     return ["", f"An error occurred ({code}) when calling the operation: not there", 254]
 
 
+LAB = "LAB_ACCOUNT=ACCOUNT\nLAB_REGION=ap-northeast-2\nLAB_PREFIX=imc\n"
+
+
 class Lab(unittest.TestCase):
+    scripts = SCRIPTS
+
     def setUp(self):
         self.dir = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.dir)
@@ -34,11 +39,11 @@ class Lab(unittest.TestCase):
         if state:
             self.state.write_text(state)
         self.calls_file.write_text("")
-        (self.dir / "rules.json").write_text(json.dumps(list(rules)))
+        (self.dir / "rules.json").write_text(json.dumps([*rules, ["get-caller-identity", "ACCOUNT", "", 0]]))
         env = {"PATH": f"{self.dir / 'bin'}:{os.environ['PATH']}", "HOME": str(self.dir), "STATE": str(self.state),
                "MOCK_CALLS": str(self.calls_file), "MOCK_RULES": str(self.dir / "rules.json"),
                "C1_VPC_NAME": "one", "C2_VPC_NAME": "two", "C1_SUBNET_NAMES": "a b", "C2_NAT_SUBNET_NAME": "pub", **env}
-        return subprocess.run(["bash", "-c", command], cwd=SCRIPTS, env=env, capture_output=True, text=True, timeout=120)
+        return subprocess.run(["bash", "-c", command], cwd=self.scripts, env=env, capture_output=True, text=True, timeout=120)
 
     def calls(self, needle=""):
         return [c for c in self.calls_file.read_text().splitlines() if needle in c]
@@ -152,9 +157,9 @@ class Ownership(Lab):
         (self.dir / "bin/curl").chmod(0o755)
         r = self.sh("./10-iam.sh", [["create-role --role-name imc-node-role", *missing("EntityAlreadyExists")]])
         self.assertNotEqual(r.returncode, 0)
-        self.assertEqual(self.state.read_text(), "MADE_CLUSTER_ROLE=imc-cluster-role\n")
+        self.assertEqual(self.state.read_text(), LAB + "MADE_CLUSTER_ROLE=imc-cluster-role\n")
         r = self.sh("./30-clusters.sh", [["create-cluster --name imc-c2", *missing("ResourceInUseException")]],
-                    state="S1_1=a\nS1_2=b\nS2_1=c\nS2_2=d\n")
+                    state=LAB + "S1_1=a\nS1_2=b\nS2_1=c\nS2_2=d\n")
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("MADE_C1=imc-c1", self.state.read_text())
         self.assertNotIn("MADE_C2", self.state.read_text())
@@ -171,7 +176,7 @@ class Ownership(Lab):
         self.assertEqual([c for c in self.calls() if any(f" {d}" in c for d in DESTRUCTIVE)], [])
 
     def test_prefix_of_another_lab_is_not_matched_by_wildcard(self):
-        self.sh("./99-teardown.sh", Teardown.RULES, state="V1=vpc-1\nV2=vpc-2\n" + MARKS)
+        self.sh("./99-teardown.sh", Teardown.RULES, state=LAB + "V1=vpc-1\nV2=vpc-2\n" + MARKS)
         self.assertEqual([c for c in self.calls("describe-") if "Values=imc-*" in c or "Values=imc-private-*" in c], [])
 
     def test_failed_delete_keeps_the_ownership_role(self):
@@ -223,7 +228,7 @@ class Teardown(Lab):
         live = self.sh(self.helpers + "gone x endpoint_live vpce-1", [["describe-vpc-endpoints", "Deleting", "", 0]])
         self.assertNotEqual(live.returncode, 0)
 
-    STATE = "V1=vpc-1\nV2=vpc-2\nNAT=nat-second\nEIP=eipalloc-second\nSG_OPS=sg-ops\nCSG1=sg-eks1\n" + MARKS
+    STATE = LAB + "V1=vpc-1\nV2=vpc-2\nNAT=nat-second\nEIP=eipalloc-second\nSG_OPS=sg-ops\nCSG1=sg-eks1\n" + MARKS
     RULES = [["elbv2 describe-load-balancers --names", *missing("LoadBalancerNotFound")],
              ["get-resource-configuration", *missing("ResourceNotFoundException")],
              ["eks describe-cluster", *missing("ResourceNotFoundException")],
@@ -265,7 +270,7 @@ class Teardown(Lab):
         self.assertEqual(self.calls("delete-role --role-name imc-cluster-role"), [])
 
     def test_unknown_vpc_skips_tag_lookups(self):
-        r = self.sh("./99-teardown.sh", self.RULES, state="NAT=nat-second\n" + MARKS)
+        r = self.sh("./99-teardown.sh", self.RULES, state=LAB + "NAT=nat-second\n" + MARKS)
         self.assertIn("skipping VPC tag lookups", r.stderr)
         self.assertEqual(self.calls("Values=imc-nat Name=state"), [])
         self.assertEqual(self.calls("Name=vpc-id,Values= "), [])
@@ -278,6 +283,44 @@ class Teardown(Lab):
         self.assertNotEqual(r.returncode, 0)
         self.assertTrue(self.calls("delete-load-balancer --load-balancer-arn arn:nlb"))
         self.assertEqual(self.calls("eks delete-cluster"), [])
+
+
+class Target(Lab):
+    """state의 ID는 만든 account와 region에서만 지운다. 다른 곳에서는 모든 ID가 NotFound라 삭제 완료로 보인다."""
+
+    def test_other_region_or_account_deletes_nothing(self):
+        other_account = [["get-caller-identity", "OTHER", "", 0]]
+        unbound = Teardown.STATE.replace(LAB, "")
+        for name, rules, state, env in [
+                ("region", [], Teardown.STATE, {"AWS_REGION": "us-east-1"}),
+                ("account", other_account, Teardown.STATE, {}),
+                ("prefix", [], Teardown.STATE, {"PREFIX": "other"}),
+                ("unrecorded", [], unbound, {}),
+                ("identity fails", [["get-caller-identity", *missing("ExpiredToken")]], Teardown.STATE, {})]:
+            for command in ("./99-teardown.sh", "./98-verify-gone.sh"):
+                r = self.sh(command, [*rules, *Teardown.RULES], state=state, **env)
+                self.assertNotEqual(r.returncode, 0, name)
+                self.assertEqual([c for c in self.calls() if "get-caller-identity" not in c], [], name)
+                self.assertEqual(self.state.read_text(), state, name)
+
+    def test_create_step_stops_in_another_region(self):
+        r = self.sh("./50-api-endpoint.sh", state=LAB + "V1=vpc-1\n", AWS_REGION="us-east-1")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(self.calls(), [])
+
+    def test_create_step_records_the_target_first(self):
+        r = self.sh("./10-iam.sh", [["create-role", *missing("Throttling")]])
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(self.state.read_text(), LAB)
+
+    def test_exported_names_are_not_deleted(self):
+        exported = {"NAT": "nat-MINE", "EIP": "eipalloc-MINE", "OPS": "i-MINE", "VPCE_GW1": "vpce-MINE",
+                    "RC_API1": "rcfg-MINE", "RGW1": "rgw-MINE", "SG_OPS": "sg-MINE", "CSG1": "sg-MINE2",
+                    "S2_1": "subnet-MINE", "RTB2": "rtb-MINE", "MADE_CLUSTER_ROLE": "imc-cluster-role",
+                    "MADE_NODE_ROLE": "imc-node-role", "MADE_C1": "imc-c1"}
+        self.sh("./99-teardown.sh", Teardown.RULES, state=LAB + "V1=vpc-1\nV2=vpc-2\n", **exported)
+        self.assertEqual([c for c in self.calls() if "MINE" in c], [])
+        self.assertEqual([c for c in self.calls() if any(f" {d}" in c for d in DESTRUCTIVE)], [])
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 # 공통 root CA 1개와 cluster별 intermediate CA를 만들어 cacerts로 넣는다. Istio 설치 전에 실행한다.
 # 샘플용이다. 운영에서는 root key를 AWS Private CA나 HSM에 둔다.
 set -euo pipefail; source "$(dirname "$0")/env.sh"; export PATH="$HOME/bin:$PATH"   # [ops instance]
-CA=$WORK/ca; mkdir -p "$CA"; umask 077
+CA=$(dirname "$STATE")/ca; mkdir -p "$CA"; umask 077
 if [ ! -f "$CA/root-key.pem" ]; then
   log "root CA 생성"
   openssl req -x509 -newkey rsa:4096 -nodes -sha256 -days 3650 -subj "/O=mesh-sample/CN=Root CA" \

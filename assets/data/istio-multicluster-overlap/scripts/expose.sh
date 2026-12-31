@@ -4,6 +4,7 @@
 source "$(dirname "$0")/env.sh"
 name=$1 rgw=$2 fqdn=$3 port=$4 vpc=$5 sg=$6 s1=$7 s2=$8 rc_var=$9 ep_var=${10}
 fresh "$rc_var" "$ep_var"
+bind
 
 save "$rc_var" "$(aws vpc-lattice create-resource-configuration --name "$name" --type SINGLE \
   --resource-gateway-identifier "$rgw" --protocol TCP --port-ranges "$port" \

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Two EKS clusters with the public API endpoint disabled from creation, one managed node group each.
 source "$(dirname "$0")/env.sh"
+bind
 ACCT=$(aws sts get-caller-identity --query Account --output text)
 role_arn() { echo "arn:aws:iam::$ACCT:role/$1"; }
 

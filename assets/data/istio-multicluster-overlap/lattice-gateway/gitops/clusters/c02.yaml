@@ -5,3 +5,4 @@ ring: "1"
 gateway:
   enabled: true
   replicas: { min: 2, max: 4 }       # 샘플용. 운영은 3 이상
+lattice: { serviceNetwork: imlg-sn }   # scripts의 SERVICE_NETWORK와 같은 이름

@@ -3,6 +3,7 @@
 # istiod resolves that name itself, so no Istio setting changes.
 source "$(dirname "$0")/env.sh"
 fresh RC_GW1 VPCE_GW1 RC_GW2 VPCE_GW2
+bind
 for i in 1 2; do
   save "NLB$i" "$(aws elbv2 describe-load-balancers --names "$P-c$i-eastwest" --query 'LoadBalancers[0].DNSName' --output text)"
 done

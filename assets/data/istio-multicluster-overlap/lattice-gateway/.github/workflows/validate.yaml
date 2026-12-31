@@ -10,6 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4
+        with: { version: v3.21.3 }           # Helm 4는 아래 plugin install이 실패한다
       - run: pip install pyyaml
       - name: Cluster 사이의 일관성
         run: python3 tools/lint.py

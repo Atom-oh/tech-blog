@@ -3,6 +3,7 @@
 set -euo pipefail; source "$(dirname "$0")/env.sh"
 : "${CLIENT_VPC_NAME:?}" "${SERVER_VPC_NAME:?}" "${CLIENT_NAT_SUBNET_NAME:?}" "${SERVER_SUBNET_NAMES:?}"
 CLIENT_SUBNET_CIDRS="${CLIENT_SUBNET_CIDRS:-10.0.3.0/24 10.0.4.0/24}"
+CLIENT_SUBNET_AZS="${CLIENT_SUBNET_AZS:-${AWS_REGION}a ${AWS_REGION}b}"
 failed=0; fail() { log "PRECONDITION: $*"; failed=1; }
 
 V1=$(vpc_id "$CLIENT_VPC_NAME"); V2=$(vpc_id "$SERVER_VPC_NAME")
@@ -16,11 +17,12 @@ for v in "$V1" "$V2"; do
   a=$(aws vpc-lattice list-service-network-vpc-associations --vpc-identifier "$v" --query 'items[].serviceNetworkName' --output text)
   [[ -z $a || $a == None ]] || fail "$v is already associated with a service network ($a)"
 done
+server_azs=""
 for n in $SERVER_SUBNET_NAMES; do
   read -r cidr az free <<<"$(aws ec2 describe-subnets --filters "Name=vpc-id,Values=$V2" "Name=tag:Name,Values=$n" \
     --query 'Subnets[0].[CidrBlock,AvailabilityZone,AvailableIpAddressCount]' --output text)"
   [[ $cidr != None && -n ${free:-} ]] || { fail "subnet $n not found"; continue; }
-  log "$n $cidr $az free=$free"
+  log "$n $cidr $az free=$free"; server_azs="$server_azs $az"
   # 2 cluster x 2 node x (10 + 3 warm IP) 와 control plane ENI를 두 AZ에 나누면 AZ당 약 35개
   ((free >= 60)) || fail "$n has only $free free IPs (need 60)"
   # image pull과 SSM에 NAT 기본 경로가 필요하다
@@ -29,7 +31,27 @@ for n in $SERVER_SUBNET_NAMES; do
     --query "RouteTables[].Routes[?DestinationCidrBlock=='0.0.0.0/0'].NatGatewayId" --output text)
   [[ $nat == nat-* ]] || fail "$n has no NAT default route"
 done
-[[ $(subnet_id "$V1" "$CLIENT_NAT_SUBNET_NAME") == subnet-* ]] || fail "subnet $CLIENT_NAT_SUBNET_NAME not found"
+# EKS는 서로 다른 AZ의 subnet 2개가 필요하고, c01 API의 resource endpoint(server VPC)와 resource gateway(client VPC)는 AZ가 겹쳐야 한다
+distinct() { tr ' ' '\n' <<<"$*" | grep . | sort -u | wc -l; }
+(($(distinct "$server_azs") >= 2)) || fail "server subnets are not in two AZs (${server_azs# })"
+(($(distinct "$CLIENT_SUBNET_AZS") >= 2)) || fail "CLIENT_SUBNET_AZS needs two different AZs ($CLIENT_SUBNET_AZS)"
+shared=0; for az in $CLIENT_SUBNET_AZS; do [[ " $server_azs " == *" $az "* ]] && shared=1; done
+((shared)) || fail "CLIENT_SUBNET_AZS ($CLIENT_SUBNET_AZS) shares no AZ with the server subnets (${server_azs# })"
+NATSUB=$(subnet_id "$V1" "$CLIENT_NAT_SUBNET_NAME")
+if [[ $NATSUB == subnet-* ]]; then
+  # NAT gateway를 둘 subnet에는 IGW 경로가 있어야 한다. 연결이 없으면 main route table을 본다.
+  rt=$(aws ec2 describe-route-tables --filters "Name=association.subnet-id,Values=$NATSUB" --query 'RouteTables[].RouteTableId' --output text)
+  [[ $rt == rtb-* ]] || rt=$(aws ec2 describe-route-tables --filters "Name=vpc-id,Values=$V1" Name=association.main,Values=true --query 'RouteTables[].RouteTableId' --output text)
+  igw=$(aws ec2 describe-route-tables --route-table-ids "$rt" --query "RouteTables[].Routes[?DestinationCidrBlock=='0.0.0.0/0'].GatewayId" --output text)
+  [[ $igw == igw-* ]] || fail "$CLIENT_NAT_SUBNET_NAME has no internet gateway route"
+else
+  fail "subnet $CLIENT_NAT_SUBNET_NAME not found"
+fi
+vpccidr=$(aws ec2 describe-vpcs --vpc-ids "$V1" --query "Vpcs[0].CidrBlockAssociationSet[?CidrBlockState.State=='associated'].CidrBlock" --output text)
+python3 -c 'import ipaddress as ip,sys
+lab,vpc=[[ip.ip_network(c) for c in a.split()] for a in sys.argv[1:]]
+sys.exit(not all(any(x.subnet_of(y) for y in vpc) for x in lab))' "$CLIENT_SUBNET_CIDRS" "$vpccidr" ||
+  fail "CLIENT_SUBNET_CIDRS ($CLIENT_SUBNET_CIDRS) is outside the client VPC ($vpccidr)"
 used=$(aws ec2 describe-subnets --filters "Name=vpc-id,Values=$V1" --query 'Subnets[].CidrBlock' --output text)
 python3 -c 'import ipaddress as ip,sys
 lab,used=[[ip.ip_network(c) for c in a.split()] for a in sys.argv[1:]]

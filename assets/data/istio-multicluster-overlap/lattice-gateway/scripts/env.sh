@@ -1,13 +1,15 @@
 # shellcheck shell=bash
 # 모든 script가 읽는다. 작업 host와 ops instance가 같은 파일을 쓴다.
 export AWS_REGION="${AWS_REGION:-ap-northeast-2}" AWS_PAGER=""
-P="${PREFIX:-imlg}"                         # 자원 이름 prefix. 다른 lab과 겹치지 않게 한다
 TAG_KEY=project TAG_VALUE="${TAG_VALUE:-istio-lattice-gw}"
 
 STATE="${STATE:-$HOME/.imlg/state.env}"
 mkdir -p "$(dirname "$STATE")"; touch "$STATE"
+# 아래 이름은 state 파일에서만 온다. shell에 export된 같은 이름의 값으로 자원을 만들거나 지우지 않는다.
+for _v in $(compgen -v | grep -E '^(LAB_|MADE_|RULE_|CSG_|EP_|S[12]_|SG_)') V1 V2 VPC_COUNT EIP NAT RTB1 OPS RGW RC VPCE SN SNVA LATTICE_POLICY; do unset "$_v"; done; unset _v
 # shellcheck disable=SC1090
 source "$STATE"
+P="${PREFIX:-${LAB_PREFIX:-imlg}}"          # 자원 이름 prefix. state에 저장해 ops instance도 같은 값을 쓴다
 export KUBECONFIG="$(dirname "$STATE")/kubeconfig"   # 평소 kubeconfig는 건드리지 않는다
 
 export SERVICE_NETWORK="$P-sn"
@@ -34,6 +36,26 @@ save() { [[ -n $2 && $2 != None ]] || { log "empty value for $1; stop"; exit 1; 
 # 만드는 단계는 두 번 실행하지 않는다. 두 번째 실행은 자원을 더 만들고 앞의 ID를 잊는다.
 fresh() { local v; for v in "$@"; do
   [[ -z ${!v:-} ]] || { log "$v is already in $STATE: run 99-cleanup.sh before creating again"; exit 1; }; done; }
+
+# state에 LAB_* 말고 다른 줄(자원 ID, 만든 표시)이 있는가
+recorded() { grep -qvE '^(LAB_[A-Z]+=.*)?$' "$STATE"; }
+# state의 ID는 만든 account와 region에서만 뜻이 있다. 다른 곳에서는 모두 NotFound여서 삭제 완료로 보인다.
+same_target() {
+  local a
+  [[ -n ${LAB_REGION:-} && -n ${LAB_ACCOUNT:-} && -n ${LAB_PREFIX:-} ]] ||
+    { log "$STATE has no LAB_REGION, LAB_ACCOUNT, LAB_PREFIX: add them for where its resources were made"; exit 1; }
+  [[ $LAB_REGION == "$AWS_REGION" && $LAB_PREFIX == "$P" ]] ||
+    { log "state was made in $LAB_REGION with PREFIX=$LAB_PREFIX, not $AWS_REGION with PREFIX=$P; nothing was changed"; exit 1; }
+  a=$(aws sts get-caller-identity --query Account --output text) || { log "cannot read the account; nothing was changed"; exit 1; }
+  [[ $a == "$LAB_ACCOUNT" ]] || { log "state belongs to another account; nothing was changed"; exit 1; }
+}
+# 만드는 script가 자원을 만들기 전에 부른다
+bind() {
+  local a
+  if recorded; then same_target; return; fi
+  a=$(aws sts get-caller-identity --query Account --output text) || { log "cannot read the account"; exit 1; }
+  save LAB_ACCOUNT "$a"; save LAB_REGION "$AWS_REGION"; save LAB_PREFIX "$P"
+}
 
 vpc_id()    { aws ec2 describe-vpcs --filters "Name=tag:Name,Values=$1" --query 'Vpcs[0].VpcId' --output text; }
 subnet_id() { aws ec2 describe-subnets --filters "Name=vpc-id,Values=$1" "Name=tag:Name,Values=$2" --query 'Subnets[0].SubnetId' --output text; }
