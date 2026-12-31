@@ -9,7 +9,24 @@ c01 order → sidecar ─mTLS→ VPC Lattice ─(SNI: gw.c02…)→ c02 mesh-gat
 
 ## 검증 범위
 
-AWS에서의 실행 결과는 아직 기록하지 않았다.
+2026-12-31 서울 리전에서 commit `a21a93c`의 script로 생성부터 삭제까지 한 번 실행했다. `10.0.0.0/16`인 VPC 2개에 private-only EKS 1.36 3개(c01은 client VPC, c02와 c03은 server VPC, cluster당 t4g.large 2대), Istio 1.32.2, AWS Gateway API Controller v2.5.0, Argo Rollouts v1.8.3이다.
+
+| 확인한 항목 | 결과 |
+|---|---|
+| `order`(c01) → `shop`(c02), `member`(c03) | 성공 |
+| 다른 ServiceAccount의 Pod → `shop` | `403` |
+| 서버 app이 받은 `X-Forwarded-Client-Cert` | gateway가 받은 호출자 `spiffe://c01.mesh.example/ns/order-ns/sa/order`와 app sidecar가 받은 gateway `spiffe://c02.mesh.example/ns/mesh-system/sa/mesh-gateway` |
+| 호출 sidecar가 본 endpoint | c02, c03 모두 `169.254.171.x:443`(link-local). Lattice target은 서버 VPC의 gateway Pod IP |
+| `good` canary | 10%, 30%, 50%를 거쳐 승격. AnalysisRun `Successful`, 약 6분 |
+| `bad` canary | 10% 단계에서 AnalysisRun `Failed`, 자동 abort. 약 2분. 호출 측에서 `400`, `409`, `500` 확인 |
+| 생성 직후 점검 | public endpoint 없음, public IP 없음, world ingress 없음, load balancer 없음, VPC 수 변화 없음 |
+| 삭제 | `99-cleanup.sh` 뒤 `98-verify-gone.sh`의 모든 항목이 `none`. 빈 state에서 다시 실행하면 아무것도 지우지 않음 |
+
+Chart 테스트 10개(helm-unittest)와 `tools/lint.py`는 실행 전에 통과했다.
+
+**확인하지 않음:** Argo CD, GitHub Actions(`ci/`, `.github/`), `07-canary.sh reset`, 10분 연결 제한과 idle timeout의 동작, gateway나 cluster 장애, 리전이나 account가 다른 구성, 부하와 지연.
+
+**비용:** 약 50분 실행에 약 1달러로 추정한다(요금표 기준이며 청구 금액을 확인한 값은 아니다). 켜 두면 시간당 약 1달러다.
 
 ## 준비물
 

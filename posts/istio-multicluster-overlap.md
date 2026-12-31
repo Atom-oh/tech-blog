@@ -1415,7 +1415,7 @@ done
 
 <h2 id="options">10. 다른 방안의 선택 기준</h2>
 
-아래는 문서를 검토한 결과이며 **resource endpoint 외에는 시험하지 않았습니다.** 비용은 클러스터 2개 양방향, 730시간 추정입니다.
+아래는 문서를 검토한 결과이며 **시험한 것은 resource endpoint와 Lattice TLS passthrough 두 가지입니다.** 비용은 클러스터 2개 양방향, 730시간 추정입니다.
 
 | 방안 | 맞는 경우 | 제약 | 연결 비용/월 |
 |---|---|---|---|
@@ -1431,7 +1431,17 @@ custom networking과 prefix delegation은 IP 부족 대책이며 겹치는 VPC �
 
 service network 방식의 한 가지는 [Lattice TLS passthrough](https://docs.aws.amazon.com/vpc-lattice/latest/ug/tls-listeners.html)를 쓰는 설계입니다. 요청을 받는 클러스터마다 Istio L7 gateway 하나를 Lattice service로 등록하고, Lattice는 SNI로 클러스터를 고릅니다. 호출 클러스터의 sidecar는 `ServiceEntry`와 [`DestinationRule`](https://istio.io/latest/docs/reference/config/networking/destination-rule/)(`ISTIO_MUTUAL`, `subjectAltNames`에 상대 gateway의 SPIFFE ID)로 연결합니다. gateway는 [`ISTIO_MUTUAL`](https://istio.io/latest/docs/reference/config/networking/gateway/)로 mTLS를 받아 HTTP `Host`로 서비스를 고르고, 호출자 principal을 `AuthorizationPolicy`로 검사합니다. Lattice에 등록하는 대상은 서비스 수가 아니라 클러스터 수만큼 늘어납니다. remote secret을 쓰지 않고 클러스터마다 별도 mesh(공통 root CA, 클러스터별 trust domain)를 두므로, 이 글의 multi-primary 구성과 다릅니다.
 
-이 설계는 별도 샘플로 chart test, manifest schema 검사, `istioctl analyze` 1.32.2까지만 확인했고 **EKS와 Lattice에서 실행하지 않았습니다.** Lattice service는 [link-local 주소를 써서 겹치는 IPv4 대역에도 쓸 수 있다](https://aws.amazon.com/blogs/networking-and-content-delivery/build-secure-multi-account-multi-vpc-connectivity-for-your-applications-with-amazon-vpc-lattice/)고 AWS는 설명하지만, 이 설계를 CIDR이 겹치는 환경에서 시험하지는 않았습니다. 한계는 다음과 같습니다.
+2026-12-31에 이 설계를 [별도 샘플](../assets/data/istio-multicluster-overlap/lattice-gateway/README.md)로 서울 리전에서 한 번 실행했습니다. `10.0.0.0/16`인 VPC 2개에 private-only EKS 3개를 두고, 호출 클러스터 1개와 서버 클러스터 2개를 서로 다른 VPC에 배치했습니다. Lattice service network는 호출 쪽 VPC에만 연결했습니다.
+
+| 확인한 항목 | 결과 |
+|---|---|
+| 호출 클러스터에서 두 서버 클러스터의 서비스 호출 | 성공 |
+| 허용하지 않은 ServiceAccount의 호출 | `403` |
+| identity | gateway는 호출자의 SPIFFE ID를, 서버 app의 sidecar는 gateway의 SPIFFE ID를 받음 |
+| 호출 sidecar의 endpoint 주소 | 두 서버 클러스터 모두 `169.254.171.x:443`(link-local) |
+| Argo Rollouts canary | 정상 버전은 승격, 오류를 내는 버전은 10% 단계에서 자동 abort |
+
+Lattice service는 [link-local 주소를 써서 겹치는 IPv4 대역에도 쓸 수 있다](https://aws.amazon.com/blogs/networking-and-content-delivery/build-secure-multi-account-multi-vpc-connectivity-for-your-applications-with-amazon-vpc-lattice/)는 AWS의 설명과 같은 결과였습니다. 지연, 장애 전환, 연결 시간 제한의 동작은 시험하지 않았습니다. 문서상 한계를 포함해 다음을 고려해야 합니다.
 
 - 호출자의 TLS는 gateway에서 끝나고 gateway에서 app까지는 새 mTLS입니다. app의 sidecar가 보는 identity는 gateway이므로 원래 호출자는 gateway에서 검사해야 합니다.
 - 클러스터 사이의 자동 failover가 없습니다.
@@ -1459,7 +1469,8 @@ sidecar의 [multicluster mesh와 multi-network는 Beta](https://istio.io/latest/
 측정 조건은 같은 리전, 같은 account, 클러스터 2개, 2026-12-30의 몇 시간과 2026-12-31 재실행 약 3시간입니다. 다음은 확인하지 않았습니다.
 
 - 리전 간, account 간 구성, 클러스터 3개 이상
-- ambient, IPv6, TGW, PrivateLink endpoint service 방식, 10절의 Lattice TLS passthrough 설계
+- ambient, IPv6, TGW, PrivateLink endpoint service 방식
+- 10절의 Lattice TLS passthrough 설계의 연결 시간 제한, 장애 때의 동작, 지연, Argo CD와 GitHub Actions 연동
 - headless Service와 StatefulSet
 - resource gateway의 domain 재조회 주기와 ENI 교체 시 중단 시간
 - idle 뒤 packet이 VPC Lattice 안에서 버려지는지의 직접 확인, NLB 350초 timeout만으로 실패가 생기는지
