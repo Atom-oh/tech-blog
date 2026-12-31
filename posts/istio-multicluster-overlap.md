@@ -13,7 +13,7 @@ tags: eks, istio, networking, aws, vpc-lattice
 <div class="callout warn"><strong>먼저 결론</strong><ul>
 <li>API server만 resource endpoint로 연결하고 gateway는 internal NLB로만 두면 <b>10번 모두 timeout</b>이었습니다. istiod가 상대 NLB 이름을 겹치는 대역의 주소로 해석합니다.</li>
 <li>resource configuration의 custom domain을 <b>상대의 EKS endpoint 이름, NLB 이름 그대로</b> 두면 Istio 설정과 remote secret을 바꾸지 않고 연결됩니다. 10번 모두 <code>200</code>이었고 mTLS의 SPIFFE ID가 유지됐습니다.</li>
-<li>이 경로의 VPC Lattice resource 연결과 NLB는 idle timeout 기본값이 각각 350초입니다. 기본 설정의 sidecar는 첫 시험 3회(420초 쉰 뒤 2회, 약 9분 쉰 뒤 1회)와 재실행에서 <b>idle 뒤 요청 1~2개가 timeout</b>이었습니다. 재실행에서 NLB를 900초로 올려도 같아, 원인은 NLB idle timeout이 아니었습니다. <code>DestinationRule</code>의 <code>tcpKeepalive</code>를 설정한 client는 실패하지 않았습니다.</li>
+<li>이 경로의 VPC Lattice resource 연결과 NLB는 idle timeout 기본값이 각각 350초입니다. 기본 설정의 sidecar는 첫 시험 3회(420초 쉰 뒤 2회, 약 9분 쉰 뒤 1회)와 재실행에서 <b>idle 뒤 요청 1~2개가 timeout</b>이었습니다. 재실행에서 NLB를 900초로 올려도 같은 실패가 났습니다(1회). <code>DestinationRule</code>의 <code>tcpKeepalive</code>를 설정한 client는 실패하지 않았습니다.</li>
 <li>평균 지연은 같은 클러스터 안 호출보다 길었습니다. 작은 요청은 첫 시험 1.2~1.4ms, 재실행 2.3~2.6ms, 64KiB는 첫 시험 약 1.5ms, 재실행 2.6~2.8ms였습니다.</li>
 </ul></div>
 
@@ -947,7 +947,7 @@ gw 1; k2 -n istio-system rollout status deploy/istio-eastwestgateway --timeout=1
 
 2회차의 `tcpKeepalive` 값은 `DestinationRule`을 다시 적용해 connection pool이 새로 만들어졌을 수 있어 쓰지 않습니다. 실패한 요청 뒤의 요청은 4~20ms에 `200`이었습니다. sidecar가 더 이상 packet이 전달되지 않는 연결을 pool에 남겨 두고 있다가, 그 연결에 실린 요청이 응답을 받지 못한 것으로 판단합니다. Envoy의 connection 통계는 Istio 기본 설정에서 노출되지 않아 직접 확인하지 못했습니다.
 
-**재실행: NLB idle timeout은 원인이 아니었습니다.** 두 NLB listener의 `tcp.idle_timeout.seconds`를 900으로 올리고 client Pod를 새로 만든 뒤(새 연결) 420초를 쉬었습니다. 양방향 모두 5개 중 2개가 timeout이었습니다. `tcpdump`에서 client Pod는 약 28초 동안 같은 segment를 9번 보냈고 ACK도 RST도 받지 않았습니다. 그 연결의 packet은 idle 뒤 east-west gateway Pod에 도착하지 않았습니다. 따라서 NLB timeout 없이도 실패가 생기고, 양 끝은 연결이 끊긴 것을 통지받지 못합니다. 남는 구간은 VPC Lattice의 resource endpoint와 resource gateway이고 문서의 350초 idle timeout과 맞지만, Lattice 안에서 packet이 버려지는 것을 직접 본 것은 아닙니다. 1회 시험이며, NLB 350초만으로 실패가 생기는지는 시험하지 않았습니다. 같은 재실행의 `85-idle-data-plane.sh`에서는 keepalive가 없는 client가 5개 중 2개 timeout, keepalive client와 같은 클러스터 안 대조는 5개 모두 `200`이었습니다.
+**재실행: NLB idle timeout을 900초로 올려도 실패했습니다.** 두 NLB listener의 `tcp.idle_timeout.seconds`를 900으로 올리고 client Pod를 새로 만든 뒤(새 연결) 420초를 쉬었습니다. 양방향 모두 5개 중 2개가 timeout이었습니다. `tcpdump`에서 client Pod는 약 28초 동안 같은 segment를 9번 보냈고 ACK도 RST도 받지 않았습니다. 그 연결의 packet은 idle 뒤 east-west gateway Pod에 도착하지 않았습니다. 따라서 NLB timeout 없이도 실패가 생기고, 양 끝은 연결이 끊긴 것을 통지받지 못합니다. 남는 구간은 VPC Lattice의 resource endpoint와 resource gateway이고 문서의 350초 idle timeout과 맞지만, Lattice 안에서 packet이 버려지는 것을 직접 본 것은 아닙니다. 1회 시험이며, NLB 350초만으로 실패가 생기는지는 시험하지 않았습니다. 같은 재실행의 `85-idle-data-plane.sh`에서는 keepalive가 없는 client가 5개 중 2개 timeout, keepalive client와 같은 클러스터 안 대조는 5개 모두 `200`이었습니다.
 
 <details class="code" data-src="measured/rerun-idle-nlb900.log" markdown="1">
 <summary>출력: NLB 900초에서 420초 idle, client와 gateway의 packet <code>measured/rerun-idle-nlb900.log</code></summary>
@@ -998,7 +998,7 @@ gw 1; k2 -n istio-system rollout status deploy/istio-eastwestgateway --timeout=1
 
 </details>
 
-1회차의 idle 뒤 요청(07:04:58)은 [8절](#eni)의 control plane elastic network interface(ENI) 교체(07:04:47~07:05:13)와 시각이 겹칩니다. data 경로는 API server의 ENI를 지나지 않아 관계가 없을 것으로 보지만 분리해 확인하지 않았습니다.
+1회차의 idle 뒤 요청(07:04:58)은 [8절](#eni)의 control plane elastic network interface(ENI) 교체(07:04:47~07:05:13)와 시각이 겹칩니다. data 경로는 API server의 ENI를 지나지 않아 관계가 없을 것으로 보지만 분리해 확인하지 않았습니다. 재실행에서는 control plane ENI 교체(02:04:45~02:05:03)와 겹치지 않은 420초 idle(교체 전 01:44:50, 교체 약 18분 뒤 02:23:11의 요청)에서도 timeout이 났습니다.
 
 3회차 출력에서 `000 15.00…`이 timeout입니다. 첫 "warm requests"가 2회차입니다. 직전 요청은 07:06:28에 끝났는데(약 9분 전), 그 실행의 idle 뒤 단계에서는 cluster1 API 연결이 거부돼 cluster1 client의 요청이 전송되지 않았고, 그 log를 다음 실행이 덮어써 공개 파일에 없습니다. "requests after idle"이 3회차입니다. 1회차는 이 script의 앞 version으로 실행해 header가 다릅니다.
 
@@ -1216,7 +1216,7 @@ for k in k1 k2; do $k -n istio-system logs deploy/istiod --since-time="$since" |
 
 클러스터를 만들고 약 80분 뒤, 시험과 무관하게 **두 클러스터의 EKS control plane ENI가 모두 새 ENI로 바뀌었습니다**(07:04:47~07:05:13 UTC). EKS는 [upgrade나 control plane scaling 때 ENI를 다시 만듭니다](https://aws.amazon.com/blogs/containers/enable-private-access-to-the-amazon-eks-kubernetes-api-with-aws-privatelink/).
 
-2026-12-31 재실행에서도 클러스터를 만들기 시작하고 약 85분 뒤(02:04:45~02:05:03 UTC) 두 클러스터의 control plane ENI가 새 ENI로 바뀌었습니다. 이때는 API 연결을 따로 확인하지 않았습니다. 아래는 첫 시험의 관찰입니다.
+2026-12-31 재실행에서도 클러스터를 만들기 시작하고 약 85분 뒤(02:04:45~02:05:03 UTC) 두 클러스터의 control plane ENI가 새 ENI로 바뀌었습니다. 교체 약 8분 뒤(02:13:18) cluster1에 연 `kubectl exec` 하나가 websocket close `1006`으로 끊겼습니다. 교체와의 관계는 확인하지 않았고, API 연결을 따로 반복해 확인하지 않았습니다. 아래는 첫 시험의 관찰입니다.
 
 - resource configuration의 대상이 IP가 아니라 domain 이름이므로 설정은 바꾸지 않았습니다.
 - 교체 약 9분 뒤(07:13) VPC 2에서 cluster1 API로 보낸 연결 몇 번이 `connection refused`였습니다. 1분 안에 다시 확인하니 20번 연속 `401`(연결 성공)이었습니다.
