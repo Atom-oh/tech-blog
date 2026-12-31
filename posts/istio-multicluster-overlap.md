@@ -1431,7 +1431,7 @@ custom networking과 prefix delegation은 IP 부족 대책이며 겹치는 VPC �
 
 service network 방식의 한 가지는 [Lattice TLS passthrough](https://docs.aws.amazon.com/vpc-lattice/latest/ug/tls-listeners.html)를 쓰는 설계입니다. 요청을 받는 클러스터마다 Istio L7 gateway 하나를 Lattice service로 등록하고, Lattice는 SNI로 클러스터를 고릅니다. 호출 클러스터의 sidecar는 `ServiceEntry`와 [`DestinationRule`](https://istio.io/latest/docs/reference/config/networking/destination-rule/)(`ISTIO_MUTUAL`, `subjectAltNames`에 상대 gateway의 SPIFFE ID)로 연결합니다. gateway는 [`ISTIO_MUTUAL`](https://istio.io/latest/docs/reference/config/networking/gateway/)로 mTLS를 받아 HTTP `Host`로 서비스를 고르고, 호출자 principal을 `AuthorizationPolicy`로 검사합니다. Lattice에 등록하는 대상은 서비스 수가 아니라 클러스터 수만큼 늘어납니다. remote secret을 쓰지 않고 클러스터마다 별도 mesh(공통 root CA, 클러스터별 trust domain)를 두므로, 이 글의 multi-primary 구성과 다릅니다.
 
-2026-12-31에 이 설계를 [별도 샘플](../assets/data/istio-multicluster-overlap/lattice-gateway/README.md)로 서울 리전에서 한 번 실행했습니다. `10.0.0.0/16`인 VPC 2개에 private-only EKS 3개를 두고, 호출 클러스터 1개와 서버 클러스터 2개를 서로 다른 VPC에 배치했습니다. Lattice service network는 호출 쪽 VPC에만 연결했습니다.
+2026-12-31에 이 설계를 [별도 샘플](../assets/data/istio-multicluster-overlap/lattice-gateway/README.md)로 서울 리전에서 한 번 실행했습니다. script, chart, GitOps values는 [GitHub의 샘플 폴더](https://github.com/Atom-oh/tech-blog/tree/main/assets/data/istio-multicluster-overlap/lattice-gateway)에서 받습니다. `10.0.0.0/16`인 VPC 2개에 private-only EKS 3개를 두고, 호출 클러스터 1개와 서버 클러스터 2개를 서로 다른 VPC에 배치했습니다. Lattice service network는 호출 쪽 VPC에만 연결했습니다.
 
 | 확인한 항목 | 결과 |
 |---|---|
@@ -1481,7 +1481,7 @@ sidecar의 [multicluster mesh와 multi-network는 Beta](https://istio.io/latest/
 - sidecar에 resource endpoint 주소가 하나만 보인 이유와 AZ 장애 때의 동작
 - 첫 장애 시험의 "정상" 실패 3건의 원인
 
-실행 script와 `kind` 재현은 [`assets/data/istio-multicluster-overlap/`](../assets/data/istio-multicluster-overlap/README.md)에 있습니다. script는 기존 VPC를 Name tag로 조회하며 VPC를 만들지 않습니다. 정리는 `99-teardown.sh`(LoadBalancer Service → resource endpoint → resource configuration → resource gateway → node group, cluster → NAT, EIP → SG, subnet → IAM 순서)와 `98-verify-gone.sh`를 씁니다.
+실행 script와 `kind` 재현은 [`assets/data/istio-multicluster-overlap/`](../assets/data/istio-multicluster-overlap/README.md)에 있습니다. 파일은 [GitHub의 자료 폴더](https://github.com/Atom-oh/tech-blog/tree/main/assets/data/istio-multicluster-overlap)에서 받습니다. script는 기존 VPC를 Name tag로 조회하며 VPC를 만들지 않습니다. 정리는 `99-teardown.sh`(LoadBalancer Service → resource endpoint → resource configuration → resource gateway → node group, cluster → NAT, EIP → SG, subnet → IAM 순서)와 `98-verify-gone.sh`를 씁니다.
 
 삭제 script는 삭제 호출을 재시도하고, `NotFound` 계열 오류만 삭제 완료로 봅니다. IAM과 EKS 자원은 state에 "이 lab이 만들었다"는 표시가 있는 것만 지우므로, 이름이 같은 다른 lab의 것은 남습니다. NAT gateway, EIP, resource endpoint, SG, subnet, route table은 state 파일의 ID를 지우고, IAM 표시가 있을 때만 tag와 정확한 이름으로 찾은 것도 지웁니다. `98-verify-gone.sh`의 모든 줄이 비어야 state 파일을 치웁니다. preflight는 같은 이름의 자원이 이미 있으면 exit 1로 끝납니다. 만드는 script는 state에 ID가 있으면 멈추므로, 중간에 실패하면 `99-teardown.sh`를 먼저 실행합니다.
 

@@ -36,6 +36,13 @@ Chart 테스트 10개(helm-unittest)와 `tools/lint.py`는 실행 전에 통과�
 - Client VPC: NAT gateway를 둘 public subnet 1개와 비어 있는 CIDR 2개. NAT gateway와 private subnet 2개는 script가 만들고 지운다.
 - EKS, EC2, NAT gateway, VPC Lattice 비용이 발생한다.
 
+## 받기
+
+```bash
+git clone https://github.com/Atom-oh/tech-blog.git
+cd tech-blog/assets/data/istio-multicluster-overlap/lattice-gateway
+```
+
 ## 실행
 
 모두 작업 host에서 시작한다. EKS endpoint가 private only여서 02, 03, 05, 06, 07은 `ssh-ops.sh`로 ops instance에서 실행한다. 만든 자원의 ID는 `~/.imlg/state.env`에, kubeconfig는 `~/.imlg/kubeconfig`에 둔다. Root CA key는 ops instance의 `.work/`에만 있고 instance를 삭제하면 없어진다.
